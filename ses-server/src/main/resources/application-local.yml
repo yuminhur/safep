@@ -1,0 +1,14 @@
+spring:
+  config:
+    activate:
+      on-profile: local, default
+  datasource:
+    hikari:
+      driver-class-name: com.tmax.tibero.jdbc.TbDriver
+      jdbc-url: jdbc:tibero:thin:@127.0.0.1:8629:tibero
+      username: marystorys
+      password: marystorys1234
+
+logging:
+  level:
+    com.dksys.shem: debug

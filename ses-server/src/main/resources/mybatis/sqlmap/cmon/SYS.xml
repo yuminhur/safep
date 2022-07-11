@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="SYS">
+	
+	<!-- io.clayon.devops.model.handler.TimestampHandler -->
+	<resultMap type="MybatisMap" id="defaultMap">
+		<!-- <result column="REG_DTTM" property="regDttm" typeHandler="com.dksys.handler.TimestampHandler" />
+		<result column="UPT_DTTM" property="uptDttm" typeHandler="com.dksys.handler.TimestampHandler" /> -->
+	</resultMap>
+	
+	<sql id="PAGE">
+		WHERE PAGE_KEY BETWEEN  (#{pageNo} * #{pageCnt}) - (#{pageCnt} - 1)  and (#{pageNo} * #{pageCnt})
+	</sql>
+</mapper>

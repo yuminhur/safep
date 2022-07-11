@@ -1,0 +1,17 @@
+spring:
+  config:
+    activate:
+      on-profile: dev
+  datasource:
+    hikari:
+      driver-class-name: com.tmax.tibero.jdbc.TbDriver
+      jdbc-url: jdbc:tibero:thin:@127.0.0.1:8629:tibero
+      username: marystorys
+      password: marystorys1234
+
+server:
+  port: 8088
+
+logging:
+  level:
+    com.dksys.shem: debug
