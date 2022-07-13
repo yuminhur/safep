@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50">
+  <g id="float_button" transform="translate(-309 -636)">
+    <circle id="bg" cx="25" cy="25" r="25" transform="translate(309 636)" fill="#1b1c1f"/>
+    <g id="location_detail_ico" transform="translate(320.85 648.27)">
+      <g id="Group_510" data-name="Group 510" transform="translate(5.15 4.73)">
+        <path id="Rectangle_5" data-name="Rectangle 5" d="M1,0H10.16a1,1,0,0,1,1,1v9.617a1,1,0,0,1-1,1H1a1,1,0,0,1-1-1V1A1,1,0,0,1,1,0Z" transform="translate(0 4.383)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <path id="Path_8115" data-name="Path 8115" d="M7.9,9.112V6.324A1.672,1.672,0,0,1,9.639,4.73h7.739a1.672,1.672,0,0,1,1.739,1.594v8.432a1.672,1.672,0,0,1-1.739,1.594h-3.1" transform="translate(-3.118 -4.73)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+      </g>
+    </g>
+  </g>
+</svg>

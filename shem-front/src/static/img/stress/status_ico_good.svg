@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30">
+  <g id="status_ico_good" transform="translate(-99 -283)">
+    <g id="bg" transform="translate(99 283)" fill="#fff" stroke="#329de0" stroke-width="1">
+      <circle cx="15" cy="15" r="15" stroke="none"/>
+      <circle cx="15" cy="15" r="14.5" fill="none"/>
+    </g>
+    <g id="Group_560" data-name="Group 560" transform="translate(107.25 291.25)">
+      <g id="Group_561" data-name="Group 561" transform="translate(0.75 0.75)">
+        <circle id="Ellipse_19" data-name="Ellipse 19" cx="3" cy="3" r="3" transform="translate(3 3)" fill="none" stroke="#329de0" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <line id="Line_211" data-name="Line 211" y1="1.2" transform="translate(6)" fill="none" stroke="#329de0" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <line id="Line_212" data-name="Line 212" y1="1.2" transform="translate(6 10.8)" fill="none" stroke="#329de0" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <line id="Line_213" data-name="Line 213" y1="0.424" x2="0.424" transform="translate(9.818 1.757)" fill="none" stroke="#329de0" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <line id="Line_214" data-name="Line 214" y1="0.424" x2="0.424" transform="translate(1.757 9.818)" fill="none" stroke="#329de0" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <line id="Line_215" data-name="Line 215" x2="1.2" transform="translate(10.8 6)" fill="none" stroke="#329de0" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <line id="Line_216" data-name="Line 216" x2="1.2" transform="translate(0 6)" fill="none" stroke="#329de0" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <line id="Line_217" data-name="Line 217" x2="0.424" y2="0.424" transform="translate(9.818 9.818)" fill="none" stroke="#329de0" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <line id="Line_218" data-name="Line 218" x2="0.424" y2="0.424" transform="translate(1.757 1.757)" fill="none" stroke="#329de0" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+      </g>
+    </g>
+  </g>
+</svg>

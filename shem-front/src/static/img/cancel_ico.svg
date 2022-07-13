@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 19 19">
+  <g id="cancel_ico" transform="translate(-0.25 -0.25)">
+    <line id="Line_185" data-name="Line 185" x1="5.657" y2="5.657" transform="translate(6.921 6.922)" fill="none" stroke="#1b1c1f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+    <line id="Line_186" data-name="Line 186" x1="5.657" y1="5.657" transform="translate(6.921 6.921)" fill="none" stroke="#1b1c1f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+    <g id="Group_481" data-name="Group 481">
+      <g id="Group_483" data-name="Group 483">
+        <path id="Path_8110" data-name="Path 8110" d="M9.75,18.75h0a9,9,0,1,1,9-9A9,9,0,0,1,9.75,18.75Z" fill="none" stroke="#1b1c1f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+      </g>
+    </g>
+  </g>
+</svg>

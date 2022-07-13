@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="230" height="230" viewBox="0 0 230 230">
+  <defs>
+    <clipPath id="clip-path">
+      <circle id="bg" cx="115" cy="115" r="115" transform="translate(69 461)" fill="#e4e9ef"/>
+    </clipPath>
+  </defs>
+  <g id="intro_img4" transform="translate(-69 -461)">
+    <circle id="bg-2" data-name="bg" cx="115" cy="115" r="115" transform="translate(69 461)" fill="#e4e9ef"/>
+    <g id="masked_content" clip-path="url(#clip-path)">
+      <g id="Group_586" data-name="Group 586" transform="translate(414.656 231.284)">
+        <g id="Object" transform="translate(-309.553 344.716)">
+          <ellipse id="Dark" cx="13.329" cy="2.577" rx="13.329" ry="2.577" transform="translate(0 44.132)" fill="#102030"/>
+          <path id="Change_Color" data-name="Change Color" d="M11.335,45.32A1.736,1.736,0,0,0,14,45.143c2.862-4.036,10.315-14.909,12.961-22.32,0,0,2.862-6.6,1.653-12.228,0,0-2.754-11.113-13.11-10.575,0,0-11.016-.771-14.43,10.026,0,0-2.084,5.508-.441,14.319C.638,24.374,5.962,39.437,11.335,45.32Z" transform="translate(1.005)" fill="#ffdb60"/>
+          <circle id="White" cx="6.005" cy="6.005" r="6.005" transform="translate(8.797 8.281)" fill="#fff"/>
+        </g>
+        <g id="Object-2" data-name="Object" transform="translate(-169.379 360.008)">
+          <ellipse id="Dark-2" data-name="Dark" cx="7.85" cy="1.518" rx="7.85" ry="1.518" transform="translate(0 25.991)" fill="#102030"/>
+          <path id="Change_Color-2" data-name="Change Color" d="M6.675,26.69a1.023,1.023,0,0,0,1.569-.1c1.685-2.377,6.075-8.781,7.633-13.145,0,0,1.685-3.886.974-7.2,0,0-1.622-6.545-7.721-6.228,0,0-6.488-.454-8.5,5.9a16.955,16.955,0,0,0-.26,8.433C.376,14.355,3.511,23.225,6.675,26.69Z" transform="translate(0.592 0)" fill="#9cd05f"/>
+          <circle id="White-2" data-name="White" cx="3.536" cy="3.536" r="3.536" transform="translate(5.181 4.877)" fill="#fff"/>
+        </g>
+        <g id="Object-3" data-name="Object" transform="translate(-270.03 269.716)">
+          <ellipse id="Dark-3" data-name="Dark" cx="40.567" cy="7.843" rx="40.567" ry="7.843" transform="translate(0 134.315)" fill="#102030"/>
+          <path id="Change_Color-3" data-name="Change Color" d="M34.5,137.929a5.285,5.285,0,0,0,8.107-.539C51.313,125.108,74,92.014,82.05,69.459c0,0,8.709-20.083,5.031-37.216,0,0-8.382-33.823-39.9-32.185,0,0-33.527-2.346-43.917,30.515,0,0-6.342,16.764-1.342,43.579C1.942,74.183,18.145,120.024,34.5,137.929Z" transform="translate(3.058 0)" fill="#f8574d"/>
+          <circle id="White-3" data-name="White" cx="18.275" cy="18.275" r="18.275" transform="translate(26.773 25.203)" fill="#fff"/>
+        </g>
+        <g id="Object-4" data-name="Object" transform="translate(-234.176 300.606)">
+          <path id="Change_Color-4" data-name="Change Color" d="M0,8.159V22.987H6.85V17.861s-.193-2.946,2.417-3.121c0,0,2.091-.086,2.178,3.035v5.2h7.892V8.15L9.875,0Z" fill="#49adcf"/>
+          <circle id="White-4" data-name="White" cx="1.843" cy="1.843" r="1.843" transform="translate(7.63 6.943)" fill="#fff"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

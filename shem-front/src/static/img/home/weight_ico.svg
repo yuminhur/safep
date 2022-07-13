@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 35 35">
+  <g id="weight_ico" transform="translate(-285 -433)">
+    <circle id="box" cx="17.5" cy="17.5" r="17.5" transform="translate(285 433)" fill="#dfe4e8"/>
+    <g id="Group_99" data-name="Group 99" transform="translate(294.25 442.25)">
+      <g id="Group_100" data-name="Group 100" transform="translate(0.75 0.75)">
+        <path id="Path_8051" data-name="Path 8051" d="M4.75,7.25l2.568,2.1a2.391,2.391,0,0,0,3,.041L13.083,7.25" transform="translate(-1.417 -1.515)" fill="none" stroke="#a1a7ac" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        <rect id="Rectangle_3" data-name="Rectangle 3" width="15" height="15" rx="5" fill="none" stroke="#a1a7ac" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+      </g>
+    </g>
+  </g>
+</svg>

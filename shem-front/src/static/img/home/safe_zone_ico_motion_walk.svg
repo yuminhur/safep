@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" viewBox="0 0 45 45">
+  <g id="safe_zone_ico_motion_walk" transform="translate(-285 -433)">
+    <circle id="box" cx="22.5" cy="22.5" r="22.5" transform="translate(285 433)" fill="#37a4e8"/>
+    <g id="Group_568" data-name="Group 568" transform="translate(300.153 444.154)">
+      <g id="Group_569" data-name="Group 569" transform="translate(1.847 1.846)">
+        <path id="Path_8144" data-name="Path 8144" d="M16.008,34.027s1.79,3.125,1.863,3.463c.061.28.466,4.214.466,4.214h1.6" transform="translate(-10.771 -22.704)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        <path id="Path_8145" data-name="Path 8145" d="M12.481,19.84l-.5,3.225a1.179,1.179,0,0,1-1.345.956,1.14,1.14,0,0,1-1-1.28l.711-4.621a1.208,1.208,0,0,1,1.35-1c3.369.442,1.741,5.7,6.051,5.045" transform="translate(-6.746 -11.742)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        <path id="Path_8146" data-name="Path 8146" d="M15.063,4.382A1.922,1.922,0,0,1,13.3,5.5a1.873,1.873,0,0,1-1.918-1.825A1.874,1.874,0,0,1,13.3,1.846a1.929,1.929,0,0,1,1.727,1.03" transform="translate(-7.853 -1.846)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        <path id="Path_8147" data-name="Path 8147" d="M5.089,33.106s-.344,3.324-.5,3.73-2.011,2.792-2.011,2.792-.733,1.478.866,1.478" transform="translate(-2.202 -22.107)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        <path id="Path_8148" data-name="Path 8148" d="M6.212,17.369a5.092,5.092,0,0,0-4.326,5.465" transform="translate(-1.847 -11.907)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+      </g>
+    </g>
+  </g>
+</svg>

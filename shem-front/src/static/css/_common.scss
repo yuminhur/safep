@@ -1,0 +1,1345 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap");
+
+$black: #1b1c1f;
+$white: #fff;
+$pointBlue: #37a4e8;
+$pointRed: #d95473;
+$pointRedText: #ea4269;
+$pointYellow: #f5ca4b;
+$pointYellowText: #f8bb12;
+$pointYellowType2: #f1ba18;
+$grayscale1: #f8fbfd;
+$grayscale2: #f2f5f8;
+$grayscale3: #ecf0f4;
+$grayscale4: #e7ebf0;
+$grayscale5: #e4e9ef;
+$grayscale6: #dddfe2;
+$grayscale7: #a7aab1;
+$grayscale8: #82858d;
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    font-family: "Noto Sans KR", sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+}
+
+img {
+    display: flex;
+}
+
+input,
+button,
+select,
+textarea {
+    border: 0;
+    appearance: none;
+    font-family: "Noto Sans KR", sans-serif;
+    &:focus {
+        outline: none;
+    }
+}
+
+.noBorder{
+    border: none!important;
+}
+
+textarea {
+    resize: none;
+    height: 150px !important;
+    &::placeholder {
+        color: $grayscale7 !important;
+    }
+}
+
+.kidSelectBox{
+    width: 85px;
+    background: url(../img/down_arrow_ico.svg) no-repeat center right;
+    padding: 0 15px;
+    @extend .font15;
+    font-weight: 700;
+}
+
+.divider {
+    width: 100%;
+    background: $grayscale4;
+}
+
+.number {
+    font-family: "Montserrat", sans-serif;
+}
+
+.backgroundTransparent{
+    background: transparent!important;
+}
+
+.backgroundGray {
+    background: $grayscale2 !important;
+}
+
+.backgroundBlue {
+    background: $pointBlue!important;
+}
+
+.backgroundRed {
+    background: $pointRed!important;
+}
+
+.backgroundYellow {
+    background: $pointYellow!important;
+}
+
+.backgroundYellowType2{
+    background: $pointYellowType2!important;
+}
+
+// font
+.textColorWhite{
+    color: $white!important;
+}
+
+.textColorBlack{
+    color: $black!important;
+}
+
+.textColorBlue {
+    color: $pointBlue;
+}
+
+.textColorRed {
+    color: $pointRedText;
+}
+
+.textColorYellow {
+    color: $pointYellowText;
+}
+
+.textColorGray {
+    color: $grayscale8 !important;
+}
+
+.textColorLightGray {
+    color: $grayscale7 !important;
+}
+
+.font10 {
+    font-size: 10px;
+}
+
+.font12 {
+    font-size: 12px;
+}
+
+.font13 {
+    font-size: 13px;
+}
+
+.font15 {
+    font-size: 15px;
+}
+
+.font20 {
+    font-size: 20px;
+}
+
+.font25 {
+    font-size: 25px;
+}
+
+.font35 {
+    font-size: 35px;
+}
+
+.font45 {
+    font-size: 45px;
+}
+// font
+
+// marginTop
+.marginTop0 {
+    margin-top: 0!important;
+}
+.marginTop5 {
+    margin-top: 5px;
+}
+.marginTop10 {
+    margin-top: 10px;
+}
+.marginTop15 {
+    margin-top: 15px;
+}
+.marginTop20 {
+    margin-top: 20px;
+}
+.marginTop25 {
+    margin-top: 25px;
+}
+.marginTop30 {
+    margin-top: 30px;
+}
+.marginTop35 {
+    margin-top: 35px;
+}
+.marginTop40 {
+    margin-top: 40px;
+}
+.marginTop65 {
+    margin-top: 65px;
+}
+// marginTop
+
+//marginBottom
+.marginBottom0 {
+    margin-bottom: 0 !important;
+}
+.marginBottom5 {
+    margin-bottom: 5px;
+}
+.marginBottom10 {
+    margin-bottom: 10px;
+}
+.marginBottom15 {
+    margin-bottom: 15px;
+}
+.marginBottom20 {
+    margin-bottom: 20px;
+}
+.marginBottom25 {
+    margin-bottom: 25px;
+}
+.marginBottom35 {
+    margin-bottom: 35px;
+}
+.marginBottom60 {
+    margin-bottom: 60px;
+}
+//marginBottom
+
+// marginLeft
+.marginLeft5 {
+    margin-left: 5px;
+}
+.marginLeft10 {
+    margin-left: 10px;
+}
+// marginLeft
+
+// marginRight
+.marginRight5 {
+    margin-right: 5px;
+}
+.marginRight10 {
+    margin-right: 10px;
+}
+.marginRight15 {
+    margin-right: 15px;
+}
+.marginRight20 {
+    margin-right: 20px;
+}
+// marginRight
+
+// paddingTop
+.paddingTop15 {
+    padding-top: 15px;
+}
+.paddingTop20 {
+    padding-top: 20px;
+}
+.paddingTop25 {
+    padding-top: 25px;
+}
+.paddingTop35 {
+    padding-top: 35px;
+}
+.paddingTop65 {
+    padding-top: 35px;
+}
+.paddingTop70 {
+    padding-top: 70px;
+}
+// paddingTop
+
+//paddingBottom
+.paddingBottom0 {
+    padding-bottom: 0 !important;
+}
+.paddingBottom25 {
+    padding-bottom: 25px;
+}
+.paddingBottom35 {
+    padding-bottom: 35px !important;
+}
+.paddingBottom60 {
+    padding-bottom: 60px;
+}
+.paddingBottom90 {
+    padding-bottom: 90px !important;
+}
+//paddingBottom
+
+//size
+.width100 {
+    width: 100% !important;
+}
+//size
+
+//badge
+.statusBadge {
+    > .inside {
+        padding: 10px 15px;
+        border-radius: 50px;
+        @extend .font15;
+        display: inline-block;
+        > .data {
+            display: flex;
+            > h1 {
+                @extend .font15;
+                font-weight: 400;
+            }
+            > p {
+                @extend .font15;
+                font-weight: 600;
+                @extend .marginLeft5;
+            }
+        }
+    }
+    > .answer {
+        border-radius: 5px;
+        > .data {
+            > p {
+                font-size: 10px !important;
+                font-weight: 500;
+                margin-left: 0;
+            }
+        }
+    }
+}
+.type1 {
+    border: 1px solid $pointBlue;
+    color: $pointBlue;
+}
+.type2 {
+    border: 1px solid $pointRed;
+    color: $pointRed;
+}
+.type3 {
+    border: 1px solid $pointYellow;
+    color: $pointYellowText;
+}
+.type4 {
+    background: $pointBlue;
+    color: $white;
+}
+.type5 {
+    background: $pointYellow;
+    color: $black;
+}
+.type6 {
+    background: $pointRed;
+    color: $white;
+}
+.type7 {
+    border: 1px solid $grayscale8;
+    color: $grayscale8;
+}
+.type8 {
+    background: $grayscale7;
+    color: $white;
+}
+//badge
+
+//input
+.checkBoxContainer {
+    width: 24px;
+    height: 24px;
+    border-radius: 24px;
+    background: $white;
+    border: 1px solid $grayscale4;
+    position: relative;
+}
+.checkBox {
+    width: 20px;
+    height: 20px;
+    border-radius: 20px;
+    background: $white;
+    transition: background 0.2s ease-in-out;
+    position: absolute;
+    top: -1px;
+    left: 0;
+    &:checked {
+        background: $pointBlue;
+    }
+}
+.listButtonContainer {
+    width: 100%;
+    box-sizing: border-box;
+    @extend .marginBottom10;
+    > ul {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        > li {
+            width: 100%;
+            @extend .marginRight10;
+            padding: 12px;
+            text-align: center;
+            background: $grayscale4;
+            color: $black;
+            @extend .font13;
+            border-radius: 5px;
+            &:last-child {
+                margin-right: 0;
+            }
+        }
+        > .active {
+            background: $pointBlue;
+            color: $white;
+        }
+    }
+    > .bottom {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        @extend .marginTop15;
+        > p {
+            @extend .font13;
+            @extend .marginLeft10;
+            color: $black;
+        }
+    }
+}
+//input
+
+// button
+@mixin buttonType($paddingVertical, $textColor, $backgroundColor, $borderColor) {
+    width: 100%;
+    padding: $paddingVertical 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $textColor;
+    background: $backgroundColor;
+    border-radius: 100px;
+    border: 1px solid $borderColor;
+    @extend .font13;
+}
+.buttonContainer {
+    width: 100%;
+    > ul {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        > li {
+            width: 100%;
+            @extend .marginRight15;
+            &:last-child {
+                margin-right: 0;
+            }
+        }
+    }
+}
+.buttonType1 {
+    @include buttonType(15px, $white, $black, $black);
+    > img {
+        @extend .marginRight10;
+    }
+}
+
+.buttonType2 {
+    @include buttonType(15px, $black, $white, $grayscale6);
+    > img {
+        @extend .marginRight10;
+    }
+    > p {
+        @extend .marginLeft10;
+        @extend .font13;
+    }
+}
+// button
+
+// topNav
+.topNav {
+    width: 100%;
+    padding: 30px 0 0 0;
+    background: $white;
+    > .inside {
+        width: 100%;
+        padding: 0 25px;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        > .left {
+            width: 20%;
+        }
+        > .middle {
+            width: 60%;
+            @extend .font15;
+            font-weight: 700;
+            text-align: center;
+        }
+        > .right {
+            width: 20%;
+            > ul {
+                width: 100%;
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+                > li {
+                    @extend .marginRight20;
+                    &:last-child {
+                        margin-right: 0;
+                    }
+                }
+            }
+        }
+    }
+}
+.fixedTopNavType1{
+    padding: 30px 0 20px 0;
+}
+.fixedTopNavType2{
+    padding: 30px 0 20px 0;
+    border-bottom: 1px solid $grayscale4;
+}
+.subTopNav {
+    width: 100%;
+    @extend .marginTop20;
+    background: $white;
+    > ul {
+        width: 100%;
+        display: flex;
+        > li {
+            width: 100%;
+            padding: 0 0 15px 0;
+            @extend .font13;
+            font-weight: 500;
+            border-bottom: 1px solid $grayscale4;
+            color: #a7aab1;
+            text-align: center;
+            cursor: pointer;
+        }
+        > .active {
+            border-bottom: 1px solid $black;
+            color: $black;
+        }
+    }
+}
+.fixedSubTopNav{
+    margin-top: 0;
+}
+.popupTopNav{
+    width: 100%;
+    > .inside{
+        > .middle{
+            color: $white;
+        }
+    }
+}
+// topNav
+
+// bottomNav
+.bottomNav {
+    width: 100%;
+    position: fixed;
+    bottom: 0;
+    background: $white;
+    z-index: 999;
+    > ul {
+        width: 100%;
+        border-top: 1px solid $grayscale6;
+        padding: 15px 0 15px 0;
+        display: flex;
+        align-items: center;
+        > li {
+            width: 100%;
+            text-align: center;
+            > img {
+                display: unset;
+            }
+            > p {
+                font-size: 8px;
+                font-weight: 500;
+                color: $grayscale7;
+            }
+        }
+        > .middle {
+            display: flex;
+            align-items: center;
+            width: 35px !important;
+        }
+        > .active {
+            > p {
+                color: $black;
+            }
+        }
+    }
+}
+// bottomNav
+
+//list
+.list {
+    width: 100%;
+    @extend .paddingBottom60;
+    > ul {
+        width: 100%;
+        padding: 0 20px;
+        box-sizing: border-box;
+        > li {
+            width: 100%;
+            margin-bottom: 20px;
+            &:last-child {
+                margin-bottom: 120px;
+            }
+        }
+        > .infoText {
+            @extend .marginTop15;
+            > p {
+                color: $grayscale7;
+                @extend .font12;
+                @extend .marginBottom10;
+                &:last-child {
+                    margin-bottom: 0;
+                }
+            }
+        }
+    }
+    > .noPadding{
+        padding: 0;
+    }
+}
+.swiperList{
+    padding: 0 25px;
+    box-sizing: border-box;
+    > ul{
+        padding: 20px;
+        box-sizing: border-box;
+        border-radius: 10px;
+        > li{
+            &:last-child{
+                margin-bottom: 0;
+            }
+        }
+    }
+}
+.subList {
+    > ul {
+        > li {
+            margin-bottom: 10px;
+        }
+    }
+}
+.popupList {
+    width: 100%;
+    padding-bottom: 0;
+    > ul {
+        padding: 0;
+        > li {
+            margin-bottom: 10px;
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+    }
+}
+.noticeDetail {
+    > ul {
+        > li {
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+    }
+}
+.topInfo {
+    width: 100%;
+    padding: 25px;
+    box-sizing: border-box;
+    background: $grayscale2;
+    > ul {
+        width: 100%;
+        > li {
+            width: 100%;
+            @extend .marginBottom10;
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+    }
+}
+.swiperTopInfo{
+    width: 100%;
+    > ul{
+        width: 100%;
+        background: $grayscale2;
+        padding: 20px;
+        box-sizing: border-box;
+        border-radius: 10px;
+    }
+}
+//list
+
+//popup
+.popup {
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    > .overlay {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        background: rgba($black, 0.8);
+    }
+    > .container {
+        width: 100%;
+        padding: 0 20px;
+        box-sizing: border-box;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        left: 0;
+        > .inside {
+            width: 100%;
+            max-width: 375px;
+            background: $white;
+            border-radius: 10px;
+            padding: 35px 15px;
+            box-sizing: border-box;
+            margin: 0 auto;
+            > .head {
+                @extend .font15;
+                text-align: center;
+                font-weight: 700;
+                @extend .marginBottom25;
+                > p {
+                    @extend .font12;
+                    color: $grayscale7;
+                    font-weight: 400;
+                    @extend .marginTop10;
+                }
+            }
+            > .badge {
+                width: 100%;
+                display: flex;
+                justify-content: center;
+            }
+            > .date {
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                > ul {
+                    @extend .marginBottom25;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    > li {
+                        display: flex;
+                        align-items: center;
+                        &:nth-child(2) {
+                            padding: 0 30px;
+                            box-sizing: border-box;
+                            text-align: center;
+                            color: $black;
+                            @extend .font15;
+                            font-weight: 500;
+                        }
+                    }
+                }
+            }
+            // 마스킹 콘텐츠
+            > .maskedContainer {
+                width: 100%;
+                height: 280px;
+                padding: 15px;
+                border-radius: 15px;
+                border: 1px solid $grayscale3;
+                background: $grayscale3;
+                box-sizing: border-box;
+                overflow-y: scroll;
+                // 스크롤바 숨기기
+                -ms-overflow-style: none; /* IE and Edge */
+                scrollbar-width: none; /* Firefox */
+                &::-webkit-scrollbar {
+                    display: none;
+                }
+                // 스크롤바 숨기기
+                > ul {
+                    width: 100%;
+                    > li {
+                        width: 100%;
+                        border-radius: 10px;
+                        border: 1px solid $grayscale3;
+                        box-sizing: border-box;
+                        padding: 20px;
+                        background: $white;
+                        @extend .marginBottom10;
+                        > h1 {
+                            @extend .font13;
+                            color: $black;
+                            font-weight: 400;
+                            @extend .marginBottom15;
+                        }
+                        > h2 {
+                            @extend .font13;
+                            color: $grayscale7;
+                            font-weight: 400;
+                            @extend .marginBottom15;
+                        }
+                        > h3 {
+                            @extend .font13;
+                            color: $black;
+                            font-weight: 400;
+                        }
+                        > p {
+                            @extend .font10;
+                            color: $grayscale7;
+                        }
+                        &:last-child {
+                            margin-bottom: 0;
+                        }
+                    }
+                }
+            }
+            // 마스킹 콘텐츠
+            // 텍스트
+            > .mainText {
+                text-align: center;
+                color: $grayscale8;
+                @extend .font13;
+            }
+            > .infoText {
+                @extend .marginTop15;
+                > p {
+                    color: $grayscale7;
+                    @extend .font12;
+                    @extend .marginBottom10;
+                    &:last-child {
+                        margin-bottom: 0;
+                    }
+                }
+            }
+            // 텍스트
+        }
+    }
+}
+//popup
+
+//subPage
+.subPageContainer {
+    width: 100%;
+    min-height: calc(100% - 89px);
+    box-sizing: border-box;
+}
+//subPage
+
+//subPage
+.withTab {
+    min-height: calc(100% - 111px);
+}
+.manual {
+    min-height: calc(100% - 55px);
+}
+//subPage
+
+//date
+.dateContainer {
+    width: 100%;
+    padding: 0 25px;
+    box-sizing: border-box;
+    > ul {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        > li {
+            width: 100%;
+            @extend .marginRight10;
+            padding: 12px;
+            text-align: center;
+            background: $grayscale4;
+            color: $black;
+            @extend .font13;
+            border-radius: 5px;
+            &:last-child {
+                margin-right: 0;
+            }
+        }
+        > .active {
+            background: $grayscale7;
+            color: $white;
+        }
+    }
+    > .bottom {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        @extend .marginTop15;
+        > p {
+            @extend .font13;
+            @extend .marginLeft10;
+            color: $black;
+        }
+        >.dateRangeContainer{
+            width: 100%; 
+            display: flex;
+            align-items: center;
+            > ul{
+                width: 100%;
+                display: flex;
+                align-items: center;
+                > li{
+                    width: 100%;
+                    > .dateTime{
+                        background: $grayscale4;
+                        width: 100%;
+                        @extend .font15;
+                        padding: 10px 15px;
+                        box-sizing: border-box;
+                        color: $black;
+                        border-radius: 5px;
+                    }
+                    &:nth-child(2){
+                        width: auto;
+                        display: flex;
+                        align-items: center;
+                        margin: 0 5px;
+                    }
+                }
+            }
+            > .button{
+                @extend .marginLeft10;
+                min-width: 65px;
+                padding: 12px 20px;
+                background: $black;
+                border-radius: 5px;
+                @extend .font15;
+                font-weight: 500;
+                color: $white;
+                text-align: center;
+            }
+        }
+    }
+}
+.dateSelectContainer {
+    width: 100%;
+    padding: 0 25px;
+    box-sizing: border-box;
+    > .inside {
+        width: 100%;
+        padding: 20px 30px;
+        box-sizing: border-box;
+        border-radius: 100px;
+        border: 1px solid $grayscale4;
+        > ul {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            > li {
+                &:nth-child(2) {
+                    width: 100%;
+                    > p {
+                        @extend .font15;
+                        font-weight: 500;
+                        text-align: center;
+                    }
+                }
+            }
+        }
+    }
+}
+//date
+
+//input data
+@mixin checkRadioBoxCircle() {
+    > input {
+        display: none;
+        &:checked + label {
+            > .circle {
+                > .inside {
+                    opacity: 1;
+                }
+            }
+        }
+    }
+    > label {
+        display: flex;
+        align-items: center;
+        > .circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 15px;
+            border: 1px solid $grayscale2;
+            background: $white;
+            box-sizing: border-box;
+            position: relative;
+            > .inside {
+                width: 18px;
+                height: 18px;
+                background: $pointBlue;
+                border-radius: 10px;
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                opacity: 0;
+                transition: all 0.2s ease-in-out;
+            }
+        }
+        > p {
+            > a {
+                color: $black;
+                text-decoration: underline;
+                transition: color 0.2s ease-in-out;
+                &:hover {
+                    color: $pointBlue;
+                }
+            }
+            @extend .font15;
+            @extend .marginLeft10;
+        }
+    }
+}
+
+@mixin inputType($height) {
+    width: 100%;
+    height: $height;
+    padding: 20px;
+    background: $grayscale3;
+    color: $black;
+    border-radius: 10px;
+    box-sizing: border-box;
+    @extend .font15;
+    &::placeholder {
+        color: $grayscale7;
+    }
+}
+
+.input {
+    width: 100%;
+    > .head {
+        width: 100%;
+        @extend .marginBottom10;
+        > h1 {
+            @extend .font13;
+            color: $black;
+            font-weight: 500;
+        }
+    }
+    .textBox {
+        @include inputType(auto);
+        @extend .marginBottom10;
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+    .textBoxType2 {
+        background: $grayscale4 !important;
+    }
+    .searchBox {
+        @include inputType(100%);
+        background: $grayscale3;
+        border-radius: none;
+        padding: 30px 20px;
+    }
+    .selectBox {
+        @include inputType(100%);
+        background: url(../img/select_box_ico.svg) $grayscale3 no-repeat center right 20px;
+    }
+    > .findFoodBox {
+        width: 100%;
+        position: relative;
+        > .button {
+            padding: 10px;
+            position: absolute;
+            right: 5px;
+            top: calc(50%);
+            transform: translateY(-50%);
+            > h1 {
+                @extend .font15;
+                color: $pointBlue;
+                font-weight: 500;
+            }
+            > .close {
+                color: $grayscale8;
+            }
+        }
+        > .foodListBox {
+            width: 100%;
+            background: $white;
+            border-radius: 5px;
+            border: 1px solid $grayscale4;
+            height: 130px;
+            overflow-y: scroll;
+            position: absolute;
+            top: 70px;
+            left: 0;
+             // 스크롤바 숨기기
+             -ms-overflow-style: none; /* IE and Edge */
+             scrollbar-width: none; /* Firefox */
+             &::-webkit-scrollbar {
+                 display: none;
+             }
+             // 스크롤바 숨기기
+            > ul {
+                width: 100%;
+                > li {
+                    width: 100%;
+                    padding: 20px 15px;
+                    box-sizing: border-box;
+                    border-bottom: 1px solid $grayscale4;
+                    display: flex;
+                    align-items: center;
+                    > .name {
+                        width: 100%;
+                        @extend .font12;
+                        font-weight: 500;
+                    }
+                    > .data {
+                        width: 100%;
+                        text-align: right;
+                        @extend .font12;
+                        color: $pointBlue;
+                    }
+                }
+            }
+        }
+    }
+    > .horizontalBox {
+        width: 100%;
+        > ul {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            > li {
+                @extend .marginRight20;
+                &:last-child {
+                    margin-right: 0;
+                }
+                > a{
+                    color: $black;
+                    text-decoration: underline;
+                    @extend .font12;
+                }
+            }
+            > .right{
+                text-align: right;
+            }
+            > .width100 {
+                width: 100%;
+            }
+        }
+    }
+}
+
+.errorContainer {
+    width: 100%;
+    @extend .marginTop5;
+    > ul {
+        width: 100%;
+        display: flex;
+        align-items: flex-start;
+        > li {
+            @extend .marginRight5;
+            &:last-child {
+                margin-right: 0;
+            }
+        }
+    }
+}
+
+.errorText {
+    @extend .font12;
+    color: $pointRed;
+}
+
+.errorTextGray{
+    color: $grayscale7;
+}
+
+.errorTextBlue{
+    color: $pointBlue;
+}
+
+.inputContainer {
+    width: 100%;
+    padding: 25px;
+    box-sizing: border-box;
+    > ul {
+        width: 100%;
+        > li {
+            width: 100%;
+            @extend .marginBottom25;
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+    }
+}
+
+.inputContainerPopup {
+    padding: 0 10px;
+}
+
+.checkRadioBoxCircleType1 {
+    @include checkRadioBoxCircle();
+}
+//input data
+
+//layout
+.head {
+    width: 100%;
+    @extend .marginBottom15;
+    > h1 {
+        @extend .font15;
+        @extend .marginBottom10;
+    }
+    > p {
+        @extend .font12;
+        color: $grayscale7;
+    }
+}
+.headType2 {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    > .left {
+        width: 60%;
+        > .title {
+            @extend .marginBottom10;
+            display: flex;
+            align-items: center;
+            > h1 {
+                @extend .font15;
+                @extend .marginRight10;
+            }
+        }
+        > p {
+            @extend .font12;
+            color: $grayscale7;
+        }
+    }
+    > .right {
+        width: 40%;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        > .button {
+            display: flex;
+            align-items: center;
+            > img {
+                @extend .marginRight10;
+            }
+            > p {
+                @extend .font15;
+            }
+        }
+    }
+}
+.headType3 {
+    width: 100%;
+    @extend .marginBottom35;
+    > h1 {
+        @extend .font25;
+        @extend .marginBottom10;
+    }
+    > p {
+        @extend .font12;
+        color: $grayscale7;
+    }
+}
+.headType4 {
+    width: 100%;
+    > h1 {
+        @extend .font20;
+        @extend .marginBottom10;
+    }
+    > p {
+        @extend .font12;
+        color: $grayscale7;
+    }
+}
+//layout
+
+//floating
+.floating {
+    width: 51px;
+    height: 51px;
+    background: $white;
+    border: 1px solid $grayscale4;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    right: 20px;
+    bottom: 60px;
+    border-radius: 100px;
+    box-shadow: 0px 5px 15px 10px rgba($black, 0.1);
+}
+//floating
+
+//masked container
+.maskedContainerOuter {
+    width: 100%;
+    padding: 0 20px;
+    box-sizing: border-box;
+    > .inside {
+        width: 100%;
+        height: 100%;
+        background: $grayscale2;
+        border-radius: 10px;
+        max-height: 480px;
+        padding: 20px 0;
+        box-sizing: border-box;
+        overflow-y: scroll;
+        border: 1px solid $grayscale2;
+         // 스크롤바 숨기기
+         -ms-overflow-style: none; /* IE and Edge */
+         scrollbar-width: none; /* Firefox */
+         &::-webkit-scrollbar {
+             display: none;
+         }
+         // 스크롤바 숨기기
+        > ul {
+            width: 100%;
+            padding: 0 20px;
+            box-sizing: border-box;
+            > li {
+                width: 100%;
+                margin-bottom: 10px;
+                &:last-child {
+                    margin-bottom: 0;
+                }
+            }
+        }
+    }
+    > .insidePopup{
+        background: rgba($black, 0.1);
+        border: none;
+    }
+}
+//masked container
+
+.fixedNav{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: $white;
+    z-index: 999;
+    display: none;
+}
+
+.show{
+    display: block;
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="25" height="16.414" viewBox="0 0 25 16.414">
+  <g id="back_button" transform="translate(-23.5 -18.293)">
+    <g id="back_icon" transform="translate(23 18)">
+      <g id="Group_14" data-name="Group 14" transform="translate(1 1)">
+        <path id="Path_13" data-name="Path 13" d="M8.448,16,1,8.5,8.448,1" transform="translate(-1 -1)" fill="none" stroke="#1b1c1f" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1"/>
+      </g>
+      <line id="Line_18" data-name="Line 18" x2="24" transform="translate(1 8.5)" fill="none" stroke="#1b1c1f" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1"/>
+    </g>
+  </g>
+</svg>

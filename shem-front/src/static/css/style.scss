@@ -1,0 +1,1365 @@
+@import "common";
+@import "reset";
+@import "flickity";
+
+@mixin homeSlideContent($background, $shadowColor, $shadowOpacity, $headTextColor, $borderColor, $borderLineColor) {
+    width: 100%;
+    height: 190px;
+    border-radius: 10px;
+    background: $background;
+    box-shadow: 0px 10px 25px 10px rgba($shadowColor, $shadowOpacity);
+    box-sizing: border-box;
+    border: 1px solid $borderLineColor;
+    > .inside {
+        > .head {
+            > h1 {
+                @extend .font15;
+                color: $headTextColor;
+                font-weight: 400;
+            }
+            > .border {
+                width: 10px;
+                height: 2px;
+                background: $borderColor;
+                border-radius: 2px;
+                @extend .marginTop5;
+            }
+        }
+        @content;
+    }
+}
+
+@mixin homeContentType() {
+    width: 100%;
+    border: 1px solid $grayscale4;
+    border-radius: 10px;
+    padding: 20px;
+    box-sizing: border-box;
+    background: $white;
+}
+
+@mixin homeContentTopLeft($width) {
+    width: $width;
+}
+
+@mixin homeContentTopRight($width) {
+    width: $width;
+    > ul {
+        > li {
+            display: flex;
+            justify-content: flex-end;
+            @extend .marginBottom15;
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+    }
+}
+
+//homeSlide
+.homeSlideContainer {
+    width: 100%;
+}
+.gallery {
+    .gallery-cell {
+        width: 100%;
+        margin-right: 5px;
+        counter-increment: gallery-cell;
+        padding: 25px 0 50px 0;
+        /* cell number */
+    }
+}
+.carousel {
+    background: #fafafa;
+    .carousel-cell {
+        width: 100%;
+        counter-increment: carousel-cell;
+        padding: 25px 0 50px 0;
+        margin: 0 auto;
+    }
+}
+
+// swiper
+.swiper {
+    width: 100%;
+}
+
+.swiper-slide {
+    /* Center slide text vertically */
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: -webkit-flex;
+    display: flex;
+    > .inside {
+        width: 100%;
+    }
+}
+.swiper-horizontal > .swiper-pagination-bullets,
+.swiper-pagination-bullets.swiper-pagination-horizontal,
+.swiper-pagination-custom,
+.swiper-pagination-fraction {
+    top: -10px !important;
+    bottom: auto !important;
+}
+
+.swiper-pagination-bullet-active {
+    background-color: #000!important;
+  }
+// swiper
+
+.homeSlideContent {
+    width: 100%;
+    padding: 0 20px;
+    box-sizing: border-box;
+    @extend .marginTop25;
+    > .container {
+        width: 100%;
+        height: 190px;
+        padding: 25px;
+        box-sizing: border-box;
+        position: relative;
+        > .inside {
+        }
+    }
+    > .type1 {
+        > .badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+        > .circleGraphContainer {
+            @extend .badge;
+            width: 150px;
+            height: 150px;
+        }
+        @include homeSlideContent($pointBlue, $pointBlue, 0.4, $white, $white, $pointBlue) {
+            > .data {
+                width: 100%;
+                > .top {
+                    width: 100%;
+                    display: flex;
+                    align-items: center;
+                    @extend .marginTop10;
+                    > h1 {
+                        @extend .number;
+                        font-weight: 700;
+                        color: $white;
+                        @extend .marginRight10;
+                    }
+                    > h2 {
+                        @extend .font15;
+                        color: $white;
+                        font-weight: 400;
+                        @extend .marginRight5;
+                    }
+                    > p {
+                        @extend .font15;
+                        color: rgba($white, 0.5);
+                    }
+                }
+                > .bottom {
+                    @extend .marginTop5;
+                    > p {
+                        @extend .font12;
+                        color: $white;
+                    }
+                }
+            }
+            > .dataType2 {
+                width: 100%;
+                @extend .marginTop30;
+                > ul {
+                    width: 100%;
+                    > li {
+                        width: 100%;
+                        display: flex;
+                        align-items: center;
+                        color: $white;
+                        &:last-child {
+                            margin-bottom: 0;
+                        }
+                        > h1 {
+                            @extend .number;
+                            @extend .font20;
+                        }
+                        > p {
+                            @extend .font12;
+                            @extend .marginRight15;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    > .goodCondition {
+        @include homeSlideContent($pointBlue, $pointBlue, 0.4, $white, $white, $pointBlue);
+    }
+    > .warningCondition {
+        @include homeSlideContent($pointYellowType2, $pointYellowType2, 0.4, $white, $white, $pointYellowType2);
+    }
+    > .badCondition {
+        @include homeSlideContent($pointRed, $pointRed, 0.4, $white, $white, $pointRed);
+    }
+    > .type2 {
+        @include homeSlideContent($grayscale2, $black, 0.1, $black, $black, $grayscale6) {
+            > .data {
+                width: 100%;
+                > ul {
+                    width: 100%;
+                    display: flex;
+                    justify-content: center;
+                    > li {
+                        > .inside {
+                            width: 100%;
+                            > .top {
+                                width: 100%;
+                                display: flex;
+                                align-items: center;
+                                > .left {
+                                    min-width: 45px;
+                                    @extend .marginRight10;
+                                }
+                                > .right {
+                                    width: 100%;
+                                    color: $black;
+                                    > .subTitle {
+                                        @extend .font12;
+                                    }
+                                    > .title {
+                                        display: flex;
+                                        align-items: center;
+                                        > h1 {
+                                            @extend .font20;
+                                            @extend .number;
+                                        }
+                                        > p {
+                                            @extend .font12;
+                                            font-weight: 500;
+                                            @extend .marginLeft5;
+                                        }
+                                    }
+                                }
+                            }
+                            > .detailText {
+                                width: 100%;
+                                @extend .marginTop10;
+                                > p {
+                                    @extend .font10;
+                                    color: $grayscale8;
+                                }
+                            }
+                        }
+                        &:nth-child(2) {
+                            width: auto;
+                            display: flex;
+                            align-items: center;
+                            margin: 0 25px;
+                            > .divider {
+                                width: 1px;
+                                height: 30px;
+                                background: $grayscale4;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    > .type3 {
+        > .badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 5px;
+        }
+        @include homeSlideContent($grayscale2, $black, 0.1, $black, $black, $grayscale6) {
+            > .data {
+                width: 100%;
+                > ul {
+                    width: 100%;
+                    display: flex;
+                    justify-content: center;
+                    > li {
+                        > .inside {
+                            width: 100%;
+                            > .ico {
+                                width: 100%;
+                                @extend .marginBottom5;
+                                text-align: center;
+                                > img {
+                                    margin: 0 auto;
+                                }
+                            }
+                            > .text {
+                                width: 100%;
+                                color: $black;
+                                > .title {
+                                    @extend .font12;
+                                    text-align: center;
+                                }
+                                > .number {
+                                    display: flex;
+                                    align-items: center;
+                                    > h1 {
+                                        @extend .font20;
+                                        @extend .number;
+                                    }
+                                    > p {
+                                        @extend .font12;
+                                        font-weight: 600;
+                                        @extend .marginTop5;
+                                        @extend .marginLeft5;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    > .dividerSection {
+                        width: auto;
+                        display: flex;
+                        align-items: center;
+                        margin: 0 25px;
+                        > .divider {
+                            width: 1px;
+                            height: 30px;
+                            background: $grayscale4;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    > .type4 {
+        @include homeSlideContent($pointYellow, $pointYellow, 0.4, $black, $black, $pointYellow) {
+            > .balanceContainer {
+                width: 100%;
+                color: $black;
+                > .ico {
+                    width: 100%;
+                    > img {
+                        margin: 0 auto;
+                    }
+                }
+                > h1 {
+                    @extend .number;
+                    @extend .font35;
+                    text-align: center;
+                }
+            }
+            > .moreIco {
+                position: absolute;
+                right: 0;
+                bottom: 0;
+                padding: 10px;
+            }
+        }
+    }
+    > .date {
+        width: 100%;
+        @extend .font10;
+        color: $grayscale7;
+        @extend .marginTop15;
+        text-align: right;
+    }
+}
+//homeSlide
+
+//homeContent
+.homeContentType1 {
+    @include homeContentType();
+    display: flex;
+    > .left {
+        @include homeContentTopLeft(50%);
+        > h1 {
+            @extend .font15;
+        }
+        > h2 {
+            @extend .font13;
+            font-weight: 400;
+            @extend .marginTop15;
+            @extend .marginBottom10;
+        }
+        > h3 {
+            @extend .font13;
+            font-weight: 400;
+            color: $grayscale8;
+            @extend .marginBottom10;
+        }
+        > p {
+            @extend .font10;
+            color: $grayscale7;
+        }
+        > .bigNumber {
+            @extend .font20;
+        }
+    }
+    > .right {
+        @include homeContentTopRight(50%);
+    }
+}
+.homeContentType2 {
+    @include homeContentType();
+    > .top {
+        display: flex;
+        > .left {
+            @include homeContentTopLeft(70%);
+            > h1 {
+                @extend .font10;
+                color: $grayscale7;
+                font-weight: 400;
+            }
+            > p {
+                @extend .font13;
+                font-weight: 400;
+                @extend .marginTop15;
+                color: $black;
+            }
+        }
+        > .right {
+            @include homeContentTopRight(30%);
+        }
+    }
+    > .data {
+        width: 100%;
+        > ul {
+            width: 100%;
+            display: flex;
+            @extend .marginBottom10;
+            &:last-child {
+                margin-bottom: 0;
+            }
+            > li {
+                width: 100%;
+                > p {
+                    @extend .font12;
+                    color: $grayscale7;
+                }
+            }
+            > .data {
+                text-align: right;
+                > p {
+                    color: $black;
+                }
+            }
+        }
+    }
+    > .bottom {
+        width: 100%;
+        > .button {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            @extend .paddingTop20;
+            @extend .marginTop20;
+            border-top: 1px solid $grayscale4;
+            > img {
+                @extend .marginRight15;
+            }
+            > p {
+                @extend .font13;
+            }
+        }
+        > .detailType1 {
+            width: 100%;
+            @extend .paddingTop20;
+            @extend .marginTop20;
+            border-top: 1px solid $grayscale4;
+            > .head {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                > img {
+                    @extend .marginRight10;
+                }
+                > h1 {
+                    @extend .font13;
+                    margin-bottom: 0;
+                }
+            }
+            > .headType2 {
+                width: 100%;
+                > .left {
+                    width: 100%;
+                    > img {
+                        @extend .marginBottom10;
+                    }
+                    > .subTitle {
+                        width: 100%;
+                        display: flex;
+                        // align-items: center;
+                        @extend .marginBottom10;
+                        > h1 {
+                            @extend .font13;
+                            color: $grayscale8;
+                            font-weight: 400;
+                            @extend .marginRight10;
+                        }
+                        > p {
+                            @extend .font10;
+                            color: $grayscale7;
+                        }
+                    }
+                    > h1 {
+                        @extend .font13;
+                        margin-bottom: 0;
+                    }
+                }
+                > .right {
+                    width: 100%;
+                }
+            }
+            > .content {
+                width: 100%;
+                @extend .marginTop10;
+                @extend .marginBottom20;
+                > p {
+                    @extend .font12;
+                }
+            }
+            > .button {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                > img {
+                    @extend .marginRight10;
+                }
+                > p {
+                    @extend .font13;
+                }
+            }
+        }
+        > .detailType2 {
+            width: 100%;
+            @extend .paddingTop20;
+            @extend .marginTop20;
+            border-top: 1px solid $grayscale4;
+            > .head {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                > .left {
+                    width: 70%;
+                    display: flex;
+                    align-items: center;
+                    > img {
+                        @extend .marginRight10;
+                    }
+                    > h1 {
+                        @extend .font13;
+                        margin-bottom: 0;
+                    }
+                }
+                > .right {
+                    width: 30%;
+                    display: flex;
+                    justify-content: flex-end;
+                    > h1 {
+                        @extend .font15;
+                        @extend .number;
+                    }
+                }
+            }
+            > .content {
+                width: 100%;
+                @extend .marginTop10;
+                @extend .marginBottom20;
+                > p {
+                    @extend .font12;
+                }
+                > .bar {
+                    width: 100%;
+                    height: 5px;
+                    border-radius: 5px;
+                    position: relative;
+                    background: $grayscale3;
+                    @extend .marginTop15;
+                    > .barActive {
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        height: 5px;
+                        border-radius: 5px;
+                    }
+                }
+            }
+        }
+    }
+}
+.homeContentType3 {
+    @include homeContentType();
+    > .top {
+        display: flex;
+        > .left {
+            @include homeContentTopLeft(80%);
+            > h1 {
+                @extend .font13;
+                color: $black;
+                font-weight: 400;
+                @extend .marginBottom15;
+            }
+            > h2 {
+                @extend .font13;
+                color: $grayscale7;
+                font-weight: 400;
+                @extend .marginBottom15;
+            }
+            > p {
+                @extend .font10;
+                color: $grayscale7;
+            }
+        }
+        > .right {
+            width: 20%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+    }
+}
+.detailReset {
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+}
+//homeContent
+
+//subContent
+.subContentType1 {
+    @include homeContentType();
+    > .top {
+        width: 100%;
+        @extend .marginBottom20;
+        &:last-child {
+            margin-bottom: 0;
+        }
+        > ul {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            @extend .marginBottom10;
+            &:last-child {
+                margin-bottom: 0;
+            }
+            > li {
+                width: 100%;
+                > .title {
+                    width: 100%;
+                    display: flex;
+                    align-items: center;
+                    > img {
+                        @extend .marginRight10;
+                    }
+                    > h1 {
+                        @extend .font15;
+                    }
+                    > h2 {
+                        @extend .font15;
+                        font-weight: 500;
+                    }
+                }
+                > .subTitle {
+                    width: 100%;
+                    > p {
+                        @extend .font12;
+                    }
+                }
+                > .badge {
+                    width: 100%;
+                }
+                > .foodList {
+                    width: 100%;
+                    > ul {
+                        display: flex;
+                        align-items: center;
+                        > li {
+                            > p {
+                                @extend .font12;
+                                color: $grayscale7;
+                            }
+                            @extend .marginRight10;
+                        }
+                    }
+                }
+                > .infoList {
+                    width: 100%;
+                    > ul {
+                        display: flex;
+                        align-items: center;
+                        > li {
+                            > p {
+                                @extend .font12;
+                                color: $grayscale8;
+                            }
+                            @extend .marginRight10;
+                        }
+                    }
+                }
+                > h1 {
+                    @extend .font15;
+                }
+                > h2 {
+                    font-weight: 400;
+                    @extend .font12;
+                }
+                > h3 {
+                    font-weight: 400;
+                    @extend .font12;
+                    color: $grayscale8;
+                }
+                > h4 {
+                    @extend .font15;
+                    font-weight: 500;
+                }
+                > p {
+                    @extend .font10;
+                    color: $grayscale7;
+                }
+                > .dot {
+                    width: 10px;
+                    height: 10px;
+                    border-radius: 5px;
+                }
+            }
+            > .thumbnail {
+                width: auto;
+                min-width: 65px;
+                height: 65px;
+                overflow: hidden;
+                border-radius: 60px;
+                background: $grayscale3;
+                > img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                }
+                @extend .marginRight15;
+            }
+            > .content {
+                width: 100%;
+            }
+            > .button {
+                width: auto;
+            }
+            > .data {
+                text-align: right;
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+                > .button {
+                    @extend .marginLeft10;
+                }
+                > ul {
+                    width: 100%;
+                    display: flex;
+                    justify-content: flex-end;
+                    align-items: center;
+                    > li {
+                        @extend .marginRight20;
+                        &:last-child {
+                            margin-right: 0;
+                        }
+                    }
+                }
+            }
+            > .status{
+                width: 100%;
+                height: 100%;
+                display: flex;
+                justify-content: flex-end;
+            }
+        }
+    }
+    > .bottom {
+        width: 100%;
+        > ul {
+            width: 100%;
+            display: flex;
+            @extend .marginBottom10;
+            &:last-child {
+                margin-bottom: 0;
+            }
+            > li {
+                width: 100%;
+                > p {
+                    @extend .font12;
+                    color: $grayscale7;
+                }
+            }
+            > .data {
+                text-align: right;
+                > p {
+                    color: $black;
+                }
+            }
+        }
+    }
+    > .detail {
+        width: 100%;
+        @extend .marginTop20;
+        @extend .paddingTop20;
+        border-top: 1px solid $grayscale4;
+        > p {
+            @extend .font13;
+        }
+    }
+}
+.subContentTypeDone {
+    background: $grayscale5;
+}
+.subContentTypeSelected {
+    border: 1px solid $pointBlue;
+}
+.subContentTypeAnswered {
+    border: 1px solid $pointBlue;
+}
+.subContentTypeWarning {
+    border: 1px solid $pointRed;
+}
+.subContentTypeNoBorder {
+    border: none;
+}
+//subContent
+
+//map
+.mapContainer {
+    width: 100%;
+    min-height: 100%;
+    background: $grayscale6;
+}
+.mapSubContainer {
+    height: 300px;
+    position: relative;
+}
+
+.mapDotContainer {
+    position: absolute;
+    top: 50%; //위치 바뀜
+    left: 50%; //위치 바뀜
+    transform: translate(-50%, -50%); //닷을 중앙으로
+    .dot {
+        width: 20px;
+        height: 20px;
+        border-radius: 30px;
+        border: 5px solid $white;
+        background: $pointBlue;
+        position: absolute;
+        top: 50%; //위치 바뀜
+        left: 50%; //위치 바뀜
+        transform: translate(-50%, -50%); //닷을 중앙으로
+        z-index: 3;
+    }
+    @keyframes opacityRadar1 {
+        from {
+            opacity: 0;
+            width: 25px;
+            height: 25px;
+        }
+
+        50% {
+            opacity: 0.5;
+            width: 100px;
+            height: 100px;
+        }
+
+        to {
+            opacity: 0;
+            width: 25px;
+            height: 25px;
+        }
+    }
+    @keyframes opacityRadar2 {
+        from {
+            opacity: 0;
+            width: 100px;
+            height: 100px;
+        }
+
+        50% {
+            opacity: 0.5;
+            width: 200px;
+            height: 200px;
+        }
+
+        to {
+            opacity: 0;
+            width: 100px;
+            height: 100px;
+        }
+    }
+    .radar1 {
+        width: 100px;
+        height: 100px;
+        border-radius: 100px;
+        background: $pointBlue;
+        opacity: 0.5;
+        position: absolute;
+        top: 50%; //위치 바뀜
+        left: 50%; //위치 바뀜
+        transform: translate(-50%, -50%); //닷을 중앙으로
+        z-index: 2;
+        animation-duration: 1.5s;
+        animation-name: opacityRadar1;
+        animation-iteration-count: infinite;
+    }
+    .radar2 {
+        width: 200px;
+        height: 200px;
+        border-radius: 100px;
+        background: $pointBlue;
+        opacity: 0.5;
+        position: absolute;
+        top: 50%; //위치 바뀜
+        left: 50%; //위치 바뀜
+        transform: translate(-50%, -50%); //닷을 중앙으로
+        z-index: 1;
+        animation-duration: 1.5s;
+        animation-delay: 0.2s;
+        animation-name: opacityRadar2;
+        animation-iteration-count: infinite;
+    }
+}
+
+.mapBottomContainer {
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    > .inside {
+        width: 100%;
+        padding: 0 25px;
+        box-sizing: border-box;
+        > .box {
+            width: 100%;
+            background: $white;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+            padding: 20px;
+            box-sizing: border-box;
+            > .handle {
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                > .bar {
+                    width: 30px;
+                    height: 6px;
+                    border-radius: 3px;
+                    background: $grayscale7;
+                    margin: 20px 0;
+                }
+            }
+            > .date {
+                width: 100%;
+                background: $white;
+                padding: 20px;
+                box-sizing: border-box;
+                > ul {
+                    width: 100%;
+                    display: flex;
+                    align-items: center;
+                    > li {
+                        &:nth-child(2) {
+                            width: 100%;
+                            text-align: center;
+                            @extend .font15;
+                        }
+                    }
+                }
+            }
+            // 마스킹 콘텐츠
+            > .maskedContainer {
+                width: 100%;
+                height: 350px;
+                box-sizing: border-box;
+                overflow-y: scroll;
+                // 스크롤바 숨기기
+                -ms-overflow-style: none; /* IE and Edge */
+                scrollbar-width: none; /* Firefox */
+                &::-webkit-scrollbar {
+                    display: none;
+                }
+                // 스크롤바 숨기기
+                > ul {
+                    width: 100%;
+                    > li {
+                        width: 100%;
+                        border-radius: 10px !important;
+                        border: 1px solid $grayscale3 !important;
+                        box-sizing: border-box;
+                        padding: 20px;
+                        background: $white;
+                        @extend .marginBottom10;
+                        > h1 {
+                            @extend .font13;
+                            color: $black;
+                            font-weight: 400;
+                            @extend .marginBottom15;
+                        }
+                        > h2 {
+                            @extend .font13;
+                            color: $grayscale7;
+                            font-weight: 400;
+                            @extend .marginBottom15;
+                        }
+                        > h3 {
+                            @extend .font13;
+                            color: $black;
+                            font-weight: 400;
+                        }
+                        > p {
+                            @extend .font10;
+                            color: $grayscale7;
+                        }
+                        &:last-child {
+                            margin-bottom: 0;
+                        }
+                    }
+                }
+            }
+            // 마스킹 콘텐츠
+        }
+        > .myLocation {
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            @extend .marginBottom25;
+        }
+    }
+}
+//map
+
+//registerLocation
+.registerLocation {
+    width: 100%;
+    > ul {
+        width: 100%;
+        padding: 0 25px;
+        box-sizing: border-box;
+        > li {
+            width: 100%;
+            @extend .marginBottom25;
+            &:last-child {
+                margin-bottom: 0;
+            }
+            > .content {
+                width: 100%;
+                padding: 20px;
+                box-sizing: border-box;
+                border-radius: 10px;
+                background: $grayscale5;
+                > ul {
+                    width: 100%;
+                    > li {
+                        width: 100%;
+                        @extend .marginBottom10;
+                        &:last-child {
+                            @extend .marginBottom20;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+//registerLocation
+
+//question
+.questionContainer {
+    width: 100%;
+    > .bar {
+        width: 100%;
+        height: 5px;
+        position: relative;
+        background: $grayscale5;
+        > .barActive {
+            width: 50%;
+            height: 5px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: $pointBlue;
+        }
+    }
+    > .questionBox {
+        width: 100%;
+        padding: 0 25px;
+        box-sizing: border-box;
+        > .inside {
+            width: 100%;
+            background: $grayscale2;
+            border-radius: 10px;
+            padding: 20px;
+            box-sizing: border-box;
+            margin: 0 auto;
+            > h1 {
+                color: $pointBlue;
+                @extend .font15;
+            }
+            > h2 {
+                color: $black;
+                @extend .font15;
+                @extend .marginTop10;
+                @extend .marginBottom25;
+            }
+            > ul {
+                width: 100%;
+                > li {
+                    width: 100%;
+                    @extend .marginBottom20;
+                    &:last-child {
+                        margin-bottom: 0;
+                    }
+                }
+            }
+        }
+    }
+}
+//question
+
+//graph
+.graphContainer {
+    width: 100%;
+    height: 100%;
+    padding: 0 25px;
+    box-sizing: border-box;
+    > .inside {
+        width: 100%;
+        height: 160px;
+        overflow: hidden;
+        background: $grayscale4;
+        border-radius: 10px;
+    }
+}
+//graph
+
+//bottomFixed
+.bottomFixedContainer {
+    width: 100%;
+    background: $white;
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    border-top: 1px solid $grayscale2;
+    > .inside {
+        width: 100%;
+        padding: 35px 25px;
+        box-sizing: border-box;
+    }
+}
+
+.bgTransparent {
+    background: transparent;
+    border-top: none;
+}
+//bottomFixed
+
+//search
+.searchBoxContainer {
+    width: 100%;
+    background: $grayscale3;
+    > .inside {
+        display: flex;
+        align-items: center;
+        padding: 0 20px;
+        box-sizing: border-box;
+    }
+}
+//search
+
+//alarmList
+.alarmListContainer {
+    width: 100%;
+    > ul {
+        width: 100%;
+        @extend .marginBottom35;
+        &:last-child {
+            margin-bottom: 0;
+        }
+        > li {
+            width: 100%;
+            padding: 20px;
+            border-bottom: 1px solid $grayscale4;
+            display: flex;
+            align-items: center;
+            box-sizing: border-box;
+            &:first-child {
+                border-top: 1px solid $grayscale4;
+            }
+            > .left {
+                width: 100%;
+                > h1 {
+                    @extend .font13;
+                    color: $black;
+                    font-weight: 500;
+                }
+            }
+            > .right {
+                width: 100%;
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+                > p {
+                    @extend .font13;
+                    @extend .marginLeft10;
+                }
+            }
+        }
+    }
+}
+//alarmList
+
+//intro
+.introImgContainer {
+    width: 100%;
+    > ul {
+        width: 100%;
+        padding: 0 20px;
+        box-sizing: border-box;
+        > li {
+            width: 100%;
+            > .img {
+                width: 100%;
+                text-align: center;
+                > img {
+                    max-width: 230px;
+                    margin: 0 auto;
+                }
+            }
+            > .text {
+                width: 100%;
+                @extend .marginTop40;
+                text-align: center;
+                > h1 {
+                    @extend .font25;
+                }
+                > p {
+                    @extend .font15;
+                    color: $grayscale8;
+                    @extend .marginTop20;
+                }
+            }
+        }
+    }
+}
+//intro
+
+//agreement
+.agreementContainer {
+    width: 100%;
+    padding: 0 20px 60px 20px;
+    box-sizing: border-box;
+    > p {
+        @extend .font15;
+    }
+    > h1 {
+        @extend .font15;
+    }
+    > .smallText {
+        @extend .font12;
+    }
+    > .divider {
+        width: 100%;
+        height: 1px;
+        background: $grayscale4;
+        margin: 25px 0;
+    }
+}
+//agreement
+
+// popupMenu
+.popupMenu {
+    width: 100%;
+    position: fixed;
+    height: 100%;
+    background: $pointBlue;
+    top: 0;
+    left: 0;
+    > .inside {
+        width: 100%;
+    }
+}
+// popupMenu
+
+//pagination
+.pagination {
+    width: 100%;
+    > ul {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        > li {
+            width: 20px;
+            height: 5px;
+            border-radius: 5px;
+            border: 1px solid $grayscale6;
+            box-sizing: border-box;
+            @extend .marginRight10;
+            &:last-child {
+                margin-right: 0;
+            }
+        }
+        > .active {
+            background: $black;
+            border: 1px solid $black;
+        }
+    }
+}
+//pagination
+
+//circle graph
+.flex-wrapper {
+    display: flex;
+    flex-flow: row nowrap;
+    .single-chart {
+        width: 100%;
+        justify-content: space-around;
+        .circular-chart {
+            display: block;
+            margin: 10px auto;
+            max-width: 100%;
+            max-height: 130px;
+            .circle-bg {
+                fill: none;
+                stroke: rgba($white, 0.4);
+                stroke-width: 3;
+            }
+
+            .circle {
+                fill: none;
+                stroke-width: 3;
+                stroke-linecap: round;
+                animation: progress 1s ease-out forwards;
+            }
+        }
+        .blue {
+            .circle {
+                stroke: rgba($white, 0.8);
+            }
+        }
+    }
+}
+
+.percentage {
+    color: $white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin-top: 0;
+    text-align: center;
+    > h1 {
+        @extend .font25;
+        @extend .number;
+    }
+    > p {
+        @extend .font15;
+    }
+    text-anchor: middle;
+}
+
+@keyframes progress {
+    0% {
+        stroke-dasharray: 0 100;
+    }
+}
+//circle graph

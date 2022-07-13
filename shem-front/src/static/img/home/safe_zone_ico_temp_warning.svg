@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" viewBox="0 0 45 45">
+  <g id="safe_zone_ico_temp_warning" transform="translate(-285 -433)">
+    <circle id="box" cx="22.5" cy="22.5" r="22.5" transform="translate(285 433)" fill="#efbd44"/>
+    <g id="Group_581" data-name="Group 581" transform="translate(302.25 446.25)">
+      <line id="Line_221" data-name="Line 221" y2="6" transform="translate(5.25 4.333)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+      <g id="Group_578" data-name="Group 578" transform="translate(0.75 0.75)">
+        <g id="Group_580" data-name="Group 580">
+          <ellipse id="Ellipse_21" data-name="Ellipse 21" cx="1.906" cy="2" rx="1.906" ry="2" transform="translate(2.594 10.214)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+          <path id="Path_8157" data-name="Path 8157" d="M2.55,9.272V3.583A2.769,2.769,0,0,1,5.25.75a2.769,2.769,0,0,1,2.7,2.833V9.272a4.778,4.778,0,0,1,1.8,3.756,4.615,4.615,0,0,1-4.5,4.722,4.615,4.615,0,0,1-4.5-4.722A4.778,4.778,0,0,1,2.55,9.272Z" transform="translate(-0.75 -0.75)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

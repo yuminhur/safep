@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="230" height="230" viewBox="0 0 230 230">
+  <defs>
+    <clipPath id="clip-path">
+      <circle id="bg" cx="115" cy="115" r="115" transform="translate(69 461)" fill="#e4e9ef"/>
+    </clipPath>
+  </defs>
+  <g id="intro_img3" transform="translate(-69 -461)">
+    <circle id="bg-2" data-name="bg" cx="115" cy="115" r="115" transform="translate(69 461)" fill="#e4e9ef"/>
+    <g id="masked_content" clip-path="url(#clip-path)">
+      <g id="Boy" transform="translate(159 622.704)">
+        <g id="Group">
+          <path id="Path" d="M24.147,0h.3l.308.007h0c18.91-.14,21.32,18.388,21.593,24.691l.016.434h0l.01.389h0l0,.341h0v.416h0l0,.294h0l-.006.2h0c0,22.9-11.105,26.682-14.881,27.305l-.26.04h0l-.233.03h0l-.2.022h0l-.249.02h0l-.176.009h0l-.117,0h0c-11.926.664-17.335-6.439-19.622-11.278l-.162-.35-.077-.172-.146-.336h0l-.135-.326h0l-.125-.315-.059-.153-.111-.3h0l-.1-.283h0l-.092-.269h0l-.083-.254h0l.226.141C1.1,34.966-.108,30.682.007,28.486L.021,28.3h0l.019-.177h0l.024-.166h0L.093,27.8q.008-.037.015-.073l.033-.138h0l.034-.126h0l.035-.114h0l.035-.1h0l.05-.13h0l.058-.13h0l.055-.105h0c1.086-2.035,2.44-2.137,3.564-1.683C2.966,3.619,17.546.489,22.857.063L23.2.039l.159-.01.3-.014h0l.264-.009h0l.231,0Z" transform="translate(0 3.889)" fill="#f8d0be"/>
+          <path id="Path-2" data-name="Path" d="M0,.1s1.859-1.22,4.832,5.068" transform="translate(2.804 32.18)" fill="none" stroke="#000001" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5"/>
+          <g id="Eyes" transform="translate(19.191 26.971)">
+            <g id="Eyes-2" data-name="Eyes">
+              <path id="Path-3" data-name="Path" d="M0,.492,6.658.29" transform="translate(0 -0.29)" fill="none" stroke="#000001" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5"/>
+              <path id="Path-4" data-name="Path" d="M0,.5H5.586" transform="translate(17.657 -0.303)" fill="none" stroke="#000001" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5"/>
+              <ellipse id="Dark" cx="1.283" cy="2.325" rx="1.283" ry="2.325" transform="translate(1.888 3.66)" fill="#102030"/>
+              <ellipse id="Dark-2" data-name="Dark" cx="1.283" cy="2.325" rx="1.283" ry="2.325" transform="translate(19.171 3.723)" fill="#102030"/>
+            </g>
+          </g>
+          <g id="Hairstyle" transform="translate(0.748)">
+            <g id="Hairstyle-2" data-name="Hairstyle">
+              <path id="Path-5" data-name="Path" d="M25.156.007C38.415-.206,42.593,4.631,43.87,7.16l.1.2h0l.085.189h0l.074.177h0l.063.164h0l.054.151h0l.045.136h0l.052.175h0l.035.138h0l.033.162h0a10.187,10.187,0,0,1,.248,1.829l.007.246.129.093h0l.125.1h0l.222.177h0l.2.17h0l.149.131h0l.159.144h0l.168.158.087.084.179.178h0l.185.191h0l.19.2h0l.193.217c2.264,2.607,4.934,7.806-1.027,14.489l-4.4-9.323a14.774,14.774,0,0,1-1.687,1.229l-.285.175-.142.085-.283.163h0l-.28.155h0l-.277.147h0l-.273.139h0l-.268.132h0l-.263.124h0l-.256.117h0l-.249.109h0l-.241.1h0l-.344.139h0l-.217.084h0l-.206.077h0l-.376.134h0l-.247.083h0l-.393.124h0l-.3.086,1.648-4.53C31.669,22.3,26.688,23.173,23.53,23l-.27-.017h0L23,22.964h0l-.251-.026h0l-.24-.03h0l-.23-.033h0l-.219-.035h0l-.208-.037h0l-.2-.039h0l-.185-.04h0l-.173-.04h0l-.236-.06h0l-.207-.057h0l-.278-.085h0l-.193-.066h0l-.1-.039,4.193-6.105c-2.661,3.862-7.2,5.895-11.789,7l-.51.12q-.255.058-.509.112l-.509.105-.254.05-.506.1-.5.089-.5.083h0l-.145.452h0l-.146.469h0l-.146.487h0l-.147.5h0l-.147.523h0l-.147.541h0l-.148.56-.074.287-.147.588-.074.3-.147.617h0l-.146.637-.073.326-.146.667h0l-.145.688q-.036.174-.072.352l-.143.719h0l-.142.74h0l-.072-.163h0L6.88,33h0l-.108-.216h0l-.085-.164h0l-.1-.178h0l-.107-.19h0l-.117-.2-.062-.1-.132-.212h0L6.03,31.52a6.392,6.392,0,0,0-2.958-2.6l-.136-.043-.094-.4a33.067,33.067,0,0,1-.7-4.481,3,3,0,0,1-.4-.294A3.631,3.631,0,0,1,.952,22.7C-.292,20.467-.126,17.566.376,14.979l.082-.406h0l.087-.4.045-.2.092-.389h0l.094-.381.048-.187a14.977,14.977,0,0,1,4.16-7.148C8.921,2.121,14.028.784,19.24.29l.539-.048.27-.022.54-.04h0l.54-.035L21.4.13,21.939.1l.27-.012.539-.022h0l.538-.018h0l.537-.015h0l.8-.018h0l.532-.009Z" transform="translate(0 0)" fill="#102030"/>
+              <path id="Shape" d="M4.915,22.657h0L4.845,22.5l-.1-.214-.1-.209-.083-.159-.143-.264-.108-.19-.118-.2-.128-.207-.138-.213-.072-.108L3.7,20.518A5.932,5.932,0,0,0,.93,18.189l-.136-.043-.094-.4a33.186,33.186,0,0,1-.7-4.48,4.278,4.278,0,0,0,2.294.549,11.156,11.156,0,0,0,1.338-.091l.36-.046.019,0,.16-.022.538-.08.533-.08.35-.051.173-.023c.509-.066,1.009-.138,1.485-.214l-.145.452-.146.469-.147.487-.147.5-.147.523-.148.541-.147.559-.074.287L6,17.611l-.03.123-.043.178-.147.617-.147.637-.034.15-.039.176-.145.667-.073.341-.144.7-.143.719-.142.738Zm38.567-6.326h0l-4.4-9.322A8.8,8.8,0,0,0,42.522,0l.128.092.125.1L43,.364l.2.17.149.131.16.144.168.158.087.084.179.178.185.192.189.2.193.217a11.527,11.527,0,0,1,1.633,2.424,9.094,9.094,0,0,1,.938,3.292c.24,2.876-.97,5.827-3.6,8.772Z" transform="translate(2.142 10.729)" fill="ivory" opacity="0.2" style="mix-blend-mode: screen;isolation: isolate"/>
+            </g>
+          </g>
+          <path id="Change_Color" data-name="Change Color" d="M0,0Q.117.128.238.254L.483.507q.435.439.914.863l.277.24.285.236C5.083,4.383,9.524,6.255,15.787,5.97l.29-.015.176,0,.156-.009.129-.01.229-.023.27-.034.2-.03.218-.037.233-.044.248-.052.129-.029.268-.065c.275-.07.569-.153.879-.255V16.607A9.607,9.607,0,1,1,0,16.607Z" transform="translate(14.063 51.916)" fill="#f8d0be"/>
+          <path id="Path-6" data-name="Path" d="M0,0,.277.24.562.476A19.247,19.247,0,0,0,12.93,4.629" transform="translate(15.507 53.28)" fill="none" stroke="#000001" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5"/>
+          <g id="Mouth" transform="translate(26.923 29.734)">
+            <g id="Mouth-2" data-name="Mouth" transform="translate(0 0)">
+              <path id="Change_Color-2" data-name="Change Color" d="M.228,1.06S-1.4,9.233,4.038,9.089c0,0,2.589-.363.456-2.531A10.777,10.777,0,0,1,2.721,1.276,1.129,1.129,0,0,0,1.5.01,1.081,1.081,0,0,0,.228,1.06Z" transform="translate(3.105 0)" fill="#eaa88a"/>
+              <path id="Path-7" data-name="Path" d="M0,.668S5.918,5.029,10.568,0" transform="translate(0 10.899)" fill="none" stroke="#000001" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g id="_03_Window_18" data-name="#03 Window/#18" transform="translate(110.545 536.103)">
+        <g id="Window">
+          <path id="White" d="M0,5.121V44.488a5.117,5.117,0,0,0,5.116,5.118H61.181l9.057,9.061a4.549,4.549,0,0,0,6.434,0l9.062-9.061h56.057a5.117,5.117,0,0,0,5.116-5.118V5.121A5.12,5.12,0,0,0,141.792,0H5.116A5.12,5.12,0,0,0,0,5.121Z" transform="translate(0)" fill="#fff"/>
+          <path id="Change_Color-3" data-name="Change Color" d="M33.726,0,1.906.489A1.737,1.737,0,0,0,.2,2.1L0,22.152a1.737,1.737,0,0,0,1.754,1.865l32.022-.406A1.739,1.739,0,0,0,35.5,21.874V1.74A1.737,1.737,0,0,0,33.726,0Z" transform="translate(14.427 12.845)" fill="#ffdb60"/>
+          <path id="Border" d="M0,5.121V44.488a5.117,5.117,0,0,0,5.116,5.118H61.181l9.057,9.061a4.549,4.549,0,0,0,6.434,0l9.062-9.061h56.057a5.117,5.117,0,0,0,5.116-5.118V5.121A5.12,5.12,0,0,0,141.792,0H5.116A5.12,5.12,0,0,0,0,5.121Z" transform="translate(0)" fill="none" stroke="#000001" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5"/>
+          <path id="Border-2" data-name="Border" d="M0,.427H38.677" transform="translate(92.382 13.088)" fill="none" stroke="#000001" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5"/>
+          <path id="Border-3" data-name="Border" d="M0,.427H20.913" transform="translate(62.915 13.088)" fill="none" stroke="#000001" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5"/>
+          <path id="Border-4" data-name="Border" d="M0,.427H12.036" transform="translate(119.022 20.479)" fill="none" stroke="#000001" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5"/>
+          <path id="Border-5" data-name="Border" d="M0,.427H47.975" transform="translate(62.915 20.479)" fill="none" stroke="#000001" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5"/>
+          <path id="Border-6" data-name="Border" d="M0,.427H68.144" transform="translate(62.915 27.87)" fill="none" stroke="#000001" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5"/>
+          <path id="Border-7" data-name="Border" d="M0,.427H27.179" transform="translate(103.879 35.262)" fill="none" stroke="#000001" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5"/>
+          <path id="Border-8" data-name="Border" d="M0,.427H32.551" transform="translate(62.915 35.262)" fill="none" stroke="#000001" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5"/>
+          <path id="Border-9" data-name="Border" d="M0,1.847,14.361,13.2a3.682,3.682,0,0,0,4.76.14L35.009,0" transform="translate(14.75 15.352)" fill="none" stroke="#000001" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5"/>
+          <ellipse id="Change_Color-4" data-name="Change Color" cx="4.698" cy="4.699" rx="4.698" ry="4.699" transform="translate(44.66 8.95)" fill="#f8574d"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

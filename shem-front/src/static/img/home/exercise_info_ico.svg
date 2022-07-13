@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30">
+  <g id="exercise_info_ico" transform="translate(-285 -433)">
+    <g id="box" transform="translate(285 433)" fill="none" stroke="#a1a7ac" stroke-width="1">
+      <circle cx="15" cy="15" r="15" stroke="none"/>
+      <circle cx="15" cy="15" r="14.5" fill="none"/>
+    </g>
+    <g id="Group_111" data-name="Group 111" transform="translate(293.25 441.25)">
+      <g id="Group_112" data-name="Group 112" transform="translate(0.75 0.75)">
+        <path id="Path_8059" data-name="Path 8059" d="M2.75,7.75v3.333c0,2.209,1.493,4,3.333,4s3.333-1.791,3.333-4a2.22,2.22,0,0,0-2-2.388,2.22,2.22,0,0,0-2,2.388c0,2.209,1.493,4,3.333,4s3.333-1.791,3.333-4V7.75" transform="translate(-1.417 -3.083)" fill="none" stroke="#a1a7ac" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <path id="Path_8060" data-name="Path 8060" d="M15.272,5.417V1.33a.58.58,0,0,1,.58-.58h.753a.667.667,0,0,1,.667.667v4" transform="translate(-5.591 -0.75)" fill="none" stroke="#a1a7ac" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <line id="Line_75" data-name="Line 75" x1="2.667" transform="translate(9.333 4.667)" fill="none" stroke="#a1a7ac" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <path id="Path_8061" data-name="Path 8061" d="M1.272,5.417V1.33a.58.58,0,0,1,.58-.58h.753a.667.667,0,0,1,.667.667v4" transform="translate(-0.924 -0.75)" fill="none" stroke="#a1a7ac" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <line id="Line_76" data-name="Line 76" x1="2.667" transform="translate(0 4.667)" fill="none" stroke="#a1a7ac" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+      </g>
+    </g>
+  </g>
+</svg>

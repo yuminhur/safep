@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30">
+  <g id="nutrition_info_ico" transform="translate(-285 -433)">
+    <g id="box" transform="translate(285 433)" fill="none" stroke="#a1a7ac" stroke-width="1">
+      <circle cx="15" cy="15" r="15" stroke="none"/>
+      <circle cx="15" cy="15" r="14.5" fill="none"/>
+    </g>
+    <g id="Group_105" data-name="Group 105" transform="translate(293.25 441.25)">
+      <g id="Group_106" data-name="Group 106" transform="translate(0.75 0.75)">
+        <path id="Path_8054" data-name="Path 8054" d="M.75,9.938h.333a1.019,1.019,0,0,0,.708-.281,1.033,1.033,0,0,1,1.417,0,1.032,1.032,0,0,0,1.416,0,1.032,1.032,0,0,1,1.416,0,1.032,1.032,0,0,0,1.416,0,1.032,1.032,0,0,1,1.416,0,1.032,1.032,0,0,0,1.416,0,1.032,1.032,0,0,1,1.416,0,1.022,1.022,0,0,0,.709.281h.333" transform="translate(-0.75 -2.906)" fill="none" stroke="#a1a7ac" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <path id="Path_8055" data-name="Path 8055" d="M6.785,5.25h-4.8a1.074,1.074,0,0,1-.761-.315A1.5,1.5,0,0,1,1.346,2.7l.108-.086a8.506,8.506,0,0,1,10.634,0L12.2,2.7a1.5,1.5,0,0,1,.123,2.232,1.076,1.076,0,0,1-.761.315h-4.8" transform="translate(-0.758 -0.75)" fill="none" stroke="#a1a7ac" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <path id="Path_8056" data-name="Path 8056" d="M.75,13.5h0a.75.75,0,0,1,.75-.75H12a.75.75,0,0,1,.75.75,3.175,3.175,0,0,1-.335,1.421,1.5,1.5,0,0,1-1.341.83H2.426a1.5,1.5,0,0,1-1.341-.829h0A3.175,3.175,0,0,1,.75,13.5Z" transform="translate(-0.75 -3.75)" fill="none" stroke="#a1a7ac" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+      </g>
+    </g>
+  </g>
+</svg>

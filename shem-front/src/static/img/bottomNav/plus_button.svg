@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 35 35">
+  <g id="plus_button" transform="translate(-324 -643)">
+    <circle id="bg" cx="17.5" cy="17.5" r="17.5" transform="translate(324 643)" fill="#1b1c1f"/>
+    <g id="plus_ico" transform="translate(333.25 652.25)">
+      <g id="Group_51" data-name="Group 51" transform="translate(0.75 0.75)">
+        <line id="Line_39" data-name="Line 39" y2="15" transform="translate(7.5)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <line id="Line_40" data-name="Line 40" x1="15" transform="translate(0 7.5)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+      </g>
+    </g>
+  </g>
+</svg>

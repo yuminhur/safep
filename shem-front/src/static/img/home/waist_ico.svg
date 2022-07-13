@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 35 35">
+  <g id="weight_ico" transform="translate(-285 -433)">
+    <circle id="box" cx="17.5" cy="17.5" r="17.5" transform="translate(285 433)" fill="#dfe4e8"/>
+    <g id="Group_96" data-name="Group 96" transform="translate(294.25 442.25)">
+      <g id="Group_97" data-name="Group 97" transform="translate(0.75 0.75)">
+        <path id="Path_8044" data-name="Path 8044" d="M11.583,16.861h0a2.845,2.845,0,0,0-.833,2.011v.905" transform="translate(-3.25 -4.778)" fill="none" stroke="#a1a7ac" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        <path id="Path_8045" data-name="Path 8045" d="M9.639,16.861h0a2.845,2.845,0,0,1,.833,2.011v.905" transform="translate(-2.972 -4.778)" fill="none" stroke="#a1a7ac" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        <path id="Path_8046" data-name="Path 8046" d="M13.375,10.861a10.713,10.713,0,0,1-7.875,0" transform="translate(-1.938 -3.278)" fill="none" stroke="#a1a7ac" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        <line id="Line_67" data-name="Line 67" transform="translate(7.5 5.833)" fill="none" stroke="#a1a7ac" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        <line id="Line_68" data-name="Line 68" x2="2.25" transform="translate(12.75 4.875)" fill="none" stroke="#a1a7ac" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        <path id="Path_8047" data-name="Path 8047" d="M18.875,8,17.75,6.875,18.875,5.75" transform="translate(-5 -2)" fill="none" stroke="#a1a7ac" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        <line id="Line_69" data-name="Line 69" x1="2.25" transform="translate(0 4.875)" fill="none" stroke="#a1a7ac" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        <path id="Path_8048" data-name="Path 8048" d="M2.25,5.75,3.375,6.875,2.25,8" transform="translate(-1.125 -2)" fill="none" stroke="#a1a7ac" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        <path id="Path_8049" data-name="Path 8049" d="M15.989.75l-.452,1.243a8.262,8.262,0,0,0,.375,6.519,8.263,8.263,0,0,1,.161,7.051l-.083.187" transform="translate(-4.322 -0.75)" fill="none" stroke="#a1a7ac" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        <path id="Path_8050" data-name="Path 8050" d="M4.929.75l.452,1.243a8.262,8.262,0,0,1-.375,6.519,8.263,8.263,0,0,0-.161,7.051l.083.187" transform="translate(-1.596 -0.75)" fill="none" stroke="#a1a7ac" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        <line id="Line_70" data-name="Line 70" x2="6.734" transform="translate(4.133 2.5)" fill="none" stroke="#a1a7ac" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+      </g>
+    </g>
+  </g>
+</svg>

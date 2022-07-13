@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="19" height="18.205" viewBox="0 0 19 18.205">
+  <g id="food_ico" transform="translate(-0.25 -0.045)">
+    <g id="Group_516" data-name="Group 516" transform="translate(0.75 0.75)">
+      <line id="Line_192" data-name="Line 192" x1="5" y2="5.829" transform="translate(8)" fill="none" stroke="#323232" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+      <line id="Line_193" data-name="Line 193" x1="5" y2="3.886" transform="translate(12 1.943)" fill="none" stroke="#323232" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+      <path id="Path_8119" data-name="Path 8119" d="M17.55,15.69h0a6.06,6.06,0,0,1-4.8,2.331h-6a6.06,6.06,0,0,1-4.8-2.331,5.721,5.721,0,0,1-1.2-3.5,1.972,1.972,0,0,1,2-1.943h14a1.972,1.972,0,0,1,2,1.943A5.721,5.721,0,0,1,17.55,15.69Z" transform="translate(-0.75 -1.021)" fill="none" stroke="#323232" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+    </g>
+  </g>
+</svg>
