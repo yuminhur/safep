@@ -1,0 +1,260 @@
+<script>
+
+import * as types from '@/store/mutation-types'
+import { WebUtil } from '@/utils/webUtil.js'
+import { DateUtil } from '@/utils/dateUtil.js'
+import { AjaxUtil } from '@/utils/ajaxUtil.js'
+
+// mixin 객체 생성
+const baseMixins = {
+    data () {
+        return {
+            paging: {
+                paging        : 'Y',
+                pageCount     : 10,
+                currentPageNo : 0
+            },
+        }
+    },
+    methods: {
+        getCmonCdList: function(cdGrp, arrayObject, callback) {
+	
+            let $this = this;
+
+            const params = {
+                'cdGrp' : cdGrp
+            }
+	
+	        $this.doPost({
+                url: "/cmon/code/searchCmonCdList.ab",
+                param: params,
+                success: function(response) {
+			        var dataList = response.rtnData.result;
+
+			        if (Array.isArray(arrayObject)) {
+				        const dataCnt = dataList.length;
+				        let m = 0;
+
+				        for (m = 0; m < dataCnt; m++) {
+					        arrayObject.push({
+						        cdVal   : dataList[m].cdVal, 
+						        cdNm    : dataList[m].cdNm,
+						        sortOrd : dataList[m].sortOrd
+					        });
+				        }
+			        }
+
+			        if (typeof callback === "function") {
+				        callback(dataList);
+			        }
+		        },
+                error: function (response) {
+                    this.alert(response);
+                }
+            });
+        },
+        doPost: function(opt) {
+            // let $this = this;
+
+            // $this.$store.commit(types.SHOW_LOADING, true);
+
+            // setTimeout(function() {
+            //     console.log('timer');
+            //     $this.$store.commit(types.SHOW_LOADING, false);
+
+            // }, 1000);
+            AjaxUtil.post(opt);
+        },
+        doGet: function(opt) {
+            AjaxUtil.get(opt);
+        },
+        alert: function(opt) {
+            let title   = '알림';
+            let content = '';
+
+            if ( WebUtil.isNotNull(opt) ) {
+
+                if ( typeof opt === 'object' ) {
+                    if ( WebUtil.isNotNull(opt.title) ) {
+                        title = opt.title;
+                    }
+
+                    if ( WebUtil.isNotNull(opt.content) ) {
+                        content = opt.content;
+                    }
+                }
+                else
+                {
+                    content = opt;
+                }
+            }
+
+            if ( WebUtil.isNotNull(content) ) {
+                this.$store.commit(types.ALERT_TITLE  , title);
+                this.$store.commit(types.ALERT_CONTENT, content);
+                this.$store.commit(types.ALERT_DIALOG , true);
+            } else {
+                console.log('내용을 넣어주세요.');
+            }
+        },
+        confirm: function(opt) {
+
+            let $this = this;
+            
+            let title       = '확인창';
+            let content     = '';
+            let yesText     = '확인';
+            let noText      = '취소';
+            let yesVisible  = true;
+            let noVisible   = true;
+            let yesCallback = null;
+            let noCallback  = null;
+
+            if ( WebUtil.isNotNull(opt) ) {
+
+                if ( typeof opt === 'object' ) {
+                    if ( WebUtil.isNotNull(opt.title) ) {
+                        title = opt.title;
+                    }
+
+                    if ( WebUtil.isNotNull(opt.content) ) {
+                        content = opt.content;
+                    }
+                }
+                else
+                {
+                    content = opt;
+                }
+
+                if ( opt.btn )
+                {
+                    if ( WebUtil.isNotNull(opt.btn.yes) ) {
+                        yesText = WebUtil.nvl(opt.btn.yes, yesText);
+                    }
+                    if ( WebUtil.isNotNull(opt.btn.no) ) {
+                        noText = WebUtil.nvl(opt.btn.no, noText);
+                    }
+                }
+
+                if ( opt.visible )
+                {
+                    if ( WebUtil.isNotNull(opt.visible.yes) ) {
+                        yesVisible = WebUtil.nvl(opt.visible.yes, yesVisible);
+                    }
+                    if ( WebUtil.isNotNull(opt.visible.no) ) {
+                        noVisible = WebUtil.nvl(opt.visible.no, noVisible);
+                    }
+                }
+
+                if ( opt.callback )
+                {
+                    if ( WebUtil.isNotNull(opt.callback.yes) ) {
+                        yesCallback = opt.callback.yes;
+                    }
+
+                    if ( WebUtil.isNotNull(opt.callback.no) ) {
+                        noCallback = opt.callback.no;
+                    }
+                }
+            }
+
+            // let res;
+            if ( WebUtil.isNotNull(content) ) {
+                $this.$store.commit(types.CONFIRM_TITLE        , title);
+                $this.$store.commit(types.CONFIRM_CONTENT      , content);
+                $this.$store.commit(types.CONFIRM_YES_TEXT     , yesText);
+                $this.$store.commit(types.CONFIRM_NO_TEXT      , noText);
+                $this.$store.commit(types.CONFIRM_YES_VISIBLE  , yesVisible);
+                $this.$store.commit(types.CONFIRM_NO_VISIBLE   , noVisible);
+                $this.$store.commit(types.CONFIRM_YES_CALLBACK , yesCallback);
+                $this.$store.commit(types.CONFIRM_NO_CALLBACK  , noCallback);
+                $this.$store.commit(types.CONFIRM_DIALOG       , true);
+                
+            } else {
+                console.log('내용을 넣어주세요.');
+               
+            }
+        },
+        openWindowPopup: function(url) {
+            if ( WebUtil.isNull(url) ) {
+                this.alert('경로가 없습니다.');
+            } else {
+                window.open(url);
+            }
+        },
+        formatDate: function(val) {
+            return DateUtil.getFormatDate(val);
+        },
+        formatTime: function(val) {
+            return DateUtil.getFormatTime(val);
+        },
+        formatDateTime: function(val) {
+            return DateUtil.getFormatDateTime(val);
+        },
+        getGPSValue: function(val) {
+            return Number(val).toFixed(7);
+        },
+        setActiveScrn: function(scrnDiv) {
+            this.$store.commit(types.SCRN_DIV, scrnDiv);
+        },
+        getActiveScrn: function() {
+            return this.$store.getters.scrnDiv;
+        },
+        getSelectedChild: function() {
+            return this.$store.getters.selectedChild;
+        },
+        setDetlMenu: function() {
+            // this.emitter.emit('onChangeMainMenu', false);
+        },
+        setMainMenu: function() {
+            // this.emitter.emit('onChangeMainMenu', true);
+        },
+        showChildren: function() {
+            this.emitter.emit('onChangeVisibleChild', true);
+        },
+        hideChildren: function(pageTitle) {
+            this.$store.commit(types.PAGE_TITLE, pageTitle);
+            this.emitter.emit('onChangeVisibleChild', false);
+        }
+    },
+    computed: {
+        // isOpen() {
+        //     if ( this.$store.getters.alertDialog ) {
+        //         this.$refs.baseModal.open();
+        //     }       
+        // },
+        
+    },
+    beforeCreate: function() {
+        // console.log(":::::::: mixin beforeCreate ::::::::");
+        // 로그인 사용자 정보 쿠키로부터 얻기
+    },
+    created: function(){
+        //console.log(":::::::: mixin created ::::::::");
+    },
+    beforeMount: function(){
+        // console.log(":::::::: mixin beforeMount ::::::::");
+        // this.setMainMenu();
+        // this.hideChildren();
+    },
+    mounted: function(){
+        //console.log(":::::::: mixin mounted ::::::::");
+    },
+    beforeUpdate: function(){
+        //console.log(":::::::: mixin beforeUpdate ::::::::");
+    },
+    updated: function(){
+        //console.log(":::::::: mixin updated ::::::::");
+    },
+    beforeDestroy: function(){
+        // console.log(":::::::: mixin beforeDestroy ::::::::");
+        // this.setMainMenu();
+        // this.hideChildren();
+    },
+    destroyed: function(){
+        //console.log(":::::::: mixin destroyed ::::::::");
+    }
+}
+
+export default baseMixins
+</script>
