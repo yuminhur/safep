@@ -2,7 +2,7 @@ export default [
     {
         path: '/',
         name: 'root',
-        redirect: '/home'
+        redirect: '/sample/main'
     },
     {
         path: '/home',
