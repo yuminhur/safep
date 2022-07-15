@@ -4,7 +4,14 @@
 <mapper namespace="test">
 
     <select id="select" resultType="MybatisMap">
-	SELECT 1 FROM DUAL
+	SELECT 1 AS COL 
+	FROM   DUAL
+	UNION ALL
+	SELECT 2 AS COL 
+	FROM   DUAL
+	UNION ALL
+	SELECT 3 AS COL 
+	FROM   DUAL
     </select>
 
 </mapper>

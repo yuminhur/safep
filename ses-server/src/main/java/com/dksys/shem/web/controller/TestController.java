@@ -20,9 +20,13 @@ public class TestController
 	@Autowired
 	private TestService testService;
 	
-	@RequestMapping("/test/dbsearch")
+	@RequestMapping("/test/dbsearch.ab")
 	public RtnMsg search()
 	{
+		log.debug("test/dbsearch debug");
+		log.info("test/dbsearch info");
+		log.warn("test/dbsearch warn");
+		log.error("test/dbsearch error");
 		RtnMsg vo = new RtnMsg();
 		Map<String, Object> rtnMap = new HashMap<String, Object>();
 		

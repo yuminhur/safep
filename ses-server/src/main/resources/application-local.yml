@@ -1,14 +1,15 @@
 spring:
   config:
     activate:
-      on-profile: local, default
+      on-profile: local
   datasource:
     hikari:
-      driver-class-name: com.tmax.tibero.jdbc.TbDriver
-      jdbc-url: jdbc:tibero:thin:@127.0.0.1:8629:tibero
-      username: marystorys
-      password: marystorys1234
+#      driver-class-name: com.tmax.tibero.jdbc.TbDriver
+      driver-class-name: net.sf.log4jdbc.sql.jdbcapi.DriverSpy
+      jdbc-url: jdbc:log4jdbc:tibero:thin:@172.31.1.25:5858:DASSET
+      username: SHEM_HEALTH
+      password: shem_hdev
+      connection-test-query: SELECT 1 FROM DUAL
 
 logging:
-  level:
-    com.dksys.shem: debug
+  config: classpath:logback-spring-local.xml

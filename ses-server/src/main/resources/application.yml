@@ -1,5 +1,20 @@
 spring:
-  application:
-    name: shem
   profiles:
     active: local
+  application:
+    name: ses-server
+
+jwt:
+  token:
+    header: Authorization
+    role: USER
+    issuer: dongkuk
+    clientId: systems
+    expirySeconds: 31536000
+
+server:
+  port: 8310
+
+enc:
+  public-key: ssopublickey
+  charset: euc-kr
