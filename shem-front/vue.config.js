@@ -8,11 +8,21 @@ module.exports = {
 	devServer: {
 		// overlay: false,
 		proxy: {
-			'.ab$': {
+			// '.ab$': {
+			// 	target: 'http://127.0.0.1:8310',
+			// 	ws: true,
+			// 	changeOrigin: true
+			// }
+			'/ses': {
+				target: 'http://127.0.0.1:8320',
+				ws: true,
+				// changeOrigin: true
+			},
+			'/sps': {
 				target: 'http://127.0.0.1:8310',
 				ws: true,
-				changeOrigin: true
-			}
+				// changeOrigin: true
+			},
 		}
 	},
 }

@@ -12,6 +12,7 @@
                 <li><router-link to="/sample/paging" class="navi_home">페이징</router-link></li>
                 <li><router-link to="/sample/setZone" class="navi_home">안전지역설정</router-link></li>
                 <li><router-link to="/sample/swiper" class="navi_home">스와이퍼</router-link></li>
+                <li><router-link to="/pubMain" class="navi_home">퍼블메인</router-link></li>
             </ul>
             
         </div>
