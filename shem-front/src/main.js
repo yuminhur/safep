@@ -14,6 +14,7 @@ import $ from 'jquery' // 프로젝트 경로에서 설치 npm install jquery
 import mitt from 'mitt'
 import globalMethods from '@/utils/globalMethods.js'
 import { WebUtil } from '@/utils/webUtil.js'
+import PrimeVue from 'primevue/config';
 
 // 날짜 안되면 다시 넣기 path
 //npm install --save-dev @types/node
@@ -55,18 +56,6 @@ import { WebUtil } from '@/utils/webUtil.js'
  */
 
 /**
- * https://www.npmjs.com/package/vue-confirm-dialog
- */
- 
-/**
- * progress 두개를 모두 해야 하는 것 같음(현재 sb-admin-2가 bootstrap이라서 충돌이 됨. progressVue에서 import 주석처리함)
- * npm i bootstrap
- * npm i bootstrap-vue-3
- * https://www.npmjs.com/package/bootstrap-vue-3
- */
-import { BootstrapVue3 } from 'bootstrap-vue-3'
-
-/**
  * npm install chart.js @j-t-mcc/vue3-chartjs
  * https://vuejsexamples.com/a-simple-chartjs-wrapper-for-vue3/
  * https://www.chartjs.org/docs/latest/getting-started/usage.html
@@ -77,21 +66,17 @@ import { BootstrapVue3 } from 'bootstrap-vue-3'
  */
 
 /**
- * npm install v3-infinite-loading
- */
-
-/**
  * 이벤트 버스
  * npm install --save mitt
  * https://zincod.tistory.com/237
  */
 
-
 /**
- * swiper
- * npm i swiper
- * https://swiperjs.com/vue
+ * npm install primevue@^3 --save
+ * npm install primeicons --save
+ * https://www.primefaces.org/primevue/setup
  */
+
 window.$ = $;
 	
 const emitter = mitt();
@@ -104,6 +89,7 @@ app.config.globalProperties.WebUtil = WebUtil;
 
 app.use(router);
 app.use(store);
+app.use(PrimeVue);
 // app.use(emitter);
 // app.use(VueCookies, {
 //     // expireTimes: 60 * 60 * 24 * 30, // 1달
@@ -113,7 +99,6 @@ app.use(store);
 //     secure: true,
 //     sameSite: "None"
 // });
-app.use(BootstrapVue3);
 app.use(globalMethods);
 
 app.mount('#app');
