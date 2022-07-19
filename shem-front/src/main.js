@@ -6,6 +6,7 @@
 
 import { createApp } from 'vue'
 import App from '@/App.vue'
+import axios from "axios"
 import _ from "lodash";
 import store from '@/store'
 import router from '@/router'
@@ -77,11 +78,18 @@ import PrimeVue from 'primevue/config';
  * https://www.primefaces.org/primevue/setup
  */
 
+/**
+ * Axios
+ * npm install --save axios
+ */
+
+
 window.$ = $;
 	
 const emitter = mitt();
 
 const app = createApp(App);
+app.config.globalProperties.$axios = axios;
 app.config.globalProperties.$store = store;
 app.config.globalProperties._ = _;
 app.config.globalProperties.emitter = emitter;

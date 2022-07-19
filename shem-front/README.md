@@ -1,4 +1,4 @@
-# evs
+# shem-front
 
 ## Project setup
 ```

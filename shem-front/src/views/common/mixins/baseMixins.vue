@@ -1,9 +1,10 @@
 <script>
 
-import * as types from '@/store/mutation-types'
+// import * as types from '@/store/mutation-types'
 import { WebUtil } from '@/utils/webUtil.js'
 import { DateUtil } from '@/utils/dateUtil.js'
-import { AjaxUtil } from '@/utils/ajaxUtil.js'
+// import { AjaxUtil } from '@/utils/ajaxUtil.js'
+import axios from '@/utils/axiosUtil.js'
 
 // mixin 객체 생성
 const baseMixins = {
@@ -26,7 +27,7 @@ const baseMixins = {
             }
 	
 	        $this.doPost({
-                url: "/cmon/code/searchCmonCdList.ab",
+                url: "/cmon/code/searchCmonCdList",
                 param: params,
                 success: function(response) {
 			        var dataList = response.rtnData.result;
@@ -53,22 +54,41 @@ const baseMixins = {
                 }
             });
         },
+        /*
         doPost: function(opt) {
-            // let $this = this;
-
-            // $this.$store.commit(types.SHOW_LOADING, true);
-
-            // setTimeout(function() {
-            //     console.log('timer');
-            //     $this.$store.commit(types.SHOW_LOADING, false);
-
-            // }, 1000);
             AjaxUtil.post(opt);
         },
         doGet: function(opt) {
             AjaxUtil.get(opt);
         },
+        */
+
+        doPost: function(opt) {
+            return axios.post(opt);
+        },
+        doGet: function(opt) {
+            return axios.get(opt);
+        },
+
+        doDownExcel: function(opt, fileNm) {
+            opt['responseType'] = 'blob';
+            if ( WebUtil.isNull(fileNm) ) {
+                alert("파일명이 없습니다.");
+                return;
+            }
+
+            this.doPost(opt).then(response => {
+                console.log(response);
+                const url  = window.URL.createObjectURL(new Blob([response.data], { type: response.headers['content-type'] }));
+                const link = document.createElement('a');
+                link.href = url;
+                link.setAttribute('download', fileNm);
+                document.body.appendChild(link);
+                link.click();
+            });
+        },
         alert: function(opt) {
+
             let title   = '알림';
             let content = '';
 
@@ -89,13 +109,16 @@ const baseMixins = {
                 }
             }
 
-            if ( WebUtil.isNotNull(content) ) {
-                this.$store.commit(types.ALERT_TITLE  , title);
-                this.$store.commit(types.ALERT_CONTENT, content);
-                this.$store.commit(types.ALERT_DIALOG , true);
-            } else {
-                console.log('내용을 넣어주세요.');
-            }
+            alert(content);
+
+            // 추후 변경되면 수정한다.
+            // if ( WebUtil.isNotNull(content) ) {
+            //     this.$store.commit(types.ALERT_TITLE  , title);
+            //     this.$store.commit(types.ALERT_CONTENT, content);
+            //     this.$store.commit(types.ALERT_DIALOG , true);
+            // } else {
+            //     console.log('내용을 넣어주세요.');
+            // }
         },
         confirm: function(opt) {
 
@@ -158,22 +181,33 @@ const baseMixins = {
                 }
             }
 
-            // let res;
-            if ( WebUtil.isNotNull(content) ) {
-                $this.$store.commit(types.CONFIRM_TITLE        , title);
-                $this.$store.commit(types.CONFIRM_CONTENT      , content);
-                $this.$store.commit(types.CONFIRM_YES_TEXT     , yesText);
-                $this.$store.commit(types.CONFIRM_NO_TEXT      , noText);
-                $this.$store.commit(types.CONFIRM_YES_VISIBLE  , yesVisible);
-                $this.$store.commit(types.CONFIRM_NO_VISIBLE   , noVisible);
-                $this.$store.commit(types.CONFIRM_YES_CALLBACK , yesCallback);
-                $this.$store.commit(types.CONFIRM_NO_CALLBACK  , noCallback);
-                $this.$store.commit(types.CONFIRM_DIALOG       , true);
-                
+            if ( confirm(content) ) {
+                if ( !!yesCallback ) {
+                    yesCallback();
+                }
+                return true;
             } else {
-                console.log('내용을 넣어주세요.');
-               
+                if ( !!noCallback ) {
+                    noCallback();
+                }
+                return false;
             }
+
+            // let res;
+            // if ( WebUtil.isNotNull(content) ) {
+            //     $this.$store.commit(types.CONFIRM_TITLE        , title);
+            //     $this.$store.commit(types.CONFIRM_CONTENT      , content);
+            //     $this.$store.commit(types.CONFIRM_YES_TEXT     , yesText);
+            //     $this.$store.commit(types.CONFIRM_NO_TEXT      , noText);
+            //     $this.$store.commit(types.CONFIRM_YES_VISIBLE  , yesVisible);
+            //     $this.$store.commit(types.CONFIRM_NO_VISIBLE   , noVisible);
+            //     $this.$store.commit(types.CONFIRM_YES_CALLBACK , yesCallback);
+            //     $this.$store.commit(types.CONFIRM_NO_CALLBACK  , noCallback);
+            //     $this.$store.commit(types.CONFIRM_DIALOG       , true);
+                
+            // } else {
+            //     console.log('내용을 넣어주세요.');
+            // }
         },
         openWindowPopup: function(url) {
             if ( WebUtil.isNull(url) ) {
@@ -191,31 +225,6 @@ const baseMixins = {
         formatDateTime: function(val) {
             return DateUtil.getFormatDateTime(val);
         },
-        getGPSValue: function(val) {
-            return Number(val).toFixed(7);
-        },
-        setActiveScrn: function(scrnDiv) {
-            this.$store.commit(types.SCRN_DIV, scrnDiv);
-        },
-        getActiveScrn: function() {
-            return this.$store.getters.scrnDiv;
-        },
-        getSelectedChild: function() {
-            return this.$store.getters.selectedChild;
-        },
-        setDetlMenu: function() {
-            // this.emitter.emit('onChangeMainMenu', false);
-        },
-        setMainMenu: function() {
-            // this.emitter.emit('onChangeMainMenu', true);
-        },
-        showChildren: function() {
-            this.emitter.emit('onChangeVisibleChild', true);
-        },
-        hideChildren: function(pageTitle) {
-            this.$store.commit(types.PAGE_TITLE, pageTitle);
-            this.emitter.emit('onChangeVisibleChild', false);
-        }
     },
     computed: {
         // isOpen() {

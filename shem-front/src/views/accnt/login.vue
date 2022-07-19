@@ -58,16 +58,6 @@
                         <div class="buttonType1" @click="signIn">로그인</div>
                     </div>
                 </li>
-                <li>
-                    <div class="buttonContainer marginTop35">
-                        <a class="buttonType1" @click="gotoPwSet">비밀번호를 잊으셨나요?</a>
-                    </div>
-                </li>
-                <li>
-                    <div class="buttonContainer marginTop35">
-                        <a class="buttonType1" @click="gotoSignup">회원가입</a>
-                    </div>
-                </li>
             </ul>
         </div>
     </div>
