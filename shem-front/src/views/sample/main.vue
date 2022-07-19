@@ -14,7 +14,6 @@
                 <li><router-link to="/sample/swiper" class="navi_home">스와이퍼</router-link></li>
                 <li><router-link to="/pubMain" class="navi_home">퍼블메인</router-link></li>
             </ul>
-            
         </div>
     </div>
 </template>

@@ -1,8 +1,8 @@
 <template>
     <slot name="header">
-
         <!-- topNav -->
-        <div class="topNav">
+        <!--잠시 가려놓음-->
+        <div class="topNav" style="display:none;">
             <div class="inside">
                 <div class="left">
                     <!-- <img v-show="isMainMenu"  :src="require('@/static/img/topNav/menu_ico.svg')" @click="toggleSidebar" /> -->
@@ -34,11 +34,11 @@
                             <img :src="require('@/static/img/topNav/setting_ico.svg')" @click="$router.push('/alrmSet')"/>
                         </li>
                         -->
+                        
                     </ul>
                 </div>
             </div>
         </div>
-
     </slot>
 </template>
 
