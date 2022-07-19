@@ -7,7 +7,7 @@
                 <div class="left">
                     <!-- <img v-show="isMainMenu"  :src="require('@/static/img/topNav/menu_ico.svg')" @click="toggleSidebar" /> -->
                     <!-- <img v-show="!isMainMenu" :src="require('@/static/img/ico_back.png')" @click="$router.back" /> -->
-                    <img v-show="!isMainMenu" :src="require('@/static/img/topNav/back_button.svg')" @click="$router.back" />
+                    <!-- <img v-show="!isMainMenu" :src="require('@/static/img/topNav/back_button.svg')" @click="$router.back" /> -->
                 </div>
                 <div class="middle">
                     <div v-show="isShowChild && hasChildren ">
@@ -22,11 +22,11 @@
                 <div class="right">
                     <ul>
                         <li>
-                            <img :src="require('@/static/img/bottomNav/bottom_menu_ico1_selected.svg')" @click="$router.push('/home')" />
+                            <!-- <img :src="require('@/static/img/bottomNav/bottom_menu_ico1_selected.svg')" @click="$router.push('/home')" /> -->
                         </li>
 
                         <li>
-                            <img :src="require('@/static/img/topNav/menu_ico.svg')" @click="toggleSidebar" />
+                            <!-- <img :src="require('@/static/img/topNav/menu_ico.svg')" @click="toggleSidebar" /> -->
                             <!-- <img :src="require('@/static/img/topNav/people_ico.svg')" /> -->
                         </li>
                         <!--
@@ -130,17 +130,7 @@ export default {
         }
     },
     watch: {
-        'selectedChild': function(newVal, oldVal) {
-            // console.log(newVal);
-            if ( newVal != oldVal ) {
-                this.$store.commit(types.SELECTED_CHILD, this.selectedChild);
-                const emitter = this.$store.getters.emitter;
-                emitter.emit('onChangeChild', this.selectedChild);
-            }
-        },
-        // 'children': function(newVal, oldVal) {
-        //     console.log(newVal, oldVal);
-        // }
+
     },
     computed: {
         getPageTitle() {

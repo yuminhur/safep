@@ -6,7 +6,7 @@
                 <div class="topNav popupTopNav">
                     <div class="inside">
                         <div class="left">
-                            <img :src="require('@/static/img/etc/close_button_white.svg')" @click="hideSideMenu" />
+                            <!-- <img :src="require('@/static/img/etc/close_button_white.svg')" @click="hideSideMenu" /> -->
                         </div>
                         <div class="middle">설정 메뉴</div>
                         <div class="right">
@@ -67,7 +67,7 @@
                                                 <li class="data">
                                                     <ul>
                                                         <li>
-                                                            <img :src="require('@/static/img/right_arrow_ico.svg')" />
+                                                            <!-- <img :src="require('@/static/img/right_arrow_ico.svg')" /> -->
                                                         </li>
                                                     </ul>
                                                 </li>

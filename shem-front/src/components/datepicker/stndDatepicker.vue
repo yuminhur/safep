@@ -1,13 +1,13 @@
 <template>
     <ul>
         <li>
-            <img :src="require('@/static/img/left_arrow_ico.svg')" @click="prevDate" /> 
+            <!-- <img :src="require('@/static/img/left_arrow_ico.svg')" @click="prevDate" />  -->
         </li>
         <li class="textCenter">
             <Datepicker ref="picker" :stnd-dt="dt" @on-selected="onSelectedDatepicker"></Datepicker>
         </li>
         <li>
-            <img :src="require('@/static/img/right_arrow_ico.svg')" @click="nextDate"/>
+            <!-- <img :src="require('@/static/img/right_arrow_ico.svg')" @click="nextDate"/> -->
         </li>
     </ul>
 </template>

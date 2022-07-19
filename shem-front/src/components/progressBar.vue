@@ -2,9 +2,9 @@
     <div class="detailType2" @click="clicked">
         <div class="head">
             <div class="left">
-                <img v-if="isBlue"   :src="require('@/static/img/stress/status_ico_good.svg')" />
+                <!-- <img v-if="isBlue"   :src="require('@/static/img/stress/status_ico_good.svg')" />
                 <img v-if="isYellow" :src="require('@/static/img/stress/status_ico_warning.svg')" />
-                <img v-if="isRed   " :src="require('@/static/img/stress/status_ico_bad.svg')" />
+                <img v-if="isRed   " :src="require('@/static/img/stress/status_ico_bad.svg')" /> -->
                 <h1>{{params.title}}</h1>
                 <div v-show="!params.measure">{{params.measure}}</div>
             </div>
