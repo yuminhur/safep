@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="20" height="16" viewBox="0 0 20 16">
-  <g id="menu_ico" transform="translate(-0.25 -0.25)">
-    <g id="Group_36" data-name="Group 36" transform="translate(0.75 0.75)">
-      <line id="Line_35" data-name="Line 35" x2="19" fill="none" stroke="#1b1c1f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
-      <line id="Line_36" data-name="Line 36" x2="19" transform="translate(0 7.5)" fill="none" stroke="#1b1c1f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
-      <line id="Line_37" data-name="Line 37" x2="19" transform="translate(0 15)" fill="none" stroke="#1b1c1f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
-    </g>
-  </g>
-</svg>
