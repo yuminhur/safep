@@ -21,11 +21,9 @@ ul {padding:0px;}
 .progress_bar li {background-color:#E1E5E9;float:left;font-size:16px;text-align:center;width:102px;height:42px;line-height:46px;color:#70849E;margin-right:6px;font-weight:600;}
 .progress_bar li:first-child {border-radius:10px 0px 0px 10px;}
 .progress_bar li:last-child {border-radius:0px 10px 10px 0px;margin-right:0px;}
-
 .user_data_list {border:1px solid #e3e3e3;border-radius:10px;padding:28px 0px;text-align:center;background:#fff;overflow:hidden;}
 .user_data_list span {padding-right:20px;}
 .user_data_list span:last-child {padding-right:0px;}
-
 .survey_list_a {border:1px solid #e3e3e3;border-radius:10px;padding:60px 0px;text-align:center;background:#fff;margin:12px 0px;}
 .survey_list_a .survey_tit {font-size:18px;}
 .survey_list_a .survey_wrap {position:relative;}
@@ -47,6 +45,7 @@ header nav ul {width:690px;text-align:center;overflow:hidden;padding-top:4px;mar
 header nav ul li {float:left;font-size:20px;padding:22px 0px;width:230px;border-bottom:2px solid #ffffff;}
 header nav ul li a {color:#002452;}
 header nav ul li:hover {font-weight:700;border-bottom:2px solid #002452;}
+
 /*footer*/
 footer {color:#BEBEBE;text-align:center;background: transparent;font-size:14px;}
 footer .wrap1200 {border-top:1px solid #e3e3e3;padding:30px 0px;}
