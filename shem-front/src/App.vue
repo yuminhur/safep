@@ -1,11 +1,4 @@
 <template>
-        
-    <sidebar-slot>
-        <template v-slot:sidebar>
-
-        </template>
-    </sidebar-slot>
-
     <header>
         <header-slot>
             <template v-slot:header>
@@ -31,20 +24,22 @@
 </template>
 
 <script>
+// primevue 프레임웍
 import 'primevue/resources/themes/saga-blue/theme.css'       //theme
 import 'primevue/resources/primevue.min.css'                 //core css
 import 'primeicons/primeicons.css'                           //icons
 
+// custom
+import '@/static/css/common.css'
+import '@/static/css/component.css'
+
 // @ is an alias to /src
 import headerSlot from '@/slot/headerSlot.vue'
-import sidebarSlot from '@/slot/sidebarSlot.vue'
 import mainSlot from '@/slot/mainSlot.vue'
 import footerSlot from '@/slot/footerSlot.vue'
 export default {
     components: {
-        // naviBar
         'header-slot' : headerSlot,
-        'sidebar-slot' : sidebarSlot,
         'main-slot': mainSlot,
         'footer-slot': footerSlot,
     },

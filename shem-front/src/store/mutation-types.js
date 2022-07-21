@@ -17,6 +17,7 @@ export const CONFIRM_YES_CALLBACK = 'CONFIRM_YES_CALLBACK'
 export const CONFIRM_NO_CALLBACK  = 'CONFIRM_NO_CALLBACK'
 
 // UserInfo
+export const USER_INFO    = 'USER_INFO'
 export const TOKN         = 'TOKN'
 export const USER_ID      = 'USER_ID'
 export const EMP_NO       = 'EMP_NO'

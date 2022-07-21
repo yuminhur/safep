@@ -789,19 +789,18 @@ export const ComUtil = {
     logout : function() {
         let $this = this;
         AjaxUtil.post({
-            url: '/accnt/logout.ab',
+            url: '/ses/cmon/logout',
             loadYn : false,
             reqType: "json",
             success: function(response) {
                 if ( response.rtnCd === '00' ) {
                     $this.clearSession();
-                    SessionUtil.setAutoLoginYn("N");
                 }
             },
-            error: function(errMsg, response){
+            error: function(errMsg, response) {
 
             },
-            complete : function(){
+            complete : function() {
 
             }
         });
@@ -810,12 +809,6 @@ export const ComUtil = {
     clearSession: function() {
         SessionUtil.clearToken();
         SessionUtil.clearUserInfo();
-        SessionUtil.clearChildren();
-        store.getters.emitter.emit('onClearChildInfo');
-
-        // console.log(SessionUtil.getToken());
-        // console.log(SessionUtil.getUserInfo());
-        // console.log(SessionUtil.getChildren());
     },
 
     // 모바일 웹으로 계속 보기 체크

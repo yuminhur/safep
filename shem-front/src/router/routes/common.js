@@ -2,12 +2,13 @@ export default [
     {
         path: '/',
         name: 'root',
-        redirect: '/sample/main'
+        redirect: '/home'
     },
     {
         path: '/home',
         name: 'home',
-        redirect: '/main'
+        // redirect: '/main'
+        redirect: '/pubMain'
     },
 
 ]

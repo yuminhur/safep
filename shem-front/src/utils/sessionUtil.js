@@ -97,12 +97,28 @@ export const SessionUtil = {
     },
 
 
-    setToken: function(jwtToken) {
-        this.setStorageData(types.TOKN, jwtToken);
+    setToken: function(token) {
+        this.setStorageData(types.TOKN, token);
+    },
+
+    getToken: function() {
+        return this.getStorageData(types.TOKN);
     },
 
     clearToken: function() {
         this.removeStorageData(types.TOKN);
     },
 
+    setUserInfo: function(userInfo) {
+        this.setStorageData(types.TOKN     , userInfo.tokn);
+        this.setStorageData(types.USER_INFO, userInfo);
+    },
+
+    getUserInfo: function() {
+        this.getStorageData(types.USER_INFO);
+    },
+
+    clearUserInfo: function() {
+        this.removeStorageData(types.USER_INFO);
+    }
 }

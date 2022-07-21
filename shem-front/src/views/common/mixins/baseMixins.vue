@@ -63,11 +63,11 @@ const baseMixins = {
         },
         */
 
-        doPost: function(opt) {
-            return axios.post(opt);
+        doPost: function(url, data) {
+            return axios.post(url, data);
         },
-        doGet: function(opt) {
-            return axios.get(opt);
+        doGet: function(url, data) {
+            return axios.get(url, data);
         },
 
         doDownExcel: function(opt, fileNm) {

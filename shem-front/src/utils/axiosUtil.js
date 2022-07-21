@@ -1,8 +1,9 @@
 import axios from "axios"
+import { SessionUtil } from '@/utils/sessionUtil.js'
 
 const instance = axios.create({
     // baseURL: "http://localhost:8080/api",
-    baseURL: "http://localhost:8310",
+    // baseURL: "http://127.0.0.1:8310",
     method : 'post',
     responseType: 'json'
 });
@@ -10,9 +11,13 @@ const instance = axios.create({
 instance.interceptors.request.use(
     function (config) {
         console.log(config);
-        const token = "";
         config.headers["Content-Type" ] = "application/json; charset=utf-8";
-        config.headers["Authorization"] = 'Bearer ' + token;
+
+        if ( config.url !== "/ses/cmon/login" )
+        {
+            config.headers["Authorization"] = 'Bearer ' + SessionUtil.getToken();
+        }
+        
         return config;
     },
     function (error) {
@@ -21,15 +26,13 @@ instance.interceptors.request.use(
     }
 );
 
-instance.intercepters.response.use(
+instance.interceptors.response.use(
     function (response) {
-        // return response;
-        return response.data.data;
+        return response.data;
     },
     async function (error) {
-        console.log(error)
         const originalConfig = error.config;
-        if ( originalConfig.url !== "/auth/signin" && error.response )
+        if ( originalConfig.url !== "/ses/cmon/login" && error.response )
         {
             // Access Token was expired 재발급
             if ( error.response.status === 401 && !originalConfig._retry )
@@ -48,9 +51,13 @@ instance.intercepters.response.use(
                     return Promise.reject(_error);
                 }
             }
+            else if ( error.response.status === 0 )
+            {
+                alert('서버와 통신중 오류가 발생되었습니다.\n다시 시도해 주시기 바랍니다.');
+            }
         }
 
-        return Promise.reject(err);
+        return Promise.reject(error);
     }
 )
 
