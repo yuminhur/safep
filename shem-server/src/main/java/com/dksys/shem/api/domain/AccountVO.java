@@ -1,0 +1,32 @@
+package com.dksys.shem.api.domain;
+
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+
+@Data
+@EqualsAndHashCode(callSuper=false)
+public class AccountVO extends BaseVO
+{
+	private String tokn;		// TOKN
+	private String userId;		// 사용자ID
+	private String userPw;		// 입력비밀번호
+	private String encUserPw;	// 인코딩비밀번호
+	private String empNo;		// 사원번호
+	private String empNm;		// 사원명
+	private String comOrgId;	// 회사아이디
+	private String orgId;		// 부서아이디
+	private String orgNm;		// 부서명
+	private String pstnCd;		// 직위코드
+	private String levelCd;		// 직급코드
+	private String titleCd;		// 직책코드
+	private String pstnNm;		// 직위명
+	private String levelNm;		// 직급명
+	private String titleNm;		// 직책명
+	private String joinDt;		// 입사일
+	private String prmtDt;		// 승진일
+	private String pstnDt;		// 보직일
+	private String withTerm;	// 근속기간
+	private String age;			// 나이
+	private String juminNo;		// 주민번호
+	private String cheifYn;     // 팀장여부
+}

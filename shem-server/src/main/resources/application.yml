@@ -1,0 +1,20 @@
+spring:
+  profiles:
+    active: local
+  application:
+    name: shem-server
+
+jwt:
+  token:
+    header: Authorization
+    role: USER
+    issuer: dongkuk
+    clientId: systems
+    expirySeconds: 14400
+
+server:
+  port: 8300
+
+enc:
+  public-key: ssopublickey
+  charset: euc-kr

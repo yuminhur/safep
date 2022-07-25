@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="auth">
+
+    <select id="searchUserInfo" resultType="com.dksys.shem.api.domain.AccountVO">
+	SELECT  A.SOCIAL_PER_ID                     AS USER_ID
+	       ,A.SABUN                             AS EMP_NO
+	       ,A.DISPLAY_NAME                      AS EMP_NM
+	       ,A.COM_ORG_ID
+	       ,A.ORG_ID
+	       ,A.ORG_NM
+	       ,A.PSTN_CODE                         AS PSTN_CD   -- 직위코드
+	       ,A.LEVEL_CODE                        AS LEVEL_CD  -- 직급코드(사용안할듯)
+	       ,A.TITLE_CODE                        AS TITLE_CD  -- 직책코드
+	       ,(SELECT NAME
+	         FROM   SHEM_MAIN.ORG_JOBPOSITION
+	         WHERE  PSTN_CODE = A.PSTN_CODE)    AS PSTN_NM
+	       ,''                                  AS LEVEL_NM
+	       ,(SELECT NAME
+	         FROM   SHEM_MAIN.ORG_JOBTITLE
+	         WHERE  TITLE_CODE = A.TITLE_CODE)  AS TITLE_NM
+	       ,TO_CHAR(A.ENTER_DT    , 'YYYYMMDD') AS JOIN_DT   -- 입사일자
+	       ,TO_CHAR(A.PROMOTION_DT, 'YYYYMMDD') AS PRMT_DT   -- 승진일자
+	       ,''                                  AS PSTN_DT   -- 보직일자
+	       ,FLOOR((SYSDATE - A.ENTER_DT) / 365) AS WITH_TERM
+	       ,''                                  AS JUMIN_NO
+	       ,CASE WHEN A.CHEIF_FLAG IS NULL THEN 'N'
+                 WHEN A.CHEIF_FLAG = 0     THEN 'Y'
+                 ELSE 'N'
+            END                                 AS CHEIF_YN  -- 팀장여부
+	FROM    SHEM_MAIN.ORG_PERSON A
+	WHERE   A.INOUT_TYPE    = 'I' -- 입사
+	AND     A.USAGE_STATE   = 'A'
+	AND     A.SOCIAL_PER_ID = #{userId}
+<if test="encUserPw != null and encUserPw != '' ">
+	AND     A.LOGIN_PWD     = #{encUserPw}	</if>
+    </select>
+    
+    
+
+</mapper>

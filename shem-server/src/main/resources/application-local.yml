@@ -1,0 +1,21 @@
+spring:
+  config:
+    activate:
+      on-profile: local
+  datasource:
+    hikari:
+      shem:
+        driver-class-name: net.sf.log4jdbc.sql.jdbcapi.DriverSpy
+        jdbc-url: jdbc:log4jdbc:tibero:thin:@172.31.1.25:5858:DASSET
+        username: SHEM_MAIN
+        password: shem_dev
+        connection-test-query: SELECT 1 FROM DUAL
+      insa:
+        driver-class-name: net.sf.log4jdbc.sql.jdbcapi.DriverSpy
+        jdbc-url: jdbc:log4jdbc:tibero:thin:@172.31.1.122:8629:NIRIS
+        username: INSA_USER
+        password: insaU$er
+        connection-test-query: SELECT 1 FROM DUAL
+
+logging:
+  config: classpath:logback-spring-local.xml

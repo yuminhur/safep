@@ -1,0 +1,12 @@
+spring: 
+  config: 
+    activate: 
+      on-profile: dev
+       
+datasource: 
+  jndi: 
+    health: DASSET
+    insa: INSA
+
+logging:
+  config: classpath:logback-spring-dev.xml

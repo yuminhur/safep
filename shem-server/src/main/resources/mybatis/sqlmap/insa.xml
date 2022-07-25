@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="insa">
+
+    <select id="searchJobPosition" resultType="MybatisMap">
+	SELECT  PSTN_CODE
+	       ,ENT_CODE
+	       ,NAME
+	       ,PARENT_PSTN_CODE
+	       ,DEPTH
+	       ,USAGE_STATE
+	       ,NAME_ENG
+	       ,EXEC_YN
+	       ,SORT_KEY
+	FROM    NIRIS_ADMIN.ORG_JOBPOSITION
+    </select>
+
+</mapper>

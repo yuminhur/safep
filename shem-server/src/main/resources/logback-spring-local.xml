@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration scan="true" scanPeriod="30 seconds">
+
+    <!-- Console -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{10} - %msg%n</pattern>
+        </encoder>
+    </appender>
+    
+	<logger name="jdbc.connection"     level="error" additivity="false"><appender-ref ref="CONSOLE"/></logger>
+    <logger name="jdbc.audit"          level="error" additivity="false"><appender-ref ref="CONSOLE"/></logger>
+    <logger name="jdbc.sqlonly"        level="debug" additivity="false"><appender-ref ref="CONSOLE"/></logger>	<!-- 파라미터를 셋팅해서 출력-->
+    <logger name="jdbc.sqltiming"      level="error" additivity="false"><appender-ref ref="CONSOLE"/></logger>
+    <logger name="jdbc.resultset"      level="error" additivity="false"><appender-ref ref="CONSOLE"/></logger>
+    <logger name="jdbc.resultsettable" level="debug" additivity="false"><appender-ref ref="CONSOLE"/></logger>	<!-- 결과값을 보여줌-->
+
+	<logger name="org.springframework" level="info"/>
+	<logger name="org.mybatis.spring"  level="info" />
+    <logger name="com.dksys.shem"      level="debug"/>
+
+    <root level="debug">
+        <appender-ref ref="CONSOLE" />
+    </root>
+</configuration>
