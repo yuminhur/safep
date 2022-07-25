@@ -15,9 +15,17 @@
 	<name>ses-server</name>
 	<description>Safety Evaluation System Server</description>
 	<properties>
-		<java.version>1.8</java.version>
+		<java.version>11</java.version>
 	</properties>
-	
+	 
+	<repositories>
+		<repository>
+			<id>local-repository</id>
+			<name>local-repository</name>
+			<url>file://${project.basedir}/lib</url>
+		</repository>
+	</repositories>
+	 
 	<profiles>
 		<profile>
 			<id>local</id>
@@ -43,8 +51,6 @@
 					<groupId>com.tmax.tibero</groupId>
 					<artifactId>tibero-jdbc</artifactId>
 					<version>6</version>
-					<scope>system</scope>
-					<systemPath>${project.basedir}/src/main/resources/lib/tibero6-jdbc.jar</systemPath>
 				</dependency>
 				
 			</dependencies>
@@ -92,13 +98,6 @@
 	</profiles>
 	
 	<dependencies>
-		 		
- 		<!-- 
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-batch</artifactId>
-		</dependency>
-		 -->
 		
 		<!-- Aop -->
 		<dependency>
@@ -151,6 +150,33 @@
 			<artifactId>guava</artifactId>
 			<version>28.2-jre</version>
 		</dependency>
+
+		<!-- RFC 적용 -->
+		<dependency>
+			<groupId>com.sap</groupId>
+			<artifactId>sapjco3</artifactId>
+			<version>3</version>
+			<scope>system</scope>
+			<systemPath>${project.basedir}/lib/sapjco3.jar</systemPath>
+		</dependency>
+		
+		<dependency>
+		    <groupId>me.saro</groupId>
+		    <artifactId>sap-jco-manager</artifactId>
+		    <version>3.0.14.7</version>
+		</dependency>
+		
+		<dependency>
+		    <groupId>me.saro</groupId>
+		    <artifactId>kit</artifactId>
+		    <version>0.1.6</version>
+		</dependency>
+		
+		<dependency>
+		    <groupId>me.saro</groupId>
+		    <artifactId>commons</artifactId>
+		    <version>4.0.4</version>
+		</dependency>
 		
 		<!-- Excel -->
 		<dependency>
@@ -178,7 +204,7 @@
 				</exclusion>
 			</exclusions>
 		</dependency>
-		
+
 	</dependencies>
 	
 	<build>
