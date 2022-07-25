@@ -1,6 +1,6 @@
 spring:
   profiles:
-    active: dev
+    active: local
   application:
     name: ses-server
 
@@ -10,10 +10,10 @@ jwt:
     role: USER
     issuer: dongkuk
     clientId: systems
-    expirySeconds: 31536000
+    expirySeconds: 14400
 
 server:
-  port: 8310
+  port: 8320
 
 enc:
   public-key: ssopublickey

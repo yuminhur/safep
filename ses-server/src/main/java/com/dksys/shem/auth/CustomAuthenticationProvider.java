@@ -2,8 +2,6 @@ package com.dksys.shem.auth;
 
 import java.util.List;
 
-import javax.security.sasl.AuthenticationException;
-
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;

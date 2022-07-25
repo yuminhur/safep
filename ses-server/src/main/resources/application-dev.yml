@@ -7,3 +7,14 @@ spring:
 
 logging:
   config: classpath:logback-spring-dev.xml
+  
+  
+# 제강 HR 접속정보 개발 property
+sap:
+  dksHr:
+    host: 172.31.2.166
+    sysnr: 00
+    lang: KO
+    client: 100
+    user: NRPGWUSR
+    passwd: 123456

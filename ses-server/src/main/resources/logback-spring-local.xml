@@ -19,7 +19,7 @@
 	<logger name="org.mybatis.spring"  level="info" />
     <logger name="com.dksys.shem"      level="debug"/>
 
-    <root level="info">
+    <root level="debug">
         <appender-ref ref="CONSOLE" />
     </root>
 </configuration>

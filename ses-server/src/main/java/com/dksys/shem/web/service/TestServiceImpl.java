@@ -19,4 +19,10 @@ public class TestServiceImpl implements TestService
 	{
 		return dao.selectList("test.select");
 	}
+	
+	@Override
+	public List<Map<String, String>> downloadExcel()
+	{
+		return dao.selectList("test.downloadExcel");
+	}
 }

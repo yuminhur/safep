@@ -7,6 +7,7 @@ import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.Map;
 
+import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 
 import org.mybatis.spring.SqlSessionTemplate;
@@ -39,7 +40,7 @@ public class JwtTokenProvider
 	@Value("${jwt.token.expirySeconds}")
 	private int expirySeconds;
 	
-	@Autowired
+	@Resource(name="sqlSessionTemplate")
 	private SqlSessionTemplate dao;
 	
 	private int maxBlacklistTokenSize = 1000;
