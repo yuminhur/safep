@@ -40,4 +40,14 @@ export default [
         component: () => import('@/views/sample/params/getParam.vue'),
         props: true
     },
+    {
+        path: '/sample/excel',
+        name: 'sample/excel',
+        component: () => import('@/views/sample/download/excel.vue')
+    },
+    {
+        path: '/sample/pdf',
+        name: 'sample/pdf',
+        component: () => import('@/views/sample/download/pdf.vue')
+    },
 ]

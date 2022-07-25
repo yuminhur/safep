@@ -40,8 +40,8 @@ import footerSlot from '@/slot/footerSlot.vue'
 export default {
     components: {
         'header-slot' : headerSlot,
-        'main-slot': mainSlot,
-        'footer-slot': footerSlot,
+        'main-slot'   : mainSlot,
+        'footer-slot' : footerSlot,
     },
     data: function() {
         return {

@@ -70,8 +70,8 @@ export default {
         initData: function() {
             let $this = this;
             ComUtil.clearSession();
-            $this.params.userId = 'jinmo.lee';
-            $this.params.userPw = 'password1234';
+            $this.params.userId = 'iris.ncp1';
+            $this.params.userPw = 'initpw1!';
         },
         signIn: function() {
             
@@ -81,12 +81,14 @@ export default {
             
             if ( WebUtil.isNotNull($this.params.userId) )
             {
-                $this.doPost('/ses/cmon/login', params).then(function(response) {
-                    if ( response.rtnCd == 'ECOM001' ) {
-                        $this.alert(response.rtnMsg);
-                    } else {
-                        SessionUtil.setUserInfo(response.rtnData)
+                $this.doPost('/shem/login', params).then(function(response) {
+                    
+                    if ( response.data.rtnCd == '00' ) {
+                        SessionUtil.setUserInfo(response.data.rtnData);
+                        console.log(SessionUtil.getUserInfo());
                         router.replace({name: 'home'});
+                    } else {
+                        $this.alert(response.data.rtnMsg);
                     }
                 }, function(error) {
                     $this.alert(error.response.data.rtnMsg);

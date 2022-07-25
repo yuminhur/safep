@@ -69,7 +69,7 @@ export const SessionUtil = {
         window.localStorage.setItem(key, JSON.stringify(obj));
     },
 
-    getStorageData: function(key, useCache) {
+    getLocalStorageData: function(key, useCache) {
         var nowTime = new Date().getTime();
         var dataObj = JSON.parse(window.localStorage.getItem(key));
 
@@ -98,11 +98,16 @@ export const SessionUtil = {
 
 
     setToken: function(token) {
-        this.setStorageData(types.TOKN, token);
+        this.setStorageData(types.TOKN, {'TOKN': token});
     },
 
     getToken: function() {
-        return this.getStorageData(types.TOKN);
+        const data = this.getStorageData(types.TOKN);
+        if ( !!data ) {
+            return data['TOKN']
+        } else {
+            return '';
+        }
     },
 
     clearToken: function() {
@@ -110,12 +115,12 @@ export const SessionUtil = {
     },
 
     setUserInfo: function(userInfo) {
-        this.setStorageData(types.TOKN     , userInfo.tokn);
+        this.setToken(userInfo.tokn);
         this.setStorageData(types.USER_INFO, userInfo);
     },
 
     getUserInfo: function() {
-        this.getStorageData(types.USER_INFO);
+        return this.getStorageData(types.USER_INFO);
     },
 
     clearUserInfo: function() {

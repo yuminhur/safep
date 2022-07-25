@@ -13,6 +13,11 @@ module.exports = {
 			// 	ws: true,
 			// 	changeOrigin: true
 			// }
+			'/shem': {
+				target: 'http://127.0.0.1:8300',
+				ws: true,
+				// changeOrigin: true
+			},
 			'/ses': {
 				target: 'http://127.0.0.1:8320',
 				ws: true,

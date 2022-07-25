@@ -83,6 +83,12 @@ import PrimeVue from 'primevue/config';
  * npm install --save axios
  */
 
+/**
+ * vue3-html2pdf
+ * npm i vue3-html2pdf
+ * https://github.com/raiblaze/vue3-html2pdf
+ */
+
 
 window.$ = $;
 	

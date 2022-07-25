@@ -10,10 +10,12 @@ const instance = axios.create({
 
 instance.interceptors.request.use(
     function (config) {
-        console.log(config);
+        // console.log(config);
         config.headers["Content-Type" ] = "application/json; charset=utf-8";
 
-        if ( config.url !== "/ses/cmon/login" )
+        if ( config.url !== "/shem/login" &&
+             config.url !== "/ses/download/excel" && 
+             config.url !== "/ses/download/pdf" )
         {
             config.headers["Authorization"] = 'Bearer ' + SessionUtil.getToken();
         }
@@ -28,11 +30,12 @@ instance.interceptors.request.use(
 
 instance.interceptors.response.use(
     function (response) {
-        return response.data;
+        // return response.data;
+        return response;
     },
     async function (error) {
         const originalConfig = error.config;
-        if ( originalConfig.url !== "/ses/cmon/login" && error.response )
+        if ( originalConfig.url !== "/shem/login" && error.response )
         {
             // Access Token was expired 재발급
             if ( error.response.status === 401 && !originalConfig._retry )

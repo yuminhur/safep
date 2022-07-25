@@ -24,6 +24,25 @@ const router = createRouter({
     routes: [...routes]
 })
 
+router.beforeEach(function(to, from, next) {
+    console.log(from.path + '->' + to.path);
+
+    if ( to.name !== 'login'   &&
+         to.name !== 'pubMain' && 
+         to.name !== 'sample/main' &&
+         to.name.indexOf('sample') !== 0 )
+    {
+        const tokn = SessionUtil.getToken();
+        if ( tokn ) {
+            next();
+        } else {
+            next({ name: 'login' })
+        }
+    }
+
+    next();
+});
+
 // router.beforeEach(function(to, from, next) {
 //     console.log(from.path + '->' + to.path);
 

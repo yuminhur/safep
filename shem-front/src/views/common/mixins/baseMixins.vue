@@ -70,21 +70,38 @@ const baseMixins = {
             return axios.get(url, data);
         },
 
-        doDownExcel: function(opt, fileNm) {
-            opt['responseType'] = 'blob';
+        doDownExcel: function(url, data, fileNm) {
+            
             if ( WebUtil.isNull(fileNm) ) {
                 alert("파일명이 없습니다.");
                 return;
+            } else {
+                if ( fileNm.endsWith("xlsx") ) {
+                    const temp = fileNm.split(".");
+                    fileNm = temp[0] + "." + "xls";
+                }
             }
 
-            this.doPost(opt).then(response => {
-                console.log(response);
-                const url  = window.URL.createObjectURL(new Blob([response.data], { type: response.headers['content-type'] }));
-                const link = document.createElement('a');
-                link.href = url;
-                link.setAttribute('download', fileNm);
-                document.body.appendChild(link);
-                link.click();
+            axios.post(url, data, {
+                responseType: 'blob'
+            }).then(response => {
+                let blob;
+                window.BlobBuilder = window.BlobBuilder || window.WebKitBlobBuilder || window.MozBlobBuilder || window.MSBlobBuilder;
+                if ( window.BlobBuilder )
+                {
+                    let bb = new BlobBuilder();
+                    bb.append(response.data);
+                    blob = bb.getBlob("application/octet-stream");
+                    window.navigator.msSaveBlob(blob, fileNm);
+                }
+                else
+                {
+                    blob = new Blob([response.data], {type: "application/octet-stream"});
+                    let link = document.createElement('a');
+                    link.href = window.URL.createObjectURL(blob);
+                    link.download = fileNm;
+                    link.click();
+                }
             });
         },
         alert: function(opt) {

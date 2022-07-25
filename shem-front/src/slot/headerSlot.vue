@@ -1,11 +1,11 @@
 <template>
     <slot name="header">
         <div class="top wrap1200">
-            <!-- <img :src="require('@/static/img/custom/logo.png')" class="logo"> -->
+            <img :src="require('@/static/img/custom/logo.png')" class="logo">
             <div class="right">
                 <div class="user_info">
-                    <!-- <img :src="require('@/static/img/custom/profile.png')"> -->
-                    <span>김동국님</span>
+                    <img :src="require('@/static/img/custom/profile.png')">
+                    <span>{{getEmpNm}}</span>
                 </div>
                 <span>DK SHE에 오신걸 환영합니다!</span>
             </div>
@@ -53,7 +53,13 @@ export default {
 
     },
     computed: {
-        
+        getEmpNm: function() {
+            if ( this.WebUtil.isNull(SessionUtil.getUserInfo()) ) {
+                return '';
+            } else {
+                return SessionUtil.getUserInfo().empNm;
+            }
+        }
     },
     mounted: function() {
         let $this = this;
