@@ -5,8 +5,7 @@
         </div>
         <div>
             <ul>
-                <li><router-link to="/ses/evlPrcs" class="navi_home">평가진행</router-link></li>
-                <li><router-link to="/ses/rsltSchr" class="navi_home">결과조회</router-link></li>                
+                <li><router-link to="/rsltSrch" class="navi_home">결과조회</router-link></li>                
                 <li><router-link to="/sample/main" class="navi_home">샘플메인</router-link></li>
                 <li><router-link to="/pubMain" class="navi_home">퍼블메인</router-link></li>
             </ul>

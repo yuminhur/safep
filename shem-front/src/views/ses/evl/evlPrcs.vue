@@ -33,169 +33,30 @@
                     <div class="survey_wrap">
                         <ul class="survey_radio center">
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" ></RadioButton>
                                 <div class="radio_caption">전혀 아니다</div>
                             </li>
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" ></RadioButton>
                                 <div class="radio_caption">아니다</div>
                             </li>
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" ></RadioButton>
                                 <div class="radio_caption">보통이다</div>
                             </li>
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" ></RadioButton>
                                 <div class="radio_caption">그렇다</div>
                             </li>
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" ></RadioButton>
                                 <div class="radio_caption">매우 그렇다</div>
                             </li>
                         </ul>
                         <div class="radio_line"></div>
                     </div>
                 </div>
-                <div class="survey_list_a">
-                    <div class="survey_tit">작업 시 해당 보호구를 사용하려고 노력한다.</div>
-                    <div class="survey_wrap">
-                        <ul class="survey_radio center">
-                            <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
-                                <div class="radio_caption">전혀 아니다</div>
-                            </li>
-                            <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
-                                <div class="radio_caption">아니다</div>
-                            </li>
-                            <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
-                                <div class="radio_caption">보통이다</div>
-                            </li>
-                            <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
-                                <div class="radio_caption">그렇다</div>
-                            </li>
-                            <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
-                                <div class="radio_caption">매우 그렇다</div>
-                            </li>
-                        </ul>
-                        <div class="radio_line"></div>
-                    </div>
-                </div>
-                <div class="survey_list_a">
-                    <div class="survey_tit">작업 전에 위험을 인지하고 안전을 확보해서 작업 하려고 한다.</div>
-                    <div class="survey_wrap">
-                        <ul class="survey_radio center">
-                            <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
-                                <div class="radio_caption">전혀 아니다</div>
-                            </li>
-                            <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
-                                <div class="radio_caption">아니다</div>
-                            </li>
-                            <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
-                                <div class="radio_caption">보통이다</div>
-                            </li>
-                            <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
-                                <div class="radio_caption">그렇다</div>
-                            </li>
-                            <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
-                                <div class="radio_caption">매우 그렇다</div>
-                            </li>
-                        </ul>
-                        <div class="radio_line"></div>
-                    </div>
-                </div>
-                <div class="survey_list_a">
-                    <div class="survey_tit">현장작업 안전 표준을 잘 지키려고 노력한다. </div>
-                    <div class="survey_wrap">
-                        <ul class="survey_radio center">
-                            <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
-                                <div class="radio_caption">전혀 아니다</div>
-                            </li>
-                            <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
-                                <div class="radio_caption">아니다</div>
-                            </li>
-                            <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
-                                <div class="radio_caption">보통이다</div>
-                            </li>
-                            <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
-                                <div class="radio_caption">그렇다</div>
-                            </li>
-                            <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
-                                <div class="radio_caption">매우 그렇다</div>
-                            </li>
-                        </ul>
-                        <div class="radio_line"></div>
-                    </div>
-                </div>
-                <div class="survey_list_a">
-                    <div class="survey_tit">현장작업 안전 표준을 잘 지키려고 노력한다. </div>
-                    <div class="survey_wrap">
-                        <ul class="survey_radio center">
-                            <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
-                                <div class="radio_caption">전혀 아니다</div>
-                            </li>
-                            <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
-                                <div class="radio_caption">아니다</div>
-                            </li>
-                            <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
-                                <div class="radio_caption">보통이다</div>
-                            </li>
-                            <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
-                                <div class="radio_caption">그렇다</div>
-                            </li>
-                            <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
-                                <div class="radio_caption">매우 그렇다</div>
-                            </li>
-                        </ul>
-                        <div class="radio_line"></div>
-                    </div>
-                </div>
-                <div class="survey_list_a">
-                    <div class="survey_tit">보행 중 휴대전화기를 사용하지 않으려고 노력한다.</div>
-                    <div class="survey_wrap">
-                        <ul class="survey_radio center">
-                            <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
-                                <div class="radio_caption">전혀 아니다</div>
-                            </li>
-                            <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
-                                <div class="radio_caption">아니다</div>
-                            </li>
-                            <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
-                                <div class="radio_caption">보통이다</div>
-                            </li>
-                            <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
-                                <div class="radio_caption">그렇다</div>
-                            </li>
-                            <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
-                                <div class="radio_caption">매우 그렇다</div>
-                            </li>
-                        </ul>
-                        <div class="radio_line"></div>
-                    </div>
-                </div>
+               
                 <!---->
                 <a hef="#" class="btn_next_lg center">다음</a>
             </div>
@@ -224,15 +85,15 @@ export default {
     },
     methods: {
         init: function () {
+            console.log('init');
             var data = SessionUtil.getUserInfo();
 
             console.log(data);
         },
-        mounted: function () {
-            let $this = this;
-            $this.init();
-        }   
+    },
+    mounted: function () {
+        let $this = this;
+        $this.init();
     }
-
 };
 </script>
