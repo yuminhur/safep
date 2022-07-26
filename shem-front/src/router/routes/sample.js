@@ -50,4 +50,9 @@ export default [
         name: 'sample/pdf',
         component: () => import('@/views/sample/download/pdf.vue')
     },
+    {
+        path: '/sample/tree',
+        name: 'sample/tree',
+        component: () => import('@/views/sample/tree/checkTree.vue')
+    },
 ]

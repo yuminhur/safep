@@ -89,7 +89,6 @@ import PrimeVue from 'primevue/config';
  * https://github.com/raiblaze/vue3-html2pdf
  */
 
-
 window.$ = $;
 	
 const emitter = mitt();

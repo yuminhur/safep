@@ -24,7 +24,7 @@
 
 <script>
 
-import baseMixins from '@/views/common/mixins/baseMixins.vue'
+import baseMixins from '@/views/mixins/baseMixins.vue'
 import * as types from '@/store/mutation-types'
 import { SessionUtil } from '@/utils/sessionUtil.js'
 import store from '@/store'

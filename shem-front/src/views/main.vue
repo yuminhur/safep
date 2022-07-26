@@ -39,7 +39,7 @@
 <script>
 
 import router from '@/router'
-import baseMixins from '@/views/common/mixins/baseMixins.vue'
+import baseMixins from '@/views/mixins/baseMixins.vue'
 import DoughnutChart from '@/components/chart/doughnutChart.vue'
 import { SessionUtil } from '@/utils/sessionUtil.js'
 

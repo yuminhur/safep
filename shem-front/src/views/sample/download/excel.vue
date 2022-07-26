@@ -5,7 +5,7 @@
 </template>
 
 <script>
-import baseMixins from '@/views/common/mixins/baseMixins.vue'
+import baseMixins from '@/views/mixins/baseMixins.vue'
 
 export default {
     mixins: [baseMixins],

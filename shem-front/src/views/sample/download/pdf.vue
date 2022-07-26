@@ -208,9 +208,10 @@
             :enable-download="options.enableDownload"
             :preview-modal="options.previewModal"
             :paginate-elements-by-height="options.paginateElementsByHeight"
-            filename="test.pdf"
             :pdf-quality="options.pdfQuality"
             :manual-pagination="options.manualPagination"
+            margin=0
+            filename="test.pdf"
             pdf-format="a4"
             pdf-orientation="portrait"
             pdf-content-width="100vw"
@@ -431,7 +432,7 @@
 </template>
 
 <script>
-import baseMixins from '@/views/common/mixins/baseMixins.vue'
+import baseMixins from '@/views/mixins/baseMixins.vue'
 
 import Vue3Html2pdf from 'vue3-html2pdf'
 import RadioButton from 'primevue/radiobutton'
@@ -449,7 +450,7 @@ export default {
                 showLayout: false,
                 floatLayout: true,
                 enableDownload: true,
-                previewModal: true,
+                previewModal: false,
                 paginateElementsByHeight: 1400,
                 filename: 'test.pdf',
                 pdfQuality: 2,
@@ -479,12 +480,11 @@ export default {
             console.log($event);
         },
         async beforeDownload ({ html2pdf, options, pdfContent }) {
-            console.log(html2pdf);
-            console.log(options);
-            console.log(pdfContent);
+            // console.log(html2pdf);
+            // console.log(options);
+            // console.log(pdfContent);
             await html2pdf().set(options).from(pdfContent).toPdf().get('pdf').then((pdf) => {
-                // const totalPages = pdf.internal.getNumberOfPages()
-                const totalPages = 1;
+                const totalPages = pdf.internal.getNumberOfPages()
                 for (let i = 1; i <= totalPages; i++) {
                     pdf.setPage(i)
                     pdf.setFontSize(10)
