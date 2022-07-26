@@ -13,11 +13,13 @@ const state = {
     pstnNm   : '',  // 직위명
     levelNm  : '',  // 직급명
     titleNm  : '',  // 직책명
+    blngOrg  : '',  // 소속부서 
     joinDt   : '',  // 입사일
     prmtDt   : '',  // 승진일
     pstnDt   : '',  // 보직일
     withTerm : '',  // 근속기간
     age      : '',  // 나이
+    sex      : '',  // 성별
     juminNo  : '',  // 주민번호
 
 }
