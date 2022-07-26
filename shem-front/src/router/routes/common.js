@@ -7,8 +7,12 @@ export default [
     {
         path: '/home',
         name: 'home',
-        // redirect: '/main'
-        redirect: '/pubMain'
+        component: () => import("@/views/cmon/home.vue")
     },
+    {
+        path: '/login',
+        name: 'login',
+        component: () => import('@/views/cmon/login.vue')
+    }
 
 ]

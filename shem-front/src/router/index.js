@@ -28,6 +28,7 @@ router.beforeEach(function(to, from, next) {
     console.log(from.path + '->' + to.path);
 
     if ( to.name !== 'login'   &&
+         to.name !== 'home'   &&
          to.name !== 'pubMain' && 
          to.name !== 'sample/main' &&
          to.name.indexOf('sample') !== 0 )

@@ -1,10 +1,10 @@
 <template>
     <slot name="header">
         <div class="top wrap1200">
-            <img :src="require('@/static/img/custom/logo.png')" class="logo">
+            <router-link to="/home"><img :src="require('@/static/img/custom/logo.png')" class="logo"></router-link>
             <div class="right">
                 <div class="user_info">
-                    <img :src="require('@/static/img/custom/profile.png')">
+                    <img :src="require('@/static/img/custom/profile.png')" />
                     <span>{{getEmpNm}}</span>
                 </div>
                 <span>DK SHE에 오신걸 환영합니다!</span>
@@ -14,8 +14,8 @@
             <div class="wrap1200">
                 <ul>
                     <li><a href="#">안전신문고</a></li>
-                    <li><a href="#">직무스트레스 평가</a></li>
-                    <li><a href="#">안전특성평가</a></li>
+                    <li><router-link to="/ses/evlPrcs/strs">직무스트레스 평가</router-link></li>
+                    <li><router-link to="/ses/evlPrcs/safety">안전특성평가</router-link></li>
                 </ul>
             </div>
         </nav>
