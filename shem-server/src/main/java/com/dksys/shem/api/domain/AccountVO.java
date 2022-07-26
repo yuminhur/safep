@@ -1,11 +1,9 @@
 package com.dksys.shem.api.domain;
 
 import lombok.Data;
-import lombok.EqualsAndHashCode;
 
 @Data
-@EqualsAndHashCode(callSuper=false)
-public class AccountVO extends BaseVO
+public class AccountVO
 {
 	private String tokn;		// TOKN
 	private String userId;		// 사용자ID
@@ -22,11 +20,13 @@ public class AccountVO extends BaseVO
 	private String pstnNm;		// 직위명
 	private String levelNm;		// 직급명
 	private String titleNm;		// 직책명
+	private String blngOrg;		// 소속부서
 	private String joinDt;		// 입사일
 	private String prmtDt;		// 승진일
 	private String pstnDt;		// 보직일
 	private String withTerm;	// 근속기간
 	private String age;			// 나이
+	private String sex;         // 성별
 	private String juminNo;		// 주민번호
 	private String cheifYn;     // 팀장여부
 }
