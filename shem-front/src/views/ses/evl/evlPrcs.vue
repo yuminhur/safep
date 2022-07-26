@@ -207,8 +207,12 @@
 
 <script>
 import RadioButton from 'primevue/radiobutton';
+import { SessionUtil } from '@/utils/sessionUtil.js'
+import baseMixins from '@/views/mixins/baseMixins.vue'
+
 
 export default {
+    mixins: [baseMixins],
     components: {
         RadioButton: RadioButton
     },
@@ -216,6 +220,19 @@ export default {
         return {
             list: 'none'
         }
+
+    },
+    methods: {
+        init: function () {
+            var data = SessionUtil.getUserInfo();
+
+            console.log(data);
+        },
+        mounted: function () {
+            let $this = this;
+            $this.init();
+        }   
     }
+
 };
 </script>
