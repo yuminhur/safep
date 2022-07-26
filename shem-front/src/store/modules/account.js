@@ -21,6 +21,7 @@ const state = {
     age      : '',  // 나이
     sex      : '',  // 성별
     juminNo  : '',  // 주민번호
+    cheifYn  : '',  // 팀장여부
 
 }
 
