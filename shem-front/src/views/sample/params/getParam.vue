@@ -31,7 +31,7 @@
 
 <script>
 
-import baseMixins from '@/views/common/mixins/baseMixins'
+import baseMixins from '@/views/mixins/baseMixins.vue'
 
 export default {
     props: [

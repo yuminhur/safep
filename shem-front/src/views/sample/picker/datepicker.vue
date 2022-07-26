@@ -43,7 +43,7 @@ import moment from 'moment'
 import { DateUtil, DATE_FORMAT, TIME_FORMAT, DATETIME_FORMAT, SHORT_DATETIME_FORMAT, DATE_FORMAT_WITHOUT_DELIMETER, TIME_FORMAT_WITHOUT_DELIMETER, DATETIME_FORMAT_WITHOUT_DELIMETER } from '@/utils/dateUtil.js'
 
 // mixins
-import baseMixins from '@/views/common/mixins/baseMixins'
+import baseMixins from '@/views/mixins/baseMixins.vue'
 
 // component
 // import GlobalDatepicker  from '@/components/datepicker.vue'

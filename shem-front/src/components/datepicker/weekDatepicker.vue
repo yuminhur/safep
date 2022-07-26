@@ -33,7 +33,7 @@ import moment from 'moment'
 import { WebUtil } from '@/utils/webUtil.js'
 import { DateUtil } from '@/utils/dateUtil.js'
 
-import baseMixins from '@/views/common/mixins/baseMixins'
+import baseMixins from '@/views/mixins/baseMixins.vue'
 
 export default {
     name: 'week-datepicker',

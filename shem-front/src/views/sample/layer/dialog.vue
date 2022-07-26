@@ -22,7 +22,7 @@
 
 <script>
 import PopModal from '@/views/sample/layer/popupModal.vue'
-import baseMixins from '@/views/common/mixins/baseMixins'
+import baseMixins from '@/views/mixins/baseMixins.vue'
 
 export default {
     mixins: [baseMixins],

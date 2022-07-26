@@ -14,7 +14,7 @@
 <script>
 
 import { DateUtil } from '@/utils/dateUtil.js'
-import baseMixins from '@/views/common/mixins/baseMixins'
+import baseMixins from '@/views/mixins/baseMixins.vue'
 import Datepicker from '@/components/datepicker/datepicker.vue'
 
 export default {

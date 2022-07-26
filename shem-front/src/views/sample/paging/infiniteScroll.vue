@@ -27,7 +27,7 @@
 
 import InfiniteLoad from '@/components/infiniteLoad.vue'
 
-import baseMixins from '@/views/common/mixins/baseMixins'
+import baseMixins from '@/views/mixins/baseMixins.vue'
 
 export default {
     mixins: [baseMixins],
