@@ -8,16 +8,16 @@ export default [
         path: '/home',
         name: 'home',
         component: () => import("@/views/cmon/home.vue"),
-        meta: {
-            requiresAuth: false
-        }
+        // meta: {
+        //     requiresAuth: false
+        // }
     },
     {
         path: '/login',
         name: 'login',
         component: () => import('@/views/cmon/login.vue'),
-        meta: {
-            requiresAuth: false
-        }
+        // meta: {
+        //     requiresAuth: false
+        // }
     }
 ]

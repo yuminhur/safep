@@ -22,7 +22,7 @@ const state = {
     sex      : '',  // 성별
     juminNo  : '',  // 주민번호
     cheifYn  : '',  // 팀장여부
-
+    roleCd   : '',  // 역할코드
 }
 
 const getters = {
@@ -43,7 +43,10 @@ const getters = {
     pstnDt   : state => state.pstnDt  ,  // 보직일
     withTerm : state => state.withTerm,  // 근속기간
     age      : state => state.age     ,  // 나이
+    sex      : state => state.sex     ,  // 성별
     juminNo  : state => state.juminNo ,  // 주민번호
+    cheifYn  : state => state.cheifYn ,  // 팀장여부
+    roleCd   : state => state.roleCd  ,  // 역할코드
 }
 
 const mutations = {
@@ -64,7 +67,9 @@ const mutations = {
     [types.PSTN_DT  ](state, value) {	state.pstnDt   = value;    },
     [types.WITH_TERM](state, value) {	state.withTerm = value;    },
     [types.AGE      ](state, value) {	state.age      = value;    },
+    [types.SEX      ](state, value) {	state.sex      = value;    },
     [types.JUMIN_NO ](state, value) {	state.juminNo  = value;    },
+    [types.ROLE_CD  ](state, value) {	state.roleCd   = value;    },
 }
 
 export default {

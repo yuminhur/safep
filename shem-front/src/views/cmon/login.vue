@@ -34,7 +34,7 @@
             <ul>
                 <li>
                     <div class="buttonContainer marginTop35">
-                        <div class="buttonType1" @click="signIn">로그인</div>
+                        <div class="buttonType1" @click="login">로그인</div>
                     </div>
                 </li>
             </ul>
@@ -77,7 +77,7 @@ export default {
             $this.params.userPw = 'Ho3051!!';
             
         },
-        signIn: function() {
+        login: function() {
             
             let $this = this;
             
