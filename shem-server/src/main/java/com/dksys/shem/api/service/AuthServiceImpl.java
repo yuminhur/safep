@@ -3,6 +3,7 @@ package com.dksys.shem.api.service;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import javax.annotation.Resource;
 
@@ -94,6 +95,12 @@ public class AuthServiceImpl implements AuthService
         }
 		
 		return userInfo;
+	}
+	
+	@Override
+	public List<Map<String, String>> searchMenuAuthList(AccountVO params)
+	{
+		return dao.selectList("auth.searchMenuAuthList", params);
 	}
 	
 	public void logout() throws BizException

@@ -44,6 +44,20 @@
 	AND     A.LOGIN_PWD     = #{encUserPw}	</if>
     </select>
     
+    <select id="searchMenuAuthList" resultType="MybatisMap">
+
+    SELECT  A.MENU_NO
+	       ,A.MENU_NM
+           ,A.MENU_URL
+           ,A.UPPR_MENU_NO
+    FROM    TB_SHEM_MENU_BASE A
+            INNER JOIN TB_SHEM_MENU_ROLE B
+            ON  A.MENU_NO = B.MENU_NO
+            INNER JOIN TB_SHEM_USER_ROLE C
+            ON  C.ROLE_CD = B.ROLE_CD
+    WHERE   C.USER_ID = #{userId}
+    
+    </select>
     
 
 </mapper>

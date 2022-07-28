@@ -2,6 +2,7 @@ package com.dksys.shem.config;
 
 import javax.sql.DataSource;
 
+import org.apache.ibatis.session.ExecutorType;
 import org.apache.ibatis.session.SqlSessionFactory;
 import org.mybatis.spring.SqlSessionFactoryBean;
 import org.mybatis.spring.SqlSessionTemplate;
@@ -33,6 +34,12 @@ public class MybatisConfig
 	public SqlSessionTemplate sqlSessionTemplate(@Qualifier("sqlSessionFactory") SqlSessionFactory sqlSessionFactory)
 	{
 		return new SqlSessionTemplate(sqlSessionFactory);
+	}
+	
+	@Bean(name="batchSqlSessionTemplate")
+	public SqlSessionTemplate batchSqlSessionTemplate(@Qualifier("sqlSessionFactory") SqlSessionFactory sqlSessionFactory)
+	{
+		return new SqlSessionTemplate(sqlSessionFactory, ExecutorType.BATCH);
 	}
 	
 	@Bean(name="insaSqlSessionFactory")

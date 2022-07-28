@@ -17,7 +17,7 @@ public class OrgInfoJob
 	@Resource(name="insaSqlSessionTemplate")
     private SqlSessionTemplate insaDao;
 	
-	@Resource(name="sqlSessionTemplate")
+	@Resource(name="batchSqlSessionTemplate")
     private SqlSessionTemplate shemDao;
 	
 	public void process(String stndDt) throws Exception
@@ -28,22 +28,22 @@ public class OrgInfoJob
 //		this.syncJobLevel(stndDt);
 		
 		// 직위테이블 동기화
-		this.syncJobPosition(stndDt);
+//		this.syncJobPosition(stndDt);
 		
 		// 직책테이블 동기화
-		this.syncJobTitle(stndDt);
+//		this.syncJobTitle(stndDt);
 		
 		// 부서테이블 동기화
-		this.syncOrgUnit(stndDt);
+//		this.syncOrgUnit(stndDt);
 		
 		// 사원테이블 동기화
-		this.syncOrgPerson(stndDt);
+//		this.syncOrgPerson(stndDt);
 		
 		// 겸직테이블 동기화
-		this.syncAdditionJob(stndDt);
+//		this.syncAdditionJob(stndDt);
 		
 		// 직급정렬매핑테이블 동기화
-		this.syncOrgJobLevelSortMapping(stndDt);
+//		this.syncOrgJobLevelSortMapping(stndDt);
 		
 		// 직책정렬매핑테이블 동기화
 		this.syncOrgJobTitleSortMapping(stndDt);
@@ -101,6 +101,8 @@ public class OrgInfoJob
 		List<Map<String, String>> result = insaDao.selectList("insa.searchOrgPerson");
 		
 		int cnt = shemDao.insert("shem.main.insertOrgPerson", result);
+		shemDao.flushStatements();
+		
 		log.info("data count org/reg: {}/{}", result.size(), cnt);
 	}
 	
@@ -122,8 +124,14 @@ public class OrgInfoJob
 		
 		List<Map<String, String>> result = insaDao.selectList("insa.searchOrgJobLevelSortMapping");
 		
-		int cnt = shemDao.insert("shem.main.insertOrgJobLevelSortMapping", result);
-		log.info("data count org/reg: {}/{}", result.size(), cnt);
+		int delCnt = shemDao.delete("shem.main.deleteOrgJobLevelSortMapping");
+		
+		int insCnt = 0;
+		for ( Map<String, String> data : result ) 
+		{
+			insCnt = insCnt + shemDao.insert("shem.main.insertOrgJobLevelSortMapping", result);
+		}
+		log.info("data count org/del/reg: {}/{}/{}", result.size(), delCnt, insCnt);
 	}
 	
 	// 직책정렬매핑테이블 동기화
@@ -133,7 +141,13 @@ public class OrgInfoJob
 		
 		List<Map<String, String>> result = insaDao.selectList("insa.searchOrgJobTitleSortMapping");
 		
-		int cnt = shemDao.insert("shem.main.insertOrgJobTitleSortMapping", result);
-		log.info("data count org/reg: {}/{}", result.size(), cnt);
+		int delCnt = shemDao.delete("shem.main.deleteOrgJobTitleSortMapping");
+		
+		int insCnt = 0;
+		for ( Map<String, String> data : result ) 
+		{
+			insCnt = insCnt + shemDao.insert("shem.main.insertOrgJobTitleSortMapping", data);
+		}
+		log.info("data count org/del/reg: {}/{}/{}", result.size(), delCnt, insCnt);
 	}
 }
