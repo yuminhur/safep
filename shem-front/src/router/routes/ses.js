@@ -1,15 +1,23 @@
 export default [
-    // 평가 진행 
+    // 설문 실행 
     {
-        path: '/evl/evlPrcs/:srvyDivCd',
-        name: 'evl/evlPrcs',
-        component: () => import('@/views/ses/evl/evlPrcs.vue'),
-        props: true
+        path     : '/srvy/srvyPrcs/:srvyDivCds',
+        name     : 'srvy/srvyPrcs',
+        component: () => import('@/views/ses/srvy/srvyPrcs.vue'),
+        props    : true,
+        meta     : {
+                     requiresAuth : true,
+                     menuNo       : 'E200010'
+        }
     },
-    // 결과 조회
+    // 근로자 특성 펼가 결과 조회
     {
-        path: '/evl/rsltSrch',
-        name: 'evl/rsltSrch',
-        component: () => import('@/views/ses/evl/rsltSrch.vue')
+        path     : '/srvy/workCharEvlRsltSrch',
+        name     : 'srvy/workCharEvlRsltSrch',
+        component: () => import('@/views/ses/srvy/workCharEvlRsltSrch.vue'),
+        meta     : {
+                     requiresAuth : true,
+                     menuNo       : 'E200010'
+        }
     },
 ]
