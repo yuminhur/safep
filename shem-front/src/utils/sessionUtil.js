@@ -125,5 +125,22 @@ export const SessionUtil = {
 
     clearUserInfo: function() {
         this.removeStorageData(types.USER_INFO);
+    },
+
+    setMenuAuthList: function(menuAuthList) {
+        this.setLocalStorageData('MENU_AUTH_LIST', {'MENU_AUTH_LIST': menuAuthList})
+    },
+
+    getMenuAuthList: function() {
+        const data = this.getLocalStorageData('MENU_AUTH_LIST');
+        if ( !!data ) {
+            return data['MENU_AUTH_LIST']
+        } else {
+            return '';
+        }
+    },
+
+    clearMenuAuthList: function() {
+        this.removeLocalStorageData('MENU_AUTH_LIST');
     }
 }

@@ -54,6 +54,7 @@ export default {
     },
     computed: {
         getEmpNm: function() {
+            console.log('getEmpNm');
             if ( this.WebUtil.isNull(SessionUtil.getUserInfo()) ) {
                 return '';
             } else {

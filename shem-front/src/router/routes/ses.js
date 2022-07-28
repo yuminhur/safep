@@ -6,8 +6,8 @@ export default [
         component: () => import('@/views/ses/srvy/srvyPrcs.vue'),
         props    : true,
         meta     : {
-                     requiresAuth : true,
-                     menuNo       : 'E200010'
+            requiresAuth : true,
+            menuNo       : 'E200010'
         }
     },
     // 근로자 특성 펼가 결과 조회
@@ -16,8 +16,8 @@ export default [
         name     : 'srvy/workCharEvlRsltSrch',
         component: () => import('@/views/ses/srvy/workCharEvlRsltSrch.vue'),
         meta     : {
-                     requiresAuth : true,
-                     menuNo       : 'E200010'
+            requiresAuth : true,
+            menuNo       : 'E200010'
         }
     },
 ]

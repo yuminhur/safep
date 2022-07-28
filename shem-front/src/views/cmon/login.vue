@@ -70,8 +70,12 @@ export default {
         initData: function() {
             let $this = this;
             ComUtil.clearSession();
-            $this.params.userId = 'iris.ncp1';
-            $this.params.userPw = 'initpw1!';
+            // $this.params.userId = 'iris.ncp1';
+            // $this.params.userPw = 'initpw1!';
+
+            $this.params.userId = 'seungpil.ko';
+            $this.params.userPw = 'Ho3051!!';
+            
         },
         signIn: function() {
             
@@ -84,8 +88,10 @@ export default {
                 $this.doPost('/shem/login', params).then(function(response) {
                     
                     if ( response.data.rtnCd == '00' ) {
-                        SessionUtil.setUserInfo(response.data.rtnData);
+                        SessionUtil.setUserInfo(response.data.rtnData.userInfo);
+                        SessionUtil.setMenuAuthList(response.data.rtnData.menuAuthList)
                         console.log(SessionUtil.getUserInfo());
+                        console.log(SessionUtil.getMenuAuthList());
                         router.replace({name: 'home'});
                     } else {
                         $this.alert(response.data.rtnMsg);

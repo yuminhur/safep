@@ -809,6 +809,7 @@ export const ComUtil = {
     clearSession: function() {
         SessionUtil.clearToken();
         SessionUtil.clearUserInfo();
+        SessionUtil.clearMenuAuthList();
     },
 
     // 모바일 웹으로 계속 보기 체크

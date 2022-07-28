@@ -26,23 +26,39 @@ const router = createRouter({
 
 router.beforeEach(function(to, from, next) {
     console.log(from.path + '->' + to.path);
-
-    if ( to.name !== 'login'   &&
-         to.name !== 'home'   &&
-         to.name !== 'pubMain' && 
-         to.name !== 'sample/main' &&
-         to.name.indexOf('sample') !== 0 )
+    
+    if ( !to.matched.some(data => data.meta) )
     {
-        const tokn = SessionUtil.getToken();
-        if ( tokn ) {
-            next();
-        } else {
-            next({ name: 'login' })
-        }
+        alert('라우트 정보에 메타정보를 입력하시기 바랍니다.');
+        next(false);
     }
-    else
+
+    const record = to.matched.find(data => data.meta.requiresAuth);
+    if ( record )
     {
-        next();
+        if ( SessionUtil.getToken() )
+        {
+            // 권한체크
+            const menuList = SessionUtil.getMenuAuthList();
+            if ( !record.meta.menuNo || !menuList.some(data => data.menuNo === record.meta.menuNo) )
+            {
+                alert('해당 메뉴에 대한 권한이 없습니다.\n관리자에게 문의하시기 바랍니다.');
+                next(false);
+            }
+            else
+            {
+                next();
+            }
+        }
+        else
+        {
+            next({
+                name: 'login',
+                query: {
+                    redirect: to.fullPath
+                }
+            })
+        }
     }
 });
 
