@@ -40,8 +40,10 @@ router.beforeEach(function(to, from, next) {
             next({ name: 'login' })
         }
     }
-
-    next();
+    else
+    {
+        next();
+    }
 });
 
 // router.beforeEach(function(to, from, next) {
