@@ -17,7 +17,7 @@ export default [
         component: () => import('@/views/ses/srvy/workCharEvlRsltSrch.vue'),
         meta     : {
             requiresAuth : true,
-            menuNo       : 'E200010'
+            menuNo       : 'E200020'
         }
     },
 ]
