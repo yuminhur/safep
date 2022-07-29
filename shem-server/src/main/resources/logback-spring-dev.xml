@@ -13,6 +13,13 @@
             <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{10} - %msg%n</pattern>
         </encoder>
     </appender>
+    
+    <!-- Console -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{10} - %msg%n</pattern>
+        </encoder>
+    </appender>
 
     <!-- query log -->
     <logger name="jdbc.connection"     level="error" additivity="false"><appender-ref ref="FILE"/></logger>
@@ -28,6 +35,7 @@
 
     <root level="info">
         <appender-ref ref="FILE" />
+        <appender-ref ref="CONSOLE" />
     </root>
     
 </configuration>

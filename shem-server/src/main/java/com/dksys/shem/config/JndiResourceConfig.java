@@ -3,7 +3,9 @@ package com.dksys.shem.config;
 import javax.naming.NamingException;
 import javax.sql.DataSource;
 
+import org.springframework.beans.factory.FactoryBean;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
@@ -17,11 +19,11 @@ import lombok.extern.slf4j.Slf4j;
 @Profile("!local")
 public class JndiResourceConfig
 {
-	@Value("${datasource.jndi.insa}")
-	private String insaJndiName;
-	
-	@Value("${datasource.jndi.shem}")
+	@Value("${spring.datasource.primary.jndi-name:DASSET}")
 	private String shemJndiName;
+	
+	@Value("${spring.datasource.secondary.jndi-name:INSA}")
+	private String insaJndiName;
 	
 	@Bean(name="shemDataSource")
 	@Primary
@@ -47,6 +49,19 @@ public class JndiResourceConfig
         bean.afterPropertiesSet();
         return (DataSource) bean.getObject();
     }
+	
+//	@Bean(name="shemDataSource")
+//	@Primary
+//	@ConfigurationProperties(prefix="spring.datasource.primary")
+//	public FactoryBean primaryDataSource() {
+//	    return new JndiObjectFactoryBean();
+//	}
+//
+//	@Bean(name="insaDataSource")
+//	@ConfigurationProperties(prefix="spring.datasource.secondary")
+//	public FactoryBean secondaryDataSource() {
+//	    return new JndiObjectFactoryBean();
+//	}
 	
 
 }

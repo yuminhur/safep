@@ -2,11 +2,13 @@ spring:
   config: 
     activate: 
       on-profile: dev
-       
-datasource: 
-  jndi: 
-    health: DASSET
-    insa: INSA
+  datasource:
+    primary:
+      jndi-name: DASSET
+      expected-type: javax.sql.DataSource 
+    secondary: 
+      jndi-name: INSA
+      expected-type: javax.sql.DataSource 
 
 logging:
   config: classpath:logback-spring-dev.xml

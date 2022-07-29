@@ -34,6 +34,9 @@
                  WHEN A.CHEIF_FLAG = 0     THEN 'Y'
                  ELSE 'N'
             END                                 AS CHEIF_YN  -- 팀장여부
+           ,(SELECT ROLE_CD
+             FROM   SHEM_MAIN.TB_SHEM_USER_ROLE
+             WHERE  USER_ID = A.SOCIAL_PER_ID)  AS ROLE_CD
 	FROM    SHEM_MAIN.ORG_PERSON A
 	        INNER JOIN SHEM_MAIN.ORG_UNIT B
 	        ON  B.ORG_ID = A.ORG_ID
@@ -47,9 +50,6 @@
     <select id="searchMenuAuthList" resultType="MybatisMap">
 
     SELECT  A.MENU_NO
-	       ,A.MENU_NM
-           ,A.MENU_URL
-           ,A.UPPR_MENU_NO
     FROM    TB_SHEM_MENU_BASE A
             INNER JOIN TB_SHEM_MENU_ROLE B
             ON  A.MENU_NO = B.MENU_NO

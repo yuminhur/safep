@@ -29,4 +29,5 @@ public class AccountVO
 	private String sex;         // 성별
 	private String juminNo;		// 주민번호
 	private String cheifYn;     // 팀장여부
+	private String roleCd;      // 역할코드
 }
