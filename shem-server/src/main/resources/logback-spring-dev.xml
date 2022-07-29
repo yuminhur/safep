@@ -3,9 +3,9 @@
 
 	<!-- FILE -->
     <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
-	    <file>/WAS/JEUS/logs/DEV_SHEM_HEALTH/APP/app.log</file>
+	    <file>/WAS/JEUS/logs/DEV_SHEM_MAIN/APP/app.log</file>
         <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
-            <fileNamePattern>ses-server-%d{yyyy-MM-dd}.log</fileNamePattern>
+            <fileNamePattern>shem-server-%d{yyyy-MM-dd}.log</fileNamePattern>
             <maxHistory>30</maxHistory>
         </rollingPolicy>
 
