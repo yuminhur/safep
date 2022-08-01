@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="srvy.srvyGuide">
+	<select id ="searchSrvyinfo" resultType="mybatisMap">
+		SELECT  SSB.SRVY_NO                  AS SRVY_NO           
+			  , SSB.SRVY_DIV_CD              AS SRVY_DIV_CD       
+			  , SSB.SRVY_NM                  AS SRVY_NM           
+			  , SSB.SRVY_ENFC_YY             AS SRVY_ENFC_YY      
+			  , SSB.SRVY_PER_FR              AS SRVY_PER_FR       
+			  , SSB.SRVY_PER_TO              AS SRVY_PER_TO       
+			  , SSB.BTN_ACTV_PER_FR          AS BTN_ACTV_PER_FR   
+			  , SSB.BTN_ACTV_PER_TO          AS BTN_ACTV_PER_TO   
+			  , SSB.RETRY_PER_FR             AS RETRY_PER_FR      
+			  , SSB.RETRY_PER_TO             AS RETRY_PER_TO      
+			  , SSB.RSLT_SRCH_PER_FR         AS RSLT_SRCH_PER_FR  
+			  , SSB.RSLT_SRCH_PER_TO         AS RSLT_SRCH_PER_TO  
+			  , SSB.QUST_SEQ_YN              AS QUST_SEQ_YN       
+			  , SSB.REF_NO                   AS REF_NO            
+			  , SSB.QUST_TYPE_GRP_NO         AS QUST_TYPE_GRP_NO  
+		FROM   TB_SES_SRVY_BASE SSB   
+		WHERE  1=1
+		AND    SSB.DEL_YN = 'N'
+		AND    SSB.SRVY_DIV_CD = 'WORK_CHAR'
+		AND    (TO_CHAR(SYSDATE,'YYYYMMDD') BETWEEN SSB.SRVY_PER_FR AND SSB.SRVY_PER_TO
+		        AND    EXISTS (SELECT 1
+					               FROM   TB_SES_SRVY_TRGT SST
+					               WHERE  SSB.SRVY_NO = SST.SRVY_NO
+					               AND    SST.TRGT_USER_ID = #{userId}
+					               AND    SST.SRVY_RD      = 1
+					               AND    SST.SRVY_PRCS_STAT_CD != 'CPL'
+					               AND    SST.DEL_YN = 'N'))
+		OR    (TO_CHAR(SYSDATE,'YYYYMMDD') BETWEEN SSB.RETRY_PER_FR AND SSB.RETRY_PER_TO
+		        AND     EXISTS (SELECT 1
+					               FROM   TB_SES_SRVY_TRGT SST
+					               WHERE  SSB.SRVY_NO = SRVY_NO
+					               AND    SST.TRGT_USER_ID = #{userId}
+					               AND    SST.SRVY_RD      > 1
+					               AND    SST.SRVY_PRCS_STAT_CD != 'CPL'
+					               AND    SST.DEL_YN = 'N'))
+	</select>
+</mapper>
