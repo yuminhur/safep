@@ -14,8 +14,8 @@
             <div class="wrap1200">
                 <ul>
                     <li><a href="#">안전신문고</a></li>
-                    <li><router-link to="/srvy/srvyPrcs/strs">직무스트레스 평가</router-link></li>
-                    <li><router-link to="/srvy/srvyPrcs/safety">안전특성평가</router-link></li>
+                    <li><router-link to="/ses/srvy/srvyPrcs/strs">직무스트레스 평가</router-link></li>
+                    <li><router-link to="/ses/srvy/srvyGuide/safety">안전특성평가</router-link></li>
                 </ul>
             </div>
         </nav>
