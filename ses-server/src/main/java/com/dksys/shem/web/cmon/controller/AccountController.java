@@ -1,4 +1,4 @@
-package com.dksys.shem.web.cmon.contoller;
+package com.dksys.shem.web.cmon.controller;
 
 import java.util.Map;
 
