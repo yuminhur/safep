@@ -9,10 +9,10 @@ export const MONTH_6 = 'MONTH_6';
 export const YEAR_1  = 'YEAR_1';
 export const YEAR_3  = 'YEAR_3';
 
-export const DATE_FORMAT = 'YYYY/MM/DD';
+export const DATE_FORMAT = 'YYYY-MM-DD';
 export const TIME_FORMAT = 'HH:mm:ss';
 export const DATETIME_FORMAT = DATE_FORMAT + '. ' + 'HH:mm';
-export const SHORT_DATETIME_FORMAT = 'YY/MM/DD' + '. ' + 'HH:mm';
+export const SHORT_DATETIME_FORMAT = 'YY-MM-DD' + '. ' + 'HH:mm';
 
 export const DATE_FORMAT_WITHOUT_DELIMETER = 'YYYYMMDD';
 export const TIME_FORMAT_WITHOUT_DELIMETER = 'HHmmss';

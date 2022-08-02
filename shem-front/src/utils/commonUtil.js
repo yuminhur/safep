@@ -1,8 +1,11 @@
 import { WebUtil } from '@/utils/webUtil.js'
 import { SessionUtil } from '@/utils/sessionUtil.js'
 import { AjaxUtil } from '@/utils/ajaxUtil.js'
+import axios from '@/utils/axiosUtil.js'
 import store from '@/store'
+import * as types from '@/store/mutation-types'
 import router from '@/router'
+import { _ } from 'core-js'
 
 export const ComUtil = {
 
@@ -191,7 +194,7 @@ export const ComUtil = {
             ext[ext.length - 1].toLowerCase() != "jpeg" &&
             ext[ext.length - 1].toLowerCase() != "png") {
 
-            Swal.alert(["확장자명이 .jpeg, .jpg, .png만 사용 가능합니다.", "warning"]);
+            WebUtil.alert("확장자명이 .jpeg, .jpg, .png만 사용 가능합니다.");
             return false;
         }
 
@@ -202,7 +205,7 @@ export const ComUtil = {
         // console.log(valueStr);
         var re =/[\~!@#$%<>^&*\\()\=+_|'"]/gi;
         if (re.test(valueStr)) {
-            Swal.alert(["Do not use space or special character.", "warning"]);
+            WebUtil.alert("Do not use space or special character.");
             valueStr = valueStr.replace(re,"");
         }
         // console.log(valueStr);
@@ -221,7 +224,7 @@ export const ComUtil = {
 
     limitCharSize : function(valueStr, limitLen) {
         if (String(valueStr).length > limitLen) {
-            Swal.alert([limitLen + '자 이내로 작성해 주세요.', "warning"]);
+            WebUtil.alert(limitLen + '자 이내로 작성해 주세요.');
             valueStr = String(valueStr).substring(0, limitLen);
         }
         return valueStr;
@@ -243,7 +246,7 @@ export const ComUtil = {
             }
             if(mbytes > limitByte) {
                 valueStr.value = String(valueStr.value).substr(0,i);
-                Swal.alert([$.t('common.valid.input.length.byte', {0: limitByte}), 'warning']);
+                WebUtil.alert('최대 입력바이트가 넘었습니다.');
                 break;
             }
         }
@@ -253,7 +256,6 @@ export const ComUtil = {
     onlyNumCheck : function(valueStr) {
         var re = /^[0-9\r\n]+$/;
         if (!re.test(valueStr)) {
-            //Swal.alert([$.t('common.numinert.chk'), 'warning']);
             valueStr = String(valueStr).replace(/[^0-9]/g,'');
         }
 
@@ -269,7 +271,7 @@ export const ComUtil = {
         //Option(1) : 오직 숫자만 허용 시
         if(!option || option == 1) {
             if (!re.test(valueStr)) {
-                Swal.alert([$.t('common.numinert.chk'), 'warning']);
+                WebUtil.alert('숫자만 입력가능합니다.');
                 valueStr = String(valueStr).replace(/[^0-9]/g,'');
             }
         }
@@ -277,7 +279,7 @@ export const ComUtil = {
         if(option && option == 2) {
             re = /^[0-9.\r\n]+$/;
             if (!re.test(valueStr)) {
-                Swal.alert([$.t('common.numinert.chk'), 'warning']);
+                WebUtil.alert('숫자형식이 잘못되었습니다.');
                 valueStr = String(valueStr).replace(/[^0-9.]/g,'');
             }
         }
@@ -289,7 +291,7 @@ export const ComUtil = {
 
         //if (!reg.test(valueStr)) {
         if (!$.isNumeric(valueStr)) {
-        Swal.alert([$.t('common.numinert.chk'), 'warning']);
+            WebUtil.alert('숫자형식이 잘못되었습니다.');
         //Option(3) : +-, 소숫점 까지 모두 허용
         if(option && option == 3) {
             valueStr = String(valueStr).replace(/[^0-9.]/g,'');
@@ -323,7 +325,7 @@ export const ComUtil = {
         if(!((key == 8) || (key == 9) || (key == 13) || (key == 16) || (key == 37) || (key == 39) || (key == 116))
             || ($event.type == "keyup" && $event.ctrlKey && key == 86)){
             if(re.test(valueStr)) {
-                Swal.alert([$.t('common.numinert.chk'), 'warning']);
+                WebUtil.alert('숫자형식이 잘못되었습니다.');
                 valueStr = valueStr.replace(/[^0-9\r\n]+/gm,"");
                 return valueStr;
             }
@@ -398,7 +400,7 @@ export const ComUtil = {
     engNumCheck : function(fieldValue) {
         var re = /^[A-Za-z0-9+]*$/;
         if (!re.test(fieldValue)) {
-            Swal.alert(['영문, 숫자만 입력 가능합니다.', 'warning']);
+            WebUtil.alert('영문, 숫자만 입력 가능합니다.');
             fieldValue = String(fieldValue).replace(/[^A-Za-z0-9]/g,'');
         }
 
@@ -408,8 +410,8 @@ export const ComUtil = {
     checkInputValue : function(fieldValue) {
         var pattern = /(^[a-zA-Z0-9 -/:-@\[-\`\{-\~]+$)/;
         if(fieldValue != "" && !pattern.test(fieldValue)){
-            Swal.alert(["Please enter alphabet, number and symbol only", "warning"])
-                return false;
+            WebUtil.alert("Please enter alphabet, number and symbol only", "warning");
+            return false;
         }
     },
 
@@ -761,70 +763,79 @@ export const ComUtil = {
         return WebUtil.isNotNull(SessionUtil.getUserId());
     },
 
+    /**
+     * AjaxUtil 사용 로그아웃
+     **/
+    // logout : function() {
+    //     let $this = this;
+    //     AjaxUtil.post({
+    //         url: '/shem/logout.sh',
+    //         loadYn : false,
+    //         reqType: "json",
+    //         success: function(response) {
+    //             if ( response.rtnCd === '00' ) {
+    //                 $this.clearSession();
+    //             }
+    //         },
+    //         error: function(errMsg, response) {
+
+    //         },
+    //         complete : function() {
+
+    //         }
+    //     });
+    // },
+    
     logout : function() {
         let $this = this;
-        AjaxUtil.post({
-            url: '/shem/logout.sh',
-            loadYn : false,
-            reqType: "json",
-            success: function(response) {
-                if ( response.rtnCd === '00' ) {
-                    $this.clearSession();
-                }
-            },
-            error: function(errMsg, response) {
-
-            },
-            complete : function() {
-
+        axios.post('/shem/logout.sh').then(function(response) {
+                    
+            if ( response.data.rtnCd == '00' ) {
+                $this.clearSession();
+                router.replace({name: 'home'});
+                WebUtil.alert('로그아웃이 되었습니다.');
+            } else {
+                WebUtil.alert(response.data.rtnMsg);
+            }
+        }, function(error) {
+            if ( !!error.response.data.rtnMsg ) {
+                WebUtil.alert(error.response.data.rtnMsg);
             }
         });
     },
 
     clearSession: function() {
+        store.commit(types.USER_NM, '');
         SessionUtil.clearToken();
         SessionUtil.clearUserInfo();
         SessionUtil.clearMenuAuthList();
     },
 
-    // 모바일 웹으로 계속 보기 체크
-    checkApp : function() {
-        if(!isApp() && WebUtil.getCookie('viewMW') == '') {
-            window.addEventListener('DOMContentLoaded', (event) => {
-                LayerUtil.confirm({
-                    msg: '모바일 웹 화면에서 계속 보시겠습니까?',
-                    btnOk: '앱에서 보기',
-                    btnCncl: '하루동안 모바일 웹에서 보기',
-                    callback: function (resYn) {
-                        if (resYn) {
+    validSrvyPrcs: function(srvyDivCd) {
 
-                            var targetUrl = encodeURIComponent(location.href);
-
-                            if(isIosApp()){
-                                // 스토어 이동
-                                var visitedAt = (new Date()).getTime();
-                                setTimeout(
-                                function () {
-                                    if ((new Date()).getTime() - visitedAt < 2000) {
-                                        location.href = "https://apps.apple.com/kr/app/id1506727566";
-                                    }
-                                }, 500);
-
-                                setTimeout(
-                                function () {
-                                    location.href = "wonderplace://open?url=" + targetUrl;
-                                }, 0);
-                            }
-
-                            if(isAndroidApp()){
-                                location.href = "Intent://open?url=" + targetUrl + "#Intent;scheme=wonderplace;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.wonder.wonderplace;end";
-                            }
-                        } else {
-                            WebUtil.setCookie("viewMW", true, 1);
-                        }
-                    }
-                });
-            });
+        const srvyInfo = _.find(SessionUtil.getSrvyTrgtList(), ['srvyDivCd', srvyDivCd]);
+        if ( !srvyInfo )
+        {
+            return false;
         }
-    },
+        else
+        {
+            const currDt = DateUtil.getCurrDate(DateUtil.DATE_FORMAT_WITHOUT_DELIMETER);
+            if ( srvyInfo.srvyRd === '1' && moment(currDt).isBetween(srvyInfo.srvyPerFr, srvyInfo.srvyPerTo) )
+            {
+                return true;
+            }
+            else
+            {
+                if ( moment(currDt).isBetween(srvyInfo.retryPerFr, srvyInfo.retryPerTo) )
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+        }
+    }
 }

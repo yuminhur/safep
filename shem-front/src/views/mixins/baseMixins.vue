@@ -126,16 +126,12 @@ const baseMixins = {
                 }
             }
 
-            alert(content);
-
-            // 추후 변경되면 수정한다.
-            // if ( WebUtil.isNotNull(content) ) {
-            //     this.$store.commit(types.ALERT_TITLE  , title);
-            //     this.$store.commit(types.ALERT_CONTENT, content);
-            //     this.$store.commit(types.ALERT_DIALOG , true);
-            // } else {
-            //     console.log('내용을 넣어주세요.');
-            // }
+            
+            if ( WebUtil.isNotNull(content) ) {
+                WebUtil.alert(content, title);
+            } else {
+                console.log('내용을 넣어주세요.');
+            }
         },
         confirm: function(opt) {
 

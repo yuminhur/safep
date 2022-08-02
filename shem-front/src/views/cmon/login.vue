@@ -91,10 +91,12 @@ export default {
                     
                     if ( response.data.rtnCd == '00' ) {
                         SessionUtil.setUserInfo(response.data.rtnData.userInfo);
-                        SessionUtil.setMenuAuthList(response.data.rtnData.menuAuthList)
+                        SessionUtil.setMenuAuthList(response.data.rtnData.menuAuthList);
+                        SessionUtil.setSrvyTrgtList(response.data.rtnData.srvyTrgtList);
                         $this.$store.commit(types.USER_NM, response.data.rtnData.userInfo.empNm);
                         console.log(SessionUtil.getUserInfo());
                         console.log(SessionUtil.getMenuAuthList());
+                        console.log(SessionUtil.getSrvyTrgtList());
                         router.replace({name: 'home'});
                     } else {
                         $this.alert(response.data.rtnMsg);

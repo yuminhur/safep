@@ -21,7 +21,7 @@ export const SessionUtil = {
         var expireTime = new Date();
 
         if (useCache === undefined || useCache != false) {
-            expireTime.setMinutes(expireTime.getMinutes() + 60);
+            expireTime.setMinutes(expireTime.getMinutes() + 240);
 
             obj['expireTime'] = expireTime.getTime();
         }
@@ -61,7 +61,7 @@ export const SessionUtil = {
         var expireTime = new Date();
 
         if (useCache === undefined || useCache != false) {
-            expireTime.setMinutes(expireTime.getMinutes() + 60);
+            expireTime.setMinutes(expireTime.getMinutes() + 240);
 
             obj['expireTime'] = expireTime.getTime();
         }
@@ -142,5 +142,22 @@ export const SessionUtil = {
 
     clearMenuAuthList: function() {
         this.removeLocalStorageData('MENU_AUTH_LIST');
+    },
+
+    setSrvyTrgtList: function(srvyTrgtList) {
+        this.setLocalStorageData('SRVY_TRGT_LIST', {'SRVY_TRGT_LIST': srvyTrgtList})
+    },
+
+    getSrvyTrgtList: function() {
+        const data = this.getLocalStorageData('SRVY_TRGT_LIST');
+        if ( !!data ) {
+            return data['SRVY_TRGT_LIST']
+        } else {
+            return '';
+        }
+    },
+
+    clearSrvyTrgtList: function() {
+        this.removeLocalStorageData('SRVY_TRGT_LIST');
     }
 }

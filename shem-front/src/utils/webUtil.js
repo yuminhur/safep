@@ -479,9 +479,10 @@ export const WebUtil = {
     },
 
     alert: function(content, title) {
-        store.commit(types.ALERT_TITLE  , title);
-        store.commit(types.ALERT_CONTENT, content);
-        store.commit(types.ALERT_DIALOG , true);
+        window.alert(content);
+        // store.commit(types.ALERT_TITLE  , title);
+        // store.commit(types.ALERT_CONTENT, content);
+        // store.commit(types.ALERT_DIALOG , true);
     },
 
     setCookie :  function (name, value, expire){

@@ -6,6 +6,8 @@
                 <div class="user_info">
                     <img :src="require('@/static/img/custom/profile.png')" />
                     <span>{{getUserNm}}</span>
+                    <router-link v-show="!getUserNm" to="/login" class="navi_home">로그인</router-link>
+                    <span v-show="getUserNm" @click="logout">로그아웃</span>
                 </div>
                 <span>DK SHE에 오신걸 환영합니다!</span>
             </div>
@@ -24,6 +26,7 @@
 
 <script>
 
+import { ComUtil } from '@/utils/commonUtil.js'
 import baseMixins from '@/views/mixins/baseMixins.vue'
 
 export default {
@@ -37,6 +40,9 @@ export default {
         init: function() {
             let $this = this;
         },
+        logout: function() {
+            ComUtil.logout();
+        }
     },
     computed: {
         getUserNm() {

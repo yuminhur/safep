@@ -1,9 +1,3 @@
-// import { createApp } from 'vue'
-// import App from './App.vue'
-
-// createApp(App).mount('#app')
-
-
 import { createApp } from 'vue'
 import App from '@/App.vue'
 import axios from "axios"
@@ -81,6 +75,11 @@ import PrimeVue from 'primevue/config';
 /**
  * Axios
  * npm install --save axios
+ */
+
+/**
+ * 
+ * npm install --save vuex-persistedstate
  */
 
 /**

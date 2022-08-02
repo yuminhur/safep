@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { SessionUtil } from '@/utils/sessionUtil.js'
+import { ComUtil } from '@/utils/commonUtil.js'
 import * as types from '@/store/mutation-types'
 import store from '@/store'
 // import mitt from 'mitt'
@@ -47,7 +48,13 @@ router.beforeEach(function(to, from, next) {
             }
             else
             {
-                next();
+                // 여기서 설문시작페이지와 설문진행페이지가 접근이 되면 설문대상여부를 확인한다.
+                if ( ComUtil.validSrvyPrcs(to.params.srvyDivCds) ) {
+                    next();
+                } else {
+                    alert('대상이 아니거나 설문이 가능한 기간이 아닙니다.');
+                    next(false);
+                }
             }
         }
         else
