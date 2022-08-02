@@ -19,7 +19,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter
 {
 	public static String[] AUTH_SKIP_URIS = new String[] {
 		"/common/v1/heartbeat",
-		"/shem/login",	// 로그인
+		"/shem/login.sh",	// 로그인
 	};
 	
 	@Autowired

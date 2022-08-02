@@ -24,7 +24,7 @@ public class AuthController
 	@Autowired
 	private AuthService authService;
 	
-	@RequestMapping("/login")
+	@RequestMapping("/login.sh")
 	public RtnMsg login(@RequestBody AccountVO params) throws BizException
 	{
 		AccountVO userInfo = authService.login(params);
@@ -41,7 +41,7 @@ public class AuthController
 		return vo;
 	}
 	
-	@RequestMapping("/logout")
+	@RequestMapping("/logout.sh")
 	public RtnMsg logout() throws BizException
 	{
 		authService.logout();
