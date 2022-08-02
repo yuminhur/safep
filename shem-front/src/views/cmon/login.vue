@@ -50,6 +50,8 @@ import { SessionUtil } from '@/utils/sessionUtil.js'
 import { ComUtil } from '@/utils/commonUtil.js'
 import { WebUtil } from '@/utils/webUtil.js'
 
+import * as types from '@/store/mutation-types'
+
 import baseMixins from '@/views/mixins/baseMixins.vue'
 
 export default {
