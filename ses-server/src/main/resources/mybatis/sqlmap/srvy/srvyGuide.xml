@@ -2,7 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <mapper namespace="srvy.srvyGuide">
-	<select id ="searchSrvyinfo" resultType="mybatisMap">
+	<select id ="searchSrvyInfo" resultType="mybatisMap">
 		SELECT  SSB.SRVY_NO                  AS SRVY_NO           
 			  , SSB.SRVY_DIV_CD              AS SRVY_DIV_CD       
 			  , SSB.SRVY_NM                  AS SRVY_NM           
@@ -21,7 +21,7 @@
 		FROM   TB_SES_SRVY_BASE SSB   
 		WHERE  1=1
 		AND    SSB.DEL_YN = 'N'
-		AND    SSB.SRVY_DIV_CD = 'WORK_CHAR'
+		AND    SSB.SRVY_DIV_CD = #{srvyDivCD}
 		AND    (TO_CHAR(SYSDATE,'YYYYMMDD') BETWEEN SSB.SRVY_PER_FR AND SSB.SRVY_PER_TO
 		        AND    EXISTS (SELECT 1
 					               FROM   TB_SES_SRVY_TRGT SST
