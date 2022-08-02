@@ -3,7 +3,7 @@
         <div class="cont">
             <div class="wrap1200">
                 <div class="tit_box center">
-                    <div class="tit_a">{{}}</div>
+                    <div class="tit_a">{{params.srvyDivCd}}</div>
                 </div>
                 <div class="user_data_list" v-if="srvyPrcsYn=='N'">
                     <div>
@@ -52,7 +52,6 @@ export default {
           , params : {
                 userId        : ''                      //사용자_ID
               , srvyDivCd     : ''                      //설문_구분_코드
-              , srvyPrcsYn    : 'N'                     //설문_진행_여부
             },
             
             //설문_정보
@@ -106,8 +105,11 @@ export default {
             let params = $this.params;
 
              $this.doPost("/ses/srvy/srvyGuide/searchSrvyInfo.ss", params).then(function(response) {
-                    
-                if ( response.data.rtnCd == '00' ) {
+                 
+                if ( response.data.rtnCd != '00' ) {
+                    $this.alert("조회 오류");
+                }
+                if (response.data.rtnData.srvyInfo != null){ 
                     
                     $this.srvyPrcsYn  = 'Y';  
                     $this.btnText     = '평가 참여하기';
@@ -115,10 +117,9 @@ export default {
                     
                     _.forEach($this.srvyInfo, function(val, key) {
                         if($this.srvyInfo[key] == ''){
-                            $this.srvyInfo[key] = response.data.rtnData.srvyInfo[key] ;
+                           $this.srvyInfo[key] = response.data.rtnData.srvyInfo[key] ;
                         }
                     });
-
                 }
             }, function(error) {
                 console.log(error);
@@ -135,11 +136,54 @@ export default {
                 WebUtil.setStorageData('srvyInfo',{
                     srvyNo        : $this.srvyInfo.srvyNo         //설문_번호
                   , srvyDivCd     : $this.srvyInfo.srvyDivCd      //설문_구분_코드 
-                  , qustTypeGrpNo : $this.srvyInfo.qustTypeGrpNo  //질문_유형_그룹_번호
-                  , refNo         : $this.srvyInfo.refNo          //참고치_번호
                 })
                 router.push({name: 'srvy/srvyPrcs'});
             }
+        },
+        resetDate: function(){
+            
+            let $this = this;
+            let userInfo = SessionUtil.getUserInfo();
+            let userId ;
+            if(WebUtil.isNotNull(userInfo)){
+                 userId = userInfo.userId;
+            }
+            $this.srvyPrcsYn = 'N'           //설문_진행_여부
+            $this.btnText    = '메인 홈으로' //버튼_텍스트 
+
+            $this.params = {
+                userId        : userId                      //사용자_ID
+              , srvyDivCd     : ''                      //설문_구분_코드
+            },
+            
+            //설문_정보
+            $this.srvyInfo = {
+                srvyTrgt      : '사업장 소속의 전 근로자' //설문_대상
+              , btnActvPerFr  : ''                      //버튼_활성화_기간_FR
+              , btnActvPerTo  : ''                      //버튼_활성화_기간_TO
+              , qustSeqYn     : ''                      //질문_순차_여부
+              , qustTypeGrpNo : ''                      //질문_유형_그룹_번호
+              , refNo         : ''                      //참고치_번호
+              , retryPerFr    : ''                      //재평가_기간_FR
+              , retryPerTo    : ''                      //재평가_기간_TO
+              , rsltSrchPerFr : ''                      //결과_조회_기간_FR
+              , rsltSrchPerTo : ''                      //결과_조회_기간_TO
+              , srvyDivCd     : ''                      //설문_구분_코드 
+              , srvyDivCdNm   : ''                      //설문_구분_코드_명
+              , srvyEnfcYy    : ''                      //설문_시행_년
+              , srvyNm        : ''                      //설문_명
+              , srvyNo        : ''                      //설문_번호
+              , srvyPerFr     : ''                      //설문_기간_FR
+              , srvyPerTo     : ''                      //설문_기간_TO
+            } 
+        }
+    },
+
+    watch: {
+        'srvyDivCds': function(){
+            
+            this.resetDate();           
+            this.init();
         }
     },
     mounted: function () {

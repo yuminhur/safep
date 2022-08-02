@@ -4,7 +4,7 @@
         <div class="cont">
             <div class="wrap1200">
                 <div class="tit_box center">
-                    <div class="tit_a">{{srvyInfo.srvyNm}}</div>
+                    <div class="tit_a">{{params.srvyDivCd}}</div>
                     <div class="sub_tit_a">{{srvyInfo.srvyDivCdNm}} : {{srvyInfo.charEvlQustCnt}}문항 · 사고경험 : {{srvyInfo.acdtExprQustCnt}}문항 | 총 {{srvyInfo.qustTotCnt}}문항</div>
                     <ul class="progress_bar center">
                         <li v-for="(item,idx) in qustInfoList" v-bind:key="idx" class="progress_bar_on">{{idx+1}}</li>
@@ -49,7 +49,7 @@
                 </div>
                 <div class="srvy_btn_wrap">
                     <a hef="#" class="btn_next_lg center" v-on:click="moveSrvyPage(next)">{{btnText}}</a>
-                </div>    
+                </div>  
             </div>
         </div>
     </body>
@@ -62,6 +62,7 @@
 import baseMixins      from '@/views/mixins/baseMixins.vue'
 import { SessionUtil } from '@/utils/sessionUtil.js'
 import { WebUtil     } from '@/utils/webUtil.js'
+import router from '@/router'
 
 import RadioButton     from 'primevue/radiobutton'
 
@@ -70,7 +71,13 @@ export default {
     components: {RadioButton: RadioButton},
     data      : function() {
         return {
-            btnText : '다음',            
+            btnText           : '다음' //버튼_글자
+          , srvyPrcsYn        : 'N'//설문_진행_여부
+          , params : {
+                userId        : '' //아이디
+              , srvyNo        : '' //설문_번호
+              , srvyDivCd     : '' //설문_구분_코드 
+            },
             //설문_정보
             srvyInfo      : {
                 srvyNo          : '' , //설문_번호
@@ -115,6 +122,7 @@ export default {
 
             let $this = this;
             $this.initData();
+            $this.searchQustList();
 
         },
         initData: function () {
@@ -124,6 +132,7 @@ export default {
             let userInfo = SessionUtil.getUserInfo();
 
             if (WebUtil.isNotNull(userInfo)) { 
+                $this.params.userId           = userInfo.userId 
                 $this.srvyTargetInfo.userId   = userInfo.userId  ; // 아이디
                 $this.srvyTargetInfo.empNo    = userInfo.empNo   ; // 사원번호
                 $this.srvyTargetInfo.empNm    = userInfo.empNm   ; // 사원명
@@ -136,19 +145,35 @@ export default {
                 }
 
             let srvyInfo = SessionUtil.getStorageData('srvyInfo');
-            $this.srvyInfo.srvyNo        = srvyInfo.srvyNo       ;
-            $this.srvyInfo.srvyDivCd     = srvyInfo.srvyDivCd    ;
-            $this.srvyInfo.qustTypeGrpNo = srvyInfo.qustTypeGrpNo;
-            $this.srvyInfo.refNo         = srvyInfo.refNo        ;
+            
+            if (WebUtil.isNotNull(srvyInfo)){
+                $this.params.srvyNo        = srvyInfo.srvyNo        ; //설문_번호
+                $this.params.srvyDivCd     = srvyInfo.srvyDivCd     ; //설문_구분_코드 
+            }else{
+                router.push({name: 'home'});
+            }
 
             SessionUtil.removeStorageData('srvyInfo');
-        },
 
+        },
         //타이머
 
-        //설문_리스트_조회
-        srchSrvyList: function(){
+        //질문_리스트_조회
+        searchQustList: function(){
+
+            let $this  = this;
+            let params = $this.params;
+
+            $this.doPost("/ses/srvy/srvyPrcs/searchQustList.ss",params).then(function(response){
+                if( response.data.rtnCd !='00' ){
+                    $this.alert("조회 오류");
+                }
+                console.log(response.data.rtnData.qustList);
+            })
             
+            
+
+
         },
         //답변_선택
         selectAnsr: function(){
