@@ -181,7 +181,7 @@ public class JwtTokenProvider
 		param.put("userId", userId);
 		param.put("clntId", clientId);
 		
-		Map<String, String> toknKeyData = this.dao.selectOne("TOKN_KEY.select", param);
+		Map<String, String> toknKeyData = this.dao.selectOne("tokn.select", param);
 		
 		if ( toknKeyData == null || toknKeyData.containsKey("keyVal") == false )
 		{
@@ -198,10 +198,9 @@ public class JwtTokenProvider
 	{
 		Map<String, String> param = new HashMap<>();
 		param.put("userId", userId);
-		param.put("clntId", clientId);
 		param.put("keyVal", encKey);
 		
-		this.dao.update("TOKN_KEY.merge", param);
+		this.dao.update("tokn.merge", param);
 	}
 	
 	public void removeToken(String userId, String clientId)
@@ -211,7 +210,7 @@ public class JwtTokenProvider
 		dbParam.put("userId", userId);
 		dbParam.put("clntId", userId);
 
-		this.dao.delete("TOKN_KEY.delete", dbParam);
+		this.dao.delete("tokn.delete", dbParam);
 	}
 	
 	private void addBlackListToken(String token)
