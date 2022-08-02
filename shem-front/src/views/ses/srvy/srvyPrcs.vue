@@ -73,13 +73,13 @@ export default {
             btnText : '다음',            
             //설문_정보
             srvyInfo      : {
-                srvyNo          : '1' , //설문_번호
-                srvyNm          : '2022년 근로자 특성 평가 ' , //설문_명
+                srvyNo          : '' , //설문_번호
+                srvyNm          : '' , //설문_명
                 srvyDivCd       : '' , //설문_구분_코드
                 srvyDivCdNm     : '' , //설문_구분_코드_명 
-                charEvlQustCnt  : '' , //특성_평가_문항_수
-                acdtExprQustCnt : '' , //사고_경험_문항_수
-                qustTotCnt      : '' , //총_문항_수
+                qustTotCnt      : '' , //총_평가_문항_수
+                charEvlCnt      : '' , //특성_평가_문항_수
+                acdtQustCnt     : '' , //사고_경험_문항_수
                 qustTypeList    : [] , //질문_유형_정보_리스트
             },
             //설문_대상_정보
@@ -100,15 +100,7 @@ export default {
                 prcsStatCd   : '', //진행_상태_코드
             },
             //질문_정보_리스트
-            qustInfoList: [  {typeCd:'01', typeNm:'준수'}
-                            ,{typeCd:'02', typeNm:'습관'}
-                            ,{typeCd:'03', typeNm:'주의력'}
-                            ,{typeCd:'04', typeNm:'안전지식'}
-                            ,{typeCd:'05', typeNm:'실수'}
-                            ,{typeCd:'06', typeNm:'위반'}
-                            ,{typeCd:'07', typeNm:'심적갈등'}
-                            ,{typeCd:'08', typeNm:'건강문제'}
-                           ],
+            qustInfoList: [],
             //타이머
             timer: {
                 setTime    : '', //동작_시간
@@ -143,10 +135,15 @@ export default {
                 $this.srvyTargetInfo.sex      = userInfo.sex     ; // 성별
                 }
 
-            SessionUtil.removeStorageData();
+            let srvyInfo = SessionUtil.getStorageData('srvyInfo');
+            $this.srvyInfo.srvyNo        = srvyInfo.srvyNo       ;
+            $this.srvyInfo.srvyDivCd     = srvyInfo.srvyDivCd    ;
+            $this.srvyInfo.qustTypeGrpNo = srvyInfo.qustTypeGrpNo;
+            $this.srvyInfo.refNo         = srvyInfo.refNo        ;
+
+            SessionUtil.removeStorageData('srvyInfo');
         },
 
-            
         //타이머
 
         //설문_리스트_조회
@@ -159,10 +156,8 @@ export default {
         },
 
         //설문_페이지_이동
-        moveSrvyPage: function(val){
-            if(val==='next'){
-                
-            }
+        moveSrvyPage: function(){
+        
 
         },
 
