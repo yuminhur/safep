@@ -57,7 +57,7 @@ instance.interceptors.response.use(
             }
             else if ( error.response.status === 403 )
             {
-                alert('세션이 종료되었습니다.\n 다시 로그인 해주세요.');
+                alert('세션이 종료되었습니다.\n다시 로그인 해주세요.');
                 router.replace({name: 'login'});
             }
             else
