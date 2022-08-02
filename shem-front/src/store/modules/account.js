@@ -2,7 +2,8 @@ import * as types from '@/store/mutation-types'
 
 const state = {
     tokn     : '',
-    userId   : '',  // 아이디
+    userId   : '',  // 아이디ID
+    userNm   : '',  // 아이디명
     empNo    : '',  // 사원번호
     empNm    : '',  // 사원명
     orgId    : '',  // 부서아이디
@@ -27,7 +28,8 @@ const state = {
 
 const getters = {
     tokn     : state => state.tokn    ,
-    userId   : state => state.userId  ,  // 아이디
+    userId   : state => state.userId  ,  // 아이디ID
+    userNm   : state => state.userNm  ,  // 아이디명
     empNo    : state => state.empNo   ,  // 사원번호
     empNm    : state => state.empNm   ,  // 사원명
     orgId    : state => state.orgId   ,  // 부서아이디
@@ -52,6 +54,7 @@ const getters = {
 const mutations = {
     [types.TOKN     ](state, value) {	state.tokn     = value;    },
     [types.USER_ID  ](state, value) {	state.userId   = value;    },
+    [types.USER_NM  ](state, value) {	state.userNm   = value;    },
     [types.EMP_NO   ](state, value) {	state.empNo    = value;    },
     [types.EMP_NM   ](state, value) {	state.empNm    = value;    },
     [types.ORG_ID   ](state, value) {	state.orgId    = value;    },
