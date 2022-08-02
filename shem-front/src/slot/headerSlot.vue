@@ -5,7 +5,7 @@
             <div class="right">
                 <div class="user_info">
                     <img :src="require('@/static/img/custom/profile.png')" />
-                    <span>{{getEmpNm}}</span>
+                    <span>{{getUserNm}}</span>
                 </div>
                 <span>DK SHE에 오신걸 환영합니다!</span>
             </div>
@@ -25,9 +25,6 @@
 <script>
 
 import baseMixins from '@/views/mixins/baseMixins.vue'
-import * as types from '@/store/mutation-types'
-import { SessionUtil } from '@/utils/sessionUtil.js'
-import store from '@/store'
 
 export default {
     mixins: [baseMixins],
@@ -39,28 +36,12 @@ export default {
     methods: {
         init: function() {
             let $this = this;
-            $this.initData();
         },
-        initData: function() {
-            let $this = this;
-        },
-
-        resetData: function() {
-
-        }
-    },
-    watch: {
-
     },
     computed: {
-        getEmpNm: function() {
-            console.log('getEmpNm');
-            if ( this.WebUtil.isNull(SessionUtil.getUserInfo()) ) {
-                return '';
-            } else {
-                return SessionUtil.getUserInfo().empNm;
-            }
-        }
+        getUserNm() {
+            return this.$store.getters.userNm;
+        },
     },
     mounted: function() {
         let $this = this;

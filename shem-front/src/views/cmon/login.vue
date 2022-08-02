@@ -90,6 +90,7 @@ export default {
                     if ( response.data.rtnCd == '00' ) {
                         SessionUtil.setUserInfo(response.data.rtnData.userInfo);
                         SessionUtil.setMenuAuthList(response.data.rtnData.menuAuthList)
+                        $this.$store.commit(types.USER_NM, response.data.rtnData.userInfo.empNm);
                         console.log(SessionUtil.getUserInfo());
                         console.log(SessionUtil.getMenuAuthList());
                         router.replace({name: 'home'});
@@ -97,9 +98,11 @@ export default {
                         $this.alert(response.data.rtnMsg);
                     }
                 }, function(error) {
-                    $this.alert(error.response.data.rtnMsg);
+                    if ( !!error.response.data.rtnMsg ) {
+                        $this.alert(error.response.data.rtnMsg);
+                    }
                 });
-            }            
+            }      
         },
     },
     mounted: function() {
