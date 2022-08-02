@@ -756,31 +756,6 @@ export const ComUtil = {
         }
     },
 
-    // GNB 링크
-    gnbLink : function(url) {
-
-        var storageDataObj = WebUtil.getStorageData(url, false);
-
-        if(storageDataObj == null){
-            storageDataObj = {};
-        }
-
-        storageDataObj['scrollY'] = 0;
-
-        WebUtil.setStorageData(url, storageDataObj, false);
-
-        if (window.opener) {
-            try {
-                window.opener.location.href = url;
-                self.close();
-            }catch(e){
-                location.href = url;
-            }
-        } else {
-            location.href = url;
-        }
-    },
-
     //로그인여부 체크
     isLogin : function() {
         return WebUtil.isNotNull(SessionUtil.getUserId());
@@ -789,7 +764,7 @@ export const ComUtil = {
     logout : function() {
         let $this = this;
         AjaxUtil.post({
-            url: '/ses/cmon/logout',
+            url: '/shem/logout.sh',
             loadYn : false,
             reqType: "json",
             success: function(response) {
@@ -852,31 +827,4 @@ export const ComUtil = {
             });
         }
     },
-
-    // 컨텐츠 높이 및 스크롤 이동
-    setContentsData : function() {
-
-        var storageDataObj = WebUtil.getStorageData(location.href.replaceAll(location.origin, ""), false);
-
-        if(storageDataObj != null && storageDataObj['contentsHeight'] != null) {
-
-            $('#content').css('height', parseInt(storageDataObj['contentsHeight']) + "px");
-
-            if (storageDataObj['scrollY'] != null) {
-
-                window.scrollTo(0, storageDataObj['scrollY']);
-
-                if(storageDataObj['scrollY'] > 100) {
-                    if(location.href.indexOf("searchResult") == -1) {
-                        $('#header .fix_el').addClass('up');
-                        $('#header .snb_wrap').addClass('up');
-                    }
-                }
-
-                scrollTopFixed();
-            }
-        }else{
-            window.scrollTo(0, 0);
-        }
-    }
 }

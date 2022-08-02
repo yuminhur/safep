@@ -1,5 +1,6 @@
 import axios from "axios"
 import { SessionUtil } from '@/utils/sessionUtil.js'
+import router from '@/router'
 
 const instance = axios.create({
     // baseURL: "http://localhost:8080/api",
@@ -54,7 +55,12 @@ instance.interceptors.response.use(
                     return Promise.reject(_error);
                 }
             }
-            else if ( error.response.status === 0 )
+            else if ( error.response.status === 403 )
+            {
+                alert('세션이 종료되었습니다.\n 다시 로그인 해주세요.');
+                router.replace({name: 'login'});
+            }
+            else
             {
                 alert('서버와 통신중 오류가 발생되었습니다.\n다시 시도해 주시기 바랍니다.');
             }
