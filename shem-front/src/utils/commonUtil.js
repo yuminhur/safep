@@ -1,5 +1,7 @@
 import { WebUtil } from '@/utils/webUtil.js'
 import { SessionUtil } from '@/utils/sessionUtil.js'
+import { DateUtil } from '@/utils/dateUtil.js'
+import moment from "moment";
 import { AjaxUtil } from '@/utils/ajaxUtil.js'
 import axios from '@/utils/axiosUtil.js'
 import store from '@/store'
@@ -814,6 +816,7 @@ export const ComUtil = {
     validSrvyPrcs: function(srvyDivCd) {
 
         const srvyInfo = _.find(SessionUtil.getSrvyTrgtList(), ['srvyDivCd', srvyDivCd]);
+        console.log(srvyInfo);
         if ( !srvyInfo )
         {
             return false;
@@ -821,7 +824,7 @@ export const ComUtil = {
         else
         {
             const currDt = DateUtil.getCurrDate(DateUtil.DATE_FORMAT_WITHOUT_DELIMETER);
-            if ( srvyInfo.srvyRd === '1' && moment(currDt).isBetween(srvyInfo.srvyPerFr, srvyInfo.srvyPerTo) )
+            if ( srvyInfo.srvyRd === 1 && moment(currDt).isBetween(srvyInfo.srvyPerFr, srvyInfo.srvyPerTo) )
             {
                 return true;
             }
