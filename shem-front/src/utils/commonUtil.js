@@ -816,7 +816,7 @@ export const ComUtil = {
     validSrvyPrcs: function(srvyDivCd) {
 
         const srvyInfo = _.find(SessionUtil.getSrvyTrgtList(), ['srvyDivCd', srvyDivCd]);
-        console.log(srvyInfo);
+        
         if ( !srvyInfo )
         {
             return false;
@@ -826,13 +826,13 @@ export const ComUtil = {
             const currDt = DateUtil.getCurrDate(DateUtil.DATE_FORMAT_WITHOUT_DELIMETER);
             if ( srvyInfo.srvyRd === 1 && moment(currDt).isBetween(srvyInfo.srvyPerFr, srvyInfo.srvyPerTo) )
             {
-                return true;
+                return srvyInfo;
             }
             else
             {
                 if ( moment(currDt).isBetween(srvyInfo.retryPerFr, srvyInfo.retryPerTo) )
                 {
-                    return true;
+                    return srvyInfo;
                 }
                 else
                 {
