@@ -59,5 +59,29 @@
     
     </select>
     
+    <select id="searchSrvyTrgtList" resultType="MybatisMap">
+
+    SELECT  A.SRVY_NO
+           ,A.SRVY_DIV_CD
+           ,A.SRVY_PER_FR
+           ,A.SRVY_PER_TO
+           ,A.RETRY_PER_FR
+           ,A.RETRY_PER_TO
+           ,B.SRVY_RD
+           ,B.SRVY_PRCS_STAT_CD
+    FROM    TB_SES_SRVY_BASE A
+            INNER JOIN TB_SES_SRVY_TRGT B
+            ON  B.SRVY_NO = A.SRVY_NO
+    WHERE   1 = 1
+    AND     A.DEL_YN       = 'N'
+    AND     B.TRGT_USER_ID = #{userId}
+    AND     B.SRVY_RD = (SELECT MAX(SRVY_RD)
+                         FROM   TB_SES_SRVY_TRGT X
+                         WHERE  X.SRVY_NO           = B.SRVY_NO
+                         AND    X.TRGT_USER_ID      = B.TRGT_USER_ID
+                         AND    X.SRVY_PRCS_STAT_CD = 'INCPL')
+;
+    
+    </select>
 
 </mapper>

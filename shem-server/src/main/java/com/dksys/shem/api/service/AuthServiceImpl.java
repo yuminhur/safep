@@ -103,6 +103,12 @@ public class AuthServiceImpl implements AuthService
 		return dao.selectList("auth.searchMenuAuthList", params);
 	}
 	
+	@Override
+	public List<Map<String, String>> searchSrvyTrgtList(AccountVO params)
+	{
+		return dao.selectList("auth.searchSrvyTrgtList", params);
+	}
+	
 	public void logout() throws BizException
 	{
 		SessionVO sessionVO = GEUtil.getSessionVO();

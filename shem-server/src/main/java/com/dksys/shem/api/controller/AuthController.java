@@ -31,9 +31,12 @@ public class AuthController
 		
 		List<Map<String, String>> menuAuthList = authService.searchMenuAuthList(params);
 		
+		List<Map<String, String>> srvyTrgtList = authService.searchSrvyTrgtList(params);
+		
 		Map<String, Object> result = new HashMap<String, Object>();
 		result.put("userInfo"    , userInfo);
 		result.put("menuAuthList", menuAuthList);
+		result.put("srvyTrgtList", srvyTrgtList);
 		
 		RtnMsg vo = new RtnMsg();
 		vo.setRtnData(result);

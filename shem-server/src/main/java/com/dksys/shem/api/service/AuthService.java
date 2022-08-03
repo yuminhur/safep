@@ -12,5 +12,7 @@ public interface AuthService
 	
 	List<Map<String, String>> searchMenuAuthList(AccountVO params);
 	
+	List<Map<String, String>> searchSrvyTrgtList(AccountVO params);
+	
 	void logout() throws BizException;
 }
