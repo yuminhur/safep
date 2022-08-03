@@ -12,7 +12,7 @@
                     <router-link to="/sample/main" class="navi_home">샘플메인</router-link>
                 </li>
                 <li>
-                    <router-link to="/pubMain" class="navi_home">퍼블메인</router-link>
+                    <router-link to="/pub/main" class="navi_home">퍼블메인</router-link>
                 </li>
             </ul>
         </div>
