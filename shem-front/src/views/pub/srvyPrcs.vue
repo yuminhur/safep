@@ -1,7 +1,7 @@
 <template>
     <body>
         <div class="cont">
-            <div class="wrap1200">
+            <div class="w1200">
                 <div class="tit_box center">
                     <div class="tit_a">근로자 안전특성 평가</div>
                     <div class="sub_tit_a">근로자 특성 평가 : 43문항 · 사고경험 : 5문항 | 총 48문항</div>
@@ -27,7 +27,7 @@
                     <span class="dot_text"><strong>성별</strong> : 남</span>
                 </div>
                 <!--설문조사-->
-                <div class="survey_list_a">
+                <div class="survey_list_a border_box">
                     <div class="survey_tit">수시로 업무에 필요한 장비 및 공구의 이상유무 확인을 노력한다.</div>
                     <div class="survey_wrap">
                         <ul class="survey_radio center">
@@ -55,7 +55,7 @@
                         <div class="radio_line"></div>
                     </div>
                 </div>
-                <div class="survey_list_a">
+                <div class="survey_list_a border_box">
                     <div class="survey_tit">작업 시 해당 보호구를 사용하려고 노력한다.</div>
                     <div class="survey_wrap">
                         <ul class="survey_radio center">
@@ -83,7 +83,7 @@
                         <div class="radio_line"></div>
                     </div>
                 </div>
-                <div class="survey_list_a">
+                <div class="survey_list_a border_box">
                     <div class="survey_tit">작업 전에 위험을 인지하고 안전을 확보해서 작업 하려고 한다.</div>
                     <div class="survey_wrap">
                         <ul class="survey_radio center">
@@ -111,7 +111,7 @@
                         <div class="radio_line"></div>
                     </div>
                 </div>
-                <div class="survey_list_a">
+                <div class="survey_list_a border_box">
                     <div class="survey_tit">현장작업 안전 표준을 잘 지키려고 노력한다. </div>
                     <div class="survey_wrap">
                         <ul class="survey_radio center">
@@ -139,7 +139,7 @@
                         <div class="radio_line"></div>
                     </div>
                 </div>
-                <div class="survey_list_a">
+                <div class="survey_list_a border_box">
                     <div class="survey_tit">현장작업 안전 표준을 잘 지키려고 노력한다. </div>
                     <div class="survey_wrap">
                         <ul class="survey_radio center">
@@ -167,7 +167,7 @@
                         <div class="radio_line"></div>
                     </div>
                 </div>
-                <div class="survey_list_a">
+                <div class="survey_list_a border_box">
                     <div class="survey_tit">보행 중 휴대전화기를 사용하지 않으려고 노력한다.</div>
                     <div class="survey_wrap">
                         <ul class="survey_radio center">
