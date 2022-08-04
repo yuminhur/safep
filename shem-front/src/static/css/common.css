@@ -1,5 +1,5 @@
 /*공통*/
-body {margin:0px;color:#383737;background:#fafafa;font-size:16px;}
+body {margin:0px;color:#383737;background:#fafafa;font-size:16px;font-weight:500;}
 a {cursor:pointer;color:#383737;text-decoration:none;}
 ul, li {list-style:none;}
 ul {padding:0px;margin:0;}
@@ -13,9 +13,9 @@ ul {padding:0px;margin:0;}
 .tit_box {margin-bottom:100px;}
 .tit_a {font-size:34px;font-weight:bold;color:#002452;}
 .tit_b {font-size:30px;font-weight:bold;color:#002452;}
-.sub_tit_a {font-size:18px;color:#737373;margin-top:10px;font-weight:400;}
-.sub_tit_b {font-size:16px;color:#737373;margin-top:10px;font-weight:400;}
-.sub_tit_c {font-size:14px;color:#737373;font-weight:400;line-height:24px;}
+.sub_tit_a {font-size:18px;color:#737373;margin-top:10px;font-weight:500;}
+.sub_tit_b {font-size:16px;color:#737373;margin-top:10px;font-weight:500;}
+.sub_tit_c {font-size:14px;color:#737373;font-weight:600;line-height:24px;}
 .border_box {border:1px solid #e3e3e3;border-radius:10px;padding:45px 58px;background:#fff;}
 .btn_wrap {margin-top:40px;overflow:hidden;width:276px;}
 .btn_wrap li {float:left;}
@@ -37,7 +37,7 @@ header .top .logo {width:210px;}
 header nav {border-top:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;position:relative;}
 header nav .menu {width:690px;text-align:center;overflow:hidden;padding-top:4px;margin:auto;}
 header nav .menu li {float:left;font-size:20px;padding:18px 0px;width:230px;border-bottom:2px solid #ffffff;}
-header nav .menu li a {color:#002452;font-weight:500;}
+header nav .menu li a {color:#002452;font-weight:bold;}
 header nav .menu li:hover {font-weight:700;border-bottom:2px solid #002452;transition:0.2s;}
 header nav .menu li .sub_menu {width:230px;background-color:#fff;box-shadow: 0 8px 16px rgb(14 42 71 / 3%);position:absolute;top:67px;display:none;}
 header nav .menu li .sub_menu a {font-size:16px;display: block;height:50px;line-height:50px;transition:0.2s;color:#6A6A6A;font-weight:normal;}
@@ -58,11 +58,11 @@ footer .w1200 {border-top:1px solid #e3e3e3;padding:25px 0px;}
 .user_data_list span:last-child {padding-right:0px;}
 .survey_list_a {text-align:center;margin:12px 0px;padding:60px 0px !important;}
 .survey_list_a .survey_tit {font-size:18px;}
-.survey_list_a .survey_wrap {width:500px;margin:auto;position:relative;}
-.survey_list_a .survey_wrap .radio_line {border:1px solid #cecece;width:380px;position:absolute;top:19px;left:calc(50% - 190px);z-index:10;}
-.survey_list_a .survey_wrap .survey_radio {margin-top:20px;overflow:hidden;width:470px;position:relative;z-index:20;}
-.survey_list_a .survey_wrap .survey_radio li {float:left;padding-top:10px;width:20%;}
-.survey_list_a .survey_wrap .survey_radio li:last-child {}
+.survey_list_a .survey_wrap {margin:auto;position:relative;}
+.survey_list_a .survey_wrap .survey_radio {margin-top:20px;overflow:hidden;position:relative;width:auto;}
+.survey_list_a .survey_wrap .survey_radio li {padding-top:10px;width:120px;position:relative;display:inline-block;}
+.survey_list_a .survey_wrap .survey_radio li div::before {position:absolute;left:68px;top:19px;width:105px; height:2px; background:#ced4da;content: ''; overflow:hidden;}
+.survey_list_a .survey_wrap .survey_radio li:last-child div::before {display:none;}
 .survey_list_a .survey_wrap .survey_radio .radio_caption {color:#8E8E8E;font-size:15px;margin-top:15px;}
 
 /*타이머*/

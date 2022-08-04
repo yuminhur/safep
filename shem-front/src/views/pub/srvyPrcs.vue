@@ -26,6 +26,7 @@
                     <span class="dot_text"><strong>근속연수</strong> : 16</span>
                     <span class="dot_text"><strong>성별</strong> : 남</span>
                 </div>
+
                 <!--설문조사-->
                 <div class="survey_list_a border_box">
                     <div class="survey_tit">수시로 업무에 필요한 장비 및 공구의 이상유무 확인을 노력한다.</div>
@@ -52,7 +53,6 @@
                                 <div class="radio_caption">매우 그렇다</div>
                             </li>
                         </ul>
-                        <div class="radio_line"></div>
                     </div>
                 </div>
                 <div class="survey_list_a border_box">
@@ -80,7 +80,6 @@
                                 <div class="radio_caption">매우 그렇다</div>
                             </li>
                         </ul>
-                        <div class="radio_line"></div>
                     </div>
                 </div>
                 <div class="survey_list_a border_box">
@@ -108,7 +107,6 @@
                                 <div class="radio_caption">매우 그렇다</div>
                             </li>
                         </ul>
-                        <div class="radio_line"></div>
                     </div>
                 </div>
                 <div class="survey_list_a border_box">
@@ -136,7 +134,6 @@
                                 <div class="radio_caption">매우 그렇다</div>
                             </li>
                         </ul>
-                        <div class="radio_line"></div>
                     </div>
                 </div>
                 <div class="survey_list_a border_box">
@@ -164,7 +161,6 @@
                                 <div class="radio_caption">매우 그렇다</div>
                             </li>
                         </ul>
-                        <div class="radio_line"></div>
                     </div>
                 </div>
                 <div class="survey_list_a border_box">
@@ -192,7 +188,6 @@
                                 <div class="radio_caption">매우 그렇다</div>
                             </li>
                         </ul>
-                        <div class="radio_line"></div>
                     </div>
                 </div>
                 <!---->
