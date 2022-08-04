@@ -16,18 +16,18 @@
             <div class="wrap1200">
                 <ul class="menu">
                     <li><a href="#">안전신문고</a></li>
-                    <li>
-                        <router-link to="/ses/srvy/srvyGuide/JOB_STRS">직무스트레스 평가</router-link>
+                    <li @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
+                        <a href="#">직무스트레스 평가</a>
                         <div class="sub_menu">
-                            <a href="#">평가하기</a>
-                            <a href="#">결과보기</a>
+                            <router-link to="/ses/srvy/srvyGuide/JOB_STRS">평가하기</router-link>
+                            <router-link to="/ses/srvy/workCharEvlRsltSrch">결과보기</router-link>
                         </div>
                     </li>
-                    <li>
-                        <router-link to="/ses/srvy/srvyGuide/WORK_CHAR">안전특성평가</router-link>
+                    <li @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
+                        <a href="#">안전특성평가</a>
                         <div class="sub_menu">
-                            <a href="#">평가하기</a>
-                            <a href="#">결과보기</a>
+                            <router-link to="/ses/srvy/srvyGuide/WORK_CHAR">평가하기</router-link>
+                            <router-link to="/ses/srvy/workCharEvlRsltSrch">결과보기</router-link>
                         </div>
                     </li>
                 </ul>
@@ -51,13 +51,13 @@ export default {
     methods: {
         init: function() {
             let $this = this;
-            $('.menu li').mouseenter(function(){
-                $(this).children('.sub-menu').stop().slideDown()
-            })
-
-            $('.menu li').mouseleave(function(){
-                $(this).children('.sub-menu').stop().slideUp()
-            })
+            
+        },
+        onMouseEnter: function(e) {
+            $($(e.target).children('.sub_menu')[0]).stop().slideDown();
+        },
+        onMouseLeave: function(e) {
+            $($(e.target).children('.sub_menu')[0]).stop().slideUp();
         },
         logout: function() {
             ComUtil.logout();
