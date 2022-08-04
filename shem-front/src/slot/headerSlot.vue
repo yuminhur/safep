@@ -14,10 +14,22 @@
         </div>
         <nav>
             <div class="wrap1200">
-                <ul>
+                <ul class="menu">
                     <li><a href="#">안전신문고</a></li>
-                    <li><router-link to="/ses/srvy/srvyGuide/JOB_STRS">직무스트레스 평가</router-link></li>
-                    <li><router-link to="/ses/srvy/srvyGuide/WORK_CHAR">안전특성평가</router-link></li>
+                    <li>
+                        <router-link to="/ses/srvy/srvyGuide/JOB_STRS">직무스트레스 평가</router-link>
+                        <div class="sub_menu">
+                            <a href="#">평가하기</a>
+                            <a href="#">결과보기</a>
+                        </div>
+                    </li>
+                    <li>
+                        <router-link to="/ses/srvy/srvyGuide/WORK_CHAR">안전특성평가</router-link>
+                        <div class="sub_menu">
+                            <a href="#">평가하기</a>
+                            <a href="#">결과보기</a>
+                        </div>
+                    </li>
                 </ul>
             </div>
         </nav>
@@ -39,6 +51,13 @@ export default {
     methods: {
         init: function() {
             let $this = this;
+            $('.menu li').mouseenter(function(){
+                $(this).children('.sub-menu').stop().slideDown()
+            })
+
+            $('.menu li').mouseleave(function(){
+                $(this).children('.sub-menu').stop().slideUp()
+            })
         },
         logout: function() {
             ComUtil.logout();
@@ -54,5 +73,4 @@ export default {
         $this.init();
     },
 }
-
 </script>

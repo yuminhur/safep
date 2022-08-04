@@ -196,7 +196,18 @@
                     </div>
                 </div>
                 <!---->
-                <a hef="#" class="btn_next_lg center">다음</a>
+                <ul class="btn_wrap center">
+                    <li><a hef="#" class="btn_pre_lg center">이전</a></li>
+                    <li><a hef="#" class="btn_next_lg center">다음</a></li>
+                </ul>
+            </div>
+            <div class="count">
+                <div class="time">
+                    30:00.<span>00</span><!--뒷 부분 소수점은 불가하면 빼셔도 상관없을것 같습니다!-->
+                </div>
+                <a class="pause_btn">
+                    <i class="pi pi-pause" style="font-size:12px;"></i>
+                </a>
             </div>
         </div>
     </body>
