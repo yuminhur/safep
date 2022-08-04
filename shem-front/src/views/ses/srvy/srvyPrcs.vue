@@ -2,66 +2,49 @@
 
     <body>
         <div class="cont">
-            <div class="wrap1200">
+            <div class="w1200">
                 <div class="tit_box center">
-                    <div class="tit_a">{{params.srvyDivCd}}</div>
-                    <div class="sub_tit_a">{{srvyInfo.srvyDivCdNm}} : {{srvyInfo.charEvlQustCnt}}문항 · 사고경험 : {{srvyInfo.acdtExprQustCnt}}문항 | 총 {{srvyInfo.qustTotCnt}}문항</div>
+                    <div class="tit_a">{{srvyInfo.srvyDivCd}}</div>
+                    <div class="sub_tit_a">근로자 특성 평가 : {{srvyInfo.qustTotCnt-srvyInfo.qustAcdtCnt}}문항 · 사고경험 : {{srvyInfo.qustAcdtCnt}}문항 | 총 {{srvyInfo.qustTotCnt}}문항</div>
                     <ul class="progress_bar center">
-                        <li v-for="(item,idx) in qustInfoList" v-bind:key="idx" class="progress_bar_on">{{idx+1}}</li>
+                        <li v-for="(item,idx) in qust.qustInfo" v-bind:key="idx" class="progress_bar_on">{{idx+1}}</li>
                     </ul>
                 </div>
                 <div class="user_data_list">
-                    <span class="dot_text"><strong>소속    </strong> : {{srvyTargetInfo.blngOrg}} </span> 
-                    <span class="dot_text"><strong>직책    </strong> : {{srvyTargetInfo.titleNm}} </span> 
-                    <span class="dot_text"><strong>성명    </strong> : {{srvyTargetInfo.empNm}}   </span> 
-                    <span class="dot_text"><strong>사번    </strong> : {{srvyTargetInfo.empNo}}   </span> 
-                    <span class="dot_text"><strong>근속연수</strong> : {{srvyTargetInfo.withTerm}}</span> 
-                    <span class="dot_text"><strong>성별    </strong> : {{srvyTargetInfo.sex}}     </span> 
+                    <span class="dot_text"><strong>소속    </strong> : {{srvyTrgtInfo.blngOrg}} </span> 
+                    <span class="dot_text"><strong>직책    </strong> : {{srvyTrgtInfo.titleNm}} </span> 
+                    <span class="dot_text"><strong>성명    </strong> : {{srvyTrgtInfo.empNm}}   </span> 
+                    <span class="dot_text"><strong>사번    </strong> : {{srvyTrgtInfo.empNo}}   </span> 
+                    <span class="dot_text"><strong>근속연수</strong> : {{srvyTrgtInfo.withTerm}}</span> 
+                    <span class="dot_text"><strong>성별    </strong> : {{srvyTrgtInfo.sex}}     </span> 
                 </div>
                 <!--설문조사-->
-                <div class="survey_list_a">
-                    <div class="survey_tit">보행 중 휴대전화기를 사용하지 않으려고 노력한다.</div>
-                    <div class="survey_wrap">
-                        <ul class="survey_radio center">
-                            <li>
-                                <RadioButton name="list" value="1" ></RadioButton>
-                                <div class="radio_caption">전혀 아니다</div>
-                            </li>
-                            <li>
-                                <RadioButton name="list" value="2" ></RadioButton>
-                                <div class="radio_caption">아니다</div>
-                            </li>
-                            <li>
-                                <RadioButton name="list" value="3"></RadioButton>
-                                <div class="radio_caption">보통이다</div>
-                            </li>
-                            <li>
-                                <RadioButton name="list" value="4"></RadioButton>
-                                <div class="radio_caption">그렇다</div>
-                            </li>
-                            <li>
-                                <RadioButton name="list" value="5" ></RadioButton>
-                                <div class="radio_caption">매우 그렇다</div>
-                            </li>
-                        </ul>
-                        <div class="radio_line"></div>
-                    </div>
+                <div class="survey_list_a border_box" v-for="(quest, idx) in qust.qustList" v-bind:key="idx">
+                        <div class="survey_tit">{{quest.qustCntn}}</div>
+                        <div class="survey_wrap">
+                            <ul class="survey_radio center" >
+                                <li v-for="(exam, i) in quest.examlist" v-bind:key="i">
+                                    <RadioButton :name="'exam_' + quest.qustNo" :value="exam.indc" v-model="quest.ansr" ></RadioButton>
+                                    <div class="radio_caption">{{exam.examCntn}}</div>
+                                </li>
+                            </ul>
+                            <div class="radio_line"></div>
+                        </div>
                 </div>
-                <div class="srvy_btn_wrap">
-                    <a hef="#" class="btn_next_lg center" v-on:click="moveSrvyPage(next)">{{btnText}}</a>
+                <div class="btn_wrap center">           
+                    <a v-if="srvyInfo.backYn=='N'&& pageNo !=0" hef="#" class="btn_pre_lg center" v-on:click="moveSrvyPage('prev')">이전</a>                    
+                    <a hef="#" class="btn_next_lg center" v-on:click="moveSrvyPage('next')">{{btnText}}</a>
                 </div>  
             </div>
         </div>
     </body>
 </template>
 
-
-
 <script>
-
 import baseMixins      from '@/views/mixins/baseMixins.vue'
 import { SessionUtil } from '@/utils/sessionUtil.js'
 import { WebUtil     } from '@/utils/webUtil.js'
+import { DateUtil}     from '@/utils/dateUtil.js'
 import router from '@/router'
 
 import RadioButton     from 'primevue/radiobutton'
@@ -71,126 +54,166 @@ export default {
     components: {RadioButton: RadioButton},
     data      : function() {
         return {
-            btnText           : '다음' //버튼_글자
-          , srvyPrcsYn        : 'N'//설문_진행_여부
-          , params : {
+            pageNo  : 0,
+            btnText : '다음',
+            params   : {
                 userId        : '' //아이디
-              , srvyNo        : '' //설문_번호
-              , srvyDivCd     : '' //설문_구분_코드 
             },
             //설문_정보
-            srvyInfo      : {
-                srvyNo          : '' , //설문_번호
-                srvyNm          : '' , //설문_명
-                srvyDivCd       : '' , //설문_구분_코드
-                srvyDivCdNm     : '' , //설문_구분_코드_명 
-                qustTotCnt      : '' , //총_평가_문항_수
-                charEvlCnt      : '' , //특성_평가_문항_수
-                acdtQustCnt     : '' , //사고_경험_문항_수
-                qustTypeList    : [] , //질문_유형_정보_리스트
+            srvyInfo : {
+                srvyNo	      : '' //설문_번호	    
+              , srvyDivCd	  : '' //설문_구분_코드	   
+              , qustSeqYn	  : '' //질문_순차_여부	    
+              , backYn        : '' //뒤로가기_여부       
+              , pausYn        : '' //일시정지_여부       
+              , lmitTm        : '' //제한_시간         
+              , refNo	      : '' //참고치_번호	        
+              , qustTypeGrpNo : '' //질문_유형_그룹_번호    
+              , qustTotCnt    : '' //총_문항_수
+              , qustAcdtCnt   : '' //사고_경험_문항_수
+              , srvyBgngDt    : '' //설문_시작_일시
+              , srvyEndDt     : '' //설문_종료_일시
+              , srvyRd        : '' //설문_회차
             },
             //설문_대상_정보
-            srvyTargetInfo: {
-                userId       : '', //아이디
-                empNo        : '', //사원_번호
-                empNm        : '', //사원_명
-                orgId        : '', //부서_아이디
-                blngOrg      : '', //부서_명
-                titleCd      : '', //직책_코드
-                titleNm      : '', //직책_명
-                withTerm     : '', //근속_기간
-                sex          : '', //성별
-                srvyRd       : '', //설문_회차
-                srvyPerFr    : '', //설문_시작_일시
-                srvyPerTo    : '', //설문_종료_일시
-                runTm        : '', //소요_시간 
-                prcsStatCd   : '', //진행_상태_코드
+            srvyTrgtInfo: {
+                userId        : '' //아이디
+              , empNo         : '' //사원_번호
+              , empNm         : '' //사원_명
+              , orgId         : '' //부서_아이디
+              , blngOrg       : '' //부서_명
+              , titleCd       : '' //직책_코드
+              , titleNm       : '' //직책_명
+              , withTerm      : '' //근속_기간
+              , sex           : '' //성별
+              , prcsStatCd    : '' //진행_상태_코드
             },
-            //질문_정보_리스트
-            qustInfoList: [],
-            //타이머
-            timer: {
-                setTime    : '', //동작_시간
-                timerStat  : '', //타이머_상태(진행/일시정지)
+            qust : {
+                qustInfo  : []  //전체
+              , qustList  : []  //질문_정보_리스트
+              , idx       : ''  //질문_정보_사이즈
             },
-            
         }
-
     },
     methods: {
-        init: function () {
-
+        init: function ()
+        {
             let $this = this;
             $this.initData();
             $this.searchQustList();
-
         },
-        initData: function () {
-
+        initData: function () 
+        {
             let $this = this;
-
+          
+            //gerData(사용자_정보)
             let userInfo = SessionUtil.getUserInfo();
+            if (WebUtil.isNotNull(userInfo))
+            {                 
+                _.forEach($this.srvyTrgtInfo, function(val, key){
+                    $this.srvyTrgtInfo[key] = userInfo[key];
+                });
+            } 
+            //gerData(설문_시작_일자)
+            $this.srvyInfo.srvyBgngDt = DateUtil.getCurrDate('YYYYMMDD')+DateUtil.getCurrTime('HHmmss');
 
-            if (WebUtil.isNotNull(userInfo)) { 
-                $this.params.userId           = userInfo.userId 
-                $this.srvyTargetInfo.userId   = userInfo.userId  ; // 아이디
-                $this.srvyTargetInfo.empNo    = userInfo.empNo   ; // 사원번호
-                $this.srvyTargetInfo.empNm    = userInfo.empNm   ; // 사원명
-                $this.srvyTargetInfo.orgId    = userInfo.orgId   ; // 부서아이디
-                $this.srvyTargetInfo.blngOrg  = userInfo.blngOrg ; // 부서명
-                $this.srvyTargetInfo.titleCd  = userInfo.titleCd ; // 직책코드
-                $this.srvyTargetInfo.titleNm  = userInfo.titleNm ; // 직책명
-                $this.srvyTargetInfo.withTerm = userInfo.withTerm; // 근속기간
-                $this.srvyTargetInfo.sex      = userInfo.sex     ; // 성별
-                }
-
+            //gerData(설문)
             let srvyInfo = SessionUtil.getStorageData('srvyInfo');
-            
-            if (WebUtil.isNotNull(srvyInfo)){
-                $this.params.srvyNo        = srvyInfo.srvyNo        ; //설문_번호
-                $this.params.srvyDivCd     = srvyInfo.srvyDivCd     ; //설문_구분_코드 
-            }else{
-                router.push({name: 'home'});
+            if (WebUtil.isNotNull(srvyInfo))
+            {
+               _.forEach($this.srvyInfo, function(val, key){
+                    if($this.srvyInfo[key] == '')
+                    {
+                        $this.srvyInfo[key] = srvyInfo[key];
+                    }
+                });
             }
+            //SessionUtil.removeStorageData('srvyInfo');
 
-            SessionUtil.removeStorageData('srvyInfo');
-
+            //setVal(btnText) 질문이 한 페이지인 경우
+            if($this.pageNo === $this.qust.idx){
+                $this.btnText ='제출하기';
+            }
         },
-        //타이머
-
-        //질문_리스트_조회
-        searchQustList: function(){
-
+        //조회(질문_정보_리스트)
+        searchQustList: function()
+        {
             let $this  = this;
-            let params = $this.params;
-
-            $this.doPost("/ses/srvy/srvyPrcs/searchQustList.ss",params).then(function(response){
-                if( response.data.rtnCd !='00' ){
+            let params = {  srvyNo    : $this.srvyInfo.srvyNo   
+                          , srvyDivCd : $this.srvyInfo.srvyDivCd }
+            $this.doPost("/ses/srvy/srvyPrcs/searchQustList.ss",params).then(function(response)
+            {
+                if( response.data.rtnCd !='00' )
+                {
                     $this.alert("조회 오류");
                 }
-                console.log(response.data.rtnData.qustList);
-            })
-            
-            
-
-
+                if( response.data.rtnData.qustList != null)
+                { 
+                    $this.qust.qustInfo = response.data.rtnData.qustList;
+                    $this.qust.idx      = response.data.rtnData.qustList.length-1;
+                    //정답 값 담는 자리 생성
+                    _.forEach($this.qust.qustInfo, function(qustInfo)
+                    {
+                        _.forEach(qustInfo.questlist, function(qust)
+                        {
+                            qust['ansr'] ='';
+                        })
+                    });
+                    
+                    //값_세팅(페이지 별 질문_리스트)
+                    $this.setQustList();
+                }
+            }, function(error) {
+                console.log(error);
+            });
         },
-        //답변_선택
-        selectAnsr: function(){
-
+        //값_세팅(페이지 별 질문_리스트)
+        setQustList: function()
+        {
+            let $this = this;
+            $this.qust.qustList = $this.qust.qustInfo[$this.pageNo].questlist;
         },
-
         //설문_페이지_이동
-        moveSrvyPage: function(){
-        
-
+        moveSrvyPage: function(val)
+        {
+            let $this = this;    
+            if(val==='prev')
+            {
+                $this.pageNo -= 1;
+                $this.setQustList();
+            }else
+            {
+                if($this.pageNo == $this.qust.idx)
+                {
+                   //제출하기
+                   $this.saveSrcyAnsr();
+                }else
+                {
+                    $this.pageNo += 1;
+                    $this.setQustList();
+                }
+            }
         },
-
         //설문_답변_저장
-        saveSrcyAnsr: function(){
+        saveSrcyAnsr: function()
+        {
+            let $this = this;
 
+            let param = {   qustInfo     : $this.qust.qustInfo
+                          , srvyTrgtInfo : $this.srvyTrgtInfo }
+             console.log("저장정보얌")
+             console.log(param);
         },
     },
+    watch: {
+        'pageNo': function(){
+            if(this.pageNo == this.qust.idx){
+                this.btnText = '제출하기';
+            } else{
+                this.btnText = '다음';
+            }          
+        }
+    },  
     mounted: function () {
         let $this = this;
         $this.init();
