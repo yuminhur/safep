@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="srvy.srvyPrcs">
+
+	<select id="searchQustTypeList" resultType="MybatisMap">
+		WITH QUST_TYPE_TMP AS
+		(
+			SELECT  SQTB.QUST_TYPE_GRP_NO
+		          , SQTD.UPPR_TYPE_CD
+		          , (SELECT QUST_TYPE_NM FROM TB_SES_QUST_TYPE_DETL WHERE QUST_TYPE_CD = SQTD.UPPR_TYPE_CD) AS UPPR_TYPE_CD_NM
+		          , SQTD.QUST_TYPE_CD
+		          , SQTD.QUST_TYPE_NM
+		          , SQTD.PSTG_ORDR
+		          , LEVEL AS LV
+		          , ROWNUM AS SEQ
+			FROM    TB_SES_QUST_TYPE_BASE SQTB
+			        INNER JOIN TB_SES_QUST_TYPE_DETL SQTD
+			                ON SQTD.QUST_TYPE_GRP_NO = SQTB.QUST_TYPE_GRP_NO
+			WHERE  1 = 1
+			AND    SQTB.QUST_TYPE_GRP_NO = (SELECT DISTINCT A.QUST_TYPE_GRP_NO FROM TB_SES_QUST_BASE A WHERE A.SRVY_NO=#{srvyNo})
+			AND    SQTB.SRVY_DIV_CD      =  #{srvyDivCd}
+			AND    SQTB.DEL_YN           = 'N'
+			AND    SQTD.DEL_YN           = 'N'
+			START  WITH SQTD.UPPR_TYPE_CD IS NULL
+			CONNECT BY PRIOR SQTD.QUST_TYPE_CD = SQTD.UPPR_TYPE_CD
+			ORDER SIBLINGS BY SQTD.UPPR_TYPE_CD, SQTD.PSTG_ORDR
+		)
+		SELECT   QTT.UPPR_TYPE_CD_NM              AS UPPR_TYPE_CD_NM
+		       , QTT.QUST_TYPE_CD                 AS QUST_TYPE_CD   
+		       , QTT.QUST_TYPE_NM                 AS QUST_TYPE_NM 
+		       , QTT.SEQ
+		FROM     QUST_TYPE_TMP QTT
+		         INNER JOIN TB_SES_QUST_BASE SQB
+		                 ON SQB.QUST_TYPE_GRP_NO = QTT.QUST_TYPE_GRP_NO           
+		                AND QTT.UPPR_TYPE_CD     = SQB.QUST_TYPE_CD_MID
+		                AND QTT.QUST_TYPE_CD     = SQB.QUST_TYPE_CD_SML
+		WHERE    1 = 1
+		AND      SQB.DEL_YN  = 'N'
+		AND      SQB.PSTG_YN = 'Y'
+		AND      SQB.SRVY_NO = #{srvyNo}
+		GROUP BY QTT.UPPR_TYPE_CD_NM , QTT.QUST_TYPE_CD, QTT.QUST_TYPE_NM ,QTT.SEQ
+		ORDER BY QTT.SEQ
+	</select>
+	
+	<select id ="searchQustList" resultType="mybatisMap">			
+		WITH QUST_TYPE_TMP AS
+		(
+			SELECT  SQTB.QUST_TYPE_GRP_NO
+		          , SQTD.UPPR_TYPE_CD
+		          , (SELECT QUST_TYPE_NM FROM TB_SES_QUST_TYPE_DETL WHERE QUST_TYPE_CD = SQTD.UPPR_TYPE_CD) AS UPPR_TYPE_CD_NM
+		          , SQTD.QUST_TYPE_CD
+		          , SQTD.QUST_TYPE_NM
+		          , SQTD.PSTG_ORDR
+		          , LEVEL AS LV
+		          , ROWNUM AS SEQ
+			FROM    TB_SES_QUST_TYPE_BASE SQTB
+			        INNER JOIN TB_SES_QUST_TYPE_DETL SQTD
+			                ON SQTD.QUST_TYPE_GRP_NO = SQTB.QUST_TYPE_GRP_NO
+			WHERE  1 = 1
+			AND    SQTB.QUST_TYPE_GRP_NO = (SELECT DISTINCT A.QUST_TYPE_GRP_NO FROM TB_SES_QUST_BASE A WHERE A.SRVY_NO=#{srvyNo})
+			AND    SQTB.SRVY_DIV_CD      =  #{srvyDivCd}
+			AND    SQTB.DEL_YN           = 'N'
+			AND    SQTD.DEL_YN           = 'N'
+			START  WITH SQTD.UPPR_TYPE_CD IS NULL
+			CONNECT BY PRIOR SQTD.QUST_TYPE_CD = SQTD.UPPR_TYPE_CD
+			ORDER SIBLINGS BY SQTD.UPPR_TYPE_CD, SQTD.PSTG_ORDR
+		)
+		SELECT   SQB.QUST_NO                      AS QUST_NO 
+		       , QTT.UPPR_TYPE_CD_NM              AS UPPR_TYPE_CD_NM
+		       , QTT.QUST_TYPE_CD                 AS QUST_TYPE_CD   
+		       , QTT.QUST_TYPE_NM                 AS QUST_TYPE_NM   
+			   , SQB.QUST_CNTN                    AS QUST_CNTN      
+		       , SQB.QUST_ORDR                    AS QUST_ORDR      
+		       , SQB.EXAM_TYPE_NO                 AS EXAM_TYPE_NO   
+		FROM     QUST_TYPE_TMP QTT
+		         INNER JOIN TB_SES_QUST_BASE SQB
+		                 ON SQB.QUST_TYPE_GRP_NO = QTT.QUST_TYPE_GRP_NO           
+		                AND QTT.UPPR_TYPE_CD     = SQB.QUST_TYPE_CD_MID
+		                AND QTT.QUST_TYPE_CD     = SQB.QUST_TYPE_CD_SML
+		WHERE    1 = 1
+		AND      SQB.DEL_YN  = 'N'
+		AND      SQB.PSTG_YN = 'Y'
+		AND      SQB.SRVY_NO = #{srvyNo}
+		ORDER BY QTT.SEQ, SQB.QUST_ORDR 		
+	</select>
+	
+	<select id ="searchExamList" resultType="mybatisMap">			
+		SELECT B.EXAM_TYPE_NO
+		      ,B.EXAM_NO
+		      ,B.EXAM_CNTN
+		      ,TO_CHAR(B.INDC) AS INDC
+		FROM   TB_SES_EXAM_BASE A
+		       INNER JOIN TB_SES_EXAM_DETL B
+		       ON B.EXAM_TYPE_NO = A.EXAM_TYPE_NO
+		WHERE  1 = 1
+		AND    A.DEL_YN = 'N'
+		AND    EXISTS (SELECT 1
+							FROM   TB_SES_QUST_BASE
+							WHERE  1 = 1
+							AND    DEL_YN  = 'N'
+							AND    PSTG_YN = 'Y'
+							AND    EXAM_TYPE_NO = A.EXAM_TYPE_NO
+							AND    SRVY_NO = ${srvyNo} )
+		ORDER BY B.EXAM_TYPE_NO, B.EXAM_ORDR
+	</select>
+
+</mapper>

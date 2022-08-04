@@ -27,9 +27,6 @@ public class SrvyGuideController {
 		
 		Map<String,Object> srvyInfo = srvyGuideService.searchSrvyInfo(params);
 		
-		System.out.println("params얌"+params);
-		System.out.println("srvyInfo"+srvyInfo);
-		
  	    RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
         Map<String, Object> rtnMap = new HashMap<>();
 

@@ -16,11 +16,9 @@ public class SrvyGuideServiceImpl implements SrvyGuideService
 	 @Resource(name="sqlSessionTemplate")
 	    private SqlSessionTemplate dao;
 
-	  // 설문_정보_조회
+	    //설문_정보_조회
 	    public Map<String, Object> searchSrvyInfo(Map<String, Object> params) {
 	    	return  dao.selectOne("srvy.srvyGuide.searchSrvyInfo", params);
 	    	
 	    }
-
-
 }
