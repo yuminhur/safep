@@ -1,0 +1,14 @@
+spring:
+  config:
+    activate:
+      on-profile: default
+  datasource:
+    primary:
+      jndi-name: SHEM_MAIN
+      expected-type: javax.sql.DataSource 
+    secondary: 
+      jndi-name: INSA
+      expected-type: javax.sql.DataSource 
+
+logging:
+  config: classpath:logback-spring-default.xml

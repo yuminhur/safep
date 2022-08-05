@@ -16,14 +16,13 @@
 	<description>Safety Environment Common Server</description>
 	<properties>
 		<java.version>11</java.version>
+		<project.lib.path>${project.basedir}/lib</project.lib.path>
 	</properties>
 	
 	<profiles>
 		<profile>
 			<id>local</id>
-			<activation>
-				<activeByDefault>true</activeByDefault>
-			</activation>
+			
 			<dependencies>
 			
 				<dependency>
@@ -44,14 +43,16 @@
 					<artifactId>tibero-jdbc</artifactId>
 					<version>6</version>
 					<scope>system</scope>
-					<systemPath>${project.basedir}/src/main/resources/lib/tibero6-jdbc.jar</systemPath>
+					<systemPath>${project.lib.path}/tibero6-jdbc.jar</systemPath>
 				</dependency>
 				
 			</dependencies>
 		</profile>
 		<profile>
 			<id>dev</id>
-			
+			<activation>
+				<activeByDefault>true</activeByDefault>
+			</activation>
 			<dependencies>
 			
 				<dependency>
@@ -85,6 +86,14 @@
 				    <version>10.0.22</version>
 				</dependency>
 				
+				<!-- JEUS USED -->
+				<dependency>
+				    <groupId>org.apache.tomcat</groupId>
+				    <artifactId>tomcat-util</artifactId>
+				    <version>10.0.0-M10</version>
+				</dependency>
+				
+				<!-- MessageConfig -->
 				<dependency>
 				    <groupId>org.springframework.boot</groupId>
 				    <artifactId>spring-boot-starter-validation</artifactId>
@@ -104,12 +113,7 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-aop</artifactId>
 		</dependency>
-		
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-data-jdbc</artifactId>
-		</dependency>
-		
+				
 		<!-- Mybatis -->
 		<dependency>
 			<groupId>org.mybatis.spring.boot</groupId>

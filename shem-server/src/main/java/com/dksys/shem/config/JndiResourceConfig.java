@@ -19,7 +19,7 @@ import lombok.extern.slf4j.Slf4j;
 @Profile("!local")
 public class JndiResourceConfig
 {
-	@Value("${spring.datasource.primary.jndi-name:DASSET}")
+	@Value("${spring.datasource.primary.jndi-name:SHEM_MAIN}")
 	private String shemJndiName;
 	
 	@Value("${spring.datasource.secondary.jndi-name:INSA}")
