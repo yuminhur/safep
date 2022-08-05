@@ -32,14 +32,24 @@ export default [
             menuNo       : 'E200010'
         }
     },
-    // 근로자 특성 펼가 결과 조회
+    // 근로자 특성 평가 결과 조회
     {
-        path     : '/ses/srvy/workCharEvlRsltSrch',
+        path     : '/ses/srvy/workCharEvlRsltSrch/:srvyDivCds',
         name     : 'srvy/workCharEvlRsltSrch',
         component: () => import('@/views/ses/srvy/workCharEvlRsltSrch.vue'),
         meta     : {
             requiresAuth : true,
             menuNo       : 'E200020'
+        }
+    },
+    // 직무 스트레스 평가 결과 조회
+    {
+        path     : '/ses/srvy/jobStrsEvlRsltSrch/:srvyDivCds',
+        name     : 'srvy/jobStrsEvlRsltSrch',
+        component: () => import('@/views/ses/srvy/jobStrsEvlRsltSrch.vue'),
+        meta     : {
+            requiresAuth : true,
+            menuNo       : 'E200030'
         }
     },
 ]
