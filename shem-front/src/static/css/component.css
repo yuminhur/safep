@@ -9,3 +9,5 @@
     border:7px solid #002452 !important;
     box-shadow: 0 0 0 0.2rem rgba(0, 36, 82, 0.3) !important;
 }
+
+.p-radiobutton .p-radiobutton-box:not(.p-disabled).p-focus::before {display:none;}

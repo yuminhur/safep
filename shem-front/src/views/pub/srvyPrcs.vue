@@ -191,10 +191,10 @@
                     </div>
                 </div>
                 <!---->
-                <ul class="btn_wrap center">
-                    <li><a hef="#" class="btn_pre_lg center">이전</a></li>
-                    <li><a hef="#" class="btn_next_lg center">다음</a></li>
-                </ul>
+                <div class="center">
+                    <a hef="#" class="btn_pre_lg center">이전</a>
+                    <a hef="#" class="btn_next_lg center">다음</a>
+                </div>
             </div>
             <div class="count">
                 <div class="time">

@@ -5,7 +5,7 @@
                 평가 제출이 완료되었습니다.<br>
                 <sapn class="sub_tit_b">평가에 응해주셔서 감사드립니다.</sapn>
             </div>
-            <br><br>
+            <br>
             <a hef="#" class="btn_next_lg center">평가 결과보기</a>
         </div>
     </div>

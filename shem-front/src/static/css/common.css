@@ -5,7 +5,7 @@ ul, li {list-style:none;}
 ul {padding:0px;margin:0;}
 .w1200 {width:1200px;margin:auto;}
 .w800 {width:800px;margin:auto;}
-.cont {padding:100px 0px 110px 0px;}
+.cont {padding:100px 0px 120px 0px;}
 .cont_s {height:calc(100vh - (168.59px + 67.5px));}
 .left {float:right;}
 .right {float:right;}
@@ -17,13 +17,11 @@ ul {padding:0px;margin:0;}
 .sub_tit_b {font-size:16px;color:#737373;margin-top:10px;font-weight:500;}
 .sub_tit_c {font-size:14px;color:#737373;font-weight:600;line-height:24px;}
 .border_box {border:1px solid #e3e3e3;border-radius:10px;padding:45px 58px;background:#fff;}
-.btn_wrap {margin-top:40px;overflow:hidden;width:276px;}
-.btn_wrap li {float:left;}
-.btn_wrap li:first-child {margin-right:15px;}
-.btn_next_lg {padding:0px 50px;height:50px;line-height:54px;background:#002452;border-radius:50px;color:#fff;font-weight:500;display:inline-block;}
+.btn_next_lg {padding:12px 42px;background:#002452;border-radius:50px;color:#fff;font-weight:500;margin:35px 5px 0px 5px;display:inline-block;}
 .btn_next_lg:hover {filter: brightness(65%);transition:0.15s;}
-.btn_pre_lg {padding:0px 50px;height:50px;line-height:50px;border:1.8px solid #002452;border-radius:50px;color:#002452;font-weight:500;display:inline-block;}
+.btn_pre_lg {padding:12px 42px;box-shadow: 0 0 0 1.8px #002452 inset;box-sizing:border-box;border-radius:50px;color:#002452;font-weight:500;margin:35px 5px 0px 5px;display:inline-block;}
 .btn_pre_lg:hover {background:#002452;color:#fff;transition:0.15s;}
+
 .dot_text {position: relative; padding-left:12px;}
 .dot_text::before {position: absolute; left:0; top:6px; width:4px; height:4px; background:#c61e2b; content: ''; overflow:hidden;}
 
@@ -60,8 +58,8 @@ footer .w1200 {border-top:1px solid #e3e3e3;padding:25px 0px;}
 .survey_list_a .survey_tit {font-size:18px;}
 .survey_list_a .survey_wrap {margin:auto;position:relative;}
 .survey_list_a .survey_wrap .survey_radio {margin-top:20px;overflow:hidden;position:relative;width:auto;}
-.survey_list_a .survey_wrap .survey_radio li {padding-top:10px;width:120px;position:relative;display:inline-block;}
-.survey_list_a .survey_wrap .survey_radio li div::before {position:absolute;left:68px;top:19px;width:105px; height:2px; background:#ced4da;content: ''; overflow:hidden;}
+.survey_list_a .survey_wrap .survey_radio li {padding-top:10px;width:100px;position:relative;display:inline-block;}
+.survey_list_a .survey_wrap .survey_radio li div::before {position:absolute;left:60px;top:19px;width:100px; height:2px; background:#ced4da;content: ''; overflow:hidden;}
 .survey_list_a .survey_wrap .survey_radio li:last-child div::before {display:none;}
 .survey_list_a .survey_wrap .survey_radio .radio_caption {color:#8E8E8E;font-size:15px;margin-top:15px;}
 
