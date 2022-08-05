@@ -10,4 +10,11 @@
     box-shadow: 0 0 0 0.2rem rgba(0, 36, 82, 0.3) !important;
 }
 
-.p-radiobutton .p-radiobutton-box:not(.p-disabled).p-focus::before {display:none;}
+.p-radiobutton-box	
+{	
+    display: inline-grid;	
+    align-items: center;	
+    justify-content: space-around;	
+    align-content: space-around;	
+    justify-items: stretch;	
+}	

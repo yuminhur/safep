@@ -127,7 +127,7 @@ export default {
                     }
                 });
             }
-            //SessionUtil.removeStorageData('srvyInfo');
+            SessionUtil.removeStorageData('srvyInfo');
 
             //setVal(btnText) 질문이 한 페이지인 경우
             if($this.pageNo === $this.qust.idx){
@@ -191,8 +191,12 @@ export default {
                     if(!$this.saveSrcyAnsr()){
                         return false;
                     }else{
+                        WebUtil.setStorageData('srvyInfo',
+                        {  srvyNo        : $this.srvyInfo.srvyNo
+                         , rsltSrchPerFr : $this.srvyInfo.rsltSrchPerFr
+                         , rsltSrchPerTo : $this.srvyInfo.rsltSrchPerTo
+                         });
                         router.push({name:'srvy/srvyEnd'});
-                        console.log("어디얌?")
                     }
                     
                 }else
@@ -214,7 +218,7 @@ export default {
             //     }
             // });
             // if(ansrCnt != 0){
-            //     alert('모든 항목을 체크하세요');
+            //     $this.alert('모든 항목을 체크하세요');
             //     return false;
             // }else{
             //    return true;
