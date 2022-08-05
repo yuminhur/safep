@@ -59,8 +59,8 @@ footer .w1200 {border-top:1px solid #e3e3e3;padding:25px 0px;}
 .survey_list_a .survey_wrap {margin:auto;position:relative;}
 .survey_list_a .survey_wrap .survey_radio {margin-top:20px;overflow:hidden;position:relative;width:auto;}
 .survey_list_a .survey_wrap .survey_radio li {padding-top:10px;width:100px;position:relative;display:inline-block;}
-.survey_list_a .survey_wrap .survey_radio li div::before {position:absolute;left:60px;top:19px;width:100px; height:2px; background:#ced4da;content: ''; overflow:hidden;}
-.survey_list_a .survey_wrap .survey_radio li:last-child div::before {display:none;}
+.survey_list_a .survey_wrap .survey_radio li::before {position:absolute;left:60px;top:19px;width:100px; height:2px; background:#ced4da;content: ''; overflow:hidden;}
+.survey_list_a .survey_wrap .survey_radio li:last-child::before {display:none;}
 .survey_list_a .survey_wrap .survey_radio .radio_caption {color:#8E8E8E;font-size:15px;margin-top:15px;}
 
 /*타이머*/
