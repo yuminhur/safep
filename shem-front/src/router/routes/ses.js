@@ -21,6 +21,17 @@ export default [
             menuNo       : 'E200010'
         }
     },
+    // 설문 종료 
+    {
+        path     : '/ses/srvy/srvyEnd/:srvyDivCds',
+        name     : 'srvy/srvyEnd',
+        component: () => import('@/views/ses/srvy/srvyEnd.vue'),
+        props    : true,
+        meta     : {
+            requiresAuth : true,
+            menuNo       : 'E200010'
+        }
+    },
     // 근로자 특성 펼가 결과 조회
     {
         path     : '/ses/srvy/workCharEvlRsltSrch',

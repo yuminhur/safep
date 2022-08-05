@@ -20,14 +20,14 @@
                         <a href="#">직무스트레스 평가</a>
                         <div class="sub_menu">
                             <router-link to="/ses/srvy/srvyGuide/JOB_STRS">평가하기</router-link>
-                            <router-link to="/ses/srvy/workCharEvlRsltSrch">결과보기</router-link>
+                            <router-link to="/ses/srvy/workCharEvlRsltSrch/JOB_STRS">결과보기</router-link>
                         </div>
                     </li>
                     <li @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
                         <a href="#">안전특성평가</a>
                         <div class="sub_menu">
                             <router-link to="/ses/srvy/srvyGuide/WORK_CHAR">평가하기</router-link>
-                            <router-link to="/ses/srvy/workCharEvlRsltSrch">결과보기</router-link>
+                            <router-link to="/ses/srvy/workCharEvlRsltSrch/WORK_CHAR">결과보기</router-link>
                         </div>
                     </li>
                 </ul>

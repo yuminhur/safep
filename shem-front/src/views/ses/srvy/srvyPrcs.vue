@@ -1,43 +1,40 @@
 <template>
-
-    <body>
-        <div class="cont">
-            <div class="w1200">
-                <div class="tit_box center">
-                    <div class="tit_a">{{srvyInfo.srvyDivCd}}</div>
-                    <div class="sub_tit_a">근로자 특성 평가 : {{srvyInfo.qustTotCnt-srvyInfo.qustAcdtCnt}}문항 · 사고경험 : {{srvyInfo.qustAcdtCnt}}문항 | 총 {{srvyInfo.qustTotCnt}}문항</div>
-                    <ul class="progress_bar center">
-                        <li v-for="(item,idx) in qust.qustInfo" v-bind:key="idx" class="progress_bar_on">{{idx+1}}</li>
-                    </ul>
-                </div>
-                <div class="user_data_list">
-                    <span class="dot_text"><strong>소속    </strong> : {{srvyTrgtInfo.blngOrg}} </span> 
-                    <span class="dot_text"><strong>직책    </strong> : {{srvyTrgtInfo.titleNm}} </span> 
-                    <span class="dot_text"><strong>성명    </strong> : {{srvyTrgtInfo.empNm}}   </span> 
-                    <span class="dot_text"><strong>사번    </strong> : {{srvyTrgtInfo.empNo}}   </span> 
-                    <span class="dot_text"><strong>근속연수</strong> : {{srvyTrgtInfo.withTerm}}</span> 
-                    <span class="dot_text"><strong>성별    </strong> : {{srvyTrgtInfo.sex}}     </span> 
-                </div>
-                <!--설문조사-->
-                <div class="survey_list_a border_box" v-for="(quest, idx) in qust.qustList" v-bind:key="idx">
-                        <div class="survey_tit">{{quest.qustCntn}}</div>
-                        <div class="survey_wrap">
-                            <ul class="survey_radio center" >
-                                <li v-for="(exam, i) in quest.examlist" v-bind:key="i">
-                                    <RadioButton :name="'exam_' + quest.qustNo" :value="exam.indc" v-model="quest.ansr" ></RadioButton>
-                                    <div class="radio_caption">{{exam.examCntn}}</div>
-                                </li>
-                            </ul>
-                            <div class="radio_line"></div>
-                        </div>
-                </div>
-                <div class="btn_wrap center">           
-                    <a v-if="srvyInfo.backYn=='N'&& pageNo !=0" hef="#" class="btn_pre_lg center" v-on:click="moveSrvyPage('prev')">이전</a>                    
-                    <a hef="#" class="btn_next_lg center" v-on:click="moveSrvyPage('next')">{{btnText}}</a>
-                </div>  
+    <div class="cont">
+        <div class="w1200">
+            <div class="tit_box center">
+                <div class="tit_a">{{srvyInfo.srvyDivCd}}</div>
+                <div class="sub_tit_a">근로자 특성 평가 : {{srvyInfo.qustTotCnt-srvyInfo.qustAcdtCnt}}문항 · 사고경험 : {{srvyInfo.qustAcdtCnt}}문항 | 총 {{srvyInfo.qustTotCnt}}문항</div>
+                <ul class="progress_bar center">
+                    <li v-for="(item,idx) in qust.qustInfo" v-bind:key="idx" :class="progress_bar_on">{{idx+1}}</li>
+                </ul>
             </div>
+            <div class="user_data_list">
+                <span class="dot_text"><strong>소속    </strong> : {{srvyTrgtInfo.blngOrg}} </span> 
+                <span class="dot_text"><strong>직책    </strong> : {{srvyTrgtInfo.titleNm}} </span> 
+                <span class="dot_text"><strong>성명    </strong> : {{srvyTrgtInfo.empNm}}   </span> 
+                <span class="dot_text"><strong>사번    </strong> : {{srvyTrgtInfo.empNo}}   </span> 
+                <span class="dot_text"><strong>근속연수</strong> : {{srvyTrgtInfo.withTerm}}</span> 
+                <span class="dot_text"><strong>성별    </strong> : {{srvyTrgtInfo.sex}}     </span> 
+            </div>
+            <!--설문조사-->
+            <div class="survey_list_a border_box" v-for="(quest, idx) in qust.qustList" v-bind:key="idx">
+                    <div class="survey_tit">{{quest.qustCntn}}</div>
+                    <div class="survey_wrap">
+                        <ul class="survey_radio center" >
+                            <li v-for="(exam, i) in quest.examlist" v-bind:key="i">
+                                <RadioButton :name="'exam_' + quest.qustNo" :value="exam.indc" v-model="quest.ansr" ></RadioButton>
+                                <div class="radio_caption">{{exam.examCntn}}</div>
+                            </li>
+                        </ul>
+                        <div class="radio_line"></div>
+                    </div>
+            </div>
+            <div class="btn_wrap center">           
+                <a v-if="srvyInfo.backYn=='N'&& pageNo !=0" hef="#" class="btn_pre_lg center" v-on:click="moveSrvyPage('prev')">이전</a>                    
+                <a hef="#" class="btn_next_lg center" v-on:click="moveSrvyPage('next')">{{btnText}}</a>
+            </div>  
         </div>
-    </body>
+    </div>
 </template>
 
 <script>
@@ -72,7 +69,9 @@ export default {
               , qustTotCnt    : '' //총_문항_수
               , qustAcdtCnt   : '' //사고_경험_문항_수
               , srvyBgngDt    : '' //설문_시작_일시
-              , srvyEndDt     : '' //설문_종료_일시
+              , srvyEndDt     : '' //설문_종료_일시 
+              , rsltSrchPerFr : '' //결과_조회_기간_FR     
+              , rsltSrchPerTo : '' //결과_조회_기간_TO     
               , srvyRd        : '' //설문_회차
             },
             //설문_대상_정보
@@ -132,7 +131,7 @@ export default {
 
             //setVal(btnText) 질문이 한 페이지인 경우
             if($this.pageNo === $this.qust.idx){
-                $this.btnText ='제출하기';
+                $this.btnText ='제출';
             }
         },
         //조회(질문_정보_리스트)
@@ -159,7 +158,6 @@ export default {
                             qust['ansr'] ='';
                         })
                     });
-                    
                     //값_세팅(페이지 별 질문_리스트)
                     $this.setQustList();
                 }
@@ -183,16 +181,45 @@ export default {
                 $this.setQustList();
             }else
             {
-                if($this.pageNo == $this.qust.idx)
+                if(!$this.ValidAnsrYn())
                 {
-                   //제출하기
-                   $this.saveSrcyAnsr();
+                    return false;
+                }
+                else if($this.pageNo == $this.qust.idx)
+                {
+                    //제출하기
+                    if(!$this.saveSrcyAnsr()){
+                        return false;
+                    }else{
+                        router.push({name:'srvy/srvyEnd'});
+                        console.log("어디얌?")
+                    }
+                    
                 }else
                 {
                     $this.pageNo += 1;
                     $this.setQustList();
                 }
             }
+        },
+        //답변_여부_검증
+        ValidAnsrYn: function()
+        {
+            let $this = this;
+
+            let ansrCnt = 0;
+            // _.forEach($this.qust.qustList, function(qList){
+            //     if(WebUtil.isNull(qList.ansr)){
+            //        ansrCnt += 1;
+            //     }
+            // });
+            // if(ansrCnt != 0){
+            //     alert('모든 항목을 체크하세요');
+            //     return false;
+            // }else{
+            //    return true;
+            // }
+            return true;
         },
         //설문_답변_저장
         saveSrcyAnsr: function()
@@ -203,12 +230,14 @@ export default {
                           , srvyTrgtInfo : $this.srvyTrgtInfo }
              console.log("저장정보얌")
              console.log(param);
+
+             return true;
         },
     },
     watch: {
         'pageNo': function(){
             if(this.pageNo == this.qust.idx){
-                this.btnText = '제출하기';
+                this.btnText = '제출';
             } else{
                 this.btnText = '다음';
             }          

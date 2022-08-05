@@ -1,29 +1,44 @@
 <template>
-    <body>
-        <div class="cont">
-            <div class="wrap1200">
-                <div class="tit_box center">
-                    <div class="tit_a">{{srvyInfo.srvyDivCd}}</div>
-                </div>
-                <!-- <div class="user_data_list" v-if="srvyPrcsYn=='N'">
-                    <div>
-                        <span>설문 기간이 아니거나 평가 대상이 아닙니다</span>
-                    </div>
-                </div> -->
-                <div class="user_data_list" >
-                    <ul style="text-align: left; width:500px; margin:auto">
-                        <li><strong>설문기간 </strong>{{srvyInfo.srvyPerFr}}~{{srvyInfo.srvyPerTo}}</li>
-                        <li><strong>조사대상</strong> {{srvyInfo.srvyTrgt}}</li>
-                        <li><strong>문항/소요시간</strong> {{srvyInfo.qustTotCnt}}문항 / 약{{srvyInfo.lmitTm/60}}분 소요 예상</li>
-                        <li><strong>문 의 처</strong> {{srvyInfo.cntnTeam}} ({{srvyInfo.cntnTelNo}})</li>
-                    </ul>
-                </div>
-                 <div class="srvy_btn_wrap">
-                    <a hef="#" class="btn_next_lg center" v-on:click="srvyGuideBtn">평가 참여하기</a>
-                </div>    
+    <div class="cont">
+        <div class="w800 survey_guide_wrap center">
+            <div class="tit_a">
+                {{srvyInfo.srvyDivCd}}<br>
+                <p class="sub_tit_c">
+                    본 조사는 전 근로자를 대상으로 실시하는 동국제강의 안전보건 특성 및 수준에 관한 조사입니다.<br>
+                    근로자의 소중한 설문조사를 통해 동국제강의 안전보건 수준 향상에 활용하고자 하오니 적극적인 협조바랍니다.
+                </p>
             </div>
+            <br>
+            <div class="w800 center border_box">
+                <ul class="survey_guide">
+                    <li>
+                        <span class="dot_text">
+                            <strong>설문기간 </strong>{{srvyInfo.srvyPerFr}}~{{srvyInfo.srvyPerTo}}
+                        </span>
+                    </li>
+                    <li>
+                        <span class="dot_text">
+                            <strong>조사대상</strong>&nbsp;:&nbsp;사업장 소속의 전 근로자
+                        </span>
+                    </li>
+                    <li>
+                        <span class="dot_text">
+                            <strong>문항 및 소요시간</strong>&nbsp;:&nbsp;{{srvyInfo.qustTotCnt}}문항 / 약 30분 소요 예상
+                            <span class="limit_caution">※ 제한시간내 평가 미완료시 평가가 처음부터 재진행 됩니다.</span>
+                        </span>
+                    </li>
+                    <li>
+                        <span class="dot_text">
+                            <strong>문의처</strong>&nbsp;:&nbsp;각 사업장 {{srvyInfo.cntcTeam}} <span class="contact_num">(&nbsp;<i class="pi pi-phone" style="font-size:14px;"></i>&nbsp;{{srvyInfo.cntnTelNo}})</span>
+                        </span>
+                    </li>
+                </ul>
+                <div class="guide_caution">※ 본 설문은 동국제강 내 안전보건의 목적으로만 활용됩니다. </div>
+            </div>
+            <br><br>
+            <a hef="#" class="btn_next_lg center" v-on:click="srvyGuideBtn">평가 참여하기</a>
         </div>
-    </body>
+    </div>
 </template>
 
 <script>
@@ -47,27 +62,27 @@ export default {
             },
             //설문_정보
             srvyInfo : {
-                 srvyNo	       : ''         //설문_번호	    
-               , srvyDivCd	   : ''         //설문_구분_코드
-               , srvyPerFr     : ''         //설문_기간_FR	      
-               , srvyPerTo     : ''         //설문_기간_TO	      
-               , btnActvPerFr  : ''         //버튼_활성화_기간_FR    
-               , btnActvPerTo  : ''         //버튼_활성화_기간_TO    
-               , retryPerFr    : ''         //재평가_기간_FR	      
-               , retryPerTo    : ''         //재평가_기간_TO	      
-               , rsltSrchPerFr : ''         //결과_조회_기간_FR     
-               , rsltSrchPerTo : ''  	    //결과_조회_기간_TO     
-               , qustSeqYn	   : ''         //질문_순차_여부	    
-               , backYn        : ''         //뒤로가기_여부       
-               , pausYn        : ''         //일시정지_여부       
-               , lmitTm        : ''         //제한_시간         
-               , refNo	       : ''         //참고치_번호	        
-               , qustTypeGrpNo : ''         //질문_유형_그룹_번호  
-               , srvyTrgt      : '전 근로자' //설문_대상
-               , qustTotCnt    : ''         //총_문항_수
-               , qustAcdtCnt   : ''         //사고_경험_문항_수
-               , cntcTeam      : ''         //문의_팀
-               , cntcTelNo     : ''         //문의_전화_번호
+                 srvyNo	       : ''               //설문_번호	    
+               , srvyDivCd	   : ''               //설문_구분_코드
+               , srvyPerFr     : ''               //설문_기간_FR	      
+               , srvyPerTo     : ''               //설문_기간_TO	      
+               , btnActvPerFr  : ''               //버튼_활성화_기간_FR    
+               , btnActvPerTo  : ''               //버튼_활성화_기간_TO    
+               , retryPerFr    : ''               //재평가_기간_FR	      
+               , retryPerTo    : ''               //재평가_기간_TO	      
+               , rsltSrchPerFr : ''               //결과_조회_기간_FR     
+               , rsltSrchPerTo : ''  	          //결과_조회_기간_TO     
+               , qustSeqYn	   : ''               //질문_순차_여부	    
+               , backYn        : ''               //뒤로가기_여부       
+               , pausYn        : ''               //일시정지_여부       
+               , lmitTm        : ''               //제한_시간         
+               , refNo	       : ''               //참고치_번호	        
+               , qustTypeGrpNo : ''               //질문_유형_그룹_번호  
+               , srvyTrgt      : '전 근로자'       //설문_대상
+               , qustTotCnt    : ''               //총_문항_수
+               , qustAcdtCnt   : ''               //사고_경험_문항_수
+               , cntcTeam      : '안전환경기획팀'  //문의_팀
+               , cntcTelNo     : '02-317-1184'    //문의_전화_번호
             }, 	
         }
 
