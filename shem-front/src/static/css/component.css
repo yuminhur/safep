@@ -1,20 +1,25 @@
 .p-radiobutton .p-radiobutton-box:not(.p-radiobutton):not(.p-highlight):hover
-{
-    border:7px solid #002452 !important;
-    box-shadow: 0 0 0 0.2rem rgba(0, 36, 82, 0.3) !important;
-}
-
+{border:7px solid #002452 !important;box-shadow: 0 0 0 0.2rem rgba(0, 36, 82, 0.3) !important;}
 .p-radiobutton .p-radiobutton-box:not(.p-disabled).p-focus
-{   
-    border:7px solid #002452 !important;
-    box-shadow: 0 0 0 0.2rem rgba(0, 36, 82, 0.3) !important;
-}
+{border:7px solid #002452 !important;box-shadow: 0 0 0 0.2rem rgba(0, 36, 82, 0.3) !important;}
 
-.p-radiobutton-box	
-{	
-    display: inline-grid;	
-    align-items: center;	
-    justify-content: space-around;	
-    align-content: space-around;	
-    justify-items: stretch;	
-}	
+.p-inputtext {border-color:#e3e3e3 !important;width:100%;box-shadow:none;}
+
+.p-dropdown:not(.p-disabled).p-focus {box-shadow:none !important;}
+.p-dropdown-items {font-size:14px;}
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item {padding:0.7rem 1rem;}
+.p-dropdown-panel {box-shadow: 0 2px 12px 0 rgb(0 0 0 / 6%);}
+.pi-chevron-down:before {font-size:11px;}
+.p-dropdown .p-dropdown-label.p-placeholder {font-size:14px !important;padding:7px !important;color:#B3B3B3 !important;}
+.p-dropdown {border-color:#e3e3e3 !important;width:100%;}
+
+.p-radiobutton .p-radiobutton-box:not(.p-disabled).p-focus::before {display:none;}
+
+.p-radiobutton-box  
+{   
+    display: inline-grid;   
+    align-items: center;    
+    justify-content: space-around;  
+    align-content: space-around;    
+    justify-items: stretch; 
+}   

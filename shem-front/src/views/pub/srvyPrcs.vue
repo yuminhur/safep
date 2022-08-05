@@ -190,12 +190,12 @@
                         </ul>
                     </div>
                 </div>
-                <!---->
                 <div class="center">
                     <a hef="#" class="btn_pre_lg center">이전</a>
                     <a hef="#" class="btn_next_lg center">다음</a>
                 </div>
             </div>
+            <!--타이머-->
             <div class="count">
                 <div class="time">
                     30:00.<span>00</span><!--뒷 부분 소수점은 불가하면 빼셔도 상관없을것 같습니다!-->
@@ -204,6 +204,16 @@
                     <i class="pi pi-pause" style="font-size:12px;"></i>
                 </a>
             </div>
+            <!--타이머 멈춤 시 화면-->
+            <!--
+            <div class="pause_active center">
+                <div>
+                    <a href="#"><img :src="require('@/static/img/custom/play_btn.png')"></a>
+                    <br>
+                    <span>재생버튼 클릭 시<br>평가가 재개됩니다</span>
+                </div>
+            </div>
+            -->
         </div>
     </body>
 </template>
@@ -215,7 +225,7 @@
 
     export default {
         components: {
-            RadioButton: RadioButton
+            RadioButton: RadioButton,
         },
         data() {
             return {
