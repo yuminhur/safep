@@ -5,7 +5,7 @@
                 <div class="tit_a">{{srvyInfo.srvyDivCd}}</div>
                 <div class="sub_tit_a">근로자 특성 평가 : {{srvyInfo.qustTotCnt-srvyInfo.qustAcdtCnt}}문항 · 사고경험 : {{srvyInfo.qustAcdtCnt}}문항 | 총 {{srvyInfo.qustTotCnt}}문항</div>
                 <ul class="progress_bar center">
-                    <li v-for="(item,idx) in qust.qustInfo" v-bind:key="idx" :class="progress_bar_on">{{idx+1}}</li>
+                    <li v-for="(item,idx) in qust.qustInfo" v-bind:key="idx" :class="{progress_bar_on : idx <= pageNo}">{{idx+1}}</li>
                 </ul>
             </div>
             <div class="user_data_list">
@@ -22,7 +22,7 @@
                     <div class="survey_wrap">
                         <ul class="survey_radio center" >
                             <li v-for="(exam, i) in quest.examlist" v-bind:key="i">
-                                <RadioButton :name="'exam_' + quest.qustNo" :value="exam.indc" v-model="quest.ansr" ></RadioButton>
+                                <RadioButton :name="'exam_' + quest.qustNo" :value="exam.examNo" v-model="quest.ansrNo" v-on:click="selectAnsr(quest.indc=exam.indc)"></RadioButton>
                                 <div class="radio_caption">{{exam.examCntn}}</div>
                             </li>
                         </ul>
@@ -91,6 +91,7 @@ export default {
                 qustInfo  : []  //전체
               , qustList  : []  //질문_정보_리스트
               , idx       : ''  //질문_정보_사이즈
+              , ansrList  : []  //답변_리스트
             },
         }
     },
@@ -116,7 +117,7 @@ export default {
             //gerData(설문_시작_일자)
             $this.srvyInfo.srvyBgngDt = DateUtil.getCurrDate('YYYYMMDD')+DateUtil.getCurrTime('HHmmss');
 
-            //gerData(설문)
+            //gerData(설문_정보)
             let srvyInfo = SessionUtil.getStorageData('srvyInfo');
             if (WebUtil.isNotNull(srvyInfo))
             {
@@ -127,12 +128,14 @@ export default {
                     }
                 });
             }
-            SessionUtil.removeStorageData('srvyInfo');
+            //SessionUtil.removeStorageData('srvyInfo');
 
             //setVal(btnText) 질문이 한 페이지인 경우
             if($this.pageNo === $this.qust.idx){
                 $this.btnText ='제출';
             }
+
+            // $this.getCmonCdList('TERM_DIV_CD', $this.srvyInfo);
         },
         //조회(질문_정보_리스트)
         searchQustList: function()
@@ -146,7 +149,7 @@ export default {
                 {
                     $this.alert("조회 오류");
                 }
-                if( response.data.rtnData.qustList != null)
+                else if( response.data.rtnData.qustList != null)
                 { 
                     $this.qust.qustInfo = response.data.rtnData.qustList;
                     $this.qust.idx      = response.data.rtnData.qustList.length-1;
@@ -155,11 +158,13 @@ export default {
                     {
                         _.forEach(qustInfo.questlist, function(qust)
                         {
-                            qust['ansr'] ='';
+                            qust['ansrNo'] ='';
+                            qust['indc'] ='';
                         })
                     });
                     //값_세팅(페이지 별 질문_리스트)
                     $this.setQustList();
+                    console.log($this.qust.qustInfo);
                 }
             }, function(error) {
                 console.log(error);
@@ -170,6 +175,9 @@ export default {
         {
             let $this = this;
             $this.qust.qustList = $this.qust.qustInfo[$this.pageNo].questlist;
+        },
+        selectAnsr: function(){
+
         },
         //설문_페이지_이동
         moveSrvyPage: function(val)
@@ -188,17 +196,7 @@ export default {
                 else if($this.pageNo == $this.qust.idx)
                 {
                     //제출하기
-                    if(!$this.saveSrcyAnsr()){
-                        return false;
-                    }else{
-                        WebUtil.setStorageData('srvyInfo',
-                        {  srvyNo        : $this.srvyInfo.srvyNo
-                         , rsltSrchPerFr : $this.srvyInfo.rsltSrchPerFr
-                         , rsltSrchPerTo : $this.srvyInfo.rsltSrchPerTo
-                         });
-                        router.push({name:'srvy/srvyEnd'});
-                    }
-                    
+                    $this.saveEvlRslt();
                 }else
                 {
                     $this.pageNo += 1;
@@ -226,16 +224,37 @@ export default {
             return true;
         },
         //설문_답변_저장
-        saveSrcyAnsr: function()
+        saveEvlRslt: function()
         {
             let $this = this;
+             _.forEach($this.qust.qustInfo, function(qInfoList){
+                _.forEach(qInfoList.questlist, function(qList){
+                    //$this.qust.ansrList.push({'qustNo' : qList.qustNo, 'ansrNo' : qList.ansrNo, 'indc' : qList.indc});
+                    $this.qust.ansrList.push({'srvyNo' : $this.srvyInfo.srvyNo,'userId' : $this.srvyTrgtInfo.userId,'srvyRd': $this.srvyInfo.srvyRd , 'qustNo' : qList.qustNo, 'ansrNo' : qList.ansrNo, 'indc' : qList.indc});
+                })
+            })
 
-            let param = {   qustInfo     : $this.qust.qustInfo
-                          , srvyTrgtInfo : $this.srvyTrgtInfo }
-             console.log("저장정보얌")
-             console.log(param);
+            let params =  {ansrList : $this.qust.ansrList}
 
-             return true;
+            $this.doPost("/ses/srvy/srvyPrcs/saveEvlRslt.ss",params).then(function(response)
+            {
+                if( response.data.rtnCd !='00' )
+                {
+                    $this.alert("저장 오류");
+                }else{
+                         WebUtil.setStorageData('srvyInfo',
+                        {  srvyNo        : $this.srvyInfo.srvyNo
+                         , rsltSrchPerFr : $this.srvyInfo.rsltSrchPerFr
+                         , rsltSrchPerTo : $this.srvyInfo.rsltSrchPerTo
+                        });
+                        router.push({name:'srvy/srvyEnd'});
+                }
+
+            }, function(error) {
+                console.log(error);
+            });
+            
+             return false;
         },
     },
     watch: {

@@ -71,7 +71,8 @@ export default {
                , retryPerFr    : ''               //재평가_기간_FR	      
                , retryPerTo    : ''               //재평가_기간_TO	      
                , rsltSrchPerFr : ''               //결과_조회_기간_FR     
-               , rsltSrchPerTo : ''  	          //결과_조회_기간_TO     
+               , rsltSrchPerTo : ''  	          //결과_조회_기간_TO  
+               , srvyRd        : ''               //설문_회차   
                , qustSeqYn	   : ''               //질문_순차_여부	    
                , backYn        : ''               //뒤로가기_여부       
                , pausYn        : ''               //일시정지_여부       
@@ -88,20 +89,19 @@ export default {
 
     },
     methods: {
-        init: function () {
-
+        init: function () 
+        {
             let $this = this;
             $this.initData();
             $this.validSrvyPrcs();
             $this.searchSrvyInfo();
         },
-        initData: function () {
-            
+        initData: function () 
+        {
             let $this = this;
-            
             $this.srvyInfo.srvyDivCd = $this.$route.params.srvyDivCds;
 
-            //정보 받기 (사용자_id)
+            //정보_세팅 (사용자_id)
             let userInfo = SessionUtil.getUserInfo();
             if(WebUtil.isNotNull(userInfo)){
                 $this.params.userId = userInfo.userId;
@@ -111,18 +111,17 @@ export default {
             //baseMixins.getCmonCdList('CONTACT_CD', $this.srvyInfo.cntcTeam);
             //console.log($this.srvyInfo.cntcTeam);
         },
-        //정보 받기 (설문_번호)
-        validSrvyPrcs: function(){
-            
+        //정보_세팅 (설문_번호) * ComUtil.validSrvyPrcs : 설문기간, 대상 검증하는 함수
+        validSrvyPrcs: function()
+        {    
             let $this    = this;
-            $this.srvyInfo.srvyNo = ComUtil.validSrvyPrcs($this.srvyInfo.srvyDivCd).srvyNo;
-
+            $this.srvyInfo.srvyNo = ComUtil.validSrvyPrcs($this.srvyInfo.srvyDivCd).srvyNo; //설문_번호
+            $this.srvyInfo.srvyRd = ComUtil.validSrvyPrcs($this.srvyInfo.srvyDivCd).srvyRd; //설문_회차
         },
         // 설문_정보_조회
-        searchSrvyInfo: function(){
-
+        searchSrvyInfo: function()
+        {
             let $this = this;
-
             let params = {  srvyNo    : $this.srvyInfo.srvyNo 
                           , srvyDivCd : $this.srvyInfo.srvyDivCd }
                              
@@ -146,14 +145,15 @@ export default {
 
         },
         //평가_참여하기 버튼
-        srvyGuideBtn:function(){
+        srvyGuideBtn:function()
+        {
             let $this = this;
             //페이지 이동
             WebUtil.setStorageData('srvyInfo',$this.srvyInfo);
             router.push({name: 'srvy/srvyPrcs'});
         },
-        resetDate: function(){
-            
+        resetDate: function()
+        {    
             let $this = this;
 
             //설문_정보

@@ -34,7 +34,7 @@ export default [
     },
     // 근로자 특성 평가 결과 조회
     {
-        path     : '/ses/srvy/workCharEvlRsltSrch/:srvyDivCds',
+        path     : '/ses/srvy/workCharEvlRsltSrch',
         name     : 'srvy/workCharEvlRsltSrch',
         component: () => import('@/views/ses/srvy/workCharEvlRsltSrch.vue'),
         meta     : {
@@ -44,12 +44,32 @@ export default [
     },
     // 직무 스트레스 평가 결과 조회
     {
-        path     : '/ses/srvy/jobStrsEvlRsltSrch/:srvyDivCds',
+        path     : '/ses/srvy/jobStrsEvlRsltSrch',
         name     : 'srvy/jobStrsEvlRsltSrch',
         component: () => import('@/views/ses/srvy/jobStrsEvlRsltSrch.vue'),
         meta     : {
             requiresAuth : true,
             menuNo       : 'E200030'
+        }
+    },
+    // 근로자 특성 평가 리포트
+    {
+        path     : '/ses/srvy/workCharEvlRprt',
+        name     : 'srvy/workCharEvlRprt',
+        component: () => import('@/views/ses/srvy/workCharEvlRprt.vue'),
+        meta     : {
+            requiresAuth : true,
+            menuNo       : 'E300010'
+        }
+    },
+    // 직무 스트레스 평가 결과 조회
+    {
+        path     : '/ses/srvy/jobStrsEvlRprt',
+        name     : 'srvy/jobStrsEvlRprt',
+        component: () => import('@/views/ses/srvy/jobStrsEvlRprt.vue'),
+        meta     : {
+            requiresAuth : true,
+            menuNo       : 'E300020'
         }
     },
 ]
