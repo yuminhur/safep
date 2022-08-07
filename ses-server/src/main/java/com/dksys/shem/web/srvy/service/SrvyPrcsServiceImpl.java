@@ -11,6 +11,8 @@ import javax.annotation.Resource;
 import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.stereotype.Service;
 
+import com.dksys.shem.exception.BizException;
+
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
@@ -35,22 +37,31 @@ public class SrvyPrcsServiceImpl implements SrvyPrcsService
     		for ( Map<String, Object> qustType : qustTypeList )
     		{
     			List<Map<String, Object>> qustTypeQustList = searchQustList.stream().filter(qust -> qust.get("qustTypeCd").equals(qustType.get("qustTypeCd"))).collect(Collectors.toList());
-    			
-//    			log.info("qustList {}", qustTypeQustList);
     			qustType.put("questList", qustTypeQustList);
     			
     			for ( Map<String, Object> qustTypeQust : qustTypeQustList )
     			{
     				List<Map<String, Object>> examList = searchExamList.stream().filter(exam -> exam.get("examTypeNo").equals(qustTypeQust.get("examTypeNo"))).collect(Collectors.toList());
-//    				log.info("examList {}", examList);
     				qustTypeQust.put("examList", examList);
     			}
-    			
-    		}
-    		
-    		log.info("qustList {}", qustTypeList);
-    		
-    		
+    		}    		
 	    	return qustTypeList;
+	    }
+	    
+	    public void saveEvlRslt(Map<String, Object> params) throws BizException{
+	    	
+	    	int saveCnt = 0;
+	    	
+	    	List<Map<String, String>> ansrData = (List<Map<String, String>>) params.get("ansrList");
+	    	
+	    	System.out.println("ansrData얌"+ansrData);	
+//	    	for (Map<String, String> info : ansrData) {
+//	    		saveCnt += dao.insert("svcStnd.dgem.dgemStndMng.insertTiDgemStnd", info);
+//			}
+
+	    	
+	    	
+	    	
+	    	
 	    }
 }

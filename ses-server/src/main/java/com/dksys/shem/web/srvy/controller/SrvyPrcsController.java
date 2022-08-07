@@ -37,6 +37,19 @@ public class SrvyPrcsController {
 
 	}
 	
+	@RequestMapping("/ses/srvy/srvyPrcs/saveEvlRslt.ss")
+	public RtnMsg saveEvlRslt(@RequestBody Map<String, Object> params)throws BizException{
+		
+		srvyPrcsService.saveEvlRslt(params);
+		
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+        Map<String, Object> rtnMap = new HashMap<>();
+
+        rtnMsg.setRtnData(rtnMap);
+
+        return rtnMsg;
+
+	}
 
 
 	
