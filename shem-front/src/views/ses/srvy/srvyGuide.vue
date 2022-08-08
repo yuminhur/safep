@@ -1,8 +1,8 @@
 <template>
-    <div class="cont">
+    <div class="cont_s">
         <div class="w800 survey_guide_wrap center">
             <div class="tit_a">
-                {{srvyInfo.srvyDivCd}}<br>
+                {{srvyInfo.srvyTitle}}<br>
                 <p class="sub_tit_c">
                     본 조사는 전 근로자를 대상으로 실시하는 동국제강의 안전보건 특성 및 수준에 관한 조사입니다.<br>
                     근로자의 소중한 설문조사를 통해 동국제강의 안전보건 수준 향상에 활용하고자 하오니 적극적인 협조바랍니다.
@@ -13,7 +13,7 @@
                 <ul class="survey_guide">
                     <li>
                         <span class="dot_text">
-                            <strong>설문기간 </strong>{{srvyInfo.srvyPerFr}}~{{srvyInfo.srvyPerTo}}
+                            <strong>설문기간 </strong>&nbsp;:&nbsp;{{srvyInfo.srvyPerFr.replace(/(\d{4})(\d{2})(\d{2})/g, '$1년 $2월 $3일')}} ~ {{srvyInfo.srvyPerTo.replace(/(\d{4})(\d{2})(\d{2})/g, '$1년 $2월 $3일')}}
                         </span>
                     </li>
                     <li>
@@ -29,7 +29,7 @@
                     </li>
                     <li>
                         <span class="dot_text">
-                            <strong>문의처</strong>&nbsp;:&nbsp;각 사업장 {{srvyInfo.cntcTeam}} <span class="contact_num">(&nbsp;<i class="pi pi-phone" style="font-size:14px;"></i>&nbsp;{{srvyInfo.cntnTelNo}})</span>
+                            <strong>문의처</strong>&nbsp;:&nbsp;각 사업장 {{srvyInfo.cntcTeam}} <span class="contact_num">(&nbsp;<i class="pi pi-phone" style="font-size:14px;"></i>&nbsp;{{WebUtil.getFormatTelNo(srvyInfo.cntcTelNo)}})</span>
                         </span>
                     </li>
                 </ul>
@@ -63,6 +63,7 @@ export default {
             //설문_정보
             srvyInfo : {
                  srvyNo	       : ''               //설문_번호	    
+               , srvyTitle     : ''               //설문_타이틀 
                , srvyDivCd	   : ''               //설문_구분_코드
                , srvyPerFr     : ''               //설문_기간_FR	      
                , srvyPerTo     : ''               //설문_기간_TO	      
@@ -82,8 +83,8 @@ export default {
                , srvyTrgt      : '전 근로자'       //설문_대상
                , qustTotCnt    : ''               //총_문항_수
                , qustAcdtCnt   : ''               //사고_경험_문항_수
-               , cntcTeam      : '안전환경기획팀'  //문의_팀
-               , cntcTelNo     : '02-317-1184'    //문의_전화_번호
+               , cntcTeam      : ''               //문의_팀
+               , cntcTelNo     : ''               //문의_전화_번호 
             }, 	
         }
 
@@ -93,7 +94,6 @@ export default {
         {
             let $this = this;
             $this.initData();
-            $this.validSrvyPrcs();
             $this.searchSrvyInfo();
         },
         initData: function () 
@@ -106,7 +106,17 @@ export default {
             if(WebUtil.isNotNull(userInfo)){
                 $this.params.userId = userInfo.userId;
             }
-
+            
+            $this.validSrvyPrcs();
+            
+            //설문_타이틀
+            if($this.srvyInfo.srvyDivCd=='WORK_CHAR')
+            {
+                $this.srvyInfo.srvyTitle = '근로자 안전특성 평가';
+            }else if($this.srvyInfo.srvyDivCd=='JOB_STRS')
+            {
+                $this.srvyInfo.srvyTitle = '직무 스트레스 평가';
+            }
             //공통코드안댐
             //baseMixins.getCmonCdList('CONTACT_CD', $this.srvyInfo.cntcTeam);
             //console.log($this.srvyInfo.cntcTeam);
@@ -159,6 +169,7 @@ export default {
             //설문_정보
             $this.srvyInfo = {
                 srvyNo        : ''         //설문_번호
+              , srvyTitle     : ''         //설문_타이틀 
               , srvyDivCd     : ''         //설문_구분_코드
               , srvyDivCdNm   : ''         //설문_구분_코드_명
               , srvyPerFr     : ''         //설문_기간_FR

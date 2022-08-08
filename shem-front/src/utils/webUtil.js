@@ -98,7 +98,19 @@ export const WebUtil = {
 
         return str;
     },
+    /**
+     * 전화번호 - 추가
+     * 9자리
+     */
+    getFormatTelNo: function(tel){
+        if ( tel !== null && tel.length === 9) {
 
+            let telNo = tel.replace(/[^0-9]/g, "").replace(/(^02|^0505|^1[0-9]{3}|^0[0-9]{2})([0-9]+)?([0-9]{4})$/, "$1-$2-$3" )
+            return telNo;
+        }else {
+            return tel;
+        }
+    },
     /**
      * 천단위 콤마 추가
      * str : 숫자, 문자열

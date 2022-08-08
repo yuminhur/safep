@@ -62,17 +62,15 @@ export default {
         {
             let $this = this;
 
+
             //현재_날짜
             const currDt = DateUtil.getCurrDate(DateUtil.DATE_FORMAT_WITHOUT_DELIMETER);
 
             //조회_기간_여부
             if(moment(currDt).isBetween($this.params.rsltSrchPerFr, $this.params.rsltSrchPerTo)){
-               
-                $this.alert('평가 결과 조회기간이 아닙니다');
-             
-            }else{
                 router.push({name:'srvy/workCharEvlRsltSrch'});
-                console.log($this.params.rsltSrchPerFr);
+            }else{
+                $this.alert('평가 결과 조회기간이 아닙니다');
             }
         }
 
