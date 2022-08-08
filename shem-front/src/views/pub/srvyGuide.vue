@@ -1,5 +1,5 @@
 <template>
-    <div class="cont">
+    <div class="cont_s">
         <div class="w800 survey_guide_wrap center">
             <div class="tit_a">
                 근로자 안전특성 평가<br>
