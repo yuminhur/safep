@@ -52,16 +52,21 @@ public class SrvyPrcsServiceImpl implements SrvyPrcsService
 	    	
 	    	int saveCnt = 0;
 	    	
-	    	List<Map<String, String>> ansrData = (List<Map<String, String>>) params.get("ansrList");
+	    	List<Map<String, Object>> ansrData = (List<Map<String, Object>>) params.get("ansrList");
 	    	
-	    	System.out.println("ansrData얌"+ansrData);	
-//	    	for (Map<String, String> info : ansrData) {
-//	    		saveCnt += dao.insert("svcStnd.dgem.dgemStndMng.insertTiDgemStnd", info);
+//	    	for (Map<String, Object> info : ansrData) {
+//	    		saveCnt += dao.insert("srvy.srvyPrcs.insertAnsrHist", info);
 //			}
+	    	
+	    	Map<String, Object> srvyInfo = (Map<String, Object>)params.get("srvyInfo");
+	    	
+	    	srvyInfo.put("trgtUserId", ansrData.get(0).get("userId"));
+    		saveCnt += dao.update("srvy.srvyPrcs.updateSrvyTrgt", srvyInfo);
+	    		
+	    	if ( saveCnt == 0 ) {
+				throw new BizException("ECOM999", new String[]{"설문 저장이 실패하였습니다."});
+			}
 
-	    	
-	    	
-	    	
 	    	
 	    }
 }

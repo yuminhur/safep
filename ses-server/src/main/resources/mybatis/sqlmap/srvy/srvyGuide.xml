@@ -2,9 +2,17 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <mapper namespace="srvy.srvyGuide">
+
+	<!--조회_(설문 정보)-->
 	<select id ="searchSrvyInfo" resultType="mybatisMap">
 		SELECT SSB.SRVY_NO	                                AS SRVY_NO	        --설문_번호	        
 			 , SSB.SRVY_DIV_CD	                            AS SRVY_DIV_CD	    --설문_구분_코드  
+			 , ( SELECT CD_NM  FROM SHEM_MAIN.TB_SHEM_CD_DETL  WHERE 1=1
+			     AND   CD_GRP = 'CONTACT_CD'
+			     AND   CD_VAL = '10' )AS CNTC_TEAM
+			 , ( SELECT CD_NM  FROM SHEM_MAIN.TB_SHEM_CD_DETL  WHERE 1=1
+			     AND   CD_GRP = 'CONTACT_CD'
+			     AND   CD_VAL = '20' )AS CNTC_TEL_NO
 			 , SSB.SRVY_PER_FR                              AS SRVY_PER_FR      --설문_기간_FR	    
 			 , SSB.SRVY_PER_TO                              AS SRVY_PER_TO      --설문_기간_TO	    
 			 , SSB.BTN_ACTV_PER_FR                          AS BTN_ACTV_PER_FR  --버튼_활성화_기간_FR   
@@ -30,11 +38,12 @@
 			 	 AND    TSQB.SRVY_NO = SSB.SRVY_NO
 			 	 AND    (   TSQB.QUST_TYPE_CD_LRG='AAA09' 
 			 	         OR TSQB.QUST_TYPE_CD_MID='AAA09'
-			 	         OR TSQB.QUST_TYPE_CD_SML='AAA09')) AS QUST_ACDT_CNT     --사고_경험_문항_수
+			 	         OR TSQB.QUST_TYPE_CD_SML='AAA09')) AS QUST_ACDT_CNT    --사고_경험_문항_수
 		FROM   TB_SES_SRVY_BASE SSB   
 		WHERE  1=1
 		AND    SSB.DEL_YN      = 'N'
 		AND    SSB.SRVY_NO     = #{srvyNo}
 		AND    SSB.SRVY_DIV_CD = #{srvyDivCd}
 	</select>
+	
 </mapper>

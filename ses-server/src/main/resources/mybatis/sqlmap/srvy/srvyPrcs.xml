@@ -3,6 +3,7 @@
 
 <mapper namespace="srvy.srvyPrcs">
 
+	<!--조회_(설문 목록 유형)-->
 	<select id="searchQustTypeList" resultType="MybatisMap">
 		WITH QUST_TYPE_TMP AS
 		(
@@ -18,13 +19,13 @@
 			        INNER JOIN TB_SES_QUST_TYPE_DETL SQTD
 			                ON SQTD.QUST_TYPE_GRP_NO = SQTB.QUST_TYPE_GRP_NO
 			WHERE  1 = 1
-			AND    SQTB.QUST_TYPE_GRP_NO = (SELECT DISTINCT A.QUST_TYPE_GRP_NO FROM TB_SES_QUST_BASE A WHERE A.SRVY_NO=#{srvyNo})
-			AND    SQTB.SRVY_DIV_CD      =  #{srvyDivCd}
-			AND    SQTB.DEL_YN           = 'N'
-			AND    SQTD.DEL_YN           = 'N'
+			  AND  SQTB.QUST_TYPE_GRP_NO = (SELECT DISTINCT A.QUST_TYPE_GRP_NO FROM TB_SES_QUST_BASE A WHERE A.SRVY_NO=#{srvyNo})
+			  AND  SQTB.SRVY_DIV_CD      =  #{srvyDivCd}
+			  AND  SQTB.DEL_YN           = 'N'
+			  AND  SQTD.DEL_YN           = 'N'
 			START  WITH SQTD.UPPR_TYPE_CD IS NULL
-			CONNECT BY PRIOR SQTD.QUST_TYPE_CD = SQTD.UPPR_TYPE_CD
-			ORDER SIBLINGS BY SQTD.UPPR_TYPE_CD, SQTD.PSTG_ORDR
+			CONNECT BY PRIOR  SQTD.QUST_TYPE_CD = SQTD.UPPR_TYPE_CD
+			ORDER SIBLINGS BY SQTD.UPPR_TYPE_CD,  SQTD.PSTG_ORDR
 		)
 		SELECT   QTT.UPPR_TYPE_CD_NM              AS UPPR_TYPE_CD_NM
 		       , QTT.QUST_TYPE_CD                 AS QUST_TYPE_CD   
@@ -43,10 +44,11 @@
 		ORDER BY QTT.SEQ
 	</select>
 	
+	<!--조회_(설문 목록)-->
 	<select id ="searchQustList" resultType="mybatisMap">			
 		WITH QUST_TYPE_TMP AS
 		(
-			SELECT  SQTB.QUST_TYPE_GRP_NO
+			SELECT  SQTB.QUST_TYPE_GRP_NO                                                                  
 		          , SQTD.UPPR_TYPE_CD
 		          , (SELECT QUST_TYPE_NM FROM TB_SES_QUST_TYPE_DETL WHERE QUST_TYPE_CD = SQTD.UPPR_TYPE_CD) AS UPPR_TYPE_CD_NM
 		          , SQTD.QUST_TYPE_CD
@@ -85,24 +87,72 @@
 		ORDER BY QTT.SEQ, SQB.QUST_ORDR 		
 	</select>
 	
+	<!--조회_(보기 목록)-->
 	<select id ="searchExamList" resultType="mybatisMap">			
-		SELECT B.EXAM_TYPE_NO
-		      ,B.EXAM_NO
-		      ,B.EXAM_CNTN
-		      ,TO_CHAR(B.INDC) AS INDC
-		FROM   TB_SES_EXAM_BASE A
-		       INNER JOIN TB_SES_EXAM_DETL B
-		       ON B.EXAM_TYPE_NO = A.EXAM_TYPE_NO
-		WHERE  1 = 1
-		AND    A.DEL_YN = 'N'
-		AND    EXISTS (SELECT 1
-							FROM   TB_SES_QUST_BASE
-							WHERE  1 = 1
-							AND    DEL_YN  = 'N'
-							AND    PSTG_YN = 'Y'
-							AND    EXAM_TYPE_NO = A.EXAM_TYPE_NO
-							AND    SRVY_NO = ${srvyNo} )
-		ORDER BY B.EXAM_TYPE_NO, B.EXAM_ORDR
+		SELECT   B.EXAM_TYPE_NO                                --보기_유형_번호
+		       , B.EXAM_NO                                     --보기_번호
+		       , B.EXAM_CNTN                                   --보기_내용
+		       , B.INDC AS INDC                                --배점 
+		FROM     TB_SES_EXAM_BASE A                            --TB_SES_보기_기본
+		         INNER JOIN TB_SES_EXAM_DETL B                 --TB_SES_보기_상세
+		         ON B.EXAM_TYPE_NO = A.EXAM_TYPE_NO            --보기_유형_번호
+		WHERE    1 = 1                                         
+		AND      A.DEL_YN = 'N'                                --삭제_여부
+		AND      EXISTS ( SELECT 1                             
+						  FROM   TB_SES_QUST_BASE              --TB_SES_질문_기본
+						  WHERE  1 = 1
+						  AND    DEL_YN       = 'N'            --삭제_여부
+						  AND    PSTG_YN      = 'Y'            --게시_여부
+						  AND    EXAM_TYPE_NO = A.EXAM_TYPE_NO --보기_유형_번호
+						  AND    SRVY_NO      = ${srvyNo} )    --설문_번호
+		ORDER BY B.EXAM_TYPE_NO, B.EXAM_ORDR                   --보기_유형_번호, 보기_순서
 	</select>
+
+	<!--인서트_(답변 이력) -->
+	<insert id ="insertAnsrHist">
+		INSERT INTO TB_SES_ANSR_HIST
+		(
+		    SRVY_NO         --설문_번호	
+		  , QUST_NO         --질문_번호
+		  , TRGT_USER_ID    --대상_자_ID
+		  , SRVY_RD         --설문_회차
+		  , ANSR_NO         --답변_번호
+   		  , INDC            --배점
+		  , CREAT_DT        --생성_일자
+		  , CREAT_USER_ID   --생성자
+		  , UPDATE_DT       --수정_일자
+		  , UPDATE_USER_ID  --수정자
+		)
+		VALUES
+		(
+		    #{srvyNo}       --설문_번호	 
+		  , #{qustNo}       --질문_번호  
+		  , #{userId}       --대상_자_ID
+		  , #{srvyRd}       --설문_회차  
+		  , #{ansrNo}       --답변_번호  
+		  , #{indc}         --배점     
+		  , SYSDATE         --생성_일자  
+		  , #{userId}       --생성자    
+		  , SYSDATE         --수정_일자  
+		  , #{userId}       --수정자    
+		);
+	</insert>
+
+	<!--업데이트_(설문_대상) -->	
+	<update id = "updateSrvyTrgt">
+		UPDATE TB_SES_SRVY_TRGT                  --TB_SES_설문_대상        
+		   SET SRVY_BGNG_DT      = #{srvyBgngDt} --설문_시작_일시
+		     , SRVY_END_DT       = #{srvyEndDt}  --설문_종료_일시
+		     , RUN_TM            = #{runTm}      --소요_시간
+		     , SRVY_PRCS_STAT_CD = 'CPL'         --설문_진행_상태_코드
+		     , UPDATE_DT         = SYSDATE       --수정_일자
+		     , UPDATE_USER_ID    = #{trgtUserId} --수정자
+		 WHERE 1=1
+		   AND SRVY_NO           = #{srvyNo}     --설문_번호
+		   AND TRGT_USER_ID      = #{trgtUserId} --대상_자_ID
+		   AND SRVY_RD           = #{srvyRd}     --설문_회차
+		   AND SRVY_PRCS_STAT_CD = 'INCPL'       --배점
+		   AND DEL_YN            = 'N'           --삭제_여부
+	</update>
 
 </mapper>
