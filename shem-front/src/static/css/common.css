@@ -13,9 +13,10 @@ ul {padding:0px;margin:0;}
 .tit_box {margin-bottom:100px;}
 .tit_a {font-size:34px;font-weight:bold;color:#002452;}
 .tit_b {font-size:30px;font-weight:bold;color:#002452;}
+.tit_c {font-size:26px;font-weight:500;color:#002452;}
 .sub_tit_a {font-size:18px;color:#737373;margin-top:10px;font-weight:500;}
 .sub_tit_b {font-size:16px;color:#737373;margin-top:10px;font-weight:500;}
-.sub_tit_c {font-size:14px;color:#737373;font-weight:600;line-height:24px;}
+.sub_tit_c {font-size:14px;color:#737373;font-weight:500;line-height:24px;}
 .border_box {border:1px solid #e3e3e3;border-radius:10px;padding:45px 58px;background:#fff;}
 .border_box_n {border:1px solid #e3e3e3;border-radius:10px;padding:30px 40px;background:#fff;margin-bottom:12px;}
 .btn_next_lg {padding:12px 42px;background:#002452;border-radius:50px;color:#fff;font-weight:500;margin:35px 5px 0px 5px;display:inline-block;}
@@ -40,7 +41,7 @@ header nav .menu li a {color:#002452;font-weight:bold;}
 header nav .menu li:hover {font-weight:700;border-bottom:2px solid #002452;transition:0.2s;}
 header nav .menu li .sub_menu {width:230px;background-color:#fff;box-shadow: 0 8px 16px rgb(14 42 71 / 3%);position:absolute;top:67px;display:none;}
 header nav .menu li .sub_menu a {font-size:16px;display: block;height:50px;line-height:50px;transition:0.2s;color:#6A6A6A;font-weight:normal;}
-header nav .menu li .sub_menu a:hover {background-color:#F5FBFF;color:#002452;font-weight:600;}
+header nav .menu li .sub_menu a:hover {background-color:#F5FBFF;color:#002452;font-weight:500;}
 
 /*footer*/
 footer {color:#BEBEBE;text-align:center;background:transparent;font-size:14px;width:100%;}
@@ -49,7 +50,7 @@ footer .w1200 {border-top:1px solid #e3e3e3;padding:25px 0px;}
 /*설문조사*/
 .progress_bar {margin-top:30px;overflow:hidden;width:966px;}
 .progress_bar_on {background-color:#002452 !important;color:#fff !important;font-weight:900 !important;}
-.progress_bar li {background-color:#E1E5E9;float:left;font-size:16px;text-align:center;width:102px;height:42px;line-height:46px;color:#70849E;margin-right:6px;font-weight:600;}
+.progress_bar li {background-color:#E1E5E9;float:left;font-size:16px;text-align:center;width:102px;height:42px;line-height:46px;color:#70849E;margin-right:6px;font-weight:500;}
 .progress_bar li:first-child {border-radius:10px 0px 0px 10px;}
 .progress_bar li:last-child {border-radius:0px 10px 10px 0px;margin-right:0px;}
 .user_data_list {border:1px solid #e3e3e3;border-radius:10px;padding:28px 0px;text-align:center;background:#fff;overflow:hidden;}
@@ -70,18 +71,18 @@ footer .w1200 {border-top:1px solid #e3e3e3;padding:25px 0px;}
 .count .pause_btn:hover {background:#D4D4D4;transition:0.2s;}
 .count .time {text-align:center;padding:12px 0 10px 0;font-size:20px;font-weight:bold;background:#fff;border-radius:10px 10px 0px 0px;border:1px solid #e3e3e3;margin-bottom:-1px;box-shadow: 0px 15px 30px 8px rgb(14 42 71 / 5%);}
 .count .time span {font-size:14px;}
-.pause_active {width:100%;height:100%;position:absolute;top:0;left:0;background:rgba(0, 0, 0, 0.85);backdrop-filter: blur(3px);}
-.pause_active div {color:#fff;font-weight:bold;position:relative;top:calc(50% - 55px);}
+.pause_active {width:100%;height:100%; position: fixed;top:0;left:0;background:rgba(0, 0, 0, 0.85);backdrop-filter: blur(3px);}
+.pause_active div {color:#fff;font-weight:500;position:relative;top: 50%;left: 50%;transform: translate(-50%,-50%);}
 .pause_active div span {font-size:16px;line-height:25px;}
 .pause_active div a img {width:100px;padding-bottom:5px;}
 .pause_active div a img:hover {filter: brightness(65%);transition:0.1s;}
 
 /*설문 end 페이지*/
-.cont_s {height:calc(100vh - (170px + 67.5px));}
-.survey_end {position:relative;top:calc(50% - 81.5px);}
+.cont_s {height:calc(100vh - (173px + 71px));position:relative;}
+.survey_end {position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);}
 
 /*설문 guide 페이지*/
-.survey_guide_wrap {position:relative;top:calc(50% - 255.75px);}
+.survey_guide_wrap {position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);}
 .survey_guide {text-align:left;margin-bottom:30px;}
 .survey_guide li {margin-bottom:15px;}
 .survey_guide li:last-child {margin-bottom:0px;}
@@ -94,3 +95,9 @@ footer .w1200 {border-top:1px solid #e3e3e3;padding:25px 0px;}
 .search_list li {text-align:left;float:left;width:24.25%;margin-right:1%;}
 .search_list li:last-child {margin-right:0%;}
 .search_list li span {padding-bottom:7px;display:inline-block;}
+
+/*안전특성평가 리포트 팝업*/
+.popup_wrap {position:absolute;top:0;left:0;background:rgba(0, 0, 0, 0.85);width:100%;height:100%;position:fixed;}
+.popup_wrap .popup_box {width:950px;height:780px;background:#fff;border:1px solid #e3e3e3;border-radius:10px;position:absolute;padding:55px 0;top:50%;left:50%;transform:translate(-50%,-50%);}
+.popup_wrap .popup_box  .chart_wrap {width:800px;height:525px;overflow-y:scroll;background:red;margin-top:20px;}
+.popup_wrap .popup_box .popup_close {position: absolute;top:20px;right:20px;color:#7E7E7E;}

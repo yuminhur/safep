@@ -205,7 +205,6 @@
                 </a>
             </div>
             <!--타이머 멈춤 시 화면-->
-            
             <div class="pause_active center" v-show="showYn">
                 <div>
                     <a href="#"><img :src="require('@/static/img/custom/play_btn.png')" v-on:click="showYn= false"></a>
