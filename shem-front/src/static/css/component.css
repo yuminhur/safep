@@ -18,4 +18,5 @@
 .pi-chevron-down:before {font-size:11px;}
 .p-dropdown .p-dropdown-label.p-placeholder {font-size:14px !important;padding:7px !important;}
 .p-dropdown {border-color:#e3e3e3 !important;width:100%;height:32.5px;}
+.p-dropdown .p-dropdown-trigger {width:11px;margin:0px 8px 4px 0px;}
  
