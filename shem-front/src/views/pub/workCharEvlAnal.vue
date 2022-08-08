@@ -7,8 +7,6 @@
             <div class="tit_c">근로자 안전특성 평가 결과</div>
             <div class="chart_wrap work_chart center">
 
-
-
                 <table class="table_a">
                     <tbody>
                         <tr>   

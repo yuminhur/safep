@@ -1,7 +1,7 @@
 .p-radiobutton .p-radiobutton-box:not(.p-radiobutton):not(.p-highlight):hover
-{border:7px solid #002452 !important;box-shadow: 0 0 0 0.2rem rgba(0, 36, 82, 0.3) !important;}
+{border:7px solid #002452 !important;box-shadow:none;transition:0.3s;}
 .p-radiobutton .p-radiobutton-box:not(.p-disabled).p-focus
-{border:7px solid #002452 !important;box-shadow: 0 0 0 0.2rem rgba(0, 36, 82, 0.3) !important;}
+{border:7px solid #002452 !important;box-shadow:none;transition:0.3s;}
 .p-radiobutton .p-radiobutton-box:not(.p-disabled).p-focus::before {display:none;}
 
 .p-inputtext {border-color:#e3e3e3 !important;width:100%;box-shadow:none;font-size:14px;height:32.5px;}

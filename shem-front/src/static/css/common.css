@@ -40,8 +40,8 @@ header nav .menu {width:690px;text-align:center;overflow:hidden;padding-top:4px;
 header nav .menu li {float:left;font-size:20px;padding:18px 0px;width:230px;border-bottom:2px solid #ffffff;}
 header nav .menu li a {color:#002452;font-weight:bold;}
 header nav .menu li:hover {font-weight:700;border-bottom:2px solid #002452;transition:0.2s;}
-header nav .menu li .sub_menu {width:230px;background-color:#fff;box-shadow: 0 8px 16px rgb(14 42 71 / 3%);position:absolute;top:67px;display:none;}
-header nav .menu li .sub_menu a {font-size:16px;display: block;height:50px;line-height:50px;transition:0.2s;color:#6A6A6A;font-weight:normal;}
+header nav .menu li .sub_menu {width:230px;background-color:#fff;box-shadow: 0 8px 16px rgb(14 42 71 / 3%);position:absolute;top:73px;display:none;z-index:1000;}
+header nav .menu li .sub_menu a {font-size:16px;display:block;height:50px;line-height:50px;transition:0.2s;color:#6A6A6A;font-weight:normal;}
 header nav .menu li .sub_menu a:hover {background-color:#F5FBFF;color:#002452;font-weight:500;}
 
 /*footer*/
@@ -54,10 +54,6 @@ footer .w1200 {border-top:1px solid #e3e3e3;padding:25px 0px;}
 .progress_bar li {background-color:#E1E5E9;position:relative;display:inline-block;font-size:16px;text-align:center;width:102px;height:42px;line-height:46px;color:#70849E;margin-right:6px;font-weight:500;}
 .progress_bar li:first-child {border-radius:10px 0px 0px 10px;}
 .progress_bar li:last-child {border-radius:0px 10px 10px 0px;margin-right:0px;}
-
-
-
-
 .user_data_list {border:1px solid #e3e3e3;border-radius:10px;padding:28px 0px;text-align:center;background:#fff;overflow:hidden;}
 .user_data_list span {padding-right:20px;}
 .user_data_list span:last-child {padding-right:0px;}
@@ -65,8 +61,8 @@ footer .w1200 {border-top:1px solid #e3e3e3;padding:25px 0px;}
 .survey_list_a .survey_tit {font-size:18px;}
 .survey_list_a .survey_wrap {margin:auto;position:relative;}
 .survey_list_a .survey_wrap .survey_radio {margin-top:20px;overflow:hidden;position:relative;width:auto;}
-.survey_list_a .survey_wrap .survey_radio li {padding-top:10px;width:100px;position:relative;display:inline-block;}
-.survey_list_a .survey_wrap .survey_radio li::before {position:absolute;left:60px;top:19px;width:100px; height:2px; background:#ced4da;content: ''; overflow:hidden;}
+.survey_list_a .survey_wrap .survey_radio li {padding-top:10px;width:120px;position:relative;display:inline-block;}
+.survey_list_a .survey_wrap .survey_radio li::before {position:absolute;left:69.5px;top:19px;width:102px;height:2px; background:#ced4da;content: ''; overflow:hidden;}
 .survey_list_a .survey_wrap .survey_radio li:last-child::before {display:none;}
 .survey_list_a .survey_wrap .survey_radio .radio_caption {color:#8E8E8E;margin-top:15px;}
 
