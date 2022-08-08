@@ -33,23 +33,23 @@
                     <div class="survey_wrap">
                         <ul class="survey_radio center">
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" value="none"  ></RadioButton>
                                 <div class="radio_caption">전혀 아니다</div>
                             </li>
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" value="none"  ></RadioButton>
                                 <div class="radio_caption">아니다</div>
                             </li>
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" value="none"  ></RadioButton>
                                 <div class="radio_caption">보통이다</div>
                             </li>
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" value="none"  ></RadioButton>
                                 <div class="radio_caption">그렇다</div>
                             </li>
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" value="none"  ></RadioButton>
                                 <div class="radio_caption">매우 그렇다</div>
                             </li>
                         </ul>
@@ -60,23 +60,23 @@
                     <div class="survey_wrap">
                         <ul class="survey_radio center">
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" value="none"  ></RadioButton>
                                 <div class="radio_caption">전혀 아니다</div>
                             </li>
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" value="none"  ></RadioButton>
                                 <div class="radio_caption">아니다</div>
                             </li>
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" value="none"  ></RadioButton>
                                 <div class="radio_caption">보통이다</div>
                             </li>
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" value="none"  ></RadioButton>
                                 <div class="radio_caption">그렇다</div>
                             </li>
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" value="none"  ></RadioButton>
                                 <div class="radio_caption">매우 그렇다</div>
                             </li>
                         </ul>
@@ -87,23 +87,23 @@
                     <div class="survey_wrap">
                         <ul class="survey_radio center">
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" value="none"  ></RadioButton>
                                 <div class="radio_caption">전혀 아니다</div>
                             </li>
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" value="none"  ></RadioButton>
                                 <div class="radio_caption">아니다</div>
                             </li>
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" value="none"  ></RadioButton>
                                 <div class="radio_caption">보통이다</div>
                             </li>
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" value="none"  ></RadioButton>
                                 <div class="radio_caption">그렇다</div>
                             </li>
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" value="none"  ></RadioButton>
                                 <div class="radio_caption">매우 그렇다</div>
                             </li>
                         </ul>
@@ -114,23 +114,23 @@
                     <div class="survey_wrap">
                         <ul class="survey_radio center">
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" value="none"  ></RadioButton>
                                 <div class="radio_caption">전혀 아니다</div>
                             </li>
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" value="none"  ></RadioButton>
                                 <div class="radio_caption">아니다</div>
                             </li>
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" value="none"  ></RadioButton>
                                 <div class="radio_caption">보통이다</div>
                             </li>
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" value="none"  ></RadioButton>
                                 <div class="radio_caption">그렇다</div>
                             </li>
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" value="none"  ></RadioButton>
                                 <div class="radio_caption">매우 그렇다</div>
                             </li>
                         </ul>
@@ -141,23 +141,23 @@
                     <div class="survey_wrap">
                         <ul class="survey_radio center">
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" value="none"  ></RadioButton>
                                 <div class="radio_caption">전혀 아니다</div>
                             </li>
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" value="none"  ></RadioButton>
                                 <div class="radio_caption">아니다</div>
                             </li>
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" value="none"  ></RadioButton>
                                 <div class="radio_caption">보통이다</div>
                             </li>
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" value="none"  ></RadioButton>
                                 <div class="radio_caption">그렇다</div>
                             </li>
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" value="none"  ></RadioButton>
                                 <div class="radio_caption">매우 그렇다</div>
                             </li>
                         </ul>
@@ -168,23 +168,23 @@
                     <div class="survey_wrap">
                         <ul class="survey_radio center">
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" value="none"  ></RadioButton>
                                 <div class="radio_caption">전혀 아니다</div>
                             </li>
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" value="none"  ></RadioButton>
                                 <div class="radio_caption">아니다</div>
                             </li>
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" value="none"  ></RadioButton>
                                 <div class="radio_caption">보통이다</div>
                             </li>
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" value="none"  ></RadioButton>
                                 <div class="radio_caption">그렇다</div>
                             </li>
                             <li>
-                                <RadioButton name="list" value="none" v-model="none"></RadioButton>
+                                <RadioButton name="list" value="none"  ></RadioButton>
                                 <div class="radio_caption">매우 그렇다</div>
                             </li>
                         </ul>
@@ -200,36 +200,32 @@
                 <div class="time">
                     30:00.<span>00</span><!--뒷 부분 소수점은 불가하면 빼셔도 상관없을것 같습니다!-->
                 </div>
-                <a class="pause_btn">
+                <a class="pause_btn"  v-on:click="showYn= true">
                     <i class="pi pi-pause" style="font-size:12px;"></i>
                 </a>
             </div>
             <!--타이머 멈춤 시 화면-->
-            <!--
-            <div class="pause_active center">
+            
+            <div class="pause_active center" v-show="showYn">
                 <div>
-                    <a href="#"><img :src="require('@/static/img/custom/play_btn.png')"></a>
+                    <a href="#"><img :src="require('@/static/img/custom/play_btn.png')" v-on:click="showYn= false"></a>
                     <br>
                     <span>재생버튼 클릭 시<br>평가가 재개됩니다</span>
                 </div>
             </div>
-            -->
+           
         </div>
     </body>
 </template>
-
-
-
 <script>
-    import RadioButton from 'primevue/radiobutton';
 
+import RadioButton     from 'primevue/radiobutton'
     export default {
-        components: {
-            RadioButton: RadioButton,
-        },
-        data() {
+        
+    components: {RadioButton: RadioButton},
+        data: function() {
             return {
-                list: 'none'
+                showYn: false
             }
         }
     };
