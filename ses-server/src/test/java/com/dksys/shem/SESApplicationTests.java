@@ -13,7 +13,7 @@ import com.dksys.shem.web.cmon.service.RFCService;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-@SpringBootTest
+//@SpringBootTest
 class SESApplicationTests {
 
 	@Autowired
@@ -53,7 +53,7 @@ class SESApplicationTests {
 		}
 	}
 	
-	@Test
+//	@Test
 	void decode3DES()
 	{
 		String desText = "33874cbebb3684e9b0c17cd7ede59d3a";

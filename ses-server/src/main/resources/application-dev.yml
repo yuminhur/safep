@@ -3,10 +3,10 @@ spring:
     activate:
       on-profile: dev
   datasource:
-    jndi-name: DASSET
+    jndi-name: SHEM_HEALTH
 
 logging:
-  config: classpath:logback-spring-dev.xml
+  config: classpath:log4j2-dev.xml
   
   
 # 제강 HR 접속정보 개발 property

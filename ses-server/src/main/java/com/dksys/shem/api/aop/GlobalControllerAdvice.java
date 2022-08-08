@@ -4,6 +4,8 @@ import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.MessageSource;
 import org.springframework.context.i18n.LocaleContextHolder;
@@ -26,11 +28,13 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import lombok.extern.slf4j.Slf4j;
 
-@Slf4j
+//@Slf4j
 @Controller
 @ControllerAdvice
 public class GlobalControllerAdvice
 {
+	private final Logger log = LogManager.getLogger(this.getClass());
+	
 	public final String NORMAL       = "00";
 	public final String SYS_ERROR    = "99";
 	public final String PARAM_ERROR  = "91";
