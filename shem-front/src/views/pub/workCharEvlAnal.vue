@@ -40,6 +40,13 @@
                     </table>
                 </div>
                 <!--차트-->
+                <BarChart
+                    :title="barChart.title"
+                    :chartdata="barChart.data"
+                    :options="barChart.options"
+                    ref="refBarChart">
+                </BarChart>
+
                 
                 <table class="table_b">
                     <colgroup>
@@ -192,15 +199,34 @@
 
 <script>
     import RadioButton from 'primevue/radiobutton';
-
+    import BarChart      from '@/components/chart/barChart.vue'
     export default {
         components: {
-            RadioButton: RadioButton
+            RadioButton: RadioButton,BarChart:BarChart
         },
         data() {
             return {
-                list: 'none'
+                list: 'none',
+                 barChart: {
+                    title: '바차트 타이틀',
+                    data: null,
+                    options: null
+                },
             }
+        },
+        mounted: function() {
+            let $this = this;
+
+            $this.barChart = {
+                data: {
+                    labels : ['02-13', '02-14', '02-15', '02-16', '02-17', '02-18'],
+                    datasets: [{
+                        data: [1812, 1657, 1548, 1255, 2500, 2654],
+                        backgroundColor: ['#41B883', '#E46651', '#00D8FF', '#DD1B16']
+                    }]
+                }
+            }
+            $this.$refs.refBarChart.updateData($this.barChart.data);
         }
     };
 </script>
