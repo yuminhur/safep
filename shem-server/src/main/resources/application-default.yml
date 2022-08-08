@@ -1,9 +1,9 @@
-spring:
-  config:
-    activate:
+spring: 
+  config: 
+    activate: 
       on-profile: default
-  datasource:
-    primary:
+  datasource: 
+    primary: 
       jndi-name: SHEM_MAIN
       expected-type: javax.sql.DataSource 
     secondary: 
@@ -11,4 +11,4 @@ spring:
       expected-type: javax.sql.DataSource 
 
 logging:
-  config: classpath:logback-spring-default.xml
+  config: classpath:log4j2-default.xml

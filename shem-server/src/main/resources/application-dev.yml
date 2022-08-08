@@ -11,4 +11,4 @@ spring:
       expected-type: javax.sql.DataSource 
 
 logging:
-  config: classpath:logback-spring-dev.xml
+  config: classpath:log4j2-dev.xml

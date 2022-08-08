@@ -1,5 +1,6 @@
 package com.dksys.shem.api.controller;
 
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -14,9 +15,10 @@ import com.dksys.shem.api.domain.RtnMsg;
 import com.dksys.shem.api.service.AuthService;
 import com.dksys.shem.exception.BizException;
 
-import lombok.extern.slf4j.Slf4j;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
-@Slf4j
+//@Slf4j
 @RestController
 @RequestMapping("/shem/")
 public class AuthController
@@ -24,9 +26,14 @@ public class AuthController
 	@Autowired
 	private AuthService authService;
 	
+	private final Logger log = LogManager.getLogger(this.getClass());
+	
 	@RequestMapping("/login.sh")
 	public RtnMsg login(@RequestBody AccountVO params) throws BizException
 	{
+		log.info("login process log");
+		System.out.println("login process sysout");
+		
 		AccountVO userInfo = authService.login(params);
 		
 		List<Map<String, String>> menuAuthList = authService.searchMenuAuthList(params);
@@ -47,6 +54,9 @@ public class AuthController
 	@RequestMapping("/logout.sh")
 	public RtnMsg logout() throws BizException
 	{
+		log.info("logout process log");
+		System.out.println("logout process sysout");
+		
 		authService.logout();
 		
 		RtnMsg vo = new RtnMsg();

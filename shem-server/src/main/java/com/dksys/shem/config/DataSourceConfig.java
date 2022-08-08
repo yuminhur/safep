@@ -20,7 +20,7 @@ public class DataSourceConfig
 {
 	@Bean(name="shemHikariConfig")
 	@Primary
-	@ConfigurationProperties(prefix="spring.datasource.hikari.shem")
+	@ConfigurationProperties(prefix="spring.datasource.hikari.primary")
 	public HikariConfig shemHikariConfig()
 	{
 		HikariConfig config = new HikariConfig();
@@ -35,7 +35,7 @@ public class DataSourceConfig
 	}
 	
 	@Bean(name="insaHikariConfig")
-	@ConfigurationProperties(prefix="spring.datasource.hikari.insa")
+	@ConfigurationProperties(prefix="spring.datasource.hikari.secondary")
 	public HikariConfig insaHikariConfig()
 	{
 		HikariConfig config = new HikariConfig();
