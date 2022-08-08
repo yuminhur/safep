@@ -26,20 +26,6 @@
             테이블..ddd
         </div>
     </div>
-    <!--
-    <div class="popup_wrap">
-        <div class="popup_box center">
-            <a class="popup_close">
-                <i class="pi pi-times" style="font-size:24px;"></i>
-            </a>
-            <div class="tit_c">근로자 안전특성 평가 결과</div>
-            <div class="chart_wrap center">
-                d
-            </div>
-            <a class="btn_next_lg">인쇄하기</a>
-        </div> 
-    </div>
-    -->
 </template>
 
 
