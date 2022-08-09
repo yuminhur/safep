@@ -25,12 +25,12 @@ const baseMixins = {
         */ 
         getCurYrList: function(curYr, arrayObject){
 
-            curYr = curYr-1;
-            if (Array.isArray(arrayObject)) 
+            if (curYr>0 && curYr != '' && arrayObject !=null && Array.isArray(arrayObject)) 
             {
-                for(curYr; curYr>-1; curYr--){
-                arrayObject.push({  cdVal:(moment().add(curYr*-1, "years").format(YEAR_FORMAT))
-                                  , cdNm :(moment().add(curYr*-1, "years").format(YEAR_FORMAT))+'년'})
+                curYr = curYr*-1;
+                for(let i = 0; i>curYr; i--){
+                arrayObject.push({  cdVal:(moment().add(i, "years").format(YEAR_FORMAT))
+                                  , cdNm :(moment().add(i, "years").format(YEAR_FORMAT))+'년'})
                 }    
             }else return arrayObject;
         },
