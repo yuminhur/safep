@@ -59,11 +59,11 @@
 	</select>
 	
 	<select id="searchWorkCharRprtTotalCount" resultType="int">
-	WITH TMP AS (
+	WITH _TMP AS (
 	<include refid="search" />
 	)
 	SELECT COUNT(1)
-	FROM   TMP
+	FROM   _TMP
 	</select>
 	
 </mapper>

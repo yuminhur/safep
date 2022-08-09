@@ -29,7 +29,7 @@ public class WorkCharEvlRprtController {
 		
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
         Map<String, Object> rtnMap = new HashMap<>();
-		log.info(params);
+		
         List<Map<String, Object>> workCharRprtList = workCharEvlRprtService.searchWorkCharRprtList(params);
         if ( "Y".equals(params.get("paging")) ) {
         	rtnMsg.setTotalCount(workCharEvlRprtService.searchWorkCharRprtTotalCount(params));
