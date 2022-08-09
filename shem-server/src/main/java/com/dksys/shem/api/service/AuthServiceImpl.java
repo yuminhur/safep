@@ -7,6 +7,8 @@ import java.util.Map;
 
 import javax.annotation.Resource;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -27,10 +29,11 @@ import com.dksys.shem.util.XUtil;
 
 import lombok.extern.slf4j.Slf4j;
 
-@Slf4j
 @Service("authService")
 public class AuthServiceImpl implements AuthService
 {
+	private final Logger log = LogManager.getLogger(this.getClass());
+	
 	@Autowired
     private JwtTokenProvider jwtTokenProvider;
 

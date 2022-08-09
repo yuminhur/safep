@@ -20,7 +20,7 @@ import org.apache.logging.log4j.Logger;
 
 //@Slf4j
 @RestController
-@RequestMapping("/shem/")
+@RequestMapping("/shem")
 public class AuthController
 {
 	@Autowired
@@ -28,7 +28,7 @@ public class AuthController
 	
 	private final Logger log = LogManager.getLogger(this.getClass());
 	
-	@RequestMapping("/login.sh")
+	@RequestMapping("/login.sm")
 	public RtnMsg login(@RequestBody AccountVO params) throws BizException
 	{
 		log.info("login process log");
@@ -51,7 +51,7 @@ public class AuthController
 		return vo;
 	}
 	
-	@RequestMapping("/logout.sh")
+	@RequestMapping("/logout.sm")
 	public RtnMsg logout() throws BizException
 	{
 		log.info("logout process log");
