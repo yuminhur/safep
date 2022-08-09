@@ -8,6 +8,8 @@ import javax.annotation.Resource;
 import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.stereotype.Service;
 
+import com.dksys.shem.exception.BizException;
+
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
@@ -22,6 +24,11 @@ public class WorkCharEvlRprtServiceImpl implements WorkCharEvlRprtService
 		 List<Map<String, Object>> workCharRprtList = dao.selectList("rprt.workCharEvlRprt.searchWorkCharRprtList", params);
 		 
 		 return workCharRprtList;
+	 }
+	 
+	 public int searchWorkCharRprtTotalCount(Map<String, Object> params) throws BizException
+	 {
+		 return dao.selectOne("rprt.workCharEvlRprt.searchWorkCharRprtTotalCount", params);
 	 }
 
 }
