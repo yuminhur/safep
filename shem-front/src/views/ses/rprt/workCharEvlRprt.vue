@@ -40,7 +40,6 @@
                  ref="dt"
                  dataKey="id"
                 :totalRecords="params.totalCount"
-                :loading="params.loading"
                  @page="onPage($event)"
                  @sort="onSort($event)"
                  responsiveLayout="scroll"
@@ -49,8 +48,6 @@
                 @select-all-change="onSelectAllChange"
                 @row-select="onRowSelect"
                 @row-unselect="onRowUnselect">
-
-
 
                 <Column field="empNm" header="이름"></Column>
                 <Column field="srvyNm" header="설문명"></Column>
@@ -81,7 +78,6 @@ export default {
               , rowCount        : 2
               , currentIndex    : 0
               , totalCount      : 0
-              , loading         : false
               , userId          : '' //사용자_ID
               , srvyEnfcYy      : '' //시행_년도  
               , srvyEnfcYyPerFr : '' //시행_년도_기간_FR
@@ -96,10 +92,7 @@ export default {
             },
             rprtData: {
                 rprtList : [],
-                rowCount: 2,
-                
-                totalRecords: 0,
-                customers: null,
+
                 selectedCustomers: null,
                 selectAll: false
             }
@@ -117,8 +110,6 @@ export default {
         {
             let $this = this;
             $this.initCdList();
-
-            $this.params.loading = true;
         },
         initCdList: function()
         {
@@ -144,7 +135,6 @@ export default {
         {
             let $this = this;
 
-            $this.params.loading = true;
             let params = _.extend({}, $this.params);
 
             $this.doPost("/ses/rprt/workCharEvlRprt/searchWorkCharRprtList.ss", params).then(function(response)
