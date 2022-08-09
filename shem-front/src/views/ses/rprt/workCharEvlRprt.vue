@@ -5,9 +5,9 @@
             <ul >
                 <li>
                     <span>시행 년도</span>
-                    <select style="width:120px;" v-model="params.srvyEnfcYy" v-on:change="selectSrvyEnfYy">
+                    <select style="width:120px;" v-model="params.srvyEnfcYy" v-on:change="selectSrvyEnfcYy">
                         <option value="PRE_FIVE_YEAR">최근 5년</option>
-                        <option v-for="(item, idx) in codeList.srvyEnfcYyList" v-bind:key="idx" value="item.cdVal" v-text="item.cdNm"></option>
+                        <option v-for="(item, idx) in codeList.srvyEnfcYyList" v-bind:key="idx" :value="item.cdVal" v-text="item.cdNm"></option>
                         <!-- <option v-for="(item, idx) in codeList.srvyEnfcYyList" v-bind:key="idx" value="item.cdVal" v-text="item.cdNm"></option> -->
                     </select>
                 </li>
@@ -28,7 +28,7 @@
                     <input type="text" v-model="params.empNo"/>
                 </li>
             </ul>
-            <button type="button" class="btn btn-w-m btn-primary" v-on:click="searchWorkCharRprtList(true)"><span>조회</span></button>
+            <button type="button" class="btn btn-w-m btn-primary" v-on:click="searchWorkCharRprtList()"><span>조회</span></button>
         </div>
         <!-- 리스트 영역 -->
         <div>
@@ -85,10 +85,11 @@ export default {
             let $this = this;
             $this.getCurYrList(5,$this.codeList.srvyEnfcYyList);    
         },
-        selectSrvyEnfYy: function()
+        selectSrvyEnfcYy: function()
         {
             let $this = this;
             
+            console.log($this.params.srvyEnfcYy)
             if($this.params.srvyEnfcYy =='PRE_FIVE_YEAR')
             {
                 var nowDate = new Date();
@@ -104,7 +105,16 @@ export default {
         searchWorkCharRprtList: function()
         {
             let $this =this;
-            let params = { params    : $this.params   }
+            let params = {   userId           : $this.params.userId      
+                           , srvyEnfcYy       : $this.params.srvyEnfcYy
+                           , srvyEnfcYyPerFr  : $this.params.srvyEnfcYyPerFr
+                           , srvyEnfcYyPerTo  : $this.params.srvyEnfcYyPerTo
+                           , srvyNm           : $this.params.srvyNm
+                           , orgId            : $this.params.orgId
+                           , empNm            : $this.params.empNm
+                           , empNo            : $this.params.empNo
+                        }
+
             $this.doPost("/ses/rprt/workCharEvlRprt/searchWorkCharRprtList.ss", params).then(function(response)
             { 
                 if( response.data.rtnCd !='00' )
