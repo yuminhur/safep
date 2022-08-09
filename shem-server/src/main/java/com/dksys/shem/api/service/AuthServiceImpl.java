@@ -27,8 +27,6 @@ import com.dksys.shem.util.EncryptUtil;
 import com.dksys.shem.util.GEUtil;
 import com.dksys.shem.util.XUtil;
 
-import lombok.extern.slf4j.Slf4j;
-
 @Service("authService")
 public class AuthServiceImpl implements AuthService
 {
@@ -78,13 +76,13 @@ public class AuthServiceImpl implements AuthService
         {
 
         	try {
-	            List<GrantedAuthority> grantedAuths = new ArrayList<>();
-	            grantedAuths.add(new SimpleGrantedAuthority("ROLE_USER"));
-	
+//	            List<GrantedAuthority> grantedAuths = new ArrayList<>();
+//	            grantedAuths.add(new SimpleGrantedAuthority("ROLE_USER"));
+//	
 	            String[] roles = new String[] {"ROLE_USER"};
-	
-	            UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(userInfo.getUserId(), userInfo.getUserId(), grantedAuths);
-	            SecurityContextHolder.getContext().setAuthentication(this.authenticationProvider.authenticate(authToken));
+//	
+//	            UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(userInfo.getUserId(), userInfo.getUserId(), grantedAuths);
+//	            SecurityContextHolder.getContext().setAuthentication(this.authenticationProvider.authenticate(authToken));
 	
 	            // token 발행
 	            String token = jwtTokenProvider.issueToken(userInfo.getUserId(), userInfo.getUserId(), roles);

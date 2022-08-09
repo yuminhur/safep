@@ -3,6 +3,8 @@ package com.dksys.shem.config;
 import javax.naming.NamingException;
 import javax.sql.DataSource;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.FactoryBean;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.ConfigurationProperties;
@@ -14,11 +16,12 @@ import org.springframework.jndi.JndiObjectFactoryBean;
 
 import lombok.extern.slf4j.Slf4j;
 
-@Slf4j
 @Configuration
 @Profile("!local")
 public class JndiResourceConfig
 {
+	private final Logger log = LogManager.getLogger(this.getClass());
+	
 	@Value("${spring.datasource.primary.jndi-name:SHEM_MAIN}")
 	private String shemJndiName;
 	

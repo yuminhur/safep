@@ -21,9 +21,6 @@ import org.springframework.transaction.interceptor.RollbackRuleAttribute;
 import org.springframework.transaction.interceptor.RuleBasedTransactionAttribute;
 import org.springframework.transaction.interceptor.TransactionInterceptor;
 
-import lombok.extern.slf4j.Slf4j;
-
-@Slf4j
 @Aspect
 @Configuration
 public class TransactionConfig

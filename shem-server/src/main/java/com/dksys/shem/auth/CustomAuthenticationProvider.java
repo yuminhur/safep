@@ -2,6 +2,8 @@ package com.dksys.shem.auth;
 
 import java.util.List;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -10,12 +12,11 @@ import org.springframework.stereotype.Component;
 
 import com.dksys.shem.api.domain.SessionVO;
 
-import lombok.extern.slf4j.Slf4j;
-
-@Slf4j
 @Component
 public class CustomAuthenticationProvider implements AuthenticationProvider
 {
+	private final Logger log = LogManager.getLogger(this.getClass());
+	
 	@Override
 	public Authentication authenticate(Authentication authentication)
 	{
