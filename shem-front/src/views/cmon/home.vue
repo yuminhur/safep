@@ -6,7 +6,7 @@
         <div>
             <ul>
                 <li>
-                    <router-link to="/ses/srvy/workCharEvlRprt" class="navi_home">안전특성 평가 리포트</router-link>
+                    <router-link to="/ses/rprt/workCharEvlRprt" class="navi_home">안전특성 평가 리포트</router-link>
                 </li>
                 <li>
                     <router-link to="/ses/srvy/workCharEvlRsltSrch" class="navi_home">결과조회</router-link>

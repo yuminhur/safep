@@ -54,19 +54,21 @@ export default [
     },
     // 근로자 특성 평가 리포트
     {
-        path     : '/ses/srvy/workCharEvlRprt',
-        name     : 'srvy/workCharEvlRprt',
-        component: () => import('@/views/ses/srvy/workCharEvlRprt.vue'),
+        path     : '/ses/rprt/workCharEvlRprt',
+        name     : 'rprt/workCharEvlRprt',
+        component: () => import('@/views/ses/rprt/workCharEvlRprt.vue'),
+        props    : true,
         meta     : {
             requiresAuth : true,
             menuNo       : 'E300010'
         }
     },
-    // 직무 스트레스 평가 결과 조회
+    // 직무 스트레스 평가 리포트
     {
-        path     : '/ses/srvy/jobStrsEvlRprt',
-        name     : 'srvy/jobStrsEvlRprt',
-        component: () => import('@/views/ses/srvy/jobStrsEvlRprt.vue'),
+        path     : '/ses/rprt/jobStrsEvlRprt/:srvyDivCds',
+        name     : 'rprt/jobStrsEvlRprt',
+        component: () => import('@/views/ses/rprt/jobStrsEvlRprt.vue'),
+        props    : true,
         meta     : {
             requiresAuth : true,
             menuNo       : 'E300020'
