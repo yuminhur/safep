@@ -227,7 +227,7 @@
                             color: '#373737',
                             anchor: 'end',
                             align: 'top',
-                            offset: 5
+                            offset: 2
                         }
                     }]
                 },

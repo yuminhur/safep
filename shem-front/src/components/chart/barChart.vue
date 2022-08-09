@@ -60,13 +60,17 @@ export default {
                         enabled: false
                     },
                 },
+                layout: {
+                    padding: {                
+                        top: 20                
+                    }
+                },
                 scales: {
                     x: {
                         display: false,
                     },
                     y: {
                         grid: {
-                            borderColor: 'green',
                             drawBorder: false,
                             display: false
                         },
