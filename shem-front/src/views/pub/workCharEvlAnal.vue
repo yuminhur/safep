@@ -40,14 +40,13 @@
                     </table>
                 </div>
                 <!--차트-->
-                <BarChart
-                    :title="barChart.title"
-                    :chartdata="barChart.data"
-                    :options="barChart.options"
-                    ref="refBarChart">
-                </BarChart>
-
-                
+                <div class="chart_a">
+                    <BarChart
+                        :chartdata="barChart.data"
+                        :options="barChart.options"
+                        ref="refBarChart">
+                    </BarChart>
+                </div>
                 <table class="table_b">
                     <colgroup>
                         <col width="13%">
@@ -202,7 +201,7 @@
     import BarChart      from '@/components/chart/barChart.vue'
     export default {
         components: {
-            RadioButton: RadioButton,BarChart:BarChart
+            RadioButton: RadioButton, BarChart:BarChart
         },
         data() {
             return {
@@ -219,12 +218,19 @@
 
             $this.barChart = {
                 data: {
-                    labels : ['02-13', '02-14', '02-15', '02-16', '02-17', '02-18'],
+                    labels : ['준수', '습관', '주의력', '안전지식', '실수', '위반', '심적갈등', '건강문제'],
                     datasets: [{
-                        data: [1812, 1657, 1548, 1255, 2500, 2654],
-                        backgroundColor: ['#41B883', '#E46651', '#00D8FF', '#DD1B16']
+                        data: [3.6, 3.4, 3.4, 4.2, 3.6, 4.4, 2.6, 4.0],
+                        backgroundColor: ['#E7E7E7'],
+                        barThickness: 52,
+                        datalabels: {
+                            color: '#373737',
+                            anchor: 'end',
+                            align: 'top',
+                            offset: 5
+                        }
                     }]
-                }
+                },
             }
             $this.$refs.refBarChart.updateData($this.barChart.data);
         }

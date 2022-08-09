@@ -1,5 +1,5 @@
 <template>
-    <div style="height:100%;width: 100%;display: flex;flex-direction:column;">
+    <div style="height:100%;width:100%;display: flex;flex-direction:column;">
         <vue3-chart-js
             :id="chart.id"
             ref="chartRef"
@@ -17,6 +17,7 @@
 <script>
 import { ref } from 'vue'
 import Vue3ChartJs from '@j-t-mcc/vue3-chartjs'
+import ChartDataLabels from 'chartjs-plugin-datalabels'
 
 export default {
     name: 'line-chart',
@@ -41,16 +42,37 @@ export default {
                 labels: [''],
                 datasets: [{}]
             },
+            plugins: [ChartDataLabels],
             options: {
                 responsive: true,
+                maintainAspectRatio: false,
                 plugins: {
                     legend: {
                         display: false
                     },
                     title: {
-                        display: true,
+                        display: false,
                         text: props.title,
-                    }
+                    },
+                    tooltip: {
+                        enabled: false
+                    },
+                },
+                scales: {
+                    x: {
+                        display: false,
+                    },
+                    y: {
+                        grid: {
+                            borderColor: 'green',
+                            drawBorder: false,
+                            display: false
+                        },
+                        ticks: {
+                            display:false,
+                        },
+                        
+                    },
                 }
             }
         }
