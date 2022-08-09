@@ -41,11 +41,11 @@
                 </div>
                 <!--차트-->
                 <div class="chart_a">
-                    <BarChart
+                    <BarLineChart
                         :chartdata="barChart.data"
                         :options="barChart.options"
                         ref="refBarChart">
-                    </BarChart>
+                    </BarLineChart>
                 </div>
                 <table class="table_b">
                     <colgroup>
@@ -198,15 +198,15 @@
 
 <script>
     import RadioButton from 'primevue/radiobutton';
-    import BarChart      from '@/components/chart/barChart.vue'
+    import BarLineChart from '@/components/chart/barLineChart.vue'
     export default {
         components: {
-            RadioButton: RadioButton, BarChart:BarChart
+            RadioButton, BarLineChart
         },
         data() {
             return {
                 list: 'none',
-                 barChart: {
+                barChart: {
                     title: '바차트 타이틀',
                     data: null,
                     options: null
@@ -228,7 +228,19 @@
                             anchor: 'end',
                             align: 'top',
                             offset: 2
-                        }
+                        },
+                        order: 1
+                    }, {
+                        data: [3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5],
+                        type: 'line',
+                        datalabels: {
+                            display: false,
+                            color: '#373737',
+                            anchor: 'end',
+                            align: 'top',
+                            offset: 2
+                        },
+                        order: 2
                     }]
                 },
             }
