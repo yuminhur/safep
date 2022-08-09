@@ -1,7 +1,6 @@
 package com.dksys.shem.web.srvy.service;
 
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -37,8 +36,14 @@ public class SrvyPrcsServiceImpl implements SrvyPrcsService
     		for ( Map<String, Object> qustType : qustTypeList )
     		{
     			List<Map<String, Object>> qustTypeQustList = searchQustList.stream().filter(qust -> qust.get("qustTypeCd").equals(qustType.get("qustTypeCd"))).collect(Collectors.toList());
-    			qustType.put("questList", qustTypeQustList);
-    			
+    			//질문 순차 섞기
+    			System.out.println("params.get(\"qustSeqYn\")"+params.get("qustSeqYn"));
+    			if(params.get("qustSeqYn").equals("Y")) {
+    				Collections.shuffle(qustTypeQustList);
+        			qustType.put("questList", qustTypeQustList);
+    			}else {
+    				qustType.put("questList", qustTypeQustList);
+    			}
     			for ( Map<String, Object> qustTypeQust : qustTypeQustList )
     			{
     				List<Map<String, Object>> examList = searchExamList.stream().filter(exam -> exam.get("examTypeNo").equals(qustTypeQust.get("examTypeNo"))).collect(Collectors.toList());
@@ -54,14 +59,15 @@ public class SrvyPrcsServiceImpl implements SrvyPrcsService
 	    	
 	    	List<Map<String, Object>> ansrData = (List<Map<String, Object>>) params.get("ansrList");
 	    	
-//	    	for (Map<String, Object> info : ansrData) {
-//	    		saveCnt += dao.insert("srvy.srvyPrcs.insertAnsrHist", info);
-//			}
-	    	
-	    	Map<String, Object> srvyInfo = (Map<String, Object>)params.get("srvyInfo");
-	    	
-	    	srvyInfo.put("trgtUserId", ansrData.get(0).get("userId"));
-    		saveCnt += dao.update("srvy.srvyPrcs.updateSrvyTrgt", srvyInfo);
+	    	for (Map<String, Object> info : ansrData) {
+	    		saveCnt += dao.insert("srvy.srvyPrcs.insertAnsrHist", info);
+			}
+	    	if ( saveCnt != 0 ) {
+		    	Map<String, Object> srvyInfo = (Map<String, Object>)params.get("srvyInfo");
+		    	
+		    	srvyInfo.put("trgtUserId", ansrData.get(0).get("userId"));
+	    		saveCnt += dao.update("srvy.srvyPrcs.updateSrvyTrgt", srvyInfo);
+			}
 	    		
 	    	if ( saveCnt == 0 ) {
 				throw new BizException("ECOM999", new String[]{"설문 저장이 실패하였습니다."});
