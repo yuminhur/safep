@@ -29,7 +29,7 @@ public class WorkCharEvlRprtController {
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
         Map<String, Object> rtnMap = new HashMap<>();
 		
-		System.out.println("으디");
+		System.out.println("params얌"+params);
 		
 		List<Map<String, Object>> workCharRprtList = workCharEvlRprtService.searchWorkCharRprtList(params);
 		System.out.println("workCharRprtList얌"+workCharRprtList);

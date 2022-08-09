@@ -41,12 +41,18 @@
 		      , ACDT_EXPR_DGR_VAL         AS  ACDT_EXPR_DGR_VAL   --사고_경험_정도_값	
 		FROM  TB_SES_WORK_CHAR_EVL_RSLT SWCER
 		WHERE 1=1
-		<!-- AND   SWCER.SRVY_ENFC_YY BETWEEN '2018-08-08' AND '2022-08-08'
-		AND   SWCER.SRVY_ENFC_YY = '2022'
-		AND   SWCER.SRVY_NM LIKE '%2022%'
-		AND   (SWCER.ORG_ID LIKE '%정보기획%' OR SWCER.UPPR_ORG_ID_1 LIKE '%정보기획%' OR SWCER.UPPR_ORG_ID_2 LIKE '%정보기획%' OR SWCER.UPPR_ORG_ID_3 LIKE '%정보기획%') 
-		AND   SWCER.EMP_NM = '문종배'
-		AND   SWCER.EMP_NO = '11050015' -->
+		<if test ="srvyEnfcYyPerFr !=null and srvyEnfcYyPerFr != ''">
+		AND   SWCER.SRVY_ENFC_YY BETWEEN #{srvyEnfcYyPerFr} AND #{srvyEnfcYyPerTo}</if>
+		<if test ="srvyEnfcYy !=null and srvyEnfcYy != ''">
+		AND   SWCER.SRVY_ENFC_YY = #{srvyEnfcYy}</if>
+		<if test ="srvyNm != null and srvyNm != '' ">
+		AND   SWCER.SRVY_NM LIKE '%#{srvyNm}%' </if>
+		<if test ="orgId != null and orgId != '' ">
+		AND   (SWCER.ORG_ID LIKE '%#{orgId}%' OR SWCER.UPPR_ORG_ID_1 LIKE '%#{orgId}%' OR SWCER.UPPR_ORG_ID_2 LIKE '%#{orgId}%' OR SWCER.UPPR_ORG_ID_3 LIKE '%#{orgId}%') </if>
+		<if test ="empNm != null and empNm != '' "> 
+		AND   SWCER.EMP_NM = #{empNm} </if>
+		<if test ="empNo != null and empNo != '' ">
+		AND   SWCER.EMP_NO = #{empNo} </if>
 	</select>
 	
 </mapper>
