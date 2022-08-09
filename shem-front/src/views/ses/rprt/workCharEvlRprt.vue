@@ -32,10 +32,31 @@
         </div>
         <!-- 리스트 영역 -->
         <div>
-            <div id="grid_list_wrapper">
-                <table id="grid_list"></table>
-                <div id="grid_pager"></div>
-            </div>
+            <DataTable 
+                :value="rprtData.rprtList"
+                :lazy="true" 
+                :paginator="true"
+                :rows="params.rowCount"
+                 ref="dt"
+                 dataKey="id"
+                :totalRecords="params.totalCount"
+                :loading="params.loading"
+                 @page="onPage($event)"
+                 @sort="onSort($event)"
+                 responsiveLayout="scroll"
+                 v-model:selection="rprtData.selectedCustomers" 
+                :selectAll="rprtData.selectAll"
+                @select-all-change="onSelectAllChange"
+                @row-select="onRowSelect"
+                @row-unselect="onRowUnselect">
+
+
+
+                <Column field="empNm" header="이름"></Column>
+                <Column field="srvyNm" header="설문명"></Column>
+                <Column field="mstkVal" header="점수1"></Column>
+                <Column field="obsrVal" header="점수2"></Column>
+            </DataTable>    
         </div>
     </div>
 </template>
@@ -44,12 +65,24 @@
 import baseMixins   from '@/views/mixins/baseMixins.vue'
 import moment       from  "moment"
 
+import DataTable from 'primevue/datatable';
+import Column from 'primevue/column';
+
+
 export default {
     mixins : [baseMixins],
+    components: {
+        DataTable, Column
+    },
     data() {
         return {
             params : {
-                userId          : '' //사용자_ID
+                paging          : 'Y'
+              , rowCount        : 2
+              , currentIndex    : 0
+              , totalCount      : 0
+              , loading         : false
+              , userId          : '' //사용자_ID
               , srvyEnfcYy      : '' //시행_년도  
               , srvyEnfcYyPerFr : '' //시행_년도_기간_FR
               , srvyEnfcYyPerTo : '' //시행_년도_기간_TO
@@ -62,7 +95,13 @@ export default {
                 srvyEnfcYyList : [] //설문_시행_년
             },
             rprtData: {
-                rprtList : [] 
+                rprtList : [],
+                rowCount: 2,
+                
+                totalRecords: 0,
+                customers: null,
+                selectedCustomers: null,
+                selectAll: false
             }
 
         }
@@ -73,12 +112,13 @@ export default {
             let $this = this;
             $this.initData();
             $this.searchWorkCharRprtList();
-            //$this.initGrid();
         },
         initData: function()
         {
             let $this = this;
             $this.initCdList();
+
+            $this.params.loading = true;
         },
         initCdList: function()
         {
@@ -88,8 +128,6 @@ export default {
         selectSrvyEnfcYy: function()
         {
             let $this = this;
-            
-            console.log($this.params.srvyEnfcYy)
             if($this.params.srvyEnfcYy =='PRE_FIVE_YEAR')
             {
                 var nowDate = new Date();
@@ -104,16 +142,10 @@ export default {
         },
         searchWorkCharRprtList: function()
         {
-            let $this =this;
-            let params = {   userId           : $this.params.userId      
-                           , srvyEnfcYy       : $this.params.srvyEnfcYy
-                           , srvyEnfcYyPerFr  : $this.params.srvyEnfcYyPerFr
-                           , srvyEnfcYyPerTo  : $this.params.srvyEnfcYyPerTo
-                           , srvyNm           : $this.params.srvyNm
-                           , orgId            : $this.params.orgId
-                           , empNm            : $this.params.empNm
-                           , empNo            : $this.params.empNo
-                        }
+            let $this = this;
+
+            $this.params.loading = true;
+            let params = _.extend({}, $this.params);
 
             $this.doPost("/ses/rprt/workCharEvlRprt/searchWorkCharRprtList.ss", params).then(function(response)
             { 
@@ -124,12 +156,43 @@ export default {
                 else if( response.data.rtnData.workCharRprtList != null)
                 { 
                     $this.rprtData.rprtList=response.data.rtnData.workCharRprtList;
-                    console.log($this.rprtData.rprtList);
+
+                    $this.params.totalCount = response.data.totalCount;
+                    $this.params.loading = false;
                 }
             },
             function(error){
                 console.log(error);
             });
+        },
+        onPage(event) {
+            console.log(event);
+            this.params.currentIndex = event.page;
+            this.searchWorkCharRprtList();
+        },
+        onSort(event) {
+            this.params.currentIndex = event.page;
+            this.searchWorkCharRprtList();
+        },
+        onSelectAllChange(event) {
+            const selectAll = event.checked;
+
+            // if (selectAll) {
+            //     this.customerService.getCustomers().then(data => {
+            //         this.selectAll = true;
+            //         this.selectedCustomers = data.customers;
+            //     });
+            // }
+            // else {
+            //     this.selectAll = false;
+            //     this.selectedCustomers = [];
+            // }
+        },
+        onRowSelect() {
+            this.rprtData.selectAll = this.rprtData.selectedCustomers.length === this.rprtData.totalRecords
+        },
+        onRowUnselect() {
+            this.rprtData.selectAll = false;
         }
     },
     mounted: function() {
