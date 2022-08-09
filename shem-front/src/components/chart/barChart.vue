@@ -19,6 +19,8 @@ import { ref } from 'vue'
 import Vue3ChartJs from '@j-t-mcc/vue3-chartjs'
 import ChartDataLabels from 'chartjs-plugin-datalabels'
 
+Vue3ChartJs.registerGlobalPlugins([ChartDataLabels])
+
 export default {
     name: 'line-chart',
     components: {
