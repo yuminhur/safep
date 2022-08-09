@@ -289,5 +289,56 @@ export const GridUtil = {
         }
 
         return gridObj;
+    },
+
+    /**
+     * totalCount
+     * endPage
+     * rowCount
+     * currentPage
+     */
+    onPagingCommon: function(pageData, gridObj, callback) {
+        var currentPage = $(gridObj).getGridParam("page");
+        var endPage = $(gridObj).getGridParam("lastpage");
+        var rowCount = $(gridObj).getGridParam("rowNum");
+        var pager = $(gridObj).getGridParam("pager");
+        var currentIndex = 0;
+    
+        if(pageData == "user") {
+            var num = $(pager + " .ui-pg-input").val().replace(/[^0-9]/g, '');
+            if(num != 0 && num <= endPage) {
+                currentPage = Number(num.replace(/^[0]+/g, ''));
+            }
+        } else if(pageData.startsWith('first_')) {
+            currentPage = 1;
+        } else if(pageData.startsWith('prev_')) {
+            if(currentPage > 1) currentPage -= 1;
+        } else if(pageData.startsWith('next_')) {
+            if(currentPage < endPage) currentPage += 1;
+        } else if(pageData.startsWith('last_')) {
+            currentPage = endPage;
+        } else if(pageData == "records") {
+            rowCount = $(pager + " .ui-pg-selbox").val();
+            currentPage = 1;
+        }
+        currentIndex = (currentPage - 1) * rowCount;
+        var result = {"endPage": endPage, "currentPage": currentPage, "rowCount": rowCount, "currentIndex": currentIndex};
+        callback(result);
+    },
+    /**
+     * Function for resize the grid according to the width of the resized window
+     * @param string grid_id - jqGrid id used in current page
+     * @param string div_id - parent div_id according to whom it will need to resize
+     * @param string width - width of the grid that has been set during initialize the grid setup
+     * @returns void
+     */
+    resizeJqGridWidth: function(grid_id, div_id, width, shrinkToFit) {
+        if (typeof(shrinkToFit) === 'undefined') {
+            shrinkToFit = true;
+        }
+        $(window).bind('resize', function() {
+            $('#' + grid_id).setGridWidth(width, shrinkToFit); //Back to original width
+            $('#' + grid_id).setGridWidth($('#' + div_id).width(), shrinkToFit); //Resized to new width as per window
+        }).trigger('resize');
     }
 }
