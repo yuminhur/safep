@@ -26,9 +26,6 @@ import com.auth0.jwt.interfaces.DecodedJWT;
 import com.dksys.shem.config.SecurityConfig;
 import com.dksys.shem.util.GEUtil;
 
-import lombok.extern.slf4j.Slf4j;
-
-//@Slf4j
 @Component
 public class JwtTokenFilter extends GenericFilterBean
 {
@@ -59,21 +56,27 @@ public class JwtTokenFilter extends GenericFilterBean
 		
 		if ( token == null )
 		{
+			log.debug("token is null");
 			chain.doFilter(request, response);
 			return;
 		}
 		else
 		{
+			log.debug("token is not null:{}",token);
 			// 토큰 검증실패
 			if ( this.jwtTokenProvider.validateToken(token) == false )
 			{
 				if ( isSkipAuth == true )
 				{
+					log.debug("skip url:{}",isSkipAuth);
 					chain.doFilter(request, response);
 					return;
 				}
-				
-				servletResponse.setStatus(HttpStatus.FORBIDDEN.value());
+				else
+				{
+					log.debug("whao");
+					servletResponse.setStatus(HttpStatus.FORBIDDEN.value());
+				}
 			}
 			else
 			{
