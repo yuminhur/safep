@@ -17,12 +17,13 @@ import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 @RestController
+@RequestMapping("/ses")
 public class SrvyPrcsController {
 
 	@Autowired
 	private SrvyPrcsService srvyPrcsService;
 	
-	@RequestMapping("/ses/srvy/srvyPrcs/searchQustList.ss")
+	@RequestMapping("/srvy/srvyPrcs/searchQustList.ss")
 	public RtnMsg<Map<String, Object>> searchQustList(@RequestBody Map<String, Object> params)throws BizException{
 		
 		List<Map<String,Object>> qustList = srvyPrcsService.searchQustList(params);
@@ -37,7 +38,7 @@ public class SrvyPrcsController {
 
 	}
 	
-	@RequestMapping("/ses/srvy/srvyPrcs/saveEvlRslt.ss")
+	@RequestMapping("/srvy/srvyPrcs/saveEvlRslt.ss")
 	public RtnMsg saveEvlRslt(@RequestBody Map<String, Object> params)throws BizException{
 		
 		srvyPrcsService.saveEvlRslt(params);

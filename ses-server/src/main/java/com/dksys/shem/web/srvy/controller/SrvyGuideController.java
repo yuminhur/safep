@@ -16,13 +16,14 @@ import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 @RestController
+@RequestMapping("/ses")
 public class SrvyGuideController {
 
 	@Autowired
 	private SrvyGuideService srvyGuideService;
 	
 
-	@RequestMapping("/ses/srvy/srvyGuide/searchSrvyInfo.ss")
+	@RequestMapping("/srvy/srvyGuide/searchSrvyInfo.ss")
 	public RtnMsg<Map<String, Object>> searchSrvyInfo(@RequestBody  Map<String, Object> params) throws BizException{
 		
 		Map<String,Object> srvyInfo = srvyGuideService.searchSrvyInfo(params);
