@@ -34,12 +34,12 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter
 	{
 //		http.headers().frameOptions().disable();
 //			.and()
-		http.csrf().disable()
-			.addFilterBefore(jwtTokenFilter, UsernamePasswordAuthenticationFilter.class)
+//		http.csrf().disable()
+//			.addFilterBefore(jwtTokenFilter, UsernamePasswordAuthenticationFilter.class)
 //		http.sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
-			.authorizeRequests()							// 요청 권한관리 시작점
-				.antMatchers(AUTH_SKIP_URIS).permitAll()	// 해당 URL은 공개
-				.anyRequest().authenticated();				// 나머지는 인증이 필요함
+		http.authorizeRequests()							// 요청 권한관리 시작점
+				.antMatchers(AUTH_SKIP_URIS).permitAll();	// 해당 URL은 공개
+//				.anyRequest().authenticated();				// 나머지는 인증이 필요함
 //		http.logout()
 //			.invalidateHttpSession(true)
 //		;
