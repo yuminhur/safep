@@ -31,17 +31,10 @@
         </logger>
 
         <!-- rolling file에는 debug, console에는 info 분리하여 처리 가능하다. -->
-        <logger name="com.dksys.shem" level="info" additivity="true" >
+        <logger name="com.dksys.shem" level="debug" additivity="true" >
             <AppenderRef ref="console" level="debug" />
             <AppenderRef ref="file" level="debug" />
         </logger>
-
-		<logger name="jdbc.connection"     level="error" additivity="false"><AppenderRef ref="file"/></logger>
-	    <logger name="jdbc.audit"          level="error" additivity="false"><AppenderRef ref="file"/></logger>
-	    <logger name="jdbc.sqlonly"        level="debug" additivity="false"><AppenderRef ref="file"/></logger>	<!-- 파라미터를 셋팅해서 출력-->
-	    <logger name="jdbc.sqltiming"      level="error" additivity="false"><AppenderRef ref="file"/></logger>
-	    <logger name="jdbc.resultset"      level="error" additivity="false"><AppenderRef ref="file"/></logger>
-	    <logger name="jdbc.resultsettable" level="debug" additivity="false"><AppenderRef ref="file"/></logger>	<!-- 결과값을 보여줌-->
 	
 		<Root level="debug"></Root>
 

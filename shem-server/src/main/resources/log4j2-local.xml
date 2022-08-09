@@ -31,7 +31,7 @@
         </logger>
 
         <!-- rolling file에는 debug, console에는 info 분리하여 처리 가능하다. -->
-        <logger name="com.dksys.shem" level="info" additivity="true" >
+        <logger name="com.dksys.shem" level="debug" additivity="true" >
             <AppenderRef ref="console" level="debug" />
             <AppenderRef ref="file" level="debug" />
         </logger>
