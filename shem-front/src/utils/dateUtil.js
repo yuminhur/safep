@@ -8,7 +8,9 @@ export const MONTH_3 = 'MONTH_3';
 export const MONTH_6 = 'MONTH_6';
 export const YEAR_1  = 'YEAR_1';
 export const YEAR_3  = 'YEAR_3';
+export const YEAR_5  = 'YEAR_5';
 
+export const YEAR_FORMAT = 'YYYY';
 export const DATE_FORMAT = 'YYYY-MM-DD';
 export const TIME_FORMAT = 'HH:mm:ss';
 export const DATETIME_FORMAT = DATE_FORMAT + '. ' + 'HH:mm';
@@ -19,7 +21,7 @@ export const TIME_FORMAT_WITHOUT_DELIMETER = 'HHmmss';
 export const DATETIME_FORMAT_WITHOUT_DELIMETER = DATE_FORMAT_WITHOUT_DELIMETER + ' ' + TIME_FORMAT_WITHOUT_DELIMETER;
 
 export const DateUtil = {
-
+    
     getDate: function(date, format) {
 
         if ( WebUtil.isNull(date) ) {
@@ -225,8 +227,9 @@ export const DateUtil = {
             fr = this.addMonth(to, -12);
         } else if ( div === YEAR_3 ) {
             fr = this.addMonth(to, -36);
-        } else {
-
+        } else if ( div === YEAR_5 ) {
+            fr = this.addMonth(to, -60);
+        }else {
         }
 
         return {

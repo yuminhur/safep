@@ -2,9 +2,10 @@
 
 // import * as types from '@/store/mutation-types'
 import { WebUtil } from '@/utils/webUtil.js'
-import { DateUtil } from '@/utils/dateUtil.js'
+import { DateUtil, YEAR_FORMAT } from '@/utils/dateUtil.js'
 // import { AjaxUtil } from '@/utils/ajaxUtil.js'
 import axios from '@/utils/axiosUtil.js'
+import moment       from  "moment"
 
 // mixin 객체 생성
 const baseMixins = {
@@ -18,6 +19,21 @@ const baseMixins = {
         }
     },
     methods: {
+
+        /* 년수 리스트 구하기
+        *  curYr : 구하는 년도 개수
+        */ 
+        getCurYrList: function(curYr, arrayObject){
+
+            curYr = curYr-1;
+            if (Array.isArray(arrayObject)) 
+            {
+                for(curYr; curYr>-1; curYr--){
+                arrayObject.push({  cdVal:(moment().add(curYr*-1, "years").format(YEAR_FORMAT))
+                                  , cdNm :(moment().add(curYr*-1, "years").format(YEAR_FORMAT))+'년'})
+                }    
+            }else return arrayObject;
+        },
         getCmonCdList: function(cdGrp, arrayObject, callback) {
 	
             let $this = this;
