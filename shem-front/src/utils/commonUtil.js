@@ -771,7 +771,7 @@ export const ComUtil = {
     // logout : function() {
     //     let $this = this;
     //     AjaxUtil.post({
-    //         url: '/shem/logout.sh',
+    //         url: '/shem/logout.sm',
     //         loadYn : false,
     //         reqType: "json",
     //         success: function(response) {
@@ -790,7 +790,7 @@ export const ComUtil = {
     
     logout : function() {
         let $this = this;
-        axios.post('/shem/logout.sh').then(function(response) {
+        axios.post('/shem/logout.sm').then(function(response) {
                     
             if ( response.data.rtnCd == '00' ) {
                 $this.clearSession();

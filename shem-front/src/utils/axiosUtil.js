@@ -14,7 +14,7 @@ instance.interceptors.request.use(
         // console.log(config);
         config.headers["Content-Type" ] = "application/json; charset=utf-8";
 
-        if ( config.url !== "/shem/login.sh" &&
+        if ( config.url !== "/shem/login.sm" &&
              config.url !== "/ses/download/excel" && 
              config.url !== "/ses/download/pdf" )
         {
@@ -36,7 +36,7 @@ instance.interceptors.response.use(
     },
     async function (error) {
         const originalConfig = error.config;
-        if ( originalConfig.url !== "/shem/login.sh" && error.response )
+        if ( originalConfig.url !== "/shem/login.sm" && error.response )
         {
             // Access Token was expired 재발급
             if ( error.response.status === 401 && !originalConfig._retry )

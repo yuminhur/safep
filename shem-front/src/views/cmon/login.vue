@@ -87,7 +87,7 @@ export default {
             
             if ( WebUtil.isNotNull($this.params.userId) )
             {
-                $this.doPost('/shem/login.sh', params).then(function(response) {
+                $this.doPost('/shem/login.sm', params).then(function(response) {
                     
                     if ( response.data.rtnCd == '00' ) {
                         SessionUtil.setUserInfo(response.data.rtnData.userInfo);
