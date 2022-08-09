@@ -21,7 +21,7 @@ const baseMixins = {
     methods: {
 
         /* 년수 리스트 구하기
-        *  curYr : 구하는 년도 개수
+        *  curYr : 구하는 년도 수
         */ 
         getCurYrList: function(curYr, arrayObject){
 
