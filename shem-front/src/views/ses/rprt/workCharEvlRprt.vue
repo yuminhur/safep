@@ -32,28 +32,21 @@
         </div>
         <!-- 리스트 영역 -->
         <div>
-            <DataTable 
-                :value="rprtData.rprtList"
-                :lazy="true" 
-                :paginator="true"
-                :rows="params.rowCount"
-                 ref="dt"
-                 dataKey="id"
-                :totalRecords="params.totalCount"
-                 @page="onPage($event)"
-                 @sort="onSort($event)"
-                 responsiveLayout="scroll"
-                 v-model:selection="rprtData.selectedCustomers" 
-                :selectAll="rprtData.selectAll"
-                @select-all-change="onSelectAllChange"
-                @row-select="onRowSelect"
-                @row-unselect="onRowUnselect">
-
-                <Column field="empNm" header="이름"></Column>
-                <Column field="srvyNm" header="설문명"></Column>
-                <Column field="mstkVal" header="점수1"></Column>
-                <Column field="obsrVal" header="점수2"></Column>
-            </DataTable>    
+            <DataTable :value="customers" :paginator="true" :rows="10"
+            paginatorTemplate="CurrentPageReport FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown"
+            :rowsPerPageOptions="[10,20,50]" responsiveLayout="scroll"
+            currentPageReportTemplate="Showing {first} to {last} of {totalRecords}">
+            <Column field="name" header="Name"></Column>
+            <Column field="country.name" header="Country"></Column>
+            <Column field="company" header="Company"></Column>
+            <Column field="representative.name" header="Representative"></Column>
+            <template #paginatorstart>
+                <Button type="button" icon="pi pi-refresh" class="p-button-text" />
+            </template>
+            <template #paginatorend>
+                <Button type="button" icon="pi pi-cloud" class="p-button-text" />
+            </template>
+        </DataTable>  
         </div>
     </div>
 </template>
@@ -146,9 +139,7 @@ export default {
                 else if( response.data.rtnData.workCharRprtList != null)
                 { 
                     $this.rprtData.rprtList=response.data.rtnData.workCharRprtList;
-
                     $this.params.totalCount = response.data.totalCount;
-                    $this.params.loading = false;
                 }
             },
             function(error){
