@@ -58,7 +58,7 @@ public class JwtTokenFilter extends GenericFilterBean
 		{
 			log.debug("token is null");
 			chain.doFilter(request, response);
-			return;
+//			return;
 		}
 		else
 		{
@@ -70,7 +70,7 @@ public class JwtTokenFilter extends GenericFilterBean
 				{
 					log.debug("skip url:{}",isSkipAuth);
 					chain.doFilter(request, response);
-					return;
+//					return;
 				}
 				else
 				{
