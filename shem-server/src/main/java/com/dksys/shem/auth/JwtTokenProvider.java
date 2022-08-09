@@ -26,13 +26,14 @@ import com.auth0.jwt.interfaces.Claim;
 import com.auth0.jwt.interfaces.DecodedJWT;
 import com.dksys.shem.exception.SysException;
 import com.dksys.shem.util.Seed256EncUtil;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
-import lombok.extern.slf4j.Slf4j;
-
-@Slf4j
 @Component
 public class JwtTokenProvider
 {
+	private final Logger log = LogManager.getLogger(this.getClass());
+	
 	@Value("${jwt.token.issuer}")
 	private String issuer;
 	
