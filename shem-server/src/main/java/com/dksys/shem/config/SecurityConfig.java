@@ -32,12 +32,13 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter
 	@Override
 	protected void configure(HttpSecurity http) throws Exception
 	{
+		
 //		http.headers().frameOptions().disable();
 //			.and()
-//		http.csrf().disable()
+		http.csrf().disable()
 //			.addFilterBefore(jwtTokenFilter, UsernamePasswordAuthenticationFilter.class)
 //		http.sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
-		http.authorizeRequests()							// 요청 권한관리 시작점
+			.authorizeRequests()							// 요청 권한관리 시작점
 				.antMatchers(AUTH_SKIP_URIS).permitAll();	// 해당 URL은 공개
 //				.anyRequest().authenticated();				// 나머지는 인증이 필요함
 //		http.logout()
