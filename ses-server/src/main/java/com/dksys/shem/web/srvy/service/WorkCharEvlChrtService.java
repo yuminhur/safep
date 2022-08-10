@@ -17,6 +17,6 @@ public interface WorkCharEvlChrtService
 	Map<String, Object> searchKnlgIdx(Map<String, Object> params) throws BizException;
 		
 	// 근로자_특성_평가_분석표 조회 :: 최근 3년 사고 경험 정도 (질문, 점수)
-	List<Map<String, Object>> searchAcdtDgr(Map<String, Object> params) throws BizException;
+	Map<String, Object> searchAcdtDgr(Map<String, Object> params) throws BizException;
 	
 }

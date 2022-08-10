@@ -25,7 +25,7 @@ public class WorkCharEvlChrtServiceImpl implements WorkCharEvlChrtService
 	{
 		log.debug("params : {} ", params);
 				
-		return dao.selectOne("srvy.workCharEvlRsltSrch.searchBhvrIdx", params);
+		return dao.selectOne("srvy.workCharEvlChrt.searchBhvrIdx", params);
 	}
 	
 	// 근로자_특성_평가_분석표 조회 :: 이탈행동 문항수 및 등급
@@ -33,7 +33,7 @@ public class WorkCharEvlChrtServiceImpl implements WorkCharEvlChrtService
 	{
 		log.debug("params : {} ", params);
 				
-		return dao.selectOne("srvy.workCharEvlRsltSrch.searchBrkIdx", params);
+		return dao.selectOne("srvy.workCharEvlChrt.searchBrkIdx", params);
 	}
 	
 	// 근로자_특성_평가_분석표 조회 :: 안전소양 지수, 합계, 등급
@@ -41,15 +41,15 @@ public class WorkCharEvlChrtServiceImpl implements WorkCharEvlChrtService
 	{
 		log.debug("params : {} ", params);
 		
-		return dao.selectOne("srvy.workCharEvlRsltSrch.searchKnlgIdx", params);
+		return dao.selectOne("srvy.workCharEvlChrt.searchKnlgIdx", params);
 	}
 	
 	// 근로자_특성_평가_분석표 조회 :: 최근 3년 사고 경험 정도 (질문, 점수)
-	public List<Map<String, Object>> searchAcdtDgr(Map<String, Object> params) throws BizException
+	public Map<String, Object> searchAcdtDgr(Map<String, Object> params) throws BizException
 	{
 		log.debug("params : {} ", params);
 				
-		return dao.selectList("srvy.workCharEvlRsltSrch.searchAcdtDgr", params);
+		return dao.selectOne("srvy.workCharEvlChrt.searchAcdtDgr", params);
 	}
 		
 	

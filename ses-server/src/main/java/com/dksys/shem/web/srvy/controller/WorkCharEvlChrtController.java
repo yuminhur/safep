@@ -27,8 +27,6 @@ public class WorkCharEvlChrtController
 	@RequestMapping("/ses/srvy/workCharEvlAnal/searchWorkCharEvlChrt.ss")
 	public RtnMsg<Map<String, Object>> searchWorkCharEvlChrt(@RequestBody Map<String, Object> params) throws BizException
 	{	
-		log.info("jcw 분석표 조회 :: {} ", params);
-		
 		this.chkValid(params);
 		
 		// 안전/불안전행동 지수, 등급, 주의력과의 관계
@@ -41,7 +39,7 @@ public class WorkCharEvlChrtController
 		Map<String, Object> knlgIdx = workCharEvlChrtService.searchKnlgIdx(params);
 				
 		// 최근 3년 사고 경험 정도 (질문, 점수)
-		List<Map<String, Object>> acdtDgr = workCharEvlChrtService.searchAcdtDgr(params);
+		Map<String, Object> acdtDgr = workCharEvlChrtService.searchAcdtDgr(params);
 				
 		Map<String, Object> rtnMap = new HashMap<>();		
 		rtnMap.put("bhvrIdx", bhvrIdx);
@@ -51,21 +49,16 @@ public class WorkCharEvlChrtController
 		
 		RtnMsg<Map<String, Object>> RtnMsg = new RtnMsg<Map<String, Object>>();
 		RtnMsg.setRtnData(rtnMap);
-
-		log.info("jcw :: searchTest.ss / bhvrIdx :: " + bhvrIdx);
-		log.info("jcw :: searchTest.ss / knlgIdx :: " + brkIdx);
-		log.info("jcw :: searchTest.ss / knlgIdx :: " + knlgIdx);
-		log.info("jcw :: searchTest.ss / AcdtDgr :: " + acdtDgr);
 		
 		return RtnMsg;
 	}
 		
 	private void chkValid(Map<String, Object> params) throws BizException {
-		
-		String srvyNo 		= (String)params.get("srvyNo");
-		String srvyRd 		= (String)params.get("srvyRd");
-		String trgtUserId 	= (String)params.get("trgtUserId");
-		
+				
+		String srvyNo 		= String.valueOf(params.get("srvyNo"));
+		String srvyRd 		= String.valueOf(params.get("srvyRd"));
+		String trgtUserId 	= String.valueOf(params.get("trgtUserId"));
+
 		if (srvyNo.isEmpty()) {
 			throw new BizException("ECOM999", new String[]{"설문번호 값이 누락되었습니다."});
 		}

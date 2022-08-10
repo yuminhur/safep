@@ -220,7 +220,7 @@
 					WHERE		1=1
 					AND			H_SQB.PSTG_YN 		= 'Y'
 					AND			H_SQB.DEL_YN 		= 'N'
-					AND			H_SAH.SRVY_NO		= ${srvyNO}
+					AND			H_SAH.SRVY_NO		= ${srvyNo}
 					AND			H_SAH.SRVY_RD		= ${srvyRd}
 					AND			H_SAH.TRGT_USER_ID 	= #{trgtUserId}
 					) A
@@ -278,20 +278,62 @@
 	<!-- 근로자_특성_평가_분석표 :: 최근 3년 사고 경험 정도 (질문, 점수) -->
 	<select id ="searchAcdtDgr" resultType="mybatisMap">
 	
-		SELECT 		H_SAH.QUST_NO, H_SQB.QUST_CNTN, H_SAH.INDC
-		FROM		SHEM_HEALTH.TB_SES_ANSR_HIST	H_SAH
-					INNER JOIN
-					SHEM_HEALTH.TB_SES_QUST_BASE	H_SQB
-					ON	H_SAH.SRVY_NO 	= H_SQB.SRVY_NO
-					AND	H_SAH.QUST_NO	= H_SQB.QUST_NO
+		SELECT		MAX(A.QUST_CNTN_1) 	AS QUST_CNTN_1, 
+					MAX(A.INDC_1) 		AS INDC_1, 
+					MAX(A.QUST_CNTN_2) 	AS QUST_CNTN_2, 
+					MAX(A.INDC_2) 		AS INDC_2, 
+					MAX(A.QUST_CNTN_3) 	AS QUST_CNTN_3, 
+					MAX(A.INDC_3) 		AS INDC_3, 
+					MAX(A.QUST_CNTN_4) 	AS QUST_CNTN_4, 
+					MAX(A.INDC_4) 		AS INDC_4, 
+					MAX(A.QUST_CNTN_5) 	AS QUST_CNTN_5, 
+					MAX(A.INDC_5) 		AS INDC_5
+		FROM		(
+					SELECT 		H_SAH.QUST_NO,
+								CASE
+									WHEN H_SAH.QUST_NO = 44 THEN H_SQB.QUST_CNTN
+								END AS QUST_CNTN_1,
+								CASE
+									WHEN H_SAH.QUST_NO = 44 THEN H_SAH.INDC
+								END AS INDC_1,
+								CASE
+									WHEN H_SAH.QUST_NO = 45 THEN H_SQB.QUST_CNTN
+								END AS QUST_CNTN_2,
+								CASE
+									WHEN H_SAH.QUST_NO = 45 THEN H_SAH.INDC
+								END AS INDC_2,
+								CASE
+									WHEN H_SAH.QUST_NO = 46 THEN H_SQB.QUST_CNTN
+								END AS QUST_CNTN_3,
+								CASE
+									WHEN H_SAH.QUST_NO = 46 THEN H_SAH.INDC
+								END AS INDC_3,
+								CASE
+									WHEN H_SAH.QUST_NO = 47 THEN H_SQB.QUST_CNTN
+								END AS QUST_CNTN_4,
+								CASE
+									WHEN H_SAH.QUST_NO = 47 THEN H_SAH.INDC
+								END AS INDC_4,
+								CASE
+									WHEN H_SAH.QUST_NO = 48 THEN H_SQB.QUST_CNTN
+								END AS QUST_CNTN_5,
+								CASE
+									WHEN H_SAH.QUST_NO = 48 THEN H_SAH.INDC
+								END AS INDC_5
+					FROM		SHEM_HEALTH.TB_SES_ANSR_HIST	H_SAH
+								INNER JOIN
+								SHEM_HEALTH.TB_SES_QUST_BASE	H_SQB
+								ON	H_SAH.SRVY_NO 		= H_SQB.SRVY_NO
+								AND	H_SAH.QUST_NO		= H_SQB.QUST_NO
+					WHERE		1=1
+					AND			H_SQB.PSTG_YN 			= 'Y'
+					AND			H_SQB.DEL_YN 			= 'N'
+					AND			H_SAH.SRVY_NO			= ${srvyNo}
+					AND			H_SAH.SRVY_RD			= ${srvyRd}
+					AND			H_SAH.TRGT_USER_ID 		= #{trgtUserId}
+					AND			H_SQB.QUST_TYPE_CD_SML 	= 'AAA09'
+					) A
 		WHERE		1=1
-		AND			H_SQB.PSTG_YN 			= 'Y'
-		AND			H_SQB.DEL_YN 			= 'N'
-		AND			H_SAH.SRVY_NO			= ${srvyNo}
-		AND			H_SAH.SRVY_RD			= ${srvyRd}
-		AND			H_SAH.TRGT_USER_ID 		= #{trgtUserId}
-		AND			H_SQB.QUST_TYPE_CD_SML 	= 'AAA09'
-		ORDER BY 	QUST_NO
 	
 	</select>
 	
