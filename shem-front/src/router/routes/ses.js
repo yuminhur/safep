@@ -50,7 +50,7 @@ export default [
         props    : true,
         meta     : {
             requiresAuth : true,
-            menuNo       : 'E200021'
+            menuNo       : 'E200020'
         }
     },
     // 직무 스트레스 평가 결과 조회

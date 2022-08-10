@@ -197,23 +197,77 @@
 
 
 <script>
-    import RadioButton from 'primevue/radiobutton';
-    import BarChart      from '@/components/chart/barChart.vue'
-    export default {
-        components: {
-            RadioButton: RadioButton, BarChart:BarChart
+import baseMixins from '@/views/mixins/baseMixins.vue';
+import { WebUtil } from '@/utils/webUtil';
+
+import RadioButton  from 'primevue/radiobutton';
+import BarChart     from '@/components/chart/barChart.vue';
+
+export default {
+    mixins: [baseMixins],
+    components: {
+        RadioButton: RadioButton, BarChart:BarChart
+    },
+    data: function() {
+        return {
+            params: {
+                srvyNo: '',
+                srvyRd: '',
+                trgtUserId: null
+            },
+            list: 'none',
+            barChart: {
+                title: '바차트 타이틀',
+                data: null,
+                options: null
+            },
+        }
+    },
+    methods: {
+        init: function() {
+            let $this = this;
+
+            $this.setChartData();
+            $this.searchWorkCharEvlChrt();
         },
-        data() {
-            return {
-                list: 'none',
-                 barChart: {
-                    title: '바차트 타이틀',
-                    data: null,
-                    options: null
-                },
-            }
+        initData: function() {
+
         },
-        mounted: function() {
+        searchWorkCharEvlChrt: function() {
+            let $this = this;
+
+            // jcw test Data
+            $this.params.srvyNo = 1;
+            $this.params.srvyRd = 1;
+            $this.params.trgtUserId = 'jeonghwa.jeong';
+
+            if(!$this.chkValid()) {
+                console.log("jcw test1 :: ");
+                return false;
+            };
+            console.log("jcw test2 :: ");
+            const params = $this.params;
+
+            $this.doPost('/ses/srvy/workCharEvlChrt/searchWorkCharEvlChrt.ss', params).then(function(response) {
+
+                console.log("jcw 분석표 조회 response :: ", response);
+                if(response.data["rtnCd"] == '00') {
+                    
+                    if(!!response.data.rtnData) {
+
+                    }
+
+
+                } else {
+                    $this.alert("근로자 특성 평가 분석표 조회 실패");
+                }
+            },
+            function(error) {
+                $this.alert(error.response.data.rtnMsg);
+            });
+
+        },
+        setChartData: function() {
             let $this = this;
 
             $this.barChart = {
@@ -233,6 +287,37 @@
                 },
             }
             $this.$refs.refBarChart.updateData($this.barChart.data);
+        },
+        chkValid: function() {
+            let $this = this;
+
+            if(WebUtil.isNull($this.params.srvyNo)) {
+                alert("설문번호 값이 존재하지 않습니다.");
+                return false;
+            }
+
+            if(WebUtil.isNull($this.params.srvyRd)) {
+                alert("설문회차 값이 존재하지 않습니다.");
+                return false;
+            }
+
+            if(WebUtil.isNull($this.params.trgtUserId)) {
+                alert("사용자 값이 존재하지 않습니다.");
+                return false;
+            }
+
+            return true;
         }
-    };
+    },    
+    computed: {
+    
+    },
+    watch: {
+    
+    },
+    mounted: function() {
+        let $this = this;
+        $this.init();
+    }  
+};
 </script>
