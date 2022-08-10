@@ -36,7 +36,7 @@
             <!--버튼-->
             <div class="btn_wrap center">           
                 <a v-if="srvyInfo.backYn=='Y'&& pageNo !=0" hef="#" class="btn_pre_lg center" v-on:click="moveSrvyPage('prev')">이전</a>                    
-                <a href="#" class="btn_next_lg center" v-on:click="moveSrvyPage('next')">{{btnText}}</a>
+                <a :href=href class="btn_next_lg center" v-on:click="moveSrvyPage('next')">{{btnText}}</a>
             </div> 
             <!--일시정지-->
             <div v-if="srvyInfo.pausYn==='Y'">
@@ -70,7 +70,6 @@ import { DateUtil}     from '@/utils/dateUtil.js'
 import router          from '@/router'
 
 import RadioButton     from 'primevue/radiobutton'
-import { push } from 'core-js/internals/enum-bug-keys'
 
 export default {
     mixins    : [baseMixins],
@@ -79,6 +78,7 @@ export default {
         return {
             pageNo         : 0,      //페이지 번호
             btnText        : '',     //버튼_텍스트(다음/제출)
+            href           : '#',
             params   : {
                 userId        : '' //아이디
             },
@@ -211,6 +211,7 @@ export default {
             {
                 if(!$this.ValidAnsrYn())
                 {
+                    $this.href= '#Redirect';
                     return false;
                 }
                 else if($this.pageNo == $this.qust.idx)
@@ -221,6 +222,7 @@ export default {
                     $this.saveEvlRslt();
                 }else
                 {
+                    $this.href= '#';
                     $this.pageNo += 1;
                     $this.setQustList();
                 }
