@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="cmon">
+
+    <select id="searchOrgTree" resultType="MybatisMap">
+	SELECT LEVEL
+	      ,A.ORG_ID
+	      ,A.ORG_NM
+	      ,A.UP_ORG_ID
+	      ,B.ORG_NM AS UP_ORG_NM
+	      ,A.COM_ORG_ID
+	      ,A.REGION_CODE
+	      ,A.SORT_KEY
+	      ,A.UNIT_FULL_ID
+	      ,A.UNIT_FULL_NAME
+	      ,A.UNIT_FULL_SORT_KEY
+	      ,A.UNIT_TYPE_CD
+	      ,A.ORG_TYPE
+	FROM   SHEM_MAIN.ORG_UNIT A
+	       INNER JOIN SHEM_MAIN.ORG_UNIT B
+	       ON  B.ORG_ID = A.UP_ORG_ID
+	WHERE  1 = 1
+	AND    A.USAGE_STATE   = 'A' 
+	AND    A.COM_ORG_ID    = 'DKS'
+	AND    A.UNIT_TYPE_CD  = 'EMP'
+	START WITH A.UP_ORG_ID = 'DKS'
+	CONNECT BY PRIOR A.ORG_ID = A.UP_ORG_ID
+	ORDER BY A.UNIT_FULL_SORT_KEY
+    </select>
+    
+    <select id="downloadExcel" resultType="MybatisMap">
+	SELECT  TITLE_CODE
+           ,ENT_CODE
+           ,NAME
+           ,PARENT_TITLE_CODE
+           ,DEPTH
+           ,USAGE_STATE
+           ,NAME_ENG
+           ,EXEC_YN
+           ,TEAM_MGR_YN
+	FROM   SHEM_MAIN.ORG_JOBTITLE
+	WHERE  ROWNUM &lt; 100
+	ORDER BY TITLE_CODE
+    </select>
+
+</mapper>
