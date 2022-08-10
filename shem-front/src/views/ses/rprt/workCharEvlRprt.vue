@@ -43,15 +43,15 @@
             :totalRecords="params.totalCount"
             :loading="params.loading"
             @page="onPage($event)"
-            @sort="onSort($event)"
             v-model:selection="rprtData.selectedCustomers" 
             :selectAll="rprtData.selectAll"
             @select-all-change="onSelectAllChange"
             @row-select="onRowSelect"
             @row-unselect="onRowUnselect"
             :resizableColumns="true" 
+            sortField="dynamicSortField" :sortOrder="dynamicSortOrder"
             >
-                <Column v-for="col of colModels" :field="col.field" :header="col.header" :hidden="col.hidden" :bodyStyle="col.bodyStyle" :key="col.field" ></Column>
+                <Column v-for="col of colModels" :field="col.field" :header="col.header" :hidden="col.hidden" :bodyStyle="col.bodyStyle"  :key="col.field" ></Column>
             </DataTable>
         </div>  
     </div>
@@ -76,6 +76,7 @@ export default {
     },
     data() {
         return {
+            
             params : {
                 paging          : 'Y'
               , rowCount        : 5
