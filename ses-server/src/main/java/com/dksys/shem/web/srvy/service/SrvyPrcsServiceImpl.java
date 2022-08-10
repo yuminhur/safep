@@ -14,7 +14,6 @@ import com.dksys.shem.exception.BizException;
 
 import lombok.extern.slf4j.Slf4j;
 
-@Slf4j
 @Service("srvyPrcsService")
 public class SrvyPrcsServiceImpl implements SrvyPrcsService
 {

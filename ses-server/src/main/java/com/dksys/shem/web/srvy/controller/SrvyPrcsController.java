@@ -16,7 +16,6 @@ import com.dksys.shem.web.srvy.service.SrvyPrcsService;
 
 import lombok.extern.slf4j.Slf4j;
 
-@Slf4j
 @RestController
 @RequestMapping("/ses")
 public class SrvyPrcsController {
