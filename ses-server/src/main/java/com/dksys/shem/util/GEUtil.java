@@ -12,6 +12,8 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.util.AntPathMatcher;
@@ -22,11 +24,10 @@ import org.springframework.web.context.request.ServletRequestAttributes;
 import com.dksys.shem.api.domain.SessionVO;
 import com.dksys.shem.exception.SysException;
 
-import lombok.extern.slf4j.Slf4j;
-
-@Slf4j
-public class GEUtil {
-
+public class GEUtil 
+{
+	private static final Logger log = LogManager.getLogger(GEUtil.class);
+	
 	/**
 	 * SessionVo를 세션에서 취득 없는경우 null
 	 * @return
@@ -249,11 +250,10 @@ public class GEUtil {
 		
 		for (String pattern : patterns) {
 			if (pathMatcher.match(pattern, url)) {
-				
-				log.trace("match!!! {} / {}", url, pattern);
+				log.debug("match!!! {} / {}", url, pattern);
 				return true;
 			} else {
-				log.trace("not match!!! {} / {}", url, pattern);
+				log.debug("not match!!! {} / {}", url, pattern);
 			}
 		}
 		

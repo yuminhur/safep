@@ -7,9 +7,6 @@ import javax.annotation.Resource;
 import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.stereotype.Service;
 
-import lombok.extern.slf4j.Slf4j;
-
-@Slf4j
 @Service("srvyGuideService")
 public class SrvyGuideServiceImpl implements SrvyGuideService
 {

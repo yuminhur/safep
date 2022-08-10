@@ -12,9 +12,6 @@ import com.dksys.shem.api.domain.RtnMsg;
 import com.dksys.shem.exception.BizException;
 import com.dksys.shem.web.srvy.service.SrvyGuideService;
 
-import lombok.extern.slf4j.Slf4j;
-
-@Slf4j
 @RestController
 @RequestMapping("/ses")
 public class SrvyGuideController {

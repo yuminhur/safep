@@ -5,22 +5,24 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.dksys.shem.web.cmon.vo.HrVO;
 import com.sap.conn.jco.JCoException;
 
-import lombok.extern.slf4j.Slf4j;
 import me.saro.sap.jco.SapFunction;
 import me.saro.sap.jco.SapFunctionResult;
 import me.saro.sap.jco.SapManager;
 import me.saro.sap.jco.SapManagerBuilderOption;
 
-@Slf4j
 @Service("rfcService")
 public class RFCServiceImpl implements RFCService
 {
+	private final Logger log = LogManager.getLogger(this.getClass());
+	
 	@Autowired
 	private HrVO hrVO;
 	

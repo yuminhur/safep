@@ -10,9 +10,6 @@ import org.springframework.stereotype.Service;
 
 import com.dksys.shem.exception.BizException;
 
-import lombok.extern.slf4j.Slf4j;
-
-@Slf4j
 @Service("workCharEvlRprtService")
 public class WorkCharEvlRprtServiceImpl implements WorkCharEvlRprtService
 {
