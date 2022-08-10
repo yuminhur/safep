@@ -23,8 +23,6 @@ import org.springframework.stereotype.Component;
 import com.dksys.shem.api.domain.SessionVO;
 import com.dksys.shem.web.cmon.vo.BaseVO;
 
-import lombok.extern.slf4j.Slf4j;
-
 @Component
 @Aspect
 public class MybatisAop

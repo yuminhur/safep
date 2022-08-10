@@ -26,8 +26,6 @@ import com.auth0.jwt.interfaces.DecodedJWT;
 import com.dksys.shem.config.SecurityConfig;
 import com.dksys.shem.util.GEUtil;
 
-import lombok.extern.slf4j.Slf4j;
-
 @Component
 public class JwtTokenFilter extends GenericFilterBean
 {
@@ -101,6 +99,7 @@ public class JwtTokenFilter extends GenericFilterBean
 				SecurityContextHolder.getContext().setAuthentication(this.authenticationProvider.authenticate(authToken));
 				
 				chain.doFilter(request, response);
+				return;
 			}
 		}
 	}
