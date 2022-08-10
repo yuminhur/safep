@@ -56,7 +56,7 @@
             <Column field="obsrVal" header="점수2"></Column>
         </DataTable>   
     </div>
-    <OrgTree ref="orgTreePopup" :is-open="visiblePopup" @close="hidePopup"></OrgTree>
+    <OrgTree ref="orgTreePopup" @selectOrg="selectedOrgList"></OrgTree>
 </template>
 
 <script>
@@ -64,7 +64,7 @@
 import baseMixins   from '@/views/mixins/baseMixins.vue'
 import moment       from  "moment"
 
-import OrgTree from '@/components/checkTree.vue'
+import OrgTree from '@/components/orgTree.vue'
 
 import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
@@ -91,7 +91,6 @@ export default {
               , empNm           : '' //사원_이름
               , empNo           : '' //사원_번호
             },
-            visiblePopup: false,
             codeList: {
                 srvyEnfcYyList : [] //설문_시행_년
             },
@@ -158,10 +157,10 @@ export default {
             });
         },
         openOrgTree: function() {
-            this.visiblePopup = true;
+            this.$refs.orgTreePopup.openPopup();
         },
-        hidePopup: function() {
-            this.visiblePopup = false;
+        selectedOrgList: function(data) {
+            console.log(data);
         },
         onPage(event) {
             console.log(event);

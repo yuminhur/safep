@@ -1,14 +1,12 @@
 <template>
-    <div v-if="isVisible" class="popup">
-        <div class="overlay"></div>
-
-        <div class="container">
-            <div class="inside">
-                <slot>
-                </slot>
-            </div>
+    <div v-if="isVisible" class="popup_wrap">
+        <div class="popup_box center">
+            <a class="popup_close" @click="invisible">
+                <i class="pi pi-times" style="font-size:24px;"></i>
+            </a>
+            <slot>
+            </slot>
         </div>
-
     </div>
     
 </template>
@@ -47,22 +45,17 @@ export default {
     },
     watch: {
         isOpen: function(val) {
-            this.isVisible = val;
+            if ( val ) { 
+                this.open();
+            } else {
+                this.close();
+            }
+        }
+    },
+    methods: {
+        invisible: function() {
+            this.$emit('close');
         }
     }
 }
 </script>
-
-<style scoped>
-
-.popup > .container > .inside {
-  width: 100%;
-  height: 100%;
-  background: #fff;
-  border-radius: 10px;
-  padding: 35px 15px;
-  -webkit-box-sizing: border-box;
-          box-sizing: border-box;
-}
-
-</style>
