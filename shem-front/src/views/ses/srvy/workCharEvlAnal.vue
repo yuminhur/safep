@@ -247,8 +247,8 @@ export default {
             };
             console.log("jcw test2 :: ");
             const params = $this.params;
-
-            $this.doPost('/ses/srvy/workCharEvlChrt/searchWorkCharEvlChrt.ss', params).then(function(response) {
+            
+            $this.doPost('/ses/srvy/workCharEvlAnal/searchWorkCharEvlChrt.ss', params).then(function(response) {
 
                 console.log("jcw 분석표 조회 response :: ", response);
                 if(response.data["rtnCd"] == '00') {

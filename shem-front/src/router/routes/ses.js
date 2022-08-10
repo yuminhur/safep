@@ -42,17 +42,6 @@ export default [
             menuNo       : 'E200020'
         }
     },
-    // 근로자 특성 평가 분석표
-    {
-        path     : '/ses/srvy/workCharEvlAnal',
-        name     : 'srvy/workCharEvlAnal',
-        component: () => import('@/views/ses/srvy/workCharEvlAnal.vue'),
-        props    : true,
-        meta     : {
-            requiresAuth : true,
-            menuNo       : 'E200020'
-        }
-    },
     // 직무 스트레스 평가 결과 조회
     {
         path     : '/ses/srvy/jobStrsEvlRsltSrch',

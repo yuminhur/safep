@@ -142,17 +142,11 @@ export default {
                         }
 
                     } else {
-
                         console.log("jcw response 결과 실패",response.data["rtnCd"]);
-
                     }
-                    
-
                 }, 
                 function(error) {
-
                     $this.alert(error.response.data["rtnMsg"]);
-
                 });
             }
         },
