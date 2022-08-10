@@ -2,16 +2,17 @@ package com.dksys.shem.batch.org;
 
 import javax.annotation.Resource;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
-import lombok.extern.slf4j.Slf4j;
-
-@Slf4j
 @Component
 public class TbShemUserRoleJob
 {
+	private final Logger log = LogManager.getLogger(this.getClass());
+	
 	@Resource(name="batchSqlSessionTemplate")
     private SqlSessionTemplate shemDao;
 	

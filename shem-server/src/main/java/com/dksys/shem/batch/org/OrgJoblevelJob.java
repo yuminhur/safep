@@ -5,15 +5,16 @@ import java.util.Map;
 
 import javax.annotation.Resource;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.stereotype.Component;
 
-import lombok.extern.slf4j.Slf4j;
-
-@Slf4j
 @Component
 public class OrgJoblevelJob
 {
+	private final Logger log = LogManager.getLogger(this.getClass());
+	
 	@Resource(name="insaSqlSessionTemplate")
     private SqlSessionTemplate insaDao;
 	

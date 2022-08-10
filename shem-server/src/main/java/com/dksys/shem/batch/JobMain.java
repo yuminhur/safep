@@ -2,6 +2,8 @@ package com.dksys.shem.batch;
 
 import java.text.SimpleDateFormat;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
@@ -16,12 +18,11 @@ import com.dksys.shem.batch.org.OrgUnitJob;
 import com.dksys.shem.batch.org.TbShemUserRoleJob;
 import com.dksys.shem.util.XUtil;
 
-import lombok.extern.slf4j.Slf4j;
-
-@Slf4j
 @Component
 public class JobMain
 {
+	private final Logger log = LogManager.getLogger(this.getClass());
+	
 	@Autowired private OrgJobtitleSortMappingJob orgJobtitleSortMappingJob;		// 직책정렬매핑
 	@Autowired private OrgJoblevelSortMappingJob orgJoblevelSortMappingJob;		// 직급정렬매핑
 	@Autowired private OrgJobtitleJob            orgJobtitleJob;				// 직책

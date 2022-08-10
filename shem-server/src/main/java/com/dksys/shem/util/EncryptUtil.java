@@ -5,9 +5,6 @@ import java.security.NoSuchAlgorithmException;
 
 import com.dksys.shem.util.tripleDES.TripleDESCrypt;
 
-import lombok.extern.slf4j.Slf4j;
-
-@Slf4j
 public class EncryptUtil
 {
 //	@Value("${enc.public-key:ssopublickey}")
