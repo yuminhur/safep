@@ -719,6 +719,10 @@ export default {
     mounted: function() {
         let $this = this;
         $this.init();
+
+        // jcw 파라미터 입수 처리
+        // 팝업 처리
+        // 운영 권한자 분석표 전체 보이게 처리 (퍼블 작업 중.)
     }  
 };
 </script>
