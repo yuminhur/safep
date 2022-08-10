@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="srvy.workCharEvlChrt">
+
+	<!-- 근로자_특성_평가_분석표 :: 안전/불안전행동 지수, 등급, 주의력과의 관계 -->
+	<select id ="searchBhvrIdx" resultType="mybatisMap">
+	
+		SELECT		AAA01_IDX,
+					AAA02_IDX,
+					AAA03_IDX,
+					AAA04_IDX,
+					AAA05_IDX,
+					AAA06_IDX,
+					AAA07_IDX,
+					AAA08_IDX,
+					AA001_IDX,
+					AA002_IDX,				
+					CASE
+						WHEN A.AAA01_IDX &gt;= 4 THEN 'A'
+						WHEN A.AAA01_IDX &gt; 2 AND A.AAA01_IDX &lt; 4 THEN 'B'
+						WHEN A.AAA01_IDX &lt;= 2 THEN 'C'
+					END AS AAA01_GRAD,
+					CASE
+						WHEN A.AAA02_IDX &gt;= 4 THEN 'A'
+						WHEN A.AAA02_IDX &gt; 2 AND A.AAA02_IDX &lt; 4 THEN 'B'
+						WHEN A.AAA02_IDX &lt;= 2 THEN 'C'
+					END AS AAA02_GRAD,
+					CASE
+						WHEN A.AAA03_IDX &gt;= 4 THEN 'A'
+						WHEN A.AAA03_IDX &gt; 2 AND A.AAA03_IDX &lt; 4 THEN 'B'
+						WHEN A.AAA03_IDX &lt;= 2 THEN 'C'
+					END AS AAA03_GRAD,
+					CASE
+						WHEN A.AAA04_IDX &gt;= 4 THEN 'A'
+						WHEN A.AAA04_IDX &gt; 2 AND A.AAA04_IDX &lt; 4 THEN 'B'
+						WHEN A.AAA04_IDX &lt;= 2 THEN 'C'
+					END AS AAA04_GRAD,
+					CASE
+						WHEN A.AA001_IDX &gt;= 4 THEN 'A'
+						WHEN A.AA001_IDX &gt; 2 AND A.AA001_IDX &lt; 4 THEN 'B'
+						WHEN A.AA001_IDX &lt;= 2 THEN 'C'
+					END AS AA001_GRAD,
+					
+					CASE
+						WHEN A.AAA05_IDX &gt;= 4 THEN 'C'
+						WHEN A.AAA05_IDX &gt; 2 AND A.AAA05_IDX &lt; 4 THEN 'B'
+						WHEN A.AAA05_IDX &lt;= 2 THEN 'A'
+					END AS AAA05_GRAD,
+					CASE
+						WHEN A.AAA06_IDX &gt;= 4 THEN 'C'
+						WHEN A.AAA06_IDX &gt; 2 AND A.AAA06_IDX &lt; 4 THEN 'B'
+						WHEN A.AAA06_IDX &lt;= 2 THEN 'A'
+					END AS AAA06_GRAD,
+					CASE
+						WHEN A.AAA07_IDX &gt;= 4 THEN 'C'
+						WHEN A.AAA07_IDX &gt; 2 AND A.AAA07_IDX &lt; 4 THEN 'B'
+						WHEN A.AAA07_IDX &lt;= 2 THEN 'A'
+					END AS AAA07_GRAD,
+					CASE
+						WHEN A.AAA08_IDX &gt;= 4 THEN 'C'
+						WHEN A.AAA08_IDX &gt; 2 AND A.AAA08_IDX &lt; 4 THEN 'B'
+						WHEN A.AAA08_IDX &lt;= 2 THEN 'A'
+					END AS AAA08_GRAD,
+					CASE
+						WHEN A.AA002_IDX &gt;= 4 THEN 'C'
+						WHEN A.AA002_IDX &gt; 2 AND A.AA002_IDX &lt; 4 THEN 'B'
+						WHEN A.AA002_IDX &lt;= 2 THEN 'A'
+					END AS AA002_GRAD,				
+					AAA03_IDX - AAA01_IDX AS AAA01_MINS,
+					AAA03_IDX - AAA02_IDX AS AAA02_MINS,
+					AAA03_IDX - AAA04_IDX AS AAA04_MINS,
+					AAA03_IDX - AAA05_IDX AS AAA05_MINS,
+					AAA03_IDX - AAA06_IDX AS AAA06_MINS,
+					AAA03_IDX - AAA07_IDX AS AAA07_MINS,
+					AAA03_IDX - AAA08_IDX AS AAA08_MINS
+		FROM		(
+					SELECT		MAX(ROUND(AAA01,1)) AS AAA01_IDX,
+								MAX(ROUND(AAA02,1)) AS AAA02_IDX,
+								MAX(ROUND(AAA03,1)) AS AAA03_IDX,
+								MAX(ROUND(AAA04,1)) AS AAA04_IDX,
+								MAX(ROUND(AAA05,1)) AS AAA05_IDX,
+								MAX(ROUND(AAA06,1)) AS AAA06_IDX,
+								MAX(ROUND(AAA07,1)) AS AAA07_IDX,
+								MAX(ROUND(AAA08,1)) AS AAA08_IDX,
+								MAX(ROUND(AA001,1)) AS AA001_IDX,
+								MAX(ROUND(AA002,1)) AS AA002_IDX
+					FROM		(
+								SELECT		CASE WHEN A.QUST_TYPE_CD_SML = 'AAA01' THEN SML_AVG END AS AAA01,
+											CASE WHEN A.QUST_TYPE_CD_SML = 'AAA02' THEN SML_AVG END AS AAA02,
+											CASE WHEN A.QUST_TYPE_CD_SML = 'AAA03' THEN SML_AVG END AS AAA03,
+											CASE WHEN A.QUST_TYPE_CD_SML = 'AAA04' THEN SML_AVG END AS AAA04,
+											CASE WHEN A.QUST_TYPE_CD_SML = 'AAA05' THEN SML_AVG END AS AAA05,
+											CASE WHEN A.QUST_TYPE_CD_SML = 'AAA06' THEN SML_AVG END AS AAA06,
+											CASE WHEN A.QUST_TYPE_CD_SML = 'AAA07' THEN SML_AVG END AS AAA07,
+											CASE WHEN A.QUST_TYPE_CD_SML = 'AAA08' THEN SML_AVG END AS AAA08,
+											CASE WHEN A.QUST_TYPE_CD_MID = 'AA001' THEN MID_AVG END AS AA001,
+											CASE WHEN A.QUST_TYPE_CD_MID = 'AA002' THEN MID_AVG END AS AA002
+								FROM		(
+											SELECT 		H_SQB.QUST_TYPE_CD_SML,
+														H_SQB.QUST_TYPE_CD_MID,
+														AVG(H_SAH.INDC) OVER (PARTITION BY H_SQB.QUST_TYPE_CD_SML) AS SML_AVG,
+														AVG(H_SAH.INDC) OVER (PARTITION BY H_SQB.QUST_TYPE_CD_MID) AS MID_AVG
+											FROM		SHEM_HEALTH.TB_SES_ANSR_HIST	H_SAH
+														INNER JOIN
+														SHEM_HEALTH.TB_SES_QUST_BASE	H_SQB
+														ON	H_SAH.SRVY_NO 	= H_SQB.SRVY_NO
+														AND	H_SAH.QUST_NO	= H_SQB.QUST_NO
+											WHERE		1=1
+											AND			H_SQB.PSTG_YN 		= 'Y'
+											AND			H_SQB.DEL_YN 		= 'N'
+											AND			H_SQB.SAFE_KNLG_YN 	= 'N'
+											AND			H_SAH.SRVY_NO		= ${srvyNo}
+											AND			H_SAH.SRVY_RD		= ${srvyRd}
+											AND			H_SAH.TRGT_USER_ID 	= #{trgtUserId}
+											) A
+								) A
+					) A
+		WHERE		1=1
+	
+	</select>
+	
+	<!-- 근로자_특성_평가_분석표 :: 이탈행동 문항수 및 등급 -->
+	<select id ="searchBrkIdx" resultType="mybatisMap">
+	
+		SELECT		AAA01_BRK_VAL,
+					AAA02_BRK_VAL,
+					AAA03_BRK_VAL,
+					AAA04_BRK_VAL,
+					AAA05_BRK_VAL,
+					AAA06_BRK_VAL,
+					AAA07_BRK_VAL,
+					AAA08_BRK_VAL,				
+					CASE
+						WHEN AAA01_BRK_VAL = 0 THEN 'A'
+						WHEN AAA01_BRK_VAL &gt; 0 AND AAA01_BRK_VAL &lt; 3 THEN 'B'
+						WHEN AAA01_BRK_VAL &gt; 2 AND AAA01_BRK_VAL &lt; 6 THEN 'C'
+						ELSE	'ERROR'
+					END AS AAA01_BRK_GRD,
+					CASE
+						WHEN AAA02_BRK_VAL = 0 THEN 'A'
+						WHEN AAA02_BRK_VAL &gt; 0 AND AAA02_BRK_VAL &lt; 3 THEN 'B'
+						WHEN AAA02_BRK_VAL &gt; 2 AND AAA02_BRK_VAL &lt; 6 THEN 'C'
+						ELSE	'ERROR'
+					END AS AAA02_BRK_GRD,
+					CASE
+						WHEN AAA03_BRK_VAL = 0 THEN 'A'
+						WHEN AAA03_BRK_VAL &gt; 0 AND AAA03_BRK_VAL &lt; 3 THEN 'B'
+						WHEN AAA03_BRK_VAL &gt; 2 AND AAA03_BRK_VAL &lt; 6 THEN 'C'
+						ELSE	'ERROR'
+					END AS AAA03_BRK_GRD,
+					CASE
+						WHEN AAA04_BRK_VAL = 0 THEN 'A'
+						WHEN AAA04_BRK_VAL &gt; 0 AND AAA04_BRK_VAL &lt; 3 THEN 'B'
+						WHEN AAA04_BRK_VAL &gt; 2 AND AAA04_BRK_VAL &lt; 6 THEN 'C'
+						ELSE	'ERROR'
+					END AS AAA04_BRK_GRD,
+					CASE
+						WHEN AAA05_BRK_VAL = 0 THEN 'A'
+						WHEN AAA05_BRK_VAL &gt; 0 AND AAA05_BRK_VAL &lt; 3 THEN 'B'
+						WHEN AAA05_BRK_VAL &gt; 2 AND AAA05_BRK_VAL &lt; 6 THEN 'C'
+						ELSE	'ERROR'
+					END AS AAA05_BRK_GRD,
+					CASE
+						WHEN AAA06_BRK_VAL = 0 THEN 'A'
+						WHEN AAA06_BRK_VAL &gt; 0 AND AAA06_BRK_VAL &lt; 3 THEN 'B'
+						WHEN AAA06_BRK_VAL &gt; 2 AND AAA06_BRK_VAL &lt; 6 THEN 'C'
+						ELSE	'ERROR'
+					END AS AAA06_BRK_GRD,
+					CASE
+						WHEN AAA07_BRK_VAL = 0 THEN 'A'
+						WHEN AAA07_BRK_VAL &gt; 0 AND AAA07_BRK_VAL &lt; 3 THEN 'B'
+						WHEN AAA07_BRK_VAL &gt; 2 AND AAA07_BRK_VAL &lt; 6 THEN 'C'
+						ELSE	'ERROR'
+					END AS AAA07_BRK_GRD,
+					CASE
+						WHEN AAA08_BRK_VAL = 0 THEN 'A'
+						WHEN AAA08_BRK_VAL &gt; 0 AND AAA08_BRK_VAL &lt; 3 THEN 'B'
+						WHEN AAA08_BRK_VAL &gt; 2 AND AAA08_BRK_VAL &lt; 6 THEN 'C'
+						ELSE	'ERROR'
+					END AS AAA08_BRK_GRD				
+		FROM		(
+					SELECT		SUM(CASE
+									WHEN H_SQB.QUST_TYPE_CD_SML = 'AAA01'AND H_SAH.INDC &lt; 3 THEN 1
+									ELSE 0
+								END) AS AAA01_BRK_VAL,
+								SUM(CASE
+									WHEN H_SQB.QUST_TYPE_CD_SML = 'AAA02'AND H_SAH.INDC &lt; 3 THEN 1
+									ELSE 0
+								END) AS AAA02_BRK_VAL,
+								SUM(CASE
+									WHEN H_SQB.QUST_TYPE_CD_SML = 'AAA03'AND H_SAH.INDC &lt; 3 THEN 1
+									ELSE 0
+								END) AS AAA03_BRK_VAL,
+								SUM(CASE
+									WHEN H_SQB.QUST_TYPE_CD_SML = 'AAA04'AND H_SAH.INDC &lt; 3 THEN 1
+									ELSE 0
+								END) AS AAA04_BRK_VAL,
+								SUM(CASE
+									WHEN H_SQB.QUST_TYPE_CD_SML = 'AAA05'AND H_SAH.INDC &gt; 3 THEN 1
+									ELSE 0
+								END) AS AAA05_BRK_VAL,
+								SUM(CASE
+									WHEN H_SQB.QUST_TYPE_CD_SML = 'AAA06'AND H_SAH.INDC &gt; 3 THEN 1
+									ELSE 0
+								END) AS AAA06_BRK_VAL,
+								SUM(CASE
+									WHEN H_SQB.QUST_TYPE_CD_SML = 'AAA07'AND H_SAH.INDC &gt; 3 THEN 1
+									ELSE 0
+								END) AS AAA07_BRK_VAL,
+								SUM(CASE
+									WHEN H_SQB.QUST_TYPE_CD_SML = 'AAA08'AND H_SAH.INDC &gt; 3 THEN 1
+									ELSE 0
+								END) AS AAA08_BRK_VAL
+					FROM		SHEM_HEALTH.TB_SES_ANSR_HIST	H_SAH
+								INNER JOIN
+								SHEM_HEALTH.TB_SES_QUST_BASE	H_SQB
+								ON	H_SAH.SRVY_NO 	= H_SQB.SRVY_NO
+								AND	H_SAH.QUST_NO	= H_SQB.QUST_NO
+					WHERE		1=1
+					AND			H_SQB.PSTG_YN 		= 'Y'
+					AND			H_SQB.DEL_YN 		= 'N'
+					AND			H_SAH.SRVY_NO		= ${srvyNO}
+					AND			H_SAH.SRVY_RD		= ${srvyRd}
+					AND			H_SAH.TRGT_USER_ID 	= #{trgtUserId}
+					) A
+		WHERE		1=1
+	
+	</select>
+	
+	<!-- 근로자_특성_평가_분석표 :: 안전소양 지수, 합계, 등급 -->
+	<select id ="searchKnlgIdx" resultType="mybatisMap">
+	
+		SELECT		KNLG_9,
+					KNLG_14,
+					KNLG_21,
+					KNLG_TOT,				
+					CASE
+						WHEN KNLG_TOT &gt; 11 AND KNLG_TOT &lt; 16 THEN 'A(좋음)'
+						WHEN KNLG_TOT &gt; 6 AND KNLG_TOT &lt; 12 THEN 'B(보통)'
+						WHEN KNLG_TOT &lt; 7 THEN 'C(나쁨)'
+						ELSE 'ERROR'
+					END AS KNLG_TOT_GRAD
+		FROM		(
+					SELECT		MAX(QUST_9) 	AS KNLG_9, 
+								MAX(QUST_14) 	AS KNLG_14, 
+								MAX(QUST_21) 	AS KNLG_21, 
+								MAX(QUST_9) + MAX(QUST_14) + MAX(QUST_21) AS KNLG_TOT
+					FROM		(
+								SELECT 		CASE
+												WHEN H_SAH.QUST_NO = 9 THEN H_SAH.INDC
+											END AS QUST_9,
+											CASE
+												WHEN H_SAH.QUST_NO = 14 THEN H_SAH.INDC
+											END AS QUST_14,
+											CASE
+												WHEN H_SAH.QUST_NO = 21 THEN H_SAH.INDC
+											END AS QUST_21
+								FROM		SHEM_HEALTH.TB_SES_ANSR_HIST	H_SAH
+											INNER JOIN
+											SHEM_HEALTH.TB_SES_QUST_BASE	H_SQB
+											ON	H_SAH.SRVY_NO 	= H_SQB.SRVY_NO
+											AND	H_SAH.QUST_NO	= H_SQB.QUST_NO
+								WHERE		1=1
+								AND			H_SQB.PSTG_YN 		= 'Y'
+								AND			H_SQB.DEL_YN 		= 'N'
+								AND			H_SQB.SAFE_KNLG_YN 	= 'Y'
+								AND			H_SAH.SRVY_NO		= ${srvyNo}
+								AND			H_SAH.SRVY_RD		= ${srvyRd}
+								AND			H_SAH.TRGT_USER_ID 	= #{trgtUserId}
+								) A
+					WHERE		1=1
+					) A
+		WHERE		1=1
+	
+	</select>
+	
+	<!-- 근로자_특성_평가_분석표 :: 최근 3년 사고 경험 정도 (질문, 점수) -->
+	<select id ="searchAcdtDgr" resultType="mybatisMap">
+	
+		SELECT 		H_SAH.QUST_NO, H_SQB.QUST_CNTN, H_SAH.INDC
+		FROM		SHEM_HEALTH.TB_SES_ANSR_HIST	H_SAH
+					INNER JOIN
+					SHEM_HEALTH.TB_SES_QUST_BASE	H_SQB
+					ON	H_SAH.SRVY_NO 	= H_SQB.SRVY_NO
+					AND	H_SAH.QUST_NO	= H_SQB.QUST_NO
+		WHERE		1=1
+		AND			H_SQB.PSTG_YN 			= 'Y'
+		AND			H_SQB.DEL_YN 			= 'N'
+		AND			H_SAH.SRVY_NO			= ${srvyNo}
+		AND			H_SAH.SRVY_RD			= ${srvyRd}
+		AND			H_SAH.TRGT_USER_ID 		= #{trgtUserId}
+		AND			H_SQB.QUST_TYPE_CD_SML 	= 'AAA09'
+		ORDER BY 	QUST_NO
+	
+	</select>
+	
+</mapper>

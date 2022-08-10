@@ -6,6 +6,8 @@ import java.util.Map;
 
 import javax.annotation.Resource;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -15,10 +17,11 @@ import com.dksys.shem.web.cmon.service.WorkCharEvlAnalService;
 
 import lombok.extern.slf4j.Slf4j;
 
-@Slf4j
 @Service("WorkCharEvlRsltSrchService")
 public class WorkCharEvlRsltSrchServiceImpl implements WorkCharEvlRsltSrchService
 {
+	private final Logger log = LogManager.getLogger(this.getClass());
+	
 	@Autowired
 	private WorkCharEvlAnalService workCharEvlAnalSerivce;
 		
