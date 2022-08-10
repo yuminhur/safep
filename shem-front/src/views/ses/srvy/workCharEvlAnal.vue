@@ -377,10 +377,6 @@ export default {
                     $this.setChartData();
                     $this.setAfterData();
                     $this.setDscrStr();
-                    console.log("jcw $this.acdtDgr :: ", $this.acdtDgr);
-                    console.log("jcw $this.bhvrIdx :: ", $this.bhvrIdx);
-                    console.log("jcw $this.brkIdx :: ", $this.brkIdx);
-                    console.log("jcw $this.knlgIdx :: ", $this.knlgIdx);
 
                 } else {
                     $this.alert("근로자 특성 평가 분석표 조회 실패");
@@ -393,7 +389,6 @@ export default {
         setChartData: function() {
             let $this = this;
             const idx = $this.bhvrIdx;
-            console.log("jcw setChartData idx :: ", idx);
             
             $this.barChart = {
                 data: {

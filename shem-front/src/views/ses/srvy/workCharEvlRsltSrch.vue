@@ -123,7 +123,7 @@ export default {
 
             if(WebUtil.isNotNull(params)) {
                 $this.doPost('/ses/srvy/workCharEvlRsltSrch/searchWorkCharEvlRslt.ss', params).then(function(response) {
-                    console.log("jcw 조회 테스트 response DATA :: ", response);
+                    
                     if(response.data["rtnCd"] == '00') {
 
                         if (!!response.data["rtnData"] && response.data["rtnData"]["result"].length > 0) {
