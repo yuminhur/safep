@@ -2,8 +2,6 @@ package com.dksys.shem.api.domain;
 
 import java.util.Map;
 
-import com.dksys.shem.web.cmon.vo.BaseVO;
-
 import lombok.Getter;
 import lombok.Setter;
 

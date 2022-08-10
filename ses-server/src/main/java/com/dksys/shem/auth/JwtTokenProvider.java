@@ -10,10 +10,11 @@ import java.util.Map;
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Component;
 
 import com.auth0.jwt.JWT;
@@ -28,12 +29,11 @@ import com.auth0.jwt.interfaces.DecodedJWT;
 import com.dksys.shem.exception.SysException;
 import com.dksys.shem.util.Seed256EncUtil;
 
-import lombok.extern.slf4j.Slf4j;
-
-@Slf4j
 @Component
 public class JwtTokenProvider
 {
+	private final Logger log = LogManager.getLogger(this.getClass());
+	
 	@Value("${jwt.token.issuer}")
 	private String issuer;
 	

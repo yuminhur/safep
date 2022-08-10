@@ -11,6 +11,8 @@ import javax.servlet.ServletResponse;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -26,10 +28,11 @@ import com.dksys.shem.util.GEUtil;
 
 import lombok.extern.slf4j.Slf4j;
 
-@Slf4j
 @Component
 public class JwtTokenFilter extends GenericFilterBean
 {
+	private final Logger log = LogManager.getLogger(this.getClass());
+	
 	@Autowired
     private JwtTokenProvider jwtTokenProvider;
 	
@@ -75,8 +78,13 @@ public class JwtTokenFilter extends GenericFilterBean
 			{
 				DecodedJWT jwt = this.jwtTokenProvider.decodeToken(token);
 			
-				String userId   = jwt.getClaim("userId").asString();
+				String userId   = jwt.getClaim("userId"  ).asString();
 				String clientId = jwt.getClaim("clientId").asString();
+//				String comOrgId = jwt.getClaim("comOrgId").asString();
+//				String orgId    = jwt.getClaim("orgId"   ).asString();
+//				String userId   = jwt.getClaim("userId"  ).asString();
+//				String empNo    = jwt.getClaim("empNo"   ).asString();
+//				String empNm    = jwt.getClaim("empNm"   ).asString();
 				String[] roles  = jwt.getClaim("roles").asArray(String.class);
 				
 				List<GrantedAuthority> grantedAuths = new ArrayList<>();

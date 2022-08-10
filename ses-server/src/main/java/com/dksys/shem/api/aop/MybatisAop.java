@@ -25,12 +25,11 @@ import com.dksys.shem.web.cmon.vo.BaseVO;
 
 import lombok.extern.slf4j.Slf4j;
 
-@Slf4j
 @Component
 @Aspect
 public class MybatisAop
 {
-	private final Logger logger = LogManager.getLogger(this.getClass());
+	private final Logger log = LogManager.getLogger(this.getClass());
 	
 	@Pointcut("execution(public * org.mybatis.spring.SqlSessionTemplate.*(String,..))")
 	public void pointCut() {}
@@ -38,15 +37,12 @@ public class MybatisAop
 	@Before(value = "pointCut()")
 	public void checkSessionValid(JoinPoint joinPoint)
 	{
-		logger.info("MybatisAOP");
-		
 		Object[] args = joinPoint.getArgs();
 
 		// mybatis의 경우 0번째는 sqlId
 		String sqlId = args[0] + "";
 
 		log.debug("### SQL ID : {}", sqlId);
-		logger.debug("### SQL ID : {}", sqlId);
 
 		SqlSessionTemplate sqlSessionTemplate = (SqlSessionTemplate) joinPoint.getTarget();
 
@@ -170,7 +166,6 @@ public class MybatisAop
 					List<ParameterMapping> sqlParamList = bSql.getParameterMappings();
 
 					log.debug("params {} " ,sqlParamList);
-					logger.debug("params {} " ,sqlParamList);
 
 					rSql = bSql.getSql();
 
@@ -228,7 +223,6 @@ public class MybatisAop
 				List<ParameterMapping> params = bSql.getParameterMappings();
 
 				log.debug("params {} ", params);
-				logger.debug("params {} ", params);
 
 				rSql = bSql.getSql();
 
@@ -247,7 +241,6 @@ public class MybatisAop
 			}
 
 			log.debug("### SQL Parameter : {}", args[1]);
-			logger.debug("### SQL Parameter : {}", args[1]);
 		}
 		else
 		{
@@ -255,7 +248,6 @@ public class MybatisAop
 		}
 
 		log.debug("### SQL : {}", dSql);
-		logger.debug("### SQL : {}", dSql);
 	}
 
 }
