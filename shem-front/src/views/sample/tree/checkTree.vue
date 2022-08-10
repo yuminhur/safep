@@ -1,7 +1,12 @@
 <template>
     <div>
-        <Tree :value="nodes" selectionMode="checkbox" v-model:selectionKeys="selectedKeys3"
-            @nodeSelect="onNodeSelect" @nodeUnselect="onNodeUnselect"></Tree>
+        <Tree 
+            :value="nodes" 
+            selectionMode="checkbox"
+            v-model:selectionKeys="selectedKeys3"
+            @nodeSelect="onNodeSelect"
+            @nodeUnselect="onNodeUnselect">
+        </Tree>
     </div>
     <div>
 
@@ -11,7 +16,7 @@
 <script>
 import baseMixins from '@/views/mixins/baseMixins.vue'
 
-import Tree from 'primevue/tree';
+import Tree from 'primevue/tree'
 
 export default {
     mixins: [baseMixins],
@@ -62,6 +67,20 @@ export default {
     },
     methods: {
         init: function() {
+            const $this = this;
+            $this.searchOrgTree();
+        },
+        searchOrgTree: function() {
+            const $this = this;
+            const params = {
+
+            }
+            $this.doPost("/ses/cmon/searchOrgTree.ss", params).then(function(response) {
+                console.log(response);
+            },
+            function(error){
+                console.log(error);
+            });
 
         },
         onNodeSelect: function(node) {

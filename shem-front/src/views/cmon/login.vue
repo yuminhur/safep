@@ -75,9 +75,11 @@ export default {
             // $this.params.userId = 'iris.ncp1';
             // $this.params.userPw = 'initpw1!';
 
-            $this.params.userId = 'seungpil.ko';
-            $this.params.userPw = 'Ho3051!!';
+            // $this.params.userId = 'seungpil.ko';
+            // $this.params.userPw = 'Ho3051!!';
             
+            $this.params.userId = '';
+            $this.params.userPw = '';
         },
         login: function() {
             

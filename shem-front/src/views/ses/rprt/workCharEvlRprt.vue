@@ -18,6 +18,7 @@
                 <li>
                     <span>부서 명</span>                    
                     <input type="text" v-model="params.orgId"/>
+                    <button @click="openOrgTree">부서</button>
                 </li>
                 <li>
                     <span>이름</span>                    
@@ -31,29 +32,39 @@
             <button type="button" class="btn btn-w-m btn-primary" v-on:click="searchWorkCharRprtList()"><span>조회</span></button>
         </div>
         <!-- 리스트 영역 -->
-        <div>
-            <DataTable :value="customers" :paginator="true" :rows="10"
-            paginatorTemplate="CurrentPageReport FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown"
-            :rowsPerPageOptions="[10,20,50]" responsiveLayout="scroll"
-            currentPageReportTemplate="Showing {first} to {last} of {totalRecords}">
-            <Column field="name" header="Name"></Column>
-            <Column field="country.name" header="Country"></Column>
-            <Column field="company" header="Company"></Column>
-            <Column field="representative.name" header="Representative"></Column>
-            <template #paginatorstart>
-                <Button type="button" icon="pi pi-refresh" class="p-button-text" />
-            </template>
-            <template #paginatorend>
-                <Button type="button" icon="pi pi-cloud" class="p-button-text" />
-            </template>
-        </DataTable>  
-        </div>
+        <DataTable 
+            ref="dt"
+            dataKey="id"
+            :value="rprtData.rprtList"
+            :lazy="true" 
+            :paginator="true"
+            :rows="params.rowCount"
+            :totalRecords="params.totalCount"
+            :loading="params.loading"
+            @page="onPage($event)"
+            @sort="onSort($event)"
+            responsiveLayout="scroll"
+            v-model:selection="rprtData.selectedCustomers" 
+            :selectAll="rprtData.selectAll"
+            @select-all-change="onSelectAllChange"
+            @row-select="onRowSelect"
+            @row-unselect="onRowUnselect">
+
+            <Column field="empNm" header="이름"></Column>
+            <Column field="srvyNm" header="설문명"></Column>
+            <Column field="mstkVal" header="점수1"></Column>
+            <Column field="obsrVal" header="점수2"></Column>
+        </DataTable>   
     </div>
+    <OrgTree ref="orgTreePopup" :is-open="visiblePopup" @close="hidePopup"></OrgTree>
 </template>
+
 <script>
 
 import baseMixins   from '@/views/mixins/baseMixins.vue'
 import moment       from  "moment"
+
+import OrgTree from '@/components/checkTree.vue'
 
 import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
@@ -62,7 +73,7 @@ import Column from 'primevue/column';
 export default {
     mixins : [baseMixins],
     components: {
-        DataTable, Column
+        DataTable, Column, OrgTree
     },
     data() {
         return {
@@ -80,6 +91,7 @@ export default {
               , empNm           : '' //사원_이름
               , empNo           : '' //사원_번호
             },
+            visiblePopup: false,
             codeList: {
                 srvyEnfcYyList : [] //설문_시행_년
             },
@@ -89,7 +101,6 @@ export default {
                 selectedCustomers: null,
                 selectAll: false
             }
-
         }
     },
     methods: {
@@ -145,6 +156,12 @@ export default {
             function(error){
                 console.log(error);
             });
+        },
+        openOrgTree: function() {
+            this.visiblePopup = true;
+        },
+        hidePopup: function() {
+            this.visiblePopup = false;
         },
         onPage(event) {
             console.log(event);

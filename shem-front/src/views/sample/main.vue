@@ -13,7 +13,6 @@
                 <li><router-link to="/sample/excel" class="navi_home">엑셀다운로드</router-link></li>
                 <li><router-link to="/sample/pdf" class="navi_home">PDF다운로드</router-link></li>
                 <li><router-link to="/sample/tree" class="navi_home">트리</router-link></li>
-                <li><router-link to="/pubMain" class="navi_home">퍼블메인</router-link></li>
             </ul>
         </div>
     </div>
