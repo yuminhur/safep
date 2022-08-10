@@ -7,6 +7,69 @@ export default [
             requiresAuth: false
         }
     },
+    // 설문관리
+    {
+        path: '/pub/srvyMng',
+        name: 'pub/srvyMng',
+        component: () => import('@/views/pub/srvyMng.vue'),
+        meta: {
+            requiresAuth: false
+        }
+    },
+    // 질문유형관리
+    {
+        path: '/pub/qustTypeMng',
+        name: 'pub/qustTypeMng',
+        component: () => import('@/views/pub/qustTypeMng.vue'),
+        meta: {
+            requiresAuth: false
+        }
+    },
+    // 보기유형관리
+    {
+        path: '/pub/examTypeMng',
+        name: 'pub/examTypeMng',
+        component: () => import('@/views/pub/examTypeMng.vue'),
+        meta: {
+            requiresAuth: false
+        }
+    },
+    // 질문관리
+    {
+        path: '/pub/qustMng',
+        name: 'pub/qustMng',
+        component: () => import('@/views/pub/qustMng.vue'),
+        meta: {
+            requiresAuth: false
+        }
+    },
+    // 설문대상관리
+    {
+        path: '/pub/srvyTrgtMng',
+        name: 'pub/srvyTrgtMng',
+        component: () => import('@/views/pub/srvyTrgtMng.vue'),
+        meta: {
+            requiresAuth: false
+        }
+    },
+    // 결과조회권한관리
+    {
+        path: '/pub/rsltSrchAtrtMng',
+        name: 'pub/rsltSrchAtrtMng',
+        component: () => import('@/views/pub/rsltSrchAtrtMng.vue'),
+        meta: {
+            requiresAuth: false
+        }
+    },
+    // 직무스트레스 참조치관리
+    {
+        path: '/pub/jobStrsEvlMng',
+        name: 'pub/jobStrsEvlMng',
+        component: () => import('@/views/pub/jobStrsEvlMng.vue'),
+        meta: {
+            requiresAuth: false
+        }
+    },
     // 설문시작
     {
         path: '/pub/srvyGuide',
