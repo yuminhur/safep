@@ -107,9 +107,6 @@ export default {
                 {name: '직무스레스 평가', code: 'NY'},
                 {name: '안전특성 평가', code: 'PRS'}
             ],
-            rsltData: {
-
-            },
             rsltDataList: []
         }
     },
@@ -131,8 +128,6 @@ export default {
 
                         if (!!response.data["rtnData"] && response.data["rtnData"]["result"].length > 0) {
                             
-                            $this.rsltData = response.data["rtnData"]["result"];
-
                             $.each(response.data["rtnData"]["result"], function (index, item) {
 
                                 $this.rsltDataList.push(item);
