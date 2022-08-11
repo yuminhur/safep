@@ -77,14 +77,14 @@ public class SrvyPrcsServiceImpl implements SrvyPrcsService
 		 for (Map<String, Object> info : ansrData) {
 			 saveCnt += dao.insert("srvy.srvyPrcs.insertAnsrHist", info);
 		 }
-		 log.debug("saveCnt_insertAnsrHist"+saveCnt);
+		// log.debug("saveCnt_insertAnsrHist"+saveCnt);
 		 if ( saveCnt != 0 ) {
 			 Map<String, Object> srvyInfo = (Map<String, Object>)params.get("srvyInfo");
 
 			 srvyInfo.put("trgtUserId", ansrData.get(0).get("userId"));
 			 saveCnt += dao.update("srvy.srvyPrcs.updateSrvyTrgt", srvyInfo);
 		 }
-		 log.debug("saveCnt_updateSrvyTrgt"+saveCnt);
+		// log.debug("saveCnt_updateSrvyTrgt"+saveCnt);
 		 if ( saveCnt == 0 ) {
 			 throw new BizException("ECOM999", new String[]{"설문 저장이 실패하였습니다."});
 		 }
