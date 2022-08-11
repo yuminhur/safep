@@ -6,12 +6,12 @@
             <ul class="search_list">
                 <li>
                     <span class="dot_text">소속</span><br>
-                    <InputText Disabled class="p-inputtext-sm" type="text" v-model="value1" placeholder="S1CCL" />
+                    <InputText Disabled class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="value1" placeholder="S1CCL" />
                     <a class="tree_btn" v-on:click="showYn= true">검색</a>
                 </li>
                 <li>
                     <span class="dot_text">성명</span><br>
-                    <InputText Disabled class="p-inputtext-sm" type="text" v-model="value1" placeholder="김동국" />
+                    <InputText Disabled class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="value1" placeholder="김동국" />
                 </li>
                 <li>
                     <span class="dot_text">시행연도</span><br>
