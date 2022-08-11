@@ -634,9 +634,6 @@ export default {
                 }
             });
 
-            str1.substr(0, str1.length-2);
-            str2.substr(0, str2.length-2);
-
             str = '주의력과의 관계는 ' 
                 + str1.substr(0, str1.length-2)
                 + ' >주의력이므로 불안전행동경향성이 있고, '
@@ -663,8 +660,6 @@ export default {
                     str1 += item.key + ', ';
                 }                
             });
-
-            str1.substr(0, str1.length-2);
 
             str = '최근 3년간 사고 경험의 정도는 '
                 + str1.substr(0, str1.length-2)
