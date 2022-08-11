@@ -5,10 +5,9 @@
             <ul >
                 <li>
                     <span>시행 년도</span>
-                    <select style="width:120px;" v-model="params.srvyEnfcYy" v-on:change="selectSrvyEnfcYy">
-                        <option value="PRE FIVE YEAR">최근 5년</option>
+                    <select style="width:120px;" v-model="params.srvyEnfcYy">
+                        <option value="">최근 5년</option>
                         <option v-for="(item, idx) in codeList.srvyEnfcYyList" v-bind:key="idx" :value="item.cdVal" v-text="item.cdNm"></option>
-                        <!-- <option v-for="(item, idx) in codeList.srvyEnfcYyList" v-bind:key="idx" value="item.cdVal" v-text="item.cdNm"></option> -->
                     </select>
                 </li>
                 <li>
@@ -49,24 +48,20 @@
             @row-select="onRowSelect"
             @row-unselect="onRowUnselect"
             :resizableColumns="true" 
-            sortField="dynamicSortField" :sortOrder="dynamicSortOrder"
             >
                 <Column v-for="col of colModels" :field="col.field" :header="col.header" :hidden="col.hidden" :bodyStyle="col.bodyStyle"  :key="col.field" ></Column>
             </DataTable>
         </div>  
     </div>
-    <OrgTree ref="orgTreePopup" @selectOrg="selectedOrgList"></OrgTree>
+    <!-- <OrgTree ref="orgTreePopup" @selectOrg="selectedOrgList"></OrgTree> -->
 </template>
-
 <script>
 
-import baseMixins   from '@/views/mixins/baseMixins.vue'
-import moment       from  "moment"
-
-import OrgTree from '@/components/orgTree.vue'
-
-import DataTable from 'primevue/datatable';
-import Column from 'primevue/column';
+import baseMixins from '@/views/mixins/baseMixins.vue'
+import moment     from  "moment"
+import OrgTree    from '@/components/orgTree.vue'
+import DataTable  from 'primevue/datatable';
+import Column     from 'primevue/column';
 
 
 export default {
@@ -75,8 +70,7 @@ export default {
         DataTable, Column, OrgTree
     },
     data() {
-        return {
-            
+        return {            
             params : {
                 paging          : 'Y'
               , rowCount        : 5
@@ -96,10 +90,9 @@ export default {
             },
             rprtData: {
                 rprtList : [],
-
-                selectedCustomers: null,
-                selectAll: false
             },
+            selectedCustomers: null,
+            selectAll: false,
             colModels :'',
         }
     },
@@ -108,8 +101,8 @@ export default {
         {
             let $this = this;
             $this.initData();
-            $this.searchWorkCharRprtList();
             $this.initGrid();
+            $this.searchWorkCharRprtList();
         },
         initGrid: function(){
             let $this = this;
@@ -149,8 +142,7 @@ export default {
                 {field: "safeKnlgVal"    , header: "안전 소양"	    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}      },
                 {field: "safeKnlgGrad"   , header: "안전 소양 등급" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "acdtExprDgrVal" , header: "사고 경험 정도" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "workCharEvalAnalBtn" , header: "보기" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}              
-                },
+                {field: ""               , header: "보기"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },  
             ])
         },  
         initData: function()
@@ -162,21 +154,6 @@ export default {
         {
             let $this = this;
             $this.getCurYrList(5,$this.codeList.srvyEnfcYyList);    
-        },
-        selectSrvyEnfcYy: function()
-        {
-            let $this = this;
-            if($this.params.srvyEnfcYy =='PRE FIVE YEAR')
-            {
-                var nowDate = new Date();
-                $this.params.srvyEnfcYyPerFr = moment(nowDate).add(-5, "years").format('YYYY-MM-DD');
-                $this.params.srvyEnfcYyPerTo = moment(nowDate).format('YYYY-MM-DD');
-                $this.params.srvyEnfcYy = '';
-            }else
-            {
-                $this.params.srvyEnfcYyPerFr = '' ; 
-                $this.params.srvyEnfcYyPerTo = '' ;
-            } 
         },
         searchWorkCharRprtList: function()
         {
@@ -200,9 +177,9 @@ export default {
                 console.log(error);
             });
         },
-        openOrgTree: function() {
-            this.$refs.orgTreePopup.openPopup();
-        },
+        // openOrgTree: function() {
+        //     this.$refs.orgTreePopup.openPopup();
+        // },
         selectedOrgList: function(data) {
             console.log(data);
         },
