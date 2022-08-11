@@ -6,6 +6,74 @@
             </a>
             <div class="tit_c">근로자 안전특성 평가 결과</div>
             <div class="chart_wrap work_chart center">
+                <!--관리자 결과표 화면-->
+                <!--인적사항-->
+                <!--
+                <table class="table_b">
+                    <colgroup>
+                        <col width="6%">
+                        <col width="11%">
+                        <col width="6%">
+                        <col width="31%">
+                        <col width="6%">
+                        <col width="8%">
+                        <col width="6%">
+                        <col width="8%">
+                        <col width="10%">
+                        <col width="8%">
+                    </colgroup>
+                    <tbody>
+                        <tr>
+                            <td class="table_tit">성명</td>
+                            <td>김민석</td>
+                            <td class="table_tit">소속</td>
+                            <td>동반협력실 안전환경기획팀</td>
+                            <td class="table_tit">직책</td>
+                            <td>과장</td>
+                            <td class="table_tit">나이</td>
+                            <td>00</td>
+                            <td class="table_tit">근속연수</td>
+                            <td>00년</td>
+                        </tr>
+                    </tbody>
+                </table>
+                -->
+                <table>
+                    <thead>
+                        
+                    </thead>
+                </table>
+                <table class="table_b">
+                    <thead>
+                        <tr>
+                            <th>최근 3년간 사고 경험의 정도</th>
+                            <th>점수</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>작업 중 아차사고를 자주 경험한다</td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td>작업 중 경미 상해를 경험했다.(부상으로 1일 미만 휴무치료)</td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td>작업 중 경상해를 경험했다.(부상 1일 이상~14 미만 휴무치료)</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td>작업 중 중상해를 경험했다.(2주 이상 휴무치료)</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td>자신으로 인하여 타인에게 상해를 경험하게 한 사실이 있다</td>
+                            <td>1</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <!--일반 사용자 결과표 화면-->
                 <!--안전행동/불안전행동-->
                 <div class="table_align">
                     <table class="table_b">
