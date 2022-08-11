@@ -72,32 +72,45 @@
                 </li>
             </ul>
         </div>
-        
+        <div>
+            <button @click="openAnal()"> 분석표 보기 </button>
+        </div>
         <div class="border_box">
             테이블..ddd
         </div>
-    </div>
-
+    </div>    
+    <WorkAnal
+        ref="workCharEvlAnal" 
+        :srvyNo="params.srvyNo"
+        :srvyRd="params.srvyRd"
+        :trgtUserId="params.trgtUserId"
+    >
+    </WorkAnal>
 </template>
 
 <script>
-import baseMixins from '@/views/mixins/baseMixins.vue';
-import { WebUtil } from '@/utils/webUtil.js';
+import baseMixins   from '@/views/mixins/baseMixins.vue';
+import { WebUtil }  from '@/utils/webUtil.js';
 
-import InputText from 'primevue/inputtext';
-import Dropdown from 'primevue/dropdown';
+import WorkAnal     from '@/views/ses/srvy/workCharEvlAnal.vue'
+import InputText    from 'primevue/inputtext';
+import Dropdown     from 'primevue/dropdown';
 
 export default {
     mixins: [baseMixins],
     components: {
         InputText: InputText,
-        Dropdown: Dropdown
+        Dropdown: Dropdown,
+        WorkAnal
     },
     data: function() {
 		return {
             params: {
+                srvyNo: 0,
+                srvyRd: 0,
+                trgtUserId: '',
                 paging: 'Y',
-                totalCoun: 0,
+                totalCount: 0,
                 rowCount: 5,
                 currentPage: 1,
                 currentIndex: 0
@@ -112,10 +125,18 @@ export default {
     },
     methods: {
         init: function() {
-
+            let $this = this;
+            
+            $this.initData();
         },
         initData: function() {
             let $this = this;
+            
+            // jcw test Data
+            $this.params.srvyNo = 1;
+            $this.params.srvyRd = 1;
+            $this.params.trgtUserId = 'jeonghwa.jeong';
+
         },
         searchWorkCharEvlRslt: function() {
             let $this = this;
@@ -164,6 +185,9 @@ export default {
                     }
                 })
             }
+        },
+        openAnal: function() {            
+            this.$refs.workCharEvlAnal.openPopup();
         }
     },
     computed: {
