@@ -1,31 +1,33 @@
 <template>
-    <div class="cont s">
+    <div class="w1920 cont center">
+        <div class="tit_a">근로자 안전특성 평가 결과 리포트</div>
+        <br><br>
         <!-- 검색조건 영역 -->
-        <div style="display: inline-block; width:100%; text-align: center;">
-            <ul >
+        <div class="border_box_n">
+            <ul class="search_list">
                 <li>
-                    <span>시행 년도</span>
+                    <span class="dot_text">시행 년도</span><br>
                     <select style="width:120px;" v-model="params.srvyEnfcYy">
                         <option value="">최근 5년</option>
                         <option v-for="(item, idx) in codeList.srvyEnfcYyList" v-bind:key="idx" :value="item.cdVal" v-text="item.cdNm"></option>
                     </select>
                 </li>
                 <li>
-                    <span>설문 명</span>
-                    <input type="text" v-model="params.srvyNm"/>
+                    <span class="dot_text">설문 명</span><br>
+                    <InputText class="p-inputtext-sm" type="text" v-model="params.srvyNm" placeholder="" />
                 </li>
                 <li>
-                    <span>부서 명</span>                    
-                    <input type="text" v-model="params.orgId"/>
+                    <span class="dot_text">부서 명</span><br>
+                    <InputText class="p-inputtext-sm" type="text" v-model="params.orgId" placeholder="" />
                     <button @click="openOrgTree">부서</button>
                 </li>
                 <li>
-                    <span>이름</span>                    
-                    <input type="text" v-model="params.empNm"/>
+                    <span class="dot_text">이름</span><br>          
+                    <InputText class="p-inputtext-sm" type="text" v-model="params.empNm" placeholder="" />       
                 </li>
                 <li>
-                    <span>사번</span>                    
-                    <input type="text" v-model="params.empNo"/>
+                    <span class="dot_text">사번</span><br>     
+                    <InputText class="p-inputtext-sm" type="text" v-model="params.empNo" placeholder="" />              
                 </li>
             </ul>
             <button type="button" class="btn btn-w-m btn-primary" v-on:click="searchWorkCharRprtList()"><span>조회</span></button>
@@ -57,8 +59,8 @@
 </template>
 <script>
 
+import InputText from 'primevue/inputtext'
 import baseMixins from '@/views/mixins/baseMixins.vue'
-import moment     from  "moment"
 import OrgTree    from '@/components/orgTree.vue'
 import DataTable  from 'primevue/datatable';
 import Column     from 'primevue/column';
@@ -67,7 +69,7 @@ import Column     from 'primevue/column';
 export default {
     mixins : [baseMixins],
     components: {
-        DataTable, Column, OrgTree
+        DataTable, Column, OrgTree, InputText
     },
     data() {
         return {            
@@ -130,17 +132,20 @@ export default {
                 {field: "habiVal"        , header: "습관"	        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}      },
                 {field: "attnVal"        , header: "주의력"         , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "safeKnowVal"    , header: "안전 지식"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "safeBhvrAvgVal" , header: "평균"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "safeBhvrAvgVal" , header: "평균 값"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "safeBhvrAvgGrad", header: "평균 등급"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "safeBhvrAvgValGrad", header: "평균"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "mstkVal"        , header: "실수"	        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}      },
                 {field: "ofnsVal"        , header: "위반"	        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}      },
                 {field: "mtalConfVal"    , header: "심적 갈등"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "hlthPrblVal"    , header: "건강 문제"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "iscrBhvrAvgVal" , header: "평균"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "iscrBhvrAvgVal" , header: "평균 값"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "iscrBhvrAvgGrad", header: "평균 등급"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "iscrBhvrAvgValGrad" , header: "평균"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "brkBhvrVal"     , header: "이탈 행동"	    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}      },
-                {field: "safeKnlgVal"    , header: "안전 소양"	    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}      },
+                {field: "safeKnlgVal"    , header: "안전 소양 값"	    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}      },
                 {field: "safeKnlgGrad"   , header: "안전 소양 등급" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "safeKnlgValGrad"    , header: "안전 소양"	    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}      },
                 {field: "acdtExprDgrVal" , header: "사고 경험 정도" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: ""               , header: "보기"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },  
             ])
@@ -219,15 +224,3 @@ export default {
     },
 };
 </script>
-<style scoped>
-ul{
-    padding: 2% 0% 0% 17%;
-}
-li{
-    float:left;
-    margin-right:2%;
-}
-li span {
-    margin-right:5px;
-}
-</style>

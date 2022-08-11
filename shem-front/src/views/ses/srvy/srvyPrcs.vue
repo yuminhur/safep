@@ -337,7 +337,7 @@ export default {
             {
                 $this.timerInfo.timer = setInterval(function()
                 {
-                    if($this.timerInfo.residueTime === 1)
+                    if($this.timerInfo.residueTime === 0)
                     {
                         $this.timerInfo.timeOut = true;
                     }
@@ -346,7 +346,6 @@ export default {
                     {
                         $this.timerInfo.elapseTime  = $this.timerInfo.elapseTime + 1;
                         $this.timerInfo.residueTime = $this.timerInfo.lmitTm - $this.timerInfo.elapseTime;
-                        console.log($this.timerInfo.residueTime);
                     }
                 },1000); 
             }
@@ -363,7 +362,9 @@ export default {
         'timerInfo.timeOut': function(){
             if(this.timerInfo.timeOut===true){
                 clearInterval(this.timerInfo.timer);
-                router.push({name:'srvy/srvyGuide'});
+                WebUtil.setStorageData('timeOutInfo',{'timeOutYn':'Y'});                
+                router.replace({name:'srvy/srvyGuide'});
+
             }
         }
     },  

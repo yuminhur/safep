@@ -100,6 +100,13 @@ export default {
         {
             let $this = this;
             $this.srvyInfo.srvyDivCd = $this.$route.params.srvyDivCds;
+            
+             if(WebUtil.isNotNull(WebUtil.getStorageData('timeOutInfo'))){
+                $(document).ready(function(){
+                    $this.alert('설문 제한 시간이 만료되었습니다');
+                });
+            }
+            WebUtil.removeStorageData('timeOutInfo');
 
             //정보_세팅 (사용자_id)
             let userInfo = SessionUtil.getUserInfo();
@@ -117,9 +124,6 @@ export default {
             {
                 $this.srvyInfo.srvyTitle = '직무 스트레스 평가';
             }
-            //공통코드안댐
-            //baseMixins.getCmonCdList('CONTACT_CD', $this.srvyInfo.cntcTeam);
-            //console.log($this.srvyInfo.cntcTeam);
         },
         //정보_세팅 (설문_번호) * ComUtil.validSrvyPrcs : 설문기간, 대상 검증하는 함수
         validSrvyPrcs: function()
@@ -147,8 +151,7 @@ export default {
                            $this.srvyInfo[key] = response.data.rtnData.srvyInfo[key] ;
                         }
                     });
-                }
-                
+                }            
             }, function(error) {
                 console.log(error);
             });
@@ -196,5 +199,6 @@ export default {
         let $this = this;
         $this.init();
     }
+
 };
 </script>
