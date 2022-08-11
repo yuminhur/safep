@@ -19,7 +19,7 @@
                                 <td><strong>평균</strong></td>
                                 <td>{{bhvrIdx.aa001Idx}}점</td>
                                 <td><strong>수준</strong></td>
-                                <td>{{afterData.safeBhvrStr}}</td>
+                                <td>{{afterData.aa001GrdStr}}</td>
                             </tr>
                         </tbody>
                     </table>
@@ -34,7 +34,7 @@
                                 <td><strong>평균</strong></td>
                                 <td>{{bhvrIdx.aa002Idx}}점</td>
                                 <td><strong>수준</strong></td>
-                                <td>{{afterData.iscrBhvrStr}}</td>
+                                <td>{{afterData.aa002GrdStr}}</td>
                             </tr>
                         </tbody>
                     </table>
@@ -721,8 +721,8 @@ export default {
         $this.init();
 
         // jcw 파라미터 입수 처리
-        // 팝업 처리
-        // 운영 권한자 분석표 전체 보이게 처리 (퍼블 작업 중.)
+        // jcw 팝업 처리
+        // jcw 운영 권한자 분석표 전체 보이게 처리 (퍼블 작업 중.)
     }  
 };
 </script>
