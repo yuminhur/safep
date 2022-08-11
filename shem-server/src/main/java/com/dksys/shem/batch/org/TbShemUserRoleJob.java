@@ -19,10 +19,10 @@ public class TbShemUserRoleJob
 	@Transactional
 	public void process(String stndDt) throws Exception
 	{
-		log.info("{} process{}", this.getClass().getName(), stndDt);
+		log.info("process start [{}]", this.getClass().getName(), stndDt);
 		
-		int insCnt = shemDao.insert("shem.main.saveTbShemUserRole");
+		shemDao.insert("shem.main.saveTbShemUserRole");
 		
-		log.info("data count reg: {}", insCnt);
+		log.info("prcess end");
 	}
 }

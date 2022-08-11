@@ -25,17 +25,19 @@ public class OrgPersonJob
 	@Transactional
 	public void process(String stndDt) throws Exception
 	{
-		log.info("{} process{}", this.getClass().getName(), stndDt);
+		log.info("process start [{}]", this.getClass().getName(), stndDt);
 		
 		List<Map<String, String>> result = insaDao.selectList("insa.searchOrgPerson");
 		
-		int delCnt = shemDao.delete("shem.main.deleteOrgPerson");
+		shemDao.delete("shem.main.deleteOrgPerson");
 		
 		int insCnt = 0;
 		for ( Map<String, String> data : result ) 
 		{
-			insCnt = insCnt + shemDao.insert("shem.main.insertOrgPerson", data);
+			shemDao.insert("shem.main.insertOrgPerson", data);
+			insCnt = insCnt + 1;
 		}
-		log.info("data count org/del/reg: {}/{}/{}", result.size(), delCnt, insCnt);
+		
+		log.info("prcess end search:{}, reg: {}", result.size(), insCnt);
 	}
 }

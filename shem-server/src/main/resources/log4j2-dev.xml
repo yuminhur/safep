@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Configuration status="debug" monitorInterval="5">
-
-	<!-- FILE -->
+	
     <Properties>
    	    <Property name="logFilePath">/WAS/JEUS/logs/DEV_SHEM_MAIN/APP</Property>
         <Property name="logFileName">shem-server</Property>
@@ -21,11 +20,21 @@
             </Policies>
             <DefaultRolloverStrategy max="5" fileIndex="min" /><!-- 롤링 파일 5개 까지 생성 -->
         </RollingFile>
+        
+        <RollingFile name="batch" fileName="${logFilePath}/batch.log" filePattern="${logFilePath}/batch.%d{yyyy-MM-dd}.log">
+            <PatternLayout pattern="${fileLayout}" />
+            <Policies>
+                <TimeBasedTriggeringPolicy modulate="true" interval="1" /><!-- 시간별 로그 파일 생성-->
+            </Policies>
+            <DefaultRolloverStrategy max="5" fileIndex="min" /><!-- 롤링 파일 5개 까지 생성 -->
+        </RollingFile>
     </Appenders>
+    
+    
     
     <Loggers>
         <!-- 스프링 프레임워크에서 찍는건 level을 info로 설정 -->
-        <logger name="org.springframework" level="info" additivity="false" >
+        <logger name="org.springframework" level="info" additivity="true" >
             <AppenderRef ref="console" />
             <AppenderRef ref="file" />
         </logger>
@@ -34,6 +43,10 @@
         <logger name="com.dksys.shem" level="debug" additivity="true" >
             <AppenderRef ref="console" level="debug" />
             <AppenderRef ref="file" level="debug" />
+        </logger>
+        
+        <logger name="com.dksys.shem.batch" level="debug" additivity="true" >
+            <AppenderRef ref="batch" level="debug" />
         </logger>
 
 		<Root level="debug"></Root>
