@@ -13,12 +13,33 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.dksys.shem.api.domain.RtnMsg;
 import com.dksys.shem.exception.BizException;
-import com.dksys.shem.web.rprt.service.WorkCharEvlRprtService;
+import com.dksys.shem.web.rprt.service.JobStrsEvlRprtService;
 
 @RestController
 @RequestMapping("/ses")
 public class JobStrsEvlRprtController {
 
 	private final Logger log = LogManager.getLogger(this.getClass());
+	
+	@Autowired
+	private JobStrsEvlRprtService jobStrsEvlRprtService;
+	
+	//직무스트레스평가 리포트 조회
+	@RequestMapping("/rprt/jobStrsEvlRprt/searchJobStrsRprtList.ss")
+	public RtnMsg<Map<String, Object>> searchJobStrsRprtList(@RequestBody Map<String, Object> params) throws BizException{
+		
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+        Map<String, Object> rtnMap = new HashMap<>();
+		
+        List<Map<String, Object>> jobStrsRprtList = jobStrsEvlRprtService.searchJobStrsRprtList(params);
+        if ( "Y".equals(params.get("paging")) ) {
+        	rtnMsg.setTotalCount(jobStrsEvlRprtService.searchJobStrsRprtTotalCount(params));
+        }
+		
+		rtnMap.put("jobStrsRprtList", jobStrsRprtList);
+        rtnMsg.setRtnData(rtnMap);
+                
+		return rtnMsg;
+	}
 	
 }

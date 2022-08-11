@@ -7,5 +7,6 @@ import com.dksys.shem.exception.BizException;
 
 public interface JobStrsEvlRprtService
 {
-	
+	List<Map<String, Object>> searchJobStrsRprtList(Map<String, Object> params) throws BizException;
+	int searchJobStrsRprtTotalCount(Map<String, Object> params) throws BizException;
 }

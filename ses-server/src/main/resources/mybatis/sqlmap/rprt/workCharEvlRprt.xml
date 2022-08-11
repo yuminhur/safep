@@ -39,8 +39,8 @@
             , SAFE_KNLG_VAL||'/'||SAFE_KNLG_GRAD         AS  SAFE_KNLG_VAL            --안전_소양_값	                        
             , SAFE_KNLG_GRAD                             AS  SAFE_KNLG_GRAD           --안전_소양_등급	                        
             , ACDT_EXPR_DGR_VAL                          AS  ACDT_EXPR_DGR_VAL        --사고_경험_정도_값	                    
-      FROM  TB_SES_WORK_CHAR_EVL_RSLT SWCER                                           --TB_SES_안전_특성_평가_결과          
-      WHERE 1=1
+      FROM    SHEM_HEALTH.TB_SES_WORK_CHAR_EVL_RSLT SWCER                                --TB_SES_안전_특성_평가_결과          
+      WHERE   1=1
       AND   SWCER.SRVY_ENFC_YY BETWEEN TO_CHAR(add_months(sysdate,-48),'yyyy') AND TO_CHAR(sysdate,'yyyy-mm-dd')
       <if test ="srvyEnfcYyPerFr !=null and srvyEnfcYyPerFr != ''">
       AND   SWCER.SRVY_ENFC_YY BETWEEN #{srvyEnfcYyPerFr} AND #{srvyEnfcYyPerTo}</if>

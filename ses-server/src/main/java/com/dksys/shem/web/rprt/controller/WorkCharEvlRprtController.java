@@ -24,6 +24,7 @@ public class WorkCharEvlRprtController {
 	@Autowired
 	private WorkCharEvlRprtService workCharEvlRprtService;
 	
+	//안전특성평가 리포트 조회
 	@RequestMapping("/rprt/workCharEvlRprt/searchWorkCharRprtList.ss")
 	public RtnMsg<Map<String, Object>> searchWorkCharRprtList(@RequestBody Map<String, Object> params) throws BizException{
 		
@@ -33,8 +34,7 @@ public class WorkCharEvlRprtController {
         List<Map<String, Object>> workCharRprtList = workCharEvlRprtService.searchWorkCharRprtList(params);
         if ( "Y".equals(params.get("paging")) ) {
         	rtnMsg.setTotalCount(workCharEvlRprtService.searchWorkCharRprtTotalCount(params));
-        }
-		
+        }		
 		rtnMap.put("workCharRprtList", workCharRprtList);
         rtnMsg.setRtnData(rtnMap);
                 
