@@ -1,15 +1,16 @@
 <template>
-
     <CustomModal ref="baseModal" :is-open="isOpen" @close="closePopup">
-        <Tree 
-            selectionMode="checkbox"
-            :value="orgList" 
-            v-model:selectionKeys="selectedKeys"
-            @nodeSelect="onNodeSelect"
-            @nodeUnselect="onNodeUnselect">
-        </Tree>
-
-        <button @click="selectOrg">선택</button>
+        <div class="tit_c">대상 등록</div>
+        <div class="tree_wrap">
+            <Tree 
+                selectionMode="checkbox"
+                :value="orgList" 
+                v-model:selectionKeys="selectedKeys"
+                @nodeSelect="onNodeSelect"
+                @nodeUnselect="onNodeUnselect">
+            </Tree>
+        </div>
+        <a class="btn_next_sm" @click="selectOrg">선택</a>
     </CustomModal>
     
 </template>
