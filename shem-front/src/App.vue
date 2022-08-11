@@ -60,7 +60,9 @@ export default {
             let $this = this;
             // console.log(this.$store.getters.userNm);
             // console.log(SessionUtil.getUserInfo().empNm);
-            $this.$store.commit(types.USER_NM, SessionUtil.getUserInfo().empNm);
+            if ( !!SessionUtil.getUserInfo() ) {
+                $this.$store.commit(types.USER_NM, SessionUtil.getUserInfo().empNm);
+            }
         },
         // viewer: function(opt) {
         //     return viewer.get(opt);
