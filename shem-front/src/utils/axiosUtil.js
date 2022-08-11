@@ -62,7 +62,9 @@ instance.interceptors.response.use(
             }
             else
             {
-                alert('서버와 통신중 오류가 발생되었습니다.\n다시 시도해 주시기 바랍니다.');
+                if ( originalConfig.url !== "/shem/logout.sm" ) {
+                    alert('서버와 통신중 오류가 발생되었습니다.\n다시 시도해 주시기 바랍니다.');
+                }
             }
         }
 

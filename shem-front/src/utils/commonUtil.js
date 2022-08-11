@@ -790,6 +790,11 @@ export const ComUtil = {
     
     logout : function() {
         let $this = this;
+        $this.clearSession();
+        router.replace({name: 'home'});
+        WebUtil.alert('로그아웃이 되었습니다.');
+        axios.post('/shem/logout.sm');
+        /*
         axios.post('/shem/logout.sm').then(function(response) {
                     
             if ( response.data.rtnCd == '00' ) {
@@ -804,6 +809,7 @@ export const ComUtil = {
                 WebUtil.alert(error.response.data.rtnMsg);
             }
         });
+        */
     },
 
     clearSession: function() {

@@ -29,33 +29,53 @@
                 paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink"
                 :responsiveLayout="scroll"
                 currentPageReportTemplate="Showing {first} to {last} of {totalRecords}">
-
-                <Column field="name" header="성명">
-                    <template #body>
+                <ColumnGroup type="header">
+                    <Row>
+                        <Column header="성별"      :rowspan="2" field="name"/>
+                        <Column header="소속"      :rowspan="2" field="blng"/>
+                        <Column header="안전행동"   :colspan="2" />
+                        <Column header="불안전행동" :colspan="2" />
+                        <Column header="안전소양"   :colspan="2" />
+                        <Column header="분석표보기" :rowspan="2" />
+                        <Column header="재평가"     :rowspan="2" />
+                    </Row>
+                    <Row>
+                        <Column header="평균" field="avg1"/>
+                        <Column header="수준" field="grd1"/>
+                        <Column header="평균" field="avg2"/>
+                        <Column header="수준" field="grd2"/>
+                        <Column header="평균" field="avg3"/>
+                        <Column header="수준" field="grd3"/>
+                    </Row>
+                </ColumnGroup>
+                <Column field="name">
+                    <template #body="rlst">
                             <div class="table_pf">
                                 <div><img :src="require('@/static/img/custom/profile.png')" /></div>
                                 <div>
-                                    <b>김민석 과장</b><br>
-                                    <span>Manager2</span>
+                                    <b>{{rlst.data.name}}{{rlst.data.titleNm}}</b><br>
+                                    <span>{{rlst.data.levelNm}}</span>
                                 </div>
                             </div>
                     </template>
                 </Column>
-                <Column field="company" header="소속"></Column>
-                <Column field="safe.score" header="안전행동"></Column>
-                <Column field="safe.grade" header="불안전행동"></Column>
-                <Column field="safe.score" header="안전소양"></Column>
-                <Column field="result" header="분석표 보기">
+                <Column field="blng" ></Column>
+                <Column field="avg1"></Column>
+                <Column field="grd1"></Column>
+                <Column field="avg2"></Column>
+                <Column field="grd2"></Column>
+                <Column field="avg3"></Column>
+                <Column field="grd3"></Column>
+                <Column>
                     <template #body>
                         <Button type="button" label="결과 보기" class="p-button-primary"></Button>
                     </template>
                 </Column>
-                <Column field="retest" header="재평가">
+                <Column>
                     <template #body>
                         <Button type="button" label="재평가" class="p-button-secondary"></Button>
                     </template>
                 </Column>
-                
             </DataTable>  
         </div>
     </div>
@@ -83,13 +103,15 @@ import InputText from 'primevue/inputtext'
 import Dropdown from 'primevue/dropdown'
 
 import DataTable from 'primevue/datatable'
+import Row from 'primevue/row'
+import ColumnGroup from 'primevue/columngroup'
 import Column from 'primevue/column'
 import Button from 'primevue/button'
 import Tree from 'primevue/tree'
 
 export default {
     components: {
-        InputText, Dropdown, DataTable, Column, Button, Tree
+        InputText, Dropdown, DataTable, Column, Button, Tree, ColumnGroup, Row
     },
     data() {
         return {
@@ -144,22 +166,16 @@ export default {
     mounted() {
         this.customers = [
             {
-                "id":1000,
-                "name":"김민석 과장",
-                "country":{
-                    "name":"Algeria",
-                    "code":"dz"
-                },
-                "company":"동반협력실 안전환경기획팀 ",
-                "result" : "결과보기",
-                "retest": "재평가",
-                "verified":true,
-                "activity":17,
-                "safe":{
-                    "score":"3.7",
-                    "grade":"B"
-                },
-                "balance":70663
+                name: '김민석',
+                titleNm: '과장',
+                levelNm: 'Manager2',
+                blng: '동반협력실 안전환경기획팀',
+                avg1: 4.2,
+                grd1: 'B',
+                avg2: 4.7,
+                grd2: 'A',
+                avg3: 4.0,
+                grd3: 'C',
             }
         ]
     },

@@ -206,7 +206,237 @@
                 </tbody>
             </table>
         </div>
-        <a class="btn_next_lg">인쇄하기</a>
+        <a class="btn_next_lg" @click="downloadPdf">인쇄하기</a>
+        <Vue3Html2pdf
+            :show-layout="options.showLayout"
+            :float-layout="options.floatLayout"
+            :enable-download="options.enableDownload"
+            :preview-modal="options.previewModal"
+            :paginate-elements-by-height="options.paginateElementsByHeight"
+            :pdf-quality="options.pdfQuality"
+            :manual-pagination="options.manualPagination"
+            margin=0
+            filename="안전특성분석표"
+            pdf-format="a4"
+            pdf-orientation="portrait"
+            pdf-content-width="800px"
+
+            @progress="onProgress($event)"
+            @hasStartedGeneration="hasStartedGeneration()"
+            @hasGenerated="hasGenerated($event)"
+            @beforeDownload="beforeDownload($event)"
+            @hasDownloaded="hasDownloaded($event)"
+            ref="html2Pdf"
+        >
+            <template v-slot:pdf-content>
+                <div class="tit_c">근로자 안전특성 평가 결과</div>
+                <div class="chart_wrap work_chart center">
+                    <!--안전행동/불안전행동-->
+                    <div class="table_align">
+                        <table class="table_b">
+                            <thead>
+                                <tr>
+                                    <th colspan="4">안전행동</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>평균</strong></td>
+                                    <td>{{bhvrIdx.aa001Idx}}점</td>
+                                    <td><strong>수준</strong></td>
+                                    <td>{{afterData.aa001GrdStr}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table class="table_b">
+                            <thead>
+                                <tr>
+                                    <th colspan="4" class="table_tit_r">불안전행동</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>평균</strong></td>
+                                    <td>{{bhvrIdx.aa002Idx}}점</td>
+                                    <td><strong>수준</strong></td>
+                                    <td>{{afterData.aa002GrdStr}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <!--차트-->
+                    <div class="chart_a">
+                        <BarLineChart
+                            :chartdata="barChart.data"
+                            :options="barChart.options"
+                            ref="refBarChart1">
+                        </BarLineChart>
+                    </div>
+                    <table class="table_b">
+                        <colgroup>
+                            <col width="13%">
+                            <col width="10.9%">
+                            <col width="10.9%">
+                            <col width="10.9%">
+                            <col width="10.9%">
+                            <col width="10.9%">
+                            <col width="10.9%">
+                            <col width="10.9%">
+                            <col >
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>준수</th>
+                                <th>습관</th>
+                                <th>주의력</th>
+                                <th>안전지식</th>
+                                <th>실수</th>
+                                <th>위반</th>
+                                <th>심적갈등</th>
+                                <th>건강문제</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="table_tit">평균</td>
+                                <td>{{bhvrIdx.aaa01Idx}}점</td>
+                                <td>{{bhvrIdx.aaa02Idx}}점</td>
+                                <td>{{bhvrIdx.aaa03Idx}}점</td>
+                                <td>{{bhvrIdx.aaa04Idx}}점</td>
+                                <td>{{bhvrIdx.aaa05Idx}}점</td>
+                                <td>{{bhvrIdx.aaa06Idx}}점</td>
+                                <td>{{bhvrIdx.aaa07Idx}}점</td>
+                                <td>{{bhvrIdx.aaa08Idx}}점</td>
+                            </tr>
+                            <tr>
+                                <td class="table_tit">수준</td>
+                                <td :class="[bhvrIdx.aaa01Grad == 'A' ? 'posi' : [ bhvrIdx.aaa01Grad == 'C' ? 'neg' : '']]">{{afterData.aaa01GrdStr}}</td>
+                                <td :class="[bhvrIdx.aaa02Grad == 'A' ? 'posi' : [ bhvrIdx.aaa02Grad == 'C' ? 'neg' : '']]">{{afterData.aaa02GrdStr}}</td>
+                                <td :class="[bhvrIdx.aaa03Grad == 'A' ? 'posi' : [ bhvrIdx.aaa03Grad == 'C' ? 'neg' : '']]">{{afterData.aaa03GrdStr}}</td>                            
+                                <td :class="[bhvrIdx.aaa04Grad == 'A' ? 'posi' : [ bhvrIdx.aaa04Grad == 'C' ? 'neg' : '']]">{{afterData.aaa04GrdStr}}</td>
+                                <td :class="[bhvrIdx.aaa05Grad == 'A' ? 'posi' : [ bhvrIdx.aaa05Grad == 'C' ? 'neg' : '']]">{{afterData.aaa05GrdStr}}</td>
+                                <td :class="[bhvrIdx.aaa06Grad == 'A' ? 'posi' : [ bhvrIdx.aaa06Grad == 'C' ? 'neg' : '']]">{{afterData.aaa06GrdStr}}</td>
+                                <td :class="[bhvrIdx.aaa07Grad == 'A' ? 'posi' : [ bhvrIdx.aaa07Grad == 'C' ? 'neg' : '']]">{{afterData.aaa07GrdStr}}</td>
+                                <td :class="[bhvrIdx.aaa08Grad == 'A' ? 'posi' : [ bhvrIdx.aaa08Grad == 'C' ? 'neg' : '']]">{{afterData.aaa08GrdStr}}</td>
+                            </tr>
+                            <tr>
+                                <td class="table_tit">이탈행동</td>
+                                <td>{{brkIdx.aaa01BrkVal}}개</td>
+                                <td>{{brkIdx.aaa02BrkVal}}개</td>
+                                <td>{{brkIdx.aaa03BrkVal}}개</td>
+                                <td>{{brkIdx.aaa04BrkVal}}개</td>
+                                <td>{{brkIdx.aaa05BrkVal}}개</td>
+                                <td>{{brkIdx.aaa06BrkVal}}개</td>
+                                <td>{{brkIdx.aaa07BrkVal}}개</td>
+                                <td>{{brkIdx.aaa08BrkVal}}개</td>
+                            </tr>
+                            <tr>
+                                <td class="table_tit">주의력과의<br>관계</td>
+                                <td :class="[bhvrIdx.aaa01Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa01AtnStr}}<br>경향성</td>
+                                <td :class="[bhvrIdx.aaa02Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa02AtnStr}}<br>경향성</td>
+                                <td>-</td>
+                                <td :class="[bhvrIdx.aaa04Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa04AtnStr}}<br>경향성</td>
+                                <td :class="[bhvrIdx.aaa05Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa05AtnStr}}<br>경향성</td>
+                                <td :class="[bhvrIdx.aaa06Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa06AtnStr}}<br>경향성</td>
+                                <td :class="[bhvrIdx.aaa07Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa07AtnStr}}<br>경향성</td>
+                                <td :class="[bhvrIdx.aaa08Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa08AtnStr}}<br>경향성</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <!--해설내용-->
+                    <table class="table_a">
+                        <thead class="table_tit">
+                            <tr>
+                                <th>해설내용</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="descript_wrap">
+                                    <div class="description">
+                                        <div class="dot_text">1.</div>
+                                        <div>
+                                            {{dscr.str1}}
+                                        </div>
+                                    </div>
+                                    <div class="dot_text description">
+                                        <div>2.</div>
+                                        <div>
+                                            {{dscr.str2}}
+                                        </div>
+                                    </div>
+                                    <div class="dot_text description">
+                                        <div>3.</div>
+                                        <div>
+                                            {{dscr.str3}}
+                                        </div>
+                                    </div>
+                                    <div class="dot_text description">
+                                        <div>4.</div>
+                                        <div>
+                                            {{dscr.str4}}
+                                        </div>
+                                    </div>
+                                    <div class="dot_text description">
+                                        <div>5.</div>
+                                        <div>
+                                            {{dscr.str5}}
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <!--최근 3년간 사고 경험의 정도-->
+                    <table class="table_a">
+                        <tbody>
+                            <tr>   
+                                <td rowspan="5" class="table_tit">최근 3년간<br>사고 경험의 정도</td>
+                                <template v-if="acdtDgr.indc1 == 1">
+                                    <td>{{acdtDgr.qustCntn1}}</td>
+                                </template>
+                                <template v-else>
+                                    <td>&nbsp;</td>
+                                </template>
+                            </tr>
+                                <tr>
+                                <template v-if="acdtDgr.indc2 == 1">
+                                    <td>{{acdtDgr.qustCntn2}}</td>
+                                </template>
+                                <template v-else>
+                                    <td>&nbsp;</td>
+                                </template>
+                            </tr>
+                                <tr>
+                                <template v-if="acdtDgr.indc3 == 1">
+                                    <td>{{acdtDgr.qustCntn3}}</td>
+                                </template>
+                                <template v-else>
+                                    <td>&nbsp;</td>
+                                </template>
+                            </tr>
+                                <tr>
+                                <template v-if="acdtDgr.indc4 == 1">
+                                    <td>{{acdtDgr.qustCntn4}}</td>
+                                </template>
+                                <template v-else>
+                                    <td>&nbsp;</td>
+                                </template>
+                            </tr>
+                                <tr>
+                                <template v-if="acdtDgr.indc5 == 1">
+                                    <td>{{acdtDgr.qustCntn5}}</td>
+                                </template>
+                                <template v-else>
+                                    <td>&nbsp;</td>
+                                </template>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </template>
+        </Vue3Html2pdf>
     </CustomModal>
 </template>
 
@@ -220,10 +450,12 @@ import CustomModal  from '@/components/dialog/customModal.vue'
 import RadioButton  from 'primevue/radiobutton';
 import BarLineChart from '@/components/chart/barLineChart.vue'
 
+import Vue3Html2pdf from 'vue3-html2pdf'
+
 export default {
     mixins: [baseMixins],
     components: {
-        CustomModal, RadioButton: RadioButton, BarLineChart
+        CustomModal, RadioButton: RadioButton, BarLineChart, Vue3Html2pdf
     },
     props: {
         srvyNo: '',
@@ -337,6 +569,19 @@ export default {
                 str3: '',
                 str4: '',
                 str5: ''
+            },
+            options: {
+                showLayout: false,
+                floatLayout: true,
+                enableDownload: true,
+                previewModal: false,
+                paginateElementsByHeight: 1400,
+                filename: '안전특성분석표1.pdf',
+                pdfQuality: 2,
+                manualPagination: false,
+                pdfFormat: "a4",
+                pdfOrientation: "portrait",
+                pdfContentWidth :"800px"
             }
         }
     },
@@ -424,6 +669,7 @@ export default {
                 },
             }
             $this.$refs.refBarChart.updateData($this.barChart.data);
+            $this.$refs.refBarChart1.updateData($this.barChart.data);
         },
         chkValid: function() {
             let $this = this;
@@ -715,12 +961,37 @@ export default {
         closePopup: function() {
             this.isOpen = false;
         },
-    },    
-    computed: {
-    
-    },
-    watch: {
-    
+        downloadPdf: function() {
+            this.$refs.html2Pdf.generatePdf();
+        },
+        onProgress: function($event) {
+            console.log('onProgress');
+            console.log($event);
+        },
+        hasStartedGeneration: function() {
+            console.log('hasStartedGeneration');
+        },
+        hasGenerated: function($event) {
+            console.log('hasGenerated');
+            console.log($event);
+        },
+        async beforeDownload ({ html2pdf, options, pdfContent }) {
+            // console.log(html2pdf);
+            // console.log(options);
+            // console.log(pdfContent);
+            await html2pdf().set(options).from(pdfContent).toPdf().get('pdf').then((pdf) => {
+                const totalPages = pdf.internal.getNumberOfPages()
+                for (let i = 1; i <= totalPages; i++) {
+                    pdf.setPage(i)
+                    pdf.setFontSize(10)
+                    pdf.setTextColor(150)
+                    pdf.text('Page ' + i + ' of ' + totalPages, (pdf.internal.pageSize.getWidth() * 0.88), (pdf.internal.pageSize.getHeight() - 0.3))
+                } 
+            }).save()
+        },
+        hasDownloaded: function($event) {
+            console.log($event);
+        }
     },
     mounted: function() {
         let $this = this;
