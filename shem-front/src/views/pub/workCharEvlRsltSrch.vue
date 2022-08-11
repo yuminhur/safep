@@ -36,7 +36,7 @@
                         <Column header="안전행동"   :colspan="2" />
                         <Column header="불안전행동" :colspan="2" />
                         <Column header="안전소양"   :colspan="2" />
-                        <Column header="분석표보기" :rowspan="2" />
+                        <Column header="분석표" :rowspan="2" />
                         <Column header="재평가"     :rowspan="2" />
                     </Row>
                     <Row>
@@ -68,7 +68,7 @@
                 <Column field="grd3"></Column>
                 <Column>
                     <template #body>
-                        <Button type="button" label="결과 보기" class="p-button-primary"></Button>
+                        <Button type="button" label="보기" class="p-button-primary"></Button>
                     </template>
                 </Column>
                 <Column>
@@ -83,7 +83,7 @@
     <div class="popup_wrap" v-show="showYn">
         <div class="popup_box_s center">
             <a class="popup_close" v-on:click="showYn= false"><i class="pi pi-times" style="font-size:24px;"></i></a>
-            <div class="tit_c">대상 등록</div>
+            <div class="tit_c">소속선택</div>
             <div class="tree_wrap">
                 <Tree 
                     :value="nodes" 

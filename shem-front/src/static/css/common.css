@@ -8,6 +8,7 @@ a {cursor:pointer;color:#383737;text-decoration:none;}
 ul, li {list-style:none;}
 ul {padding:0px;margin:0;}
 .w1200 {width:1200px;margin:auto;}
+.w1800 {width:1800px;margin:auto;}
 .w800 {width:800px;margin:auto;}
 .cont {padding:100px 0px 120px 0px;}
 .left {float:left;}
@@ -23,7 +24,7 @@ ul {padding:0px;margin:0;}
 .border_box {border:1px solid #e3e3e3;border-radius:10px;padding:45px 58px;background:#fff;}
 .border_box_n {border:1px solid #e3e3e3;border-radius:10px;padding:30px 40px;background:#fff;margin-bottom:12px;}
 .btn_next_lg {padding:12px 48px;background:#002452;border-radius:50px;color:#fff;font-weight:500;margin:35px 5px 0px 5px;display:inline-block;}
-.btn_next_m {padding:10px 40px;background:#002452;border-radius:50px;color:#fff;font-weight:500;margin:20px 5px 0px 5px;display:inline-block;}
+.btn_next_m {width:134px;height:42px;line-height:42px;background:#002452;border-radius:50px;color:#fff;font-weight:500;margin:auto;margin-top:30px;display:block;}
 .btn_next_sm {padding:9px 34px;background:#002452;border-radius:50px;color:#fff;font-weight:500;margin:35px 5px 0px 5px;display:inline-block;}
 .btn_next_sm:hover {filter: brightness(65%);transition:0.3s;}
 .btn_next_m:hover {filter: brightness(65%);transition:0.3s;}
