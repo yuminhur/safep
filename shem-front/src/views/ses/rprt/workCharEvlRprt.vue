@@ -149,6 +149,8 @@ export default {
                 {field: "safeKnlgVal"    , header: "안전 소양"	    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}      },
                 {field: "safeKnlgGrad"   , header: "안전 소양 등급" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "acdtExprDgrVal" , header: "사고 경험 정도" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "workCharEvalAnalBtn" , header: "보기" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}              
+                },
             ])
         },  
         initData: function()
