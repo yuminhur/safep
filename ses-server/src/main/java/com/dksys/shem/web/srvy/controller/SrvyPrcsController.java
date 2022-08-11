@@ -20,7 +20,7 @@ public class SrvyPrcsController {
 	@Autowired
 	private SrvyPrcsService srvyPrcsService;
 	
-	//조회_(설문_문제_리스트)	
+	//질문 조회
 	@RequestMapping("/srvy/srvyPrcs/searchQustList.ss")
 	public RtnMsg<Map<String, Object>> searchQustList(@RequestBody Map<String, Object> params)throws BizException{
 		
@@ -35,7 +35,7 @@ public class SrvyPrcsController {
         return rtnMsg;
 
 	}
-	//저장_(설문_결과)	
+	//답 저장
 	@RequestMapping("/srvy/srvyPrcs/saveEvlRslt.ss")
 	public RtnMsg saveEvlRslt(@RequestBody Map<String, Object> params)throws BizException{
 		
