@@ -63,20 +63,9 @@ export default [
             menuNo       : 'E300010'
         }
     },
-    // 근로자 특성 평가 리포트
-    {
-        path     : '/ses/srvy/workCharEvlAnal',
-        name     : 'srvy/workCharEvlAnal',
-        component: () => import('@/views/ses/srvy/workCharEvlAnal.vue'),
-        props    : true,
-        meta     : {
-            requiresAuth : true,
-            menuNo       : 'E200020'
-        }
-    },
     // 직무 스트레스 평가 리포트
     {
-        path     : '/ses/rprt/jobStrsEvlRprt/:srvyDivCds',
+        path     : '/ses/rprt/jobStrsEvlRprt',
         name     : 'rprt/jobStrsEvlRprt',
         component: () => import('@/views/ses/rprt/jobStrsEvlRprt.vue'),
         props    : true,
@@ -85,4 +74,89 @@ export default [
             menuNo       : 'E300020'
         }
     },
+
+    // 설문관리
+    {
+        path     : '/ses/stnd/srvyMng',
+        name     : 'stnd/srvyMng',
+        component: () => import('@/views/ses/stnd/srvyMng.vue'),
+        props    : true,
+        meta     : {
+            requiresAuth : true,
+            menuNo       : 'E100010'
+        }
+    },
+
+    // 질문유형관리
+    {
+        path     : '/ses/stnd/qustTypeMng',
+        name     : 'stnd/qustTypeMng',
+        component: () => import('@/views/ses/stnd/qustTypeMng.vue'),
+        props    : true,
+        meta     : {
+            requiresAuth : true,
+            menuNo       : 'E100020'
+        }
+    },
+
+    // 보기유형관리
+    {
+        path     : '/ses/stnd/examTypeMng',
+        name     : 'stnd/examTypeMng',
+        component: () => import('@/views/ses/stnd/examTypeMng.vue'),
+        props    : true,
+        meta     : {
+            requiresAuth : true,
+            menuNo       : 'E100030'
+        }
+    },
+
+    // 질문관리
+    {
+        path     : '/ses/stnd/qustMng',
+        name     : 'stnd/qustMng',
+        component: () => import('@/views/ses/stnd/qustMng.vue'),
+        props    : true,
+        meta     : {
+            requiresAuth : true,
+            menuNo       : 'E100040'
+        }
+    },
+
+    // 결과조회 권한관리
+    {
+        path     : '/ses/stnd/rsltSrchAtrtMng',
+        name     : 'stnd/rsltSrchAtrtMng',
+        component: () => import('@/views/ses/stnd/rsltSrchAtrtMng.vue'),
+        props    : true,
+        meta     : {
+            requiresAuth : true,
+            menuNo       : 'E100050'
+        }
+    },
+
+    // 설문대상관리
+    {
+        path     : '/ses/stnd/srvyTrgtMng',
+        name     : 'stnd/srvyTrgtMng',
+        component: () => import('@/views/ses/stnd/srvyTrgtMng.vue'),
+        props    : true,
+        meta     : {
+            requiresAuth : true,
+            menuNo       : 'E100060'
+        }
+    },
+
+    // 직무스트레스평가 참조치관리
+    {
+        path     : '/ses/stnd/jobStrsEvlMng',
+        name     : 'stnd/jobStrsEvlMng',
+        component: () => import('@/views/ses/stnd/jobStrsEvlMng.vue'),
+        props    : true,
+        meta     : {
+            requiresAuth : true,
+            menuNo       : 'E100070'
+        }
+    },
+
 ]

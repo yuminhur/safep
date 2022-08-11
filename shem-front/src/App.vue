@@ -37,6 +37,11 @@ import '@/static/css/component.css'
 import headerSlot from '@/slot/headerSlot.vue'
 import mainSlot from '@/slot/mainSlot.vue'
 import footerSlot from '@/slot/footerSlot.vue'
+
+import { SessionUtil } from '@/utils/sessionUtil.js'
+
+import * as types from '@/store/mutation-types'
+
 export default {
     components: {
         'header-slot' : headerSlot,
@@ -51,9 +56,12 @@ export default {
         }
     },
     methods: {
-        // init: function() {
-        //     this.setShowNavi(window.location.href);
-        // },
+        init: function() {
+            let $this = this;
+            // console.log(this.$store.getters.userNm);
+            // console.log(SessionUtil.getUserInfo().empNm);
+            $this.$store.commit(types.USER_NM, SessionUtil.getUserInfo().empNm);
+        },
         // viewer: function(opt) {
         //     return viewer.get(opt);
         // },
@@ -87,7 +95,7 @@ export default {
         
     },
     mounted() {
-        // this.init();
+        this.init();
         // this.loader(this.$router.currentRoute.path);
     }
 }

@@ -21,6 +21,7 @@
                         <div class="sub_menu">
                             <router-link to="/ses/srvy/srvyGuide/JOB_STRS">평가하기</router-link>
                             <router-link to="/ses/srvy/workCharEvlRsltSrch">결과보기</router-link>
+                            <router-link v-if="isOper" to="/ses/rprt/jobStrsEvlRprt">리포트</router-link>
                         </div>
                     </li>
                     <li @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
@@ -28,6 +29,19 @@
                         <div class="sub_menu">
                             <router-link to="/ses/srvy/srvyGuide/WORK_CHAR">평가하기</router-link>
                             <router-link to="/ses/srvy/workCharEvlRsltSrch">결과보기</router-link>
+                            <router-link v-if="isOper" to="/ses/rprt/workCharEvlRprt">리포트</router-link>
+                        </div>
+                    </li>
+                    <li v-if="isOper" @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
+                        <a href="#">기준관리</a>
+                        <div class="sub_menu">
+                            <router-link to="/ses/srvy/workCharEvlRsltSrch">설문관리</router-link>
+                            <router-link to="/ses/srvy/workCharEvlRsltSrch">질문유형관리</router-link>
+                            <router-link to="/ses/srvy/workCharEvlRsltSrch">보기유형관리</router-link>
+                            <router-link to="/ses/srvy/workCharEvlRsltSrch">질문관리</router-link>
+                            <router-link to="/ses/srvy/workCharEvlRsltSrch">설문대상관리</router-link>
+                            <router-link to="/ses/srvy/workCharEvlRsltSrch">결과조회권한관리</router-link>
+                            <router-link to="/ses/srvy/workCharEvlRsltSrch">참조치관리</router-link>
                         </div>
                     </li>
                 </ul>
@@ -39,6 +53,7 @@
 <script>
 
 import { ComUtil } from '@/utils/commonUtil.js'
+import { SessionUtil } from '@/utils/sessionUtil.js'
 import baseMixins from '@/views/mixins/baseMixins.vue'
 
 export default {
@@ -67,6 +82,14 @@ export default {
         getUserNm() {
             return this.$store.getters.userNm;
         },
+        isOper() {
+            console.log(SessionUtil.getUserInfo());
+            if ( SessionUtil.getUserInfo().roleCd === 'SYS' ||  SessionUtil.getUserInfo().roleCd === 'OPER' ) {
+                return true;
+            } else {
+                return false;
+            }
+        }
     },
     mounted: function() {
         let $this = this;
