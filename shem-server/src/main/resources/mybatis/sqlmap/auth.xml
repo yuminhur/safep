@@ -28,9 +28,8 @@
 	       ,''                                  AS PSTN_DT   -- 보직일자
 	       ,FLOOR((SYSDATE - A.ENTER_DT) / 365) AS WITH_TERM
 	       ,FLOOR((SYSDATE - A.BIRTH_DT) / 365) AS AGE
-	       ,CASE WHEN A.CHEIF_FLAG IS NULL THEN 'N'
-                 WHEN A.CHEIF_FLAG = 0     THEN 'Y'
-                 ELSE 'N'
+	       ,CASE WHEN A.SOCIAL_PER_ID = B.MANAGER_PER_ID THEN 'Y'
+	             ELSE 'N'
             END                                 AS CHEIF_YN  -- 팀장여부
            ,(SELECT ROLE_CD
              FROM   SHEM_MAIN.TB_SHEM_USER_ROLE
