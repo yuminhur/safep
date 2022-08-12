@@ -15,15 +15,10 @@
 		SELECT ROWNUM AS _SEQ, A.*
 		FROM   _TMP A
 	)
-	,_TMP_START AS
-	(
-		SELECT *
-		FROM   _TMP_SEQ
-		WHERE  _SEQ > #{currentIndex} * #{rowCount}
-	)
 	SELECT *
-	FROM   _TMP_START
-	WHERE  ROWNUM &lt;= #{rowCount}
+	FROM   _TMP_SEQ
+	WHERE  _SEQ > #{currentIndex} * #{rowCount}
+	AND    ROWNUM &lt;= #{rowCount}
 	</sql>
 	
 </mapper>
