@@ -48,7 +48,14 @@
             @row-unselect="onRowUnselect"
             :rowHover="true" 
             :resizableColumns="true" 
-            >  
+            >   
+                <!-- 엑셀 다운로드 -->
+                <template #header>
+                    <div style="text-align: right">
+                        <Button label="Exel download" v-on:click="downExcel"></Button>
+                    </div>
+                </template>
+                <!-- 헤더 -->
                 <ColumnGroup type="header">
                     <Row>
                         <Column header = "설문 정보"   :colspan = "2" />
@@ -56,18 +63,14 @@
                         <Column header = "불안전 행동" :colspan = "5" />
                         <Column header = "안전 행동"   :colspan = "5" />
                         <Column header = "기타"       :colspan = "5" />
-                        <!-- <Column header = "이탈행동"   :rowspan = "2" />
-                        <Column header = "안전소양"   :rowspan = "2" />
-                        <Column header = "사고경험"   :rowspan = "2" />
-                        <Column header = "안전행동"   :colspan = "2" /> -->
                     </Row>
                     <Row>
                         <Column v-for="col of colModels" :key="col.field" :header="col.header" :hidden="col.hidden"  :field="col.field" ></Column>
                         <Column header = "분석표"/>
                     </Row>
                 </ColumnGroup> 
+                <!-- 리스트 -->
                 <Column v-for="col of colModels" :key="col.field" :field="col.field"  :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
-               
                 <Column field="result" header="분석표 보기">
                     <template #body="{data}">
                         <Button type="button" label="보기" class="p-button-primary" v-on:click="openAnal(data)" ></Button>
@@ -77,7 +80,7 @@
         </div>  
     </div>
     <div>
-        <WorkAnal v-if="analCharshow"></WorkAnal>
+        <WorkCharEvlAnal ref="workAnal"></WorkCharEvlAnal>
     </div>
     <OrgTree ref="orgTreePopup" @selectOrg="selectedOrgList"></OrgTree>
 </template>
@@ -94,7 +97,7 @@ import OrgTree     from '@/components/orgTree.vue'
 import baseMixins  from '@/views/mixins/baseMixins.vue'
 import {WebUtil  } from '@/utils/webUtil.js'
 
-import WorkAnal   from '@/views/ses/srvy/workCharEvlAnal.vue'
+import WorkCharEvlAnal   from '@/views/ses/srvy/workCharEvlAnal.vue'
 
 export default {
     mixins : [baseMixins],
@@ -107,7 +110,7 @@ export default {
       , Row
       , Button
       , OrgTree
-      , WorkAnal
+      , WorkCharEvlAnal
     },
     data() {
         return {            
@@ -182,7 +185,7 @@ export default {
                 {field: "brkBhvrVal"         , header: "이탈 행동"	    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "safeKnlgValGrad"    , header: "안전 소양/등급" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "acdtExprDgrVal"     , header: "사고 경험 정도" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "srvyNo"             , header: "설문 번호"      , hidden: true   ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "srvyNo"             , header: "설문 번호"      , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "trgtUserId"         , header: "대상 자 ID"     , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "srvyRd"             , header: "설문 회차"      , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "iscrBhvrAvgVal"     , header: "평균 값"        , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
@@ -197,7 +200,8 @@ export default {
                 {field: "safeKnlgVal"        , header: "안전 소양 값"	, hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "safeKnlgGrad"       , header: "안전 소양 등급" , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
             ])
-        },  
+        },
+        //리포트 리스트 조회  
         searchWorkCharRprtList: function()
         {
             let $this = this;
@@ -217,23 +221,26 @@ export default {
                     $this.rprtData.rprtList=response.data.rtnData.workCharRprtList;
                     $this.params.totalCount = response.data.totalCount;
                 }
-            },
-            function(error){
-                console.log(error);
             });
         },
+        //분석표 팝업
         openAnal: function(data)
         {
             let $this = this;       
-
             WebUtil.setStorageData('openAnalInfo',
             {
                 srvyNo     : data.srvyNo
               , srvyRd     : data.srvyRd
               , trgtUserId : data.trgtUserId
             });
-            
             $this.$refs.workAnal.openPopup();
+        },
+        //엑셀다운로드
+        downExcel: function() 
+        {
+            let $this  = this;
+            let params = _.extend({}, $this.params);
+            this.doDownExcel('/ses/rprt/workCharEvlRprt/searchWorkCharRprtList/excel.ss', params, 'workCharEvlRprt.xls');
         },
         selectedOrgList: function(data) {
             console.log(data);

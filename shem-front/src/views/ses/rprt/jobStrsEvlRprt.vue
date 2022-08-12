@@ -16,6 +16,7 @@
                 <li>
                     <span class="dot_text">부서 명</span><br>
                     <InputText class="p-inputtext-sm" type="text" v-model="params.orgId" placeholder="" />
+                    <!-- <a class="tree_btn" v-on:click="showYn= true">검색</a> -->
                 </li>
                 <li>
                     <span class="dot_text">성명</span><br>         
@@ -46,8 +47,16 @@
             @row-select="onRowSelect"
             @row-unselect="onRowUnselect"
             :rowHover="true" 
-            :resizableColumns="true" 
+            :resizableColumns="true"
+            :rowsPerPageOptions="[10,25,50]"
             >  
+                <!-- 엑셀 다운로드 -->
+                <template #header>
+                    <div style="text-align: right">
+                        <Button label="Exel download" v-on:click="downExcel"></Button>
+                    </div>
+                </template>
+                <!-- 헤더 -->
                 <ColumnGroup type="header">
                     <Row>
                         <Column header = "설문 정보"   :colspan = "2" />
@@ -63,7 +72,8 @@
                         <Column header = "분석표"/>
                     </Row>
                 </ColumnGroup>  
-                <Column v-for="col of colModels" :field="col.field" :header="col.header" :hidden="col.hidden" :bodyStyle="col.bodyStyle"  :key="col.field" ></Column>
+                <!-- 리스트 -->
+                <Column v-for="col of colModels" :key="col.field" :field="col.field"  :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
                 <Column field="result" header="분석표 보기">
                     <template #body="{data}">
                         <Button type="button" label="보기" class="p-button-primary" v-on:click="openAnal(data)"></Button>
@@ -85,6 +95,7 @@ import Row         from 'primevue/row'
 import Button      from 'primevue/button'
 import OrgTree     from '@/components/orgTree.vue'
 import baseMixins  from '@/views/mixins/baseMixins.vue'
+import {WebUtil}   from '@/utils/webUtil.js'
 
 export default {
     mixins : [baseMixins],
@@ -131,7 +142,7 @@ export default {
             let $this = this;
             $this.initGrid();
             $this.initData();
-            $this.searchWorkCharRprtList();
+            $this.searchJobStrsRprtList();
         },
         initData: function()
         {
@@ -156,7 +167,7 @@ export default {
                 {field: "empNm"         , header: "성명"        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "empNo"         , header: "사번"        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "jobDivCd"      , header: "직무 구분"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "cnsvPer"       , header: "근속 기간"	 , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "cnsvPer"       , header: "근속 기간"	, hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "phclEvmtVal"   , header: "물리 환경"	, hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "jobRqstVal"    , header: "직무 요구"	, hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "jobUserperVal" , header: "직무 자율"	, hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
@@ -173,7 +184,8 @@ export default {
              
           ])
         },  
-        searchWorkCharRprtList: function()
+        //리포트 리스트 조회  
+        searchJobStrsRprtList: function()
         {
             let $this = this;
 
@@ -193,6 +205,25 @@ export default {
                     $this.params.totalCount = response.data.totalCount;
                 }
             });
+        },
+        //분석표 팝업
+        openAnal: function(data)
+        {
+            let $this = this;       
+            WebUtil.setStorageData('openAnalInfo',
+            {
+                srvyNo     : data.srvyNo
+              , srvyRd     : data.srvyRd
+              , trgtUserId : data.trgtUserId
+            });
+            $this.$refs.workAnal.openPopup();
+        },
+        //엑셀다운로드
+        downExcel: function() 
+        {
+            let $this  = this;
+            let params = _.extend({}, $this.params);
+            this.doDownExcel('/ses/rprt/jobStrsEvlRprt/searchJobStrsRprtList/excel.ss', params, 'jobStrsEvlRprt.xls');
         },
         // openOrgTree: function() {
         //     this.$refs.orgTreePopup.openPopup();
@@ -236,15 +267,3 @@ export default {
     },
 };
 </script>
-<style scoped>
-ul{
-    padding: 2% 0% 0% 17%;
-}
-li{
-    float:left;
-    margin-right:2%;
-}
-li span {
-    margin-right:5px;
-}
-</style>
