@@ -4,7 +4,9 @@
 <mapper namespace = "rprt.jobStrsEvlRprt">
 
    <!--직무스트레스평가리포트 조회-->
-   <sql id = "search">
+   <sql id = "search">   
+   WITH _TMP AS
+   (
       SELECT SJSER.SRVY_NO           AS SRVY_NO          --설문_번호	   
            , SJSER.TRGT_USER_ID      AS TRGT_USER_ID     --대상_자_ID	
            , SJSER.SRVY_RD           AS SRVY_RD          --설문_회차	   
@@ -46,21 +48,20 @@
       AND   SJSER.EMP_NM = #{empNm} </if>
       <if test ="empNo != null and empNo != '' ">
       AND   SJSER.EMP_NO = #{empNo} </if>
+   )
    </sql>
    
    <select id="searchJobStrsRprtList" resultType="mybatisMap">
-   WITH _TMP AS
-   (
    <include refid="search" />
-   )
-   <include refid="SYS.PAGE" />
-   
+   <if test='paging.equals("Y")' >
+   	  <include refid="SYS.PAGE" />	</if>
+   <if test='paging.equals("N")' >
+      SELECT *
+      FROM   _TMP   				</if>
    </select>
    
    <select id="searchJobStrsRprtTotalCount" resultType="int">
-   WITH _TMP AS (
    <include refid="search" />
-   )
    SELECT COUNT(1)
    FROM   _TMP
    </select>

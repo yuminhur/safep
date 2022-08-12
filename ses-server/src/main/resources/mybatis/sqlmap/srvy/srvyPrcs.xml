@@ -29,33 +29,33 @@
                                            SELECT DISTINCT A.QUST_TYPE_GRP_NO 
                                            FROM   TB_SES_QUST_BASE A 
                                            WHERE  A.SRVY_NO = #{srvyNo}
-                                        )
-         AND    SQTB.SRVY_DIV_CD      =  #{srvyDivCd}
-         AND    SQTB.DEL_YN           = 'N'
-         AND    SQTD.DEL_YN           = 'N'
-         START  WITH SQTD.UPPR_TYPE_CD IS NULL
-         CONNECT BY PRIOR  SQTD.QUST_TYPE_CD = SQTD.UPPR_TYPE_CD
+                                        )                                          --질문_유형_그룹_번호     
+         AND    SQTB.SRVY_DIV_CD      =  #{srvyDivCd}                              --설문_구분_코드        
+         AND    SQTB.DEL_YN           = 'N'                                        --삭제_여부(질문_기본)    
+         AND    SQTD.DEL_YN           = 'N'                                        --삭제_여부(질문_상세)    
+         START  WITH SQTD.UPPR_TYPE_CD IS NULL                                                       
+         CONNECT BY PRIOR SQTD.QUST_TYPE_CD = SQTD.UPPR_TYPE_CD
          ORDER SIBLINGS BY SQTD.UPPR_TYPE_CD           
                          , SQTD.PSTG_ORDR
       )
-      SELECT   QTT.UPPR_TYPE_CD_NM AS UPPR_TYPE_CD_NM                            --상위_유형_코드_명
-             , QTT.QUST_TYPE_CD    AS QUST_TYPE_CD                               --질문_유형_코드
-             , QTT.QUST_TYPE_NM    AS QUST_TYPE_NM                               --질문_유형_명
-             , QTT.SEQ			   AS SEQ                                        --순번
-      FROM     QUST_TYPE_TMP QTT
-               INNER JOIN TB_SES_QUST_BASE SQB
-                      ON  SQB.QUST_TYPE_GRP_NO = QTT.QUST_TYPE_GRP_NO           
-                      AND QTT.UPPR_TYPE_CD     = SQB.QUST_TYPE_CD_MID
-                      AND QTT.QUST_TYPE_CD     = SQB.QUST_TYPE_CD_SML
-      WHERE    1 = 1
-      AND      SQB.DEL_YN  = 'N'                                                 --삭제_여부
-      AND      SQB.PSTG_YN = 'Y'                                                 --게시_여부
-      AND      SQB.SRVY_NO = #{srvyNo}                                           --설문_번호
-      GROUP BY QTT.UPPR_TYPE_CD_NM                                               --상위_유형_코드_명     
-             , QTT.QUST_TYPE_CD                                                  --질문_유형_코드    
-             , QTT.QUST_TYPE_NM                                                  --질문_유형_명     
-             , QTT.SEQ                                                           --순번          
-      ORDER BY QTT.SEQ
+      SELECT   QTT.UPPR_TYPE_CD_NM AS UPPR_TYPE_CD_NM                              --상위_유형_코드_명
+             , QTT.QUST_TYPE_CD    AS QUST_TYPE_CD                                 --질문_유형_코드
+             , QTT.QUST_TYPE_NM    AS QUST_TYPE_NM                                 --질문_유형_명
+             , QTT.SEQ			   AS SEQ                                          --순번
+      FROM     QUST_TYPE_TMP QTT                                                  
+               INNER JOIN TB_SES_QUST_BASE SQB                                    
+                      ON  SQB.QUST_TYPE_GRP_NO = QTT.QUST_TYPE_GRP_NO             
+                      AND QTT.UPPR_TYPE_CD     = SQB.QUST_TYPE_CD_MID             
+                      AND QTT.QUST_TYPE_CD     = SQB.QUST_TYPE_CD_SML             
+      WHERE    1 = 1                                                              
+      AND      SQB.DEL_YN  = 'N'                                                   --삭제_여부
+      AND      SQB.PSTG_YN = 'Y'                                                   --게시_여부
+      AND      SQB.SRVY_NO = #{srvyNo}                                             --설문_번호
+      GROUP BY QTT.UPPR_TYPE_CD_NM                                                 --상위_유형_코드_명     
+             , QTT.QUST_TYPE_CD                                                    --질문_유형_코드    
+             , QTT.QUST_TYPE_NM                                                    --질문_유형_명     
+             , QTT.SEQ                                                             --순번          
+      ORDER BY QTT.SEQ                                                            
    </select>
 	
    <!--질문 조회-->
@@ -64,43 +64,44 @@
       QUST_TYPE_TMP
       AS
       (
-         SELECT  SQTB.QUST_TYPE_GRP_NO                           AS QUST_TYPE_GRP_NO   --질문_유형_그룹_번호                                
-                 , SQTD.UPPR_TYPE_CD                             AS UPPR_TYPE_CD       --상위_유형_코드       
-                 , (                                                                                    
-                      SELECT QUST_TYPE_NM                                                              
-                      FROM   TB_SES_QUST_TYPE_DETL                                                     
-                      WHERE  QUST_TYPE_CD = SQTD.UPPR_TYPE_CD                                          
-                   )                                             AS UPPR_TYPE_CD_NM    --상위_유형_코드_명     
-                 , SQTD.QUST_TYPE_CD                             AS QUST_TYPE_CD       --질문_유형_코드       
-                 , SQTD.QUST_TYPE_NM                             AS QUST_TYPE_NM       --질문_유형_명        
-                 , SQTD.PSTG_ORDR                                AS PSTG_ORDR          --게시_순서          
-                 , LEVEL AS LV                                   AS LV                 --레벨             
-                 , ROWNUM AS SEQ                                 AS SEQ                --레벨에 따른 순번      
-         FROM    TB_SES_QUST_TYPE_BASE SQTB                                            --TB_SES_질문_유형_기본
-                 INNER JOIN TB_SES_QUST_TYPE_DETL SQTD                                 --TB_SES_질문_유형_상세
-                         ON SQTD.QUST_TYPE_GRP_NO = SQTB.QUST_TYPE_GRP_NO              --질문_유형_그룹_번호    
+         SELECT SQTB.QUST_TYPE_GRP_NO                        AS QUST_TYPE_GRP_NO   --질문_유형_그룹_번호                                
+              , SQTD.UPPR_TYPE_CD                            AS UPPR_TYPE_CD       --상위_유형_코드       
+              , (                                                                                   
+                   SELECT QUST_TYPE_NM                                                             
+                   FROM   TB_SES_QUST_TYPE_DETL                                                    
+                   WHERE  QUST_TYPE_CD = SQTD.UPPR_TYPE_CD                                         
+                )                                            AS UPPR_TYPE_CD_NM    --상위_유형_코드_명     
+              , SQTD.QUST_TYPE_CD                            AS QUST_TYPE_CD       --질문_유형_코드       
+              , SQTD.QUST_TYPE_NM                            AS QUST_TYPE_NM       --질문_유형_명        
+              , SQTD.PSTG_ORDR                               AS PSTG_ORDR          --게시_순서          
+              , LEVEL                                        AS LV                 --레벨             
+              , ROWNUM                                       AS SEQ                --레벨에 따른 순번      
+         FROM   TB_SES_QUST_TYPE_BASE SQTB                                         --TB_SES_질문_유형_기본
+                INNER JOIN TB_SES_QUST_TYPE_DETL SQTD                              --TB_SES_질문_유형_상세
+                        ON SQTD.QUST_TYPE_GRP_NO = SQTB.QUST_TYPE_GRP_NO           --질문_유형_그룹_번호    
          WHERE  1 = 1                                                                  
          AND    SQTB.QUST_TYPE_GRP_NO = (                                              
                                            SELECT DISTINCT A.QUST_TYPE_GRP_NO          
                                            FROM   TB_SES_QUST_BASE A                   
-                                           WHERE  A.SRVY_NO=#{srvyNo}                  
-                                        )                                              --질문_유형_그룹_번호
-         AND    SQTB.SRVY_DIV_CD      =  #{srvyDivCd}                                  --설문_구분_코드
-         AND    SQTB.DEL_YN           = 'N'                                            --삭제_여부(질문_기본)
-         AND    SQTD.DEL_YN           = 'N'                                            --삭제_여부(질문_상세)
+                                           WHERE  A.SRVY_NO = #{srvyNo}                  
+                                        )                                          --질문_유형_그룹_번호
+         AND    SQTB.SRVY_DIV_CD      =  #{srvyDivCd}                              --설문_구분_코드
+         AND    SQTB.DEL_YN           = 'N'                                        --삭제_여부(질문_기본)
+         AND    SQTD.DEL_YN           = 'N'                                        --삭제_여부(질문_상세)
          START  WITH SQTD.UPPR_TYPE_CD IS NULL                                         
          CONNECT BY PRIOR SQTD.QUST_TYPE_CD = SQTD.UPPR_TYPE_CD                        
-         ORDER SIBLINGS BY SQTD.UPPR_TYPE_CD, SQTD.PSTG_ORDR                           
+         ORDER SIBLINGS BY SQTD.UPPR_TYPE_CD
+                         , SQTD.PSTG_ORDR                           
       )                                                                                
-      SELECT   SQB.QUST_NO         AS QUST_NO                                          --질문_번호
-             , QTT.UPPR_TYPE_CD_NM AS UPPR_TYPE_CD_NM                                  --상위_유형_코드_명
-             , QTT.QUST_TYPE_CD    AS QUST_TYPE_CD                                     --질문_유형_코드
-             , QTT.QUST_TYPE_NM    AS QUST_TYPE_NM                                     --질문_유형_명
-      	     , SQB.QUST_CNTN       AS QUST_CNTN                                        --질문_내용
-             , SQB.QUST_ORDR       AS QUST_ORDR                                        --질문_순서
-             , SQB.EXAM_TYPE_NO    AS EXAM_TYPE_NO                                     --보기_유형_번호
-      FROM     QUST_TYPE_TMP QTT                                                       
-               INNER JOIN TB_SES_QUST_BASE SQB                                         --TB_SES_질문_기본
+      SELECT   SQB.QUST_NO         AS QUST_NO                                      --질문_번호
+             , QTT.UPPR_TYPE_CD_NM AS UPPR_TYPE_CD_NM                              --상위_유형_코드_명
+             , QTT.QUST_TYPE_CD    AS QUST_TYPE_CD                                 --질문_유형_코드
+             , QTT.QUST_TYPE_NM    AS QUST_TYPE_NM                                 --질문_유형_명
+      	     , SQB.QUST_CNTN       AS QUST_CNTN                                    --질문_내용
+             , SQB.QUST_ORDR       AS QUST_ORDR                                    --질문_순서
+             , SQB.EXAM_TYPE_NO    AS EXAM_TYPE_NO                                 --보기_유형_번호
+      FROM     QUST_TYPE_TMP QTT                                                   
+               INNER JOIN TB_SES_QUST_BASE SQB                                     --TB_SES_질문_기본
                       ON  SQB.QUST_TYPE_GRP_NO = QTT.QUST_TYPE_GRP_NO           
                       AND QTT.UPPR_TYPE_CD     = SQB.QUST_TYPE_CD_MID
                       AND QTT.QUST_TYPE_CD     = SQB.QUST_TYPE_CD_SML

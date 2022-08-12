@@ -5,6 +5,8 @@
 
    <!--안전특성평가리포트 조회-->
    <sql id = "search">
+   WITH _TMP AS
+   (
       SELECT  SRVY_NO                                    AS  SRVY_NO                  --설문_번호	
             , TRGT_USER_ID                               AS  TRGT_USER_ID             --대상_자_I
             , SRVY_RD                                    AS  SRVY_RD                  --설문_회차
@@ -27,19 +29,22 @@
             , HABI_VAL                                   AS  HABI_VAL                 --습관_값	
             , ATTN_VAL                                   AS  ATTN_VAL                 --주의력_값
             , SAFE_KNOW_VAL                              AS  SAFE_KNOW_VAL            --안전_지식_값
-            , SAFE_BHVR_AVG_VAL||'/'||SAFE_BHVR_AVG_GRAD AS  SAFE_BHVR_AVG_VAL_GRAD   --안전_행동_평균_균_값	
-            , SAFE_BHVR_AVG_GRAD                         AS  SAFE_BHVR_AVG_GRAD       --안전_행동_평균_등급                       
+            , SAFE_BHVR_AVG_VAL                          AS  SAFE_BHVR_AVG_VAL        --안전_행동_평균_값	
+            , SAFE_BHVR_AVG_GRAD                         AS  SAFE_BHVR_AVG_GRAD       --안전_행동_평균_등급          
+            , SAFE_BHVR_AVG_VAL||'/'||SAFE_BHVR_AVG_GRAD AS  SAFE_BHVR_AVG_VAL_GRAD   --안전_행동_평균_값/등급	             
             , MSTK_VAL                                   AS  MSTK_VAL                 --실수_값	                            
             , OFNS_VAL                                   AS  OFNS_VAL                 --위반_값	                            
             , MTAL_CONF_VAL                              AS  MTAL_CONF_VAL            --심적_갈등_값                           
             , HLTH_PRBL_VAL                              AS  HLTH_PRBL_VAL            --건강_문제_값                           
-            , ISCR_BHVR_AVG_VAL||'/'||ISCR_BHVR_AVG_GRAD AS  ISCR_BHVR_AVG_VAL        --불안전_행동_평균_값                       
-            , ISCR_BHVR_AVG_GRAD                         AS  ISCR_BHVR_AVG_GRAD       --불안전_행동_평균_등급	                    
+            , ISCR_BHVR_AVG_VAL                          AS  ISCR_BHVR_AVG_VAL        --불안전_행동_평균_값                       
+            , ISCR_BHVR_AVG_GRAD                         AS  ISCR_BHVR_AVG_GRAD       --불안전_행동_평균_등급                  
+            , ISCR_BHVR_AVG_VAL||'/'||ISCR_BHVR_AVG_GRAD AS  ISCR_BHVR_AVG_VAL_GRAD   --불안전_행동_평균_값/등급	                    
             , BRK_BHVR_VAL                               AS  BRK_BHVR_VAL             --이탈_행동_값	                        
-            , SAFE_KNLG_VAL||'/'||SAFE_KNLG_GRAD         AS  SAFE_KNLG_VAL            --안전_소양_값	                        
-            , SAFE_KNLG_GRAD                             AS  SAFE_KNLG_GRAD           --안전_소양_등급	                        
+            , SAFE_KNLG_VAL                              AS  SAFE_KNLG_VAL            --안전_소양_값	                        
+            , SAFE_KNLG_GRAD                             AS  SAFE_KNLG_GRAD           --안전_소양_등급                        
+            , SAFE_KNLG_VAL||'/'||SAFE_KNLG_GRAD         AS  SAFE_KNLG_VAL_GRAD       --안전_소양_값/등급	 	                        
             , ACDT_EXPR_DGR_VAL                          AS  ACDT_EXPR_DGR_VAL        --사고_경험_정도_값	                    
-      FROM    SHEM_HEALTH.TB_SES_WORK_CHAR_EVL_RSLT SWCER                                --TB_SES_안전_특성_평가_결과          
+      FROM    SHEM_HEALTH.TB_SES_WORK_CHAR_EVL_RSLT SWCER                             --TB_SES_안전_특성_평가_결과          
       WHERE   1=1
       AND   SWCER.SRVY_ENFC_YY BETWEEN TO_CHAR(add_months(sysdate,-48),'yyyy') AND TO_CHAR(sysdate,'yyyy-mm-dd')
       <if test ="srvyEnfcYyPerFr !=null and srvyEnfcYyPerFr != ''">
@@ -54,21 +59,20 @@
       AND   SWCER.EMP_NM = #{empNm} </if>
       <if test ="empNo != null and empNo != '' ">
       AND   SWCER.EMP_NO = #{empNo} </if>
-   </sql>
-   
-   <select id="searchWorkCharRprtList" resultType="mybatisMap">
-   WITH _TMP AS
-   (
-   <include refid="search" />
    )
-   <include refid="SYS.PAGE" />
-   
+   </sql>
+
+   <select id="searchWorkCharRprtList" resultType="mybatisMap">
+   <include refid="search" />
+   <if test='paging.equals("Y")' >
+   	  <include refid="SYS.PAGE" />	</if>
+   <if test='paging.equals("N")' >
+      SELECT *
+      FROM   _TMP   				</if>
    </select>
    
    <select id="searchWorkCharRprtTotalCount" resultType="int">
-   WITH _TMP AS (
    <include refid="search" />
-   )
    SELECT COUNT(1)
    FROM   _TMP
    </select>

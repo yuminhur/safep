@@ -25,6 +25,10 @@ public class SrvyGuideController {
 		
 		Map<String,Object> srvyInfo = srvyGuideService.searchSrvyInfo(params);
 		
+		if(srvyInfo.size()==0) {
+			throw new BizException("ECOM028");
+		}
+		
  	    RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
         Map<String, Object> rtnMap = new HashMap<>();
 
