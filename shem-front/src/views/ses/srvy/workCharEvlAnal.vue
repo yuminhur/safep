@@ -137,7 +137,7 @@
             <table class="table_b">
                 <tbody>
                     <tr class="table_tit">
-                        <td rowspan="2">안전소양</td>
+                        <th rowspan="2">안전소양</th>
                         <td>항목</td>
                         <td>9</td>
                         <td>14</td>
@@ -557,7 +557,7 @@
                     <table class="table_b">
                         <tbody>
                             <tr class="table_tit">
-                                <td rowspan="2">안전소양</td>
+                                <th rowspan="2">안전소양</th>
                                 <td>항목</td>
                                 <td>9</td>
                                 <td>14</td>
@@ -612,7 +612,7 @@
                     </div>
                     <!--일반 사용자 결과표 화면-->
                     <!--안전행동/불안전행동-->
-                    <div style="page-break-after: always">
+                    <div>
                         <div class="table_align">
                             <table class="table_b">
                                 <thead>
@@ -956,7 +956,7 @@ export default {
                 showLayout: false,
                 floatLayout: true,
                 enableDownload: true,
-                previewModal: false,
+                previewModal: true,
                 paginateElementsByHeight: 1200,
                 filename: '안전특성분석표1.pdf',
                 pdfQuality: 2,
