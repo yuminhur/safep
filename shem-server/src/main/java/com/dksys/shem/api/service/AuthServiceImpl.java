@@ -18,6 +18,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import com.dksys.shem.api.domain.AccountVO;
+import com.dksys.shem.api.domain.HrVO;
 import com.dksys.shem.api.domain.SessionVO;
 import com.dksys.shem.auth.CustomAuthenticationProvider;
 import com.dksys.shem.auth.JwtTokenProvider;
@@ -38,6 +39,9 @@ public class AuthServiceImpl implements AuthService
     @Autowired
     private CustomAuthenticationProvider authenticationProvider;
 	
+    @Autowired
+    private RFCService rfcService; 
+    
 	@Resource(name="sqlSessionTemplate")
 	private SqlSessionTemplate dao;
 	
@@ -74,15 +78,33 @@ public class AuthServiceImpl implements AuthService
         }
         else
         {
+        	if ( "DKS".equals(userInfo.getComOrgId()) )
+        	{
+        		HrVO hrVO = rfcService.getHrInfo(userInfo.getEmpNo());
+            	
+            	if ( "S".equals(hrVO.getEmpSrchYn()) ) {
+            		this.updateUserInfo(hrVO);
+            		
+            		userInfo = this.searchUserInfo(params);
+            		
+            		userInfo = this.searchUserInfo(params);
+                	userInfo.setSexCd   (hrVO.getSexCd());
+                	userInfo.setSexNm   (hrVO.getSexNm());
+                	userInfo.setJobDivCd(hrVO.getJobDivCd());
+                	userInfo.setJobDivNm(hrVO.getJobDivNm());
+            	} else {
+            		log.warn("ERP 사원조회 실패");
+            	}
+        	}
 
         	try {
-//	            List<GrantedAuthority> grantedAuths = new ArrayList<>();
-//	            grantedAuths.add(new SimpleGrantedAuthority("ROLE_USER"));
-//	
-	            String[] roles = new String[] {"ROLE_USER"};
-//	
-//	            UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(userInfo.getUserId(), userInfo.getUserId(), grantedAuths);
-//	            SecurityContextHolder.getContext().setAuthentication(this.authenticationProvider.authenticate(authToken));
+	            List<GrantedAuthority> grantedAuths = new ArrayList<>();
+	            
+	            grantedAuths.add(new SimpleGrantedAuthority(userInfo.getRoleCd()));
+	            String[] roles = new String[] {userInfo.getRoleCd()};
+	
+	            UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(userInfo.getUserId(), userInfo.getUserId(), grantedAuths);
+	            SecurityContextHolder.getContext().setAuthentication(this.authenticationProvider.authenticate(authToken));
 	
 	            // token 발행
 	            String token = jwtTokenProvider.issueToken(userInfo.getUserId(), userInfo.getUserId(), roles);
@@ -121,5 +143,10 @@ public class AuthServiceImpl implements AuthService
 	private AccountVO searchUserInfo(AccountVO params)
 	{
 		return dao.selectOne("auth.searchUserInfo", params);
+	}
+	
+	private void updateUserInfo(HrVO hrVO)
+	{
+		dao.update("auth.updateUserInfo", hrVO);
 	}
 }

@@ -19,3 +19,13 @@ spring:
 
 logging:
   config: classpath:log4j2-local.xml
+
+sap:
+  dks:
+    host: 172.31.2.166
+    sysnr: 00
+    lang: KO
+    client: 100
+    user: NRPGWUSR
+    passwd: 123456
+  

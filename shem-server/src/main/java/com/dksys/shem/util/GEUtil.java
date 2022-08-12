@@ -93,7 +93,7 @@ public class GEUtil {
 
 			for ( SimpleGrantedAuthority role : roleList ) {
 
-				if ( role.getAuthority().equals(roleCd) || "ADMIN".equals(role.getAuthority()) ) {
+				if ( role.getAuthority().equals(roleCd) || "SYS".equals(role.getAuthority()) ) {
 					return true;
 				}
 			}
@@ -115,7 +115,29 @@ public class GEUtil {
 
 			for ( SimpleGrantedAuthority role : roleList ) {
 
-				if ( "ADMIN".equals(role.getAuthority()) ) {
+				if ( "SYS".equals(role.getAuthority()) ) {
+					return true;
+				}
+			}
+		}
+		
+		return false;
+	}
+	
+	/**
+	 * 세션에서 로그인된 역할의 운영자 여부를 리턴
+	 * */
+	public static boolean isOper() {
+		
+		SessionVO vo = getSessionVO();
+		
+		if (null != vo) {
+			
+			List<SimpleGrantedAuthority> roleList = vo.getRoleList();
+
+			for ( SimpleGrantedAuthority role : roleList ) {
+
+				if ( "OPER".equals(role.getAuthority()) || "SYS".equals(role.getAuthority()) ) {
 					return true;
 				}
 			}

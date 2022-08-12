@@ -127,6 +127,36 @@
 			<version>28.2-jre</version>
 		</dependency>
 		
+		<!-- RFC 적용 -->
+		<dependency>
+			<groupId>com.sap.conn.jco.sapjco3.jar</groupId>
+			<artifactId>sapjco3</artifactId>
+			<version>3.0.14</version>
+			<scope>system</scope>
+			<systemPath>${project.lib.path}/sapjco3.jar</systemPath>
+		</dependency>
+		
+		<!-- RFC 적용 -->
+		<dependency>
+		    <groupId>me.saro</groupId>
+		    <artifactId>sap-jco-manager</artifactId>
+		    <version>3.0.14.6</version>
+		</dependency>
+		
+		<!-- RFC 적용 -->
+		<dependency>
+		    <groupId>me.saro</groupId>
+		    <artifactId>kit</artifactId>
+		    <version>0.0.7</version>
+		</dependency>
+		
+		<!-- RFC 적용 -->
+		<dependency>
+		    <groupId>me.saro</groupId>
+		    <artifactId>commons</artifactId>
+		    <version>4.0.4</version>
+		</dependency>
+		
 		<!-- Excel -->
 		<dependency>
 			<groupId>org.apache.poi</groupId>

@@ -26,8 +26,11 @@ public class AccountVO
 	private String pstnDt;		// 보직일
 	private String withTerm;	// 근속기간
 	private String age;			// 나이
-	private String sex;         // 성별
-	private String juminNo;		// 주민번호
+	private String sexCd;       // 성별
+	private String sexNm;       // 성별
+//	private String juminNo;		// 주민번호
 	private String cheifYn;     // 팀장여부
+	private String jobDivCd;	// 업무구분코드
+	private String jobDivNm;	// 업무구분명
 	private String roleCd;      // 역할코드
 }
