@@ -83,7 +83,7 @@ export default {
             return this.$store.getters.userNm;
         },
         isOper() {
-            if ( !!SessionUtil.getUserInfo() && (SessionUtil.getUserInfo().roleCd === 'SYS' ||  SessionUtil.getUserInfo().roleCd === 'OPER') ) {
+            if ( this.$store.getters.roleCd === 'SYS' || this.$store.getters.roleCd === 'OPER' ) {
                 return true;
             } else {
                 return false;

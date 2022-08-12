@@ -790,30 +790,21 @@ export const ComUtil = {
     
     logout : function() {
         let $this = this;
-        $this.clearSession();
-        router.replace({name: 'home'});
-        WebUtil.alert('로그아웃이 되었습니다.');
-        axios.post('/shem/logout.sm');
-        /*
         axios.post('/shem/logout.sm').then(function(response) {
-                    
-            if ( response.data.rtnCd == '00' ) {
-                $this.clearSession();
-                router.replace({name: 'home'});
-                WebUtil.alert('로그아웃이 되었습니다.');
-            } else {
-                WebUtil.alert(response.data.rtnMsg);
-            }
+            $this.clearSession();
+            router.replace({name: 'home'});
+            WebUtil.alert('로그아웃이 되었습니다.');
         }, function(error) {
-            if ( !!error.response.data.rtnMsg ) {
-                WebUtil.alert(error.response.data.rtnMsg);
-            }
+            $this.clearSession();
+            router.replace({name: 'home'});
+            WebUtil.alert('로그아웃이 되었습니다.');
+    
         });
-        */
     },
 
     clearSession: function() {
         store.commit(types.USER_NM, '');
+        store.commit(types.ROLE_CD, '');
         SessionUtil.clearToken();
         SessionUtil.clearUserInfo();
         SessionUtil.clearMenuAuthList();

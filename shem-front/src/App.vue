@@ -62,6 +62,7 @@ export default {
             // console.log(SessionUtil.getUserInfo().empNm);
             if ( !!SessionUtil.getUserInfo() ) {
                 $this.$store.commit(types.USER_NM, SessionUtil.getUserInfo().empNm);
+                $this.$store.commit(types.ROLE_CD, SessionUtil.getUserInfo().roleCd);
             }
         },
         // viewer: function(opt) {
