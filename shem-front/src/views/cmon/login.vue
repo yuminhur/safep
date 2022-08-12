@@ -1,46 +1,11 @@
 <template>
-    <div class="subPageContainer paddingTop35">
-        <div class="list paddingBottom0">
-            <ul>
-                <div class="headType4">
-                    <h1>사용자 로그인</h1>
-                </div>
-            </ul>
-        </div>
-
-        <div class="inputContainer">
-            <ul>
-                <li>
-                    <div class="input">
-                        <div class="head">
-                            <h1>사용자ID</h1>
-                        </div>
-                        <input type="text" class="textBox" v-model="params.userId" placeholder="사용자ID를 입력하세요" />
-                    </div>
-                </li>
-
-                <li>
-                    <div class="input">
-                        <div class="head">
-                            <h1>비밀번호</h1>
-                        </div>
-                        <input type="password" class="textBox" v-model="params.userPw" placeholder="비밀번호를 입력하세요" />
-                    </div>
-                </li>
-            </ul>
-        </div>
-
-        <div class="list">
-            <ul>
-                <li>
-                    <div class="buttonContainer marginTop35">
-                        <div class="buttonType1" @click="login">로그인</div>
-                    </div>
-                </li>
-            </ul>
-        </div>
+        <div class="w1200 center cont_s">
+            <div class="survey_end">
+                <div><input type="text" class="textBox" v-model="params.userId" placeholder="아이디" /></div>
+                <div><input type="password" class="textBox" v-model="params.userPw" placeholder="비밀번호" /></div>
+                <div class="buttonType1" @click="login">로그인</div>
+            </div>
     </div>
-
 </template>
 <script>
 

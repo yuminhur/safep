@@ -141,7 +141,7 @@
                 <table class="table_b">
                     <tbody>
                         <tr class="table_tit">
-                            <td rowspan="2">안전소양</td>
+                            <th rowspan="2" style="border-right:1px solid #DADADA">안전소양</th>
                             <td>항목</td>
                             <td>9</td>
                             <td>14</td>
@@ -361,7 +361,7 @@
                     <table class="table_a">
                         <tbody>
                             <tr>   
-                                <th rowspan="5">최근 3년간<br>사고 경험의 정도</th>
+                                <th rowspan="5" width="25%" style="border-right:1px solid #CDD2DD">최근 3년간<br>사고 경험의 정도</th>
                                 <td>작업 중 아차사고를 자주 경험한다.</td>
                             </tr>
                             <tr>

@@ -58,7 +58,7 @@
     font-weight:700;
     font-size:13px;
 }
-.p-button-primary:hover {filter: brightness(65%);transition:0.15s;}
+.p-button-primary:hover {filter: brightness(65%);transition:0.15s;box-shadow:none;}
 .p-button.p-button-secondary, .p-buttonset.p-button-secondary > .p-button, .p-splitbutton.p-button-secondary > .p-button {
     background-color:transparent;
     border:1.5px solid #002452;
@@ -66,6 +66,7 @@
     color:#002452;
     border-radius:50px;
     font-weight:700;
+    box-shadow:none;
 }
 
 .p-button.p-button-secondary:enabled:hover, .p-buttonset.p-button-secondary > .p-button:enabled:hover, .p-splitbutton.p-button-secondary > .p-button:enabled:hover
