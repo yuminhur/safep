@@ -1,9 +1,13 @@
 <template>
         <div class="w1200 center cont_s">
-            <div class="survey_end">
-                <div><input type="text" class="textBox" v-model="params.userId" placeholder="아이디" /></div>
-                <div><input type="password" class="textBox" v-model="params.userPw" placeholder="비밀번호" /></div>
-                <div class="buttonType1" @click="login">로그인</div>
+            <div class="survey_end login_wrap">
+                <div class="login_tit">
+                    <b>DK SHE</b><br>
+                    <span>Safety, Health, Enviroment</span>
+                </div>
+                <div class="id"><input type="text" class="textBox" v-model="params.userId" placeholder="아이디" /></div>
+                <div class="pw"><input type="password" class="textBox" v-model="params.userPw" placeholder="비밀번호" /></div>
+                <div class="login_btn" @click="login">로그인</div>
             </div>
     </div>
 </template>
