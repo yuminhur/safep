@@ -8,10 +8,10 @@
             <div class="chart_wrap stress_chart center">
                 <table class="table_b">
                     <colgroup>
-                        <col width="15%">
-                        <col width="63%">
-                        <col width="11%">
-                        <col width="11%">
+                        <col width="12%">
+                        <col width="68%">
+                        <col width="10%">
+                        <col width="10%">
                     </colgroup>
                     <thead>
                         <tr>
