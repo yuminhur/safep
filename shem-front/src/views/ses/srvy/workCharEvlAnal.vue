@@ -627,11 +627,11 @@ export default {
                     $this.setDscrStr();
 
                 } else {
-                    $this.alert("근로자 특성 평가 분석표 조회 실패");
+                    $this.alert("분석표 조회 실패 :: ", response.data["rtnCd"]);
                 }
             },
             function(error) {
-                $this.alert(error.response.data.rtnMsg);
+                $this.alert(error.response.data["rtnMsg"]);
             });            
         },
         setChartData: function() {
@@ -956,6 +956,9 @@ export default {
         openPopup: function() {
             let $this = this;
             $this.isOpen = true;
+            console.log("jcw 팝업 호출 후 :: ",$this.srvyNo );
+            console.log("jcw 팝업 호출 후 :: ",$this.srvyRd );
+            console.log("jcw 팝업 호출 후 :: ",$this.trgtUserId );
             $this.init();
         },
         closePopup: function() {
