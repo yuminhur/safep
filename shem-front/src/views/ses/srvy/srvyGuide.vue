@@ -101,10 +101,10 @@ export default {
             let $this = this;
             $this.srvyInfo.srvyDivCd = $this.$route.params.srvyDivCds;
             
-             if(WebUtil.isNotNull(WebUtil.getStorageData('timeOutInfo'))){
-                $(document).ready(function(){
-                    $this.alert('설문 제한 시간이 만료되었습니다');
-                });
+            if(WebUtil.isNotNull(WebUtil.getStorageData('timeOutInfo'))){
+                setTimeout(function(){
+                        $this.alert('설문 제한 시간이 만료되었습니다');
+                },300);
             }
             WebUtil.removeStorageData('timeOutInfo');
 
@@ -138,11 +138,12 @@ export default {
             let $this = this;
             let params = {  srvyNo    : $this.srvyInfo.srvyNo 
                           , srvyDivCd : $this.srvyInfo.srvyDivCd }
-                             
-             $this.doPost("/ses/srvy/srvyGuide/searchSrvyInfo.ss", params).then(function(response) {
+            
+            $this.doPost("/ses/srvy/srvyGuide/searchSrvyInfo.ss", params).then(function(response) {
                  
-                if ( response.data.rtnCd != '00' ) {
-                    $this.alert("조회 오류");
+                if ( response.data.rtnCd == 'ECOM028' ) {
+
+                    $this.alert(response.data.rtnMsg);
                 }
                 if (response.data.rtnData.srvyInfo != null){ 
 

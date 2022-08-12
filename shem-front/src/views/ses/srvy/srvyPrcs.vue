@@ -165,11 +165,14 @@ export default {
                           , srvyDivCd : $this.srvyInfo.srvyDivCd 
                           , qustSeqYn : $this.srvyInfo.qustSeqYn}
                           
+            $this.qust.questlist = [];
+            $this.qust.qustList  = [];
+
             $this.doPost("/ses/srvy/srvyPrcs/searchQustList.ss",params).then(function(response)
             {
-                if( response.data.rtnCd !='00' )
+                if( response.data.rtnCd == 'ECOM028' )
                 {
-                    $this.alert("조회 오류");
+                    $this.alert(response.data.rtnMsg);
                 }
                 else if( response.data.rtnData.qustList != null)
                 { 

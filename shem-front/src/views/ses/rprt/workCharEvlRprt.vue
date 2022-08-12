@@ -1,16 +1,13 @@
 <template>
-    <div class="w1920 cont center">
+    <div class="w1800 cont center">
         <div class="tit_a">근로자 안전특성 평가 결과 리포트</div>
         <br><br>
         <!-- 검색조건 영역 -->
         <div class="border_box_n">
             <ul class="search_list">
                 <li>
-                    <span class="dot_text">시행 년도</span><br>
-                    <select style="width:120px;" v-model="params.srvyEnfcYy">
-                        <option value="">최근 5년</option>
-                        <option v-for="(item, idx) in codeList.srvyEnfcYyList" v-bind:key="idx" :value="item.cdVal" v-text="item.cdNm"></option>
-                    </select>
+                    <span class="dot_text">시행 연도</span><br>
+                    <Dropdown v-model="params.srvyEnfcYy" :options="codeList.srvyEnfcYyList" optionLabel="cdNm" optionValue="cdVal" placeholder="시행년도" />
                 </li>
                 <li>
                     <span class="dot_text">설문 명</span><br>
@@ -19,10 +16,10 @@
                 <li>
                     <span class="dot_text">부서 명</span><br>
                     <InputText class="p-inputtext-sm" type="text" v-model="params.orgId" placeholder="" />
-                    <button @click="openOrgTree">부서</button>
+                    <!-- <a class="tree_btn" v-on:click="showYn= true">검색</a> -->
                 </li>
                 <li>
-                    <span class="dot_text">이름</span><br>          
+                    <span class="dot_text">성명</span><br>         
                     <InputText class="p-inputtext-sm" type="text" v-model="params.empNm" placeholder="" />       
                 </li>
                 <li>
@@ -30,10 +27,10 @@
                     <InputText class="p-inputtext-sm" type="text" v-model="params.empNo" placeholder="" />              
                 </li>
             </ul>
-            <button type="button" class="btn btn-w-m btn-primary" v-on:click="searchWorkCharRprtList()"><span>조회</span></button>
+            <a class="btn_next_m" v-on:click="searchWorkCharRprtList()">검색</a>
         </div>    
         <!-- 리스트 영역 --> 
-        <div>
+        <div class="border_box">
             <DataTable 
             ref="dt"
             dataKey="id"
@@ -49,39 +46,80 @@
             @select-all-change="onSelectAllChange"
             @row-select="onRowSelect"
             @row-unselect="onRowUnselect"
+            :rowHover="true" 
             :resizableColumns="true" 
-            >
-                <Column v-for="col of colModels" :field="col.field" :header="col.header" :hidden="col.hidden" :bodyStyle="col.bodyStyle"  :key="col.field" ></Column>
+            >  
+                <ColumnGroup type="header">
+                    <Row>
+                        <Column header = "설문 정보"   :colspan = "2" />
+                        <Column header = "인사 정보"   :colspan = "8" />
+                        <Column header = "불안전 행동" :colspan = "5" />
+                        <Column header = "안전 행동"   :colspan = "5" />
+                        <Column header = "기타"       :colspan = "5" />
+                        <!-- <Column header = "이탈행동"   :rowspan = "2" />
+                        <Column header = "안전소양"   :rowspan = "2" />
+                        <Column header = "사고경험"   :rowspan = "2" />
+                        <Column header = "안전행동"   :colspan = "2" /> -->
+                    </Row>
+                    <Row>
+                        <Column v-for="col of colModels" :key="col.field" :header="col.header" :hidden="col.hidden"  :field="col.field" ></Column>
+                        <Column header = "분석표"/>
+                    </Row>
+                </ColumnGroup> 
+                <Column v-for="col of colModels" :key="col.field" :field="col.field"  :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
+               
+                <Column field="result" header="분석표 보기">
+                    <template #body="{data}">
+                        <Button type="button" label="보기" class="p-button-primary" v-on:click="openAnal(data)" ></Button>
+                    </template>
+                </Column>
             </DataTable>
         </div>  
     </div>
-    <!-- <OrgTree ref="orgTreePopup" @selectOrg="selectedOrgList"></OrgTree> -->
+    <div>
+        <WorkAnal v-if="analCharshow"></WorkAnal>
+    </div>
+    <OrgTree ref="orgTreePopup" @selectOrg="selectedOrgList"></OrgTree>
 </template>
 <script>
+ 
+import InputText   from 'primevue/inputtext'
+import Dropdown    from 'primevue/dropdown'
+import DataTable   from 'primevue/datatable'
+import Column      from 'primevue/column'
+import ColumnGroup from 'primevue/columngroup'
+import Row         from 'primevue/row'
+import Button      from 'primevue/button'
+import OrgTree     from '@/components/orgTree.vue'
+import baseMixins  from '@/views/mixins/baseMixins.vue'
+import {WebUtil  } from '@/utils/webUtil.js'
 
-import InputText from 'primevue/inputtext'
-import baseMixins from '@/views/mixins/baseMixins.vue'
-import OrgTree    from '@/components/orgTree.vue'
-import DataTable  from 'primevue/datatable';
-import Column     from 'primevue/column';
-
+import WorkAnal   from '@/views/ses/srvy/workCharEvlAnal.vue'
 
 export default {
     mixins : [baseMixins],
     components: {
-        DataTable, Column, OrgTree, InputText
+        InputText
+      , Dropdown
+      , DataTable
+      , Column
+      , ColumnGroup
+      , Row
+      , Button
+      , OrgTree
+      , WorkAnal
     },
     data() {
         return {            
             params : {
                 paging          : 'Y'
-              , rowCount        : 5
+              , rowCount        : 2
               , currentIndex    : 0
               , totalCount      : 0
               , userId          : '' //사용자 ID
-              , srvyEnfcYy      : '' //시행 년도  
-              , srvyEnfcYyPerFr : '' //시행 년도 기간 FR
-              , srvyEnfcYyPerTo : '' //시행 년도 기간 TO
+              , srvyEnfcYy      : '' //시행 연도  
+              , srvyEnfcYyPerFr : '' //시행 연도 기간 FR
+              , srvyEnfcYyPerTo : '' //시행 연도 기간 TO
               , srvyNm          : '' //설문 명
               , orgId           : '' //부서 명
               , empNm           : '' //사원 이름
@@ -91,65 +129,22 @@ export default {
                 srvyEnfcYyList : [] //설문 시행 년
             },
             rprtData: {
-                rprtList : [],
-            },
-            selectedCustomers: null,
-            selectAll: false,
-            colModels :'',
+                rprtList : []
+            }
+          , selectedCustomers: null
+          , selectAll: false
+          , colModels :''
         }
     },
     methods: {
         init: function()
         {
             let $this = this;
-            $this.initData();
+
             $this.initGrid();
+            $this.initData();
             $this.searchWorkCharRprtList();
         },
-        initGrid: function(){
-            let $this = this;
-            $this.colModels  = 
-            ([
-                {field: "srvyNo"         , header: "설문 번호"      , hidden: true   ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "trgtUserId"     , header: "대상 자 ID"     , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}      },
-                {field: "srvyRd"         , header: "설문 회차"      , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}      },
-                {field: "srvyNm"         , header: "설문 명"        , hidden : false ,  sortable: true , bodyStyle: {}                           },
-                {field: "srvyEnfcYy"     , header: "설문 시행 년"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "upprOrgId1"     , header: "상위 부서 ID 1" , hidden : false ,  sortable: true , bodyStyle: {}                           },
-                {field: "upprOrgId2"     , header: "상위 부서 ID 2" , hidden : false ,  sortable: true , bodyStyle: {}                           },
-                {field: "upprOrgId3"     , header: "상위 부서 ID 3" , hidden : false ,  sortable: true , bodyStyle: {}                           },
-                {field: "orgId"          , header: "부서 ID"        , hidden : false ,  sortable: true , bodyStyle: {}                           },
-                {field: "empNm"          , header: "사원 이름"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}      },
-                {field: "empNo"          , header: "사원 번호"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}      },
-                {field: "jobDivCd"       , header: "직무 구분 코드" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}      },
-                {field: "levelNm"        , header: "직급 명"	    , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "titleNm"        , header: "직책 명"	    , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "pstnNm "        , header: "직위 명"	    , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "cnsvPer"        , header: "근속 기간"	    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}      },
-                {field: "age"            , header: "나이"	        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}      },
-                {field: "sex"            , header: "성별"	        , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "obsrVal"        , header: "준수"	        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}      },
-                {field: "habiVal"        , header: "습관"	        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}      },
-                {field: "attnVal"        , header: "주의력"         , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "safeKnowVal"    , header: "안전 지식"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "safeBhvrAvgVal" , header: "평균 값"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "safeBhvrAvgGrad", header: "평균 등급"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "safeBhvrAvgValGrad", header: "평균"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "mstkVal"        , header: "실수"	        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}      },
-                {field: "ofnsVal"        , header: "위반"	        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}      },
-                {field: "mtalConfVal"    , header: "심적 갈등"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "hlthPrblVal"    , header: "건강 문제"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "iscrBhvrAvgVal" , header: "평균 값"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "iscrBhvrAvgGrad", header: "평균 등급"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "iscrBhvrAvgValGrad" , header: "평균"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "brkBhvrVal"     , header: "이탈 행동"	    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}      },
-                {field: "safeKnlgVal"    , header: "안전 소양 값"	    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}      },
-                {field: "safeKnlgGrad"   , header: "안전 소양 등급" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "safeKnlgValGrad"    , header: "안전 소양"	    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}      },
-                {field: "acdtExprDgrVal" , header: "사고 경험 정도" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: ""               , header: "보기"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },  
-            ])
-        },  
         initData: function()
         {
             let $this = this;
@@ -160,17 +155,62 @@ export default {
             let $this = this;
             $this.getCurYrList(5,$this.codeList.srvyEnfcYyList);    
         },
+        initGrid: function(){
+            let $this = this;
+            $this.colModels  = 
+            ([
+                {field: "srvyNm"             , header: "설문 명"        , hidden : false ,  sortable: true , bodyStyle: {}                           },
+                {field: "srvyEnfcYy"         , header: "시행 연도"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "upprOrgId1"         , header: "실(공장)"       , hidden : false ,  sortable: true , bodyStyle: {}                           },
+                {field: "upprOrgId2"         , header: "담당"           , hidden : false ,  sortable: true , bodyStyle: {}                           },
+                {field: "upprOrgId3"         , header: "팀"             , hidden : false ,  sortable: true , bodyStyle: {}                           },
+                {field: "orgId"              , header: "소속(파트)"     , hidden : false ,  sortable: true , bodyStyle: {}                           },
+                {field: "empNm"              , header: "성명"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "empNo"              , header: "사번"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "jobDivCd"           , header: "직무 구분"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "cnsvPer"            , header: "근속 기간"	    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "obsrVal"            , header: "준수"	        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "habiVal"            , header: "습관"	        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "attnVal"            , header: "주의력"         , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "safeKnowVal"        , header: "안전 지식"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "safeBhvrAvgValGrad" , header: "평균/등급"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "mstkVal"            , header: "실수"	        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "ofnsVal"            , header: "위반"	        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "mtalConfVal"        , header: "심적 갈등"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "hlthPrblVal"        , header: "건강 문제"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "iscrBhvrAvgValGrad" , header: "평균/등급"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "brkBhvrVal"         , header: "이탈 행동"	    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "safeKnlgValGrad"    , header: "안전 소양/등급" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "acdtExprDgrVal"     , header: "사고 경험 정도" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "srvyNo"             , header: "설문 번호"      , hidden: true   ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "trgtUserId"         , header: "대상 자 ID"     , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "srvyRd"             , header: "설문 회차"      , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "iscrBhvrAvgVal"     , header: "평균 값"        , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "levelNm"            , header: "직급 명"	    , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "titleNm"            , header: "직책 명"	    , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "pstnNm "            , header: "직위 명"	    , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "age"                , header: "나이"	        , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "sex"                , header: "성별"	        , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "safeBhvrAvgVal"     , header: "평균 값"        , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "safeBhvrAvgGrad"    , header: "평균 등급"      , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "iscrBhvrAvgGrad"    , header: "평균 등급"      , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "safeKnlgVal"        , header: "안전 소양 값"	, hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "safeKnlgGrad"       , header: "안전 소양 등급" , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+            ])
+        },  
         searchWorkCharRprtList: function()
         {
             let $this = this;
 
             let params = _.extend({}, $this.params);
+            
+            $this.rprtData.rprtList = [];
 
             $this.doPost("/ses/rprt/workCharEvlRprt/searchWorkCharRprtList.ss", params).then(function(response)
             { 
-                if( response.data.rtnCd !='00' )
+                if( response.data.rtnCd =='ECOM028' )
                 {
-                    $this.alert("조회 오류");
+                    $this.alert(response.data.rtnMsg);
                 }
                 else if( response.data.rtnData.workCharRprtList != null)
                 { 
@@ -182,9 +222,19 @@ export default {
                 console.log(error);
             });
         },
-        // openOrgTree: function() {
-        //     this.$refs.orgTreePopup.openPopup();
-        // },
+        openAnal: function(data)
+        {
+            let $this = this;       
+
+            WebUtil.setStorageData('openAnalInfo',
+            {
+                srvyNo     : data.srvyNo
+              , srvyRd     : data.srvyRd
+              , trgtUserId : data.trgtUserId
+            });
+            
+            $this.$refs.workAnal.openPopup();
+        },
         selectedOrgList: function(data) {
             console.log(data);
         },
@@ -212,11 +262,16 @@ export default {
             // }
         },
         onRowSelect() {
+            console.log( this.rprtData.selectAll );
             this.rprtData.selectAll = this.rprtData.selectedCustomers.length === this.rprtData.totalRecords
+
         },
         onRowUnselect() {
             this.rprtData.selectAll = false;
         }
+        // openOrgTree: function() {
+        //     this.$refs.orgTreePopup.openPopup();
+        // },
     },
     mounted: function() {
         let $this = this;
