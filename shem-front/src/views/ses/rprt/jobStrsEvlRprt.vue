@@ -34,21 +34,22 @@
             <DataTable 
             ref="dt"
             dataKey="id"
+            :paginator="true"
+            v-model:rows="params.rowCount"
             :value="rprtData.rprtList"
             :lazy="true" 
-            :paginator="true"
-            :rows="params.rowCount"
             :totalRecords="params.totalCount"
             :loading="params.loading"
             @page="onPage($event)"
-            v-model:selection="rprtData.selectedCustomers" 
             :selectAll="rprtData.selectAll"
             @select-all-change="onSelectAllChange"
             @row-select="onRowSelect"
             @row-unselect="onRowUnselect"
             :rowHover="true" 
             :resizableColumns="true"
-            :rowsPerPageOptions="[10,25,50]"
+            currentPageReportTemplate="Showing {first} to {last} of {totalRecords}"
+            rowGroupMode="subheader" groupRowsBy="grObj"
+            :rowsPerPageOptions="[5,10,20,50]" responsiveLayout="scroll"
             >  
                 <!-- 엑셀 다운로드 -->
                 <template #header>
@@ -79,6 +80,10 @@
                         <Button type="button" label="보기" class="p-button-primary" v-on:click="openAnal(data)"></Button>
                     </template>
                 </Column>
+               <template #groupfooter="{data}">
+                    <td colspan="10" style="text-align: right">Total Customers</td>
+                    <td style="width: 20%" >{{calculateCustomerTotal(data)}}</td>
+                </template>
             </DataTable>
         </div>  
     </div>
@@ -113,7 +118,7 @@ export default {
         return {            
             params : {
                 paging          : 'Y'
-              , rowCount        : 5
+              , rowCount        : 10
               , currentIndex    : 0
               , totalCount      : 0
               , userId          : '' //사용자 ID
@@ -131,6 +136,7 @@ export default {
             rprtData: {
                 rprtList : [],
             },
+            upprOrgId1: [],
             selectedCustomers: null,
             selectAll: false,
             colModels :'',
@@ -158,6 +164,7 @@ export default {
             let $this = this;
             $this.colModels  = 
             ([
+                {field: "grObj"         , header: "그룹"        , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "srvyNm"        , header: "설문 명"     , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "srvyEnfcYy"    , header: "시행 연도"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "upprOrgId1"    , header: "실(공장)"    , hidden : false ,  sortable: true , bodyStyle: {}                           },
@@ -176,11 +183,6 @@ export default {
                 {field: "cmpsIaptVal"   , header: "보상 부적절" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "grpSysVal"     , header: "조직 체계"	, hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "jobCltrVal"    , header: "직장 문화"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "levelNm"       , header: "직급 명"	    , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "titleNm"       , header: "직책 명"	    , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "pstnNm "       , header: "직위 명"	    , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "age"           , header: "나이"	    , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "sex"           , header: "성별"	    , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
              
           ])
         },  
@@ -228,6 +230,20 @@ export default {
         // openOrgTree: function() {
         //     this.$refs.orgTreePopup.openPopup();
         // },
+       calculateCustomerTotal: function(val) 
+       {
+            let $this = this;
+
+            return  $this.upprOrgId1;
+        },
+        total: function(){
+            let $this = this;
+            
+            _.forEach(($this.rprtData.rprtList), function(list){
+
+            });
+        },
+
         selectedOrgList: function(data) {
             console.log(data);
         },
@@ -243,16 +259,16 @@ export default {
         onSelectAllChange(event) {
             const selectAll = event.checked;
 
-            // if (selectAll) {
-            //     this.customerService.getCustomers().then(data => {
-            //         this.selectAll = true;
-            //         this.selectedCustomers = data.customers;
-            //     });
-            // }
-            // else {
-            //     this.selectAll = false;
-            //     this.selectedCustomers = [];
-            // }
+            if (selectAll) {
+                this.customerService.getCustomers().then(data => {
+                    this.selectAll = true;
+                    this.selectedCustomers = data.customers;
+                });
+            }
+            else {
+                this.selectAll = false;
+                this.selectedCustomers = [];
+            }
         },
         onRowSelect() {
             this.rprtData.selectAll = this.rprtData.selectedCustomers.length === this.rprtData.totalRecords

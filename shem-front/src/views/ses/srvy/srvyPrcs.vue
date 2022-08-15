@@ -18,7 +18,7 @@
                 <span class="dot_text"><strong>성명    </strong> : {{srvyTrgtInfo.empNm}}   </span> 
                 <span class="dot_text"><strong>사번    </strong> : {{srvyTrgtInfo.empNo}}   </span> 
                 <span class="dot_text"><strong>근속연수</strong> : {{srvyTrgtInfo.withTerm}}</span> 
-                <span class="dot_text"><strong>성별    </strong> : {{srvyTrgtInfo.sex}}     </span> 
+                <span class="dot_text"><strong>성별    </strong> : {{srvyTrgtInfo.sexNm}}     </span> 
             </div>
             <!--질문 내용-->
             <div class="survey_list_a border_box" v-for="(quest, idx) in qust.qustList" v-bind:key="idx">
@@ -112,7 +112,8 @@ export default {
               , titleCd       : '' //직책_코드
               , titleNm       : '' //직책_명
               , withTerm      : '' //근속_기간
-              , sex           : '' //성별
+              , sexCd         : '' //성별_코드
+              , sexNm         : '' //성별_코드_명
               , prcsStatCd    : '' //진행_상태_코드
             },
             //질문_정보
@@ -294,6 +295,8 @@ export default {
                     $this.srvyTrgtInfo[key] = userInfo[key];
                 });
                 $this.srvyInfo.trgtUserId = userInfo.userId;
+
+                console.log(userInfo);
             } 
         },
         //getData 설문_정보

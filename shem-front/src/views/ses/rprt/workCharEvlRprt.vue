@@ -34,10 +34,13 @@
             <DataTable 
             ref="dt"
             dataKey="id"
-            :value="rprtData.rprtList"
-            :lazy="true" 
             :paginator="true"
             :rows="params.rowCount"
+            :rowsPerPageOptions="[params.rowCount,5,10]" 
+            responsiveLayout="scroll"
+            
+            :value="rprtData.rprtList"
+            :lazy="true" 
             :totalRecords="params.totalCount"
             :loading="params.loading"
             @page="onPage($event)"
@@ -242,6 +245,22 @@ export default {
             let params = _.extend({}, $this.params);
             this.doDownExcel('/ses/rprt/workCharEvlRprt/searchWorkCharRprtList/excel.ss', params, 'workCharEvlRprt.xls');
         },
+    //    calculateCustomerTotal: function(phclEvmtVal) {
+    //         let total = 0;
+    //         let $this = this;
+    //         if ($this.workCharRprtList) {
+    //             _.forEach(function($this.workCharRprtList, list){
+
+    //             })
+    //             for (let workCharRprtList of this.$this.workCharRprtList) {
+    //                 if (workCharRprtList.phclEvmtVal === phclEvmtVal) {
+    //                     total++;
+    //                 }
+    //             }
+    //         }
+
+    //         return total;
+    //     },
         selectedOrgList: function(data) {
             console.log(data);
         },
