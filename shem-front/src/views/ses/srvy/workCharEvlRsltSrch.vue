@@ -1,10 +1,4 @@
 <template>
-    <div>
-        <button @click="searchWorkCharEvlRslt()">조회</button>
-    </div>
-    <div>
-        <button @click="openAnal()"> 분석표 보기 </button>
-    </div>
     <div class="w1200 cont center">
         <div class="tit_a">근로자 안전특성 평가 결과</div>
         <br><br>
@@ -27,6 +21,7 @@
                     <Dropdown v-model="selectedSrvyNm" :options="srvyNmList" optionLabel="val" placeholder="설문명" />
                 </li>
             </ul>
+            <a class="btn_next_m" @click="searchWorkCharEvlRslt()">검색</a>
         </div>
         <div class="border_box">
             <DataTable
@@ -252,7 +247,8 @@ export default {
             let disableYn = false;
             let roleCd = $this.params.roleCd;
             let cheifYn = $this.params.cheifYn;
-            
+            console.log("jcw chkDisabled roleCd :: ", roleCd);
+            console.log("jcw chkDisabled cheifYn :: ", cheifYn);
             if(roleCd == 'USER' && cheifYn == 'N') {
                 disableYn = true;
             }
