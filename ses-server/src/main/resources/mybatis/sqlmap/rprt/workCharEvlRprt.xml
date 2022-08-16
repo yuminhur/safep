@@ -7,43 +7,51 @@
    <sql id = "search">
    WITH _TMP AS
    (
-      SELECT  SRVY_NO                                    AS  SRVY_NO                  --설문_번호	
-            , TRGT_USER_ID                               AS  TRGT_USER_ID             --대상_자_I
-            , SRVY_RD                                    AS  SRVY_RD                  --설문_회차
-            , SRVY_NM                                    AS  SRVY_NM                  --설문_명
-            , SRVY_ENFC_YY                               AS  SRVY_ENFC_YY             --설문_시행_년		
-            , UPPR_ORG_ID_1                              AS  UPPR_ORG_ID_1            --상위_부서_ID_1
-            , UPPR_ORG_ID_2                              AS  UPPR_ORG_ID_2            --상위_부서_ID_2
-            , UPPR_ORG_ID_3                              AS  UPPR_ORG_ID_3            --상위_부서_ID_3
-            , ORG_ID                                     AS  ORG_ID                   --부서_ID	
-            , EMP_NM                                     AS  EMP_NM                   --사원_이름	
-            , EMP_NO                                     AS  EMP_NO                   --사원_번호	
-            , JOB_DIV_CD                                 AS  JOB_DIV_CD               --직무_구분_코드
-            , LEVEL_NM                                   AS  LEVEL_NM                 --직급_명	
-            , TITLE_NM                                   AS  TITLE_NM                 --직책_명	
-            , PSTN_NM                                    AS  PSTN_NM                  --직위_명	
-            , CNSV_PER                                   AS  CNSV_PER                 --근속_기간	
-            , AGE                                        AS  AGE                      --나이	
-            , SEX                                        AS  SEX                      --성별	
-            , OBSR_VAL                                   AS  OBSR_VAL                 --준수_값	
-            , HABI_VAL                                   AS  HABI_VAL                 --습관_값	
-            , ATTN_VAL                                   AS  ATTN_VAL                 --주의력_값
-            , SAFE_KNOW_VAL                              AS  SAFE_KNOW_VAL            --안전_지식_값
-            , SAFE_BHVR_AVG_VAL                          AS  SAFE_BHVR_AVG_VAL        --안전_행동_평균_값	
-            , SAFE_BHVR_AVG_GRAD                         AS  SAFE_BHVR_AVG_GRAD       --안전_행동_평균_등급          
-            , SAFE_BHVR_AVG_VAL||'/'||SAFE_BHVR_AVG_GRAD AS  SAFE_BHVR_AVG_VAL_GRAD   --안전_행동_평균_값/등급	             
-            , MSTK_VAL                                   AS  MSTK_VAL                 --실수_값	                            
-            , OFNS_VAL                                   AS  OFNS_VAL                 --위반_값	                            
-            , MTAL_CONF_VAL                              AS  MTAL_CONF_VAL            --심적_갈등_값                           
-            , HLTH_PRBL_VAL                              AS  HLTH_PRBL_VAL            --건강_문제_값                           
-            , ISCR_BHVR_AVG_VAL                          AS  ISCR_BHVR_AVG_VAL        --불안전_행동_평균_값                       
-            , ISCR_BHVR_AVG_GRAD                         AS  ISCR_BHVR_AVG_GRAD       --불안전_행동_평균_등급                  
-            , ISCR_BHVR_AVG_VAL||'/'||ISCR_BHVR_AVG_GRAD AS  ISCR_BHVR_AVG_VAL_GRAD   --불안전_행동_평균_값/등급	                    
-            , BRK_BHVR_VAL                               AS  BRK_BHVR_VAL             --이탈_행동_값	                        
-            , SAFE_KNLG_VAL                              AS  SAFE_KNLG_VAL            --안전_소양_값	                        
-            , SAFE_KNLG_GRAD                             AS  SAFE_KNLG_GRAD           --안전_소양_등급                        
-            , SAFE_KNLG_VAL||'/'||SAFE_KNLG_GRAD         AS  SAFE_KNLG_VAL_GRAD       --안전_소양_값/등급	 	                        
-            , ACDT_EXPR_DGR_VAL                          AS  ACDT_EXPR_DGR_VAL        --사고_경험_정도_값	                    
+      SELECT  SWCER.SRVY_NO                                    AS  SRVY_NO                  --설문_번호	
+            , SWCER.TRGT_USER_ID                               AS  TRGT_USER_ID             --대상_자_I
+            , SWCER.SRVY_RD                                    AS  SRVY_RD                  --설문_회차
+            , SWCER.SRVY_NM                                    AS  SRVY_NM                  --설문_명
+            , SWCER.SRVY_ENFC_YY                               AS  SRVY_ENFC_YY             --설문_시행_년		
+            , SWCER.UPPR_ORG_ID_1                              AS  UPPR_ORG_ID_1            --상위_부서_ID_1
+            , SWCER.UPPR_ORG_ID_2                              AS  UPPR_ORG_ID_2            --상위_부서_ID_2
+            , SWCER.UPPR_ORG_ID_3                              AS  UPPR_ORG_ID_3            --상위_부서_ID_3
+            , SWCER.ORG_ID                                     AS  ORG_ID                   --부서_ID	
+            , SWCER.EMP_NM                                     AS  EMP_NM                   --사원_이름	
+            , SWCER.EMP_NO                                     AS  EMP_NO                   --사원_번호	
+            , SWCER.JOB_DIV_CD                                 AS  JOB_DIV_CD               --직무_구분_코드
+            , SWCER.LEVEL_NM                                   AS  LEVEL_NM                 --직급_명	
+            , SWCER.TITLE_NM                                   AS  TITLE_NM                 --직책_명	
+            , SWCER.PSTN_NM                                    AS  PSTN_NM                  --직위_명	
+            , (   
+                 SELECT OJ.NAME 
+                 FROM   SHEM_MAIN.ORG_PERSON  OP
+                        LEFT OUTER JOIN SHEM_MAIN.ORG_JOBPOSITION OJ
+                                     ON OP.PSTN_CODE = OJ.PSTN_CODE 
+                                    AND OJ.USAGE_STATE = 'A'
+                 WHERE  OP.SOCIAL_PER_ID = SWCER.TRGT_USER_ID 
+              )  AS PSTN_CD                                                                 --직위_코드	
+            , SWCER.CNSV_PER                                   AS  CNSV_PER                 --근속_기간	
+            , SWCER.AGE                                        AS  AGE                      --나이	
+            , SWCER.SEX                                        AS  SEX                      --성별	
+            , SWCER.OBSR_VAL                                   AS  OBSR_VAL                 --준수_값	
+            , SWCER.HABI_VAL                                   AS  HABI_VAL                 --습관_값	
+            , SWCER.ATTN_VAL                                   AS  ATTN_VAL                 --주의력_값
+            , SWCER.SAFE_KNOW_VAL                              AS  SAFE_KNOW_VAL            --안전_지식_값
+            , SWCER.SAFE_BHVR_AVG_VAL                          AS  SAFE_BHVR_AVG_VAL        --안전_행동_평균_값	
+            , SWCER.SAFE_BHVR_AVG_GRAD                         AS  SAFE_BHVR_AVG_GRAD       --안전_행동_평균_등급          
+            , SWCER.SAFE_BHVR_AVG_VAL||'/'||SAFE_BHVR_AVG_GRAD AS  SAFE_BHVR_AVG_VAL_GRAD   --안전_행동_평균_값/등급	             
+            , SWCER.MSTK_VAL                                   AS  MSTK_VAL                 --실수_값	                            
+            , SWCER.OFNS_VAL                                   AS  OFNS_VAL                 --위반_값	                            
+            , SWCER.MTAL_CONF_VAL                              AS  MTAL_CONF_VAL            --심적_갈등_값                           
+            , SWCER.HLTH_PRBL_VAL                              AS  HLTH_PRBL_VAL            --건강_문제_값                           
+            , SWCER.ISCR_BHVR_AVG_VAL                          AS  ISCR_BHVR_AVG_VAL        --불안전_행동_평균_값                       
+            , SWCER.ISCR_BHVR_AVG_GRAD                         AS  ISCR_BHVR_AVG_GRAD       --불안전_행동_평균_등급                  
+            , SWCER.ISCR_BHVR_AVG_VAL||'/'||ISCR_BHVR_AVG_GRAD AS  ISCR_BHVR_AVG_VAL_GRAD   --불안전_행동_평균_값/등급	                    
+            , SWCER.BRK_BHVR_VAL                               AS  BRK_BHVR_VAL             --이탈_행동_값	                        
+            , SWCER.SAFE_KNLG_VAL                              AS  SAFE_KNLG_VAL            --안전_소양_값	                        
+            , SWCER.SAFE_KNLG_GRAD                             AS  SAFE_KNLG_GRAD           --안전_소양_등급                        
+            , SWCER.SAFE_KNLG_VAL||'/'||SAFE_KNLG_GRAD         AS  SAFE_KNLG_VAL_GRAD       --안전_소양_값/등급	 	                        
+            , SWCER.ACDT_EXPR_DGR_VAL                          AS  ACDT_EXPR_DGR_VAL        --사고_경험_정도_값	                    
       FROM    SHEM_HEALTH.TB_SES_WORK_CHAR_EVL_RSLT SWCER                             --TB_SES_안전_특성_평가_결과          
       WHERE   1=1
       AND   SWCER.SRVY_ENFC_YY BETWEEN TO_CHAR(add_months(sysdate,-48),'yyyy') AND TO_CHAR(sysdate,'yyyy-mm-dd')
@@ -59,6 +67,20 @@
       AND   SWCER.EMP_NM = #{empNm} </if>
       <if test ="empNo != null and empNo != '' ">
       AND   SWCER.EMP_NO = #{empNo} </if>
+      ORDER BY SRVY_ENFC_YY
+             , UPPR_ORG_ID_3
+             , UPPR_ORG_ID_2
+             , UPPR_ORG_ID_1
+             , ORG_ID
+             , (   
+                  SELECT OJ.NAME 
+                  FROM   SHEM_MAIN.ORG_PERSON  OP
+                         LEFT OUTER JOIN SHEM_MAIN.ORG_JOBPOSITION OJ
+                                      ON OP.PSTN_CODE = OJ.PSTN_CODE 
+                                     AND OJ.USAGE_STATE = 'A'
+                  WHERE  OP.SOCIAL_PER_ID = SWCER.TRGT_USER_ID 
+               )
+             , EMP_NM
    )
    </sql>
 
@@ -67,8 +89,8 @@
    <if test='paging.equals("Y")' >
    	  <include refid="SYS.PAGE" />	</if>
    <if test='paging.equals("N")' >
-      SELECT *
-      FROM   _TMP   				</if>
+      SELECT   *
+      FROM     _TMP   				</if>
    </select>
    
    <select id="searchWorkCharRprtTotalCount" resultType="int">

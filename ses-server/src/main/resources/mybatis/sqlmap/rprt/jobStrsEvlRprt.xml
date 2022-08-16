@@ -12,6 +12,7 @@
            , SJSER.SRVY_RD           AS SRVY_RD          --설문_회차	   
            , SJSER.SRVY_NM           AS SRVY_NM          --설문_명  	
            , SJSER.SRVY_ENFC_YY      AS SRVY_ENFC_YY     --설문_시행_년	
+           , SJSER.UPPR_ORG_ID_1     AS GR_OBJ           --그룹
            , SJSER.UPPR_ORG_ID_1     AS UPPR_ORG_ID_1    --상위_부서_ID_1
            , SJSER.UPPR_ORG_ID_2     AS UPPR_ORG_ID_2    --상위_부서_ID_2
            , SJSER.UPPR_ORG_ID_3     AS UPPR_ORG_ID_3    --상위_부서_ID_3
@@ -21,7 +22,15 @@
            , SJSER.JOB_DIV_CD        AS JOB_DIV_CD       --직무_구분_코드	
            , SJSER.LEVEL_NM          AS LEVEL_NM         --직급_명	   
            , SJSER.TITLE_NM          AS TITLE_NM         --직책_명	   
-           , SJSER.PSTN_NM           AS PSTN_NM          --직위_명	   
+           , SJSER.PSTN_NM           AS PSTN_NM          --직위_명
+           , (   
+                SELECT OJ.NAME 
+                FROM   SHEM_MAIN.ORG_PERSON  OP
+                       LEFT OUTER JOIN SHEM_MAIN.ORG_JOBPOSITION OJ
+                                    ON OP.PSTN_CODE = OJ.PSTN_CODE 
+                                   AND OJ.USAGE_STATE = 'A'
+                WHERE  OP.SOCIAL_PER_ID = SJSER.TRGT_USER_ID 
+             )  AS PSTN_CD                               --직위_코드
            , SJSER.CNSV_PER          AS CNSV_PER         --근속_기간	   
            , SJSER.AGE               AS AGE              --나이	      
            , SJSER.SEX               AS SEX              --성별	      
@@ -48,16 +57,30 @@
       AND   SJSER.EMP_NM = #{empNm} </if>
       <if test ="empNo != null and empNo != '' ">
       AND   SJSER.EMP_NO = #{empNo} </if>
-   )
+      ORDER BY  SRVY_ENFC_YY
+              , UPPR_ORG_ID_3
+              , UPPR_ORG_ID_2
+              , UPPR_ORG_ID_1
+              , ORG_ID
+              ,(   
+                  SELECT OJ.NAME 
+                  FROM   SHEM_MAIN.ORG_PERSON  OP
+                         LEFT OUTER JOIN SHEM_MAIN.ORG_JOBPOSITION OJ
+                                      ON OP.PSTN_CODE = OJ.PSTN_CODE 
+                                     AND OJ.USAGE_STATE = 'A'
+                  WHERE  OP.SOCIAL_PER_ID = SJSER.TRGT_USER_ID 
+                )
+              , EMP_NM 
+   )       
    </sql>
-   
+
    <select id="searchJobStrsRprtList" resultType="mybatisMap">
    <include refid="search" />
    <if test='paging.equals("Y")' >
    	  <include refid="SYS.PAGE" />	</if>
    <if test='paging.equals("N")' >
-      SELECT *
-      FROM   _TMP   				</if>
+      SELECT   *
+      FROM     _TMP   				</if>
    </select>
    
    <select id="searchJobStrsRprtTotalCount" resultType="int">

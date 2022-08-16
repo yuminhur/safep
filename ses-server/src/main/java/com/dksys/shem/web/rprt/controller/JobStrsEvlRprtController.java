@@ -71,8 +71,8 @@ public class JobStrsEvlRprtController {
 	}
 
 	private Map<String, Object> getExcelMap(List<Map<String, String>> list) {
-		String[] arrHeader = {   "설문 명"    
-							   , "시행 연도"  
+		String[] arrHeader = {   "시행 연도"    
+							   , "설문 명"  
 							   , "실(공장)"   
 							   , "담당"       
 							   , "팀"         
@@ -98,8 +98,8 @@ public class JobStrsEvlRprtController {
 		for (Map<String, String> info : list) 
 		{
 			data = new ArrayList<String>();
-			data.add(info.get( "srvyNm"            ));
 			data.add(info.get( "srvyEnfcYy"        ));
+			data.add(info.get( "srvyNm"            ));
 			data.add(info.get( "upprOrgId1"        ));
 			data.add(info.get( "upprOrgId2"        ));
 			data.add(info.get( "upprOrgId3"        ));
