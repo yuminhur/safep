@@ -46,7 +46,7 @@
     <entry key="ECOM022">가입 정보에 휴대폰 번호가 없습니다</entry>
     <entry key="ECOM023">유효한 A-Story가 아닙니다</entry>
     <entry key="ECOM024">사용자ID는 영문 또는 숫자만 사용 가능합니다</entry>
-    <entry key="ECOM025">조회할 내용이 없습니다</entry>
+    <entry key="ECOM025">조회된 내용이 없습니다</entry>
     <entry key="ECOM026">{0}는 숫자만 사용 가능합니다</entry>
     <entry key="ECOM027">가입을 위해 {0} 동의는 필수입니다.</entry>
     <entry key="ECOM028">조회된 내용이 없습니다</entry>
