@@ -29,9 +29,6 @@ public class AuthController
 	@RequestMapping("/login.sm")
 	public RtnMsg login(@RequestBody AccountVO params) throws BizException
 	{
-		log.info("login process log");
-		System.out.println("login process sysout");
-		
 		AccountVO userInfo = authService.login(params);
 		
 		List<Map<String, String>> menuAuthList = authService.searchMenuAuthList(params);
@@ -52,9 +49,6 @@ public class AuthController
 	@RequestMapping("/logout.sm")
 	public RtnMsg logout() throws BizException
 	{
-		log.info("logout process log");
-		System.out.println("logout process sysout");
-		
 		authService.logout();
 		
 		RtnMsg vo = new RtnMsg();

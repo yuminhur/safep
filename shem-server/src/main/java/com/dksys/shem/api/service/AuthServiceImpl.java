@@ -58,18 +58,35 @@ public class AuthServiceImpl implements AuthService
 			throw new BizException("ECOM001", new String[] {"비밀번호"});
 		}
 		
-		// 사용자정보 확인
-		String encUserPw = ""; 
-		// password1234 / B9C950640E1B3740E98ACB93E669C65766F6670DD1609BA91FF41052BA48C6F3
-		try {
-			encUserPw = EncryptUtil.getSHA256(params.getUserPw());
-			log.debug("encUserPw : {}", encUserPw);
-		} catch ( NoSuchAlgorithmException e ) {
-			e.printStackTrace();
+		if ( !XUtil.isEmpty(params.getLinkYn()) && "Y".equals(params.getLinkYn()) )
+		{
+			String decUserId = "";
+			
+			try {
+				decUserId = EncryptUtil.get3DESDecrypt(params.getUserId());
+				log.debug("decUserId", decUserId);
+			} catch ( Exception e ) {
+				e.printStackTrace();
+			}
+			
+			params.setUserId(decUserId);
+			params.setEncUserPw(params.getUserPw());
+		}
+		else
+		{
+			String encUserPw = ""; 
+			// password1234 / B9C950640E1B3740E98ACB93E669C65766F6670DD1609BA91FF41052BA48C6F3
+			try {
+				encUserPw = EncryptUtil.getSHA256(params.getUserPw());
+				log.debug("encUserPw : {}", encUserPw);
+			} catch ( NoSuchAlgorithmException e ) {
+				e.printStackTrace();
+			}
+			
+			params.setEncUserPw(encUserPw);
 		}
 		
-		params.setEncUserPw(encUserPw);
-		
+		// 사용자정보 확인
 		AccountVO userInfo = this.searchUserInfo(params);
 		
 		if ( userInfo == null )
@@ -97,6 +114,10 @@ public class AuthServiceImpl implements AuthService
             	}
         	}
 
+        	if ( userInfo.getRoleCd() == null || "".equals(userInfo.getRoleCd()) ) {
+        		throw new BizException("ECOM999", new String[] {"사용자의 역할이 할당되지 않았습니다.\n시스템관리자에게 문의바랍니다."});
+        	}
+        	
         	try {
 	            List<GrantedAuthority> grantedAuths = new ArrayList<>();
 	            

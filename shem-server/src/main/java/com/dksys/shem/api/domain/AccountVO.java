@@ -8,6 +8,7 @@ public class AccountVO
 	private String tokn;		// TOKN
 	private String userId;		// 사용자ID
 	private String userPw;		// 입력비밀번호
+	private String linkYn;      // 링크여부
 	private String encUserPw;	// 인코딩비밀번호
 	private String empNo;		// 사원번호
 	private String empNm;		// 사원명
