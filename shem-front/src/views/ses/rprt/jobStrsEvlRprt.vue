@@ -36,20 +36,21 @@
             dataKey="id"
             :paginator="true"
             v-model:rows="params.rowCount"
+            :rowsPerPageOptions="[params.rowCount,10,15]" 
+            responsiveLayout="scroll"
+            
             :value="rprtData.rprtList"
             :lazy="true" 
             :totalRecords="params.totalCount"
             :loading="params.loading"
             @page="onPage($event)"
+            v-model:selection="rprtData.selectedCustomers" 
             :selectAll="rprtData.selectAll"
             @select-all-change="onSelectAllChange"
             @row-select="onRowSelect"
             @row-unselect="onRowUnselect"
             :rowHover="true" 
-            :resizableColumns="true"
-            currentPageReportTemplate="Showing {first} to {last} of {totalRecords}"
-            rowGroupMode="subheader" groupRowsBy="grObj"
-            :rowsPerPageOptions="[5,10,20,50]" responsiveLayout="scroll"
+            :resizableColumns="true" 
             >  
                 <!-- 엑셀 다운로드 -->
                 <template #header>
@@ -63,10 +64,6 @@
                         <Column header = "설문 정보"   :colspan = "2" />
                         <Column header = "인사 정보"   :colspan = "8" />
                         <Column header = "점수" :colspan = "15" />
-                        <!-- <Column header = "이탈행동"   :rowspan = "2" />
-                        <Column header = "안전소양"   :rowspan = "2" />
-                        <Column header = "사고경험"   :rowspan = "2" />
-                        <Column header = "안전행동"   :colspan = "2" /> -->
                     </Row>
                     <Row>
                         <Column v-for="col of colModels" :key="col.field" :header="col.header" :hidden="col.hidden"  :field="col.field" ></Column>
@@ -80,17 +77,13 @@
                         <Button type="button" label="보기" class="p-button-primary" v-on:click="openAnal(data)"></Button>
                     </template>
                 </Column>
-               <template #groupfooter="{data}">
-                    <td colspan="10" style="text-align: right">Total Customers</td>
-                    <td style="width: 20%" >{{calculateCustomerTotal(data)}}</td>
-                </template>
             </DataTable>
         </div>  
     </div>
-    <!-- <OrgTree ref="orgTreePopup" @selectOrg="selectedOrgList"></OrgTree> -->
+    <OrgTree ref="orgTreePopup" @selectOrg="selectedOrgList"></OrgTree>
 </template>
 <script>
-
+ 
 import InputText   from 'primevue/inputtext'
 import Dropdown    from 'primevue/dropdown'
 import DataTable   from 'primevue/datatable'
@@ -100,7 +93,7 @@ import Row         from 'primevue/row'
 import Button      from 'primevue/button'
 import OrgTree     from '@/components/orgTree.vue'
 import baseMixins  from '@/views/mixins/baseMixins.vue'
-import {WebUtil}   from '@/utils/webUtil.js'
+import {WebUtil  } from '@/utils/webUtil.js'
 
 export default {
     mixins : [baseMixins],
@@ -118,7 +111,7 @@ export default {
         return {            
             params : {
                 paging          : 'Y'
-              , rowCount        : 10
+              , rowCount        : 5
               , currentIndex    : 0
               , totalCount      : 0
               , userId          : '' //사용자 ID
@@ -164,9 +157,8 @@ export default {
             let $this = this;
             $this.colModels  = 
             ([
-                {field: "grObj"         , header: "그룹"        , hidden : false ,  sortable: true , bodyStyle: {}                           },
-                {field: "srvyNm"        , header: "설문 명"     , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "srvyEnfcYy"    , header: "시행 연도"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "srvyNm"        , header: "설문 명"     , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "upprOrgId1"    , header: "실(공장)"    , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "upprOrgId2"    , header: "담당"        , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "upprOrgId3"    , header: "팀"          , hidden : false ,  sortable: true , bodyStyle: {}                           },
@@ -230,20 +222,6 @@ export default {
         // openOrgTree: function() {
         //     this.$refs.orgTreePopup.openPopup();
         // },
-       calculateCustomerTotal: function(val) 
-       {
-            let $this = this;
-
-            return  $this.upprOrgId1;
-        },
-        total: function(){
-            let $this = this;
-            
-            _.forEach(($this.rprtData.rprtList), function(list){
-
-            });
-        },
-
         selectedOrgList: function(data) {
             console.log(data);
         },

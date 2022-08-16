@@ -125,9 +125,9 @@ export default [
 
     // 결과조회 권한관리
     {
-        path     : '/ses/stnd/rsltSrchAtrtMng',
-        name     : 'stnd/rsltSrchAtrtMng',
-        component: () => import('@/views/ses/stnd/rsltSrchAtrtMng.vue'),
+        path     : '/ses/stnd/rsltSrchAuthMng',
+        name     : 'stnd/rsltSrchAuthMng',
+        component: () => import('@/views/ses/stnd/rsltSrchAuthMng.vue'),
         props    : true,
         meta     : {
             requiresAuth : true,

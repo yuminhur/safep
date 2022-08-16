@@ -35,8 +35,8 @@
             ref="dt"
             dataKey="id"
             :paginator="true"
-            :rows="params.rowCount"
-            :rowsPerPageOptions="[params.rowCount,5,10]" 
+            v-model:rows="params.rowCount"
+            :rowsPerPageOptions="[params.rowCount,10,15]" 
             responsiveLayout="scroll"
             
             :value="rprtData.rprtList"
@@ -65,7 +65,7 @@
                         <Column header = "인사 정보"   :colspan = "8" />
                         <Column header = "불안전 행동" :colspan = "5" />
                         <Column header = "안전 행동"   :colspan = "5" />
-                        <Column header = "기타"       :colspan = "5" />
+                        <Column header = "기타"        :colspan = "5" />
                     </Row>
                     <Row>
                         <Column v-for="col of colModels" :key="col.field" :header="col.header" :hidden="col.hidden"  :field="col.field" ></Column>
@@ -119,7 +119,7 @@ export default {
         return {            
             params : {
                 paging          : 'Y'
-              , rowCount        : 2
+              , rowCount        : 5
               , currentIndex    : 0
               , totalCount      : 0
               , userId          : '' //사용자 ID
@@ -165,8 +165,8 @@ export default {
             let $this = this;
             $this.colModels  = 
             ([
-                {field: "srvyNm"             , header: "설문 명"        , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "srvyEnfcYy"         , header: "시행 연도"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "srvyNm"             , header: "설문 명"        , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "upprOrgId1"         , header: "실(공장)"       , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "upprOrgId2"         , header: "담당"           , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "upprOrgId3"         , header: "팀"             , hidden : false ,  sortable: true , bodyStyle: {}                           },
