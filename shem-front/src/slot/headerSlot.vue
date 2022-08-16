@@ -40,7 +40,7 @@
                             <router-link to="/ses/stnd/examTypeMng">보기유형관리</router-link>
                             <router-link to="/ses/stnd/qustMng">질문관리</router-link>
                             <router-link to="/ses/stnd/srvyTrgtMng">설문대상관리</router-link>
-                            <router-link to="/ses/stnd/rsltSrchAtrtMng">결과조회권한관리</router-link>
+                            <router-link to="/ses/stnd/rsltSrchAuthMng">결과조회권한관리</router-link>
                             <router-link to="/ses/stnd/jobStrsEvlMng">참조치관리</router-link>
                         </div>
                     </li>
