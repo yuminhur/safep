@@ -51,8 +51,8 @@ public class JwtTokenFilter extends GenericFilterBean
 			isSkipAuth = true;
 		}
 		
-		log.debug("token filter : {} / {} ", isSkipAuth, uri);
 		String token = this.jwtTokenProvider.getRequestToken(servletRequest);
+		log.debug("token filter : {} / {} / {}", isSkipAuth, uri, token);
 		
 		if ( token == null )
 		{
