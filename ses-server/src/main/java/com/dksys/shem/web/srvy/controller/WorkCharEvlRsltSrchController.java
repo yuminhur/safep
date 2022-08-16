@@ -25,38 +25,54 @@ public class WorkCharEvlRsltSrchController
 	
 	// 근로자_특성_평가_결과 조회
 	@RequestMapping("/ses/srvy/workCharEvlRsltSrch/searchWorkCharEvlRslt.ss")
-	public RtnMsg<Map<String, Object>> searchTest(@RequestBody Map<String, Object> params) throws BizException
-	{
-		// jcw test data
-		log.info("jcw :: searchTest.ss");
-		String srvyNo		= "1";
-		String srvyRd		= "1";
-		String trgtUserId	= "soonyong.hong";
-				
-		List<Map<String, Object>> result = workCharEvlRsltSrchService.searchWorkCharEvlRslt(srvyNo, srvyRd, trgtUserId);
-				
-		RtnMsg<Map<String, Object>> RtnMsg = new RtnMsg<Map<String, Object>>();
+	public RtnMsg<Map<String, Object>> searchWorkCharEvlRslt(@RequestBody Map<String, Object> params) throws BizException
+	{		
+		List<Map<String, Object>> rsltDataList = workCharEvlRsltSrchService.searchWorkCharEvlRslt(params);
+		
 		Map<String, Object> rtnMap = new HashMap<>();
+		rtnMap.put("rsltDataList", rsltDataList);
 		
-		rtnMap.put("result", result);
-		RtnMsg.setRtnData(rtnMap);
-
-		log.info("jcw :: searchTest.ss / result :: " + result);
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();		
+		rtnMsg.setRtnData(rtnMap);
+				
+		if ( "Y".equals(params.get("paging")) ) {
+			rtnMsg.setTotalCount(workCharEvlRsltSrchService.searchWorkCharEvlRsltTotalCount(params));
+        }
 		
-		return RtnMsg;
+		return rtnMsg;
+	}
+	
+	// 근로자_특성_평가_결과 조건 리스트 조회
+	@RequestMapping("/ses/srvy/workCharEvlRsltSrch/searchCdList.ss")
+	public RtnMsg<Map<String, Object>> searchCdList() throws BizException
+	{
+		// 근로자_특성_평가_결과 조건 리스트 조회 :: 설문명
+		List<Map<String, Object>> srvyNmList = workCharEvlRsltSrchService.searchSrvyNmList();
+		// 근로자_특성_평가_결과 조건 리스트 조회 :: 시행연도
+		List<Map<String, Object>> srvyEnfcYyList = workCharEvlRsltSrchService.searchSrvyEnfcYyList();
+		
+		Map<String, Object> rtnMap = new HashMap<>();
+		rtnMap.put("srvyNmList", srvyNmList);
+		rtnMap.put("srvyEnfcYyList", srvyEnfcYyList);
+		
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+		rtnMsg.setRtnData(rtnMap);
+		
+		return rtnMsg;
 	}
 	
 	// jcw test logic :: 근로자_특성_평가_결과 저장
 	@RequestMapping("/ses/srvy/saveWorkCharEvlRsltTest.ss")
-	public void saveWorkCharEvlRsltTest (@RequestBody Map<String, Object> params) throws BizException {
-		
+	public void saveWorkCharEvlRsltTest (@RequestBody Map<String, Object> params) throws BizException
+	{
 		log.info("jcw jcw test logic :: 근로자_특성_평가_결과 저장 params :: {}", params);
 		
-		String srvyNo		= "1";
-		String srvyRd		= "1";
-		String trgtUserId	= "soonyong.hong";
+		String srvyNo		= String.valueOf(params.get("srvyNo"));
+		String srvyRd		= String.valueOf(params.get("srvyRd"));
+		String trgtUserId	= String.valueOf(params.get("trgtUserId"));
 		
 		workCharEvlRsltSrchService.saveWorkCharEvlRslt(srvyNo, srvyRd, trgtUserId);
 	}
 	
 }
+

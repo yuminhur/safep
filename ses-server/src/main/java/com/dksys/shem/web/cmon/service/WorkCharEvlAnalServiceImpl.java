@@ -43,7 +43,7 @@ public class WorkCharEvlAnalServiceImpl implements WorkCharEvlAnalService
 		if (srvyNo.isEmpty() || srvyRd.isEmpty() || trgtUserId.isEmpty()) {
 			throw new BizException("ECOM999", new String[]{"설문번호, 설문회차, 사용자id 중 필수 값이 누락되었습니다."});
 		}
-
+		
 		SessionVO vo = GEUtil.getSessionVO();
 				
 		Map<String, Object> params = new HashMap<>();		
@@ -53,8 +53,7 @@ public class WorkCharEvlAnalServiceImpl implements WorkCharEvlAnalService
 		params.put("userId", vo.getUserId());		
 		
 		int saveCnt = 0;
-		saveCnt = dao.insert("cmon.anal.saveWorkCharEvlRsltTdo", params);	
-		
+		saveCnt = dao.insert("cmon.anal.saveWorkCharEvlRsltTdo", params);
 		if ( saveCnt == 0 ) {
 			throw new BizException("ECOM999", new String[]{"설문 결과 저장이 실패하였습니다."});
 		}

@@ -47,10 +47,10 @@ public class WorkCharEvlChrtController
 		rtnMap.put("knlgIdx", knlgIdx);
 		rtnMap.put("acdtDgr", acdtDgr);
 		
-		RtnMsg<Map<String, Object>> RtnMsg = new RtnMsg<Map<String, Object>>();
-		RtnMsg.setRtnData(rtnMap);
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
+		rtnMsg.setRtnData(rtnMap);
 		
-		return RtnMsg;
+		return rtnMsg;
 	}
 		
 	private void chkValid(Map<String, Object> params) throws BizException {
