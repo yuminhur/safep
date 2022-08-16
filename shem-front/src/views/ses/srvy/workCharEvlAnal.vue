@@ -983,16 +983,16 @@ export default {
             let $this = this;
 
             // jcw test Data
-            $this.params.srvyNo = this.srvyNo;
-            $this.params.srvyRd = this.srvyRd;
-            $this.params.trgtUserId = this.trgtUserId;
+            // $this.params.srvyNo = this.srvyNo;
+            // $this.params.srvyRd = this.srvyRd;
+            // $this.params.trgtUserId = this.trgtUserId;
             
             if(!$this.chkValid()) {                
                 return false;
             };
             
             const params = $this.params;
-            
+
             $this.doPost('/ses/srvy/workCharEvlAnal/searchWorkCharEvlChrt.ss', params).then(function(response) {
 
                 if(response.data["rtnCd"] == '00') {
@@ -1335,12 +1335,17 @@ export default {
                 + $this.knlgIdx.knlgTotGrad
                 + ' 수준임.';
         },
-        openPopup: function() {
+        openPopup: function(srvyNo, srvyRd, trgtUserId) {
             let $this = this;
             $this.isOpen = true;
-            console.log("jcw 팝업 호출 후 :: ",$this.srvyNo );
-            console.log("jcw 팝업 호출 후 :: ",$this.srvyRd );
-            console.log("jcw 팝업 호출 후 :: ",$this.trgtUserId );
+            // console.log("jcw 팝업 호출 후 :: ",$this.srvyNo );
+            // console.log("jcw 팝업 호출 후 :: ",$this.srvyRd );
+            // console.log("jcw 팝업 호출 후 :: ",$this.trgtUserId );
+
+            $this.params.srvyNo = srvyNo;
+            $this.params.srvyRd = srvyRd;
+            $this.params.trgtUserId = trgtUserId;
+
             $this.init();
         },
         closePopup: function() {

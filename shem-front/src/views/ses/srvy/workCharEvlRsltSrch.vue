@@ -1,54 +1,10 @@
 <template>
-
     <div>
-        <button @click="TESTsave()"><span>저장 테스트</span></button>
+        <button @click="searchWorkCharEvlRslt()">조회</button>
     </div>
     <div>
-        <button @click="searchWorkCharEvlRslt()"><span>조회</span></button>
-
-        <li v-for='(item, index) in rsltDataList' :key="item" :index="index">
-            <tr>
-                <td style="padding-left: 10px; padding-rigth: 10px;">
-                    {{item.empNm}}
-                </td>
-                <td style="padding-left: 10px; padding-rigth: 10px;">
-                    {{item.titleNm}}
-                </td>
-                <td style="padding-left: 10px; padding-rigth: 10px;">
-                    {{item.levelNm}}
-                </td>
-                <td style="padding-left: 10px; padding-rigth: 10px;">
-                    {{item.blngOrd}}
-                </td>
-                <td style="padding-left: 10px; padding-rigth: 10px;">
-                    {{item.safeBhvrAvgVal}}
-                </td>
-                <td style="padding-left: 10px; padding-rigth: 10px;">
-                    {{item.safeBhvrAvgGrad}}
-                </td>
-                <td style="padding-left: 10px; padding-rigth: 10px;">
-                    {{item.iscrBhvrAvgVal}}
-                </td>
-                <td style="padding-left: 10px; padding-rigth: 10px;">
-                    {{item.iscrBhvrAvgGrad}}
-                </td>
-                <td style="padding-left: 10px; padding-rigth: 10px;">
-                    {{item.safeKnlgVal}}
-                </td>
-                <td style="padding-left: 10px; padding-rigth: 10px;">
-                    {{item.safeKnlgGrad}}
-                </td>
-                <td style="padding-left: 10px; padding-rigth: 10px;">
-                    결과보기
-                </td>
-                <td style="padding-left: 10px; padding-rigth: 10px;">
-                    재평가
-                </td>
-            </tr>
-        </li>
-
+        <button @click="openAnal()"> 분석표 보기 </button>
     </div>
-
     <div class="w1200 cont center">
         <div class="tit_a">근로자 안전특성 평가 결과</div>
         <br><br>
@@ -56,34 +12,95 @@
             <ul class="search_list">
                 <li>
                     <span class="dot_text">소속</span><br>
-                    <InputText Disabled class="p-inputtext-sm" type="text" v-model="value1" placeholder="S1CCL" />
+                    <InputText :disabled="chkDisabled()" class="p-inputtext-sm" type="text" v-model="selectedOrgId" placeholder="부서" />
                 </li>
                 <li>
                     <span class="dot_text">성명</span><br>
-                    <InputText Disabled class="p-inputtext-sm" type="text" v-model="value1" placeholder="김동국" />
+                    <InputText :disabled="chkDisabled()" class="p-inputtext-sm" type="text" v-model="selectedEmpNm" placeholder="성함" />
                 </li>
                 <li>
                     <span class="dot_text">시행연도</span><br>
-                    <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="시행년도" />
+                    <Dropdown v-model="selectedSrvyEnfcYy" :options="srvyEnfcYyList" optionLabel="val" placeholder="시행년도" />
                 </li>
                 <li>
-                    <span class="dot_text">평가명</span><br>
-                    <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="2022 직무스트레스 평가" />
+                    <span class="dot_text">설문 명</span><br>
+                    <Dropdown v-model="selectedSrvyNm" :options="srvyNmList" optionLabel="val" placeholder="설문명" />
                 </li>
             </ul>
         </div>
-        <div>
-            <button @click="openAnal()"> 분석표 보기 </button>
-        </div>
         <div class="border_box">
-            테이블..ddd
+            <DataTable
+                ref="dt"
+                dataKey="id"
+                :value="rsltDataList" 
+                :lazy="true" 
+                :paginator="true" 
+                :rows="params.rowCount"
+                :totalRecords="params.totalCount"
+                :rowHover="true" 
+                :resizableColumns="true"
+                @page="onPage($event)"
+                paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink"
+                currentPageReportTemplate="Showing {first} to {last} of {totalRecords}">
+                <ColumnGroup type="header">
+                    <Row>
+                        <Column header="성명"       :rowspan="2" field="empNm"/>
+                        <Column header="소속"       :rowspan="2" field="blngOrg"/>
+                        <Column header="시행연도"   :rowspan="2" field="srvyEnfcYy"/>
+                        <Column header="평가명"     :rowspan="2" field="srvyNm"/>
+                        <Column header="안전행동"   :colspan="2" />
+                        <Column header="불안전행동" :colspan="2" />
+                        <Column header="안전소양"   :colspan="2" />
+                        <Column header="분석표"     :rowspan="2" />
+                        <Column header="재평가"     :rowspan="2" />
+                    </Row>
+                    <Row>
+                        <Column header="평균" field="safeBhvrAvgVal"/>
+                        <Column header="수준" field="safeBhvrAvgGrad"/>
+                        <Column header="평균" field="iscrBhvrAvgVal"/>
+                        <Column header="수준" field="iscrBhvrAvgGrad"/>
+                        <Column header="합계" field="safeKnlgVal"/>
+                        <Column header="수준" field="safeKnlgGrad"/>
+                    </Row>
+                </ColumnGroup>
+                <Column field="empNm">
+                    <template #body="rlst">
+                            <div class="table_pf">
+                                <div><img :src="require('@/static/img/custom/profile.png')" /></div>
+                                <div>
+                                    <b>{{rlst.data.empNm}}&nbsp;{{rlst.data.titleNm}}</b><br>
+                                    <span>{{rlst.data.levelNm}}</span>
+                                </div>
+                            </div>
+                    </template>
+                </Column>
+                <Column field="blngOrg"></Column>
+                <Column field="srvyEnfcYy"></Column>
+                <Column field="srvyNm"></Column>
+                <Column field="safeBhvrAvgVal" ></Column>
+                <Column field="safeBhvrAvgGrad"></Column>
+                <Column field="iscrBhvrAvgVal"></Column>
+                <Column field="iscrBhvrAvgGrad"></Column>
+                <Column field="safeKnlgVal"></Column>
+                <Column field="safeKnlgGrad"></Column>
+                <Column>
+                    <template #body="rlst">
+                        <Button type="button" label="보기" class="p-button-primary" @click="openAnal(rlst.data.srvyNo, rlst.data.srvyRd, rlst.data.trgtUserId)"></Button>
+                    </template>
+                </Column>
+                <Column>
+                    <template #body="rlst">
+                        <Button :disabled="rlst.data.retryAbleYn=='N'" type="button" label="재평가" class="p-button-secondary"></Button>
+                    </template>
+                </Column>
+            </DataTable>  
         </div>
     </div>    
     <WorkAnal
         ref="workCharEvlAnal" 
-        :srvyNo="params.srvyNo"
-        :srvyRd="params.srvyRd"
-        :trgtUserId="params.trgtUserId"
+        :srvyNo="anal.srvyNo"
+        :srvyRd="anal.srvyRd"
+        :trgtUserId="anal.trgtUserId"
     >
     </WorkAnal>
 </template>
@@ -91,74 +108,138 @@
 <script>
 import baseMixins   from '@/views/mixins/baseMixins.vue';
 import { WebUtil }  from '@/utils/webUtil.js';
+import { SessionUtil} from '@/utils/sessionUtil.js';
 
-import WorkAnal     from '@/views/ses/srvy/workCharEvlAnal.vue'
 import InputText    from 'primevue/inputtext';
 import Dropdown     from 'primevue/dropdown';
+import WorkAnal     from '@/views/ses/srvy/workCharEvlAnal.vue';
+import DataTable    from 'primevue/datatable';
+import ColumnGroup  from 'primevue/columngroup';
+import Column       from 'primevue/column';
+import Row          from 'primevue/row';
+import Button       from 'primevue/button';
 
 export default {
     mixins: [baseMixins],
     components: {
-        InputText: InputText,
-        Dropdown: Dropdown,
-        WorkAnal
+        InputText,
+        Dropdown,
+        WorkAnal,
+        DataTable,
+        ColumnGroup,
+        Column,
+        Row,
+        Button
     },
     data: function() {
 		return {
             params: {
                 srvyNo: 0,
                 srvyRd: 0,
+                empNm: '',
+                orgId: '',
+                userId: '',
+                roleCd:'',
+                cheifYn:'',
                 trgtUserId: '',
+                trgtOrgNm: '',
+                trgtEmpNm:'',
+                srvyEnfcYy: '',
+                srvyNm:'',
                 paging: 'Y',
                 totalCount: 0,
-                rowCount: 5,
-                currentPage: 1,
+                rowCount: 3,
                 currentIndex: 0
             },
-            selectedCity: null,
-            cities: [
-                {name: '직무스레스 평가', code: 'NY'},
-                {name: '안전특성 평가', code: 'PRS'}
-            ],
-            rsltDataList: []
+            anal: {
+                srvyNo: '',
+                srvyRd: '',
+                trgtUserId: ''
+            },
+            selectedOrgId: null,
+            selectedEmpNm: null,
+            selectedSrvyNm: [{key: '', val:''}],
+            selectedSrvyEnfcYy: [{key: '', val:''}],
+            rsltDataList: [],
+            srvyNmList: [],
+            srvyEnfcYyList: []
         }
     },
     methods: {
         init: function() {
             let $this = this;
-            
             $this.initData();
         },
         initData: function() {
             let $this = this;
             
-            // jcw test Data
-            $this.params.srvyNo = 1;
-            $this.params.srvyRd = 1;
-            $this.params.trgtUserId = 'jeonghwa.jeong';
+            let userInfo = SessionUtil.getUserInfo();
+            if (WebUtil.isNotNull(userInfo))
+            {   
+                $this.params.userId     = userInfo.userId;
+                $this.params.orgId      = userInfo.orgId;
+                $this.params.empNm      = userInfo.empNm;
+                $this.params.roleCd     = userInfo.roleCd;
+                $this.params.cheifYn    = userInfo.cheifYn;  // jcw :: test 중, cheifYn로 변경 할 것.
+            }
 
+            $this.srvyNmList = [];
+            $this.srvyEnfcYyList = [];
+            $this.searchCdList();
+
+            $this.searchWorkCharEvlRslt();
+        },
+        searchCdList: function() {
+            let $this = this;
+
+            $this.doPost('/ses/srvy/workCharEvlRsltSrch/searchCdList.ss').then(function(response) {
+                if(response.data["rtnCd"] == '00') {
+                    if (!!response.data["rtnData"]) {                        
+                        $.each(response.data["rtnData"]["srvyNmList"], function(index, item){
+                            $this.srvyNmList.push({'key': item.srvyNo, 'val': item.srvyNm});
+                        }); 
+                        $.each(response.data["rtnData"]["srvyEnfcYyList"], function(index, item){
+                            $this.srvyEnfcYyList.push({'key': item.srvyEnfcYy, 'val': item.srvyEnfcYy + '년'});
+                        });
+                    }
+                    
+                } else {
+                    console.log("CodeList 조회 실패 :: ",response.data["rtnCd"]);
+                }
+            },
+            function(error) {
+                $this.alert(error.response.data["rtnMsg"]);
+            });
         },
         searchWorkCharEvlRslt: function() {
             let $this = this;
-            const params = $this.params;
+            const params = $this.params;   
+
+            params.trgtOrgNm    = $this.selectedOrgId;
+            params.trgtEmpNm    = $this.selectedEmpNm;
+            params.srvyEnfcYy   = $this.selectedSrvyEnfcYy.key;
+            params.srvyNm       = $this.selectedSrvyNm.val;
 
             if(WebUtil.isNotNull(params)) {
                 $this.doPost('/ses/srvy/workCharEvlRsltSrch/searchWorkCharEvlRslt.ss', params).then(function(response) {
                     
+                    $this.rsltDataList = [];
                     if(response.data["rtnCd"] == '00') {
 
-                        if (!!response.data["rtnData"] && response.data["rtnData"]["result"].length > 0) {
+                        if (!!response.data["rtnData"] && response.data["rtnData"]["rsltDataList"].length > 0) {
                             
-                            $.each(response.data["rtnData"]["result"], function (index, item) {
+                            $.each(response.data["rtnData"]["rsltDataList"], function (index, item) {
 
                                 $this.rsltDataList.push(item);
                                 
-                            })
+                            });
+
+                        $this.params.totalCount = response.data.totalCount;
 
                         }
 
                     } else {
-                        console.log("jcw response 결과 실패",response.data["rtnCd"]);
+                        $this.alert("설문 결과 조회 실패 :: ",response.data["rtnCd"]);
                     }
                 }, 
                 function(error) {
@@ -166,35 +247,41 @@ export default {
                 });
             }
         },
-        // jcw test
-        TESTsave: function () {
+        chkDisabled: function() {
             let $this = this;
-            const params = $this.params;
-
-            console.log("jcw 저장 테스트 params :: ", params);
-            if(WebUtil.isNotNull(params)) {
-                $this.doPost('/ses/srvy/saveWorkCharEvlRsltTest.ss', params).then(function(response) {
-
-                    console.log("jcw 저장 테스트 response DATA :: ", response);
-                    if(response.data.rtnCd == '00') {
-                        
-                        console.log("저장이 완료되었습니다.");
-
-                    } else {
-                        console.log("jcw response 결과 실패 (저장)", response.data.rtnCd);
-                    }
-                })
+            let disableYn = false;
+            let roleCd = $this.params.roleCd;
+            let cheifYn = $this.params.cheifYn;
+            
+            if(roleCd == 'USER' && cheifYn == 'N') {
+                disableYn = true;
             }
+            
+            return disableYn;
         },
-        openAnal: function() {            
-            this.$refs.workCharEvlAnal.openPopup();
-        }
+        openAnal: function(srvyNo, srvyRd, trgtUserId) {            
+            let $this = this;
+            // console.log("jcw 분석표 클릭~~ srvyNo :: ", srvyNo);
+            // console.log("jcw 분석표 클릭~~ srvyRd :: ", srvyRd);
+            // console.log("jcw 분석표 클릭~~ trgtUserId :: ", trgtUserId);
+
+            $this.$refs.workCharEvlAnal.openPopup(srvyNo, srvyRd, trgtUserId);
+        },
+        onPage(event) {                    
+            let $this = this;
+
+            $this.params.currentIndex = event.page;
+            $this.searchWorkCharEvlRslt();
+        },
     },
     computed: {
     
     },
     watch: {
-    
+        // selectedSrvyNm: function(newVal) {
+        // },
+        // selectedSrvyEnfcYy: function(newVal) {
+        // }
     },
     mounted: function() {
         let $this = this;
