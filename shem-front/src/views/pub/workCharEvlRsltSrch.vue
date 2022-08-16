@@ -33,6 +33,8 @@
                     <Row>
                         <Column header="성별"      :rowspan="2" field="name"/>
                         <Column header="소속"      :rowspan="2" field="blng"/>
+                        <Column header="시행년도"      :rowspan="2" field="year"/>
+                        <Column header="평가평"      :rowspan="2" field="title"/>
                         <Column header="안전행동"   :colspan="2" />
                         <Column header="불안전행동" :colspan="2" />
                         <Column header="안전소양"   :colspan="2" />
@@ -60,6 +62,8 @@
                     </template>
                 </Column>
                 <Column field="blng" ></Column>
+                <Column field="year" ></Column>
+                <Column field="title" ></Column>
                 <Column field="avg1"></Column>
                 <Column field="grd1"></Column>
                 <Column field="avg2"></Column>
@@ -170,6 +174,8 @@ export default {
                 titleNm: '과장',
                 levelNm: 'Manager2',
                 blng: '동반협력실 안전환경기획팀',
+                year: '2022년',
+                title: '근로자 안전특성 평가',
                 avg1: 4.2,
                 grd1: 'B',
                 avg2: 4.7,
