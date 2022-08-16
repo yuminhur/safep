@@ -44,7 +44,7 @@ public class WorkCharEvlRprtController {
         
         if(workCharRprtList.size()==0) 
         {
-        	throw new BizException("ECOM028");
+        	throw new BizException("ECOM025");
         }else 
         {
 	        if ( "Y".equals(params.get("paging")) ) 
