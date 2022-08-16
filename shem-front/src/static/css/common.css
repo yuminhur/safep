@@ -37,7 +37,8 @@ ul {padding:0px;margin:0;}
 header {width:100%;background:#fff;}
 header .top {padding:30px 0px;}
 header .top .right {text-align:right;color:#666666;}
-header .top .right .user_info {font-weight:800;margin-bottom:3px;}
+header .top .right .user_info {font-weight:700;margin-bottom:3px;}
+header .top .right .user_info span:last-child {margin-left:5px;}
 header .top .right .user_info img {width:17px;margin-right:5px;margin-bottom:-3px;}
 header .top .logo {width:210px;}
 header nav {border-top:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;position:relative;}
