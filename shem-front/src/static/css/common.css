@@ -42,8 +42,8 @@ header .top .right .user_info span:last-child {margin-left:5px;}
 header .top .right .user_info img {width:17px;margin-right:5px;margin-bottom:-3px;}
 header .top .logo {width:210px;}
 header nav {border-top:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;position:relative;}
-header nav .menu {width:690px;text-align:center;overflow:hidden;padding-top:4px;margin:auto;}
-header nav .menu li {float:left;font-size:20px;padding:18px 0px;width:230px;border-bottom:2px solid #ffffff;}
+header nav .menu {text-align:center;overflow:hidden;padding-top:4px;margin:auto;}
+header nav .menu li {display:inline-block;font-size:20px;padding:18px 0px;width:230px;border-bottom:2px solid #ffffff;}
 header nav .menu li a {color:#002452;font-weight:bold;}
 header nav .menu li:hover {font-weight:700;border-bottom:2px solid #002452;transition:0.2s;}
 header nav .menu li .sub_menu {width:230px;background-color:#fff;box-shadow: 0 8px 16px rgb(14 42 71 / 3%);position:absolute;top:73px;display:none;z-index:1000;}
