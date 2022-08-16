@@ -27,6 +27,7 @@ const baseMixins = {
 
             if (curYr>0 && curYr != '' && arrayObject !=null && Array.isArray(arrayObject)) 
             {
+                arrayObject.push({cdVal:'', cdNm:'최근 5년'})
                 curYr = curYr*-1;
                 for(let i = 0; i>curYr; i--){
                 arrayObject.push({  cdVal:(moment().add(i, "years").format(YEAR_FORMAT))
