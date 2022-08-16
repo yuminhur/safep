@@ -35,13 +35,13 @@
                     <li v-if="isOper" @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
                         <a href="#">기준관리</a>
                         <div class="sub_menu">
-                            <router-link to="/ses/srvy/workCharEvlRsltSrch">설문관리</router-link>
-                            <router-link to="/ses/srvy/workCharEvlRsltSrch">질문유형관리</router-link>
-                            <router-link to="/ses/srvy/workCharEvlRsltSrch">보기유형관리</router-link>
-                            <router-link to="/ses/srvy/workCharEvlRsltSrch">질문관리</router-link>
-                            <router-link to="/ses/srvy/workCharEvlRsltSrch">설문대상관리</router-link>
-                            <router-link to="/ses/srvy/workCharEvlRsltSrch">결과조회권한관리</router-link>
-                            <router-link to="/ses/srvy/workCharEvlRsltSrch">참조치관리</router-link>
+                            <router-link to="/ses/stnd/srvyMng">설문관리</router-link>
+                            <router-link to="/ses/stnd/qustTypeMng">질문유형관리</router-link>
+                            <router-link to="/ses/stnd/examTypeMng">보기유형관리</router-link>
+                            <router-link to="/ses/stnd/qustMng">질문관리</router-link>
+                            <router-link to="/ses/stnd/srvyTrgtMng">설문대상관리</router-link>
+                            <router-link to="/ses/stnd/rsltSrchAtrtMng">결과조회권한관리</router-link>
+                            <router-link to="/ses/stnd/jobStrsEvlMng">참조치관리</router-link>
                         </div>
                     </li>
                 </ul>
@@ -84,6 +84,7 @@ export default {
         },
         isOper() {
             if ( this.$store.getters.roleCd === 'SYS' || this.$store.getters.roleCd === 'OPER' ) {
+                console.log(this.$store.getters.roleCd);
                 return true;
             } else {
                 return false;
