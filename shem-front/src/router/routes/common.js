@@ -8,9 +8,18 @@ export default [
         }
     },
     {
-        path: '/home',
+        path: '/index.html',
+        name: 'index',
+        redirect: '/home',
+        meta: {
+            requiresAuth: false
+        }
+    },
+    {
+        path: '/home/:userId?/:userPw?',
         name: 'home',
         component: () => import("@/views/cmon/home.vue"),
+        props: true,
         meta: {
             requiresAuth: false
         }

@@ -58,12 +58,15 @@ export default {
             
             if ( WebUtil.isNotNull($this.params.userId) )
             {
+                ComUtil.login(params);
+                /*
                 $this.doPost('/shem/login.sm', params).then(function(response) {
                     
                     if ( response.data.rtnCd == '00' ) {
                         SessionUtil.setUserInfo(response.data.rtnData.userInfo);
                         SessionUtil.setMenuAuthList(response.data.rtnData.menuAuthList);
                         SessionUtil.setSrvyTrgtList(response.data.rtnData.srvyTrgtList);
+                        $this.$store.commit(types.ROLE_CD, response.data.rtnData.userInfo.roleCd);
                         $this.$store.commit(types.USER_NM, response.data.rtnData.userInfo.empNm);
                         console.log(SessionUtil.getUserInfo());
                         console.log(SessionUtil.getMenuAuthList());
@@ -77,6 +80,7 @@ export default {
                         $this.alert(error.response.data.rtnMsg);
                     }
                 });
+                */
             }      
         },
     },

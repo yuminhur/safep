@@ -26,43 +26,6 @@ export const ComUtil = {
         return err;
     },
 
-    // jQuery.fn.serializeObject = function() {
-    //     var arrayData, objectData;
-    //     arrayData = this.serializeArray();
-    //     objectData = {};
-    //     $.each(arrayData, function() {
-    //     var value;
-    //     if (this.value != null) {
-    //         value = this.value;
-    //     } else {
-    //         value = '';
-    //     }
-    //     if (objectData[this.name] != null) {
-    //         if (!objectData[this.name].push) {
-    //         objectData[this.name] = [objectData[this.name]];
-    //         }
-    //         objectData[this.name].push(value);
-    //     } else {
-    //         objectData[this.name] = value;
-    //     }
-    //     });
-    //     return objectData;
-    // };
-
-    // jQuery.fn.serializefiles = function() {
-    //     var formData = new FormData();
-    //     $.each($(this).find("input[type='file']"), function(i, tag) {
-    //         $.each($(tag)[0].files, function(i, file) {
-    //             formData.append(tag.name, file);
-    //         });
-    //     });
-    //     var params = this.serializeArray();
-    //     $.each(params, function (i, val) {
-    //         formData.append(val.name, val.value);
-    //     });
-    //     return formData;
-    // };
-
     appendFormdata : function(pFormData, data, name){
         name = name || '';
         if (typeof data === 'object'){
@@ -788,6 +751,38 @@ export const ComUtil = {
     //     });
     // },
     
+    login : function(params) {
+        let $this = this;
+
+        if ( WebUtil.isNull(params.userId) ) {
+            WebUtil.alert('아이디를 입력해주시기 바랍니다.');
+        } else if ( WebUtil.isNull(params.userPw) ) {
+            WebUtil.alert('비밀번호를 입력해주시기 바랍니다.');
+        } else {
+
+            axios.post('/shem/login.sm', params).then(function(response) {
+                if ( response.data.rtnCd == '00' ) {
+                    SessionUtil.setUserInfo(response.data.rtnData.userInfo);
+                    SessionUtil.setMenuAuthList(response.data.rtnData.menuAuthList);
+                    SessionUtil.setSrvyTrgtList(response.data.rtnData.srvyTrgtList);
+                    store.commit(types.ROLE_CD, response.data.rtnData.userInfo.roleCd);
+                    store.commit(types.USER_NM, response.data.rtnData.userInfo.empNm);
+                    console.log(SessionUtil.getUserInfo());
+                    console.log(SessionUtil.getMenuAuthList());
+                    console.log(SessionUtil.getSrvyTrgtList());
+                    router.replace({name: 'home'});
+                } else {
+                    WebUtil.alert(response.data.rtnMsg);
+                }
+            }, function(error) {
+                if ( !!error.response.data.rtnMsg ) {
+                    WebUtil.alert(error.response.data.rtnMsg);
+                }
+        
+            });
+        }
+    },
+
     logout : function() {
         let $this = this;
         axios.post('/shem/logout.sm').then(function(response) {
