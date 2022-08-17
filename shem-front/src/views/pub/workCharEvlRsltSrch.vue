@@ -6,12 +6,14 @@
             <ul class="search_list">
                 <li>
                     <span class="dot_text">소속</span><br>
-                    <InputText Disabled class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="value1" placeholder="S1CCL" />
+                    <InputText Disabled class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text"
+                        v-model="value1" placeholder="S1CCL" />
                     <a class="tree_btn" v-on:click="showYn= true">검색</a>
                 </li>
                 <li>
                     <span class="dot_text">성명</span><br>
-                    <InputText Disabled class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="value1" placeholder="김동국" />
+                    <InputText Disabled class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text"
+                        v-model="value1" placeholder="김동국" />
                 </li>
                 <li>
                     <span class="dot_text">시행연도</span><br>
@@ -27,43 +29,42 @@
         <div class="border_box">
             <DataTable :value="customers" :paginator="true" :rows="10"
                 paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink"
-                :responsiveLayout="scroll"
-                currentPageReportTemplate="Showing {first} to {last} of {totalRecords}">
+                :responsiveLayout="scroll" currentPageReportTemplate="Showing {first} to {last} of {totalRecords}">
                 <ColumnGroup type="header">
                     <Row>
-                        <Column header="성별"      :rowspan="2" field="name"/>
-                        <Column header="소속"      :rowspan="2" field="blng"/>
-                        <Column header="시행년도"      :rowspan="2" field="year"/>
-                        <Column header="평가평"      :rowspan="2" field="title"/>
-                        <Column header="안전행동"   :colspan="2" />
+                        <Column header="성별" :rowspan="2" field="name" />
+                        <Column header="소속" :rowspan="2" field="blng" />
+                        <Column header="시행년도" :rowspan="2" field="year" />
+                        <Column header="평가평" :rowspan="2" field="title" />
+                        <Column header="안전행동" :colspan="2" />
                         <Column header="불안전행동" :colspan="2" />
-                        <Column header="안전소양"   :colspan="2" />
+                        <Column header="안전소양" :colspan="2" />
                         <Column header="분석표" :rowspan="2" />
-                        <Column header="재평가"     :rowspan="2" />
+                        <Column header="재평가" :rowspan="2" />
                     </Row>
                     <Row>
-                        <Column header="평균" field="avg1"/>
-                        <Column header="수준" field="grd1"/>
-                        <Column header="평균" field="avg2"/>
-                        <Column header="수준" field="grd2"/>
-                        <Column header="평균" field="avg3"/>
-                        <Column header="수준" field="grd3"/>
+                        <Column header="평균" field="avg1" />
+                        <Column header="수준" field="grd1" />
+                        <Column header="평균" field="avg2" />
+                        <Column header="수준" field="grd2" />
+                        <Column header="평균" field="avg3" />
+                        <Column header="수준" field="grd3" />
                     </Row>
                 </ColumnGroup>
                 <Column field="name">
                     <template #body="rlst">
-                            <div class="table_pf">
-                                <div><img :src="require('@/static/img/custom/profile.png')" /></div>
-                                <div>
-                                    <b>{{rlst.data.name}}{{rlst.data.titleNm}}</b><br>
-                                    <span>{{rlst.data.levelNm}}</span>
-                                </div>
+                        <div class="table_pf">
+                            <div><img :src="require('@/static/img/custom/profile.png')" /></div>
+                            <div>
+                                <b>{{rlst.data.name}}{{rlst.data.titleNm}}</b><br>
+                                <span>{{rlst.data.levelNm}}</span>
                             </div>
+                        </div>
                     </template>
                 </Column>
-                <Column field="blng" ></Column>
-                <Column field="year" ></Column>
-                <Column field="title" ></Column>
+                <Column field="blng"></Column>
+                <Column field="year"></Column>
+                <Column field="title"></Column>
                 <Column field="avg1"></Column>
                 <Column field="grd1"></Column>
                 <Column field="avg2"></Column>
@@ -80,7 +81,7 @@
                         <Button type="button" label="재평가" class="p-button-secondary"></Button>
                     </template>
                 </Column>
-            </DataTable>  
+            </DataTable>
         </div>
     </div>
     <!--검색 트리-->
@@ -89,12 +90,8 @@
             <a class="popup_close" v-on:click="showYn= false"><i class="pi pi-times" style="font-size:24px;"></i></a>
             <div class="tit_c">소속선택</div>
             <div class="tree_wrap">
-                <Tree 
-                    :value="nodes" 
-                    selectionMode="checkbox"
-                    v-model:selectionKeys="selectedKeys3"
-                    @nodeSelect="onNodeSelect"
-                    @nodeUnselect="onNodeUnselect">
+                <Tree :value="nodes" selectionMode="checkbox" v-model:selectionKeys="selectedKeys3"
+                    @nodeSelect="onNodeSelect" @nodeUnselect="onNodeUnselect">
                 </Tree>
             </div>
             <a class="btn_next_sm">선택</a>
