@@ -116,11 +116,11 @@
             v-model:rows="authDetlParams.rowCount"
             :rowsPerPageOptions="[5,10,15]" 
             responsiveLayout="scroll"
+            v-model:first="authDetlParams.first"
             
             :value="authDetlList.rsltSrchAuthList"
             :lazy="true" 
             :totalRecords="authDetlParams.totalCount"
-            :loading="authDetlParams.loading"
             @page="onPageAuthDetl($event)"
             v-model:selection="authDetlList.selectedCustomers" 
             :rowHover="true" 
@@ -129,6 +129,7 @@
                 <!-- 헤더 -->
                 <ColumnGroup type="header">
                     <Row>
+                        <Column header ="선택"       :rowspan="2"></Column>
                         <Column header ="조회자 정보" :colspan="3" ></Column>
                         <Column header ="대상자 정보" :colspan="3" ></Column>                                                
                     </Row>
@@ -136,7 +137,12 @@
                         <Column v-for="col of authDetlList.colModelsSrchDetl" :key="col.field" :header="col.header" :hidden="col.hidden"  :field="col.field" :selectionMode="col.selectionMode" :headerStyle="col.headerStyle" ></Column>
                     </Row>
                 </ColumnGroup> 
-                <!-- 리스트 -->                
+                <!-- 리스트 -->    
+                <Column field="result" header="선택">
+                    <template #body="{data}">
+                        <Checkbox :name="data" :value="data"  v-model="authDetlList.selectedCustomers" v-on:click="checkBox(data)"></Checkbox>
+                    </template>
+                </Column>  
                 <Column v-for="col of authDetlList.colModelsSrchDetl" :key="col.field" :field="col.field"  :hidden="col.hidden" :bodyStyle="col.bodyStyle" :selectionMode="col.selectionMode" :headerStyle="col.headerStyle" ></Column>
             </DataTable>
         </div>
@@ -170,7 +176,7 @@ import ColumnGroup from 'primevue/columngroup'          ;
 import Row         from 'primevue/row'                  ;
 import Button      from 'primevue/button'               ;
 import Toolbar     from 'primevue/toolbar'              ;
-import Paginator   from 'primevue/paginator'            ;
+import Checkbox    from 'primevue/checkbox'             ;
 import OrgTree     from '@/components/orgTree.vue'      ;
 import baseMixins  from '@/views/mixins/baseMixins.vue' ;
 import {WebUtil  } from '@/utils/webUtil.js'            ;
@@ -186,7 +192,7 @@ export default {
       , Row
       , Button
       , Toolbar
-      , Paginator
+      , Checkbox
       
     },
     data: function() {
@@ -223,6 +229,7 @@ export default {
               , rowCount          : 5
               , currentIndex      : 0
               , totalCount        : 0
+              , first             : 0
               , srvyNo            : '' //설문_번호
               , srvyEnfcYy        : '' //설문_시행_년
               , srvyDivCd         : '' //설문_구문_코드
@@ -313,14 +320,13 @@ export default {
         {
             let $this = this;
             $this.authDetlList.colModelsSrchDetl  = 
-            ([ 
-                {selectionMode: "multiple"  , headerStyle: {'width': '3rem'}           , hidden : false ,  sortable: true , bodyStyle: {}            },
-                {field: "srchUserOrgFullNm"  , header: "소속"           , hidden : false ,  sortable: true , bodyStyle: {}                           },
+            ([
+                {field: "srchUserOrgFullNm"  , header: "소속"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'}       },
                 {field: "srchUserNm"         , header: "이름"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "srchUserId"         , header: "ID"             , hidden : false ,  sortable: true , bodyStyle: {}                           },
-                {field: "trgtUserOrgFullNm"  , header: "소속"           , hidden : false ,  sortable: true , bodyStyle: {}                           },
+                {field: "srchUserId"         , header: "ID"             , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'}       },
+                {field: "trgtUserOrgFullNm"  , header: "소속"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'}       },
                 {field: "trgtUserNm"         , header: "이름"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "trgtUserId"         , header: "ID"             , hidden : false ,  sortable: true , bodyStyle: {}                           },
+                {field: "trgtUserId"         , header: "ID"             , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'}       },
             ])
         },
         //시행_연도-선택
@@ -344,7 +350,7 @@ export default {
         {
             let $this = this;
             $this.initGridSrchDetl();
-            $this.searchRsltSrchAuthDetlList();
+            $this.searchRsltSrchAuthDetlList(true);
         },
         //설문_명 조회
         searchSrvyNm: function()
@@ -368,12 +374,16 @@ export default {
             });
         },
         //결과 조회 권한 상세 리스트 조회
-        searchRsltSrchAuthDetlList: function()
+        searchRsltSrchAuthDetlList: function(isSearch)
         {
             let $this  = this;
-            let params = _.extend({}, $this.authDetlParams);
             $this.authDetlList.rsltSrchAuthList = [];
-
+            if ( isSearch ) 
+            {
+                $this.authDetlParams.currentIndex = 0;
+                $this.authDetlParams.first        = 0;
+            }
+            let params = _.extend({}, $this.authDetlParams);
             $this.doPost("/ses/stnd/rsltSrchAuthMng/searchRsltSrchAuthDetlList.ss", params).then(function(response)
             {
                 if ( response.data.rtnCd === '00' )
@@ -383,6 +393,7 @@ export default {
                 }
                 else
                 {
+                    $this.authBaseParams.totalCount = 0;
                     $this.alert(response.data.rtnMsg);    
                 }
             });
@@ -390,27 +401,12 @@ export default {
         onPageAuthDetl(event) {
             console.log(event);
             this.authDetlParams.currentIndex = event.page;
-            this.searchRsltSrchAuthDetlList();
+            this.searchRsltSrchAuthDetlList(false);
         },
-        onSelectAllChangeAuthDetl(event) {
-            const selectAll = event.checked;
-
-            // if (selectAll) {
-            //     this.customerService.getCustomers().then(data => {
-            //         this.selectAll = true;
-            //         this.selectedCustomers = data.customers;
-            //     });
-            // }
-            // else {
-            //     this.selectAll = false;
-            //     this.selectedCustomers = [];
-            // }
-        },
-        onRowSelectAuthDetl() {
-            this.authDetlList.selectAll = this.authDetlList.selectedCustomers.length === this.authDetlList.totalRecords
-        },
-        onRowUnselectAuthDetl() {
-            this.authDetlList.selectAll = false;
+        checkBox: function(data)
+        {
+            let $this = this;
+            console.log(data);
         }
     },
     updated: function () {
