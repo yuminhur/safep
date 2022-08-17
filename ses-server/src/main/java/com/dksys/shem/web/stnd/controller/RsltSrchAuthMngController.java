@@ -30,13 +30,51 @@ public class RsltSrchAuthMngController {
 	private RsltSrchAuthMngService rsltSrchAuthMngService;
 	
 	//결과 조회 권한 조회
-	@RequestMapping("/stnd/rsltSrchAuthMng/searchRsltSrchAuthList.ss")
-	public RtnMsg<Map<String, Object>> searchRsltSrchAuthList(@RequestBody Map<String, Object> params) throws BizException{
+	@RequestMapping("/stnd/rsltSrchAuthMng/searchRsltSrchAuthBaseList.ss")
+	public RtnMsg<Map<String, Object>> searchRsltSrchAuthBaseList(@RequestBody Map<String, Object> params) throws BizException{
 		
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
         Map<String, Object> rtnMap = new HashMap<>();
 		
-        List<Map<String, Object>> rsltSrchAuthList = rsltSrchAuthMngService.searchRsltSrchAuthList(params);
+        List<Map<String, Object>> rsltSrchAuthList = rsltSrchAuthMngService.searchRsltSrchAuthBaseList(params);
+        
+        if(rsltSrchAuthList.size()==0) 
+        {
+        	throw new BizException("ECOM025");
+        }else 
+        {
+	        if ( "Y".equals(params.get("paging")) ) 
+	        {
+	        	rtnMsg.setTotalCount(rsltSrchAuthMngService.searchRsltSrchAuthBaseTotalCount(params));
+	        }		
+        }
+		rtnMap.put("rsltSrchAuthList", rsltSrchAuthList);
+        rtnMsg.setRtnData(rtnMap);
+                
+		return rtnMsg;
+	}
+	//설문명 조회
+	@RequestMapping("/stnd/rsltSrchAuthMng/searchSrvyNm.ss")
+	public RtnMsg<Map<String, Object>> searchSrvyNm(@RequestBody Map<String, Object> params) throws BizException{
+		
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+        Map<String, Object> rtnMap = new HashMap<>();
+		
+        List<Map<String, Object>> srvyNmList = rsltSrchAuthMngService.searchSrvyNm(params);
+        
+		rtnMap.put("srvyNmList", srvyNmList);
+        rtnMsg.setRtnData(rtnMap);
+                
+		return rtnMsg;
+	}
+	//결과조회권한 상세 조회
+	@RequestMapping("/stnd/rsltSrchAuthMng/searchRsltSrchAuthDetlList.ss")
+	public RtnMsg<Map<String, Object>> searchRsltSrchAuthDetlList(@RequestBody Map<String, Object> params) throws BizException{
+		
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+        Map<String, Object> rtnMap = new HashMap<>();
+		
+        List<Map<String, Object>> rsltSrchAuthList = rsltSrchAuthMngService.searchRsltSrchAuthDetlList(params);
         
         if(rsltSrchAuthList.size()==0) 
         {
@@ -45,12 +83,22 @@ public class RsltSrchAuthMngController {
         {
 	        if ( "Y".equals(params.get("paging")) ) 
 	        {
-	        	rtnMsg.setTotalCount(rsltSrchAuthMngService.searchRsltSrchAuthTotalCount(params));
+	        	rtnMsg.setTotalCount(rsltSrchAuthMngService.searchRsltSrchAuthDetlTotalCount(params));
 	        }		
         }
 		rtnMap.put("rsltSrchAuthList", rsltSrchAuthList);
         rtnMsg.setRtnData(rtnMap);
                 
+		return rtnMsg;
+	}
+	//결과조회권한 삭제
+	@RequestMapping("/stnd/rsltSrchAuthMng/deleteRsltSrchAuthData.ss")
+	public RtnMsg<Map<String, Object>> deleteRsltSrchAuthData(@RequestBody Map<String, Object> params) throws BizException{
+		
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+		
+        rsltSrchAuthMngService.deleteRsltSrchAuthData(params);
+        
 		return rtnMsg;
 	}
 }

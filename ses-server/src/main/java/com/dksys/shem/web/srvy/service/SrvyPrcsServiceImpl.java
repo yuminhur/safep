@@ -14,6 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.dksys.shem.exception.BizException;
+import com.dksys.shem.exception.SysException;
 import com.dksys.shem.web.cmon.service.WorkCharEvlAnalService;
 
 @Service("srvyPrcsService")
@@ -62,9 +63,21 @@ public class SrvyPrcsServiceImpl implements SrvyPrcsService
 	 //답 저장
 	 public void saveEvlRslt(Map<String, Object> params) throws BizException {
 		 
-		 this.insertEvlRslt(params);
+		 Map<String, Object> srvyInfo = (Map<String, Object>) params.get("srvyInfo");
 		 
-		 this.insertWorkCharEvlRslt(params);
+		 if(srvyInfo.get("srvyDivCd").equals("WORK_CHAR")) 
+		 {
+			 this.insertEvlRslt(params);
+			 this.insertWorkCharEvlRslt(params);
+		 }
+		 else if(srvyInfo.get("srvyDivCd").equals("JOB_STRS")) 
+		 {
+			 this.insertEvlRslt(params);
+			 //직무스트레스_서비스
+		 }else {
+			 throw new BizException("EFIL001"); //파일 저장에 실패하였습니다.
+		 }
+			 
 	 }
 	 
 	 //답변_이력 insert, 설문_대상 update

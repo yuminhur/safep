@@ -17,16 +17,60 @@ public class RsltSrchAuthMngServiceImpl implements RsltSrchAuthMngService
    private SqlSessionTemplate dao;
    
    //결과조회권한 조회	
-   public List<Map<String, Object>> searchRsltSrchAuthList(Map<String, Object> params)
+   public List<Map<String, Object>> searchRsltSrchAuthBaseList(Map<String, Object> params)
    {  
-      List<Map<String, Object>> rsltSrchAuthList = dao.selectList("stnd.rsltSrchAuthMng.searchRsltSrchAuthList", params);
+      List<Map<String, Object>> rsltSrchAuthList = dao.selectList("stnd.rsltSrchAuthMng.searchRsltSrchAuthBaseList", params);
       
       return rsltSrchAuthList;
    }
+   
    //결과조회권한 cnt
-   public int searchRsltSrchAuthTotalCount(Map<String, Object> params) throws BizException
+   public int searchRsltSrchAuthBaseTotalCount(Map<String, Object> params) throws BizException
    {
-      return dao.selectOne("stnd.rsltSrchAuthMng.searchRsltSrchAuthTotalCount", params);
+      return dao.selectOne("stnd.rsltSrchAuthMng.searchRsltSrchAuthBaseTotalCount", params);
+   }
+   
+   //설문명 조회
+   public List<Map<String, Object>> searchSrvyNm(Map<String, Object> params)
+   {  
+      List<Map<String, Object>> srvyNmList = dao.selectList("stnd.rsltSrchAuthMng.searchSrvyNm", params);
+      
+      return srvyNmList;
+   }
+   
+   //결과조회권한 상세 조회
+   public List<Map<String, Object>> searchRsltSrchAuthDetlList(Map<String, Object> params)
+   {  
+      List<Map<String, Object>> rsltSrchAuthList = dao.selectList("stnd.rsltSrchAuthMng.searchRsltSrchAuthDetlList", params);
+      
+      return rsltSrchAuthList;
+   }
+   
+   //결과조회권한 상세 cnt 조회
+   public int searchRsltSrchAuthDetlTotalCount(Map<String, Object> params) throws BizException
+   {
+      return dao.selectOne("stnd.rsltSrchAuthMng.searchRsltSrchAuthDetlTotalCount", params);
+   }
+   
+   //결과조회권한 삭제
+   public void deleteRsltSrchAuthData(Map<String, Object> params) throws BizException
+   {
+	  int saveCnt = 0;
+	  
+	  List<Map<String, Object>> rsltSrchAuthData = (List<Map<String, Object>>) params.get("selectedData");
+	  
+	  Object userId = params.get("userId");
+	  
+	  for (Map<String, Object> info : rsltSrchAuthData) 
+	  {
+		 info.put("userId", userId);
+		 System.out.println("info얌"+info);
+	     saveCnt += dao.delete("stnd.rsltSrchAuthMng.deleteRsltSrchAuthData", info);
+	  }
+	  if ( saveCnt == 0 )
+	  {
+	     throw new BizException("ECOM999", new String[]{"삭제 실패하였습니다."});
+      }
    }
 
 }

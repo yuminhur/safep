@@ -3,77 +3,178 @@
 
 <mapper namespace = "stnd.rsltSrchAuthMng">
 
-   <!--안전특성평가리포트 조회-->
+   <!--결과조회권한 조회-->
    <sql id = "search">
-   WITH _TMP AS
-   (
-      SELECT    TSB.SRVY_ENFC_YY                               AS SRVY_ENFC_YY           --설문_시행_년
-              , TSB.SRVY_DIV_CD                                AS SRVY_DIV_CD            --설문_구분_코드
-              , (
-                   SELECT CD_NM
-                   FROM   SHEM_MAIN.TB_SHEM_CD_DETL CD
-                   WHERE  TSB.SRVY_DIV_CD = CD.CD_VAL 
-                )                                              AS SRVY_DIV_CD_NM         --설문_구분_코드_명
-              , TSB.SRVY_NM                                    AS SRVY_NM                --설문_명
-              , RSA.SRCH_AUTH_NO                               AS SRCH_AUTH_NO           --조회_권한_번호
-              , RSA.SRCH_USER_ORG_FULL_NM                      AS SRCH_USER_ORG_FULL_NM  --조회_자_부서_전체_명  
-              , (
-                   SELECT OP.DISPLAY_NAME
-                   FROM   SHEM_MAIN.ORG_PERSON OP 
-                   WHERE  OP.SOCIAL_PER_ID = RSA.SRCH_USER_ID 
-                )                                              AS SRCH_USER_NM           --조회_자_명
-              , RSA.SRCH_USER_ID                               AS SRCH_USER_ID           --조회_자_ID
-              , RSA.TRGT_USER_ORG_FULL_NM                      AS TRGT_USER_ORG_FULL_NM  --대상_자_부서_전체_명
-              , (
-                   SELECT OP.DISPLAY_NAME 
-                   FROM   SHEM_MAIN.ORG_PERSON OP  
-                   WHERE  OP.SOCIAL_PER_ID = RSA.TRGT_USER_ID  
-                )                                              AS TRGT_USER_NM           --조회_자_명     
-       	     , RSA.TRGT_USER_ID                               AS TRGT_USER_ID           --조회_자_ID     
-	  FROM      SHEM_HEALTH.TB_SES_RSLT_SRCH_AUTH RSA
-	            INNER JOIN SHEM_HEALTH.TB_SES_SRVY_BASE TSB
-	                    ON RSA.SRVY_NO = TSB.SRVY_NO
-	  WHERE     1=1
-	  AND       TSB.SRVY_ENFC_YY BETWEEN TO_CHAR(add_months(sysdate,-48),'yyyy') AND TO_CHAR(sysdate,'yyyy-mm-dd') 
-	  <if test="srvyEnfcYy != null and srvyEnfcYy != '' ">
-	  AND       TSB.SRVY_ENFC_YY = #{srvyEnfcYy}                                 </if>    --설문_시행_연도 
-	  <if test="srvyDivCd != null and srvyDivCd != '' ">
-	  AND       TSB.SRVY_DIV_CD  = #{srvyDivCd}                                  </if>    --설문_구분_코드
-	  <if test="srvyNm != null and srvyNm != '' ">
-	  AND       TSB.SRVY_NM LIKE  '%'||#{srvyNm}||'%'                            </if>    --설문_명
-	  <if test="srchUserOrgFullNm != null and srchUserOrgFullNm != '' ">
-	  AND       RSA.SRCH_USER_ORG_FULL_NM LIKE '%'||'#{srchUserOrgFullNm}||'%'   </if> --조회_자_부서_전체_명
-	  <if test="srchUserNm != null and srchUserNm != '' ">
-	  AND       (SELECT OP.DISPLAY_NAME FROM SHEM_MAIN.ORG_PERSON OP WHERE OP.SOCIAL_PER_ID = RSA.SRCH_USER_ID ) = #{srchUserNm}   </if> --조회_자_이름
-	  <if test="srchUserId != null and srchUserId != '' ">
-	  AND       RSA.SRCH_USER_ID = #{srchUserId}                                 </if> --조회_자_ID
-	  <if test="trgtUserOrgFullNm != null and trgtUserOrgFullNm != '' ">
-	  AND       RSA.TRGT_USER_ORG_FULL_NM LIKE '%'||#{trgtUserOrgFullNm}||'%'    </if> --대상_자_부서_전체_명
-	  <if test="trgtUserNm != null and trgtUserNm != '' ">
-	  AND       (SELECT OP.DISPLAY_NAME FROM SHEM_MAIN.ORG_PERSON OP WHERE OP.SOCIAL_PER_ID = RSA.TRGT_USER_ID ) = #{trgtUserNm}   </if> --대상_자_이름
-	  <if test="trgtUserId != null and trgtUserId != '' "> 
-	  AND       RSA.TRGT_USER_ID = #{trgtUserId}                                 </if> --대상_자_ID
-	  ORDER BY  TSB.SRVY_ENFC_YY               --설문_시행_연도
-	          , TSB.SRVY_DIV_CD                --설문_구분_코드
-	          , RSA.SRCH_USER_ORG_FULL_NM      --조회_자_부서_전체_명
-	          , RSA.SRCH_AUTH_NO               --조회_권한_번호
-
-   )
+      WITH _TMP AS
+      (
+         SELECT    TSB.SRVY_ENFC_YY                               AS SRVY_ENFC_YY           --설문_시행_년
+                 , TSB.SRVY_DIV_CD                                AS SRVY_DIV_CD            --설문_구분_코드
+                 , (
+                      SELECT CD_NM
+                      FROM   SHEM_MAIN.TB_SHEM_CD_DETL CD
+                      WHERE  TSB.SRVY_DIV_CD = CD.CD_VAL 
+                   )                                              AS SRVY_DIV_CD_NM         --설문_구분_코드_명
+                 , TSB.SRVY_NM                                    AS SRVY_NM                --설문_명
+                 , RSA.SRCH_AUTH_NO                               AS SRCH_AUTH_NO           --조회_권한_번호
+                 , RSA.SRCH_USER_ORG_FULL_NM                      AS SRCH_USER_ORG_FULL_NM  --조회_자_부서_전체_명  
+                 , (
+                      SELECT OP.DISPLAY_NAME
+                      FROM   SHEM_MAIN.ORG_PERSON OP 
+                      WHERE  OP.SOCIAL_PER_ID = RSA.SRCH_USER_ID 
+                   )                                              AS SRCH_USER_NM           --조회_자_명
+                 , RSA.SRCH_USER_ID                               AS SRCH_USER_ID           --조회_자_ID
+                 , RSA.TRGT_USER_ORG_FULL_NM                      AS TRGT_USER_ORG_FULL_NM  --대상_자_부서_전체_명
+                 , (
+                      SELECT OP.DISPLAY_NAME 
+                      FROM   SHEM_MAIN.ORG_PERSON OP  
+                      WHERE  OP.SOCIAL_PER_ID = RSA.TRGT_USER_ID  
+                   )                                              AS TRGT_USER_NM           --대상_자_명     
+       	         , RSA.TRGT_USER_ID                               AS TRGT_USER_ID           --대상_자_ID     
+   	     FROM      SHEM_HEALTH.TB_SES_RSLT_SRCH_AUTH RSA
+	               INNER JOIN SHEM_HEALTH.TB_SES_SRVY_BASE TSB
+	                       ON RSA.SRVY_NO = TSB.SRVY_NO
+	     WHERE     1=1
+		 AND       RSA.DEL_YN  = 'N'	     
+	     AND       TSB.SRVY_ENFC_YY BETWEEN TO_CHAR(add_months(sysdate,-48),'yyyy') AND TO_CHAR(sysdate,'yyyy-mm-dd') 
+	     <if test="srvyEnfcYy != null and srvyEnfcYy != '' ">
+	     AND       TSB.SRVY_ENFC_YY = #{srvyEnfcYy}                                 </if>   --설문_시행_연도 
+	     <if test="srvyDivCd != null and srvyDivCd != '' ">
+	     AND       TSB.SRVY_DIV_CD  = #{srvyDivCd}                                  </if>   --설문_구분_코드
+	     <if test="srvyNm != null and srvyNm != '' ">
+	     AND       TSB.SRVY_NM LIKE  '%'||#{srvyNm}||'%'                            </if>   --설문_명
+	     <if test="srchUserOrgFullNm != null and srchUserOrgFullNm != '' ">
+	     AND       RSA.SRCH_USER_ORG_FULL_NM LIKE '%'||#{srchUserOrgFullNm}||'%'    </if>   --조회_자_부서_전체_명
+	     <if test="srchUserNm != null and srchUserNm != '' ">
+	     AND       (SELECT OP.DISPLAY_NAME FROM SHEM_MAIN.ORG_PERSON OP WHERE OP.SOCIAL_PER_ID = RSA.SRCH_USER_ID ) = #{srchUserNm}   </if> --조회_자_이름
+	     <if test="srchUserId != null and srchUserId != '' ">
+	     AND       RSA.SRCH_USER_ID = #{srchUserId}                                 </if>   --조회_자_ID
+	     <if test="trgtUserOrgFullNm != null and trgtUserOrgFullNm != '' ">
+	     AND       RSA.TRGT_USER_ORG_FULL_NM LIKE '%'||#{trgtUserOrgFullNm}||'%'    </if>   --대상_자_부서_전체_명
+	     <if test="trgtUserNm != null and trgtUserNm != '' ">
+	     AND       (SELECT OP.DISPLAY_NAME FROM SHEM_MAIN.ORG_PERSON OP WHERE OP.SOCIAL_PER_ID = RSA.TRGT_USER_ID ) = #{trgtUserNm}   </if> --대상_자_이름
+	     <if test="trgtUserId != null and trgtUserId != '' "> 
+	     AND       RSA.TRGT_USER_ID = #{trgtUserId}                                 </if>   --대상_자_ID
+	     ORDER BY  TSB.SRVY_ENFC_YY               --설문_시행_연도
+	             , TSB.SRVY_DIV_CD                --설문_구분_코드
+	             , RSA.SRCH_AUTH_NO               --조회_권한_번호
+	             , RSA.SRCH_USER_ORG_FULL_NM      --조회_자_부서_전체_명
+	             , (
+                      SELECT OP.DISPLAY_NAME
+                      FROM   SHEM_MAIN.ORG_PERSON OP 
+                      WHERE  OP.SOCIAL_PER_ID = RSA.SRCH_USER_ID 
+                   )                              --조회_자_명
+	             , RSA.TRGT_USER_ORG_FULL_NM      --대상_자_부서_전체_명
+	             , (
+                      SELECT OP.DISPLAY_NAME 
+                      FROM   SHEM_MAIN.ORG_PERSON OP  
+                      WHERE  OP.SOCIAL_PER_ID = RSA.TRGT_USER_ID  
+                   )                              --대상_자_명
+   
+      )
    </sql>
-
-   <select id="searchRsltSrchAuthList" resultType="mybatisMap">
-   <include refid="search" />
-   <if test='paging.equals("Y")' >
-   	  <include refid="SYS.PAGE" />	</if>
-   <if test='paging.equals("N")' >
+   
+   <!--결과조회권한 조회-->
+   <select id = "searchRsltSrchAuthBaseList" resultType="mybatisMap">
+   <include refid = "search" />
+   <if test = 'paging.equals("Y")' >
+   	  <include refid = "SYS.PAGE" />	</if>
+   <if test = 'paging.equals("N")' >
       SELECT   *
       FROM     _TMP   				</if>
    </select>
    
-   <select id="searchRsltSrchAuthTotalCount" resultType="int">
-   <include refid="search" />
-   SELECT COUNT(1)
-   FROM   _TMP
+   <!--결과조회권한 cnt 조회-->
+   <select id = "searchRsltSrchAuthBaseTotalCount" resultType="int">
+   <include refid = "search" />
+      SELECT COUNT(1)
+      FROM   _TMP
    </select>
+   
+   <!--설문명 조회-->
+   <select id = "searchSrvyNm" resultType="mybatisMap">
+      SELECT    SB.SRVY_NO
+              , SB.SRVY_NM
+      FROM	     SHEM_HEALTH.TB_SES_SRVY_BASE SB
+      WHERE     1=1
+      AND       TO_CHAR(sysdate,'yyyymmdd') BETWEEN SB.RSLT_SRCH_PER_FR AND SB.RSLT_SRCH_PER_TO
+      <if test="srvyEnfcYy != null and srvyEnfcYy != '' ">
+      AND       SB.SRVY_ENFC_YY = #{srvyEnfcYy}       </if>    --설문_시행_연도
+      <if test="srvyEnfcYy == null and srvyEnfcYy == '' ">
+      AND       TSB.SRVY_ENFC_YY BETWEEN TO_CHAR(add_months(sysdate,-48),'yyyy') AND TO_CHAR(sysdate,'yyyy-mm-dd')  </if>    --설문_시행_연도
+      AND       SB.SRVY_DIV_CD  = #{srvyDivCd}
+      ORDER BY  SB.SRVY_ENFC_YY
+   </select>
+   
+   <!--결과조회권한 상세 조회 -->
+   <sql id = "searchDetl">
+      WITH _TMP AS
+      (
+	   	 SELECT     RSA.SRVY_NO                              AS SRVY_NO                      --설문_번호	           
+		          , RSA.SRCH_AUTH_NO                         AS SRCH_AUTH_NO                 --조회_권한_번호	        
+		          , RSA.SRCH_USER_ID                         AS SRCH_USER_ID                 --조회_자_ID	        
+		          , (
+		               SELECT OP.DISPLAY_NAME
+		               FROM   SHEM_MAIN.ORG_PERSON OP 
+		               WHERE  OP.SOCIAL_PER_ID = RSA.SRCH_USER_ID 
+		            )                                        AS SRCH_USER_NM                 --조회_자_명
+		          , RSA.SRCH_USER_ORG_FULL_ID                AS SRCH_USER_ORG_FULL_ID        --조회_자_부서_전체_ID    
+		          , RSA.SRCH_USER_ORG_FULL_NM                AS SRCH_USER_ORG_FULL_NM        --조회_자_부서_전체_ID    
+		          , RSA.TRGT_USER_ID                         AS TRGT_USER_ID                 --대상_자_ID	        
+		          , (
+		               SELECT OP.DISPLAY_NAME
+		               FROM   SHEM_MAIN.ORG_PERSON OP 
+		               WHERE  OP.SOCIAL_PER_ID = RSA.TRGT_USER_ID 
+		            )                                        AS TRGT_USER_NM                 --대상_자_명          
+		          , RSA.TRGT_USER_ORG_FULL_ID                AS TRGT_USER_ORG_FULL_ID        --대상_자_부서_전체_ID    
+		          , RSA.TRGT_USER_ORG_FULL_NM                AS TRGT_USER_ORG_FULL_NM        --대상_자_부서_전체_ID    
+		          , RSA.DEL_YN                               AS DEL_YN                       --삭제_여부           
+	 	   FROM     SHEM_HEALTH.TB_SES_RSLT_SRCH_AUTH RSA
+ 		   WHERE    1=1
+		   AND      RSA.DEL_YN  = 'N'
+		   AND      RSA.SRVY_NO = #{srvyNo}
+		   ORDER BY RSA.SRCH_AUTH_NO                                --조회_권한_번호
+			      , RSA.SRCH_USER_ORG_FULL_NM                      --조회_자_부서_전체_명
+			      , (
+		               SELECT OP.DISPLAY_NAME
+		               FROM   SHEM_MAIN.ORG_PERSON OP 
+		               WHERE  OP.SOCIAL_PER_ID = RSA.SRCH_USER_ID 
+		            )                                             --조회_자_명
+			      , RSA.TRGT_USER_ORG_FULL_NM                     --대상_자_부서_전체_명
+			      , (
+		               SELECT OP.DISPLAY_NAME
+		               FROM   SHEM_MAIN.ORG_PERSON OP 
+		               WHERE  OP.SOCIAL_PER_ID = RSA.TRGT_USER_ID 
+		            )                                             --대상_자_명
+      )	       
+   </sql> 
+   
+    <!--결과조회권한 상세 조회-->
+   <select id = "searchRsltSrchAuthDetlList" resultType="mybatisMap">
+   <include refid = "searchDetl" />
+   <if test = 'paging.equals("Y")' >
+   	  <include refid = "SYS.PAGE" />	</if>
+   <if test = 'paging.equals("N")' >
+      SELECT   *
+      FROM     _TMP   				</if>
+   </select>
+   
+   <!--결과조회권한 상세 cnt 조회-->
+   <select id = "searchRsltSrchAuthDetlTotalCount" resultType="int">
+   <include refid = "searchDetl" />
+      SELECT COUNT(1)
+      FROM   _TMP
+   </select>
+   
+   <!--결과조회권한 삭제-->
+   <update id="deleteRsltSrchAuthData">
+      UPDATE SHEM_HEALTH.TB_SES_RSLT_SRCH_AUTH RSA
+      SET    RSA.DEL_YN            = 'Y'
+           , RSA.UPDATE_DT         = SYSDATE         --수정_일자
+           , RSA.UPDATE_USER_ID    = #{userId}       --수정자
+      WHERE  1=1 
+      AND    RSA.SRVY_NO           = #{srvyNo}       --설문_번호
+      AND    RSA.SRCH_AUTH_NO      = #{srchAuthNo}   --조회_권한_번호
+   </update>
+  
    
 </mapper>
