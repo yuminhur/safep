@@ -23,6 +23,8 @@ public class TbShemUserRoleJob
 		
 		shemDao.insert("shem.main.saveTbShemUserRole");
 		
+		shemDao.update("shem.main.updatePswd");
+		
 		log.info("prcess end");
 	}
 }
