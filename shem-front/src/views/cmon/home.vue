@@ -3,13 +3,13 @@
         <ul class="main_menu">
             <li>
                 <img :src="require('@/static/img/custom/menu1.png')" class="logo"><br>
-               <router-link to="/pub/srvyGuide">
+               <router-link to="/ses/srvy/srvyGuide/WORK_CHAR">
                     <Button type="button" label="시작하기" class="p-button-primary"></Button>
                </router-link>
             </li>
             <li>
                 <img :src="require('@/static/img/custom/menu2.png')" class="logo"><br>
-                <router-link to="/pub/srvyGuide">
+                <router-link to="/ses/srvy/srvyGuide/JOB_STRS">
                     <Button type="button" label="시작하기" class="p-button-primary"></Button>
                 </router-link>
             </li>
