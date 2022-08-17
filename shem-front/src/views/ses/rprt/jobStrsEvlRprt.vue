@@ -204,13 +204,7 @@ export default {
         openAnal: function(data)
         {
             let $this = this;       
-            WebUtil.setStorageData('openAnalInfo',
-            {
-                srvyNo     : data.srvyNo
-              , srvyRd     : data.srvyRd
-              , trgtUserId : data.trgtUserId
-            });
-            $this.$refs.workAnal.openPopup();
+            $this.$refs.workAnal.openPopup(data.srvyNo, data.srvyRd, data.trgtUserId);
         },
         //엑셀다운로드
         downExcel: function() 
