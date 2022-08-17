@@ -38,6 +38,7 @@
             v-model:rows="params.rowCount"
             :rowsPerPageOptions="[5,10,15]" 
             responsiveLayout="scroll"
+            v-model:first="params.first"
             
             :value="rprtData.rprtList"
             :lazy="true" 
@@ -117,6 +118,7 @@ export default {
               , rowCount        : 5
               , currentIndex    : 0
               , totalCount      : 0
+              , first           : 0
               , userId          : '' //사용자 ID
               , srvyEnfcYy      : '' //시행_연도  
               , srvyEnfcYyPerFr : '' //시행_연도_기간_FR
