@@ -21,20 +21,20 @@
                 <tbody>
                     <tr>
                         <th>성명</th>
-                        <td>김민석</td>
+                        <td>{{trgtUserInfo.empNm}}</td>
                         <th>소속</th>
-                        <td>동반협력실 안전환경기획팀</td>
+                        <td>{{trgtUserInfo.blngOrg}}</td>
                         <th>직책</th>
-                        <td>과장</td>
+                        <td>{{trgtUserInfo.titleNm}}</td>
                         <th>나이</th>
-                        <td>00</td>
+                        <td>{{trgtUserInfo.age}}대</td>
                         <th>근속연수</th>
-                        <td>00년</td>
+                        <td>{{trgtUserInfo.cnsvPer}}년</td>
                     </tr>
                 </tbody>
             </table>
             <!--산출표-->
-            <table class="table_b work_total">
+            <table v-if="roleCd=='SYS' || roleCd=='OPER'" class="table_b work_total">
                 <thead>
                     <tr>
                         <th rowspan="2" colspan="2">구분</th>
@@ -59,30 +59,30 @@
                     <tr>
                         <th rowspan="2">안전행동<br>불안전행동</th>
                         <th>지수</th>
-                        <td>3.8</td>
-                        <td>3.8</td>
-                        <td>3.8</td>
-                        <td>3.8</td>
-                        <td>3.8</td>
-                        <td>3.8</td>
-                        <td>3.8</td>
-                        <td>3.8</td>
-                        <td>3.8</td>
-                        <td>3.8</td>
+                        <td>{{bhvrIdx.aaa01Idx}}</td>
+                        <td>{{bhvrIdx.aaa02Idx}}</td>
+                        <td>{{bhvrIdx.aaa03Idx}}</td>
+                        <td>{{bhvrIdx.aaa04Idx}}</td>
+                        <td>{{bhvrIdx.aa001Idx}}</td>
+                        <td>{{bhvrIdx.aaa05Idx}}</td>
+                        <td>{{bhvrIdx.aaa06Idx}}</td>
+                        <td>{{bhvrIdx.aaa07Idx}}</td>
+                        <td>{{bhvrIdx.aaa08Idx}}</td>
+                        <td>{{bhvrIdx.aa002Idx}}</td>
                         <td>요소별 점수는 5개 문항 5점 척도의 평균 점수</td>
                     </tr>
                     <tr>
                         <th style="border:1px solid #CDD2DD">등급</th>
-                        <td>B</td>
-                        <td>B</td>
-                        <td>B</td>
-                        <td>B</td>
-                        <td>B</td>
-                        <td>B</td>
-                        <td>B</td>
-                        <td>B</td>
-                        <td>B</td>
-                        <td>B</td>
+                        <td>{{bhvrIdx.aaa01Grad}}</td>
+                        <td>{{bhvrIdx.aaa02Grad}}</td>
+                        <td>{{bhvrIdx.aaa03Grad}}</td>
+                        <td>{{bhvrIdx.aaa04Grad}}</td>
+                        <td>{{bhvrIdx.aa001Grad}}</td>
+                        <td>{{bhvrIdx.aaa05Grad}}</td>
+                        <td>{{bhvrIdx.aaa06Grad}}</td>
+                        <td>{{bhvrIdx.aaa07Grad}}</td>
+                        <td>{{bhvrIdx.aaa08Grad}}</td>
+                        <td>{{bhvrIdx.aa002Grad}}</td>
                         <td>안전행동 A수준 4점 이상, B수준 2점 초과 4점 미만,
                             C수준 2점 이하 불안전행동 A수준 2점 이하,
                             B수준 2점 초과 4점 미만, C수준 4점 이상
@@ -91,50 +91,50 @@
                     <tr>
                         <th rowspan="2">이탈<br>행동</th>
                         <th>문항수</th>
-                        <td>1</td>
-                        <td>1</td>
-                        <td>0</td>
-                        <td>0</td>
+                        <td>{{brkIdx.aaa01BrkVal}}</td>
+                        <td>{{brkIdx.aaa02BrkVal}}</td>
+                        <td>{{brkIdx.aaa03BrkVal}}</td>
+                        <td>{{brkIdx.aaa04BrkVal}}</td>
                         <td></td>
-                        <td>3</td>
-                        <td>4</td>
-                        <td>1</td>
-                        <td>4</td>
+                        <td>{{brkIdx.aaa05BrkVal}}</td>
+                        <td>{{brkIdx.aaa06BrkVal}}</td>
+                        <td>{{brkIdx.aaa07BrkVal}}</td>
+                        <td>{{brkIdx.aaa08BrkVal}}</td>
                         <td></td>
                         <td>이탈행동 (안전행동 1,2점 해당, 불안전행동 4,5점 해당) 문항 개수</td>
                     </tr>
                     <tr>
                         <th style="border:1px solid #CDD2DD">등급</th>
-                        <td>d</td>
-                        <td>d</td>
-                        <td>d</td>
-                        <td>d</td>
-                        <td>d</td>
-                        <td>d</td>
-                        <td>d</td>
-                        <td>d</td>
-                        <td>d</td>
-                        <td>d</td>
+                        <td>{{brkIdx.aaa01BrkGrd}}</td>
+                        <td>{{brkIdx.aaa02BrkGrd}}</td>
+                        <td>{{brkIdx.aaa03BrkGrd}}</td>
+                        <td>{{brkIdx.aaa04BrkGrd}}</td>
+                        <td></td>
+                        <td>{{brkIdx.aaa05BrkGrd}}</td>
+                        <td>{{brkIdx.aaa06BrkGrd}}</td>
+                        <td>{{brkIdx.aaa07BrkGrd}}</td>
+                        <td>{{brkIdx.aaa08BrkGrd}}</td>
+                        <td></td>
                         <td>이탈행동 A수준 0개, B수준 1~2개, C수준 3~5개</td>
                     </tr>
                     <tr>
                         <th colspan="2">주의력과의 관계</th>
-                        <td>d</td>
-                        <td>d</td>
-                        <td>d</td>
-                        <td>d</td>
-                        <td>d</td>
-                        <td>d</td>
-                        <td>d</td>
-                        <td>d</td>
-                        <td>d</td>
-                        <td>d</td>
+                        <td>{{bhvrIdx.aaa01Mins}}</td>
+                        <td>{{bhvrIdx.aaa02Mins}}</td>
+                        <td>0</td>
+                        <td>{{bhvrIdx.aaa04Mins}}</td>
+                        <td></td>
+                        <td>{{bhvrIdx.aaa05Mins}}</td>
+                        <td>{{bhvrIdx.aaa06Mins}}</td>
+                        <td>{{bhvrIdx.aaa07Mins}}</td>
+                        <td>{{bhvrIdx.aaa08Mins}}</td>
+                        <td></td>
                         <td>주의력-(안전행동), 주의력-(불안전행동) 계산의 결과합이 (-)는 불안전행동경향성, (+)는 안전행동경향성임</td>
                     </tr>
                 </tbody>
             </table>
             <!--안전소양-->
-            <table class="table_b">
+            <table v-if="roleCd=='SYS' || roleCd=='OPER'" class="table_b">
                 <tbody>
                     <tr class="table_tit">
                         <th rowspan="2">안전소양</th>
@@ -147,10 +147,10 @@
                     </tr>
                     <tr>
                         <td>지수</td>
-                        <td>5</td>
-                        <td>4</td>
-                        <td>5</td>
-                        <td>14</td>
+                        <td>{{knlgIdx.knlg9}}</td>
+                        <td>{{knlgIdx.knlg14}}</td>
+                        <td>{{knlgIdx.knlg21}}</td>
+                        <td>{{knlgIdx.knlgTot}}</td>
                         <td>
                             A(좋음) : 12 ~ 15점<br>
                             B(보통) : 7 ~ 11점<br>
@@ -159,7 +159,7 @@
                     </tr>
                 </tbody>
             </table>
-            <table class="table_b">
+            <table v-if="roleCd=='SYS' || roleCd=='OPER'" class="table_b">
                 <thead>
                     <tr>
                         <th>최근 3년간 사고 경험의 정도</th>
@@ -168,24 +168,24 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td>작업 중 아차사고를 자주 경험한다</td>
-                        <td>1</td>
+                        <td>{{acdtDgr.qustCntn1}}</td>
+                        <td>{{acdtDgr.indc1}}</td>
                     </tr>
                     <tr>
-                        <td>작업 중 경미 상해를 경험했다.(부상으로 1일 미만 휴무치료)</td>
-                        <td>1</td>
+                        <td>{{acdtDgr.qustCntn2}}</td>
+                        <td>{{acdtDgr.indc2}}</td>
                     </tr>
                     <tr>
-                        <td>작업 중 경상해를 경험했다.(부상 1일 이상~14 미만 휴무치료)</td>
-                        <td>0</td>
+                        <td>{{acdtDgr.qustCntn3}}</td>
+                        <td>{{acdtDgr.indc3}}</td>
                     </tr>
                     <tr>
-                        <td>작업 중 중상해를 경험했다.(2주 이상 휴무치료)</td>
-                        <td>0</td>
+                        <td>{{acdtDgr.qustCntn4}}</td>
+                        <td>{{acdtDgr.indc4}}</td>
                     </tr>
                     <tr>
-                        <td>자신으로 인하여 타인에게 상해를 경험하게 한 사실이 있다</td>
-                        <td>1</td>
+                        <td>{{acdtDgr.qustCntn5}}</td>
+                        <td>{{acdtDgr.indc5}}</td>
                     </tr>
                 </tbody>
             </table>
@@ -441,15 +441,15 @@
                         <tbody>
                             <tr>
                                 <th>성명</th>
-                                <td>김민석</td>
+                                <td>{{trgtUserInfo.empNm}}</td>
                                 <th>소속</th>
-                                <td>동반협력실 안전환경기획팀</td>
+                                <td>{{trgtUserInfo.blngOrg}}</td>
                                 <th>직책</th>
-                                <td>과장</td>
+                                <td>{{trgtUserInfo.titleNm}}</td>
                                 <th>나이</th>
-                                <td>00</td>
+                                <td>{{trgtUserInfo.age}}대</td>
                                 <th>근속연수</th>
-                                <td>00년</td>
+                                <td>{{trgtUserInfo.cnsvPer}}년</td>
                             </tr>
                         </tbody>
                     </table>
@@ -479,30 +479,30 @@
                             <tr>
                                 <th rowspan="2">안전행동<br>불안전행동</th>
                                 <th>지수</th>
-                                <td>3.8</td>
-                                <td>3.8</td>
-                                <td>3.8</td>
-                                <td>3.8</td>
-                                <td>3.8</td>
-                                <td>3.8</td>
-                                <td>3.8</td>
-                                <td>3.8</td>
-                                <td>3.8</td>
-                                <td>3.8</td>
+                                <td>{{bhvrIdx.aaa01Idx}}</td>
+                                <td>{{bhvrIdx.aaa02Idx}}</td>
+                                <td>{{bhvrIdx.aaa03Idx}}</td>
+                                <td>{{bhvrIdx.aaa04Idx}}</td>
+                                <td>{{bhvrIdx.aa001Idx}}</td>
+                                <td>{{bhvrIdx.aaa05Idx}}</td>
+                                <td>{{bhvrIdx.aaa06Idx}}</td>
+                                <td>{{bhvrIdx.aaa07Idx}}</td>
+                                <td>{{bhvrIdx.aaa08Idx}}</td>
+                                <td>{{bhvrIdx.aa002Idx}}</td>
                                 <td>요소별 점수는 5개 문항 5점 척도의 평균 점수</td>
                             </tr>
                             <tr>
                                 <th style="border:1px solid #CDD2DD">등급</th>
-                                <td>B</td>
-                                <td>B</td>
-                                <td>B</td>
-                                <td>B</td>
-                                <td>B</td>
-                                <td>B</td>
-                                <td>B</td>
-                                <td>B</td>
-                                <td>B</td>
-                                <td>B</td>
+                                <td>{{bhvrIdx.aaa01Grad}}</td>
+                                <td>{{bhvrIdx.aaa02Grad}}</td>
+                                <td>{{bhvrIdx.aaa03Grad}}</td>
+                                <td>{{bhvrIdx.aaa04Grad}}</td>
+                                <td>{{bhvrIdx.aa001Grad}}</td>
+                                <td>{{bhvrIdx.aaa05Grad}}</td>
+                                <td>{{bhvrIdx.aaa06Grad}}</td>
+                                <td>{{bhvrIdx.aaa07Grad}}</td>
+                                <td>{{bhvrIdx.aaa08Grad}}</td>
+                                <td>{{bhvrIdx.aa002Grad}}</td>
                                 <td>안전행동 A수준 4점 이상, B수준 2점 초과 4점 미만,
                                     C수준 2점 이하 불안전행동 A수준 2점 이하,
                                     B수준 2점 초과 4점 미만, C수준 4점 이상
@@ -511,44 +511,44 @@
                             <tr>
                                 <th rowspan="2">이탈<br>행동</th>
                                 <th>문항수</th>
-                                <td>1</td>
-                                <td>1</td>
-                                <td>0</td>
-                                <td>0</td>
+                                <td>{{brkIdx.aaa01BrkVal}}</td>
+                                <td>{{brkIdx.aaa02BrkVal}}</td>
+                                <td>{{brkIdx.aaa03BrkVal}}</td>
+                                <td>{{brkIdx.aaa04BrkVal}}</td>
                                 <td></td>
-                                <td>3</td>
-                                <td>4</td>
-                                <td>1</td>
-                                <td>4</td>
+                                <td>{{brkIdx.aaa05BrkVal}}</td>
+                                <td>{{brkIdx.aaa06BrkVal}}</td>
+                                <td>{{brkIdx.aaa07BrkVal}}</td>
+                                <td>{{brkIdx.aaa08BrkVal}}</td>
                                 <td></td>
                                 <td>이탈행동 (안전행동 1,2점 해당, 불안전행동 4,5점 해당) 문항 개수</td>
                             </tr>
                             <tr>
                                 <th style="border:1px solid #CDD2DD">등급</th>
-                                <td>d</td>
-                                <td>d</td>
-                                <td>d</td>
-                                <td>d</td>
-                                <td>d</td>
-                                <td>d</td>
-                                <td>d</td>
-                                <td>d</td>
-                                <td>d</td>
-                                <td>d</td>
+                                <td>{{brkIdx.aaa01BrkGrd}}</td>
+                                <td>{{brkIdx.aaa02BrkGrd}}</td>
+                                <td>{{brkIdx.aaa03BrkGrd}}</td>
+                                <td>{{brkIdx.aaa04BrkGrd}}</td>
+                                <td></td>
+                                <td>{{brkIdx.aaa05BrkGrd}}</td>
+                                <td>{{brkIdx.aaa06BrkGrd}}</td>
+                                <td>{{brkIdx.aaa07BrkGrd}}</td>
+                                <td>{{brkIdx.aaa08BrkGrd}}</td>
+                                <td></td>
                                 <td>이탈행동 A수준 0개, B수준 1~2개, C수준 3~5개</td>
                             </tr>
                             <tr>
                                 <th colspan="2">주의력과의 관계</th>
-                                <td>d</td>
-                                <td>d</td>
-                                <td>d</td>
-                                <td>d</td>
-                                <td>d</td>
-                                <td>d</td>
-                                <td>d</td>
-                                <td>d</td>
-                                <td>d</td>
-                                <td>d</td>
+                                <td>{{bhvrIdx.aaa01Mins}}</td>
+                                <td>{{bhvrIdx.aaa02Mins}}</td>
+                                <td>0</td>
+                                <td>{{bhvrIdx.aaa04Mins}}</td>
+                                <td></td>
+                                <td>{{bhvrIdx.aaa05Mins}}</td>
+                                <td>{{bhvrIdx.aaa06Mins}}</td>
+                                <td>{{bhvrIdx.aaa07Mins}}</td>
+                                <td>{{bhvrIdx.aaa08Mins}}</td>
+                                <td></td>
                                 <td>주의력-(안전행동), 주의력-(불안전행동) 계산의 결과합이 (-)는 불안전행동경향성, (+)는 안전행동경향성임</td>
                             </tr>
                         </tbody>
@@ -567,10 +567,10 @@
                             </tr>
                             <tr>
                                 <td>지수</td>
-                                <td>5</td>
-                                <td>4</td>
-                                <td>5</td>
-                                <td>14</td>
+                                <td>{{knlgIdx.knlg9}}</td>
+                                <td>{{knlgIdx.knlg14}}</td>
+                                <td>{{knlgIdx.knlg21}}</td>
+                                <td>{{knlgIdx.knlgTot}}</td>
                                 <td>
                                     A(좋음) : 12 ~ 15점<br>
                                     B(보통) : 7 ~ 11점<br>
@@ -588,24 +588,24 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td>작업 중 아차사고를 자주 경험한다</td>
-                                <td>1</td>
+                                <td>{{acdtDgr.qustCntn1}}</td>
+                                <td>{{acdtDgr.indc1}}</td>
                             </tr>
                             <tr>
-                                <td>작업 중 경미 상해를 경험했다.(부상으로 1일 미만 휴무치료)</td>
-                                <td>1</td>
+                                <td>{{acdtDgr.qustCntn2}}</td>
+                                <td>{{acdtDgr.indc2}}</td>
                             </tr>
                             <tr>
-                                <td>작업 중 경상해를 경험했다.(부상 1일 이상~14 미만 휴무치료)</td>
-                                <td>0</td>
+                                <td>{{acdtDgr.qustCntn3}}</td>
+                                <td>{{acdtDgr.indc3}}</td>
                             </tr>
                             <tr>
-                                <td>작업 중 중상해를 경험했다.(2주 이상 휴무치료)</td>
-                                <td>0</td>
+                                <td>{{acdtDgr.qustCntn4}}</td>
+                                <td>{{acdtDgr.indc4}}</td>
                             </tr>
                             <tr>
-                                <td>자신으로 인하여 타인에게 상해를 경험하게 한 사실이 있다</td>
-                                <td>1</td>
+                                <td>{{acdtDgr.qustCntn5}}</td>
+                                <td>{{acdtDgr.indc5}}</td>
                             </tr>
                         </tbody>
                     </table>
@@ -827,6 +827,7 @@
 <script>
 import baseMixins   from '@/views/mixins/baseMixins.vue';
 import { WebUtil }  from '@/utils/webUtil';
+import { SessionUtil } from '@/utils/sessionUtil';
 
 import CustomModal  from '@/components/dialog/customModal.vue'
 import RadioButton  from 'primevue/radiobutton';
@@ -858,17 +859,29 @@ export default {
                 srvyRd: '',
                 trgtUserId: null
             },
+            roleCd: '',
+            trgtUserInfo: {
+                srvyNo:     0,
+                srvyRd:     0,
+                trgtUserId: '',
+                empNm:      '',
+                blngOrg:    '',
+                titleNm:    '',
+                cnsvPer:    '',
+                age:        '',
+                sex:        ''
+            },
             acdtDgr:{
                 qustCntn1: '',
-                indc1: 0,
+                indc1:      0,
                 qustCntn2: '',
-                indc2: 0,
+                indc2:      0,
                 qustCntn3: '',
-                indc3: 0,
+                indc3:      0,
                 qustCntn4: '',
-                indc4: 0,
+                indc4:      0,
                 qustCntn5: '',
-                indc5: 0
+                indc5:      0
             },
             bhvrIdx: {
                 aa001Idx:   0,
@@ -977,6 +990,11 @@ export default {
         initData: function() {
             let $this = this;
 
+            let userInfo = SessionUtil.getUserInfo();
+
+            if(WebUtil.isNotNull(userInfo)) {
+                $this.roleCd = userInfo.roleCd;
+            }
             $this.clearData();
         },
         searchWorkCharEvlChrt: function() {
@@ -998,12 +1016,12 @@ export default {
                 if(response.data["rtnCd"] == '00') {
                     
                     if(!!response.data["rtnData"]) {                       
-                        $this.acdtDgr   = response.data["rtnData"]["acdtDgr"];
-                        $this.bhvrIdx   = response.data["rtnData"]["bhvrIdx"];
-                        $this.brkIdx    = response.data["rtnData"]["brkIdx"];
-                        $this.knlgIdx   = response.data["rtnData"]["knlgIdx"];
+                        $this.trgtUserInfo  = response.data["rtnData"]["trgtUserInfo"];
+                        $this.acdtDgr       = response.data["rtnData"]["acdtDgr"];
+                        $this.bhvrIdx       = response.data["rtnData"]["bhvrIdx"];
+                        $this.brkIdx        = response.data["rtnData"]["brkIdx"];
+                        $this.knlgIdx       = response.data["rtnData"]["knlgIdx"];
                     }
-
                     $this.setChartData();
                     $this.setAfterData();
                     $this.setDscrStr();
@@ -1076,17 +1094,28 @@ export default {
         clearData: function() {
             let $this = this;
 
+            $this.trgtUserInfo = {
+                srvyNo:     0,
+                srvyRd:     0,
+                trgtUserId: '',
+                empNm:      '',
+                blngOrg:    '',
+                titleNm:    '',
+                cnsvPer:    '',
+                age:        '',
+                sex:        ''
+            },
             $this.acdtDgr = {
                 qustCntn1: '',
-                indc1: 0,
+                indc1:      0,
                 qustCntn2: '',
-                indc2: 0,
+                indc2:      0,
                 qustCntn3: '',
-                indc3: 0,
+                indc3:      0,
                 qustCntn4: '',
-                indc4: 0,
+                indc4:      0,
                 qustCntn5: '',
-                indc5: 0
+                indc5:      0
             },
             $this.bhvrIdx = {
                 aa001Idx:   0,

@@ -21,7 +21,7 @@
                     <Dropdown v-model="selectedSrvyNm" :options="srvyNmList" optionLabel="val" placeholder="설문명" />
                 </li>
             </ul>
-            <a class="btn_next_m" @click="searchWorkCharEvlRslt()">검색</a>
+            <a class="btn_next_m" @click="searchWorkCharEvlRslt(true)">검색</a>
         </div>
         <div class="border_box">
             <DataTable
@@ -32,6 +32,7 @@
                 :paginator="true" 
                 :rows="params.rowCount"
                 :totalRecords="params.totalCount"
+                v-model:first="params.first"
                 :rowHover="true" 
                 :resizableColumns="true"
                 @page="onPage($event)"
@@ -63,8 +64,8 @@
                             <div class="table_pf">
                                 <div><img :src="require('@/static/img/custom/profile.png')" /></div>
                                 <div>
-                                    <b>{{rlst.data.empNm}}&nbsp;{{rlst.data.titleNm}}</b><br>
-                                    <span>{{rlst.data.levelNm}}</span>
+                                    <b>{{rlst.data.empNm}}&nbsp;{{rlst.data.titleNm}}</b>
+                                    <!-- <br> <span>{{rlst.data.levelNm}}</span> --> <!-- 김민석 과장 요청으로 주석 -->
                                 </div>
                             </div>
                     </template>
@@ -80,12 +81,12 @@
                 <Column field="safeKnlgGrad"></Column>
                 <Column>
                     <template #body="rlst">
-                        <Button type="button" label="보기" class="p-button-primary" @click="openAnal(rlst.data.srvyNo, rlst.data.srvyRd, rlst.data.trgtUserId)"></Button>
+                        <Button :disabled="rlst.data.srvyNo==null" type="button" label="보기" class="p-button-primary" @click="openAnal(rlst.data.srvyNo, rlst.data.srvyRd, rlst.data.trgtUserId)"></Button>
                     </template>
                 </Column>
                 <Column>
                     <template #body="rlst">
-                        <Button :disabled="rlst.data.retryAbleYn=='N'" type="button" label="재평가" class="p-button-secondary"></Button>
+                        <Button :disabled="rlst.data.retryAbleYn!='Y'" type="button" label="재평가" class="p-button-secondary" @click="saveSrvyRetry(rlst)"></Button>
                     </template>
                 </Column>
             </DataTable>  
@@ -141,9 +142,10 @@ export default {
                 trgtEmpNm:'',
                 srvyEnfcYy: '',
                 srvyNm:'',
+                first: 0,
                 paging: 'Y',
                 totalCount: 0,
-                rowCount: 3,
+                rowCount: 5,
                 currentIndex: 0
             },
             anal: {
@@ -175,14 +177,14 @@ export default {
                 $this.params.orgId      = userInfo.orgId;
                 $this.params.empNm      = userInfo.empNm;
                 $this.params.roleCd     = userInfo.roleCd;
-                $this.params.cheifYn    = userInfo.cheifYn;  // jcw :: test 중, cheifYn로 변경 할 것.
+                $this.params.cheifYn    = userInfo.cheifYn;
             }
 
             $this.srvyNmList = [];
             $this.srvyEnfcYyList = [];
             $this.searchCdList();
 
-            $this.searchWorkCharEvlRslt();
+            $this.searchWorkCharEvlRslt(true);
         },
         searchCdList: function() {
             let $this = this;
@@ -206,9 +208,15 @@ export default {
                 $this.alert(error.response.data["rtnMsg"]);
             });
         },
-        searchWorkCharEvlRslt: function() {
+        searchWorkCharEvlRslt: function(clickYn) {
             let $this = this;
-            const params = $this.params;   
+
+            if(clickYn) {
+                $this.params.currentIndex = 0;
+                $this.params.first        = 0;
+            }
+            
+            const params = $this.params;
 
             params.trgtOrgNm    = $this.selectedOrgId;
             params.trgtEmpNm    = $this.selectedEmpNm;
@@ -228,8 +236,7 @@ export default {
                                 $this.rsltDataList.push(item);
                                 
                             });
-
-                        $this.params.totalCount = response.data.totalCount;
+                            $this.params.totalCount = response.data.totalCount;
 
                         }
 
@@ -242,13 +249,32 @@ export default {
                 });
             }
         },
+        saveSrvyRetry: function(rlst) {
+            let $this = this;
+            const params = rlst.data;
+
+            if(!confirm([params.empNm + " 직원을 재평가 처리 하시겠습니까?"])) {
+                return false;
+            }	
+
+            $this.doPost("/ses/srvy/workCharEvlRsltSrch/saveSrvyRetry.ss", params).then(function (response) {
+
+                if(response.status == '200') {
+                    $this.searchWorkCharEvlRslt(true);
+                } else {
+                    $this.alert("재평가 처리 중 오류가 발생하였습니다.");
+                }
+            },
+            function(error) {
+                $this.alert(error.response.data["rtnMsg"]);
+            })
+        },
         chkDisabled: function() {
             let $this = this;
             let disableYn = false;
             let roleCd = $this.params.roleCd;
             let cheifYn = $this.params.cheifYn;
-            console.log("jcw chkDisabled roleCd :: ", roleCd);
-            console.log("jcw chkDisabled cheifYn :: ", cheifYn);
+
             if(roleCd == 'USER' && cheifYn == 'N') {
                 disableYn = true;
             }
@@ -257,17 +283,19 @@ export default {
         },
         openAnal: function(srvyNo, srvyRd, trgtUserId) {            
             let $this = this;
-            // console.log("jcw 분석표 클릭~~ srvyNo :: ", srvyNo);
-            // console.log("jcw 분석표 클릭~~ srvyRd :: ", srvyRd);
-            // console.log("jcw 분석표 클릭~~ trgtUserId :: ", trgtUserId);
 
-            $this.$refs.workCharEvlAnal.openPopup(srvyNo, srvyRd, trgtUserId);
+            if(WebUtil.isNull(srvyNo) || WebUtil.isNull(srvyRd) || WebUtil.isNull(trgtUserId)) {
+                return false;
+            } else {
+                $this.$refs.workCharEvlAnal.openPopup(srvyNo, srvyRd, trgtUserId);
+            }
+
         },
         onPage(event) {                    
             let $this = this;
 
             $this.params.currentIndex = event.page;
-            $this.searchWorkCharEvlRslt();
+            $this.searchWorkCharEvlRslt(false);
         },
     },
     computed: {
