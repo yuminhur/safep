@@ -36,7 +36,7 @@
             dataKey="id"
             :paginator="true"
             v-model:rows="params.rowCount"
-            :rowsPerPageOptions="[params.rowCount,10,15]" 
+            :rowsPerPageOptions="[5,10,15]" 
             responsiveLayout="scroll"
             
             :value="rprtData.rprtList"
@@ -189,14 +189,14 @@ export default {
 
             $this.doPost("/ses/rprt/jobStrsEvlRprt/searchJobStrsRprtList.ss", params).then(function(response)
             { 
-                if( response.data.rtnCd =='ECOM028' )
+                if( response.data.rtnData.jobStrsRprtList != null)
                 {
-                    $this.alert(response.data.rtnMsg);
-                }
-                else if( response.data.rtnData.jobStrsRprtList != null)
-                { 
                     $this.rprtData.rprtList = response.data.rtnData.jobStrsRprtList;
                     $this.params.totalCount = response.data.totalCount;
+                }
+                else 
+                { 
+                    $this.alert(response.data.rtnMsg);
                 }
             });
         },

@@ -36,7 +36,7 @@
             dataKey="id"
             :paginator="true"
             v-model:rows="params.rowCount"
-            :rowsPerPageOptions="[params.rowCount,10,15]" 
+            :rowsPerPageOptions="[5,10,15]" 
             responsiveLayout="scroll"
             
             :value="rprtData.rprtList"
@@ -87,8 +87,8 @@
     </div>
     <OrgTree ref="orgTreePopup" @selectOrg="selectedOrgList"></OrgTree>
 </template>
-<script>
- 
+
+<script> 
 import InputText   from 'primevue/inputtext'
 import Dropdown    from 'primevue/dropdown'
 import DataTable   from 'primevue/datatable'
@@ -123,16 +123,16 @@ export default {
               , currentIndex    : 0
               , totalCount      : 0
               , userId          : '' //사용자 ID
-              , srvyEnfcYy      : '' //시행 연도  
-              , srvyEnfcYyPerFr : '' //시행 연도 기간 FR
-              , srvyEnfcYyPerTo : '' //시행 연도 기간 TO
-              , srvyNm          : '' //설문 명
-              , orgId           : '' //부서 명
-              , empNm           : '' //사원 이름
-              , empNo           : '' //사원 번호
+              , srvyEnfcYy      : '' //시행_연도  
+              , srvyEnfcYyPerFr : '' //시행_연도_기간_FR
+              , srvyEnfcYyPerTo : '' //시행_연도_기간_TO
+              , srvyNm          : '' //설문_명
+              , orgId           : '' //부서_명
+              , empNm           : '' //사원_이름
+              , empNo           : '' //사원_번호
             },
             codeList: {
-                srvyEnfcYyList : [] //설문 시행 년
+                srvyEnfcYyList : [] //설문_시행_년_리스트
             },
             rprtData: {
                 rprtList : []
@@ -215,14 +215,14 @@ export default {
 
             $this.doPost("/ses/rprt/workCharEvlRprt/searchWorkCharRprtList.ss", params).then(function(response)
             { 
-                if( response.data.rtnCd =='ECOM028' )
+                if( response.data.rtnData.workCharRprtList != null)
                 {
-                    $this.alert(response.data.rtnMsg);
-                }
-                else if( response.data.rtnData.workCharRprtList != null)
-                { 
-                    $this.rprtData.rprtList=response.data.rtnData.workCharRprtList;
+                     $this.rprtData.rprtList=response.data.rtnData.workCharRprtList;
                     $this.params.totalCount = response.data.totalCount;
+                }
+                else
+                { 
+                   $this.alert(response.data.rtnMsg);
                 }
             });
         },
