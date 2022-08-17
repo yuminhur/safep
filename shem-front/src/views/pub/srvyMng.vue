@@ -18,11 +18,11 @@
                 </li>
                 <li>
                     <span class="dot_text">설문기간</span><br>
-                    <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="설문시작일" />
+                    <Calendar v-model="surveyBgnDt" dateFormat="yy-mm-dd" selectionMode="single" placeholder="설문시작일" />
                 </li>
                 <li>
                     <span class="dot_text">설문기간</span><br>
-                    <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="설문시작일" />
+                    <Calendar v-model="surveyEndDt" dateFormat="yy-mm-dd" selectionMode="single" placeholder="설문시작일" />
                 </li>
                 <li>
                     <span class="dot_text">진행상태</span><br>
@@ -138,13 +138,12 @@ import ColumnGroup from 'primevue/columngroup'
 import Column from 'primevue/column'
 import Button from 'primevue/button'
 import Tree from 'primevue/tree'
-
-
+import Calendar from 'primevue/calendar'
 
 
 export default {
     components: {
-        InputText, Dropdown, DataTable, Column, Button, Tree, ColumnGroup, Row, Checkbox
+        InputText, Dropdown, DataTable, Column, Button, Tree, ColumnGroup, Row, Checkbox, Calendar
     },
     data() {
         return {
@@ -155,6 +154,8 @@ export default {
                 {name: '직무스레스 평가', code: 'NY'},
                 {name: '안전특성 평가', code: 'PRS'}
             ],
+            surveyBgnDt: '',
+            surveyEndDt: '',
             customers: null,
             showYn: false,
             showSn: false,
