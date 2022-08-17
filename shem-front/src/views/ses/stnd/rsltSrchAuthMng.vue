@@ -105,7 +105,7 @@
             <!-- 행삭제 버튼 -->
             <Toolbar class="mb-4">
                 <template #start>
-                    <Button label="Delete" icon="pi pi-trash" class="p-button-danger" />
+                    <Button label="Delete" icon="pi pi-trash" class="p-button-danger" v-on:click="deleteRsltSrchAuthData" />
                 </template>
             </Toolbar>
             <!-- 테이블 시작 -->
@@ -122,7 +122,7 @@
             :lazy="true" 
             :totalRecords="authDetlParams.totalCount"
             @page="onPageAuthDetl($event)"
-            v-model:selection="authDetlList.selectedCustomers" 
+            v-model:selection="authDetlList.selectedData" 
             :rowHover="true" 
             :resizableColumns="true" 
             >   
@@ -140,13 +140,13 @@
                 <!-- 리스트 -->    
                 <Column field="result" header="선택">
                     <template #body="{data}">
-                        <Checkbox :name="data" :value="data"  v-model="authDetlList.selectedCustomers" v-on:click="checkBox(data)"></Checkbox>
+                        <Checkbox :name="data" :value="data"  v-model="authDetlList.selectedData"></Checkbox>
                     </template>
                 </Column>  
                 <Column v-for="col of authDetlList.colModelsSrchDetl" :key="col.field" :field="col.field"  :hidden="col.hidden" :bodyStyle="col.bodyStyle" :selectionMode="col.selectionMode" :headerStyle="col.headerStyle" ></Column>
             </DataTable>
+        <a class="btn_next_m"  v-on:click="saveData">저장</a>
         </div>
-        <a class="btn_next_m" >저장</a>
     </div>
     <!--검색 트리-->
     <!-- <div class="popup_wrap" v-show="showYn">
@@ -180,6 +180,8 @@ import Checkbox    from 'primevue/checkbox'             ;
 import OrgTree     from '@/components/orgTree.vue'      ;
 import baseMixins  from '@/views/mixins/baseMixins.vue' ;
 import {WebUtil  } from '@/utils/webUtil.js'            ;
+import { SessionUtil} from '@/utils/sessionUtil.js'     ; 
+import { remove } from '@vue/shared';
 
 export default {
     mixins : [baseMixins],
@@ -237,10 +239,10 @@ export default {
             },
             authDetlList : {
                 crud              : ''
-              , srvyNmList        : [] //설문_명_리스트
-              , rsltSrchAuthList  : [] //결과_조회_권한_리스트
-              , selectedCustomers : null
-              , selectAll         : false
+              , userId            : ''   //사용자_ID
+              , srvyNmList        : []   //설문_명_리스트
+              , rsltSrchAuthList  : []   //결과_조회_권한_리스트
+              , selectedData      : null //선택된 행
               , colModelsSrchDetl : ''
             },
               btnMsg              : '권한 등록'
@@ -260,6 +262,25 @@ export default {
         {
             let $this = this;
             $this.initCdList();
+
+            let userInfo = SessionUtil.getUserInfo();
+            if (WebUtil.isNotNull(userInfo))
+            {   
+                $this.authDetlList.userId     = userInfo.userId;
+            }
+            
+            //설문 관리에서 넘어올 시
+            let rsltSrchAuthInfo = WebUtil.getStorageData('');
+            if(WebUtil.isNotNull(rsltSrchAuthInfo))
+            {
+                $this.authDetlParams.srvyEnfcYy = rsltSrchAuthInfo.srvyEnfcYy ;
+                $this.authDetlParams.srvyDivCd  = rsltSrchAuthInfo.srvyDivCd  ;
+                $this.authDetlParams.srvyNm     = rsltSrchAuthInfo.srvyNm     ;
+                
+                $this.searchRsltSrchAuthDetlList(true);
+            }
+            WebUtil.removeStorageData('');
+            
         },
         initCdList: function()
         {
@@ -378,6 +399,7 @@ export default {
         {
             let $this  = this;
             $this.authDetlList.rsltSrchAuthList = [];
+            $this.authDetlList.selectedData     = null;
             if ( isSearch ) 
             {
                 $this.authDetlParams.currentIndex = 0;
@@ -398,15 +420,59 @@ export default {
                 }
             });
         },
-        onPageAuthDetl(event) {
+        onPageAuthDetl(event) 
+        {
             console.log(event);
             this.authDetlParams.currentIndex = event.page;
             this.searchRsltSrchAuthDetlList(false);
         },
-        checkBox: function(data)
+        valid: function()
         {
             let $this = this;
-            console.log(data);
+            
+            if(WebUtil.isNull($this.authDetlList.selectedData)) 
+            {
+                alert("저장 데이터가 없습니다.");
+                return false;
+            }
+            return true;
+
+        },
+        deleteRsltSrchAuthData: function()
+        {
+            let $this = this;
+            
+            if(!$this.valid())
+            {
+                return false;
+            }
+            $this.authDetlList.crud = 'D';
+            let params =  {
+                             'crud'         : $this.authDetlList.crud
+                           , 'userId'       : $this.authDetlList.userId 
+                           , 'selectedData' : $this.authDetlList.selectedData
+                          };
+            
+            $this.doPost("/ses/stnd/rsltSrchAuthMng/deleteRsltSrchAuthData.ss", params).then(function(response)
+            {
+                if ( response.data.rtnCd === '00' )
+                {
+                    $this.searchRsltSrchAuthBaseList(false);
+                    $this.searchRsltSrchAuthDetlList(false);
+                }
+                else
+                {
+                    $this.alert(response.data.rtnMsg);    
+                    $this.searchRsltSrchAuthBaseList(true);
+                    $this.searchRsltSrchAuthDetlList(true);
+                }
+            });
+
+
+        },
+        saveData: function(){
+            let $this = this;
+            console.log($this.authDetlList.selectedData);
         }
     },
     updated: function () {
