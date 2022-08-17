@@ -1,8 +1,28 @@
 <template>
-    <div v-cloak>
-        <div>
-            <h3>메인화면</h3>
-        </div>
+    <div class="w1200 cont_s center">
+        <ul class="main_menu">
+            <li>
+                <img :src="require('@/static/img/custom/menu1.png')" class="logo"><br>
+               <router-link to="/pub/srvyGuide">
+                    <Button type="button" label="시작하기" class="p-button-primary"></Button>
+               </router-link>
+            </li>
+            <li>
+                <img :src="require('@/static/img/custom/menu2.png')" class="logo"><br>
+                <router-link to="/pub/srvyGuide">
+                    <Button type="button" label="시작하기" class="p-button-primary"></Button>
+                </router-link>
+            </li>
+            <li>
+                <img :src="require('@/static/img/custom/menu3.png')" class="logo"><br>
+                <router-link to="/pub/srvyGuide">
+                    <Button type="button" label="바로가기" class="p-button-primary"></Button>
+                </router-link>
+            </li>
+        </ul>
+    </div>
+    
+    <div v-cloak style="position:absolute;top:200px;;left:30px;;">
         <div>
             <ul>
                 <li>
@@ -23,16 +43,21 @@
             </ul>
         </div>
     </div>
+    
 </template>
 
 <script>
 import { ComUtil } from '@/utils/commonUtil.js'
 import baseMixins from '@/views/mixins/baseMixins.vue'
 import router from '@/router'
+import Button from 'primevue/button'
 
 export default {
     mixins: [baseMixins],
     props: ['userId', 'userPw'],
+    components: {
+        Button
+    },
     data: function() {
 		return {
             params: {
