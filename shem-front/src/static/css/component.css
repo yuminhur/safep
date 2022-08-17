@@ -12,6 +12,7 @@
 
 .p-inputtext {border-color:#e3e3e3 !important;width:100%;box-shadow:none;font-size:14px;height:32.5px;}
 .p-inputtext:enabled:hover {box-shadow:none !important;border:1px solid #e3e3e3;}
+.p-inputtext::placeholder {color:#6C757D;opacity:0.45;}
 
 .p-dropdown:not(.p-disabled).p-focus {box-shadow:none !important;}
 .p-dropdown-items {font-size:14px;}
@@ -100,3 +101,27 @@
 .p-checkbox .p-checkbox-box.p-focus {box-shadow:none;border-color: #002452;}
 .p-checkbox:not(.p-checkbox-disabled) .p-checkbox-box.p-focus {box-shadow:none;}
 .p-checkbox-box.p-highlight {background-color:#002452 !important;border-color:#002452 !important;}
+
+.p-calendar .p-inputtext {width:100% !important;min-width:270px;}
+
+/*calendar*/
+.p-datepicker:not(.p-datepicker-inline) {border:1px solid #e3e3e3;box-shadow: 0px 1px 15px 4px rgb(14 42 71 / 6%);}
+.p-datepicker {padding:1rem;border-radius:6px;}
+.p-datepicker .p-datepicker-header .p-datepicker-title .p-datepicker-year, .p-datepicker .p-datepicker-header .p-datepicker-title .p-datepicker-month
+{font-size:14px;}
+.p-datepicker .p-datepicker-header {border-bottom:0;padding:0;}
+.p-datepicker table {margin:0;}
+.p-datepicker table th {border:none;background:#fff;color:#002452;}
+.p-datepicker table td {padding:0;border:0;}
+.p-datepicker table td > span {width:2rem;height:2rem;font-size:14px;}
+.p-datepicker table th > span {font-size:12px;}
+.p-datepicker table td.p-datepicker-today > span {width:1.8rem;height:1.8rem;background-color: #002452;color:#fff;}
+.p-datepicker table td > span.p-highlight {width:1.9rem;height:1.9rem;}
+.p-datepicker .p-datepicker-header .p-datepicker-prev, .p-datepicker .p-datepicker-header .p-datepicker-next
+{width:1rem;height:1rem;}
+.p-datepicker .pi:before {font-size:14px;}
+.p-datepicker .p-datepicker-header .p-datepicker-title .p-datepicker-year, .p-datepicker .p-datepicker-header .p-datepicker-title .p-datepicker-month
+{padding:0.3rem;}
+
+
+

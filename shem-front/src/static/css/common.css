@@ -12,7 +12,7 @@ ul {padding:0px;margin:0;}
 .right {float:right;}
 .center {text-align:center;margin:auto;}
 .tit_box {margin-bottom:100px;}
-.tit_a {font-size:34px;font-weight:bold;color:#002452;}
+.tit_a {font-size:32px;font-weight:700;color:#002452;}
 .tit_b {font-size:30px;font-weight:bold;color:#002452;}
 .tit_c {font-size:26px;font-weight:500;color:#002452;text-align:center;}
 .sub_tit_a {font-size:18px;color:#737373;margin-top:10px;font-weight:500;}
@@ -184,3 +184,18 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .checkbox_wrap {overflow: hidden;padding:4px 0px;}
 .checkbox_wrap > div {float:left;}
 .checkbox_wrap > div:nth-child(2) {margin:0px 20px;}
+.period {margin-top:29px;}
+
+/*설문등록*/
+.registration_wrap {width:800px;height:}
+.registration_wrap table {width:100%;}
+.registration_wrap table tr td:last-child {border-right:none;}
+.registration_wrap table tr td .p-dropdown {width:55%;}
+.registration_wrap table tr td .p-inputtext {width:55%;}
+.registration_wrap table tr td .p-calendar .p-inputtext {min-width:245px !important;}
+
+
+/*질문유형관리, 보기유형관리*/
+.box_wrap {overflow: hidden;}
+.box_wrap .left {width:800px;}
+.box_wrap .right {width:980px;}

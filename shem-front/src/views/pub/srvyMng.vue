@@ -21,8 +21,8 @@
                     <Calendar v-model="surveyBgnDt" dateFormat="yy-mm-dd" selectionMode="single" placeholder="설문시작일" />
                 </li>
                 <li>
-                    <span class="dot_text">설문기간</span><br>
-                    <Calendar v-model="surveyEndDt" dateFormat="yy-mm-dd" selectionMode="single" placeholder="설문시작일" />
+                    <Calendar class="period" v-model="surveyEndDt" dateFormat="yy-mm-dd" selectionMode="single"
+                        placeholder="설문시작일" />
                 </li>
                 <li>
                     <span class="dot_text">진행상태</span><br>
@@ -119,7 +119,94 @@
         <div class="popup_box center">
             <a class="popup_close" v-on:click="showSn= false"><i class="pi pi-times" style="font-size:24px;"></i></a>
             <div class="tit_c">설문 등록</div>
-
+            <br>
+            <div class="registration_wrap center">
+                <table>
+                    <colgroup>
+                        <col width="30%">
+                        <col width="70%">
+                    </colgroup>
+                    <tbody>
+                        <tr>
+                            <th>시행년도</th>
+                            <td>
+                                <Dropdown v-model="selectedCity" :options="cities" optionLabel="name"
+                                    placeholder="시행년도" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>설문구분</th>
+                            <td>
+                                <Dropdown v-model="selectedCity" :options="cities" optionLabel="name"
+                                    placeholder="직무스트레스" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>설문명</th>
+                            <td>
+                                <InputText class="p-inputtext-sm" type="text" v-model="value1"
+                                    placeholder="2022 직무스트레스 평가" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>설문기간</th>
+                            <td class="calendar_period">
+                                <Calendar v-model="surveyBgnDt" dateFormat="yy-mm-dd" selectionMode="single"
+                                placeholder="설문 시작일" />&nbsp;&nbsp;&nbsp;~&nbsp;&nbsp;&nbsp;
+                                <Calendar v-model="surveyBgnDt" dateFormat="yy-mm-dd" selectionMode="single"
+                                placeholder="설문 마감일" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>버튼활성화 기간</th>
+                            <td class="calendar_period">
+                                <Calendar v-model="surveyBgnDt" dateFormat="yy-mm-dd" selectionMode="single"
+                                placeholder="버튼활성화 시작일" />&nbsp;&nbsp;&nbsp;~&nbsp;&nbsp;&nbsp;
+                                <Calendar v-model="surveyBgnDt" dateFormat="yy-mm-dd" selectionMode="single"
+                                placeholder="버튼활성화 마감일" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>결과조회 기간</th>
+                            <td class="calendar_period">
+                                <Calendar v-model="surveyBgnDt" dateFormat="yy-mm-dd" selectionMode="single"
+                                placeholder="결과조회 시작일" />&nbsp;&nbsp;&nbsp;~&nbsp;&nbsp;&nbsp;
+                                <Calendar v-model="surveyBgnDt" dateFormat="yy-mm-dd" selectionMode="single"
+                                placeholder="결과조회 마감일" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>재평가 기간</th>
+                            <td class="calendar_period">
+                                <Calendar v-model="surveyBgnDt" dateFormat="yy-mm-dd" selectionMode="single"
+                                placeholder="재평가 시작일" />&nbsp;&nbsp;&nbsp;~&nbsp;&nbsp;&nbsp;
+                                <Calendar v-model="surveyBgnDt" dateFormat="yy-mm-dd" selectionMode="single"
+                                placeholder="재평가 마감일" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>질문 순차표시 여부</th>
+                            <td>
+                                <Checkbox name="" value="" v-model="cities" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>직무스트레스 참고치</th>
+                            <td>
+                                <Dropdown v-model="selectedCity" :options="cities" optionLabel="name"
+                                    placeholder="2022 공단 참조치" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>질문유형</th>
+                            <td>
+                                <Dropdown v-model="selectedCity" :options="cities" optionLabel="name"
+                                    placeholder="초기 질문유형" />
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
             <div class="center">
                 <a hef="#" class="btn_pre_sm center">취소</a>
                 <a hef="#" class="btn_next_sm center">저장</a>
