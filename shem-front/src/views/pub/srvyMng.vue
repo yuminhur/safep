@@ -14,7 +14,7 @@
                 </li>
                 <li>
                     <span class="dot_text">설문명</span><br>
-                    <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="설문명" />
+                    <InputText class="p-inputtext-sm" type="text" v-model="value1" placeholder="2022 직무스트레스 평가" />
                 </li>
                 <li>
                     <span class="dot_text">설문기간</span><br>
