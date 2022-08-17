@@ -171,11 +171,7 @@ export default {
 
             $this.doPost("/ses/srvy/srvyPrcs/searchQustList.ss",params).then(function(response)
             {
-                if( response.data.rtnCd == 'ECOM028' )
-                {
-                    $this.alert(response.data.rtnMsg);
-                }
-                else if( response.data.rtnData.qustList != null)
+                if( response.data.rtnData.qustList != null)
                 { 
                     $this.qust.qustInfo = response.data.rtnData.qustList;
                     $this.qust.idx      = response.data.rtnData.qustList.length-1;
@@ -191,8 +187,10 @@ export default {
                     //setData 페이지별_질문
                     $this.setQustList();
                 }
-            }, function(error) {
-                console.log(error);
+                else 
+                {
+                    $this.alert(response.data.rtnMsg);
+                }
             });
         },
         //setData 페이지별_질문

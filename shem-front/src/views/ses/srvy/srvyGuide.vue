@@ -141,17 +141,17 @@ export default {
             
             $this.doPost("/ses/srvy/srvyGuide/searchSrvyInfo.ss", params).then(function(response) {
                  
-                if ( response.data.rtnCd == 'ECOM028' ) {
-
-                    $this.alert(response.data.rtnMsg);
-                }
-                if (response.data.rtnData.srvyInfo != null){ 
-
-                    _.forEach($this.srvyInfo, function(val, key) {
+                if (response.data.rtnData.srvyInfo != null)
+                {
+                     _.forEach($this.srvyInfo, function(val, key) {
                         if($this.srvyInfo[key] == ''){
                            $this.srvyInfo[key] = response.data.rtnData.srvyInfo[key] ;
                         }
                     });
+                }
+                else
+                { 
+                    $this.alert(response.data.rtnMsg);
                 }            
             }, function(error) {
                 console.log(error);
