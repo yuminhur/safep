@@ -1,7 +1,6 @@
 package com.dksys.shem.web.srvy.controller;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 import org.apache.logging.log4j.LogManager;
@@ -29,6 +28,9 @@ public class WorkCharEvlChrtController
 	{	
 		this.chkValid(params);
 		
+		// 직원 정보 조회
+		Map<String, Object> trgtUserInfo = workCharEvlChrtService.searchTrgtUserInfo(params);
+		
 		// 안전/불안전행동 지수, 등급, 주의력과의 관계
 		Map<String, Object> bhvrIdx = workCharEvlChrtService.searchBhvrIdx(params);
 		
@@ -41,7 +43,8 @@ public class WorkCharEvlChrtController
 		// 최근 3년 사고 경험 정도 (질문, 점수)
 		Map<String, Object> acdtDgr = workCharEvlChrtService.searchAcdtDgr(params);
 				
-		Map<String, Object> rtnMap = new HashMap<>();		
+		Map<String, Object> rtnMap = new HashMap<>();
+		rtnMap.put("trgtUserInfo", trgtUserInfo);
 		rtnMap.put("bhvrIdx", bhvrIdx);
 		rtnMap.put("brkIdx", brkIdx);
 		rtnMap.put("knlgIdx", knlgIdx);

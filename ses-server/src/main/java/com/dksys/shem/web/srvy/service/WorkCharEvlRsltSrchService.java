@@ -19,6 +19,9 @@ public interface WorkCharEvlRsltSrchService
 	// 근로자_특성_평가_결과 조건 리스트 조회 :: 시행연도
 	List<Map<String, Object>> searchSrvyEnfcYyList() throws BizException;
 	
+	// 근로자_특성_평가_결과 재평가
+	void saveSrvyRetry(Map<String, Object> params) throws BizException;
+	
 	// jcw test logic :: 근로자_특성_평가_결과 저장
 	void saveWorkCharEvlRslt(String srvyNo, String srvyRd, String trgtUserId) throws BizException;
 }

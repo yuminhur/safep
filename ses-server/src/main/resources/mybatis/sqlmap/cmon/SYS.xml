@@ -18,7 +18,7 @@
 	SELECT *
 	FROM   _TMP_SEQ
 	WHERE  _SEQ > #{currentIndex} * #{rowCount}
-	AND    ROWNUM &lt;= #{rowCount}
+	AND    _SEQ &lt;= #{currentIndex} * #{rowCount} + #{rowCount} 
 	</sql>
 	
 </mapper>

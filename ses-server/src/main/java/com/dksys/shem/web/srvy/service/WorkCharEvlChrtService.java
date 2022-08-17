@@ -1,12 +1,15 @@
 package com.dksys.shem.web.srvy.service;
 
-import java.util.List;
 import java.util.Map;
 
 import com.dksys.shem.exception.BizException;
 
 public interface WorkCharEvlChrtService
 {
+	
+	// 직원 정보 조회
+	Map<String, Object> searchTrgtUserInfo(Map<String, Object> params) throws BizException;
+			
 	// 근로자_특성_평가_분석표 조회 :: 안전/불안전행동 지수, 등급, 주의력과의 관계
 	Map<String, Object> searchBhvrIdx(Map<String, Object> params) throws BizException;
 	

@@ -3,6 +3,25 @@
 
 <mapper namespace="srvy.workCharEvlChrt">
 
+
+	<!-- 근로자_특성_평가_분석표 :: 직원 정보 -->
+	<select id="searchTrgtUserInfo" resultType="mybatisMap">
+	SELECT		SRVY_NO, 
+				TRGT_USER_ID, 
+				SRVY_RD, 
+				EMP_NM, 
+				UPPR_ORG_ID_1 || ' ' || ORG_ID AS BLNG_ORG,
+				TITLE_NM, 
+				CNSV_PER, 
+				AGE, 
+				SEX
+	FROM		SHEM_HEALTH.TB_SES_WORK_CHAR_EVL_RSLT
+	WHERE		1=1
+	AND			SRVY_NO 		= ${srvyNo}
+	AND			SRVY_RD 		= ${srvyRd}
+	AND			TRGT_USER_ID 	= #{trgtUserId}
+	</select>	
+
 	<!-- 근로자_특성_평가_분석표 :: 안전/불안전행동 지수, 등급, 주의력과의 관계 -->
 	<select id ="searchBhvrIdx" resultType="mybatisMap">
 	

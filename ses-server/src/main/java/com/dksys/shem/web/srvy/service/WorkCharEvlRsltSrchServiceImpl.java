@@ -12,7 +12,9 @@ import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.dksys.shem.api.domain.SessionVO;
 import com.dksys.shem.exception.BizException;
+import com.dksys.shem.util.GEUtil;
 import com.dksys.shem.web.cmon.service.WorkCharEvlAnalService;
 
 import lombok.extern.slf4j.Slf4j;
@@ -55,6 +57,29 @@ public class WorkCharEvlRsltSrchServiceImpl implements WorkCharEvlRsltSrchServic
 	public List<Map<String, Object>> searchSrvyEnfcYyList() throws BizException
 	{
 		return dao.selectList("srvy.workCharEvlRsltSrch.searchSrvyEnfcYyList");
+	}
+	
+	// 근로자_특성_평가_결과 재평가
+	public void saveSrvyRetry(Map<String, Object> params) throws BizException
+	{	
+		SessionVO vo = GEUtil.getSessionVO();		
+		params.put("userId", vo.getUserId());
+		
+		log.info("jcw 재평가 처리 전 params :: {} ", params);
+		String retryAbleYn = dao.selectOne("srvy.workCharEvlRsltSrch.chkSrvyRetryBefore", params);
+		log.info("jcw 재평가 처리 전 체크 retryAbleYn :: {} ", retryAbleYn);
+		
+		
+		if (retryAbleYn.isEmpty() || "N".equals(retryAbleYn)) {
+			throw new BizException("ECOM999", new String[] {"재평가 대상이 아닙니다."});
+		}
+		
+		int saveCnt = 0;		
+		saveCnt = dao.insert("srvy.workCharEvlRsltSrch.saveSrvyRetry", params);
+		
+		if(saveCnt == 0) {
+			throw new BizException("ECOM999", new String[]{"설문 결과 저장이 실패하였습니다."});
+		}
 	}
 	
 	// jcw test logic :: 근로자_특성_평가_결과 저장

@@ -60,12 +60,22 @@ public class WorkCharEvlRsltSrchController
 		
 		return rtnMsg;
 	}
+
+	// 근로자_특성_평가_결과 재평가
+	@RequestMapping("/ses/srvy/workCharEvlRsltSrch/saveSrvyRetry.ss")
+	public void saveSrvyRetry(@RequestBody Map<String, Object> params) throws BizException
+	{
+		log.info("jcw logic :: 근로자_특성_평가_결과 재평가 params :: {}", params);
+		
+		workCharEvlRsltSrchService.saveSrvyRetry(params);
+		
+	}
 	
 	// jcw test logic :: 근로자_특성_평가_결과 저장
 	@RequestMapping("/ses/srvy/saveWorkCharEvlRsltTest.ss")
 	public void saveWorkCharEvlRsltTest (@RequestBody Map<String, Object> params) throws BizException
 	{
-		log.info("jcw jcw test logic :: 근로자_특성_평가_결과 저장 params :: {}", params);
+		log.info("jcw test logic :: 근로자_특성_평가_결과 저장 params :: {}", params);
 		
 		String srvyNo		= String.valueOf(params.get("srvyNo"));
 		String srvyRd		= String.valueOf(params.get("srvyRd"));
