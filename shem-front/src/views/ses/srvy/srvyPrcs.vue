@@ -5,7 +5,7 @@
             <div class="tit_box center">
                 <div class="tit_a">{{srvyInfo.srvyTitle}}</div>
                 <div v-if="srvyInfo.srvyDivCd == 'WORK_CHAR'" class="sub_tit_a">근로자 특성 평가 : {{srvyInfo.qustTotCnt-srvyInfo.qustAcdtCnt}}문항 · 사고경험 : {{srvyInfo.qustAcdtCnt}}문항 | 총 {{srvyInfo.qustTotCnt}}문항</div>
-                <div else class="sub_tit_a">직무스트레스 평가 총 {{srvyInfo.qustTotCnt}}문항</div>
+                <div v-else class="sub_tit_a">직무스트레스 평가 총 {{srvyInfo.qustTotCnt}}문항</div>
                 <!--프로그래스_바-->
                 <ul class="progress_bar center">
                     <li v-for="(item,idx) in qust.qustInfo" v-bind:key="idx" :class="{progress_bar_on : idx <= pageNo}">{{idx+1}}</li>
@@ -26,8 +26,10 @@
                     <div class="survey_wrap">
                         <ul class="survey_radio center" >
                             <li v-for="(exam, i) in quest.examlist" v-bind:key="i">
-                                <RadioButton :name="'exam_' + quest.qustNo" :value="exam.examNo" v-model="quest.ansrNo" v-on:click="selectAnsr(quest.indc=exam.indc)"></RadioButton>
-                                <div class="radio_caption">{{exam.examCntn}}</div>
+                                <label :for="'exam_' + quest.qustNo + i">
+                                    <RadioButton :id="'exam_' + quest.qustNo + i" :name="'exam_' + quest.qustNo" :value="exam.examNo" v-model="quest.ansrNo" v-on:click="selectAnsr(quest.indc=exam.indc)"></RadioButton>
+                                    <div class="radio_caption">{{exam.examCntn}}</div>
+                                </label>
                             </li>
                         </ul>
                         <div class="radio_line"></div>
