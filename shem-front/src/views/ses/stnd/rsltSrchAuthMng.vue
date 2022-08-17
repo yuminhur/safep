@@ -45,7 +45,7 @@
                     <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="authBaseParams.trgtUserId" placeholder="ID" />
                 </li>
             </ul>
-            <a class="btn_next_m" v-on:click="searchRsltSrchAuthBaseList">검색</a>
+            <a class="btn_next_m" v-on:click="searchRsltSrchAuthBaseList(true)">검색</a>
         </div>
         <!-- 권한 기본 리스트 영역 -->
         <div class="border_box">
@@ -56,7 +56,8 @@
             v-model:rows="authBaseParams.rowCount"
             :rowsPerPageOptions="[5,10,15]" 
             responsiveLayout="scroll"
-            
+            v-model:first="authBaseParams.first"
+
             :value="authBaseList.rsltSrchAuthList"
             :lazy="true" 
             :totalRecords="authBaseParams.totalCount"
@@ -125,7 +126,7 @@
             :rowHover="true" 
             :resizableColumns="true" 
             >   
-                 <!-- 헤더 -->
+                <!-- 헤더 -->
                 <ColumnGroup type="header">
                     <Row>
                         <Column header ="조회자 정보" :colspan="3" ></Column>
@@ -161,17 +162,18 @@
 </template>
 
 <script>
-import InputText   from 'primevue/inputtext'
-import Dropdown    from 'primevue/dropdown'
-import DataTable   from 'primevue/datatable'
-import Column      from 'primevue/column'
-import ColumnGroup from 'primevue/columngroup'
-import Row         from 'primevue/row'
-import Button      from 'primevue/button'
-import Toolbar     from 'primevue/toolbar';
-import OrgTree     from '@/components/orgTree.vue'
-import baseMixins  from '@/views/mixins/baseMixins.vue'
-import {WebUtil  } from '@/utils/webUtil.js'
+import InputText   from 'primevue/inputtext'            ;
+import Dropdown    from 'primevue/dropdown'             ;
+import DataTable   from 'primevue/datatable'            ;
+import Column      from 'primevue/column'               ; 
+import ColumnGroup from 'primevue/columngroup'          ;
+import Row         from 'primevue/row'                  ;
+import Button      from 'primevue/button'               ;
+import Toolbar     from 'primevue/toolbar'              ;
+import Paginator   from 'primevue/paginator'            ;
+import OrgTree     from '@/components/orgTree.vue'      ;
+import baseMixins  from '@/views/mixins/baseMixins.vue' ;
+import {WebUtil  } from '@/utils/webUtil.js'            ;
 
 export default {
     mixins : [baseMixins],
@@ -184,6 +186,7 @@ export default {
       , Row
       , Button
       , Toolbar
+      , Paginator
       
     },
     data: function() {
@@ -194,6 +197,7 @@ export default {
               , rowCount          : 5
               , currentIndex      : 0
               , totalCount        : 0
+              , first             : 0
               , userId            : '' //사용자_ID
               , srvyEnfcYy        : '' //설문_시행_년
               , srvyDivCd         : '' //설문_구문_코드
@@ -243,7 +247,7 @@ export default {
             let $this = this;
             $this.initGridSrchBase();
             $this.initData();
-            $this.searchRsltSrchAuthBaseList();
+            $this.searchRsltSrchAuthBaseList(true);
         },
         initData: function()
         {
@@ -264,30 +268,37 @@ export default {
                 {field: "srvyEnfcYy"         , header: "시행 연도"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "srvyDivCdNm"        , header: "설문 구분"      , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "srvyNm"             , header: "설문 명"        , hidden : false ,  sortable: true , bodyStyle: {}                           },
-                {field: "srchUserOrgFullNm"  , header: "소속"           , hidden : false ,  sortable: true , bodyStyle: {}                           },
+                {field: "srchUserOrgFullNm"  , header: "소속"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  }     },
                 {field: "srchUserNm"         , header: "이름"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "srchUserId"         , header: "ID"             , hidden : false ,  sortable: true , bodyStyle: {}                           },
-                {field: "trgtUserOrgFullNm"  , header: "소속"           , hidden : false ,  sortable: true , bodyStyle: {}                           },
+                {field: "srchUserId"         , header: "ID"             , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  }     },
+                {field: "trgtUserOrgFullNm"  , header: "소속"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  }     },
                 {field: "trgtUserNm"         , header: "이름"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "trgtUserId"         , header: "ID"             , hidden : false ,  sortable: true , bodyStyle: {}                           },
+                {field: "trgtUserId"         , header: "ID"             , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  }     }
             ])
         },
         //결과 조회 권한 기본 리스트 조회
-        searchRsltSrchAuthBaseList: function()
+        searchRsltSrchAuthBaseList: function(isSearch)
         {
             let $this = this;
-            let params = _.extend({}, $this.authBaseParams);
+            
             $this.authBaseList.rsltSrchAuthList = [];
 
+            if ( isSearch ) 
+            {
+                $this.authBaseParams.currentIndex = 0;
+                $this.authBaseParams.first        = 0;
+            }
+            let params = _.extend({}, $this.authBaseParams);
             $this.doPost("/ses/stnd/rsltSrchAuthMng/searchRsltSrchAuthBaseList.ss", params).then(function(response)
             {
-                if(response.data.rtnData.rsltSrchAuthList != null)
+                if ( response.data.rtnCd === '00' )
                 {
                     $this.authBaseList.rsltSrchAuthList = response.data.rtnData.rsltSrchAuthList;
                     $this.authBaseParams.totalCount     = response.data.totalCount;
                 }
                 else
                 {
+                    $this.authBaseParams.totalCount = 0;
                     $this.alert(response.data.rtnMsg);    
                 }
             });
@@ -295,7 +306,7 @@ export default {
         onPageAuthBase(event) {
             console.log(event);
             this.authBaseParams.currentIndex = event.page;
-            this.searchRsltSrchAuthBaseList();
+            this.searchRsltSrchAuthBaseList(false);
         },
         //결과 조회 권한 상세 그리드 init
         initGridSrchDetl: function()
@@ -346,7 +357,7 @@ export default {
 
             $this.doPost("/ses/stnd/rsltSrchAuthMng/searchSrvyNm.ss", params).then(function(response)
             {
-                if(response.data.rtnData.srvyNmList != null)
+                if ( response.data.rtnCd === '00' )
                 {
                     $this.authDetlList.srvyNmList = response.data.rtnData.srvyNmList;
                 }
@@ -365,7 +376,7 @@ export default {
 
             $this.doPost("/ses/stnd/rsltSrchAuthMng/searchRsltSrchAuthDetlList.ss", params).then(function(response)
             {
-                if(response.data.rtnData.rsltSrchAuthList != null)
+                if ( response.data.rtnCd === '00' )
                 {
                     $this.authDetlList.rsltSrchAuthList = response.data.rtnData.rsltSrchAuthList;
                     $this.authDetlParams.totalCount     = response.data.totalCount;

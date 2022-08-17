@@ -141,7 +141,7 @@ export default {
             
             $this.doPost("/ses/srvy/srvyGuide/searchSrvyInfo.ss", params).then(function(response) {
                  
-                if (response.data.rtnData.srvyInfo != null)
+                if ( response.data.rtnCd === '00' )
                 {
                      _.forEach($this.srvyInfo, function(val, key) {
                         if($this.srvyInfo[key] == ''){

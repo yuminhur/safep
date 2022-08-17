@@ -173,8 +173,8 @@ export default {
 
             $this.doPost("/ses/srvy/srvyPrcs/searchQustList.ss",params).then(function(response)
             {
-                if( response.data.rtnData.qustList != null)
-                { 
+                if ( response.data.rtnCd === '00' )
+                {
                     $this.qust.qustInfo = response.data.rtnData.qustList;
                     $this.qust.idx      = response.data.rtnData.qustList.length-1;
                     //정답 값 담는 자리 생성

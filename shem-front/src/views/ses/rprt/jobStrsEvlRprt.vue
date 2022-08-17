@@ -27,7 +27,7 @@
                     <InputText class="p-inputtext-sm" type="text" v-model="params.empNo" placeholder="" />              
                 </li>
             </ul>
-            <a class="btn_next_m" v-on:click="searchWorkCharRprtList()">검색</a>
+            <a class="btn_next_m" v-on:click="searchJobStrsRprtList(true)">검색</a>
         </div>    
         <!-- 리스트 영역 --> 
         <div class="border_box">
@@ -38,6 +38,7 @@
             v-model:rows="params.rowCount"
             :rowsPerPageOptions="[5,10,15]" 
             responsiveLayout="scroll"
+            v-model:first="params.first"
             
             :value="rprtData.rprtList"
             :lazy="true" 
@@ -45,10 +46,6 @@
             :loading="params.loading"
             @page="onPage($event)"
             v-model:selection="rprtData.selectedCustomers" 
-            :selectAll="rprtData.selectAll"
-            @select-all-change="onSelectAllChange"
-            @row-select="onRowSelect"
-            @row-unselect="onRowUnselect"
             :rowHover="true" 
             :resizableColumns="true" 
             >  
@@ -81,6 +78,7 @@
         </div>  
     </div>
     <OrgTree ref="orgTreePopup" @selectOrg="selectedOrgList"></OrgTree>
+    <!-- 직무스트레스 팝업 컴포넌트 자리 -->
 </template>
 <script>
  
@@ -114,6 +112,7 @@ export default {
               , rowCount        : 5
               , currentIndex    : 0
               , totalCount      : 0
+              , first           : 0
               , userId          : '' //사용자 ID
               , srvyEnfcYy      : '' //시행 연도  
               , srvyEnfcYyPerFr : '' //시행 연도 기간 FR
@@ -141,7 +140,7 @@ export default {
             let $this = this;
             $this.initGrid();
             $this.initData();
-            $this.searchJobStrsRprtList();
+            $this.searchJobStrsRprtList(true);
         },
         initData: function()
         {
@@ -179,23 +178,28 @@ export default {
           ])
         },  
         //리포트 리스트 조회  
-        searchJobStrsRprtList: function()
+        searchJobStrsRprtList: function(isSearch)
         {
             let $this = this;
-
-            let params = _.extend({}, $this.params);
-
             $this.rprtData.rprtList = [];
 
+            if (isSearch)
+            {
+                $this.params.currentIndex = 0;
+                $this.params.first        = 0;
+            }
+
+            let params = _.extend({}, $this.params);
             $this.doPost("/ses/rprt/jobStrsEvlRprt/searchJobStrsRprtList.ss", params).then(function(response)
             { 
-                if( response.data.rtnData.jobStrsRprtList != null)
-                {
+                if ( response.data.rtnCd === '00' )
+                {   
                     $this.rprtData.rprtList = response.data.rtnData.jobStrsRprtList;
                     $this.params.totalCount = response.data.totalCount;
                 }
                 else 
                 { 
+                    $this.params.totalCount = 0;
                     $this.alert(response.data.rtnMsg);
                 }
             });
@@ -222,32 +226,8 @@ export default {
         onPage(event) {
             console.log(event);
             this.params.currentIndex = event.page;
-            this.searchJobStrsRprtList();
+            this.searchJobStrsRprtList(false);
         },
-        onSort(event) {
-            this.params.currentIndex = event.page;
-            this.searchWorkCharRprtList();
-        },
-        onSelectAllChange(event) {
-            const selectAll = event.checked;
-
-            if (selectAll) {
-                this.customerService.getCustomers().then(data => {
-                    this.selectAll = true;
-                    this.selectedCustomers = data.customers;
-                });
-            }
-            else {
-                this.selectAll = false;
-                this.selectedCustomers = [];
-            }
-        },
-        onRowSelect() {
-            this.rprtData.selectAll = this.rprtData.selectedCustomers.length === this.rprtData.totalRecords
-        },
-        onRowUnselect() {
-            this.rprtData.selectAll = false;
-        }
     },
     mounted: function() {
         let $this = this;

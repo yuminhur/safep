@@ -27,7 +27,7 @@
                     <InputText class="p-inputtext-sm" type="text" v-model="params.empNo" placeholder="" />              
                 </li>
             </ul>
-            <a class="btn_next_m" v-on:click="searchWorkCharRprtList()">검색</a>
+            <a class="btn_next_m" v-on:click="searchWorkCharRprtList(true)">검색</a>
         </div>    
         <!-- 리스트 영역 --> 
         <div class="border_box">
@@ -44,11 +44,6 @@
             :totalRecords="params.totalCount"
             :loading="params.loading"
             @page="onPage($event)"
-            v-model:selection="rprtData.selectedCustomers" 
-            :selectAll="rprtData.selectAll"
-            @select-all-change="onSelectAllChange"
-            @row-select="onRowSelect"
-            @row-unselect="onRowUnselect"
             :rowHover="true" 
             :resizableColumns="true" 
             >   
@@ -137,8 +132,6 @@ export default {
             rprtData: {
                 rprtList : []
             }
-          , selectedCustomers: null
-          , selectAll: false
           , colModels :''
         }
     },
@@ -149,7 +142,7 @@ export default {
 
             $this.initGrid();
             $this.initData();
-            $this.searchWorkCharRprtList();
+            $this.searchWorkCharRprtList(true);
         },
         initData: function()
         {
@@ -205,17 +198,20 @@ export default {
             ])
         },
         //리포트 리스트 조회  
-        searchWorkCharRprtList: function()
+        searchWorkCharRprtList: function(isSearch)
         {
-            let $this = this;
-
-            let params = _.extend({}, $this.params);
-            
+            let $this = this;            
             $this.rprtData.rprtList = [];
 
+            if (isSearch)
+            {
+                $this.params.currentIndex = 0;
+                $this.params.first        = 0;
+            }
+            let params = _.extend({}, $this.params);
             $this.doPost("/ses/rprt/workCharEvlRprt/searchWorkCharRprtList.ss", params).then(function(response)
             { 
-                if( response.data.rtnData.workCharRprtList != null)
+                if ( response.data.rtnCd === '00' )
                 {
                      $this.rprtData.rprtList=response.data.rtnData.workCharRprtList;
                     $this.params.totalCount = response.data.totalCount;
@@ -262,36 +258,7 @@ export default {
             console.log(event);
             this.params.currentIndex = event.page;
             this.searchWorkCharRprtList();
-        },
-        onSort(event) {
-            this.params.currentIndex = event.page;
-            this.searchWorkCharRprtList();
-        },
-        onSelectAllChange(event) {
-            const selectAll = event.checked;
-
-            // if (selectAll) {
-            //     this.customerService.getCustomers().then(data => {
-            //         this.selectAll = true;
-            //         this.selectedCustomers = data.customers;
-            //     });
-            // }
-            // else {
-            //     this.selectAll = false;
-            //     this.selectedCustomers = [];
-            // }
-        },
-        onRowSelect() {
-            console.log( this.rprtData.selectAll );
-            this.rprtData.selectAll = this.rprtData.selectedCustomers.length === this.rprtData.totalRecords
-
-        },
-        onRowUnselect() {
-            this.rprtData.selectAll = false;
         }
-        // openOrgTree: function() {
-        //     this.$refs.orgTreePopup.openPopup();
-        // },
     },
     mounted: function() {
         let $this = this;
