@@ -91,13 +91,13 @@ public class RsltSrchAuthMngController {
                 
 		return rtnMsg;
 	}
-	//결과조회권한 삭제
-	@RequestMapping("/stnd/rsltSrchAuthMng/deleteRsltSrchAuthData.ss")
-	public RtnMsg<Map<String, Object>> deleteRsltSrchAuthData(@RequestBody Map<String, Object> params) throws BizException{
+	//결과조회권한 저장
+	@RequestMapping("/stnd/rsltSrchAuthMng/saveRsltSrchAuthData.ss")
+	public RtnMsg<Map<String, Object>> saveRsltSrchAuthData(@RequestBody Map<String, Object> params) throws BizException{
 		
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
 		
-        rsltSrchAuthMngService.deleteRsltSrchAuthData(params);
+        rsltSrchAuthMngService.saveRsltSrchAuthData(params);
         
 		return rtnMsg;
 	}

@@ -22,7 +22,7 @@ public interface RsltSrchAuthMngService
 	//결과조회권한 상세 cnt 조회
 	int searchRsltSrchAuthDetlTotalCount(Map<String, Object> params) throws BizException;
 	
-	//결과조회권한 삭제
-	void deleteRsltSrchAuthData(Map<String, Object> params) throws BizException;
+	//결과조회권한 저장
+	void saveRsltSrchAuthData(Map<String, Object> params) throws BizException;
 
 }

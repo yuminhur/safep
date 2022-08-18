@@ -52,8 +52,8 @@ public class RsltSrchAuthMngServiceImpl implements RsltSrchAuthMngService
       return dao.selectOne("stnd.rsltSrchAuthMng.searchRsltSrchAuthDetlTotalCount", params);
    }
    
-   //결과조회권한 삭제
-   public void deleteRsltSrchAuthData(Map<String, Object> params) throws BizException
+   //결과조회권한 저장
+   public void saveRsltSrchAuthData(Map<String, Object> params) throws BizException
    {
 	  int saveCnt = 0;
 	  
@@ -61,15 +61,27 @@ public class RsltSrchAuthMngServiceImpl implements RsltSrchAuthMngService
 	  
 	  Object userId = params.get("userId");
 	  
-	  for (Map<String, Object> info : rsltSrchAuthData) 
+	  if(params.get("crud").equals("D"))
 	  {
-		 info.put("userId", userId);
-		 System.out.println("info얌"+info);
-	     saveCnt += dao.delete("stnd.rsltSrchAuthMng.deleteRsltSrchAuthData", info);
-	  }
+		  for (Map<String, Object> info : rsltSrchAuthData) 
+		  {
+			 info.put("userId", userId);
+		     saveCnt += dao.update("stnd.rsltSrchAuthMng.deleteRsltSrchAuthData", info);
+		  }
+	  }else if(params.get("crud").equals("C"))
+	  {
+		  for (Map<String, Object> info : rsltSrchAuthData) 
+		  {
+			 info.put("userId", userId);
+		     //saveCnt += dao.delete("stnd.rsltSrchAuthMng.", info);
+		  }
+	  }else {
+		  throw new BizException("ECOM999", new String[]{"저장 대상이 아닙니다"});
+	  }  
+
 	  if ( saveCnt == 0 )
 	  {
-	     throw new BizException("ECOM999", new String[]{"삭제 실패하였습니다."});
+	     throw new BizException("ECOM999", new String[]{"저장 실패하였습니다"});
       }
    }
 

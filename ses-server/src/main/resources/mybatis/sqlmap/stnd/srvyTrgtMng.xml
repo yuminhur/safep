@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace = "stnd.srvyTrgtMng">
+
+   <!--설문대상 기본 조회-->
+   <sql id = "searchTrgtBase">
+      WITH  
+	  TRGT_TEMP
+      AS
+      (
+	     SELECT  SST.SRVY_NO                              AS SRVY_NO                    --설문_번호	          
+	           , SST.TRGT_USER_ID                         AS TRGT_USER_ID               --대상_자_ID	       
+	           , SST.TRGT_USER_ORG_FULL_ID                AS TRGT_USER_ORG_FULL_ID      --대상_자_부서_전체_ID	    
+	           , SST.TRGT_USER_ORG_FULL_NM                AS TRGT_USER_ORG_FULL_NM      --대상_자_부서_전체_명	     
+	           , SST.DEL_YN                               AS DEL_YN                     --삭제_여부
+	           , OU.UNIT_FULL_SORT_KEY                    AS UNIT_FULL_SORT_KEY         --전체_부서_정렬
+	     FROM    SHEM_HEALTH.TB_SES_SRVY_TRGT SST                                       --TB_SES_설문_대상
+	             LEFT OUTER JOIN SHEM_MAIN.ORG_UNIT OU                                 
+	                        ON   SST.TRGT_USER_ORG_FULL_ID = OU.UNIT_FULL_ID           
+							AND  OU.USAGE_STATE            = 'A'                          
+							AND  OU.COM_ORG_ID             = 'DKS'                        
+ 		 WHERE    1=1                                                                 
+	     AND      SST.DEL_YN = 'N'                                                      
+	     GROUP BY SST.SRVY_NO                                                           --설문_번호	   
+	            , SST.TRGT_USER_ID                                                      --대상_자_ID
+	            , SST.TRGT_USER_ORG_FULL_ID                                             --대상_자_부서_전체_ID	  
+	            , SST.TRGT_USER_ORG_FULL_NM                                             --대상_자_부서_전체_명
+	            , SST.DEL_YN                                                            --삭제_여부	 
+	            , OU.UNIT_FULL_SORT_KEY                                                 --전체_부서_정렬		          
+	  ),                                                                             
+	  _TMP                                                                            
+      AS                                                                              
+      (                                                                               
+	     SELECT  SB.SRVY_ENFC_YY                                                        
+	            , (                                                                   
+	                 SELECT CD.CD_NM                                                  
+	                 FROM   SHEM_MAIN.TB_SHEM_CD_DETL CD                                --TB_SHEM_코드_상세
+	                 WHERE  1=1                                                       
+	                 AND    CD.CD_VAL = SB.SRVY_DIV_CD     
+	              )                                        AS SRVY_DIV_CD_NM                                
+	            , SB.SRVY_NM                               AS SRVY_NM                   --설문_구분_코드_명          
+	            , OP.DISPLAY_NAME                          AS TRGT_USER_NM              --설문_명                
+	            , TT.SRVY_NO                               AS SRVY_NO                   --조회_자_명              
+	            , TT.TRGT_USER_ID                          AS TRGT_USER_ID                                  
+	            , TT.TRGT_USER_ORG_FULL_NM                 AS TRGT_USER_ORG_FULL_NM                         
+         FROM     SHEM_HEALTH.TB_SES_SRVY_BASE SB                                       --TB_SES_설문_기본
+	              INNER JOIN TRGT_TEMP TT
+	                      ON TT.SRVY_NO       = SB.SRVY_NO
+	              INNER JOIN SHEM_MAIN.ORG_PERSON OP
+	                      ON TT.TRGT_USER_ID  = OP.SOCIAL_PER_ID 
+				  INNER JOIN SHEM_MAIN.ORG_JOBPOSITION OJ
+				   		  ON OP.PSTN_CODE     = OJ.PSTN_CODE                              
+					     AND OJ.USAGE_STATE   = 'A'                                       
+					     AND OJ.ENT_CODE      = 'DKS'          
+	     AND      SB.SRVY_ENFC_YY BETWEEN TO_CHAR(add_months(sysdate,-48),'yyyy') AND TO_CHAR(sysdate,'yyyy-mm-dd')         
+	     AND      SB.DEL_YN = 'N'
+	      <if test="srvyEnfcYy != null and srvyEnfcYy != '' ">
+	     AND      SB.SRVY_ENFC_YY = #{srvyEnfcYy}                              </if>   --설문_시행_연도 
+	     <if test="srvyDivCd != null and srvyDivCd != '' ">
+	     AND      SB.SRVY_DIV_CD  = #{srvyDivCd}                               </if>   --설문_구분_코드
+	     <if test="srvyNm != null and srvyNm != '' ">
+	     AND      SB.SRVY_NM LIKE  '%'||#{srvyNm}||'%'                         </if>   --설문_명     
+	     <if test="trgtUserOrgFullNm != null and trgtUserOrgFullNm != '' ">
+   	     AND      TT.TRGT_USER_ORG_FULL_NM LIKE '%'||#{trgtUserOrgFullNm}||'%' </if>   --대상_자_부서_전체_명
+	     <if test="trgtUserNm != null and trgtUserNm != '' ">
+	     AND      OP.DISPLAY_NAME = #{trgtUserNm}                              </if>   --대상_자_이름
+	     <if test="trgtUserId != null and trgtUserId != '' "> 
+	     AND      TT.TRGT_USER_ID = #{trgtUserId}                              </if>   --대상_자_ID          
+         ORDER BY SB.SRVY_ENFC_YY                                                      --설문_시행_년
+                , SB.SRVY_DIV_CD                                                       --설문_구분_코드
+	            , TT.SRVY_NO                                                           --설문_번호
+	            , TT.UNIT_FULL_SORT_KEY                                                --전체_부서_정렬
+				, OJ.PSTN_CODE                                                         --직위_코드
+      )
+				  
+   </sql>
+   
+   <!--설문대상 기본 조회-->
+   <select id = "searchSrvyTrgtBaseList" resultType="mybatisMap">
+   <include refid = "searchTrgtBase" />
+   <if test = 'paging.equals("Y")' >
+   	  <include refid = "SYS.PAGE" />	</if>
+   <if test = 'paging.equals("N")' >
+      SELECT   *
+      FROM     _TMP   				</if>
+   </select>
+   
+   <!--설문대상 기본 cnt 조회-->
+   <select id = "searchSrvyTrgtBaseTotalCount" resultType="int">
+   <include refid = "searchTrgtBase" />
+      SELECT COUNT(1)
+      FROM   _TMP
+   </select>
+   
+   <!--설문대상 상세 조회-->
+   <sql id = "searchTrgtDetl">
+      WITH  
+	  TRGT_TEMP
+      AS
+      (
+	     SELECT  SST.SRVY_NO                              AS SRVY_NO                    --설문_번호	          
+	           , SST.TRGT_USER_ID                         AS TRGT_USER_ID               --대상_자_ID	       
+	           , SST.TRGT_USER_ORG_FULL_ID                AS TRGT_USER_ORG_FULL_ID      --대상_자_부서_전체_ID	    
+	           , SST.TRGT_USER_ORG_FULL_NM                AS TRGT_USER_ORG_FULL_NM      --대상_자_부서_전체_명	     
+	           , SST.DEL_YN                               AS DEL_YN                     --삭제_여부
+	           , OU.UNIT_FULL_SORT_KEY                    AS UNIT_FULL_SORT_KEY         --전체_부서_정렬
+	     FROM    SHEM_HEALTH.TB_SES_SRVY_TRGT SST                                       --TB_SES_설문_대상
+	             LEFT OUTER JOIN SHEM_MAIN.ORG_UNIT OU                                 
+	                        ON   SST.TRGT_USER_ORG_FULL_ID = OU.UNIT_FULL_ID           
+							AND  OU.USAGE_STATE            = 'A'                          
+							AND  OU.COM_ORG_ID             = 'DKS'                        
+ 		 WHERE    1=1                                                                 
+	     AND      SST.DEL_YN = 'N'                                                      
+	     GROUP BY SST.SRVY_NO                                                           --설문_번호	   
+	            , SST.TRGT_USER_ID                                                      --대상_자_ID
+	            , SST.TRGT_USER_ORG_FULL_ID                                             --대상_자_부서_전체_ID	  
+	            , SST.TRGT_USER_ORG_FULL_NM                                             --대상_자_부서_전체_명
+	            , SST.DEL_YN                                                            --삭제_여부	 
+	            , OU.UNIT_FULL_SORT_KEY                                                 --전체_부서_정렬		          
+	  ),                                                                             
+	  _TMP                                                                            
+      AS                                                                              
+      (                                                                               
+	     SELECT  SB.SRVY_ENFC_YY                                                        
+	            , (                                                                   
+	                 SELECT CD.CD_NM                                                  
+	                 FROM   SHEM_MAIN.TB_SHEM_CD_DETL CD                                --TB_SHEM_코드_상세
+	                 WHERE  1=1                                                       
+	                 AND    CD.CD_VAL = SB.SRVY_DIV_CD     
+	              )                                        AS SRVY_DIV_CD_NM                                
+	            , SB.SRVY_NM                               AS SRVY_NM                   --설문_구분_코드_명          
+	            , OP.DISPLAY_NAME                          AS TRGT_USER_NM              --설문_명                
+	            , TT.SRVY_NO                               AS SRVY_NO                   --조회_자_명              
+	            , TT.TRGT_USER_ID                          AS TRGT_USER_ID                                  
+	            , TT.TRGT_USER_ORG_FULL_NM                 AS TRGT_USER_ORG_FULL_NM                         
+         FROM     SHEM_HEALTH.TB_SES_SRVY_BASE SB                                       --TB_SES_설문_기본
+	              INNER JOIN TRGT_TEMP TT
+	                      ON TT.SRVY_NO       = SB.SRVY_NO
+	              INNER JOIN SHEM_MAIN.ORG_PERSON OP
+	                      ON TT.TRGT_USER_ID  = OP.SOCIAL_PER_ID 
+				  INNER JOIN SHEM_MAIN.ORG_JOBPOSITION OJ
+				   		  ON OP.PSTN_CODE     = OJ.PSTN_CODE                              
+					     AND OJ.USAGE_STATE   = 'A'                                       
+					     AND OJ.ENT_CODE      = 'DKS'          
+	     WHERE    1=1
+		 AND      TT.SRVY_NO = #{srvyNo}    
+         ORDER BY SB.SRVY_ENFC_YY                                                      --설문_시행_년
+                , SB.SRVY_DIV_CD                                                       --설문_구분_코드
+	            , TT.SRVY_NO                                                           --설문_번호
+	            , TT.UNIT_FULL_SORT_KEY                                                --전체_부서_정렬
+				, OJ.PSTN_CODE                                                         --직위_코드
+      )
+				  
+   </sql>
+   
+   <!--설문대상 상세 조회-->
+   <select id = "searchSrvyTrgtDetlList" resultType="mybatisMap">
+   <include refid = "searchTrgtDetl" />
+   <if test = 'paging.equals("Y")' >
+   	  <include refid = "SYS.PAGE" />	</if>
+   <if test = 'paging.equals("N")' >
+      SELECT   *
+      FROM     _TMP   				</if>
+   </select>
+   
+   <!--설문대상 상세 cnt 조회-->
+   <select id = "searchSrvyTrgtDetlTotalCount" resultType="int">
+   <include refid = "searchTrgtDetl" />
+      SELECT COUNT(1)
+      FROM   _TMP
+   </select>
+   
+   <!--설문대상 삭제-->
+   <update id="deleteSrvyTrgtData">
+      UPDATE SHEM_HEALTH.TB_SES_SRVY_TRGT SST 
+      SET    SST.DEL_YN            = 'Y'
+           , SST.UPDATE_DT         = SYSDATE         --수정_일자
+           , SST.UPDATE_USER_ID    = #{userId}       --수정자
+      WHERE  1=1 
+      AND    SST.SRVY_NO           = #{srvyNo}       --설문_번호
+      AND    SST.TRGT_USER_ID      = #{trgtUserId}   --대상_자_ID
+      AND    SST.SRVY_RD           = #{srvyRd}       --설문_회차
+   </update>
+</mapper>
