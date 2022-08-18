@@ -21,7 +21,7 @@
                         <div class="sub_menu">
                             <router-link to="/ses/srvy/srvyGuide/JOB_STRS">평가하기</router-link>
                             <router-link to="/ses/srvy/workCharEvlRsltSrch">결과보기</router-link>
-                            <router-link v-if="isOper" to="/ses/rprt/jobStrsEvlRprt" @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">리포트</router-link>
+                            <router-link v-if="isOper" to="/ses/rprt/jobStrsEvlRprt">리포트</router-link>
                         </div>
                     </li>
                     <li @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
@@ -29,7 +29,7 @@
                         <div class="sub_menu">
                             <router-link to="/ses/srvy/srvyGuide/WORK_CHAR">평가하기</router-link>
                             <router-link to="/ses/srvy/workCharEvlRsltSrch">결과보기</router-link>
-                            <router-link v-if="isOper" to="/ses/rprt/workCharEvlRprt" @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">리포트</router-link>
+                            <router-link v-if="isOper" to="/ses/rprt/workCharEvlRprt">리포트</router-link>
                         </div>
                     </li>
                     <li v-if="isOper" @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
