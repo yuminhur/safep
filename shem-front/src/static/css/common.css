@@ -177,12 +177,15 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .stress_chart .table_align .table_a:first-child tr td{padding:15px !important;}
 .stress_chart .table_align .table_a:last-child {float:right;width:76%;}
 .stress_chart .table_align .table_a:last-child tr td{padding:15px !important;text-align:center;}
+.excel_btn .p-button {background:#fff !important;color:#002452 !important;border:1px solid #002452 !important;}
+.excel_btn .p-button:enabled:hover {border:1px solid #fff !important;}
 
 /*primevue table*/
 .table_pf {overflow:hidden;margin:auto;display:inline-block;}
-.table_pf div {float:left;}
-.table_pf div:first-child img {width:33px;height:33px;margin-bottom:-2px;margin-right:15px;}
-.table_pf div:last-child span {font-size:12px;color:#737373;margin-left:-6px;}
+.table_pf div:first-child img {width:28px;height:28px;margin-bottom:2px;}
+.table_pf div:first-child b {font-weight:400 !important;}
+.table_pf div:last-child span {display:none;}
+/*.table_pf div:last-child span {font-size:12px;color:#737373;margin-left:-6px;}*/
 
 /*설문조회 화면*/
 .checkbox_wrap {overflow: hidden;padding:4px 0px;}
@@ -198,13 +201,13 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .registration_wrap table tr td .p-inputtext {width:55%;}
 .registration_wrap table tr td .p-calendar .p-inputtext {min-width:245px !important;}
 
-
 /*질문유형관리, 보기유형관리*/
 .box_wrap {overflow: hidden;}
-.box_wrap .left {width:790px;}
-.box_wrap .right {width:990px;}
+.box_wrap .left {width:790px;height:750px;}
+.box_wrap .right {width:990px;height:750px;}
 .table_icons {border:1px solid #e3e3e3;display:inline-block;border-radius:5px;padding:7px 8px;margin-left:5px;background-color: #fff;}
 .table_icons:hover {background-color: #F5F5F5;color:#fff;transition:0.3s;}
 .table_icons i {font-size:14px;color:#6C757D;}
-.list_area {margin-top:50px;}
+.list_area {margin-top:50px;max-height:390px;overflow:scroll;}
+.list_area_r {max-height:500px;overflow:scroll;}
 .input_lg .p-inputtext.p-inputtext-sm {padding:1.2rem 1rem !important;}

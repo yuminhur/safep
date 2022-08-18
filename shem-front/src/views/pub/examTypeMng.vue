@@ -14,10 +14,7 @@
                     <a hef="#" class="btn_next_m center">검색</a>
                 </div>
                 <div class="list_area">
-                    <DataTable :value="customers" :paginator="true" :rows="10"
-                        paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink"
-                        :rows-per-page-options="[10,20,50]" responsiveLayout="scroll"
-                        currentPageReportTemplate="Showing {first} to {last} of {totalRecords}">
+                    <DataTable :value="customers">
                         <template #header>
                             <div style="text-align:right">
                                 <a href="#none" class="table_icons"><i class="pi pi-plus"></i></a>
@@ -31,7 +28,7 @@
                                         <Checkbox name="" value="" v-model="cities" />
                                     </template>
                                 </Column>
-                                <Column header="보기유형" style="width:40%;"/>
+                                <Column header="보기유형" style="width:40%;" />
                                 <Column header="비고" />
                             </Row>
                         </ColumnGroup>
@@ -52,39 +49,38 @@
                     <InputText class="p-inputtext-sm" type="text" v-model="value1" placeholder="사지선다" />
                 </div>
                 <br>
-                <DataTable :value="customers" :paginator="true" :rows="10"
-                    paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink"
-                    :rows-per-page-options="[10,20,50]" responsiveLayout="scroll"
-                    currentPageReportTemplate="Showing {first} to {last} of {totalRecords}">
-                    <template #header>
-                        <div style="text-align:right">
-                            <a href="#none" class="table_icons"><i class="pi pi-plus"></i></a>
-                            <a href="#none" class="table_icons"><i class="pi pi-minus"></i></a>
-                        </div>
-                    </template>
-                    <ColumnGroup type="header">
-                        <Row>
-                            <Column style="width:7%">
-                                <template #header>
-                                    <Checkbox name="" value="" v-model="cities" />
-                                </template>
-                            </Column>
-                            <Column header="보기번호" />
-                            <Column header="보기내용" />
-                            <Column header="보기순서" />
-                            <Column header="배점" />
-                        </Row>
-                    </ColumnGroup>
-                    <Column>
-                        <template #body>
-                            <Checkbox name="" value="" v-model="cities" />
+                <div class="list_area_r">
+                    <DataTable :value="customers">
+                        <template #header>
+                            <div style="text-align:right">
+                                <a href="#none" class="table_icons"><i class="pi pi-plus"></i></a>
+                                <a href="#none" class="table_icons"><i class="pi pi-minus"></i></a>
+                            </div>
                         </template>
-                    </Column>
-                    <Column field="examNum"></Column>
-                    <Column field="examCont"></Column>
-                    <Column field="examTurn"></Column>
-                    <Column field="point"></Column>
-                </DataTable>
+                        <ColumnGroup type="header">
+                            <Row>
+                                <Column style="width:7%">
+                                    <template #header>
+                                        <Checkbox name="" value="" v-model="cities" />
+                                    </template>
+                                </Column>
+                                <Column header="보기번호" />
+                                <Column header="보기내용" />
+                                <Column header="보기순서" />
+                                <Column header="배점" />
+                            </Row>
+                        </ColumnGroup>
+                        <Column>
+                            <template #body>
+                                <Checkbox name="" value="" v-model="cities" />
+                            </template>
+                        </Column>
+                        <Column field="examNum"></Column>
+                        <Column field="examCont"></Column>
+                        <Column field="examTurn"></Column>
+                        <Column field="point"></Column>
+                    </DataTable>
+                </div>
                 <div class="center">
                     <a hef="#" class="btn_pre_m center">돌아가기</a>
                     <a hef="#" class="btn_next center">저장</a>
