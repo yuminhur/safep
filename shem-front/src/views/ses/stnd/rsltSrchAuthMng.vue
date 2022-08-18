@@ -102,29 +102,23 @@
         </div>
         <!-- 권한 상세 리스트 영역 -->
         <div class="border_box" v-if = "authDetlList.rsltSrchAuthList != '' && authDetlList.rsltSrchAuthList != null ">
-            <!-- 행삭제 버튼 -->
-            <Toolbar class="mb-4">
-                <template #start>
-                    <Button label="Delete" icon="pi pi-trash" class="p-button-danger" v-on:click="deleteRsltSrchAuthData" />
-                </template>
-            </Toolbar>
             <!-- 테이블 시작 -->
             <DataTable 
-            ref="dt"
-            dataKey="id"
-            :paginator="true"
-            v-model:rows="authDetlParams.rowCount"
-            :rowsPerPageOptions="[5,10,15]" 
-            responsiveLayout="scroll"
-            v-model:first="authDetlParams.first"
-            
-            :value="authDetlList.rsltSrchAuthList"
-            :lazy="true" 
-            :totalRecords="authDetlParams.totalCount"
-            @page="onPageAuthDetl($event)"
-            v-model:selection="authDetlList.selectedData" 
-            :rowHover="true" 
-            :resizableColumns="true" 
+                ref="dt"
+                dataKey="id"
+                :paginator="true"
+                v-model:rows="authDetlParams.rowCount"
+                :rowsPerPageOptions="[5,10,15]" 
+                responsiveLayout="scroll"
+                v-model:first="authDetlParams.first"
+                
+                :value="authDetlList.rsltSrchAuthList"
+                :lazy="true" 
+                :totalRecords="authDetlParams.totalCount"
+                @page="onPageAuthDetl($event)"
+                v-model:selection="authDetlList.selectedData" 
+                :rowHover="true" 
+                :resizableColumns="true" 
             >   
                 <!-- 헤더 -->
                 <ColumnGroup type="header">
@@ -145,7 +139,10 @@
                 </Column>  
                 <Column v-for="col of authDetlList.colModelsSrchDetl" :key="col.field" :field="col.field"  :hidden="col.hidden" :bodyStyle="col.bodyStyle" :selectionMode="col.selectionMode" :headerStyle="col.headerStyle" ></Column>
             </DataTable>
-        <a class="btn_next_m"  v-on:click="saveData">저장</a>
+            <div class="center">
+                <a class="btn_pre_lg center" v-on:click="saveRsltSrchAuthData('D')">삭제</a>
+                <a class="btn_next_lg center" v-on:click="saveRsltSrchAuthData('C')">저장</a>
+            </div>
         </div>
     </div>
     <!--검색 트리-->
@@ -254,9 +251,10 @@ export default {
         init: function() 
         {
             let $this = this;
-            $this.initGridSrchBase();
-            $this.initData();
-            $this.searchRsltSrchAuthBaseList(true);
+            $this.initGridSrchBase();               //그리드 생성(상단)
+            $this.initGridSrchDetl();               //그리드 생성(하단)
+            $this.initData(); 
+            $this.searchRsltSrchAuthBaseList(true); //결과조회권한 기본 리스트 조회
         },
         initData: function()
         {
@@ -297,10 +295,10 @@ export default {
                 {field: "srvyDivCdNm"        , header: "설문 구분"      , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "srvyNm"             , header: "설문 명"        , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "srchUserOrgFullNm"  , header: "소속"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  }     },
-                {field: "srchUserNm"         , header: "이름"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "srchUserNm"         , header: "성명"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "srchUserId"         , header: "ID"             , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  }     },
                 {field: "trgtUserOrgFullNm"  , header: "소속"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  }     },
-                {field: "trgtUserNm"         , header: "이름"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "trgtUserNm"         , header: "성명"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "trgtUserId"         , header: "ID"             , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  }     }
             ])
         },
@@ -343,10 +341,10 @@ export default {
             $this.authDetlList.colModelsSrchDetl  = 
             ([
                 {field: "srchUserOrgFullNm"  , header: "소속"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'}       },
-                {field: "srchUserNm"         , header: "이름"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "srchUserNm"         , header: "성명"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "srchUserId"         , header: "ID"             , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'}       },
                 {field: "trgtUserOrgFullNm"  , header: "소속"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'}       },
-                {field: "trgtUserNm"         , header: "이름"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "trgtUserNm"         , header: "성명"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "trgtUserId"         , header: "ID"             , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'}       },
             ])
         },
@@ -355,6 +353,7 @@ export default {
         {
             let $this = this;
             $this.authDetlParams.srvyDivCd = '' ;
+            $this.authDetlParams.srvyNo    = '' ;
             $this.authDetlParams.srvyNm    = '' ;
             $this.authDetlList.rsltSrchAuthList = [];
         }, 
@@ -363,6 +362,7 @@ export default {
         {
             let $this = this;
             $this.authDetlParams.srvyNm = '' ;
+            $this.authDetlParams.srvyNo = '' ;
             $this.authDetlList.rsltSrchAuthList = [];
             $this.searchSrvyNm();
         },
@@ -370,7 +370,6 @@ export default {
         selectSrvyNm: function()
         {
             let $this = this;
-            $this.initGridSrchDetl();
             $this.searchRsltSrchAuthDetlList(true);
         },
         //설문_명 조회
@@ -399,7 +398,7 @@ export default {
         {
             let $this  = this;
             $this.authDetlList.rsltSrchAuthList = [];
-            $this.authDetlList.selectedData     = null;
+            // $this.authDetlList.selectedData     = null;
             if ( isSearch ) 
             {
                 $this.authDetlParams.currentIndex = 0;
@@ -438,7 +437,8 @@ export default {
             return true;
 
         },
-        deleteRsltSrchAuthData: function()
+        //결과조회권한 저장
+        saveRsltSrchAuthData: function(crud)
         {
             let $this = this;
             
@@ -446,14 +446,15 @@ export default {
             {
                 return false;
             }
-            $this.authDetlList.crud = 'D';
+            $this.authDetlList.crud = crud;
+
             let params =  {
-                             'crud'         : $this.authDetlList.crud
-                           , 'userId'       : $this.authDetlList.userId 
-                           , 'selectedData' : $this.authDetlList.selectedData
-                          };
+                'crud'         : $this.authDetlList.crud
+              , 'userId'       : $this.authDetlList.userId 
+              , 'selectedData' : $this.authDetlList.selectedData
+            };
             
-            $this.doPost("/ses/stnd/rsltSrchAuthMng/deleteRsltSrchAuthData.ss", params).then(function(response)
+            $this.doPost("/ses/stnd/rsltSrchAuthMng/saveRsltSrchAuthData.ss", params).then(function(response)
             {
                 if ( response.data.rtnCd === '00' )
                 {
@@ -467,12 +468,6 @@ export default {
                     $this.searchRsltSrchAuthDetlList(true);
                 }
             });
-
-
-        },
-        saveData: function(){
-            let $this = this;
-            console.log($this.authDetlList.selectedData);
         }
     },
     updated: function () {
