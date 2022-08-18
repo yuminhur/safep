@@ -158,6 +158,7 @@ export default {
         },
         initData() {
             let $this = this;
+
         },
         initCodeList() {
 
@@ -231,9 +232,9 @@ export default {
                     
                     $this.codes.examList = response.data.rtnData.examList;
 
-                    console.log(response.data.rtnData.qustTypeList);
-                    console.log(response.data.rtnData.qustList);
-                    console.log(response.data.rtnData.examList);
+                    // console.log(response.data.rtnData.qustTypeList);
+                    // console.log(response.data.rtnData.qustList);
+                    // console.log(response.data.rtnData.examList);
                 }
                 else
                 {
@@ -244,13 +245,11 @@ export default {
         saveData: function() {
 
             let $this = this;
-
             const srvyInfo = _.find($this.codes.srvyNmList, function(srvy) { return srvy.srvyNo === $this.params.srvyNo; });
-            console.log(srvyInfo);
-                        
-            if ( moment().diff(srvyInfo.srvyPerFr, 'minutes') < 0 )
+            if ( moment().diff(srvyInfo.srvyPerFr, 'minutes') > 0 )
             {
                 $this.alert("설문시작일자가 지난 질문은 변경할 수 없습니다.");
+                return false;
             }
 
             _.forEach($this.qustTypeList, function(qustType) {
@@ -279,7 +278,7 @@ export default {
             {
                 if ( response.data.rtnCd === '00' )
                 {
-
+                    $this.searchQustInfo();
                 }
             });
         },
