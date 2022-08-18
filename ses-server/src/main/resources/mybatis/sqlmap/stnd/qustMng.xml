@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace = "stnd.qustMng">
+  
+    <!-- 질문유형 분류조회 -->
+	<select id="searchQustType" resultType="MybatisMap">
+	WITH QUST_TYPE_TMP AS
+	(
+		SELECT  #{srvyNo}                          AS SRVY_NO
+		       ,A.QUST_TYPE_GRP_NO
+		       ,(SELECT FILT_VAL_1
+	             FROM   SHEM_MAIN.TB_SHEM_CD_DETL
+	             WHERE  CD_GRP = 'SRVY_DIV_CD'
+                 AND    CD_VAL = #{srvyDivCd})     AS QUST_TYPE_CD_LRG
+		       ,A.UPPR_TYPE_CD                     AS QUST_TYPE_CD_MID
+		       ,B.QUST_TYPE_NM                     AS QUST_TYPE_NM_MID
+		       ,A.QUST_TYPE_CD                     AS QUST_TYPE_CD_SML
+		       ,A.QUST_TYPE_NM                     AS QUST_TYPE_NM_SML
+		       ,A.PSTG_ORDR
+		FROM   TB_SES_QUST_TYPE_DETL A
+		       INNER JOIN TB_SES_QUST_TYPE_DETL B
+		       ON  A.UPPR_TYPE_CD = B.QUST_TYPE_CD
+		WHERE  1 = 1
+		AND    A.DEL_YN           = 'N'
+		AND    B.DEL_YN           = 'N'
+		AND    EXISTS (SELECT 1
+		               FROM   TB_SES_SRVY_BASE
+		               WHERE  QUST_TYPE_GRP_NO = A.QUST_TYPE_GRP_NO
+		               AND    SRVY_NO          = #{srvyNo})
+		START WITH A.UPPR_TYPE_CD = (SELECT FILT_VAL_1
+	                                 FROM   SHEM_MAIN.TB_SHEM_CD_DETL
+	                                 WHERE  CD_GRP = 'SRVY_DIV_CD'
+                                     AND    CD_VAL = #{srvyDivCd})
+		CONNECT BY PRIOR A.QUST_TYPE_CD = A.UPPR_TYPE_CD
+		ORDER BY A.QUST_TYPE_CD
+	)
+    SELECT *
+    FROM   QUST_TYPE_TMP A
+    WHERE  NOT EXISTS (SELECT 1
+                       FROM    SHEM_MAIN.TB_SHEM_CD_DETL
+                       WHERE   CD_GRP     = 'SRVY_DIV_CD'
+                       AND     CD_VAL     = #{srvyDivCd}
+                       AND     FILT_VAL_1 = A.QUST_TYPE_CD_MID)
+    </select>
+
+    <select id="searchQust" resultType="MybatisMap">
+	SELECT  A.SRVY_NO
+           ,A.QUST_NO
+           ,A.QUST_TYPE_GRP_NO
+           ,A.QUST_ORDR
+           ,A.QUST_CNTN
+           ,A.QUST_TYPE_CD_LRG
+           ,A.QUST_TYPE_CD_MID
+           ,A.QUST_TYPE_CD_SML
+           ,A.EXAM_TYPE_NO
+           ,A.SAFE_KNLG_YN
+           ,A.PSTG_YN
+    FROM   TB_SES_QUST_BASE A
+    WHERE  A.DEL_YN  = 'N'
+    AND    A.SRVY_NO = #{srvyNo}
+    ORDER BY A.QUST_NO
+    </select>
+    
+    <select id="searchExam" resultType="MybatisMap">
+    SELECT  A.EXAM_TYPE_NO
+           ,A.EXAM_TYPE_NM
+    FROM    TB_SES_EXAM_BASE A
+    WHERE   1 = 1
+    AND     A.DEL_YN = 'N'
+    <if test=" srvyNo != null and srvyNo != '' ">
+    AND     EXISTS(SELECT 1
+                   FROM   TB_SES_QUST_BASE
+                   WHERE  SRVY_NO = #{srvyNo})
+    </if>
+    </select>
+    
+    <insert id="insertQustBase">
+	<selectKey keyProperty="qustNo" resultType="int" order="BEFORE">
+    SELECT CASE WHEN MAX(QUST_NO) IS NULL THEN 1
+                ELSE MAX(QUST_NO) + 1
+           END 
+    FROM   TB_SES_QUST_BASE
+    WHERE  SRVY_NO = #{srvyNo}
+    </selectKey>    
+    INSERT INTO TB_SES_QUST_BASE
+	(
+		 SRVY_NO
+		,QUST_NO
+		,QUST_TYPE_GRP_NO
+		,QUST_ORDR
+		,QUST_CNTN
+		,QUST_TYPE_CD_LRG
+		,QUST_TYPE_CD_MID
+		,QUST_TYPE_CD_SML
+		,EXAM_TYPE_NO
+		,SAFE_KNLG_YN
+		,PSTG_YN
+		,DEL_YN
+		,CREAT_DT
+		,CREAT_USER_ID
+		,UPDATE_DT
+		,UPDATE_USER_ID
+	)
+	VALUES
+	(
+		 #{srvyNo}
+	    ,#{qustNo}
+		,#{qustTypeGrpNo}
+		,#{qustOrdr}
+		,#{qustCntn}
+		,#{qustTypeCdLrg}
+		,#{qustTypeCdMid}
+		,#{qustTypeCdSml}
+		,#{examTypeNo}
+		,#{safeKnlgYn}
+		,#{pstgYn}
+		,'N'
+		,SYSDATE
+		,#{creatUserId}
+		,SYSDATE
+		,#{updateUserId}
+	)
+    </insert>
+    
+    <update id="updateQustBaseDelYn">
+	UPDATE TB_SES_QUST_BASE
+	SET    DEL_YN         = 'Y'
+	      ,UPDATE_DT      = SYSDATE
+		  ,UPDATE_USER_ID = 'updateUserId'
+	WHERE  SRVY_NO = #{srvyNo}
+	AND    QUST_NO = #{qustNo}
+    </update>
+    
+</mapper>
