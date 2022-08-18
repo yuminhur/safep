@@ -172,7 +172,7 @@
 				<if test ="srvyNm != null and srvyNm != ''">
 				AND			SI.SRVY_NM LIKE '%'||#{srvyNm}||'%'
 				</if>
-				ORDER BY	SI.SRVY_NO, SI.SRVY_RD
+				ORDER BY	SI.SRVY_NO DESC NULLS LAST, BLNG_ORG, EMP_NM
 				)
 	</sql>
 	
