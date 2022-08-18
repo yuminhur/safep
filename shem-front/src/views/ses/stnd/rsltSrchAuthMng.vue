@@ -98,7 +98,7 @@
                     <Dropdown v-model="authDetlParams.srvyNo" :options="authDetlList.srvyNmList" optionLabel="srvyNm" optionValue="srvyNo" placeholder="설문명" :disabled="authDetlParams.srvyDivCd == '' || authDetlList.srvyNmList == '' " v-on:change="selectSrvyNm"/>
                 </li>
             </ul>
-            <Button>{{btnMsg}}</Button>
+            <Button :disabled="authDetlParams.srvyNo == ''">권한등록</Button>
         </div>
         <!-- 권한 상세 리스트 영역 -->
         <div class="border_box" v-if = "authDetlList.rsltSrchAuthList != '' && authDetlList.rsltSrchAuthList != null ">
@@ -140,7 +140,7 @@
                 <Column v-for="col of authDetlList.colModelsSrchDetl" :key="col.field" :field="col.field"  :hidden="col.hidden" :bodyStyle="col.bodyStyle" :selectionMode="col.selectionMode" :headerStyle="col.headerStyle" ></Column>
             </DataTable>
             <div class="center">
-                <a class="btn_pre_lg center" v-on:click="saveRsltSrchAuthData('D')">삭제</a>
+                <a class="btn_pre_lg center"  v-on:click="saveRsltSrchAuthData('D')">삭제</a>
                 <a class="btn_next_lg center" v-on:click="saveRsltSrchAuthData('C')">저장</a>
             </div>
         </div>
@@ -241,10 +241,7 @@ export default {
               , rsltSrchAuthList  : []   //결과_조회_권한_리스트
               , selectedData      : null //선택된 행
               , colModelsSrchDetl : ''
-            },
-              btnMsg              : '권한 등록'
-
-
+            }
         }
     },
     methods: {
@@ -273,7 +270,7 @@ export default {
             {
                 $this.authDetlParams.srvyEnfcYy = rsltSrchAuthInfo.srvyEnfcYy ;
                 $this.authDetlParams.srvyDivCd  = rsltSrchAuthInfo.srvyDivCd  ;
-                $this.authDetlParams.srvyNm     = rsltSrchAuthInfo.srvyNm     ;
+                $this.authDetlParams.srvyNo     = rsltSrchAuthInfo.srvyNo     ;
                 
                 $this.searchRsltSrchAuthDetlList(true);
             }
@@ -376,8 +373,11 @@ export default {
         searchSrvyNm: function()
         {
             let $this  = this;
-            let params = {  srvyEnfcYy : $this.authDetlParams.srvyEnfcYy 
-                          , srvyDivCd  : $this.authDetlParams.srvyDivCd };
+            let params = {
+                srvyEnfcYy : $this.authDetlParams.srvyEnfcYy 
+              , srvyDivCd  : $this.authDetlParams.srvyDivCd 
+              , divCd      : 'rsltSrchAuth'
+            };
 
             $this.authDetlList.srvyNmList = [];
 
@@ -435,7 +435,6 @@ export default {
                 return false;
             }
             return true;
-
         },
         //결과조회권한 저장
         saveRsltSrchAuthData: function(crud)
