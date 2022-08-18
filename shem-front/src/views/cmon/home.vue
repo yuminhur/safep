@@ -79,6 +79,7 @@ export default {
                 $this.params.linkYn = "Y";
 
                 const params = _.cloneDeep($this.params);
+                ComUtil.clearSession();
                 ComUtil.login(params);
                 router.replace({name: 'home'});
             }

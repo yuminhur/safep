@@ -84,7 +84,6 @@ export default {
         },
         isOper() {
             if ( this.$store.getters.roleCd === 'SYS' || this.$store.getters.roleCd === 'OPER' ) {
-                console.log(this.$store.getters.roleCd);
                 return true;
             } else {
                 return false;
