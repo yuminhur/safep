@@ -13,12 +13,14 @@
                     <Button type="button" label="시작하기" class="p-button-primary"></Button>
                 </router-link>
             </li>
+            <!--
             <li>
                 <img :src="require('@/static/img/custom/menu3.png')" class="logo"><br>
-                <!-- <router-link to="/pub/srvyGuide"> -->
+                <router-link to="/pub/srvyGuide">
                     <Button type="button" label="바로가기" class="p-button-primary" v-on:click="alert('현재 개발 중인 페이지입니다')"></Button>
-                <!-- </router-link> -->
+                 </router-link> 
             </li>
+            -->
         </ul>
     </div>
     
