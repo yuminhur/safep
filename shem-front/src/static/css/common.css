@@ -22,10 +22,14 @@ ul {padding:0px;margin:0;}
 .border_box_n {border:1px solid #e3e3e3;border-radius:10px;padding:30px 40px;background:#fff;margin-bottom:12px;}
 .btn_next_lg {padding:12px 48px;background:#002452;border-radius:50px;color:#fff;font-weight:500;margin:35px 5px 0px 5px;display:inline-block;}
 .btn_next_m {width:134px;height:42px;line-height:42px;background:#002452;border-radius:50px;color:#fff;font-weight:500;margin:auto;margin-top:30px;display:block;}
+.btn_next:hover {transition:0.3s;filter: brightness(65%);}
+.btn_next {width:134px;height:42px;line-height:42px;background:#002452;border-radius:50px;color:#fff;font-weight:500;margin:auto;margin:30px 5px 0px 5px;display:inline-block;}
 .btn_next_sm {padding:9px 34px;background:#002452;border-radius:50px;color:#fff;font-weight:500;margin:35px 5px 0px 5px;display:inline-block;}
 .btn_next_sm:hover {filter: brightness(65%);transition:0.3s;}
 .btn_next_m:hover {filter: brightness(65%);transition:0.3s;}
 .btn_next_lg:hover {filter: brightness(65%);transition:0.3s;}
+.btn_pre_m {width:134px;height:42px;line-height:42px;background:#fff;border-radius:50px;color:#002452;border:1.5px solid #002452;font-weight:500;margin:auto;margin:30px 5px 0px 5px;display:inline-block;}
+.btn_pre_m:hover {background-color:#002452;color:#fff;transition:0.3s;} 
 .btn_pre_lg {padding:12px 42px;box-shadow: 0 0 0 1.8px #002452 inset;box-sizing:border-box;border-radius:50px;color:#002452;font-weight:500;margin:35px 5px 0px 5px;display:inline-block;}
 .btn_pre_lg:hover {background:#002452;color:#fff;transition:0.15s;}
 .btn_pre_sm {padding:9px 34px;border:1px solid #002452;box-sizing:border-box;border-radius:50px;color:#002452;font-weight:500;display:inline-block}
@@ -197,5 +201,10 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 
 /*질문유형관리, 보기유형관리*/
 .box_wrap {overflow: hidden;}
-.box_wrap .left {width:800px;}
-.box_wrap .right {width:980px;}
+.box_wrap .left {width:790px;}
+.box_wrap .right {width:990px;}
+.table_icons {border:1px solid #e3e3e3;display:inline-block;border-radius:5px;padding:7px 8px;margin-left:5px;background-color: #fff;}
+.table_icons:hover {background-color: #F5F5F5;color:#fff;transition:0.3s;}
+.table_icons i {font-size:14px;color:#6C757D;}
+.list_area {margin-top:50px;}
+.input_lg .p-inputtext.p-inputtext-sm {padding:1.2rem 1rem !important;}

@@ -4,10 +4,100 @@
         <br><br>
         <div class="box_wrap">
             <div class="left border_box">
-                ss
+                <div class="search_area">
+                    <ul class="search_list">
+                        <li>
+                            <span class="dot_text">설문구분</span><br>
+                            <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="설문구분" />
+                        </li>
+                        <li>
+                            <span class="dot_text">보기유형명</span><br>
+                            <InputText class="p-inputtext-sm" type="text" v-model="value1" placeholder="보기유형" />
+                        </li>
+                    </ul>
+                    <a hef="#" class="btn_next_m center">검색</a>
+                </div>
+                <div class="list_area">
+                    <DataTable :value="customers" :paginator="true" :rows="10"
+                        paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink"
+                        :rows-per-page-options="[10,20,50]" responsiveLayout="scroll"
+                        currentPageReportTemplate="Showing {first} to {last} of {totalRecords}">
+                        <template #header>
+                            <div style="text-align:right">
+                                <a href="#none" class="table_icons"><i class="pi pi-plus"></i></a>
+                                <a href="#none" class="table_icons"><i class="pi pi-minus"></i></a>
+                            </div>
+                        </template>
+                        <ColumnGroup type="header">
+                            <Row>
+                                <Column style="width:7%">
+                                    <template #header>
+                                        <Checkbox name="" value="" v-model="cities" />
+                                    </template>
+                                </Column>
+                                <Column header="설문구분" style="width:40%;"/>
+                                <Column header="비고" />
+                            </Row>
+                        </ColumnGroup>
+                        <Column>
+                            <template #body>
+                                <Checkbox name="" value="" v-model="cities" />
+                            </template>
+                        </Column>
+                        <Column>
+                            <template #body>
+                                <Dropdown v-model="selectedCity" :options="cities" optionLabel="name"
+                                    placeholder="설문구분" />
+                            </template>
+                        </Column>
+                        <Column field="note"></Column>
+                    </DataTable>
+                    <a hef="#" class="btn_next_m center">저장</a>
+                </div>
             </div>
+
             <div class="right border_box">
-                dd
+                <div class="input_lg">
+                    <InputText class="p-inputtext-sm" type="text" v-model="value1" placeholder="2022년 직무 스트레스 평가 유형" />
+                </div>
+                <br>
+                <DataTable :value="customers" :paginator="true" :rows="10"
+                    paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink"
+                    :rows-per-page-options="[10,20,50]" responsiveLayout="scroll"
+                    currentPageReportTemplate="Showing {first} to {last} of {totalRecords}">
+                    <template #header>
+                        <div style="text-align:right">
+                            <a href="#none" class="table_icons"><i class="pi pi-plus"></i></a>
+                            <a href="#none" class="table_icons"><i class="pi pi-minus"></i></a>
+                        </div>
+                    </template>
+                    <ColumnGroup type="header">
+                        <Row>
+                            <Column style="width:7%">
+                                <template #header>
+                                    <Checkbox name="" value="" v-model="cities" />
+                                </template>
+                            </Column>
+                            <Column header="상위코드" />
+                            <Column header="코드" />
+                            <Column header="코드명" />
+                            <Column header="게시순서" />
+                        </Row>
+                    </ColumnGroup>
+                    <Column>
+                        <template #body>
+                            <Checkbox name="" value="" v-model="cities" />
+                        </template>
+                    </Column>
+                    <Column field="topCode"></Column>
+                    <Column field="code"></Column>
+                    <Column field="codeName"></Column>
+                    <Column field="postTurn"></Column>
+                </DataTable>
+                <div class="center">
+                    <a hef="#" class="btn_pre_m center">돌아가기</a>
+                    <a hef="#" class="btn_next center">저장</a>
+                </div>
             </div>
         </div>
     </div>
@@ -48,21 +138,12 @@ export default {
     },
     mounted() {
         this.customers = [
-            {
-                turn: '1',
-                year: '2022',
-                part: '직무스트레스',
-                title: '2022 직무스트레스',
-                period: '2022-08-01 ',
-                activeStart: '2022-08-01',
-                activeEnd: '2022-08-18',
-                searchStart: '2022-08-01',
-                searchEnd: '2022-08-18',
-                status: '진행중',
-                editInfo: 'dongkuk',
-                authority: '6',
-                question: '48',
-                target: '306',
+            {   
+                topCode: 'A0001',
+                code: 'A0001',
+                codeName: '직무스트레스',
+                postTurn: '1',
+                note: '2022년도 직무스트레스 평가'
             }
         ]
     },
