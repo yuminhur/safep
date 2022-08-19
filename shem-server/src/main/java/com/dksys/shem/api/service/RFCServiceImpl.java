@@ -93,10 +93,13 @@ public class RFCServiceImpl implements RFCService
 			String birdat = esInfo.getString("BIRDAT");
 			String crjob  = esInfo.getString("CRJOB");
 			
+			String sexCd = "";
 			String sexNm = "";
 			if ( "1".equals(gesch) ) {
+				sexCd = "M";
 				sexNm = "남성";
 			} else if ( "2".equals(gesch) ) {
+				sexCd = "F";
 				sexNm = "여성";
 			}
 			
@@ -107,7 +110,7 @@ public class RFCServiceImpl implements RFCService
 				jobDivCd = "DKSM";
 			}
 			
-			hrVO.setSexCd (gesch);
+			hrVO.setSexCd (sexCd);
 			hrVO.setSexNm (sexNm);
 			hrVO.setJoinDt(sdate.replaceAll("-",""));
 			hrVO.setBrthDt(birdat.replaceAll("-",""));
