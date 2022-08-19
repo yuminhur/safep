@@ -20,66 +20,144 @@
             <a class="btn_next_m">검색</a>
         </div>
         <div class="border_box">
-            <DataTable :value="customers">
-                <template #header>
-                    <div class="table_header_wrap">
-                        <div>
-                            안전행동 > 준수
+            <Panel header="안전행동 > 준수" :toggleable="true" v-model:collapsed="isCollapsed">
+                <DataTable :value="customers">
+                    <template #header>
+                        <div class="table_header_wrap">
+                            <div style="text-align:right">
+                                <div>
+                                    <Dropdown v-model="selectedCity" :options="cities" optionLabel="name"
+                                        placeholder="보기유형" />
+                                </div>
+                                <div>
+                                    <Dropdown v-model="selectedCity" :options="cities" optionLabel="name"
+                                        placeholder="안전소양" />
+                                </div>
+                                <div>
+                                    <Dropdown v-model="selectedCity" :options="cities" optionLabel="name"
+                                        placeholder="게시" />
+                                </div>
+                            </div>
                         </div>
+                    </template>
+                    <ColumnGroup type="header">
+                        <Row>
+                            <Column style="width:7%">
+                                <template #header>
+                                    <Checkbox name="" value="" v-model="cities" />
+                                </template>
+                            </Column>
+                            <Column header="순서" style="width:7%;" />
+                            <Column header="질문내용" />
+                            <Column header="보기유형" />
+                            <Column header="안전소양" />
+                            <Column header="게시" />
+                        </Row>
+                    </ColumnGroup>
+                    <Column>
+                        <template #body>
+                            <Checkbox name="" value="" v-model="cities" />
+                        </template>
+                    </Column>
+                    <Column field="turn"></Column>
+                    <Column>
+                        <template #body>
+                            <InputText class="p-inputtext-sm" type="text" v-model="value1"
+                                placeholder="ex) 수시로 업무에 필요한 장비 및 공구의 이상유무 확인을 노력한다." />
+                        </template>
+                    </Column>
+                    <Column style="width:12%">
+                        <template #body>
+                            <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="사지선다" />
+                        </template>
+                    </Column>
+                    <Column style="width:12%">
+                        <template #body>
+                            <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="N" />
+                        </template>
+                    </Column>
+                    <Column style="width:12%">
+                        <template #body>
+                            <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="Y" />
+                        </template>
+                    </Column>
+                    <template #footer>
                         <div style="text-align:right">
-                            <div><Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="보기유형" /></div>
-                            <div><Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="안전소양" /></div>
-                            <div><Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="게시" /></div>
+                            <a href="#none" class="table_icons"><i class="pi pi-plus"></i></a>
+                            <a href="#none" class="table_icons"><i class="pi pi-minus"></i></a>
                         </div>
-                    </div>
-                </template>
-                <ColumnGroup type="header">
-                    <Row>
-                        <Column style="width:7%">
-                            <template #header>
-                                <Checkbox name="" value="" v-model="cities" />
-                            </template>
-                        </Column>
-                        <Column header="순서" style="width:7%;" />
-                        <Column header="질문내용" />
-                        <Column header="보기유형" />
-                        <Column header="안전소양" />
-                        <Column header="게시" />
-                    </Row>
-                </ColumnGroup>
-                <Column>
-                    <template #body>
-                        <Checkbox name="" value="" v-model="cities" />
                     </template>
-                </Column>
-                <Column field="turn"></Column>
-                <Column>
-                    <template #body>
-                        <InputText class="p-inputtext-sm" type="text" v-model="value1" placeholder="ex) 수시로 업무에 필요한 장비 및 공구의 이상유무 확인을 노력한다." />
+                </DataTable>
+            </Panel>
+            <Panel header="안전행동 > 준수" :toggleable="true" v-model:collapsed="isCollapsed">
+                <DataTable :value="customers">
+                    <template #header>
+                        <div class="table_header_wrap">
+                            <div style="text-align:right">
+                                <div>
+                                    <Dropdown v-model="selectedCity" :options="cities" optionLabel="name"
+                                        placeholder="보기유형" />
+                                </div>
+                                <div>
+                                    <Dropdown v-model="selectedCity" :options="cities" optionLabel="name"
+                                        placeholder="안전소양" />
+                                </div>
+                                <div>
+                                    <Dropdown v-model="selectedCity" :options="cities" optionLabel="name"
+                                        placeholder="게시" />
+                                </div>
+                            </div>
+                        </div>
                     </template>
-                </Column>
-                <Column style="width:12%">
-                    <template #body>
-                        <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="사지선다" />
+                    <ColumnGroup type="header">
+                        <Row>
+                            <Column style="width:7%">
+                                <template #header>
+                                    <Checkbox name="" value="" v-model="cities" />
+                                </template>
+                            </Column>
+                            <Column header="순서" style="width:7%;" />
+                            <Column header="질문내용" />
+                            <Column header="보기유형" />
+                            <Column header="안전소양" />
+                            <Column header="게시" />
+                        </Row>
+                    </ColumnGroup>
+                    <Column>
+                        <template #body>
+                            <Checkbox name="" value="" v-model="cities" />
+                        </template>
+                    </Column>
+                    <Column field="turn"></Column>
+                    <Column>
+                        <template #body>
+                            <InputText class="p-inputtext-sm" type="text" v-model="value1"
+                                placeholder="ex) 수시로 업무에 필요한 장비 및 공구의 이상유무 확인을 노력한다." />
+                        </template>
+                    </Column>
+                    <Column style="width:12%">
+                        <template #body>
+                            <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="사지선다" />
+                        </template>
+                    </Column>
+                    <Column style="width:12%">
+                        <template #body>
+                            <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="N" />
+                        </template>
+                    </Column>
+                    <Column style="width:12%">
+                        <template #body>
+                            <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="Y" />
+                        </template>
+                    </Column>
+                    <template #footer>
+                        <div style="text-align:right">
+                            <a href="#none" class="table_icons"><i class="pi pi-plus"></i></a>
+                            <a href="#none" class="table_icons"><i class="pi pi-minus"></i></a>
+                        </div>
                     </template>
-                </Column>
-                <Column style="width:12%">
-                    <template #body>
-                        <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="N" />
-                    </template>
-                </Column>
-                <Column style="width:12%">
-                    <template #body>
-                        <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="Y" />
-                    </template>
-                </Column>
-                <template #footer>
-                    <div style="text-align:right">
-                        <a href="#none" class="table_icons"><i class="pi pi-plus"></i></a>
-                        <a href="#none" class="table_icons"><i class="pi pi-minus"></i></a>
-                    </div>
-                </template>
-            </DataTable>
+                </DataTable>
+            </Panel>
             <a class="btn_next_m">저장</a>
         </div>
     </div>
@@ -94,10 +172,11 @@ import Row from 'primevue/row'
 import ColumnGroup from 'primevue/columngroup'
 import Column from 'primevue/column'
 import Button from 'primevue/button'
+import Panel from 'primevue/panel'
 
 export default {
     components: {
-        InputText, Dropdown, DataTable, Column, Button, ColumnGroup, Row, Checkbox
+        InputText, Dropdown, DataTable, Column, Button, ColumnGroup, Row, Checkbox, Panel
     },
     data() {
         return {

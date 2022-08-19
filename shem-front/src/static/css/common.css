@@ -215,6 +215,5 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 
 /*질문관리*/
 .table_header_wrap {overflow: hidden;}
-.table_header_wrap > div:first-child {float:left;font-size:13px;padding-top:8px;color:#6C757D;font-weight:normal;}
-.table_header_wrap > div:last-child {float:right;opacity:hidden;}
-.table_header_wrap > div:last-child > div {width:117px;float:left;margin:0px 8px;}
+.table_header_wrap > div{float:right;opacity:hidden;}
+.table_header_wrap > div > div {width:117px;float:left;margin:0px 6px;}
