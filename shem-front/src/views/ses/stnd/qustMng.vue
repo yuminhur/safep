@@ -25,77 +25,97 @@
         </div>
 
         <div class="border_box">
-
-            <!-- 테이블 시작 -->
-            <div v-for="(qustType, idx) in qustTypeList" :key="idx">
-                {{qustType.qustTypeNmMid}} > {{qustType.qustTypeNmSml}}
-                
-                <a class="btn_next_m" @click="addRow(idx)">행추가</a>
-                <a class="btn_next_m" @click="delRow(idx)">행삭제</a>
-
-                <Dropdown
-                    v-model="qustType.examTypeNo"
-                    :options="codes.examList"
-                    placeholder="보기유형"
-                    optionLabel="examTypeNm"
-                    optionValue="examTypeNo"
-                    @change="onChangeAllValue(idx, 'examTypeNo')">
-                </Dropdown>
-                <Dropdown
-                    v-model="qustType.safeKnlgYn"
-                    :options="codes.ynList"
-                    placeholder="안전소양"
-                    optionLabel="cdNm"
-                    optionValue="cdVal"
-                    @change="onChangeAllValue(idx, 'safeKnlgYn')">
-                </Dropdown>
-                <Dropdown
-                    v-model="qustType.pstgYn"
-                    :options="codes.ynList"
-                    placeholder="게시여부"
-                    optionLabel="cdNm"
-                    optionValue="cdVal"
-                    @change="onChangeAllValue(idx, 'pstgYn')">
-                </Dropdown>
-
-                <DataTable
+            <Panel v-for="(qustType, idx) in qustTypeList" :key="idx"
+                :header="qustType.questTypeNm" :toggleable="true" v-model:collapsed="qustType.isCollapsed"> 
+                <DataTable 
                     :paginator="false"
                     responsiveLayout="scroll"
                     :value="qustType.qustList"
                     :lazy="true" 
                     :rowHover="true" 
                     :resizableColumns="true">
-                    
-                    <!-- 리스트 -->    
-                    <Column field="chk" header="선택">
+
+                    <template #header>
+                        <div class="table_header_wrap">
+                            <div style="text-align:right">
+                                <div>
+                                    <Dropdown
+                                        v-model="qustType.examTypeNo"
+                                        :options="codes.examList"
+                                        placeholder="보기유형"
+                                        optionLabel="examTypeNm"
+                                        optionValue="examTypeNo"
+                                        @change="onChangeAllValue(idx, 'examTypeNo')">
+                                    </Dropdown>
+                                </div>
+                                <div>
+                                    <Dropdown
+                                        v-model="qustType.safeKnlgYn"
+                                        :options="codes.ynList"
+                                        placeholder="안전소양"
+                                        optionLabel="cdNm"
+                                        optionValue="cdVal"
+                                        @change="onChangeAllValue(idx, 'safeKnlgYn')">
+                                    </Dropdown>
+                                </div>
+                                <div>
+                                    <Dropdown
+                                        v-model="qustType.pstgYn"
+                                        :options="codes.ynList"
+                                        placeholder="게시여부"
+                                        optionLabel="cdNm"
+                                        optionValue="cdVal"
+                                        @change="onChangeAllValue(idx, 'pstgYn')">
+                                    </Dropdown>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                    <ColumnGroup type="header">
+                        <Row>
+                            <Column style="width:7%">
+                                <template #header>
+                                    <Checkbox name="" value="" />
+                                </template>
+                            </Column>
+                            <Column header="질문내용" />
+                            <Column header="보기유형" />
+                            <Column header="안전소양" />
+                            <Column header="게시"     />
+                            <Column header="게시순서" style="width:7%;" />
+                        </Row>
+                    </ColumnGroup>
+
+                    <Column>
                         <template #body="{data}">
                             <Checkbox :value="data" v-model="qustType.delList" />
                         </template>
                     </Column>
-                    <Column field="qustCntn" header="질문내용">
+                    <Column>
                         <template #body="{data}">
-                            <InputText v-model="data.qustCntn" />
+                            <InputText class="p-inputtext-sm" type="text" v-model="data.qustCntn" placeholder="ex) 수시로 업무에 필요한 장비 및 공구의 이상유무 확인을 노력한다."/>
                         </template>
                     </Column>
-                    <Column field="examTypeNo" header="보기유형">
+
+                    <Column style="width:12%">
                         <template #body="{data}">
                             <Dropdown
                                 v-model="data.examTypeNo"
                                 :options="codes.examList"
                                 optionLabel="examTypeNm"
-                                optionValue="examTypeNo">
+                                optionValue="examTypeNo"
+                                placeholder="사지선다">
                             </Dropdown>
                         </template>
                     </Column>
-                    <Column field="safeKnlgYn" header="안전소양">
+                    <Column style="width:12%">
                         <template #body="{data}">
-                            <Checkbox v-model="data.safeKnlgYn" value="Y">
-                            </Checkbox>
+                            <Checkbox v-model="data.safeKnlgYn" value="Y" placeholder="N" />
                         </template>
                     </Column>
-                    <Column field="pstgYn" header="게시">
+                    <Column style="width:12%">
                         <template #body="{data}">
-                            <Checkbox v-model="data.pstgYn" value="Y" />
+                            <Checkbox v-model="data.pstgYn" value="Y" placeholder="Y" />
                         </template>
                     </Column>
                     <Column field="qustOrdr" header="보기순서">
@@ -103,8 +123,14 @@
                             <InputNumber v-model="data.qustOrdr" />
                         </template>
                     </Column>
+                    <template #footer>
+                        <div style="text-align:right">
+                            <a class="table_icons" @click="addRow(idx)"><i class="pi pi-plus"></i></a>
+                            <a class="table_icons" @click="delRow(idx)"><i class="pi pi-minus"></i></a>
+                        </div>
+                    </template>
                 </DataTable>
-            </div>
+            </Panel>
         <a class="btn_next_m" @click="saveData">저장</a>
         </div>
     </div>
@@ -113,19 +139,22 @@
 <script>
 import baseMixins from '@/views/mixins/baseMixins.vue'
 import { WebUtil } from '@/utils/webUtil.js'
-import { DateUtil } from '@/utils/dateUtil.js'
 import moment from "moment";
 
-import Dropdown    from 'primevue/dropdown'
+
+import Panel       from 'primevue/panel'
 import DataTable   from 'primevue/datatable'
+import ColumnGroup from 'primevue/columngroup'
 import Column      from 'primevue/column'
+import Row         from 'primevue/row'
 import Checkbox    from 'primevue/checkbox'
 import InputText   from 'primevue/inputtext'
 import InputNumber from 'primevue/inputnumber'
+import Dropdown    from 'primevue/dropdown'
 
 export default {
     mixins: [baseMixins],
-    components: {DataTable, Column, Dropdown, Checkbox, InputText, InputNumber},
+    components: {Panel, DataTable, ColumnGroup, Row, Column, Dropdown, Checkbox, InputText, InputNumber},
     data: function() {
 		return {
             params: {
@@ -226,7 +255,7 @@ export default {
                                    qustType.qustTypeCdMid === qust.qustTypeCdMid &&
                                    qustType.qustTypeCdSml === qust.qustTypeCdSml;
                         });
-
+                        qustType['questTypeNm'] = qustType.qustTypeNmMid + ' > ' + qustType.qustTypeNmSml;
                         qustType['qustList'] = qustList;
                     });
                     
@@ -284,7 +313,12 @@ export default {
         },
         addRow(idx) {
             let $this = this;
-            let id = 'C' + Math.floor((Math.random() * 100000));
+            let id = '';
+            let chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            for ( var i = 0; i < 5; i++ ) {
+                id += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+
             $this.qustTypeList[idx].qustList.push({
                 'id'           : id,
                 'srvyNo'       : $this.qustTypeList[idx].srvyNo,
@@ -313,6 +347,11 @@ export default {
                 qust[colNm] = $this.qustTypeList[idx][colNm];
             });
         },
+    },
+    computed: {
+        getHeader(qustType) {
+            console.log(qustType);
+        }
     },
     mounted: function() {
         let $this = this;
