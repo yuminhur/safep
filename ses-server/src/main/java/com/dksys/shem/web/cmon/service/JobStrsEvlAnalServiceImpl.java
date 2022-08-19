@@ -25,8 +25,8 @@ public class JobStrsEvlAnalServiceImpl implements JobStrsEvlAnalService
 	private SqlSessionTemplate dao;
 	
 
-	// 직무_스트레스_평가_결과 조회
-	public Map<String, Object> getJobStrsEvlRsltTdo (String srvyNo, String srvyRd, String trgtUserId) {
+	// 직무_스트레스_평가_결과 저장용 데이터 조회
+	public Map<String, Object> searchJobStrsEvlRsltTdo (String srvyNo, String srvyRd, String trgtUserId) {
 		
 		Map<String, Object> params = new HashMap<>();
 		

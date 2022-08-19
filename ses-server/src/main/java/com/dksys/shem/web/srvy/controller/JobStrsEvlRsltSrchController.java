@@ -71,6 +71,28 @@ public class JobStrsEvlRsltSrchController
 		
 	}
 	
+	// jcw test logic :: 직무_스트레스_평가_결과 저장용 데이터 조회
+	@RequestMapping("/ses/srvy/jobStrsEvlAnal/searchJobStrsEvlRsltTdo.ss")
+	public RtnMsg<Map<String, Object>> searchJobStrsEvlRsltTdo (@RequestBody Map<String, Object> params) throws BizException
+	{
+		log.info("jcw test logic :: 직무_스트레스_평가_결과 저장 params :: {}", params);
+		
+		String srvyNo		= String.valueOf(params.get("srvyNo"));
+		String srvyRd		= String.valueOf(params.get("srvyRd"));
+		String trgtUserId	= String.valueOf(params.get("trgtUserId"));
+		
+		Map<String, Object> result = jobStrsEvlRsltSrchService.searchJobStrsEvlRsltTdo(srvyNo, srvyRd, trgtUserId);
+		
+		Map<String, Object> rtnMap = new HashMap<>();
+		
+		rtnMap.put("result", result);
+		
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();		
+		rtnMsg.setRtnData(rtnMap);
+		
+		return rtnMsg;
+	}
+	
 	// jcw test logic :: 직무_스트레스_평가_결과 저장
 	@RequestMapping("/ses/srvy/jobStrsEvlAnal/saveJobStrsEvlRsltTest.ss")
 	public void saveJobStrsEvlRsltTest (@RequestBody Map<String, Object> params) throws BizException

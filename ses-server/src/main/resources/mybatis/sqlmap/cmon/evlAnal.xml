@@ -4,7 +4,7 @@
 <mapper namespace="cmon.anal">
 
 
-	<!-- 근로자_특성_평가_결과 조회 -->
+	<!-- 근로자_특성_평가_결과 저장용 데이터 조회 -->
 	<select id ="searchWorkCharEvlRsltTdo" resultType="mybatisMap">
 	
 	WITH		USER_INFO AS
@@ -587,7 +587,7 @@
 	
 	</insert>
 	
-	<!-- 직무_스트레스_평가_결과 조회 -->
+	<!-- 직무_스트레스_평가_결과 저장용 데이터 조회 -->
 	<select id ="searchJobStrsEvlRsltTdo" resultType="mybatisMap">
 	
 	WITH		CALC_INDC AS
@@ -619,7 +619,7 @@
 							SUM(A.BAA05_VAL) AS BAA05_VAL, 
 							SUM(A.BAA06_VAL) AS BAA06_VAL, 
 							SUM(A.BAA07_VAL) AS BAA07_VAL, 
-							SUM(A.BAA08_VAL) 	AS BAA08_VAL,
+							SUM(A.BAA08_VAL) AS BAA08_VAL,
 							(SUM(A.BAA01_VAL) + SUM(A.BAA02_VAL) + SUM(A.BAA03_VAL) + SUM(A.BAA04_VAL) + SUM(A.BAA05_VAL) + SUM(A.BAA06_VAL) + SUM(A.BAA07_VAL) + SUM(A.BAA08_VAL)) / (SELECT COUNT(1) FROM CALC_INDC) AS AVG_VAL
 				FROM		(
 							SELECT		A.SRVY_NO, A.SRVY_RD, A.TRGT_USER_ID, A.SRVY_NM, A.SRVY_ENFC_YY,
@@ -664,9 +664,9 @@
 										WHERE		1=1												
 										AND			QB.PSTG_YN 		= 'Y'
 										AND			QB.DEL_YN 		= 'N'
-										AND			AH.SRVY_NO 		= 2
-										AND			AH.SRVY_RD 		= 1
-										AND			AH.TRGT_USER_ID = 'yongjun.shin'
+										AND			AH.SRVY_NO 		= ${srvyNo}
+										AND			AH.SRVY_RD 		= ${srvyRd}
+										AND			AH.TRGT_USER_ID = #{trgtUserId}
 										GROUP BY	AH.SRVY_NO, AH.SRVY_RD, AH.TRGT_USER_ID, SB.SRVY_NM, SB.SRVY_ENFC_YY, CI.SML_ROW_CNT, CI.SML_MAX_INDC, QB.QUST_TYPE_CD_SML
 										) A
 							WHERE		1=1
@@ -712,8 +712,8 @@
 							ON	M_OP.PSTN_CODE = M_JP.PSTN_CODE
 				WHERE		1=1				
 --				AND			M_OP.USAGE_STATE = 'A'
-				AND			M_OP.COM_ORG_ID 	= 'DKS'
-				AND			M_OP.SOCIAL_PER_ID = 'yongjun.shin'
+				AND			M_OP.COM_ORG_ID = 'DKS'
+				AND			M_OP.SOCIAL_PER_ID = #{trgtUserId}
 				)
 	SELECT		SI.SRVY_NO,
 				SI.TRGT_USER_ID,

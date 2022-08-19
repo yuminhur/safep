@@ -79,6 +79,13 @@ public class JobStrsEvlRsltSrchServiceImpl implements JobStrsEvlRsltSrchService
 		}
 	}
 	
+	public int searchJobStrsEvlRsltTotalCount(Map<String, Object> params) 
+	{
+		
+		return dao.selectOne("srvy.jobStrsEvlRsltSrch.searchJobStrsEvlRsltTotalCount", params);
+		
+	}
+	
 	// jcw test logic :: 직무_스트레스_평가_결과 저장
 	public void saveJobStrsEvlRslt (String srvyNo, String srvyRd, String trgtUserId) throws BizException
 	{
@@ -87,18 +94,10 @@ public class JobStrsEvlRsltSrchServiceImpl implements JobStrsEvlRsltSrchService
 		
 	}
 	
-	public int searchJobStrsEvlRsltTotalCount(Map<String, Object> params) 
-	{
-		
-		return dao.selectOne("srvy.jobStrsEvlRsltSrch.searchJobStrsEvlRsltTotalCount", params);
-		
-	}
-	
-	// 결과 분석표 조회
-	public Map<String, Object> searchRsltAnal () 
-	{
-		
-		return null;
+	// jcw test logic :: 직무_스트레스_평가_결과 저장용 데이터 조회
+	public Map<String, Object> searchJobStrsEvlRsltTdo (String srvyNo, String srvyRd, String trgtUserId) throws BizException
+	{		
+		return jobStrsEvlAnalService.searchJobStrsEvlRsltTdo(srvyNo, srvyRd, trgtUserId);
 	}
 	
 }
