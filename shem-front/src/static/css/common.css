@@ -154,8 +154,9 @@ footer .w1200 {border-top:1px solid #e3e3e3;padding:25px 0px;}
 .popup_wrap .popup_box .trees_wrap > div {float:left;}
 .popup_wrap .popup_box .trees_wrap > div:last-child {margin-left:20px;}
 .popup_wrap .popup_box .btn_next_sm {display:inline-block;}
-.popup_wrap .popup_box_s {width:525px;height:780px;background:#fff;border:1px solid #e3e3e3;border-radius:10px;position:absolute;padding:50px 0;top:50%;left:50%;transform:translate(-50%,-50%);}
+.popup_wrap .popup_box_s {width:600px;height:800px;background:#fff;border:1px solid #e3e3e3;border-radius:10px;position:absolute;padding:55px 0;top:50%;left:50%;transform:translate(-50%,-50%);}
 .popup_wrap .tree_wrap {width:380px;height:550px;overflow:scroll;border:1px solid #e3e3e3;border-radius:10px;margin:auto;margin-top:20px;padding:5px;}
+.popup_wrap .popup_box_s .tree_wrap {width:440px !important;}
 .popup_wrap .tree_wrap .p-tree {border:0px;}
 .popup_wrap .popup_box .chart_wrap {width:800px;height:530px;overflow-y:scroll;box-sizing: border-box;}
 .popup_wrap .popup_close {position: absolute;top:20px;right:20px;color:#7E7E7E;}
