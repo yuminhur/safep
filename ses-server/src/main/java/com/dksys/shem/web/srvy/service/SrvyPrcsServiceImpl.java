@@ -14,7 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.dksys.shem.exception.BizException;
-import com.dksys.shem.exception.SysException;
+import com.dksys.shem.web.cmon.service.JobStrsEvlAnalService;
 import com.dksys.shem.web.cmon.service.WorkCharEvlAnalService;
 
 @Service("srvyPrcsService")
@@ -31,7 +31,7 @@ public class SrvyPrcsServiceImpl implements SrvyPrcsService
 	 //질문 조회
 	 public List<Map<String, Object>> searchQustList(Map<String, Object> params) {
 
-		 List<Map<String, Object>> qustTypeList = dao.selectList("srvy.srvyPrcs.searchQustTypeList", params);	
+		 List<Map<String, Object>> qustTypeList   = dao.selectList("srvy.srvyPrcs.searchQustTypeList", params);	
 
 		 List<Map<String, Object>> searchQustList = dao.selectList("srvy.srvyPrcs.searchQustList", params);	
 
@@ -55,8 +55,7 @@ public class SrvyPrcsServiceImpl implements SrvyPrcsService
 				 List<Map<String, Object>> examList = searchExamList.stream().filter(exam -> exam.get("examTypeNo").equals(qustTypeQust.get("examTypeNo"))).collect(Collectors.toList());
 				 qustTypeQust.put("examList", examList);
 			 }
-		 }
-		 
+		 }		 
 		 return qustTypeList;
 	 }
 	    
@@ -73,11 +72,10 @@ public class SrvyPrcsServiceImpl implements SrvyPrcsService
 		 else if(srvyInfo.get("srvyDivCd").equals("JOB_STRS")) 
 		 {
 			 this.insertEvlRslt(params);
-			 //직무스트레스_서비스
+			 this.insertJobStrsEvlRslt(params);
 		 }else {
 			 throw new BizException("EFIL001"); //파일 저장에 실패하였습니다.
-		 }
-			 
+		 }			 
 	 }
 	 
 	 //답변_이력 insert, 설문_대상 update
@@ -103,7 +101,7 @@ public class SrvyPrcsServiceImpl implements SrvyPrcsService
 		 }
 	 }
 	 
-	 //평가_결과 insert
+	 //근로자 특성 평가 결과 insert
 	 private void insertWorkCharEvlRslt(Map<String, Object> params) throws BizException
 	 {
 		 Map<String, Object> map = (Map<String, Object>)params.get("srvyInfo");
@@ -112,5 +110,18 @@ public class SrvyPrcsServiceImpl implements SrvyPrcsService
 		 String trgtUserId = String.valueOf(map.get("trgtUserId"));
             
 		 workCharEvlAnalService.saveWorkCharEvlRsltTdo(srvyNo, srvyRd, trgtUserId);
+	 }	
+	 
+	 @Autowired
+	 private JobStrsEvlAnalService jobStrsEvlAnalService; //분석표
+	 //직무 스트레스 평가 결과 insert
+	 private void insertJobStrsEvlRslt(Map<String, Object> params) throws BizException
+	 {
+		 Map<String, Object> map = (Map<String, Object>)params.get("srvyInfo");
+		 String srvyNo     = String.valueOf(map.get("srvyNo"));
+		 String srvyRd     = String.valueOf(map.get("srvyRd"));
+		 String trgtUserId = String.valueOf(map.get("trgtUserId"));
+            
+		 jobStrsEvlAnalService.saveJobStrsEvlRsltTdo(srvyNo, srvyRd, trgtUserId);
 	 }
 }
