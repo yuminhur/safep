@@ -38,7 +38,7 @@
                     <template #header>
                         <div class="table_header_wrap">
                             <div style="text-align:right">
-                                <div>
+                                <div style="">
                                     <Dropdown
                                         v-model="qustType.examTypeNo"
                                         :options="codes.examList"
@@ -79,10 +79,10 @@
                                 </template>
                             </Column>
                             <Column header="질문내용" />
-                            <Column header="보기유형" />
-                            <Column header="안전소양" />
-                            <Column header="게시"     />
-                            <Column header="게시순서" style="width:7%;" />
+                            <Column style="width:240px;" header="보기유형" />
+                            <Column style="width:120px;" header="안전소양" />
+                            <Column style="width:120px;" header="게시"     />
+                            <Column style="width:120px;" header="게시순서" />
                         </Row>
                     </ColumnGroup>
 

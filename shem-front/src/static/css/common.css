@@ -234,8 +234,11 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 
 /*질문관리*/
 .table_header_wrap {overflow: hidden;}
-.table_header_wrap > div{float:right;opacity:hidden;}
-.table_header_wrap > div > div {width:117px;float:left;margin:0px 6px;}
+.table_header_wrap > div {float:right;opacity:hidden;margin-left:120px;}
+.table_header_wrap > div > div {float:left;margin:0px 5px;}
+.table_header_wrap > div > div:first-child {width:230px;}
+.table_header_wrap > div > div:nth-child(2) {width:110px;}
+.table_header_wrap > div > div:last-child {width:110px;}
 
 /*권한관리*/
 .table_header_wrap_l {float:left;width:600px;}
