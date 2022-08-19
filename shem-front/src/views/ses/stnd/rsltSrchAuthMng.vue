@@ -1,52 +1,65 @@
-<template> 
+<template>
     <div class="w1800 cont center">
         <div class="tit_a">결과 조회 권한 관리</div>
         <br><br>
-        <div class="border_box_n">
-             <ul class="search_list">
-                <li>
-                    <span class="dot_text">시행연도</span><br>
-                    <Dropdown v-model="authBaseParams.srvyEnfcYy" :options="authBaseList.srvyEnfcYyList" optionLabel="cdNm" optionValue="cdVal" placeholder="시행연도" />
-                </li>
-                <li>
-                    <span class="dot_text">설문구분</span><br>
-                    <Dropdown v-model="authBaseParams.srvyDivCd" :options="authBaseList.srvyDivCdList" optionLabel="cdNm" optionValue="cdVal" placeholder="설문구분" />
-                </li>
-                <li>
-                    <span class="dot_text">설문명</span><br>
-                    <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="authBaseParams.srvyNm" placeholder="설문 명" />
-                </li>
-                <!-- 조회자 -->
-                <li>
-                    <span class="dot_text">소속</span><br>
-                    <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="authBaseParams.srchUserOrgFullNm" placeholder="소속" />
-                    <!-- <a class="tree_btn" v-on:click="showYn= true">검색</a> -->
-                </li>
-                <li>
-                    <span class="dot_text">성명</span><br>
-                    <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="authBaseParams.srchUserNm" placeholder="성명" />
-                </li>
-                <li>
-                    <span class="dot_text">ID</span><br>
-                    <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="authBaseParams.srchUserId" placeholder="ID" />
-                </li>
-                <!-- 대상자 -->
-                <li>
-                    <span class="dot_text">소속</span><br>
-                    <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="authBaseParams.trgtUserOrgFullNm" placeholder="소속" />
-                    <!-- <a class="tree_btn" v-on:click="showYn= true">검색</a> -->
-                </li>
-                <li>
-                    <span class="dot_text">성명</span><br>
-                    <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="authBaseParams.trgtUserNm" placeholder="성명" />
-                </li>
-                <li>
-                    <span class="dot_text">ID</span><br>
-                    <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="authBaseParams.trgtUserId" placeholder="ID" />
-                </li>
-            </ul>
-            <a class="btn_next_m" v-on:click="searchRsltSrchAuthBaseList(true)">검색</a>
+        <div class="search_list_wrap">
+            <div class="border_box_n">
+                <ul class="search_list">
+                    <li>
+                        <span class="dot_text">시행연도</span><br>
+                        <Dropdown v-model="authBaseParams.srvyEnfcYy" :options="authBaseList.srvyEnfcYyList" optionLabel="cdNm" optionValue="cdVal" placeholder="시행연도" />
+                    </li>
+                    <li>
+                        <span class="dot_text">설문구분</span><br>
+                        <Dropdown v-model="authBaseParams.srvyDivCd" :options="authBaseList.srvyDivCdList" optionLabel="cdNm" optionValue="cdVal" placeholder="설문구분" />
+                    </li>
+                    <li>
+                        <span class="dot_text">설문명</span><br>
+                        <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="authBaseParams.srvyNm" placeholder="설문 명" />
+                    </li>
+                </ul>
+            </div>
+            <div class="authority_list_wrap">
+                <div>
+                    <span class="authority_tit">조회자</span>
+                    <ul class="search_list authority_list">
+                        <li>
+                            <span class="dot_text">소속</span><br>
+                            <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="authBaseParams.srchUserOrgFullNm" placeholder="소속" />
+                            <!-- <a class="tree_btn" v-on:click="showYn= true">검색</a> -->
+                        </li>
+                        <li>
+                            <span class="dot_text">성명</span><br>
+                            <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="authBaseParams.srchUserNm" placeholder="성명" />
+                        </li>
+                        <li>
+                            <span class="dot_text">ID</span><br>
+                            <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="authBaseParams.srchUserId" placeholder="ID" />
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <span class="authority_tit">대상자</span>
+                    <ul class="search_list authority_list">
+                        <li>
+                            <span class="dot_text">소속</span><br>
+                            <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="authBaseParams.trgtUserOrgFullNm" placeholder="소속" />
+                            <!-- <a class="tree_btn" v-on:click="showYn= true">검색</a> -->
+                        </li>
+                        <li>
+                            <span class="dot_text">성명</span><br>
+                            <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="authBaseParams.trgtUserNm" placeholder="성명" />
+                        </li>
+                        <li>
+                            <span class="dot_text">ID</span><br>
+                            <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="authBaseParams.trgtUserId" placeholder="ID" />
+                        </li>
+                    </ul>
+                </div>
+            </div>
         </div>
+        <div><a class="btn_next_m" v-on:click="searchRsltSrchAuthBaseList(true)">검색</a></div>
+        <br><br>
         <!-- 권한 기본 리스트 영역 -->
         <div class="border_box">
             <DataTable 
@@ -66,43 +79,10 @@
             :rowHover="true" 
             :resizableColumns="true" 
             >   
-              <!-- 헤더 -->
-                <ColumnGroup type="header">
-                    <Row>
-                        <Column header ="설문 정보"   :colspan="3" ></Column>
-                        <Column header ="조회자 정보" :colspan="3" ></Column>
-                        <Column header ="대상자 정보" :colspan="3" ></Column>                                                
-                    </Row>
-                    <Row>
-                        <Column v-for="col of authBaseList.colModelsSrchBase" :key="col.field" :header="col.header" :hidden="col.hidden"  :field="col.field" ></Column>
-                    </Row>
-                </ColumnGroup> 
                 <!-- 리스트 -->
-                <Column v-for="col of authBaseList.colModelsSrchBase" :key="col.field" :field="col.field"  :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
+                <Column v-for="col of authBaseList.colModelsSrchBase" :key="col.field" :field="col.field" :header="col.header" :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
             </DataTable>
-        </div>
-        <!-- 결과 조회 권한 상세 -->
-        <br><br>
-        <div class="border_box_n">
-            <ul class="search_list">
-                <li>
-                    <span class="dot_text">시행연도</span><br>
-                    <Dropdown v-model="authDetlParams.srvyEnfcYy" :options="authBaseList.srvyEnfcYyList" optionLabel="cdNm" optionValue="cdVal" placeholder="시행연도" v-on:change="selectDetlSrvyEnfcYy"/>
-                </li>
-                <li>
-                    <span class="dot_text">설문구분</span><br>
-                    <Dropdown v-model="authDetlParams.srvyDivCd" :options="authBaseList.srvyDivCdList" optionLabel="cdNm" optionValue="cdVal" placeholder="설문구분" v-on:change="selectSrvyDivCd"/>
-                </li>
-                <li>
-                    <span class="dot_text">설문명</span><br>
-                    <Dropdown v-model="authDetlParams.srvyNo" :options="authDetlList.srvyNmList" optionLabel="srvyNm" optionValue="srvyNo" placeholder="설문명" :disabled="authDetlParams.srvyDivCd == '' || authDetlList.srvyNmList == '' " v-on:change="selectSrvyNm"/>
-                </li>
-            </ul>
-            <Button :disabled="authDetlParams.srvyNo == ''">권한등록</Button>
-        </div>
-        <!-- 권한 상세 리스트 영역 -->
-        <div class="border_box" v-if = "authDetlList.rsltSrchAuthList != '' && authDetlList.rsltSrchAuthList != null ">
-            <!-- 테이블 시작 -->
+            <br><br><br>
             <DataTable 
                 ref="dt"
                 dataKey="id"
@@ -111,6 +91,7 @@
                 :rowsPerPageOptions="[5,10,15]" 
                 responsiveLayout="scroll"
                 v-model:first="authDetlParams.first"
+                paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown" 
                 
                 :value="authDetlList.rsltSrchAuthList"
                 :lazy="true" 
@@ -120,30 +101,50 @@
                 :rowHover="true" 
                 :resizableColumns="true" 
             >   
+                <template #header>
+                    <div class="table_header_wrap_l">
+                        <div style="text-align:left">
+                            <div>
+                                <Dropdown v-model="authDetlParams.srvyEnfcYy" :options="authBaseList.srvyEnfcYyList" optionLabel="cdNm" optionValue="cdVal" placeholder="시행연도" v-on:change="selectDetlSrvyEnfcYy"/>
+                            </div>
+                            <div>
+                                <Dropdown v-model="authDetlParams.srvyDivCd" :options="authBaseList.srvyDivCdList" optionLabel="cdNm" optionValue="cdVal" placeholder="설문구분" v-on:change="selectSrvyDivCd"/>
+                            </div>
+                            <div>
+                                <Dropdown v-model="authDetlParams.srvyNo" :options="authDetlList.srvyNmList" optionLabel="srvyNm" optionValue="srvyNo" placeholder="설문명" :disabled="authDetlParams.srvyDivCd == '' || authDetlList.srvyNmList == '' " v-on:change="selectSrvyNm"/>
+                            </div>
+                        </div>
+                        <div>
+                            <Button label="권한등록" class="authority_btn p-button-sm" v-on:click="showYn= true" :disabled="authDetlParams.srvyNo == ''"/>
+                        </div>
+                    </div>
+                    <!-- 행추가 행삭제 -->
+                    <div style="text-align:right">
+                        <!-- <a class="table_icons"  v-on:click="addRow"><i class="pi pi-plus" ></i></a> -->
+                        <a href="#none" class="table_icons"  v-on:click="delRow"><i class="pi pi-minus" ></i></a>
+                    </div>
+                </template>
                 <!-- 헤더 -->
                 <ColumnGroup type="header">
                     <Row>
-                        <Column header ="선택"       :rowspan="2"></Column>
-                        <Column header ="조회자 정보" :colspan="3" ></Column>
-                        <Column header ="대상자 정보" :colspan="3" ></Column>                                                
-                    </Row>
-                    <Row>
+                        <Column style="width:5%">
+                            <template #header>
+                                <Checkbox name="" :value="authDetlList.colModelsSrchDetl"  v-model="authDetlList.selectedData"/>
+                            </template>
+                        </Column>                                           
                         <Column v-for="col of authDetlList.colModelsSrchDetl" :key="col.field" :header="col.header" :hidden="col.hidden"  :field="col.field" :selectionMode="col.selectionMode" :headerStyle="col.headerStyle" ></Column>
                     </Row>
                 </ColumnGroup> 
                 <!-- 리스트 -->    
                 <Column field="result" header="선택">
                     <template #body="{data}">
-                        <Checkbox :name="data" :value="data"  v-model="authDetlList.selectedData"></Checkbox>
+                        <Checkbox :value="data"  v-model="authDetlList.selectedData"></Checkbox>
                     </template>
                 </Column>  
-                <Column v-for="col of authDetlList.colModelsSrchDetl" :key="col.field" :field="col.field"  :hidden="col.hidden" :bodyStyle="col.bodyStyle" :selectionMode="col.selectionMode" :headerStyle="col.headerStyle" ></Column>
+                <Column v-for="col of authDetlList.colModelsSrchDetl" :key="col.field" :field="col.field"  :header="col.header"  :hidden="col.hidden" :bodyStyle="col.bodyStyle" :selectionMode="col.selectionMode" :headerStyle="col.headerStyle" ></Column>
             </DataTable>
-            <div class="center">
-                <a class="btn_pre_lg center"  v-on:click="saveRsltSrchAuthData('D')">삭제</a>
-                <a class="btn_next_lg center" v-on:click="saveRsltSrchAuthData('C')">저장</a>
-            </div>
-        </div>
+            <a class="btn_next_m" v-on:click="saveRsltSrchAuthData()">저장</a>
+        </div>  
     </div>
     <!--검색 트리-->
     <!-- <div class="popup_wrap" v-show="showYn">
@@ -179,6 +180,7 @@ import baseMixins  from '@/views/mixins/baseMixins.vue' ;
 import {WebUtil  } from '@/utils/webUtil.js'            ;
 import { SessionUtil} from '@/utils/sessionUtil.js'     ; 
 import { remove } from '@vue/shared';
+import { FLIPPED_ALIAS_KEYS } from '@babel/types';
 
 export default {
     mixins : [baseMixins],
@@ -229,17 +231,18 @@ export default {
               , currentIndex      : 0
               , totalCount        : 0
               , first             : 0
-              , srvyNo            : '' //설문_번호
+              , srvyNo            : '1' //설문_번호
               , srvyEnfcYy        : '' //설문_시행_년
               , srvyDivCd         : '' //설문_구문_코드
               , srvyNm            : '' //설문_명
             },
             authDetlList : {
-                crud              : ''
-              , userId            : ''   //사용자_ID
+                userId            : ''   //사용자_ID
               , srvyNmList        : []   //설문_명_리스트
               , rsltSrchAuthList  : []   //결과_조회_권한_리스트
               , selectedData      : null //선택된 행
+              , delList           : []   //삭제 리스트
+              , insertList        : []   //추가 리스트
               , colModelsSrchDetl : ''
             }
         }
@@ -276,6 +279,8 @@ export default {
             }
             WebUtil.removeStorageData('');
             
+            //행추가 행삭제 테스트용
+            $this.searchRsltSrchAuthDetlList(true); //결과조회권한 기본 리스트 조회
         },
         initCdList: function()
         {
@@ -411,6 +416,10 @@ export default {
                 {
                     $this.authDetlList.rsltSrchAuthList = response.data.rtnData.rsltSrchAuthList;
                     $this.authDetlParams.totalCount     = response.data.totalCount;
+
+                    _.forEach($this.authDetlList.rsltSrchAuthList, function(detlAuth){
+                        detlAuth['crud']='U';
+                    });
                 }
                 else
                 {
@@ -429,34 +438,64 @@ export default {
         {
             let $this = this;
             
-            if(WebUtil.isNull($this.authDetlList.selectedData)) 
+            if($this.authDetlList.selectedData == null)
             {
-                alert("저장 데이터가 없습니다.");
+                alert("선택 된  데이터가 없습니다.");
+                return false;
+            }
+            if($this.authDetlList.selectedData.length == 0 )
+            {
+                alert("선택 된  데이터가 없습니다.");
                 return false;
             }
             return true;
         },
         //결과조회권한 저장
-        saveRsltSrchAuthData: function(crud)
+        saveRsltSrchAuthData: function()
         {
             let $this = this;
             
             if(!$this.valid())
             {
                 return false;
-            }
-            $this.authDetlList.crud = crud;
+            }            
+            _.forEach($this.authDetlList.selectedData, function(selectedData)
+            {    
+                //추가 리스트에 없는 값 && crud가 'C' 이면 추가 리스트에 추가
+                let valied = _.findIndex($this.authDetlList.insertList, function(insertData)
+                {
+                    return selectedData.srchUserId === insertData.srchUserId && selectedData.trgtUserId === insertData.trgtUserId;
+                });
+                
+                if(selectedData.crud == 'C' && valied == -1)
+                {
+                    $this.authDetlList.insertList.push(selectedData);
+                }
+            });
 
+            //변경 내용 없을 시 조회만 실행
+            if($this.authDetlList.delList.length == 0 || $this.authDetlList.delList == null  && $this.authDetlList.insertList.length == 0 || $this.authDetlList.insertList == null )
+            {
+                $this.searchRsltSrchAuthBaseList(false);
+                $this.searchRsltSrchAuthDetlList(false);
+
+                return false;
+            }
             let params =  {
-                'crud'         : $this.authDetlList.crud
-              , 'userId'       : $this.authDetlList.userId 
-              , 'selectedData' : $this.authDetlList.selectedData
+                'userId'       : $this.authDetlList.userId 
+              , 'delList'      : $this.authDetlList.delList
+              , 'insertList'   : $this.authDetlList.insertList
             };
-            
+
             $this.doPost("/ses/stnd/rsltSrchAuthMng/saveRsltSrchAuthData.ss", params).then(function(response)
             {
                 if ( response.data.rtnCd === '00' )
                 {
+                    
+                    $this.authDetlList.selectedData = []; //선택 리스트 초기화
+                    $this.authDetlList.delList      = []; //삭제 리스트 초기화
+                    $this.authDetlList.insertList   = []; //추가 리스트 초기화
+
                     $this.searchRsltSrchAuthBaseList(false);
                     $this.searchRsltSrchAuthDetlList(false);
                 }
@@ -466,6 +505,48 @@ export default {
                     $this.searchRsltSrchAuthBaseList(true);
                     $this.searchRsltSrchAuthDetlList(true);
                 }
+            });
+        },
+        //행_추가
+        addRow() {
+            let $this = this;
+            // $this.authDetlParams.first = $this.authDetlList.length();
+            $this.authDetlParams.rowCount = $this.authDetlParams.rowCount+1;
+
+            $this.authDetlList.rsltSrchAuthList.push({
+                'Seq'               : $this.authDetlList.rsltSrchAuthList.length+1
+              , 'crud'              : 'C'
+              , 'srchAuthNo'        : ''
+              , 'srchUserId'        : ''
+              , 'srchUserNm'        : ''
+              , 'srchUserOrgFullNm' : ''
+              , 'srvyDivCd'         : ''
+              , 'srvyDivCdNm'       : ''
+              , 'srvyEnfcYy'        : ''
+              , 'srvyNm'            : ''
+              , 'srvyNo'            : ''
+              , 'trgtUserId'        : ''
+              , 'trgtUserNm'        : ''
+              , 'trgtUserOrgFullNm' : ''
+            });
+        },
+        //행_삭제
+        delRow() 
+        {
+            let $this = this;
+            _.forEach($this.authDetlList.selectedData, function(selectData)
+            {
+                //삭제 리스트에 없는 값 && crud가 'U' 이면 추가 리스트에 추가
+                if(selectData.crud == 'U' && _.findIndex($this.authDetlList.delList, selectData) == -1)
+                {
+                    $this.authDetlList.delList.push(selectData);
+                }
+                //화면에 보여지는 리스트에서 제거
+                let idx = _.findIndex($this.authDetlList.rsltSrchAuthList, selectData);
+                $this.authDetlList.rsltSrchAuthList.splice(idx, 1);
+
+                //선택데이터 초기화
+                $this.authDetlList.selectedData = [];
             });
         }
     },
