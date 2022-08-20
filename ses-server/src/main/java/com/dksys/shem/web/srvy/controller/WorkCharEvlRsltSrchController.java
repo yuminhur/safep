@@ -80,8 +80,9 @@ public class WorkCharEvlRsltSrchController
 		String srvyNo		= String.valueOf(params.get("srvyNo"));
 		String srvyRd		= String.valueOf(params.get("srvyRd"));
 		String trgtUserId	= String.valueOf(params.get("trgtUserId"));
+		String sexCd		= String.valueOf(params.get("sexCd"));
 		
-		workCharEvlRsltSrchService.saveWorkCharEvlRslt(srvyNo, srvyRd, trgtUserId);
+		workCharEvlRsltSrchService.saveWorkCharEvlRslt(srvyNo, srvyRd, trgtUserId, sexCd);
 	}
 	
 }

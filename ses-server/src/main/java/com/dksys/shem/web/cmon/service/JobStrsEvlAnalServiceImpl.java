@@ -26,21 +26,22 @@ public class JobStrsEvlAnalServiceImpl implements JobStrsEvlAnalService
 	
 
 	// 직무_스트레스_평가_결과 저장용 데이터 조회
-	public Map<String, Object> searchJobStrsEvlRsltTdo (String srvyNo, String srvyRd, String trgtUserId) {
+	public Map<String, Object> searchJobStrsEvlRsltTdo (String srvyNo, String srvyRd, String trgtUserId, String sexCd) {
 		
 		Map<String, Object> params = new HashMap<>();
 		
 		params.put("srvyNo", srvyNo);
 		params.put("srvyRd", srvyRd);
 		params.put("trgtUserId", trgtUserId);
+		params.put("sexCd", sexCd);
 		
 		return searchRsltTdo(params);				
 	}
 	
 	// 직무_스트레스_평가_결과 저장
-	public void saveJobStrsEvlRsltTdo (String srvyNo, String srvyRd, String trgtUserId) throws BizException {
+	public void saveJobStrsEvlRsltTdo (String srvyNo, String srvyRd, String trgtUserId, String sexCd) throws BizException {
 		
-		if (srvyNo.isEmpty() || srvyRd.isEmpty() || trgtUserId.isEmpty()) {
+		if (srvyNo.isEmpty() || srvyRd.isEmpty() || trgtUserId.isEmpty() || sexCd.isEmpty()) {
 			throw new BizException("ECOM999", new String[]{"설문번호, 설문회차, 사용자id 중 필수 값이 누락되었습니다."});
 		}
 		
@@ -50,6 +51,7 @@ public class JobStrsEvlAnalServiceImpl implements JobStrsEvlAnalService
 		params.put("srvyNo", srvyNo);
 		params.put("srvyRd", srvyRd);
 		params.put("trgtUserId", trgtUserId);
+		params.put("sexCd", sexCd);
 		params.put("userId", vo.getUserId());
 		
 		int saveCnt = 0;

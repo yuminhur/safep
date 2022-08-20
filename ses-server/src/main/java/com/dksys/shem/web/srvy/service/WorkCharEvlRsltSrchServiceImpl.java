@@ -83,10 +83,10 @@ public class WorkCharEvlRsltSrchServiceImpl implements WorkCharEvlRsltSrchServic
 	}
 	
 	// jcw test logic :: 근로자_특성_평가_결과 저장
-	public void saveWorkCharEvlRslt (String srvyNo, String srvyRd, String trgtUserId) throws BizException
+	public void saveWorkCharEvlRslt (String srvyNo, String srvyRd, String trgtUserId, String sexCd) throws BizException
 	{
 		
-		workCharEvlAnalSerivce.saveWorkCharEvlRsltTdo(srvyNo, srvyRd, trgtUserId);
+		workCharEvlAnalSerivce.saveWorkCharEvlRsltTdo(srvyNo, srvyRd, trgtUserId, sexCd);
 		
 	}
 	

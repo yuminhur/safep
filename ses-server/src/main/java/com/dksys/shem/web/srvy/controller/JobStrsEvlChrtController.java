@@ -27,28 +27,12 @@ public class JobStrsEvlChrtController
 	public RtnMsg<Map<String, Object>> searchJobStrsEvlChrt(@RequestBody Map<String, Object> params) throws BizException
 	{	
 		this.chkValid(params);
-		
+		log.info("jcw 직무 분석표 조회 시작!! :: {} ", params);
 		// 직원 정보 조회
-		Map<String, Object> trgtUserInfo = jobStrsEvlChrtService.searchTrgtUserInfo(params);
-		
-//		// 안전/불안전행동 지수, 등급, 주의력과의 관계
-//		Map<String, Object> bhvrIdx = jobStrsEvlChrtService.searchBhvrIdx(params);
-//		
-//		// 이탈행동 문항수 및 등급
-//		Map<String, Object> brkIdx = jobStrsEvlChrtService.searchBrkIdx(params);
-//		
-//		// 안전소양 지수, 합계, 등급
-//		Map<String, Object> knlgIdx = jobStrsEvlChrtService.searchKnlgIdx(params);
-//				
-//		// 최근 3년 사고 경험 정도 (질문, 점수)
-//		Map<String, Object> acdtDgr = jobStrsEvlChrtService.searchAcdtDgr(params);
+		Map<String, Object> anal = jobStrsEvlChrtService.searchJobStrsAnal(params);
 				
 		Map<String, Object> rtnMap = new HashMap<>();
-		rtnMap.put("trgtUserInfo", trgtUserInfo);
-//		rtnMap.put("bhvrIdx", bhvrIdx);
-//		rtnMap.put("brkIdx", brkIdx);
-//		rtnMap.put("knlgIdx", knlgIdx);
-//		rtnMap.put("acdtDgr", acdtDgr);
+		rtnMap.put("anal", anal);
 		
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
 		rtnMsg.setRtnData(rtnMap);

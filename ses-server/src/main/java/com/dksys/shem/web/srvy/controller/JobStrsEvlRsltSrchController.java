@@ -80,8 +80,9 @@ public class JobStrsEvlRsltSrchController
 		String srvyNo		= String.valueOf(params.get("srvyNo"));
 		String srvyRd		= String.valueOf(params.get("srvyRd"));
 		String trgtUserId	= String.valueOf(params.get("trgtUserId"));
+		String sexCd		= String.valueOf(params.get("sexCd"));
 		
-		Map<String, Object> result = jobStrsEvlRsltSrchService.searchJobStrsEvlRsltTdo(srvyNo, srvyRd, trgtUserId);
+		Map<String, Object> result = jobStrsEvlRsltSrchService.searchJobStrsEvlRsltTdo(srvyNo, srvyRd, trgtUserId, sexCd);
 		
 		Map<String, Object> rtnMap = new HashMap<>();
 		
@@ -102,8 +103,9 @@ public class JobStrsEvlRsltSrchController
 		String srvyNo		= String.valueOf(params.get("srvyNo"));
 		String srvyRd		= String.valueOf(params.get("srvyRd"));
 		String trgtUserId	= String.valueOf(params.get("trgtUserId"));
+		String sexCd		= String.valueOf(params.get("sexCd"));
 		
-		jobStrsEvlRsltSrchService.saveJobStrsEvlRslt(srvyNo, srvyRd, trgtUserId);
+		jobStrsEvlRsltSrchService.saveJobStrsEvlRslt(srvyNo, srvyRd, trgtUserId, sexCd);
 	}
 	
 }

@@ -33,7 +33,7 @@
 							SHEM_MAIN.ORG_JOBPOSITION		M_JP
 							ON	M_OP.PSTN_CODE = M_JP.PSTN_CODE
 				WHERE		1=1				
-				AND			M_OP.USAGE_STATE = 'A'
+				--AND			M_OP.USAGE_STATE = 'A'
 				AND			M_OP.COM_ORG_ID = 'DKS'
 				),
 				SAFE_KNLG AS
@@ -280,6 +280,7 @@
 				A.BT_DT,
 				A.CNSV_PER,
 				A.AGE,
+				#{sexCd},
 				A.OBSR_VAL,
 				A.HABI_VAL,
 				A.ATTN_VAL,
@@ -297,294 +298,295 @@
 	
 	<!-- 근로자_특성_평가_결과 저장 -->
 	<insert id ="saveWorkCharEvlRsltTdo" parameterType="java.util.Map">
-	
-	INSERT INTO	SHEM_HEALTH.TB_SES_WORK_CHAR_EVL_RSLT 
-				(
-				SRVY_NO, TRGT_USER_ID, SRVY_RD, SRVY_NM, SRVY_ENFC_YY, UPPR_ORG_ID_1, UPPR_ORG_ID_2, UPPR_ORG_ID_3, ORG_ID, EMP_NM, EMP_NO, JOB_DIV_CD, LEVEL_NM, TITLE_NM, PSTN_NM, CNSV_PER,
-				AGE, OBSR_VAL, HABI_VAL, ATTN_VAL, SAFE_KNOW_VAL, SAFE_BHVR_AVG_VAL, SAFE_BHVR_AVG_GRAD, MSTK_VAL, OFNS_VAL, MTAL_CONF_VAL, HLTH_PRBL_VAL, ISCR_BHVR_AVG_VAL, ISCR_BHVR_AVG_GRAD, 
-				BRK_BHVR_VAL, SAFE_KNLG_VAL, SAFE_KNLG_GRAD, ACDT_EXPR_DGR_VAL, CREAT_USER_ID, UPDATE_USER_ID
-				)
-	WITH		USER_INFO AS
-				(
-				SELECT		M_OP.SOCIAL_PER_ID, M_OP.SABUN, M_OP.LEVEL_CODE, M_OP.DISPLAY_NAME, M_JT.NAME AS JT_NAME, M_JP.NAME AS JP_NAME, M_OU.ORG_NM AS ORG_ID, M_OU2.ORG_NM AS UPPR_ORG_ID_1,  M_OU3.ORG_NM AS UPPR_ORG_ID_2, M_OU4.ORG_NM AS UPPR_ORG_ID_3, M_OU.UNIT_FULL_NAME, M_OU2.ORG_NM || ' &gt; '  ||  M_OU.ORG_NM AS BLNG_ORG,
-							TRUNC(MONTHS_BETWEEN(SYSTIMESTAMP, M_OP.INSERT_DATE)/12) AS IN_DT,
-							TRUNC(MONTHS_BETWEEN(SYSTIMESTAMP, M_OP.BIRTH_DT)/12) AS BT_DT,
-							SUBSTR(M_OU.UNIT_FULL_ID, 9, 4) AS JOB_DIV_CD
-				FROM		SHEM_MAIN.ORG_PERSON				M_OP
-							INNER JOIN
-							SHEM_MAIN.ORG_UNIT						M_OU
-							ON	M_OP.ORG_ID = M_OU.ORG_ID
-							INNER JOIN
-							SHEM_MAIN.ORG_UNIT						M_OU2
-							ON	M_OU.UP_ORG_ID = M_OU2.ORG_ID
-							INNER JOIN
-							SHEM_MAIN.ORG_UNIT						M_OU3
-							ON	M_OU2.UP_ORG_ID = M_OU3.ORG_ID
-							INNER JOIN
-							SHEM_MAIN.ORG_UNIT						M_OU4
-							ON	M_OU3.UP_ORG_ID = M_OU4.ORG_ID
-							INNER JOIN
-							SHEM_MAIN.ORG_JOBTITLE				M_JT
-							ON	M_OP.TITLE_CODE = M_JT.TITLE_CODE
-							INNER JOIN
-							SHEM_MAIN.ORG_JOBPOSITION		M_JP
-							ON	M_OP.PSTN_CODE = M_JP.PSTN_CODE
-				WHERE		1=1				
-				AND			M_OP.USAGE_STATE = 'A'
-				AND			M_OP.COM_ORG_ID = 'DKS'
-				),
-				SAFE_KNLG AS
-				(
-				SELECT		SUM(H_SAH.INDC) AS SAFE_KNLG_VAL,
-							SUM(CASE
-								WHEN H_SQB.QUST_TYPE_CD_MID = 'AA001'AND H_SAH.INDC &lt; 3 THEN 1
-								ELSE 0
-							END) AS SAFE_KNLG_ITAL
-				FROM		SHEM_HEALTH.TB_SES_ANSR_HIST	H_SAH
-							INNER JOIN
-							SHEM_HEALTH.TB_SES_QUST_BASE	H_SQB
-							ON	H_SAH.SRVY_NO 	= H_SQB.SRVY_NO
-							AND	H_SAH.QUST_NO		= H_SQB.QUST_NO
-				WHERE		1=1
-				AND			H_SQB.PSTG_YN 		= 'Y'
-				AND			H_SQB.DEL_YN 		= 'N'
-				AND			H_SQB.SAFE_KNLG_YN 	= 'Y'
-				AND			H_SAH.SRVY_NO		= ${srvyNo}
-				AND			H_SAH.SRVY_RD		= ${srvyRd}
-				AND			H_SAH.TRGT_USER_ID 	= #{trgtUserId}
-				)
-	SELECT		A.SRVY_NO,
-				A.TRGT_USER_ID,
-				A.SRVY_RD,
-				A.SRVY_NM,
-				A.SRVY_ENFC_YY,
-				A.UPPR_ORG_ID_1,
-				A.UPPR_ORG_ID_2,
-				A.UPPR_ORG_ID_3,
-				A.ORG_ID,
-				A.EMP_NM,
-				A.EMP_NO,
-				A.JOB_DIV_CD,
-				A.LEVEL_NM,
-				A.TITLE_NM,
-				A.PSTN_NM,
-				A.CNSV_PER,
-				A.AGE,
-				A.OBSR_VAL,
-				A.HABI_VAL,
-				A.ATTN_VAL,
-				A.SAFE_KNOW_VAL,
-				A.SAFE_BHVR_AVG_VAL,					
-				CASE
-					WHEN A.SAFE_BHVR_AVG_VAL &gt;= 4 THEN 'A'
-					WHEN A.SAFE_BHVR_AVG_VAL &gt; 2 AND A.SAFE_BHVR_AVG_VAL &lt; 4 THEN 'B'
-					WHEN A.SAFE_BHVR_AVG_VAL &lt;= 2 THEN 'C'
-				END AS SAFE_BHVR_AVG_GRAD,					
-				A.MSTK_VAL,
-				A.OFNS_VAL,
-				A.MTAL_CONF_VAL,
-				A.HLTH_PRBL_VAL,
-				A.ISCR_BHVR_AVG_VAL,					
-				CASE
-					WHEN A.ISCR_BHVR_AVG_VAL &gt;= 4 THEN 'C'
-					WHEN A.ISCR_BHVR_AVG_VAL &gt; 2 AND A.ISCR_BHVR_AVG_VAL &lt; 4 THEN 'B'
-					WHEN A.ISCR_BHVR_AVG_VAL &lt;= 2 THEN 'A'
-				END AS ISCR_BHVR_AVG_GRAD,					
-				SUM(A.BRK_BHVR_VAL) + SUM(B.SAFE_KNLG_ITAL) AS BRK_BHVR_VAL,
-				B.SAFE_KNLG_VAL,
-				CASE
-					WHEN B.SAFE_KNLG_VAL &gt; 11 THEN 'A'
-					WHEN B.SAFE_KNLG_VAL &gt; 6 AND B.SAFE_KNLG_VAL &lt; 12 THEN 'B'
-					WHEN B.SAFE_KNLG_VAL &lt; 7 THEN 'C'
-				END AS SAFE_KNLG_GRAD,
-				SUM(A.ACDT_EXPR_DGR_VAL) 	AS ACDT_EXPR_DGR_VAL,
-				#{userId},
-				#{userId}
-	FROM		(
-				SELECT		A.TRGT_USER_ID,
-							A.DISPLAY_NAME AS EMP_NM,
-							A.SABUN AS EMP_NO,
-							A.JOB_DIV_CD AS JOB_DIV_CD,
-							A.LEVEL_CODE AS LEVEL_NM,
-							A.JT_NAME AS TITLE_NM,
-							A.JP_NAME AS PSTN_NM,
-							A.IN_DT,
-							A.BT_DT,				
-							A.CNSV_PER,
-							A.AGE,
-							A.UPPR_ORG_ID_1,
-							A.UPPR_ORG_ID_2,
-							A.UPPR_ORG_ID_3,
-							A.ORG_ID,
-							A.BLNG_ORG, 
-							A.SRVY_NM,
-							A.SRVY_ENFC_YY,
-							A.SRVY_NO,
-							A.SRVY_RD,
-							MAX(ROUND(AAA01,1)) AS OBSR_VAL,
-							MAX(ROUND(AAA02,1)) AS HABI_VAL,
-							MAX(ROUND(AAA03,1)) AS ATTN_VAL,
-							MAX(ROUND(AAA04,1)) AS SAFE_KNOW_VAL,
-							MAX(ROUND(AAA05,1)) AS MSTK_VAL,
-							MAX(ROUND(AAA06,1)) AS OFNS_VAL,
-							MAX(ROUND(AAA07,1)) AS MTAL_CONF_VAL,
-							MAX(ROUND(AAA08,1)) AS HLTH_PRBL_VAL,
-							MAX(ROUND(AA001,1)) AS SAFE_BHVR_AVG_VAL,
-							MAX(ROUND(AA002,1)) AS ISCR_BHVR_AVG_VAL,
-							SUM(A.SAFE_ITAL) + SUM(A.NSAFE_ITAL) AS BRK_BHVR_VAL,
-							SUM(A.ACDT_EXPR_DGR_VAL) AS ACDT_EXPR_DGR_VAL
-				FROM		(
-							SELECT		A.DISPLAY_NAME,
-										A.SABUN,
-										A.JOB_DIV_CD,
-										A.LEVEL_CODE,
-										A.JT_NAME,
-										A.JP_NAME,
-										A.IN_DT,
-										A.BT_DT,
-										A.CNSV_PER,
-										A.AGE,
-										A.UPPR_ORG_ID_1,
-										A.UPPR_ORG_ID_2,
-										A.UPPR_ORG_ID_3,
-										A.ORG_ID,
-										A.BLNG_ORG, 
-										A.SRVY_NM,
-										A.SRVY_ENFC_YY,
-										A.SRVY_NO,
-										A.TRGT_USER_ID,
-										A.SRVY_RD,	
-										A.QUST_TYPE_CD_SML,
-										A.QUST_TYPE_CD_MID,
-										CASE WHEN A.QUST_TYPE_CD_SML = 'AAA01' THEN SML_AVG END AS AAA01,
-										CASE WHEN A.QUST_TYPE_CD_SML = 'AAA02' THEN SML_AVG END AS AAA02,
-										CASE WHEN A.QUST_TYPE_CD_SML = 'AAA03' THEN SML_AVG END AS AAA03,
-										CASE WHEN A.QUST_TYPE_CD_SML = 'AAA04' THEN SML_AVG END AS AAA04,
-										CASE WHEN A.QUST_TYPE_CD_SML = 'AAA05' THEN SML_AVG END AS AAA05,
-										CASE WHEN A.QUST_TYPE_CD_SML = 'AAA06' THEN SML_AVG END AS AAA06,
-										CASE WHEN A.QUST_TYPE_CD_SML = 'AAA07' THEN SML_AVG END AS AAA07,
-										CASE WHEN A.QUST_TYPE_CD_SML = 'AAA08' THEN SML_AVG END AS AAA08,
-										CASE WHEN A.QUST_TYPE_CD_MID = 'AA001' THEN MID_AVG END AS AA001,
-										CASE WHEN A.QUST_TYPE_CD_MID = 'AA002' THEN MID_AVG END AS AA002,
-										A.SAFE_ITAL,
-										A.NSAFE_ITAL,
-										A.ACDT_EXPR_DGR_VAL
-							FROM		(
-										SELECT 		UI.DISPLAY_NAME,												
-													UI.SABUN,
-													CASE
-														WHEN UI.JOB_DIV_CD = 'DKSC' THEN '기능직'
-														WHEN UI.JOB_DIV_CD = 'DKSM' THEN '관리직'
-													END AS JOB_DIV_CD,
-													UI.LEVEL_CODE,
-													UI.JT_NAME,
-													UI.JP_NAME,
-													UI.UPPR_ORG_ID_1,
-													UI.UPPR_ORG_ID_2,
-													UI.UPPR_ORG_ID_3,
-													UI.ORG_ID,
-													UI.BLNG_ORG, 
-													H_SSB.SRVY_NM,
-													H_SSB.SRVY_ENFC_YY,
-													H_SAH.SRVY_NO,
-													H_SAH.TRGT_USER_ID,
-													H_SAH.SRVY_RD,	
-													H_SQB.QUST_TYPE_CD_SML,
-													H_SQB.QUST_TYPE_CD_MID,
-													AVG(H_SAH.INDC) OVER (PARTITION BY H_SQB.QUST_TYPE_CD_SML) AS SML_AVG,
-													AVG(H_SAH.INDC) OVER (PARTITION BY H_SQB.QUST_TYPE_CD_MID) AS MID_AVG,
-													UI.IN_DT,
-													UI.BT_DT,
-													FLOOR((UI.IN_DT / 5) +1 ) * 5 AS CNSV_PER,
-													FLOOR(UI.BT_DT /10) * 10 AS AGE,
-													CASE
-														WHEN H_SQB.QUST_TYPE_CD_MID = 'AA001'AND H_SAH.INDC &lt; 3 THEN 1
-														ELSE 0
-													END AS SAFE_ITAL,
-													CASE
-														WHEN H_SQB.QUST_TYPE_CD_MID = 'AA002'AND H_SAH.INDC &gt; 3 THEN 1
-														ELSE 0
-													END AS NSAFE_ITAL,
-													CASE
-														WHEN H_SQB.QUST_TYPE_CD_SML = 'AAA09'AND H_SAH.INDC = 1 THEN 1
-														ELSE 0
-													END AS ACDT_EXPR_DGR_VAL
-										FROM		SHEM_HEALTH.TB_SES_ANSR_HIST	H_SAH
-													INNER JOIN
-													SHEM_HEALTH.TB_SES_QUST_BASE	H_SQB
-													ON	H_SAH.SRVY_NO 	= H_SQB.SRVY_NO
-													AND	H_SAH.QUST_NO		= H_SQB.QUST_NO
-													INNER JOIN
-													SHEM_HEALTH.TB_SES_SRVY_BASE	H_SSB
-													ON	H_SAH.SRVY_NO 	= H_SSB.SRVY_NO
-													INNER JOIN
-													USER_INFO UI
-													ON	H_SAH.TRGT_USER_ID	 = UI.SOCIAL_PER_ID
-										WHERE		1=1
-										AND			H_SQB.PSTG_YN 		= 'Y'
-										AND			H_SQB.DEL_YN 		= 'N'
-										AND			H_SSB.SRVY_DIV_CD 	= 'WORK_CHAR'
-										AND			H_SQB.SAFE_KNLG_YN 	= 'N'
-										AND			H_SAH.SRVY_NO		= ${srvyNo}
-										AND			H_SAH.SRVY_RD		= ${srvyRd}
-										AND			H_SAH.TRGT_USER_ID 	= #{trgtUserId}
-										) A
-							WHERE		1=1
-							) A
-				GROUP BY	A.TRGT_USER_ID,
-							A.DISPLAY_NAME, 
-							A.SABUN,
-							A.JOB_DIV_CD,
-							A.LEVEL_CODE,
-							A.JT_NAME,
-							A.JP_NAME,
-							A.IN_DT,
-							A.BT_DT,
-							A.CNSV_PER,
-							A.AGE,
-							A.UPPR_ORG_ID_1,
-							A.UPPR_ORG_ID_2,
-							A.UPPR_ORG_ID_3,
-							A.ORG_ID,
-							A.BLNG_ORG, 
-							A.SRVY_NM,
-							A.SRVY_ENFC_YY,
-							A.SRVY_NO,
-							A.SRVY_RD
-				) A
-				INNER JOIN
-				SAFE_KNLG B
-				ON 1=1
-	WHERE		1=1
-	GROUP BY	A.SRVY_NO,
-				A.TRGT_USER_ID,
-				A.SRVY_RD,
-				A.SRVY_NM,
-				A.SRVY_ENFC_YY,
-				A.UPPR_ORG_ID_1,
-				A.UPPR_ORG_ID_2,
-				A.UPPR_ORG_ID_3,
-				A.ORG_ID,
-				A.EMP_NM,
-				A.EMP_NO,
-				A.JOB_DIV_CD,
-				A.LEVEL_NM,
-				A.TITLE_NM,
-				A.PSTN_NM,
-				A.CNSV_PER,
-				A.AGE,
-				A.OBSR_VAL,
-				A.HABI_VAL,
-				A.ATTN_VAL,
-				A.SAFE_KNOW_VAL,
-				A.MSTK_VAL,
-				A.OFNS_VAL,
-				A.MTAL_CONF_VAL,
-				A.HLTH_PRBL_VAL,
-				A.SAFE_BHVR_AVG_VAL,
-				A.ISCR_BHVR_AVG_VAL,
-				B.SAFE_KNLG_VAL
-	
+	INSERT INTO SHEM_HEALTH.TB_SES_WORK_CHAR_EVL_RSLT 
+	            (
+	            SRVY_NO, TRGT_USER_ID, SRVY_RD, SRVY_NM, SRVY_ENFC_YY, UPPR_ORG_ID_1, UPPR_ORG_ID_2, UPPR_ORG_ID_3, ORG_ID,
+	            EMP_NM, EMP_NO, JOB_DIV_CD, LEVEL_NM, TITLE_NM, PSTN_NM, CNSV_PER, AGE, SEX_CD,
+	            OBSR_VAL, HABI_VAL, ATTN_VAL, SAFE_KNOW_VAL, SAFE_BHVR_AVG_VAL, SAFE_BHVR_AVG_GRAD, MSTK_VAL, OFNS_VAL, MTAL_CONF_VAL, HLTH_PRBL_VAL, ISCR_BHVR_AVG_VAL, ISCR_BHVR_AVG_GRAD, 
+	            BRK_BHVR_VAL, SAFE_KNLG_VAL, SAFE_KNLG_GRAD, ACDT_EXPR_DGR_VAL,
+	            CREAT_USER_ID, UPDATE_USER_ID
+	            )
+	WITH        USER_INFO AS
+	            (
+	            SELECT      M_OP.SOCIAL_PER_ID, M_OP.SABUN, M_OP.LEVEL_CODE, M_OP.DISPLAY_NAME, M_JT.NAME AS JT_NAME, M_JP.NAME AS JP_NAME, M_OU.ORG_NM AS ORG_ID, M_OU2.ORG_NM AS UPPR_ORG_ID_1,  M_OU3.ORG_NM AS UPPR_ORG_ID_2, M_OU4.ORG_NM AS UPPR_ORG_ID_3, M_OU.UNIT_FULL_NAME, M_OU2.ORG_NM || ' &gt; '  ||  M_OU.ORG_NM AS BLNG_ORG,
+	                        TRUNC(MONTHS_BETWEEN(SYSTIMESTAMP, M_OP.INSERT_DATE)/12) AS CNSV_PER,
+	                        TRUNC(MONTHS_BETWEEN(SYSTIMESTAMP, M_OP.BIRTH_DT)/12) AS AGE,
+	                        SUBSTR(M_OU.UNIT_FULL_ID, 9, 4) AS JOB_DIV_CD
+	            FROM        SHEM_MAIN.ORG_PERSON                M_OP
+	                        INNER JOIN
+	                        SHEM_MAIN.ORG_UNIT                  M_OU
+	                        ON  M_OP.ORG_ID = M_OU.ORG_ID
+	                        INNER JOIN
+	                        SHEM_MAIN.ORG_UNIT                  M_OU2
+	                        ON  M_OU.UP_ORG_ID = M_OU2.ORG_ID
+	                        INNER JOIN
+	                        SHEM_MAIN.ORG_UNIT                  M_OU3
+	                        ON  M_OU2.UP_ORG_ID = M_OU3.ORG_ID
+	                        INNER JOIN
+	                        SHEM_MAIN.ORG_UNIT                  M_OU4
+	                        ON  M_OU3.UP_ORG_ID = M_OU4.ORG_ID
+	                        INNER JOIN
+	                        SHEM_MAIN.ORG_JOBTITLE              M_JT
+	                        ON  M_OP.TITLE_CODE = M_JT.TITLE_CODE
+	                        INNER JOIN
+	                        SHEM_MAIN.ORG_JOBPOSITION           M_JP
+	                        ON  M_OP.PSTN_CODE = M_JP.PSTN_CODE
+	            WHERE       1=1             
+	--                AND         M_OP.USAGE_STATE = 'A'
+	            AND         M_OP.COM_ORG_ID = 'DKS'
+	            AND         M_OP.SOCIAL_PER_ID  = #{trgtUserId}
+	            ),
+	            SAFE_KNLG AS
+	            (
+	            SELECT      SUM(H_SAH.INDC) AS SAFE_KNLG_VAL,
+	                        SUM(
+	                        CASE
+	                            WHEN H_SQB.QUST_TYPE_CD_MID = 'AA001'AND H_SAH.INDC &lt; 3 THEN 1
+	                            ELSE 0
+	                        END) AS SAFE_KNLG_ITAL
+	            FROM        SHEM_HEALTH.TB_SES_ANSR_HIST    H_SAH
+	                        INNER JOIN
+	                        SHEM_HEALTH.TB_SES_QUST_BASE    H_SQB
+	                        ON  H_SAH.SRVY_NO   = H_SQB.SRVY_NO
+	                        AND H_SAH.QUST_NO   = H_SQB.QUST_NO
+	            WHERE       1=1
+	            AND         H_SQB.PSTG_YN       = 'Y'
+	            AND         H_SQB.DEL_YN        = 'N'
+	            AND         H_SQB.SAFE_KNLG_YN  = 'Y'
+	            AND         H_SAH.SRVY_NO       = ${srvyNo}
+	            AND         H_SAH.SRVY_RD       = ${srvyRd}
+	            AND         H_SAH.TRGT_USER_ID  = #{trgtUserId}
+	            )
+	SELECT      A.SRVY_NO,
+	            A.TRGT_USER_ID,
+	            A.SRVY_RD,
+	            A.SRVY_NM,
+	            A.SRVY_ENFC_YY,
+	            A.UPPR_ORG_ID_1,
+	            A.UPPR_ORG_ID_2,
+	            A.UPPR_ORG_ID_3,
+	            A.ORG_ID,
+	            A.EMP_NM,
+	            A.EMP_NO,
+	            A.JOB_DIV_CD,
+	            A.LEVEL_NM,
+	            A.TITLE_NM,
+	            A.PSTN_NM,
+	            NVL(A.CNSV_PER,0),
+	            NVL(A.AGE,0),
+	            #{sexCd},
+	            A.OBSR_VAL,
+	            A.HABI_VAL,
+	            A.ATTN_VAL,
+	            A.SAFE_KNOW_VAL,
+	            A.SAFE_BHVR_AVG_VAL,                    
+	            CASE
+	                WHEN A.SAFE_BHVR_AVG_VAL &gt;= 4 THEN 'A'
+	                WHEN A.SAFE_BHVR_AVG_VAL &gt; 2 AND A.SAFE_BHVR_AVG_VAL &lt; 4 THEN 'B'
+	                WHEN A.SAFE_BHVR_AVG_VAL &lt;= 2 THEN 'C'
+	            END AS SAFE_BHVR_AVG_GRAD,                  
+	            A.MSTK_VAL,
+	            A.OFNS_VAL,
+	            A.MTAL_CONF_VAL,
+	            A.HLTH_PRBL_VAL,
+	            A.ISCR_BHVR_AVG_VAL,                    
+	            CASE
+	                WHEN A.ISCR_BHVR_AVG_VAL &gt;= 4 
+	                    THEN 'C'
+	                WHEN A.ISCR_BHVR_AVG_VAL &gt; 2 AND A.ISCR_BHVR_AVG_VAL &lt; 4 
+	                    THEN 'B'
+	                WHEN A.ISCR_BHVR_AVG_VAL &lt;= 2 
+	                    THEN 'A'
+	            END AS ISCR_BHVR_AVG_GRAD,                  
+	            SUM(A.BRK_BHVR_VAL) + SUM(B.SAFE_KNLG_ITAL) AS BRK_BHVR_VAL,
+	            B.SAFE_KNLG_VAL,
+	            CASE
+	                WHEN B.SAFE_KNLG_VAL &gt; 11 
+	                    THEN 'A'
+	                WHEN B.SAFE_KNLG_VAL &gt; 6 AND B.SAFE_KNLG_VAL &lt; 12 
+	                    THEN 'B'
+	                WHEN B.SAFE_KNLG_VAL &lt; 7 
+	                    THEN 'C'
+	            END AS SAFE_KNLG_GRAD,
+	            SUM(A.ACDT_EXPR_DGR_VAL)    AS ACDT_EXPR_DGR_VAL,
+	            #{userId},
+	            #{userId}
+	FROM        (
+	            SELECT      A.TRGT_USER_ID,
+	                        A.DISPLAY_NAME AS EMP_NM,
+	                        A.SABUN AS EMP_NO,
+	                        A.JOB_DIV_CD AS JOB_DIV_CD,
+	                        A.LEVEL_CODE AS LEVEL_NM,
+	                        A.JT_NAME AS TITLE_NM,
+	                        A.JP_NAME AS PSTN_NM,
+	                        A.CNSV_PER,
+	                        A.AGE,          
+	                        A.UPPR_ORG_ID_1,
+	                        A.UPPR_ORG_ID_2,
+	                        A.UPPR_ORG_ID_3,
+	                        A.ORG_ID,
+	                        A.BLNG_ORG, 
+	                        A.SRVY_NM,
+	                        A.SRVY_ENFC_YY,
+	                        A.SRVY_NO,
+	                        A.SRVY_RD,
+	                        MAX(ROUND(AAA01,1)) AS OBSR_VAL,
+	                        MAX(ROUND(AAA02,1)) AS HABI_VAL,
+	                        MAX(ROUND(AAA03,1)) AS ATTN_VAL,
+	                        MAX(ROUND(AAA04,1)) AS SAFE_KNOW_VAL,
+	                        MAX(ROUND(AAA05,1)) AS MSTK_VAL,
+	                        MAX(ROUND(AAA06,1)) AS OFNS_VAL,
+	                        MAX(ROUND(AAA07,1)) AS MTAL_CONF_VAL,
+	                        MAX(ROUND(AAA08,1)) AS HLTH_PRBL_VAL,
+	                        MAX(ROUND(AA001,1)) AS SAFE_BHVR_AVG_VAL,
+	                        MAX(ROUND(AA002,1)) AS ISCR_BHVR_AVG_VAL,
+	                        SUM(A.SAFE_ITAL) + SUM(A.NSAFE_ITAL) AS BRK_BHVR_VAL,
+	                        SUM(A.ACDT_EXPR_DGR_VAL) AS ACDT_EXPR_DGR_VAL
+	            FROM        (
+	                        SELECT      A.DISPLAY_NAME,
+	                                    A.SABUN,
+	                                    A.JOB_DIV_CD,
+	                                    A.LEVEL_CODE,
+	                                    A.JT_NAME,
+	                                    A.JP_NAME,
+	                                    A.CNSV_PER,
+	                                    A.AGE,
+	                                    A.UPPR_ORG_ID_1,
+	                                    A.UPPR_ORG_ID_2,
+	                                    A.UPPR_ORG_ID_3,
+	                                    A.ORG_ID,
+	                                    A.BLNG_ORG, 
+	                                    A.SRVY_NM,
+	                                    A.SRVY_ENFC_YY,
+	                                    A.SRVY_NO,
+	                                    A.TRGT_USER_ID,
+	                                    A.SRVY_RD,  
+	                                    A.QUST_TYPE_CD_SML,
+	                                    A.QUST_TYPE_CD_MID,
+	                                    CASE WHEN A.QUST_TYPE_CD_SML = 'AAA01' THEN SML_AVG END AS AAA01,
+	                                    CASE WHEN A.QUST_TYPE_CD_SML = 'AAA02' THEN SML_AVG END AS AAA02,
+	                                    CASE WHEN A.QUST_TYPE_CD_SML = 'AAA03' THEN SML_AVG END AS AAA03,
+	                                    CASE WHEN A.QUST_TYPE_CD_SML = 'AAA04' THEN SML_AVG END AS AAA04,
+	                                    CASE WHEN A.QUST_TYPE_CD_SML = 'AAA05' THEN SML_AVG END AS AAA05,
+	                                    CASE WHEN A.QUST_TYPE_CD_SML = 'AAA06' THEN SML_AVG END AS AAA06,
+	                                    CASE WHEN A.QUST_TYPE_CD_SML = 'AAA07' THEN SML_AVG END AS AAA07,
+	                                    CASE WHEN A.QUST_TYPE_CD_SML = 'AAA08' THEN SML_AVG END AS AAA08,
+	                                    CASE WHEN A.QUST_TYPE_CD_MID = 'AA001' THEN MID_AVG END AS AA001,
+	                                    CASE WHEN A.QUST_TYPE_CD_MID = 'AA002' THEN MID_AVG END AS AA002,
+	                                    A.SAFE_ITAL,
+	                                    A.NSAFE_ITAL,
+	                                    A.ACDT_EXPR_DGR_VAL
+	                        FROM        (
+	                                    SELECT      UI.DISPLAY_NAME,                                                
+	                                                UI.SABUN,
+	                                                CASE
+	                                                    WHEN UI.JOB_DIV_CD = 'DKSC' THEN '기능직'
+	                                                    WHEN UI.JOB_DIV_CD = 'DKSM' THEN '관리직'
+	                                                END AS JOB_DIV_CD,
+	                                                UI.LEVEL_CODE,
+	                                                UI.JT_NAME,
+	                                                UI.JP_NAME,
+	                                                UI.UPPR_ORG_ID_1,
+	                                                UI.UPPR_ORG_ID_2,
+	                                                UI.UPPR_ORG_ID_3,
+	                                                UI.ORG_ID,
+	                                                UI.BLNG_ORG, 
+	                                                H_SSB.SRVY_NM,
+	                                                H_SSB.SRVY_ENFC_YY,
+	                                                H_SAH.SRVY_NO,
+	                                                H_SAH.TRGT_USER_ID,
+	                                                H_SAH.SRVY_RD,  
+	                                                H_SQB.QUST_TYPE_CD_SML,
+	                                                H_SQB.QUST_TYPE_CD_MID,
+	                                                AVG(H_SAH.INDC) OVER (PARTITION BY H_SQB.QUST_TYPE_CD_SML) AS SML_AVG,
+	                                                AVG(H_SAH.INDC) OVER (PARTITION BY H_SQB.QUST_TYPE_CD_MID) AS MID_AVG,
+	                                                UI.CNSV_PER,
+	                                                UI.AGE,
+	                                                CASE
+	                                                    WHEN H_SQB.QUST_TYPE_CD_MID = 'AA001'AND H_SAH.INDC &lt; 3 THEN 1
+	                                                    ELSE 0
+	                                                END AS SAFE_ITAL,
+	                                                CASE
+	                                                    WHEN H_SQB.QUST_TYPE_CD_MID = 'AA002'AND H_SAH.INDC &gt; 3 THEN 1
+	                                                    ELSE 0
+	                                                END AS NSAFE_ITAL,
+	                                                CASE
+	                                                    WHEN H_SQB.QUST_TYPE_CD_SML = 'AAA09'AND H_SAH.INDC = 1 THEN 1
+	                                                    ELSE 0
+	                                                END AS ACDT_EXPR_DGR_VAL
+	                                    FROM        SHEM_HEALTH.TB_SES_ANSR_HIST    H_SAH
+	                                                INNER JOIN
+	                                                SHEM_HEALTH.TB_SES_QUST_BASE    H_SQB
+	                                                ON  H_SAH.SRVY_NO       = H_SQB.SRVY_NO
+	                                                AND H_SAH.QUST_NO       = H_SQB.QUST_NO
+	                                                INNER JOIN
+	                                                SHEM_HEALTH.TB_SES_SRVY_BASE    H_SSB
+	                                                ON  H_SAH.SRVY_NO       = H_SSB.SRVY_NO
+	                                                INNER JOIN
+	                                                USER_INFO UI
+	                                                ON  H_SAH.TRGT_USER_ID  = UI.SOCIAL_PER_ID
+	                                    WHERE       1=1
+	                                    AND         H_SQB.PSTG_YN       = 'Y'
+	                                    AND         H_SQB.DEL_YN        = 'N'
+	                                    AND         H_SSB.SRVY_DIV_CD   = 'WORK_CHAR'
+	                                    AND         H_SQB.SAFE_KNLG_YN  = 'N'
+	                                    AND         H_SAH.SRVY_NO       = ${srvyNo}
+	                                    AND         H_SAH.SRVY_RD       = ${srvyRd}
+	                                    AND         H_SAH.TRGT_USER_ID  = #{trgtUserId}
+	                                    ) A
+	                        WHERE       1=1
+	                        ) A
+	            GROUP BY    A.TRGT_USER_ID,
+	                        A.DISPLAY_NAME, 
+	                        A.SABUN,
+	                        A.JOB_DIV_CD,
+	                        A.LEVEL_CODE,
+	                        A.JT_NAME,
+	                        A.JP_NAME,
+	                        A.CNSV_PER,
+	                        A.AGE,
+	                        A.UPPR_ORG_ID_1,
+	                        A.UPPR_ORG_ID_2,
+	                        A.UPPR_ORG_ID_3,
+	                        A.ORG_ID,
+	                        A.BLNG_ORG, 
+	                        A.SRVY_NM,
+	                        A.SRVY_ENFC_YY,
+	                        A.SRVY_NO,
+	                        A.SRVY_RD
+	            ) A
+	            INNER JOIN
+	            SAFE_KNLG B
+	            ON 1=1
+	WHERE       1=1
+	GROUP BY    A.SRVY_NO,
+	            A.TRGT_USER_ID,
+	            A.SRVY_RD,
+	            A.SRVY_NM,
+	            A.SRVY_ENFC_YY,
+	            A.UPPR_ORG_ID_1,
+	            A.UPPR_ORG_ID_2,
+	            A.UPPR_ORG_ID_3,
+	            A.ORG_ID,
+	            A.EMP_NM,
+	            A.EMP_NO,
+	            A.JOB_DIV_CD,
+	            A.LEVEL_NM,
+	            A.TITLE_NM,
+	            A.PSTN_NM,
+	            A.CNSV_PER,
+	            A.AGE,
+	            A.OBSR_VAL,
+	            A.HABI_VAL,
+	            A.ATTN_VAL,
+	            A.SAFE_KNOW_VAL,
+	            A.MSTK_VAL,
+	            A.OFNS_VAL,
+	            A.MTAL_CONF_VAL,
+	            A.HLTH_PRBL_VAL,
+	            A.SAFE_BHVR_AVG_VAL,
+	            A.ISCR_BHVR_AVG_VAL,
+	            B.SAFE_KNLG_VAL
 	</insert>
 	
 	<!-- 직무_스트레스_평가_결과 저장용 데이터 조회 -->
@@ -687,7 +689,7 @@
 							M_OU3.ORG_NM AS UPPR_ORG_ID_2,
 							M_OU4.ORG_NM AS UPPR_ORG_ID_3, 
 							M_OU.UNIT_FULL_NAME, 
-							M_OU2.ORG_NM || ' > '  ||  M_OU.ORG_NM AS BLNG_ORG,
+							M_OU2.ORG_NM || ' &gt; '  ||  M_OU.ORG_NM AS BLNG_ORG,
 							TRUNC(MONTHS_BETWEEN(SYSTIMESTAMP, M_OP.INSERT_DATE)/12) AS CNSV_PER,
 							TRUNC(MONTHS_BETWEEN(SYSTIMESTAMP, M_OP.BIRTH_DT)/12) AS AGE,
 							SUBSTR(M_OU.UNIT_FULL_ID, 9, 4) AS JOB_DIV_CD
@@ -732,6 +734,7 @@
 				UI.PSTN_NM,
 				UI.CNSV_PER,
 				UI.AGE,
+				#{sexCd},
 				SI.BAA01_VAL,
 				SI.BAA02_VAL,
 				SI.BAA03_VAL,
@@ -755,7 +758,7 @@
 	INSERT INTO SHEM_HEALTH.TB_SES_JOB_STRS_EVL_RSLT
 				(SRVY_NO, TRGT_USER_ID, SRVY_RD, SRVY_NM, SRVY_ENFC_YY, 
 				UPPR_ORG_ID_1, UPPR_ORG_ID_2, UPPR_ORG_ID_3, ORG_ID, 
-				EMP_NM, EMP_NO, JOB_DIV_CD, LEVEL_NM, TITLE_NM, PSTN_NM, CNSV_PER, AGE, 
+				EMP_NM, EMP_NO, JOB_DIV_CD, LEVEL_NM, TITLE_NM, PSTN_NM, CNSV_PER, AGE, SEX_CD
 				PHCL_EVMT_VAL, JOB_RQST_VAL, JOB_USERPER_VAL, REL_CONF_VAL, JOB_USTB_VAL, CMPS_IAPT_VAL, GRP_SYS_VAL, JOB_CLTR_VAL, AVG_VAL, 
 				CREAT_USER_ID, UPDATE_USER_ID)				
 	WITH		CALC_INDC AS
@@ -857,7 +860,7 @@
 							M_OU3.ORG_NM AS UPPR_ORG_ID_2,
 							M_OU4.ORG_NM AS UPPR_ORG_ID_3, 
 							M_OU.UNIT_FULL_NAME, 
-							M_OU2.ORG_NM || ' > '  ||  M_OU.ORG_NM AS BLNG_ORG,
+							M_OU2.ORG_NM || ' &gt; '  ||  M_OU.ORG_NM AS BLNG_ORG,
 							TRUNC(MONTHS_BETWEEN(SYSTIMESTAMP, M_OP.INSERT_DATE)/12) AS CNSV_PER,
 							TRUNC(MONTHS_BETWEEN(SYSTIMESTAMP, M_OP.BIRTH_DT)/12) AS AGE,
 							SUBSTR(M_OU.UNIT_FULL_ID, 9, 4) AS JOB_DIV_CD
@@ -902,6 +905,7 @@
 				UI.PSTN_NM,
 				UI.CNSV_PER,
 				UI.AGE,
+				#{sexCd},
 				SI.BAA01_VAL,
 				SI.BAA02_VAL,
 				SI.BAA03_VAL,

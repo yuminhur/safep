@@ -23,8 +23,8 @@ public interface JobStrsEvlRsltSrchService
 	void saveSrvyRetry(Map<String, Object> params) throws BizException;
 	
 	// jcw test logic :: 직무_스트레스_평가_결과 저장
-	void saveJobStrsEvlRslt(String srvyNo, String srvyRd, String trgtUserId) throws BizException;
+	void saveJobStrsEvlRslt(String srvyNo, String srvyRd, String trgtUserId, String sexCd) throws BizException;
 	
 	// jcw test logic :: 직무_스트레스_평가_결과 저자용 데이터 조회
-	Map<String, Object> searchJobStrsEvlRsltTdo(String srvyNo, String srvyRd, String trgtUserId) throws BizException;
+	Map<String, Object> searchJobStrsEvlRsltTdo(String srvyNo, String srvyRd, String trgtUserId, String sexCd) throws BizException;
 }
