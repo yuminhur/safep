@@ -6,19 +6,19 @@
             <ul class="search_list">
                 <li>
                     <span class="dot_text">소속</span><br>
-                    <InputText :disabled="chkDisabled()" class="p-inputtext-sm" type="text" v-model="selectedOrgId" placeholder="부서" />
+                    <InputText :disabled="chkDisabled()" class="p-inputtext-sm" type="text" v-model="selectedOrgId" placeholder="부서" @keyup.enter="enterKey()"/>
                 </li>
                 <li>
                     <span class="dot_text">성명</span><br>
-                    <InputText :disabled="chkDisabled()" class="p-inputtext-sm" type="text" v-model="selectedEmpNm" placeholder="성함" />
+                    <InputText :disabled="chkDisabled()" class="p-inputtext-sm" type="text" v-model="selectedEmpNm" placeholder="성함" @keyup.enter="enterKey()"/>
                 </li>
                 <li>
                     <span class="dot_text">시행연도</span><br>
-                    <Dropdown v-model="selectedSrvyEnfcYy" :options="srvyEnfcYyList" optionLabel="val" placeholder="시행년도" />
+                    <Dropdown v-model="selectedSrvyEnfcYy" :options="srvyEnfcYyList" optionLabel="val" placeholder="시행년도" @keyup.enter="enterKey()"/>
                 </li>
                 <li>
                     <span class="dot_text">설문 명</span><br>
-                    <Dropdown v-model="selectedSrvyNm" :options="srvyNmList" optionLabel="val" placeholder="설문명" />
+                    <Dropdown v-model="selectedSrvyNm" :options="srvyNmList" optionLabel="val" placeholder="설문명" @keyup.enter="enterKey()"/>
                 </li>
             </ul>
             <a class="btn_next_m" @click="searchWorkCharEvlRslt(true)">검색</a>
@@ -102,18 +102,18 @@
 </template>
 
 <script>
-import baseMixins   from '@/views/mixins/baseMixins.vue';
-import { WebUtil }  from '@/utils/webUtil.js';
-import { SessionUtil} from '@/utils/sessionUtil.js';
+import baseMixins       from '@/views/mixins/baseMixins.vue';
+import { WebUtil }      from '@/utils/webUtil.js';
+import { SessionUtil}   from '@/utils/sessionUtil.js';
 
-import InputText    from 'primevue/inputtext';
-import Dropdown     from 'primevue/dropdown';
-import WorkAnal     from '@/views/ses/srvy/workCharEvlAnal.vue';
-import DataTable    from 'primevue/datatable';
-import ColumnGroup  from 'primevue/columngroup';
-import Column       from 'primevue/column';
-import Row          from 'primevue/row';
-import Button       from 'primevue/button';
+import InputText        from 'primevue/inputtext';
+import Dropdown         from 'primevue/dropdown';
+import WorkAnal         from '@/views/ses/srvy/workCharEvlAnal.vue';
+import DataTable        from 'primevue/datatable';
+import ColumnGroup      from 'primevue/columngroup';
+import Column           from 'primevue/column';
+import Row              from 'primevue/row';
+import Button           from 'primevue/button';
 
 export default {
     mixins: [baseMixins],
@@ -130,35 +130,35 @@ export default {
     data: function() {
 		return {
             params: {
-                srvyNo: 0,
-                srvyRd: 0,
-                empNm: '',
-                orgId: '',
-                userId: '',
-                roleCd:'',
-                cheifYn:'',
+                srvyNo:     0,
+                srvyRd:     0,
+                empNm:      '',
+                orgId:      '',
+                userId:     '',
+                roleCd:     '',
+                cheifYn:    '',
                 trgtUserId: '',
-                trgtOrgNm: '',
-                trgtEmpNm:'',
+                trgtOrgNm:  '',
+                trgtEmpNm:  '',
                 srvyEnfcYy: '',
-                srvyNm:'',
-                first: 0,
-                paging: 'Y',
+                srvyNm:     '',
+                first:      0,
+                paging:     'Y',
                 totalCount: 0,
-                rowCount: 5,
+                rowCount:   5,
                 currentIndex: 0
             },
             anal: {
-                srvyNo: '',
-                srvyRd: '',
+                srvyNo:     '',
+                srvyRd:     '',
                 trgtUserId: ''
             },
             selectedOrgId: null,
             selectedEmpNm: null,
             selectedSrvyNm: [{key: '', val:''}],
             selectedSrvyEnfcYy: [{key: '', val:''}],
-            rsltDataList: [],
-            srvyNmList: [],
+            rsltDataList:   [],
+            srvyNmList:     [],
             srvyEnfcYyList: []
         }
     },
@@ -180,22 +180,30 @@ export default {
                 $this.params.cheifYn    = userInfo.cheifYn;
             }
 
-            $this.srvyNmList = [];
-            $this.srvyEnfcYyList = [];
             $this.searchCdList();
 
+            $this.searchWorkCharEvlRslt(true);
+        },
+        enterKey: function()
+        {
+            let $this = this;
             $this.searchWorkCharEvlRslt(true);
         },
         searchCdList: function() {
             let $this = this;
 
+            $this.srvyNmList = [];
+            $this.srvyEnfcYyList = [];
+            
             $this.doPost('/ses/srvy/workCharEvlRsltSrch/searchCdList.ss').then(function(response) {
                 if(response.data["rtnCd"] == '00') {
                     if (!!response.data["rtnData"]) {                        
                         $.each(response.data["rtnData"]["srvyNmList"], function(index, item){
-                            $this.srvyNmList.push({'key': item.srvyNo, 'val': item.srvyNm});
+                            $this.srvyNmList.push({'key': "", 'val': "전체"});
+                            $this.srvyNmList.push({'key': item.srvyNm, 'val': item.srvyNm});
                         }); 
                         $.each(response.data["rtnData"]["srvyEnfcYyList"], function(index, item){
+                            $this.srvyEnfcYyList.push({'key': "", 'val': "전체"});
                             $this.srvyEnfcYyList.push({'key': item.srvyEnfcYy, 'val': item.srvyEnfcYy + '년'});
                         });
                     }
@@ -221,7 +229,7 @@ export default {
             params.trgtOrgNm    = $this.selectedOrgId;
             params.trgtEmpNm    = $this.selectedEmpNm;
             params.srvyEnfcYy   = $this.selectedSrvyEnfcYy.key;
-            params.srvyNm       = $this.selectedSrvyNm.val;
+            params.srvyNm       = $this.selectedSrvyNm.key;
 
             if(WebUtil.isNotNull(params)) {
                 $this.doPost('/ses/srvy/workCharEvlRsltSrch/searchWorkCharEvlRslt.ss', params).then(function(response) {

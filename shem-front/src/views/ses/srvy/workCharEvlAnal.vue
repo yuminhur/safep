@@ -999,11 +999,6 @@ export default {
         },
         searchWorkCharEvlChrt: function() {
             let $this = this;
-
-            // jcw test Data
-            // $this.params.srvyNo = this.srvyNo;
-            // $this.params.srvyRd = this.srvyRd;
-            // $this.params.trgtUserId = this.trgtUserId;
             
             if(!$this.chkValid()) {                
                 return false;
@@ -1367,9 +1362,6 @@ export default {
         openPopup: function(srvyNo, srvyRd, trgtUserId) {
             let $this = this;
             $this.isOpen = true;
-            // console.log("jcw 팝업 호출 후 :: ",$this.srvyNo );
-            // console.log("jcw 팝업 호출 후 :: ",$this.srvyRd );
-            // console.log("jcw 팝업 호출 후 :: ",$this.trgtUserId );
 
             $this.params.srvyNo = srvyNo;
             $this.params.srvyRd = srvyRd;
@@ -1415,10 +1407,6 @@ export default {
     mounted: function() {
         let $this = this;
         // $this.init();
-
-        // jcw 파라미터 입수 처리
-        // jcw 팝업 처리
-        // jcw 운영 권한자 분석표 전체 보이게 처리 (퍼블 작업 중.)
     }  
 };
 </script>
