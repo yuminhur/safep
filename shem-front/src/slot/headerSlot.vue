@@ -20,7 +20,7 @@
                         <a href="#">직무스트레스 평가</a>
                         <div class="sub_menu">
                             <router-link to="/ses/srvy/srvyGuide/JOB_STRS">평가하기</router-link>
-                            <router-link to="/ses/srvy/workCharEvlRsltSrch">결과보기</router-link>
+                            <router-link to="/ses/srvy/jobStrsEvlRsltSrch">결과보기</router-link>
                             <router-link v-if="isOper" to="/ses/rprt/jobStrsEvlRprt">리포트</router-link>
                         </div>
                     </li>
