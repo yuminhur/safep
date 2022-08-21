@@ -8,8 +8,6 @@
 	      ,A.ORG_NM
 	      ,A.UP_ORG_ID
 	FROM   SHEM_MAIN.ORG_UNIT A
-	       INNER JOIN SHEM_MAIN.ORG_UNIT B
-	       ON  B.ORG_ID = A.UP_ORG_ID
 	WHERE  1 = 1
 	AND    A.USAGE_STATE   = 'A' 
 	AND    A.COM_ORG_ID    = 'DKS'

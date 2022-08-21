@@ -10,9 +10,8 @@ spring:
 logging:
   config: classpath:log4j2-default.xml
 
-# 제강 HR 접속정보 개발 property
 sap:
-  dksHr:
+  dks:
     host: 172.31.2.166
     sysnr: 00
     lang: KO
