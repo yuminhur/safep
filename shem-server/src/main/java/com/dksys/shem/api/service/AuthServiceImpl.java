@@ -99,8 +99,9 @@ public class AuthServiceImpl implements AuthService
         	{
         		HrVO hrVO = rfcService.getHrInfo(userInfo.getEmpNo());
             	
-            	if ( "S".equals(hrVO.getEmpSrchYn()) ) {
-            		if ( !"".equals(hrVO.getBrthDt()) || !"".equals(hrVO.getJoinDt()) )
+            	if ( "S".equals(hrVO.getEmpSrchYn()) )
+            	{
+            		if ( !("".equals(hrVO.getBrthDt()) && "".equals(hrVO.getJoinDt())) )
             		{
             			this.updateUserInfo(hrVO);
             		}            		

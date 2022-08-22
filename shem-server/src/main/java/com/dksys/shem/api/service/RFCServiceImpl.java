@@ -89,8 +89,8 @@ public class RFCServiceImpl implements RFCService
 			JCoStructure esInfo = exportList.getStructure("ES_INFO");
 			String pernr  = esInfo.getString("PERNR");
 			String gesch  = esInfo.getString("GESCH");
-			String sdate  = esInfo.getString("SDATE");
-			String birdat = esInfo.getString("BIRDAT");
+			String sdate  = esInfo.getString("SDATE").replaceAll("-","");
+			String birdat = esInfo.getString("BIRDAT").replaceAll("-","");
 			String crjob  = esInfo.getString("CRJOB");
 			
 			String sexCd = "";
@@ -112,14 +112,10 @@ public class RFCServiceImpl implements RFCService
 			
 			if ( "00000000".equals(birdat) ) {
 				birdat = "";
-			} else {
-				birdat.replaceAll("-","");
 			}
 			
 			if ( "00000000".equals(sdate) ) {
 				sdate = "";
-			} else {
-				sdate.replaceAll("-","");
 			}
 			
 			hrVO.setSexCd (sexCd);
