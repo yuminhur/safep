@@ -19,6 +19,9 @@
                 <span class="dot_text"><strong>사번    </strong> : {{srvyTrgtInfo.empNo}}   </span> 
                 <span class="dot_text"><strong>근속연수</strong> : {{srvyTrgtInfo.withTerm}}</span> 
                 <span class="dot_text"><strong>성별    </strong> : {{srvyTrgtInfo.sexNm}}     </span> 
+                <Button v-show="false" v-on:click="autoSelectAnsr" >
+                    치트키얌
+                </Button>
             </div>
             <!--질문 내용-->
             <div class="survey_list_a border_box" v-for="(quest, idx) in qust.qustList" v-bind:key="idx">
@@ -70,12 +73,13 @@ import { SessionUtil } from '@/utils/sessionUtil.js'
 import { WebUtil     } from '@/utils/webUtil.js'
 import { DateUtil}     from '@/utils/dateUtil.js'
 import router          from '@/router'
+import Button      from 'primevue/button'               ;
 
 import RadioButton     from 'primevue/radiobutton'
 
 export default {
     mixins    : [baseMixins],
-    components: {RadioButton: RadioButton},
+    components: {RadioButton: RadioButton, Button},
     data      : function() {
         return {
             pageNo         : 0,      //페이지 번호
@@ -202,6 +206,8 @@ export default {
             $this.qust.qustList = $this.qust.qustInfo[$this.pageNo].questlist;
         },
         selectAnsr: function(){
+            let $this = this;
+            console.log( $this.qust.qustList);
         },
         //페이지_이동
         moveSrvyPage: function(val)
@@ -247,6 +253,7 @@ export default {
 
             let params =  {  ansrList : $this.qust.ansrList
                            , srvyInfo : $this.srvyInfo    }
+                           
             $this.doPost("/ses/srvy/srvyPrcs/saveEvlRslt.ss",params).then(function(response)
             {   
                 if( response.data.rtnCd !='00' )
@@ -295,8 +302,7 @@ export default {
                     $this.srvyTrgtInfo[key] = userInfo[key];
                 });
                 $this.srvyInfo.trgtUserId = userInfo.userId;
-
-                console.log(userInfo);
+                $this.srvyInfo.sexCd      = userInfo.sexCd;
             } 
         },
         //getData 설문_정보
@@ -356,6 +362,16 @@ export default {
                 },1000); 
             }
         },
+        //반자동 답변 선택
+        autoSelectAnsr: function(){
+            let $this = this;
+
+                _.forEach($this.qust.qustList, function(qust){
+                    qust.ansrNo = 1;
+                    qust.indc   = 1;
+                });
+                $this.moveSrvyPage('next');
+        }
     },
     watch: {
         'pageNo': function(){
