@@ -52,7 +52,7 @@
 	                        M_OU4.ORG_NM AS UPPR_ORG_ID_3, 
 	                        M_OU.UNIT_FULL_NAME, 
 	                        M_OU2.ORG_NM || ' > '  ||  M_OU.ORG_NM AS BLNG_ORG,
-	                        TRUNC(MONTHS_BETWEEN(SYSTIMESTAMP, M_OP.INSERT_DATE)/12) AS CNSV_PER,
+	                        TRUNC(MONTHS_BETWEEN(SYSTIMESTAMP, M_OP.ENTER_DT)/12) AS CNSV_PER,
 	                        TRUNC(MONTHS_BETWEEN(SYSTIMESTAMP, M_OP.BIRTH_DT)/12) AS AGE,
 	                        SUBSTR(M_OU.UNIT_FULL_ID, 9, 4) AS JOB_DIV_CD
 	            FROM        SHEM_MAIN.ORG_PERSON                M_OP
