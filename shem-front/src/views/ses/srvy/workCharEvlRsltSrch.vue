@@ -48,7 +48,9 @@
                         <Column header="불안전행동" :colspan="2" />
                         <Column header="안전소양"   :colspan="2" />
                         <Column header="분석표"     :rowspan="2" />
+                        <template v-if="params.roleCd=='SYS' || params.roleCd=='OPER' || params.cheifYn=='Y'">
                         <Column header="재평가"     :rowspan="2" />
+                        </template>
                     </Row>
                     <Row>
                         <Column header="평균" field="safeBhvrAvgVal"/>
@@ -81,14 +83,16 @@
                 <Column field="safeKnlgGrad"></Column>
                 <Column>
                     <template #body="rlst">
-                        <Button :disabled="rlst.data.srvyNo==null" type="button" label="보기" class="p-button-primary" @click="openAnal(rlst.data.srvyNo, rlst.data.srvyRd, rlst.data.trgtUserId)"></Button>
+                        <Button :disabled="rlst.data.safeBhvrAvgVal==null" type="button" label="보기" class="p-button-primary" @click="openAnal(rlst.data.srvyNo, rlst.data.srvyRd, rlst.data.trgtUserId)"></Button>
                     </template>
                 </Column>
+                <template v-if="params.roleCd=='SYS' || params.roleCd=='OPER' || params.cheifYn=='Y'">
                 <Column>
                     <template #body="rlst">
                         <Button :disabled="rlst.data.retryAbleYn!='Y'" type="button" label="재평가" class="p-button-secondary" @click="saveSrvyRetry(rlst)"></Button>
                     </template>
                 </Column>
+                </template>
             </DataTable>  
         </div>
     </div>    

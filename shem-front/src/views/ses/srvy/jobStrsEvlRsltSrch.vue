@@ -51,7 +51,9 @@
                         <Column header="참고치"     field="refVal"/>
                         <Column header="결과"       field="rsltCntn"/>
                         <Column header="분석표"     />
+                        <template v-if="params.roleCd=='SYS' || params.roleCd=='OPER' || params.cheifYn=='Y'">
                         <Column header="재평가"     />
+                        </template>
                     </Row>
                 </ColumnGroup>
                 <Column field="empNm">
@@ -85,14 +87,16 @@
                 </Column>
                 <Column>
                     <template #body="rslt">
-                        <Button :disabled="rslt.data.srvyNo==null" type="button" label="보기" class="p-button-primary" @click="openAnal(rslt.data.srvyNo, rslt.data.srvyRd, rslt.data.trgtUserId)"></Button>
+                        <Button :disabled="rslt.data.avgVal==null" type="button" label="보기" class="p-button-primary" @click="openAnal(rslt.data.srvyNo, rslt.data.srvyRd, rslt.data.trgtUserId)"></Button>
                     </template>
                 </Column>
+                <template v-if="params.roleCd=='SYS' || params.roleCd=='OPER' || params.cheifYn=='Y'">
                 <Column>
                     <template #body="rslt">
                         <Button :disabled="rslt.data.retryAbleYn!='Y'" type="button" label="재평가" class="p-button-secondary" @click="saveSrvyRetry(rslt)"></Button>
                     </template>
                 </Column>
+                </template>
             </DataTable>
         </div>
     </div>    

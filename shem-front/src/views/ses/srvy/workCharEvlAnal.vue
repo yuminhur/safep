@@ -453,8 +453,8 @@
                             </tr>
                         </tbody>
                     </table>
-                    <!--산출표-->
-                    <table class="table_b work_total">
+                     <!--산출표-->
+                    <table v-if="roleCd=='SYS' || roleCd=='OPER'" class="table_b work_total">
                         <thead>
                             <tr>
                                 <th rowspan="2" colspan="2">구분</th>
