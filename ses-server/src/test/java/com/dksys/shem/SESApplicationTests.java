@@ -2,6 +2,8 @@ package com.dksys.shem;
 
 import java.security.NoSuchAlgorithmException;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -10,12 +12,12 @@ import com.dksys.shem.util.EncryptUtil;
 import com.dksys.shem.web.cmon.service.RFCService;
 import com.dksys.shem.web.cmon.vo.HrVO;
 
-import lombok.extern.slf4j.Slf4j;
+//@SpringBootTest
+class SESApplicationTests
+{
 
-@Slf4j
-@SpringBootTest
-class SESApplicationTests {
-
+	private final Logger log = LogManager.getLogger(this.getClass());
+	
 	@Autowired
 	private RFCService rFCService;
 	
@@ -28,7 +30,7 @@ class SESApplicationTests {
 		log.info(result.toString());
 	}
 	
-	@Test
+//	@Test
 	void encryptSHA256()
 	{
 		String text = "1234"; 
