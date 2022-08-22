@@ -19,7 +19,7 @@
                 <span class="dot_text"><strong>사번    </strong> : {{srvyTrgtInfo.empNo}}   </span> 
                 <span class="dot_text"><strong>근속연수</strong> : {{srvyTrgtInfo.withTerm}}</span> 
                 <span class="dot_text"><strong>성별    </strong> : {{srvyTrgtInfo.sexNm}}     </span> 
-                <Button v-show="false" v-on:click="autoSelectAnsr" >
+                <Button v-show="true" v-on:click="autoSelectAnsr" style="background-color: white; border: none;" >
                     치트키얌
                 </Button>
             </div>
