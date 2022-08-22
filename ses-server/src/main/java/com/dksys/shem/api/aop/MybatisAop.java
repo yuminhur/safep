@@ -235,7 +235,8 @@ public class MybatisAop
 			}
 			else
 			{
-				dSql = stmt.getBoundSql(null).getSql();
+				Object param = (Object) args[1];
+				dSql = stmt.getBoundSql(param).getSql();
 			}
 
 			log.debug("### SQL Parameter : {}", args[1]);
