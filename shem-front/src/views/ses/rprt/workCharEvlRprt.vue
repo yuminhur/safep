@@ -57,7 +57,7 @@
                 <!-- 헤더 -->
                 <ColumnGroup type="header">
                     <Row>
-                        <Column header = "설문 정보"   :colspan = "2" />
+                        <Column header = "설문 정보"   :colspan = "3" />
                         <Column header = "인사 정보"   :colspan = "8" />
                         <Column header = "불안전 행동" :colspan = "5" />
                         <Column header = "안전 행동"   :colspan = "5" />
@@ -81,7 +81,6 @@
     <div>
         <WorkCharEvlAnal ref="workAnal"></WorkCharEvlAnal>
     </div>
-    <OrgTree ref="orgTreePopup" @selectOrg="selectedOrgList"></OrgTree>
 </template>
 
 <script> 
@@ -92,7 +91,6 @@ import Column      from 'primevue/column'
 import ColumnGroup from 'primevue/columngroup'
 import Row         from 'primevue/row'
 import Button      from 'primevue/button'
-import OrgTree     from '@/components/orgTree.vue'
 import baseMixins  from '@/views/mixins/baseMixins.vue'
 import {WebUtil  } from '@/utils/webUtil.js'
 
@@ -108,7 +106,6 @@ export default {
       , ColumnGroup
       , Row
       , Button
-      , OrgTree
       , WorkCharEvlAnal
     },
     data() {
@@ -162,6 +159,7 @@ export default {
             ([
                 {field: "srvyEnfcYy"         , header: "시행 연도"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "srvyNm"             , header: "설문 명"        , hidden : false ,  sortable: true , bodyStyle: {}                           },
+                {field: "srvyRd"             , header: "설문 회차"      , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "upprOrgId1"         , header: "실(공장)"       , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "upprOrgId2"         , header: "담당"           , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "upprOrgId3"         , header: "팀"             , hidden : false ,  sortable: true , bodyStyle: {}                           },
@@ -253,9 +251,6 @@ export default {
 
     //         return total;
     //     },
-        selectedOrgList: function(data) {
-            console.log(data);
-        },
         onPage(event) {
             console.log(event);
             this.params.currentIndex = event.page;
