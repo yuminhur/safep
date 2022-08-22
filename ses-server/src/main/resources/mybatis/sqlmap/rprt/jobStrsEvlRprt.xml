@@ -33,7 +33,11 @@
              )  AS PSTN_CD                               --직위_코드
            , SJSER.CNSV_PER          AS CNSV_PER         --근속_기간	   
            , SJSER.AGE               AS AGE              --나이	      
-           , SJSER.SEX               AS SEX              --성별	      
+           , SJSER.SEX_CD            AS  SEX_CD                   --성별
+           , (SELECT CD.CD_NM	FROM SHEM_MAIN.TB_SHEM_CD_DETL CD
+								WHERE 1=1
+								AND CD.CD_GRP = 'SEX_CD'
+								AND CD.CD_VAL = SJSER.SEX_CD ) AS SEX   
            , SJSER.PHCL_EVMT_VAL     AS PHCL_EVMT_VAL    --물리_환경_값	
            , SJSER.JOB_RQST_VAL      AS JOB_RQST_VAL     --직무_요구_값	
            , SJSER.JOB_USERPER_VAL   AS JOB_USERPER_VAL  --직무_자율_값	
