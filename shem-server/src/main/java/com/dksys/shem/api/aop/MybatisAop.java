@@ -1,7 +1,11 @@
 package com.dksys.shem.api.aop;
 
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import org.apache.ibatis.mapping.BoundSql;
 import org.apache.ibatis.mapping.MappedStatement;
@@ -16,6 +20,7 @@ import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 
+import com.dksys.shem.api.domain.BaseVO;
 import com.dksys.shem.api.domain.SessionVO;
 
 @Component
@@ -120,6 +125,67 @@ public class MybatisAop
 				}
 
 			}
+			else if ( args[1] instanceof BaseVO )
+			{
+				Object oParam = args[1];
+
+				Class cls = oParam.getClass();
+				List<Method> methods = Arrays.asList(cls.getMethods());
+				if (null != cls)
+				{
+					BoundSql bSql = stmt.getBoundSql(oParam);
+					List<ParameterMapping> sqlParamList = bSql.getParameterMappings();
+
+					log.debug("params {} " ,sqlParamList);
+
+					rSql = bSql.getSql();
+
+					String[] rSqls = rSql.split("\\?");
+
+					for (int idx = 0, _max = rSqls.length ; idx < _max ; idx++ ) {
+
+						if (idx != 0) {
+
+							String fieldName = "get" + (sqlParamList.get(idx - 1).getProperty()).toLowerCase();
+							List<Method> getMethods = methods.stream().filter(x -> x.getName().toLowerCase().endsWith(fieldName)).collect(Collectors.toList());
+
+							try {
+								Object params = getMethods.get(0).invoke(oParam);
+								String strParam = params + "";
+
+								if (null != params) {
+									strParam = "'" + params + "'";
+								}
+
+								dSql += strParam;
+							} catch (IllegalAccessException | InvocationTargetException e) {
+								e.printStackTrace();
+							}
+						}
+
+						dSql += rSqls[idx];
+					}
+
+					if (rSqls.length == 1 && sqlParamList.size() == 1)
+					{
+						String fieldName = "get" + (sqlParamList.get(0).getProperty()).toLowerCase();
+						List<Method> getMethods = methods.stream().filter(x -> x.getName().toLowerCase().endsWith(fieldName)).collect(Collectors.toList());
+
+						try {
+							Object params = getMethods.get(0).invoke(oParam);
+							String strParam = params + "";
+
+							if (null != params) {
+								strParam = "'" + params + "'";
+							}
+
+							dSql += strParam;
+						} catch ( IllegalAccessException | InvocationTargetException e ) {
+							e.printStackTrace();
+						}
+					}
+				}
+			}
 			else if ( args[1] instanceof String )
 			{
 				String param = (String) args[1];
@@ -142,7 +208,8 @@ public class MybatisAop
 			}
 			else
 			{
-				dSql = stmt.getBoundSql(null).getSql();
+				Object param = (Object) args[1];
+				dSql = stmt.getBoundSql(param).getSql();
 			}
 
 			log.debug("### SQL Parameter : {}", args[1]);
