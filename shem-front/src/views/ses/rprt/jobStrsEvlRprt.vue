@@ -77,8 +77,9 @@
             </DataTable>
         </div>  
     </div>
-    <OrgTree ref="orgTreePopup" @selectOrg="selectedOrgList"></OrgTree>
-    <!-- 직무스트레스 팝업 컴포넌트 자리 -->
+    <div>
+        <JobStrsEvlAnal ref="jobAnal"></JobStrsEvlAnal>
+    </div>
 </template>
 <script>
  
@@ -93,6 +94,8 @@ import OrgTree     from '@/components/orgTree.vue'
 import baseMixins  from '@/views/mixins/baseMixins.vue'
 import {WebUtil  } from '@/utils/webUtil.js'
 
+import JobStrsEvlAnal   from '@/views/ses/srvy/jobStrsEvlAnal.vue'
+
 export default {
     mixins : [baseMixins],
     components: {
@@ -104,6 +107,7 @@ export default {
       , Row
       , Button
       , OrgTree
+      , JobStrsEvlAnal
     },
     data() {
         return {            
@@ -209,7 +213,7 @@ export default {
         openAnal: function(data)
         {
             let $this = this;       
-            $this.$refs.workAnal.openPopup(data.srvyNo, data.srvyRd, data.trgtUserId);
+            $this.$refs.jobAnal.openPopup(data.srvyNo, data.srvyRd, data.trgtUserId);
         },
         //엑셀다운로드
         downExcel: function() 
