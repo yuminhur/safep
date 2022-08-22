@@ -27,7 +27,7 @@
                         <th>직책</th>
                         <td>{{trgtUserInfo.titleNm}}</td>
                         <th>나이</th>
-                        <td>{{trgtUserInfo.age}}대</td>
+                        <td>{{trgtUserInfo.age}}</td>
                         <th>근속연수</th>
                         <td>{{trgtUserInfo.cnsvPer}}년</td>
                     </tr>
@@ -447,7 +447,7 @@
                                 <th>직책</th>
                                 <td>{{trgtUserInfo.titleNm}}</td>
                                 <th>나이</th>
-                                <td>{{trgtUserInfo.age}}대</td>
+                                <td>{{trgtUserInfo.age}}</td>
                                 <th>근속연수</th>
                                 <td>{{trgtUserInfo.cnsvPer}}년</td>
                             </tr>
