@@ -1,7 +1,6 @@
 package com.dksys.shem;
 
 import java.security.NoSuchAlgorithmException;
-import java.util.Map;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -9,11 +8,12 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 import com.dksys.shem.util.EncryptUtil;
 import com.dksys.shem.web.cmon.service.RFCService;
+import com.dksys.shem.web.cmon.vo.HrVO;
 
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-//@SpringBootTest
+@SpringBootTest
 class SESApplicationTests {
 
 	@Autowired
@@ -22,15 +22,16 @@ class SESApplicationTests {
 //	@Test
 	void processRFC()
 	{
-		String empNo = "12112101";
-		Map<String, Object> result = rFCService.getHrInfo(empNo);
+		// 12110051
+		String empNo = "12110051";
+		HrVO result = rFCService.getHrInfo(empNo);
 		log.info(result.toString());
 	}
 	
-//	@Test
+	@Test
 	void encryptSHA256()
 	{
-		String text = "password1234"; 
+		String text = "1234"; 
 		// B9C950640E1B3740E98ACB93E669C65766F6670DD1609BA91FF41052BA48C6F3
 		try {
 			String enc = EncryptUtil.getSHA256(text);
@@ -44,7 +45,7 @@ class SESApplicationTests {
 	void encodeDecodeBy3DES()
 	{
 		try {
-			String text = "jinmo.lee";
+			String text = "jaehyun.kim.ptn";
 			// 767b160498d51d3b01083c2c7b1e19ca
 			String encodeText = encode3DES(text);
 			decode3DES(encodeText);
