@@ -33,7 +33,10 @@
             , SWCER.CNSV_PER                                   AS  CNSV_PER                 --근속_기간	
             , SWCER.AGE                                        AS  AGE                      --나이	
             , SWCER.SEX_CD                                     AS  SEX_CD                   --성별
-            , (SELECT CD.CD_NM	FROM SHEM_MAIN.SHEM_CD_DETL CD WHERE SWCER.SEX_CD = CD.CD_VAL) AS SEX 
+            , (SELECT CD.CD_NM	FROM SHEM_MAIN.TB_SHEM_CD_DETL CD
+								WHERE 1=1
+								AND CD.CD_GRP = 'SEX_CD'
+								AND CD.CD_VAL = SWCER.SEX_CD ) AS SEX 
             , SWCER.OBSR_VAL                                   AS  OBSR_VAL                 --준수_값	
             , SWCER.HABI_VAL                                   AS  HABI_VAL                 --습관_값	
             , SWCER.ATTN_VAL                                   AS  ATTN_VAL                 --주의력_값
