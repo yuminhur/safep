@@ -108,8 +108,9 @@ public class SrvyPrcsServiceImpl implements SrvyPrcsService
 		 String srvyNo     = String.valueOf(map.get("srvyNo"));
 		 String srvyRd     = String.valueOf(map.get("srvyRd"));
 		 String trgtUserId = String.valueOf(map.get("trgtUserId"));
-            
-		 workCharEvlAnalService.saveWorkCharEvlRsltTdo(srvyNo, srvyRd, trgtUserId);
+		 String sexCd = String.valueOf(map.get("sexCd"));
+		 
+		 workCharEvlAnalService.saveWorkCharEvlRsltTdo(srvyNo, srvyRd, trgtUserId, sexCd);
 	 }	
 	 
 	 @Autowired
@@ -121,7 +122,8 @@ public class SrvyPrcsServiceImpl implements SrvyPrcsService
 		 String srvyNo     = String.valueOf(map.get("srvyNo"));
 		 String srvyRd     = String.valueOf(map.get("srvyRd"));
 		 String trgtUserId = String.valueOf(map.get("trgtUserId"));
+		 String sexCd = String.valueOf(map.get("sexCd"));
             
-		 jobStrsEvlAnalService.saveJobStrsEvlRsltTdo(srvyNo, srvyRd, trgtUserId);
+		 jobStrsEvlAnalService.saveJobStrsEvlRsltTdo(srvyNo, srvyRd, trgtUserId, sexCd);
 	 }
 }
