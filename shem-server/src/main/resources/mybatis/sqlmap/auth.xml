@@ -26,7 +26,8 @@
 	       ,TO_CHAR(A.ENTER_DT    , 'YYYYMMDD') AS JOIN_DT   -- 입사일자
 	       ,TO_CHAR(A.PROMOTION_DT, 'YYYYMMDD') AS PRMT_DT   -- 승진일자
 	       ,''                                  AS PSTN_DT   -- 보직일자
-	       ,FLOOR((SYSDATE - A.ENTER_DT) / 365) AS WITH_TERM
+--	       ,FLOOR((SYSDATE - A.ENTER_DT) / 365) AS WITH_TERM
+	       ,TRUNC(MONTHS_BETWEEN(SYSTIMESTAMP, A.ENTER_DT)/12) AS WITH_TERM
 	       ,FLOOR((SYSDATE - A.BIRTH_DT) / 365) AS AGE
 	       ,CASE WHEN A.SOCIAL_PER_ID = B.MANAGER_PER_ID THEN 'Y'
 	             ELSE 'N'
@@ -80,10 +81,10 @@
     
     </select>
 
-	<update id="updateUserInfo">
+	<update id="updateUserInfo"  parameterType="com.dksys.shem.api.domain.HrVO">
 	UPDATE  SHEM_MAIN.ORG_PERSON
 	SET     UPDATE_DT = SYSDATE
-		<if test=" joinDt != '' and joinDt != null ">
+		<if test=' joinDt != "" and joinDt != null '>
 	       ,ENTER_DT = #{joinDt}	</if>
 		<if test=" brthDt != '' and brthDt != null ">
 	       ,BIRTH_DT = #{brthDt}	</if>
