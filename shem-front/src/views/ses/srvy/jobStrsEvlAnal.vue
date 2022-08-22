@@ -384,7 +384,7 @@ export default {
                 showLayout: false,
                 floatLayout: true,
                 enableDownload: true,
-                previewModal: true,
+                previewModal: false,
                 paginateElementsByHeight: 1200,
                 filename: '직무스트레스분석표1.pdf',
                 pdfQuality: 2,
