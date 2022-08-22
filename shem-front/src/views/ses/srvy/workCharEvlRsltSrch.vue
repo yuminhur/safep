@@ -32,11 +32,11 @@
                 :paginator="true" 
                 :rows="params.rowCount"
                 :totalRecords="params.totalCount"
+                :rowsPerPageOptions="paging.rowsPerPageOptions"
                 v-model:first="params.first"
                 :rowHover="true" 
                 :resizableColumns="true"
                 @page="onPage($event)"
-                paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink"
                 currentPageReportTemplate="Showing {first} to {last} of {totalRecords}">
                 <ColumnGroup type="header">
                     <Row>
