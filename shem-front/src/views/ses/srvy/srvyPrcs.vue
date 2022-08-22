@@ -266,6 +266,7 @@ export default {
                         {  srvyNo        : $this.srvyInfo.srvyNo
                          , rsltSrchPerFr : $this.srvyInfo.rsltSrchPerFr
                          , rsltSrchPerTo : $this.srvyInfo.rsltSrchPerTo
+                         , srvyDivCd     : $this.srvyInfo.srvyDivCd
                         });
                         router.push({name:'srvy/srvyEnd'});
                 }
