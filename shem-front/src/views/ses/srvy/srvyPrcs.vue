@@ -261,7 +261,8 @@ export default {
                 {
                     $this.alert("저장 오류");
                 }else{
-                         WebUtil.setStorageData('srvyInfo',
+                        SessionUtil.clearSrvyTrgtList();
+                        WebUtil.setStorageData('srvyInfo',
                         {  srvyNo        : $this.srvyInfo.srvyNo
                          , rsltSrchPerFr : $this.srvyInfo.rsltSrchPerFr
                          , rsltSrchPerTo : $this.srvyInfo.rsltSrchPerTo
@@ -305,6 +306,7 @@ export default {
                 $this.srvyInfo.trgtUserId = userInfo.userId;
                 $this.srvyInfo.sexCd      = userInfo.sexCd;
             } 
+            console.log(userInfo);
         },
         //getData 설문_정보
         getDataSrvyInfo: function()
