@@ -25,7 +25,8 @@ export default {
         return {
             params : {
                   userId        : '' //사용자_ID
-                , srvyNo      : '' //설문_번호     
+                , srvyNo        : '' //설문_번호     
+                , srvyDivCd     : '' //설문_구분_코드
                 , rsltSrchPerFr : '' //결과_조회_기간_FR     
                 , rsltSrchPerTo : '' //결과_조회_기간_TO  
             }
@@ -53,7 +54,8 @@ export default {
             if(WebUtil.isNotNull(srvyInfo)){
                 $this.params.srvyNo        = srvyInfo.srvyNo        ; //설문_번호
                 $this.params.rsltSrchPerFr = srvyInfo.rsltSrchPerFr ; //결과_조회_기간_FR
-                $this.params.rsltSrchPerTo = srvyInfo.rsltSrchPerTo ; //결과_조회_기간_
+                $this.params.rsltSrchPerTo = srvyInfo.rsltSrchPerTo ; //결과_조회_기간_TO
+                $this.params.srvyDivCd     = srvyInfo.srvyDivCd     ; //설문_구분_코드
             }
         
         },
@@ -68,7 +70,13 @@ export default {
 
             //조회_기간_여부
             if(moment(currDt).isBetween($this.params.rsltSrchPerFr, $this.params.rsltSrchPerTo)){
-                router.push({name:'srvy/workCharEvlRsltSrch'});
+                if($this.params.srvyDivCd =='WORK_CHAR')
+                {
+                    router.push({name:'srvy/workCharEvlRsltSrch'});
+                }else
+                {
+                    router.push({name:'srvy/jobStrsEvlRsltSrch'});
+                }
             }else{
                 $this.alert('평가 결과 조회기간이 아닙니다');
             }
