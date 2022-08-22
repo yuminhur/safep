@@ -76,6 +76,7 @@ import router          from '@/router'
 import Button      from 'primevue/button'               ;
 
 import RadioButton     from 'primevue/radiobutton'
+import mathLog10 from 'core-js/internals/math-log10'
 
 export default {
     mixins    : [baseMixins],
@@ -363,14 +364,22 @@ export default {
             }
         },
         //반자동 답변 선택
-        autoSelectAnsr: function(){
+        autoSelectAnsr: function()
+        {
             let $this = this;
 
-                _.forEach($this.qust.qustList, function(qust){
-                    qust.ansrNo = 1;
-                    qust.indc   = 1;
-                });
-                $this.moveSrvyPage('next');
+            function shuffle(array) {
+                array.sort(() => Math.random() - 0.5);
+            }
+            _.forEach($this.qust.qustList, function(qust)
+            {
+                shuffle(qust.examlist);
+
+                qust.ansrNo = qust.examlist[0].examNo;
+                qust.indc   = qust.examlist[0].indc;
+            });
+            
+            $this.moveSrvyPage('next');
         }
     },
     watch: {
