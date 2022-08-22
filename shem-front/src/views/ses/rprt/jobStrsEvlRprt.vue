@@ -58,7 +58,7 @@
                 <!-- 헤더 -->
                 <ColumnGroup type="header">
                     <Row>
-                        <Column header = "설문 정보"   :colspan = "2" />
+                        <Column header = "설문 정보"   :colspan = "3" />
                         <Column header = "인사 정보"   :colspan = "8" />
                         <Column header = "점수" :colspan = "15" />
                     </Row>
@@ -165,7 +165,7 @@ export default {
                 {field: "orgId"         , header: "소속(파트)"  , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "empNm"         , header: "성명"        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "empNo"         , header: "사번"        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "jobDivCd"      , header: "직무 구분"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "jobDivCdNm"    , header: "직무 구분"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "cnsvPer"       , header: "근속 기간"	, hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "phclEvmtVal"   , header: "물리 환경"	, hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "jobRqstVal"    , header: "직무 요구"	, hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
