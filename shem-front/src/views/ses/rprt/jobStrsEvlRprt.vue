@@ -158,6 +158,7 @@ export default {
             ([
                 {field: "srvyEnfcYy"    , header: "시행 연도"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "srvyNm"        , header: "설문 명"     , hidden : false ,  sortable: true , bodyStyle: {}                           },
+                {field: "srvyRd"        , header: "설문 회차"   , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "upprOrgId1"    , header: "실(공장)"    , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "upprOrgId2"    , header: "담당"        , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "upprOrgId3"    , header: "팀"          , hidden : false ,  sortable: true , bodyStyle: {}                           },
