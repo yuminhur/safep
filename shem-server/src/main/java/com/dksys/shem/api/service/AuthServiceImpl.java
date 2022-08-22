@@ -100,9 +100,10 @@ public class AuthServiceImpl implements AuthService
         		HrVO hrVO = rfcService.getHrInfo(userInfo.getEmpNo());
             	
             	if ( "S".equals(hrVO.getEmpSrchYn()) ) {
-            		this.updateUserInfo(hrVO);
-            		
-            		userInfo = this.searchUserInfo(params);
+            		if ( !"".equals(hrVO.getBrthDt()) || !"".equals(hrVO.getJoinDt()) )
+            		{
+            			this.updateUserInfo(hrVO);
+            		}            		
             		
             		userInfo = this.searchUserInfo(params);
                 	userInfo.setSexCd   (hrVO.getSexCd());

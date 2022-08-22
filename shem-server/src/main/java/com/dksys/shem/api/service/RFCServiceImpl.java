@@ -110,10 +110,22 @@ public class RFCServiceImpl implements RFCService
 				jobDivCd = "DKSM";
 			}
 			
+			if ( "00000000".equals(birdat) ) {
+				birdat = "";
+			} else {
+				birdat.replaceAll("-","");
+			}
+			
+			if ( "00000000".equals(sdate) ) {
+				sdate = "";
+			} else {
+				sdate.replaceAll("-","");
+			}
+			
 			hrVO.setSexCd (sexCd);
 			hrVO.setSexNm (sexNm);
-			hrVO.setJoinDt(sdate.replaceAll("-",""));
-			hrVO.setBrthDt(birdat.replaceAll("-",""));
+			hrVO.setJoinDt(sdate);
+			hrVO.setBrthDt(birdat);
 			hrVO.setJobDivCd(jobDivCd);
 			hrVO.setJobDivNm(crjob);
 			

@@ -81,9 +81,12 @@
     </select>
 
 	<update id="updateUserInfo">
-	UPDATE  SHEM_MAIN.ORG_PERSON	
-	SET     ENTER_DT = #{joinDt}
-	       ,BIRTH_DT = #{brthDt}
+	UPDATE  SHEM_MAIN.ORG_PERSON
+	SET     UPDATE_DT = SYSDATE
+		<if test=" joinDt != '' and joinDt != null ">
+	       ,ENTER_DT = #{joinDt}	</if>
+		<if test=" brthDt != '' and brthDt != null ">
+	       ,BIRTH_DT = #{brthDt}	</if>
 	WHERE   SABUN    = #{empNo}
 	</update>
 
