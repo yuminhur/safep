@@ -44,7 +44,7 @@
                 <ColumnGroup type="header">
                     <Row>
                         <Column header="성명"       field="empNm"/>
-                        <Column header="소속"       field="blngOrg"/>
+                        <Column class="part" header="소속"       field="blngOrg"/>
                         <Column header="시행연도"   field="srvyEnfcYy"/>
                         <Column header="평가명"     field="srvyNm"/>
                         <Column header="점수"       field="avgVal"/>
@@ -68,7 +68,7 @@
                     </template>
                 </Column>
                 <Column field="blngOrg"></Column>
-                <Column field="srvyEnfcYy"></Column>
+                <Column field="srvyEnfcYy" style="width:500px !important;"></Column>
                 <Column field="srvyNm"></Column>
                 <Column field="avgVal" ></Column>
                 <Column field="refVal" ></Column>

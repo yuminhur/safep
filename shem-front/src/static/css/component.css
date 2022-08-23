@@ -56,6 +56,7 @@
 .p-datatable .p-datatable-tbody > tr > td:first-child {border-left:0px;}
 .p-datatable .p-datatable-tbody > tr > td:last-child {border-right:0px;}
 .p-datatable .p-column-header-content {display:block !important;text-align:center;}
+.p-datatable .part .p-column-header-content {width:250px !important;text-overflow:ellipsis;}
 .p-datatable .p-datatable-footer {padding:0;background-color:#fff;border:none;margin-top:12px;}
 
 .p-paginator .p-dropdown {width:80px;/*position:absolute;right:0;margin:0;*/}
