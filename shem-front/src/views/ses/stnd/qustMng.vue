@@ -193,7 +193,7 @@ export default {
             // 시행년도 
             $this.getCurYrList(5, $this.codes.srvyEnfcYyList);   
             // 설문구분
-            $this.getCmonCdList("JOB_DIV_CD", $this.codes.srvyDivCdList);
+            $this.getCmonCdList("SRVY_DIV_CD", $this.codes.srvyDivCdList);
         },
 
         //시행_연도-선택

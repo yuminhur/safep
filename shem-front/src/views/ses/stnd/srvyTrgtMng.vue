@@ -259,7 +259,7 @@ export default {
         {
             let $this = this;   
             $this.getCurYrList(5,$this.trgtBaseList.srvyEnfcYyList);            //설문_시행_년_목록
-            $this.getCmonCdList("JOB_DIV_CD",$this.trgtBaseList.srvyDivCdList); //설문_구분_코드_리스트
+            $this.getCmonCdList("SRVY_DIV_CD",$this.trgtBaseList.srvyDivCdList); //설문_구분_코드_리스트
         },
         //설문대상 기본 그리드 init
         initGridSrchBase: function()
