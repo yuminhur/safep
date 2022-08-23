@@ -144,7 +144,215 @@
             <a class="btn_next_m">저장</a>
         </div>
     </div>
-    <!--검색 트리-->
+    <div class="popup_wrap">
+        <div class="popup_box_lg center">
+            <a class="popup_close" v-on:click="showYn= false"><i class="pi pi-times" style="font-size:24px;"></i></a>
+            <ul class="search_list authority_search">
+                <li>
+                    <span class="dot_text">시행연도</span><br>
+                    <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="시행년도" />
+                </li>
+                <li>
+                    <span class="dot_text">평가명</span><br>
+                    <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="직무스트레스 평가" />
+                </li>
+                <li>
+                    <span class="dot_text">평가명</span><br>
+                    <Dropdown v-model="selectedCity" :options="cities" optionLabel="name"
+                        placeholder="2022 직무스트레스 평가" />
+                </li>
+            </ul>
+            <br><br>
+            <div class="authority_popup">
+                <div class=" border_box left">
+                    <ul class="search_list">
+                        <li>
+                            <span class="dot_text">소속</span><br>
+                            <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="부서명" />
+                        </li>
+                        <li>
+                            <span class="dot_text">성명</span><br>
+                            <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="성명" />
+                        </li>
+                        <li>
+                            <span class="dot_text">ID</span><br>
+                            <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="ID" />
+                        </li>
+                        <li>
+                            <Button label="검색" class="authority_btn p-button-sm" />
+                        </li>
+                    </ul>
+                    <div class="line"></div>
+                    <DataTable :value="customers" :paginator="true" :rows="10"
+                    paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown"
+                    :rows-per-page-options="[10,20,50]" responsiveLayout="scroll"
+                    currentPageReportTemplate="Showing {first} to {last} of {totalRecords}">
+                        <template #header>
+                            <span class="authority_list_tit">조회목록</span>
+                            <div style="text-align:right">
+                                <a href="#none" class="table_icons"><i class="pi pi-plus"></i></a>
+                            </div>
+                        </template>
+                        <ColumnGroup type="header">
+                            <Row>
+                                <Column style="width:6%">
+                                    <template #header>
+                                        <Checkbox name="" value="" v-model="cities" />
+                                    </template>
+                                </Column>
+                                <Column header="소속" />
+                                <Column header="성명" />
+                                <Column header="ID" />
+                                <Column header="" />
+                            </Row>
+                        </ColumnGroup>
+                        <Column>
+                            <template #body>
+                                <Checkbox name="" value="" v-model="cities" />
+                            </template>
+                        </Column>
+                        <Column field="part" style="text-align:left;"></Column>
+                        <Column style="width:16%" field="name"></Column>
+                        <Column style="width:12%" field="id"></Column>
+                        <Column style="width:6%">
+                            <template #body>
+                                <a href="#none" class="table_icons_s"><i class="pi pi-plus"></i></a>
+                            </template>
+                        </Column>
+                    </DataTable>
+                    <div class="line"></div>
+                    <DataTable :value="customers">
+                        <template #header>
+                            <span class="authority_list_tit">등록목록</span>
+                            <div style="text-align:right">
+                                <a href="#none" class="table_icons"><i class="pi pi-minus"></i></a>
+                            </div>
+                        </template>
+                        <ColumnGroup type="header">
+                            <Row>
+                                <Column style="width:6%">
+                                    <template #header>
+                                        <Checkbox name="" value="" v-model="cities" />
+                                    </template>
+                                </Column>
+                                <Column header="소속" />
+                                <Column header="성명" />
+                                <Column header="ID" />
+                                <Column header="" />
+                            </Row>
+                        </ColumnGroup>
+                        <Column>
+                            <template #body>
+                                <Checkbox name="" value="" v-model="cities" />
+                            </template>
+                        </Column>
+                        <Column field="part" style="text-align:left;"></Column>
+                        <Column style="width:16%" field="name"></Column>
+                        <Column style="width:12%" field="id"></Column>
+                        <Column style="width:6%">
+                            <template #body>
+                                <a href="#none" class="table_icons_s"><i class="pi pi-minus"></i></a>
+                            </template>
+                        </Column>
+                    </DataTable>
+                </div>
+                <div class=" border_box right">
+                    <ul class="search_list">
+                        <li>
+                            <span class="dot_text">소속</span><br>
+                            <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="부서명" />
+                        </li>
+                        <li>
+                            <span class="dot_text">성명</span><br>
+                            <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="성명" />
+                        </li>
+                        <li>
+                            <span class="dot_text">ID</span><br>
+                            <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="ID" />
+                        </li>
+                        <li>
+                            <Button label="검색" class="authority_btn p-button-sm" />
+                        </li>
+                    </ul>
+                    <div class="line"></div>
+                    <DataTable :value="customers" :paginator="true" :rows="10"
+                    paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown"
+                    :rows-per-page-options="[10,20,50]" responsiveLayout="scroll"
+                    currentPageReportTemplate="Showing {first} to {last} of {totalRecords}">
+                        <template #header>
+                            <span class="authority_list_tit">조회목록</span>
+                            <div style="text-align:right">
+                                <a href="#none" class="table_icons"><i class="pi pi-plus"></i></a>
+                            </div>
+                        </template>
+                        <ColumnGroup type="header">
+                            <Row>
+                                <Column style="width:6%">
+                                    <template #header>
+                                        <Checkbox name="" value="" v-model="cities" />
+                                    </template>
+                                </Column>
+                                <Column header="소속" />
+                                <Column header="성명" />
+                                <Column header="ID" />
+                                <Column header="" />
+                            </Row>
+                        </ColumnGroup>
+                        <Column>
+                            <template #body>
+                                <Checkbox name="" value="" v-model="cities" />
+                            </template>
+                        </Column>
+                        <Column field="part" style="text-align:left;"></Column>
+                        <Column style="width:16%" field="name"></Column>
+                        <Column style="width:12%" field="id"></Column>
+                        <Column style="width:6%">
+                            <template #body>
+                                <a href="#none" class="table_icons_s"><i class="pi pi-plus"></i></a>
+                            </template>
+                        </Column>
+                    </DataTable>
+                    <div class="line"></div>
+                    <DataTable :value="customers">
+                        <template #header>
+                            <span class="authority_list_tit">등록목록</span>
+                            <div style="text-align:right">
+                                <a href="#none" class="table_icons"><i class="pi pi-minus"></i></a>
+                            </div>
+                        </template>
+                        <ColumnGroup type="header">
+                            <Row>
+                                <Column style="width:6%">
+                                    <template #header>
+                                        <Checkbox name="" value="" v-model="cities" />
+                                    </template>
+                                </Column>
+                                <Column header="소속" />
+                                <Column header="성명" />
+                                <Column header="ID" />
+                                <Column header="" />
+                            </Row>
+                        </ColumnGroup>
+                        <Column>
+                            <template #body>
+                                <Checkbox name="" value="" v-model="cities" />
+                            </template>
+                        </Column>
+                        <Column field="part" style="text-align:left;"></Column>
+                        <Column style="width:16%" field="name"></Column>
+                        <Column style="width:12%" field="id"></Column>
+                        <Column style="width:6%">
+                            <template #body>
+                                <a href="#none" class="table_icons_s"><i class="pi pi-minus"></i></a>
+                            </template>
+                        </Column>
+                    </DataTable>
+                </div>
+            </div>
+            <a class="btn_next_m">저장</a>
+        </div>
+    </div>
+    <!--검색 트리
     <div class="popup_wrap" v-show="showYn">
         <div class="popup_box center">
             <a class="popup_close" v-on:click="showYn= false"><i class="pi pi-times" style="font-size:24px;"></i></a>
@@ -169,6 +377,7 @@
             <a class="btn_next_sm">선택</a>
         </div>
     </div>
+    -->
 </template>
 
 <script>
@@ -182,11 +391,12 @@ import Column from 'primevue/column'
 import Button from 'primevue/button'
 import Tree from 'primevue/tree'
 import Calendar from 'primevue/calendar'
+import Panel from 'primevue/panel'
 
 
 export default {
     components: {
-        InputText, Dropdown, DataTable, Column, Button, Tree, ColumnGroup, Row, Checkbox, Calendar
+        InputText, Dropdown, DataTable, Column, Button, Tree, ColumnGroup, Row, Checkbox, Calendar, Panel
     },
     data() {
         return {
@@ -243,20 +453,9 @@ export default {
     mounted() {
         this.customers = [
             {
-                turn: '1',
-                year: '2022',
-                part: '직무스트레스',
-                title: '2022 직무스트레스',
-                period: '2022-08-01 ',
-                activeStart: '2022-08-01',
-                activeEnd: '2022-08-18',
-                searchStart: '2022-08-01',
-                searchEnd: '2022-08-18',
-                status: '진행중',
-                editInfo: 'dongkuk',
-                authority: '6',
-                question: '48',
-                target: '306',
+                part: '관리직/사장/영업본부/열연영업담당길이가 길어지면',
+                name: '박동국',
+                id: 'dongkuk.park'
             }
         ]
     },
