@@ -3,7 +3,7 @@
         <div class="tit_c">직무스트레스 평가 결과</div>
         <div class="chart_wrap stress_chart center">
             <!--인적사항-->
-            <!-- <table class="table_b">
+            <table class="table_b">
                 <colgroup>
                     <col width="6%">
                     <col width="11%">
@@ -30,7 +30,7 @@
                         <td>{{anal.cnsvPer}}년</td>
                     </tr>
                 </tbody>
-            </table> -->
+            </table>
             <table class="table_b">
                 <colgroup>
                     <col width="12%">
