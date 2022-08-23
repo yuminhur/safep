@@ -193,7 +193,7 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 
 /*스트레스 평가 분석표 팝업*/
 .stress_chart {padding:30px;}
-.stress_chart .table_b:first-child tr td:nth-child(2) {text-align:left;padding:10px 10px;}
+.stress_chart .table_b:nth-child(2) tbody tr td:nth-child(2) {text-align:left;padding:10px 10px;}
 .stress_chart .table_align .table_a:first-child {float:left;width:20%;}
 .stress_chart .table_align .table_a:first-child tr td{padding:15px !important;}
 .stress_chart .table_align .table_a:last-child {float:right;width:76%;}

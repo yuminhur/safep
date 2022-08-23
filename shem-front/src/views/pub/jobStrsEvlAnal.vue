@@ -34,7 +34,6 @@
                         </tr>
                     </tbody>
                 </table>
-                
                 <table class="table_b">
                     <colgroup>
                         <col width="12%">
