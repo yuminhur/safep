@@ -189,7 +189,7 @@ import ColumnGroup from 'primevue/columngroup'          ;
 import Row         from 'primevue/row'                  ;
 import Button      from 'primevue/button'               ;
 import Checkbox    from 'primevue/checkbox'             ;
-//import orgPersonTree     from '@/components/orgPersonTree.vue'      ;
+import orgPersonTree     from '@/components/orgPersonTree.vue'      ;
 import baseMixins  from '@/views/mixins/baseMixins.vue' ;
 import {WebUtil  } from '@/utils/webUtil.js'            ;
 import { SessionUtil} from '@/utils/sessionUtil.js'     ;
@@ -230,9 +230,7 @@ export default {
             },
             authBaseList: {
                 srvyEnfcYyList    : [] //설문_시행_년_리스트
-              , srvyDivCdList     : [ {cdVal:'WORK_CHAR', cdNm:'근로자 특성'}
-                                     ,{cdVal:'JOB_STRS' , cdNm:'직무 스트레스'}
-                                    ] //설문_구분_코드_리스트
+              , srvyDivCdList     : [] //설문_구분_코드_리스트
               , rsltSrchAuthList  : [] //결과_조회_권한_리스트
               , colModelsSrchBase : ''
             },
@@ -319,7 +317,8 @@ export default {
         initCdList: function()
         {
             let $this = this;
-            $this.getCurYrList(5,$this.authBaseList.srvyEnfcYyList);    
+            $this.getCurYrList(5,$this.authBaseList.srvyEnfcYyList);            //설문_시행_년_목록
+            $this.getCmonCdList("JOB_DIV_CD",$this.authBaseList.srvyDivCdList); //설문_구분_코드_리스트
         },
         //결과 조회 권한 기본 그리드 init
         initGridSrchBase: function()

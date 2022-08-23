@@ -196,10 +196,7 @@ export default {
             },
             trgtBaseList: {
                 srvyEnfcYyList    : [] //설문_시행_년_리스트
-              , srvyDivCdList     : [ 
-                    { cdVal:'WORK_CHAR', cdNm:'근로자 특성'  }
-                  , { cdVal:'JOB_STRS' , cdNm:'직무 스트레스' }
-                ]                      //설문_구분_코드_리스트
+              , srvyDivCdList     : [] //설문_구분_코드_리스트
               , srvyTrgtList      : [] //설문_대상_리스트
               , colModels : ''
             },
@@ -260,8 +257,9 @@ export default {
         },
         initCdList: function()
         {
-            let $this = this;
-            $this.getCurYrList(5,$this.trgtBaseList.srvyEnfcYyList);    
+            let $this = this;   
+            $this.getCurYrList(5,$this.trgtBaseList.srvyEnfcYyList);            //설문_시행_년_목록
+            $this.getCmonCdList("JOB_DIV_CD",$this.trgtBaseList.srvyDivCdList); //설문_구분_코드_리스트
         },
         //설문대상 기본 그리드 init
         initGridSrchBase: function()
