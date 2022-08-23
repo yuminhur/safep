@@ -38,7 +38,7 @@
                     <template #header>
                         <div class="table_header_wrap">
                             <div style="text-align:right">
-                                <div style="">
+                                <div>
                                     <Dropdown
                                         v-model="qustType.examTypeNo"
                                         :options="codes.examList"
@@ -79,10 +79,10 @@
                                 </template>
                             </Column>
                             <Column header="질문내용" />
-                            <Column style="width:240px;" header="보기유형" />
-                            <Column style="width:120px;" header="안전소양" />
-                            <Column style="width:120px;" header="게시"     />
-                            <Column style="width:120px;" header="게시순서" />
+                            <Column style="width:17% !important;" header="보기유형" />
+                            <Column style="width:7% !important;" header="안전소양" />
+                            <Column style="width:7% !important;" header="게시"     />
+                            <Column style="width:7% !important;" header="게시순서" />
                         </Row>
                     </ColumnGroup>
 
@@ -97,7 +97,7 @@
                         </template>
                     </Column>
 
-                    <Column style="width:12%">
+                    <Column style="text-align:left;">
                         <template #body="{data}">
                             <Dropdown
                                 v-model="data.examTypeNo"
@@ -108,12 +108,12 @@
                             </Dropdown>
                         </template>
                     </Column>
-                    <Column style="width:12%">
+                    <Column>
                         <template #body="{data}">
                             <Checkbox v-model="data.safeKnlgYn" value="Y" placeholder="N" />
                         </template>
                     </Column>
-                    <Column style="width:12%">
+                    <Column>
                         <template #body="{data}">
                             <Checkbox v-model="data.pstgYn" value="Y" placeholder="Y" />
                         </template>
