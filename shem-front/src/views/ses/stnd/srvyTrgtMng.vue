@@ -221,6 +221,7 @@ export default {
               , srvyNmList        : []   //설문_명_리스트
               , srvyTrgtList      : []   //설문_대상_리스트
               , selectedData      : null //선택된 행
+              , delList           : null //선택된 행
               , colModels         : ''
             },
         }

@@ -115,7 +115,7 @@
                             </div>
                         </div>
                         <div>
-                            <Button label="권한등록" class="authority_btn p-button-sm" v-on:click="showYn= true" :disabled="authDetlParams.srvyNo == ''"/>
+                            <Button label="권한등록" class="authority_btn p-button-sm" v-on:click="regSrchAuth" :disabled="authDetlParams.srvyNo == '' "/>
                         </div>
                     </div>
                     <!-- 행추가 행삭제 -->
@@ -147,22 +147,37 @@
         </div>  
     </div>
     <!--검색 트리-->
-    <!-- <div class="popup_wrap" v-show="showYn">
-        <div class="popup_box_s center">
-            <a class="popup_close" v-on:click="showYn= false"><i class="pi pi-times" style="font-size:24px;"></i></a>
-            <div class="tit_c">소속 선택</div>
-            <div class="tree_wrap">
-                <Tree 
-                    :value="nodes" 
-                    selectionMode="checkbox"
-                    v-model:selectionKeys="selectedKeys3"
-                    @nodeSelect="onNodeSelect"
-                    @nodeUnselect="onNodeUnselect">
-                </Tree>
+    <!-- <div class="popup_wrap" v-show="authReg.modalShow">
+        <div class="popup_box center">
+            <a class="popup_close" v-on:click="authReg.modalShow= false"><i class="pi pi-times" style="font-size:24px;"></i></a>
+            <div class="trees_wrap center">
+                <ul>
+                    <li v-for = "(item, idx) in authDetlList.rsltSrchAuthList" :key = "idx">
+                        <Checkbox :value="item"  v-model="authReg.selectedData" v-on:click="checkedData"></Checkbox>
+                        <span>{{item.srchUserNm}}</span> <span>{{item.trgtUserNm}}</span>
+                    </li>
+                </ul>
+                <div>
+                    <div class="tit_c">조회자</div>
+                    <div class="tree_wrap">
+                        <Tree :value="authDetlList.rsltSrchAuthList" selectionMode="checkbox" v-model:selectionKeys="authReg.selectedKeys3"
+                            @nodeSelect="onNodeSelect" @nodeUnselect="onNodeUnselect">
+                        </Tree>
+                    </div>
+                </div>
+                <div>
+                    <div class="tit_c">대상자</div>
+                    <div class="tree_wrap">
+                        <Tree :value="authReg.nodes" selectionMode="checkbox" v-model:selectionKeys="authReg.selectedKeys3"
+                            @nodeSelect="onNodeSelect" @nodeUnselect="onNodeUnselect">
+                        </Tree>
+                    </div>
+                </div>
             </div>
-            <a class="btn_next_sm">선택</a>
+            <a class="btn_next_sm" v-on:click="selectData">선택</a>
         </div>
     </div> -->
+    <orgPersonTree ref="orgPersonTreePopup" @selectOrg="selectedOrgList"></orgPersonTree>
 </template>
 
 <script>
@@ -173,14 +188,11 @@ import Column      from 'primevue/column'               ;
 import ColumnGroup from 'primevue/columngroup'          ;
 import Row         from 'primevue/row'                  ;
 import Button      from 'primevue/button'               ;
-import Toolbar     from 'primevue/toolbar'              ;
 import Checkbox    from 'primevue/checkbox'             ;
-import OrgTree     from '@/components/orgTree.vue'      ;
+import orgPersonTree     from '@/components/orgPersonTree.vue'      ;
 import baseMixins  from '@/views/mixins/baseMixins.vue' ;
 import {WebUtil  } from '@/utils/webUtil.js'            ;
-import { SessionUtil} from '@/utils/sessionUtil.js'     ; 
-import { remove } from '@vue/shared';
-import { FLIPPED_ALIAS_KEYS } from '@babel/types';
+import { SessionUtil} from '@/utils/sessionUtil.js'     ;
 
 export default {
     mixins : [baseMixins],
@@ -192,8 +204,8 @@ export default {
       , ColumnGroup
       , Row
       , Button
-      , Toolbar
       , Checkbox
+      , orgPersonTree
       
     },
     data: function() {
@@ -244,10 +256,32 @@ export default {
               , delList           : []   //삭제 리스트
               , insertList        : []   //추가 리스트
               , colModelsSrchDetl : ''
+            },
+            //권한등록
+            authReg : 
+            {
+                modalShow     : false
+              , nodes         : []
+              , selectedKeys3 : null
+              , selectedData  : []
             }
         }
     },
     methods: {
+        selectedOrgList: function(data) {
+            console.log(data);
+        },
+        //모달 내용 체크 시
+        checkedData: function()
+        {
+            let $this = this;
+            console.log($this.authReg.selectedData);
+        },
+        selectData: function(){
+            let $this = this;
+            $this.authReg.modalShow = false;
+            $this.addRow($this.authReg.selectedData);
+        },  
         init: function() 
         {
             let $this = this;
@@ -454,31 +488,39 @@ export default {
         saveRsltSrchAuthData: function()
         {
             let $this = this;
-            
             if(!$this.valid())
             {
                 return false;
             }            
             _.forEach($this.authDetlList.selectedData, function(selectedData)
             {    
-                //추가 리스트에 없는 값 && crud가 'C' 이면 추가 리스트에 추가
-                let valied = _.findIndex($this.authDetlList.insertList, function(insertData)
+                //insertList에 저장 된 값인지
+                let newValied = _.findIndex($this.authDetlList.insertList, function(insertData)
                 {
-                    return selectedData.srchUserId === insertData.srchUserId && selectedData.trgtUserId === insertData.trgtUserId;
+                    return selectedData.srchUserId == insertData.srchUserId && selectedData.trgtUserId == insertData.trgtUserId;
                 });
-                
-                if(selectedData.crud == 'C' && valied == -1)
+
+                //insert리스트에 추가
+                if(selectedData.crud == 'C' && newValied == -1 )
                 {
                     $this.authDetlList.insertList.push(selectedData);
                 }
             });
+
+            console.log('삭제리스트얌');
+            console.log($this.authDetlList.delList);
+            
+            console.log('추가리스트얌');
+            console.log($this.authDetlList.insertList);
+
 
             //변경 내용 없을 시 조회만 실행
             if($this.authDetlList.delList.length == 0 || $this.authDetlList.delList == null  && $this.authDetlList.insertList.length == 0 || $this.authDetlList.insertList == null )
             {
                 $this.searchRsltSrchAuthBaseList(false);
                 $this.searchRsltSrchAuthDetlList(false);
-
+                 
+                console.log('저장 안 탔지롱');
                 return false;
             }
             let params =  {
@@ -489,6 +531,7 @@ export default {
 
             $this.doPost("/ses/stnd/rsltSrchAuthMng/saveRsltSrchAuthData.ss", params).then(function(response)
             {
+                console.log('저장 타버렸지롱');
                 if ( response.data.rtnCd === '00' )
                 {
                     
@@ -508,26 +551,36 @@ export default {
             });
         },
         //행_추가
-        addRow() {
+        addRow(data) {
             let $this = this;
             // $this.authDetlParams.first = $this.authDetlList.length();
-            $this.authDetlParams.rowCount = $this.authDetlParams.rowCount+1;
+            _.forEach(data, function(data){
+                //현재 페이지에 있는 값인지
+                let oldValied = _.findIndex($this.authDetlList.rsltSrchAuthList, function(oldData)
+                {
+                    return oldData.srchUserId == data.srchUserId && oldData.trgtUserId == data.trgtUserId;
+                });
+                
+                if( oldValied == -1){
+                    $this.authDetlParams.rowCount = $this.authDetlParams.rowCount+1;
 
-            $this.authDetlList.rsltSrchAuthList.push({
-                'Seq'               : $this.authDetlList.rsltSrchAuthList.length+1
-              , 'crud'              : 'C'
-              , 'srchAuthNo'        : ''
-              , 'srchUserId'        : ''
-              , 'srchUserNm'        : ''
-              , 'srchUserOrgFullNm' : ''
-              , 'srvyDivCd'         : ''
-              , 'srvyDivCdNm'       : ''
-              , 'srvyEnfcYy'        : ''
-              , 'srvyNm'            : ''
-              , 'srvyNo'            : ''
-              , 'trgtUserId'        : ''
-              , 'trgtUserNm'        : ''
-              , 'trgtUserOrgFullNm' : ''
+                    $this.authDetlList.rsltSrchAuthList.push({
+                    'Seq'               : $this.authDetlList.rsltSrchAuthList.length+1
+                    , 'crud'              : 'C'
+                    , 'srchAuthNo'        : ''
+                    , 'srchUserId'        : 'test'
+                    , 'srchUserNm'        : data.srchUserNm
+                    , 'srchUserOrgFullNm' : data.srchUserOrgFullNm
+                    , 'srvyDivCd'         : $this.authDetlParams.srvyDivCd
+                    , 'srvyDivCdNm'       : $this.authDetlParams.srvyDivCdNm
+                    , 'srvyEnfcYy'        : $this.authDetlParams.srvyEnfcYy
+                    , 'srvyNm'            : $this.authDetlParams.srvyNm 
+                    , 'srvyNo'            : $this.authDetlParams.srvyNo    
+                    , 'trgtUserId'        : data.trgtUserId
+                    , 'trgtUserNm'        : data.trgtUserNm
+                    , 'trgtUserOrgFullNm' : data.trgtUserOrgFullNm
+                    });
+                }
             });
         },
         //행_삭제
@@ -548,6 +601,23 @@ export default {
                 //선택데이터 초기화
                 $this.authDetlList.selectedData = [];
             });
+        },
+        //권한등록
+        regSrchAuth: function()
+        {
+            let $this = this;
+            //$this.authReg.modalShow = true;
+            $this.$refs.orgPersonTreePopup.openPopup();
+        },
+        onNodeSelect: function(node) {
+            console.log('onNodeSelect');
+            console.log(node);
+            console.log(this.selectedKeys3);
+        },
+        onNodeUnselect: function(node) {
+            console.log('onNodeUnselect');
+            console.log(node);
+            console.log(this.selectedKeys3);
         }
     },
     updated: function () {
