@@ -19,6 +19,10 @@
             , SWCER.EMP_NM                                     AS  EMP_NM                   --사원_이름	
             , SWCER.EMP_NO                                     AS  EMP_NO                   --사원_번호	
             , SWCER.JOB_DIV_CD                                 AS  JOB_DIV_CD               --직무_구분_코드
+            , (SELECT CD.CD_NM	FROM SHEM_MAIN.TB_SHEM_CD_DETL CD
+			   WHERE 1=1
+			   AND CD.CD_GRP = 'JOB_DIV_CD'
+			   AND CD.CD_VAL = SWCER.JOB_DIV_CD )              AS JOB_DIV_CD_NM 
             , SWCER.LEVEL_NM                                   AS  LEVEL_NM                 --직급_명	
             , SWCER.TITLE_NM                                   AS  TITLE_NM                 --직책_명	
             , SWCER.PSTN_NM                                    AS  PSTN_NM                  --직위_명	
