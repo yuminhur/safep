@@ -12,6 +12,7 @@ import org.apache.logging.log4j.Logger;
 import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.dksys.shem.exception.BizException;
 import com.dksys.shem.web.cmon.service.JobStrsEvlAnalService;
@@ -60,6 +61,7 @@ public class SrvyPrcsServiceImpl implements SrvyPrcsService
 	 }
 	    
 	 //답 저장
+	 @Transactional
 	 public void saveEvlRslt(Map<String, Object> params) throws BizException {
 		 
 		 Map<String, Object> srvyInfo = (Map<String, Object>) params.get("srvyInfo");
