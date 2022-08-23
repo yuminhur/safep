@@ -50,7 +50,7 @@
             >   
                 <!-- 엑셀 다운로드 -->
                 <template #header>
-                    <div style="text-align: right">
+                    <div style="text-align: right" class="excel_btn">
                         <Button label="Exel download" v-on:click="downExcel"></Button>
                     </div>
                 </template>
