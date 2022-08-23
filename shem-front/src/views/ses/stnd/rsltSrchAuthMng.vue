@@ -189,7 +189,7 @@ import ColumnGroup from 'primevue/columngroup'          ;
 import Row         from 'primevue/row'                  ;
 import Button      from 'primevue/button'               ;
 import Checkbox    from 'primevue/checkbox'             ;
-import orgPersonTree     from '@/components/orgPersonTree.vue'      ;
+//import orgPersonTree     from '@/components/orgPersonTree.vue'      ;
 import baseMixins  from '@/views/mixins/baseMixins.vue' ;
 import {WebUtil  } from '@/utils/webUtil.js'            ;
 import { SessionUtil} from '@/utils/sessionUtil.js'     ;

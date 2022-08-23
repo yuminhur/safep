@@ -56,7 +56,7 @@
                         </template>
                     </Row>
                 </ColumnGroup>
-                <Column field="empNm">
+                <Column field="empNm" class="table_name">
                     <template #body="rslt">
                             <div class="table_pf">
                                 <div><img :src="require('@/static/img/custom/profile.png')" /></div>
@@ -67,8 +67,8 @@
                             </div>
                     </template>
                 </Column>
-                <Column field="blngOrg"></Column>
-                <Column field="srvyEnfcYy" style="width:500px !important;"></Column>
+                <Column field="blngOrg" class="part"></Column>
+                <Column field="srvyEnfcYy"></Column>
                 <Column field="srvyNm"></Column>
                 <Column field="avgVal" ></Column>
                 <Column field="refVal" ></Column>
