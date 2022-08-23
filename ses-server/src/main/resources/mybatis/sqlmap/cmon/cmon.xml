@@ -8,6 +8,8 @@
 	      ,A.ORG_NM
 	      ,A.UP_ORG_ID
 	FROM   SHEM_MAIN.ORG_UNIT A
+	       INNER JOIN SHEM_MAIN.ORG_UNIT B
+	       ON  B.ORG_ID = A.UP_ORG_ID
 	WHERE  1 = 1
 	AND    A.USAGE_STATE   = 'A' 
 	AND    A.COM_ORG_ID    = 'DKS'
@@ -40,5 +42,17 @@
 	WHERE  ROWNUM &lt; 100
 	ORDER BY TITLE_CODE
     </select>
+    
+    <select id="searchCmonCdList" resultType="MybatisMap">
+	SELECT   CD.* 
+	FROM     SHEM_MAIN.TB_SHEM_CD_GRP CG
+	         INNER JOIN SHEM_MAIN.TB_SHEM_CD_DETL CD
+	                ON  CD.CD_GRP  =  CG.CD_GRP 
+	                AND CD.USE_YN = 'Y'
+	WHERE    1=1
+	AND      CG.CD_GRP = #{cdGrp}
+	ORDER BY CD.SORT_ORDR
+    </select>
+    
 
 </mapper>

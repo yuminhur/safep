@@ -1,11 +1,13 @@
 package com.dksys.shem.web.cmon.controller;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -30,5 +32,19 @@ public class CmonController
 		vo.setRtnData(orgTree);
 
 		return vo;
+	}
+	
+	@RequestMapping("/cmon/code/searchCmonCdList.ss")
+	public RtnMsg searchCmonCdList(@RequestBody Map<String, String> params) throws BizException
+	{
+		List<Map<String, String>> result = cmonService.searchCmonCdList(params);
+
+		Map<String, Object> rtnMap = new HashMap<>();
+		rtnMap.put("result", result);
+		
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();		
+		rtnMsg.setRtnData(rtnMap);
+
+		return rtnMsg;
 	}
 }
