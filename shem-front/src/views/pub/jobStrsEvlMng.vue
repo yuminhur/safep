@@ -2,7 +2,7 @@
     <div class="w1800 cont center">
         <div class="tit_a">직무스트레스 참조치 관리</div>
         <br><br>
-        <div class="border_box_n">
+        <div class="border_box_n" style="margin-bottom:20px">
             <ul class="search_list">
                 <li>
                     <span class="dot_text">시행연도</span><br>
