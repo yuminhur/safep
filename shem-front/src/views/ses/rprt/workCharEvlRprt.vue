@@ -160,13 +160,14 @@ export default {
                 {field: "srvyEnfcYy"         , header: "시행 연도"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "srvyNm"             , header: "설문 명"        , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "srvyRd"             , header: "설문 회차"      , hidden : false ,  sortable: true , bodyStyle: {}                           },
-                {field: "upprOrgId1"         , header: "실(공장)"       , hidden : false ,  sortable: true , bodyStyle: {}                           },
+                {field: "upprOrgId3"         , header: "실(공장)"       , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "upprOrgId2"         , header: "담당"           , hidden : false ,  sortable: true , bodyStyle: {}                           },
-                {field: "upprOrgId3"         , header: "팀"             , hidden : false ,  sortable: true , bodyStyle: {}                           },
+                {field: "upprOrgId1"         , header: "팀"             , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "orgId"              , header: "소속(파트)"     , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "empNm"              , header: "성명"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "empNo"              , header: "사번"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "jobDivCdNm"         , header: "직무 구분"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+             // {field: "jobDivCdNm"         , header: "직무 구분"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "jobDivCd"           , header: "직무 구분"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "cnsvPer"            , header: "근속 기간"	    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "obsrVal"            , header: "준수"	        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "habiVal"            , header: "습관"	        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
@@ -213,14 +214,16 @@ export default {
             { 
                 if ( response.data.rtnCd === '00' )
                 {
-                     $this.rprtData.rprtList=response.data.rtnData.workCharRprtList;
+                    $this.rprtData.rprtList = response.data.rtnData.workCharRprtList;
                     $this.params.totalCount = response.data.totalCount;
+            console.log($this.rprtData.rprtList );
                 }
                 else
                 { 
                    $this.alert(response.data.rtnMsg);
                 }
             });
+            console.log('머얌');
         },
         //분석표 팝업
         openAnal: function(data)
