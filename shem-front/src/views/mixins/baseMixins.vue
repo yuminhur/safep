@@ -36,39 +36,38 @@ const baseMixins = {
                 }    
             }else return arrayObject;
         },
-        getCmonCdList: function(cdGrp, arrayObject, callback) {
-	
-            let $this = this;
-
-            const params = {
+        /* 공통 코드 리스트 구하기
+        *  cdGrp       : 코드 그룹
+        *  arrayObject : 코드 리스트 넣을 리스트
+        */ 
+        getCmonCdList: function(cdGrp, arrayObject, callback)
+        {
+            let params = {
                 'cdGrp' : cdGrp
             }
-	
-	        $this.doPost({
-                url: "/cmon/code/searchCmonCdList",
-                param: params,
-                success: function(response) {
-			        var dataList = response.rtnData.result;
+            this.doPost("/cmon/code/searchCmonCdList.ss", params).then(function(response)
+            {
+                if ( response.data.rtnCd === '00' )
+                {   
+                    var dataList = response.data.rtnData.result;
+                    if (Array.isArray(arrayObject)) 
+                    {
+                        const dataCnt = dataList.length;
+                        let m = 0;
 
-			        if (Array.isArray(arrayObject)) {
-				        const dataCnt = dataList.length;
-				        let m = 0;
-
-				        for (m = 0; m < dataCnt; m++) {
-					        arrayObject.push({
-						        cdVal   : dataList[m].cdVal, 
-						        cdNm    : dataList[m].cdNm,
-						        sortOrd : dataList[m].sortOrd
-					        });
-				        }
-			        }
-
-			        if (typeof callback === "function") {
-				        callback(dataList);
-			        }
-		        },
-                error: function (response) {
-                    this.alert(response);
+                        for (m = 0; m < dataCnt; m++) {
+                            arrayObject.push({
+                                cdVal   : dataList[m].cdVal, 
+                                cdNm    : dataList[m].cdNm,
+                                sortOrd : dataList[m].sortOrd
+                            });
+                        }
+                    }
+                    if (typeof callback === "function") {
+                        callback(dataList);
+                    }
+                }else{
+                    return arrayObject;
                 }
             });
         },
