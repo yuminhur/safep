@@ -176,10 +176,7 @@
 							FROM		(
 										SELECT 		UI.DISPLAY_NAME,												
 													UI.SABUN,
-													CASE
-														WHEN UI.JOB_DIV_CD = 'DKSC' THEN '기능직'
-														WHEN UI.JOB_DIV_CD = 'DKSM' THEN '관리직'
-													END AS JOB_DIV_CD,
+													UI.JOB_DIV_CD,
 													UI.LEVEL_CODE,
 													UI.JT_NAME,
 													UI.JP_NAME,
@@ -479,10 +476,7 @@
 	                        FROM        (
 	                                    SELECT      UI.DISPLAY_NAME,                                                
 	                                                UI.SABUN,
-	                                                CASE
-	                                                    WHEN UI.JOB_DIV_CD = 'DKSC' THEN '기능직'
-	                                                    WHEN UI.JOB_DIV_CD = 'DKSM' THEN '관리직'
-	                                                END AS JOB_DIV_CD,
+	                                                UI.JOB_DIV_CD,
 	                                                UI.LEVEL_CODE,
 	                                                UI.JT_NAME,
 	                                                UI.JP_NAME,
