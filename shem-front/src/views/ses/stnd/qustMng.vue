@@ -164,10 +164,7 @@ export default {
             },
             codes: {
                 srvyEnfcYyList: [],
-                srvyDivCdList : [
-                    {cdVal:'WORK_CHAR', cdNm:'근로자 특성'  },
-                    {cdVal:'JOB_STRS' , cdNm:'직무 스트레스'}
-                ],
+                srvyDivCdList : [],
                 srvyNmList    : [],
                 examList      : [],
                 ynList        : [
@@ -195,10 +192,8 @@ export default {
 
             // 시행년도 
             $this.getCurYrList(5, $this.codes.srvyEnfcYyList);   
-
             // 설문구분
-            // 정혜수 대리님이 만들어 놓으면 잽싸게 가져다 쓸것.
-
+            $this.getCmonCdList("JOB_DIV_CD", $this.codes.srvyDivCdList);
         },
 
         //시행_연도-선택
