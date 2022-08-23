@@ -61,7 +61,7 @@
                         <Column header="수준" field="safeKnlgGrad"/>
                     </Row>
                 </ColumnGroup>
-                <Column field="empNm">
+                <Column field="empNm" class="table_name">
                     <template #body="rlst">
                             <div class="table_pf">
                                 <div><img :src="require('@/static/img/custom/profile.png')" /></div>
@@ -72,7 +72,7 @@
                             </div>
                     </template>
                 </Column>
-                <Column field="blngOrg"></Column>
+                <Column class="part" field="blngOrg"></Column>
                 <Column field="srvyEnfcYy"></Column>
                 <Column field="srvyNm"></Column>
                 <Column field="safeBhvrAvgVal" ></Column>
