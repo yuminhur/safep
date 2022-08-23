@@ -78,106 +78,17 @@
             @page="onPageAuthBase($event)"
             :rowHover="true" 
             :resizableColumns="true" 
-            >   
-                <!-- 리스트 -->
-                <Column v-for="col of authBaseList.colModelsSrchBase" :key="col.field" :field="col.field" :header="col.header" :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
-            </DataTable>
-            <br><br><br>
-            <DataTable 
-                ref="dt"
-                dataKey="id"
-                :paginator="true"
-                v-model:rows="authDetlParams.rowCount"
-                :rowsPerPageOptions="[5,10,15]" 
-                responsiveLayout="scroll"
-                v-model:first="authDetlParams.first"
-                paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown" 
-                
-                :value="authDetlList.rsltSrchAuthList"
-                :lazy="true" 
-                :totalRecords="authDetlParams.totalCount"
-                @page="onPageAuthDetl($event)"
-                v-model:selection="authDetlList.selectedData" 
-                :rowHover="true" 
-                :resizableColumns="true" 
-            >   
-                <template #header>
-                    <div class="table_header_wrap_l">
-                        <div style="text-align:left">
-                            <div>
-                                <Dropdown v-model="authDetlParams.srvyEnfcYy" :options="authBaseList.srvyEnfcYyList" optionLabel="cdNm" optionValue="cdVal" placeholder="시행연도" v-on:change="selectDetlSrvyEnfcYy"/>
-                            </div>
-                            <div>
-                                <Dropdown v-model="authDetlParams.srvyDivCd" :options="authBaseList.srvyDivCdList" optionLabel="cdNm" optionValue="cdVal" placeholder="설문구분" v-on:change="selectSrvyDivCd"/>
-                            </div>
-                            <div>
-                                <Dropdown v-model="authDetlParams.srvyNo" :options="authDetlList.srvyNmList" optionLabel="srvyNm" optionValue="srvyNo" placeholder="설문명" :disabled="authDetlParams.srvyDivCd == '' || authDetlList.srvyNmList == '' " v-on:change="selectSrvyNm"/>
-                            </div>
-                        </div>
-                        <div>
-                            <Button label="권한등록" class="authority_btn p-button-sm" v-on:click="regSrchAuth" :disabled="authDetlParams.srvyNo == '' "/>
-                        </div>
-                    </div>
-                    <!-- 행추가 행삭제 -->
-                    <div style="text-align:right">
-                        <!-- <a class="table_icons"  v-on:click="addRow"><i class="pi pi-plus" ></i></a> -->
-                        <a href="#none" class="table_icons"  v-on:click="delRow"><i class="pi pi-minus" ></i></a>
+            >   <template #header>
+                    <div style="text-align:left">
+                        <Button label="권한등록" class="registration_btn p-button-sm" v-on:click="regSrchAuth" />
                     </div>
                 </template>
-                <!-- 헤더 -->
-                <ColumnGroup type="header">
-                    <Row>
-                        <Column style="width:5%">
-                            <template #header>
-                                <Checkbox name="" :value="authDetlList.colModelsSrchDetl"  v-model="authDetlList.selectedData"/>
-                            </template>
-                        </Column>                                           
-                        <Column v-for="col of authDetlList.colModelsSrchDetl" :key="col.field" :header="col.header" :hidden="col.hidden"  :field="col.field" :selectionMode="col.selectionMode" :headerStyle="col.headerStyle" ></Column>
-                    </Row>
-                </ColumnGroup> 
-                <!-- 리스트 -->    
-                <Column field="result" header="선택">
-                    <template #body="{data}">
-                        <Checkbox :value="data"  v-model="authDetlList.selectedData"></Checkbox>
-                    </template>
-                </Column>  
-                <Column v-for="col of authDetlList.colModelsSrchDetl" :key="col.field" :field="col.field"  :header="col.header"  :hidden="col.hidden" :bodyStyle="col.bodyStyle" :selectionMode="col.selectionMode" :headerStyle="col.headerStyle" ></Column>
+                <!-- 리스트 -->
+                <Column v-for="col of authBaseList.colModelsSrchBase" :key="col.field" :field="col.field" :header="col.header" :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
             </DataTable>
             <a class="btn_next_m" v-on:click="saveRsltSrchAuthData()">저장</a>
         </div>  
     </div>
-    <!--검색 트리-->
-    <!-- <div class="popup_wrap" v-show="authReg.modalShow">
-        <div class="popup_box center">
-            <a class="popup_close" v-on:click="authReg.modalShow= false"><i class="pi pi-times" style="font-size:24px;"></i></a>
-            <div class="trees_wrap center">
-                <ul>
-                    <li v-for = "(item, idx) in authDetlList.rsltSrchAuthList" :key = "idx">
-                        <Checkbox :value="item"  v-model="authReg.selectedData" v-on:click="checkedData"></Checkbox>
-                        <span>{{item.srchUserNm}}</span> <span>{{item.trgtUserNm}}</span>
-                    </li>
-                </ul>
-                <div>
-                    <div class="tit_c">조회자</div>
-                    <div class="tree_wrap">
-                        <Tree :value="authDetlList.rsltSrchAuthList" selectionMode="checkbox" v-model:selectionKeys="authReg.selectedKeys3"
-                            @nodeSelect="onNodeSelect" @nodeUnselect="onNodeUnselect">
-                        </Tree>
-                    </div>
-                </div>
-                <div>
-                    <div class="tit_c">대상자</div>
-                    <div class="tree_wrap">
-                        <Tree :value="authReg.nodes" selectionMode="checkbox" v-model:selectionKeys="authReg.selectedKeys3"
-                            @nodeSelect="onNodeSelect" @nodeUnselect="onNodeUnselect">
-                        </Tree>
-                    </div>
-                </div>
-            </div>
-            <a class="btn_next_sm" v-on:click="selectData">선택</a>
-        </div>
-    </div> -->
-    <orgPersonTree ref="orgPersonTreePopup" @selectOrg="selectedOrgList"></orgPersonTree>
 </template>
 
 <script>
@@ -189,7 +100,6 @@ import ColumnGroup from 'primevue/columngroup'          ;
 import Row         from 'primevue/row'                  ;
 import Button      from 'primevue/button'               ;
 import Checkbox    from 'primevue/checkbox'             ;
-import orgPersonTree     from '@/components/orgPersonTree.vue'      ;
 import baseMixins  from '@/views/mixins/baseMixins.vue' ;
 import {WebUtil  } from '@/utils/webUtil.js'            ;
 import { SessionUtil} from '@/utils/sessionUtil.js'     ;
@@ -205,7 +115,6 @@ export default {
       , Row
       , Button
       , Checkbox
-      , orgPersonTree
       
     },
     data: function() {
