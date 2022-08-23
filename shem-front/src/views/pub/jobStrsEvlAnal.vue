@@ -8,6 +8,35 @@
             <div class="chart_wrap stress_chart center">
                 <table class="table_b">
                     <colgroup>
+                        <col width="6%">
+                        <col width="11%">
+                        <col width="6%">
+                        <col width="31%">
+                        <col width="6%">
+                        <col width="8%">
+                        <col width="6%">
+                        <col width="8%">
+                        <col width="10%">
+                        <col width="8%">
+                    </colgroup>
+                    <tbody>
+                        <tr>
+                            <th>성명</th>
+                            <td>김민석</td>
+                            <th>소속</th>
+                            <td>동반협력실 안전환경기획팀</td>
+                            <th>직책</th>
+                            <td>과장</td>
+                            <th>나이</th>
+                            <td>00</td>
+                            <th>근속연수</th>
+                            <td>00년</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <table class="table_b">
+                    <colgroup>
                         <col width="12%">
                         <col width="68%">
                         <col width="10%">

@@ -9,15 +9,15 @@ module.exports = {
 		// overlay: false,
 		proxy: {
 			'.sm$': {
-				target: 'http://127.0.0.1:8300',
+				target: 'http://10.90.9.42:8300',
 				ws: true,
 			},
 			'.ss$': {
-				target: 'http://127.0.0.1:8320',
+				target: 'http://10.90.9.42:8320',
 				ws: true,
 			},
 			'.sp$': {
-				target: 'http://127.0.0.1:8310',
+				target: 'http://10.90.9.42:8310',
 				ws: true,
 			}
 
