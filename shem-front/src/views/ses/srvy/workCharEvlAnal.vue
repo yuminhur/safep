@@ -424,7 +424,7 @@
                 <div class="chart_wrap work_chart center">
                     <!--관리자 결과표 화면-->
                     <!--인적사항-->
-                    <div style="page-break-after: always">
+                    <div :style="[roleCd=='SYS' || roleCd=='OPER' ? 'page-break-after: always' : null]">
                     <table class="table_b">
                         <colgroup>
                             <col width="6%">
@@ -454,6 +454,7 @@
                         </tbody>
                     </table>
                      <!--산출표-->
+                    <template v-if="roleCd=='SYS' || roleCd=='OPER'">
                     <table v-if="roleCd=='SYS' || roleCd=='OPER'" class="table_b work_total">
                         <thead>
                             <tr>
@@ -554,7 +555,7 @@
                         </tbody>
                     </table>
                     <!--안전소양-->
-                    <table class="table_b">
+                    <table v-if="roleCd=='SYS' || roleCd=='OPER'" class="table_b">
                         <tbody>
                             <tr class="table_tit">
                                 <th rowspan="2">안전소양</th>
@@ -579,7 +580,7 @@
                             </tr>
                         </tbody>
                     </table>
-                    <table class="table_b">
+                    <table v-if="roleCd=='SYS' || roleCd=='OPER'" class="table_b">
                         <thead>
                             <tr>
                                 <th>최근 3년간 사고 경험의 정도</th>
@@ -609,6 +610,8 @@
                             </tr>
                         </tbody>
                     </table>
+                    
+                    </template>
                     </div>
                     <!--일반 사용자 결과표 화면-->
                     <!--안전행동/불안전행동-->

@@ -146,6 +146,7 @@ export default {
                 trgtEmpNm:  '',
                 srvyEnfcYy: '',
                 srvyNm:     '',
+                srchAuthYn: 'N',
                 first:      0,
                 paging:     'Y',
                 totalCount: 0,
@@ -163,7 +164,8 @@ export default {
             selectedSrvyEnfcYy: [{key: '', val:''}],
             rsltDataList:   [],
             srvyNmList:     [],
-            srvyEnfcYyList: []
+            srvyEnfcYyList: [],
+            cmonSrchAuth:   []
         }
     },
     methods: {
@@ -185,13 +187,24 @@ export default {
             }
 
             $this.searchCdList();
-
-            $this.searchWorkCharEvlRslt(true);
+            $this.searchCmonCdList();
         },
         enterKey: function()
         {
             let $this = this;
             $this.searchWorkCharEvlRslt(true);
+        },
+        searchCmonCdList: function() {
+            let $this = this;
+
+            this.getCmonCdList("SRVY_SRCH_AUTH", $this.cmonSrchAuth, function(data) {         
+                $.each(data, function(index, item) {
+                    if($this.params.userId == item.cdVal) {
+                        $this.params.srchAuthYn = 'Y';
+                    }
+                })
+                $this.searchWorkCharEvlRslt(true);
+            });
         },
         searchCdList: function() {
             let $this = this;
@@ -227,7 +240,7 @@ export default {
                 $this.params.currentIndex = 0;
                 $this.params.first        = 0;
             }
-            
+
             const params = $this.params;
 
             params.trgtOrgNm    = $this.selectedOrgId;

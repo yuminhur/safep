@@ -156,6 +156,7 @@
                     trgtEmpNm:  '',
                     srvyEnfcYy: '',
                     srvyNm:     '',
+                    srchAuthYn: 'N',
                     first:      0,
                     paging:     'Y',
                     totalCount: 0,
@@ -174,6 +175,7 @@
                 rsltDataList:   [],
                 srvyNmList:     [],
                 srvyEnfcYyList: [],
+                cmonSrchAuth:   [],
                 testData: {}
             }
         },
@@ -195,8 +197,7 @@
                     $this.params.cheifYn    = userInfo.cheifYn;
                 }
                 $this.searchCdList();
-
-                $this.searchJobStrsEvlRslt(true);
+                $this.searchCmonCdList();
             },
             // // jcw Test Logic
             // srchTest() {
@@ -247,6 +248,18 @@
             {
                 let $this = this;
                 $this.searchJobStrsEvlRslt(true);
+            },
+            searchCmonCdList: function() {
+                let $this = this;
+
+                this.getCmonCdList("SRVY_SRCH_AUTH", $this.cmonSrchAuth, function(data) {         
+                    $.each(data, function(index, item) {
+                        if($this.params.userId == item.cdVal) {
+                            $this.params.srchAuthYn = 'Y';
+                        }
+                    })
+                    $this.searchJobStrsEvlRslt(true);
+                });
             },
             searchCdList: function() {
                 let $this = this;
