@@ -49,7 +49,11 @@
             <AppenderRef ref="batch" level="debug" />
         </logger>
 
-		<Root level="debug"></Root>
+		<Root level="debug">
+			<AppenderRef ref="console" />
+            <AppenderRef ref="file" />
+            <AppenderRef ref="batch" />
+		</Root>
 
     </Loggers>
     
