@@ -144,25 +144,34 @@
             <a class="btn_next_m">저장</a>
         </div>
     </div>
-    <div class="popup_wrap">
+    <div class="popup_wrap" v-show="showYn">
         <div class="popup_box_lg center">
             <a class="popup_close" v-on:click="showYn= false"><i class="pi pi-times" style="font-size:24px;"></i></a>
-            <ul class="search_list authority_search">
-                <li>
-                    <span class="dot_text">시행연도</span><br>
-                    <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="시행년도" />
-                </li>
-                <li>
-                    <span class="dot_text">평가명</span><br>
-                    <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="직무스트레스 평가" />
-                </li>
-                <li>
-                    <span class="dot_text">평가명</span><br>
-                    <Dropdown v-model="selectedCity" :options="cities" optionLabel="name"
-                        placeholder="2022 직무스트레스 평가" />
-                </li>
-            </ul>
-            <br><br>
+            <div class="authority_search">
+                <ul class="search_list">
+                    <li>
+                        <span class="dot_text">시행연도</span><br>
+                        <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="시행년도" />
+                    </li>
+                    <li>
+                        <span class="dot_text">평가명</span><br>
+                        <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="직무스트레스 평가" />
+                    </li>
+                    <li>
+                        <span class="dot_text">평가명</span><br>
+                        <Dropdown v-model="selectedCity" :options="cities" optionLabel="name"
+                            placeholder="2022 직무스트레스 평가" />
+                    </li>
+                    <li>
+                        <Button label="검색" class="authority_btn p-button-sm" />
+                    </li>
+                </ul>
+            </div>
+            <br>
+            <div class="authority_popup_tit">
+                <div class="dot_text left">조회자</div>
+                <div class="dot_text left">대상자</div>
+            </div>
             <div class="authority_popup">
                 <div class=" border_box left">
                     <ul class="search_list">
@@ -347,6 +356,7 @@
                             </template>
                         </Column>
                     </DataTable>
+                    
                 </div>
             </div>
             <a class="btn_next_m">저장</a>
