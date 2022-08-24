@@ -56,33 +56,46 @@ public class RsltSrchAuthMngServiceImpl implements RsltSrchAuthMngService
    public void saveRsltSrchAuthData(Map<String, Object> params) throws BizException
    {
 	  int saveCnt = 0;
-	  
-	  List<Map<String, Object>> rsltSrchAuthData = (List<Map<String, Object>>) params.get("selectedData");
-	  
-	  Object userId = params.get("userId");
-	  
-	  if(params.get("crud").equals("D"))
-	  {
-		  for (Map<String, Object> info : rsltSrchAuthData) 
-		  {
-			 info.put("userId", userId);
-		     saveCnt += dao.update("stnd.rsltSrchAuthMng.deleteRsltSrchAuthData", info);
-		  }
-	  }else if(params.get("crud").equals("C"))
-	  {
-		  for (Map<String, Object> info : rsltSrchAuthData) 
-		  {
-			 info.put("userId", userId);
-		     //saveCnt += dao.delete("stnd.rsltSrchAuthMng.", info);
-		  }
+	  if(params.get("crud").equals("D")) {
+		  saveCnt += this.deleteRsltSrchAuthData(params);
 	  }else {
-		  throw new BizException("ECOM999", new String[]{"저장 대상이 아닙니다"});
-	  }  
-
+		  saveCnt += this.insertRsltSrchAuthData(params);
+	  }
 	  if ( saveCnt == 0 )
 	  {
-	     throw new BizException("ECOM999", new String[]{"저장 실패하였습니다"});
+	     throw new BizException("ECOM999", new String[]{"권한 저장에 실패하였습니다"});
       }
    }
+   
+   //결과조회권한 delete
+   private int deleteRsltSrchAuthData(Map<String, Object> params) throws BizException
+   {
+      int saveCnt = 0;
+		
+	  List<Map<String, Object>> delList = (List<Map<String, Object>>) params.get("delList");
+	  Object userId = params.get("userId");
+	  	 for (Map<String, Object> info : delList) 
+		 {
+	        info.put("userId", userId);
+		    saveCnt += dao.update("stnd.rsltSrchAuthMng.deleteRsltSrchAuthData", info);
+		 }	    
+	  return saveCnt;
+   } 	
+	 
+   //결과조회권한 insert
+   private int insertRsltSrchAuthData(Map<String, Object> params) throws BizException
+   {
+      int saveCnt = 0;
 
+  	  List<Map<String, Object>> insertList = (List<Map<String, Object>>) params.get("insertList");
+	  Object userId = params.get("userId");
+
+	  	 for (Map<String, Object> info : insertList) 
+		 {
+	        info.put("userId", userId);
+		    saveCnt += dao.update("stnd.rsltSrchAuthMng.insertRsltSrchAuthData", info);
+		 }	  
+	  	 
+	  return saveCnt;
+   }	
 }

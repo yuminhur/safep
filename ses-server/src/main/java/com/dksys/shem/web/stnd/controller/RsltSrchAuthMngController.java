@@ -73,7 +73,7 @@ public class RsltSrchAuthMngController {
 		
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
         Map<String, Object> rtnMap = new HashMap<>();
-		
+        
         List<Map<String, Object>> rsltSrchAuthList = rsltSrchAuthMngService.searchRsltSrchAuthDetlList(params);
         
         if(rsltSrchAuthList.size()==0) 
