@@ -147,7 +147,7 @@
 	                                    AND         X.SRVY_NO       = ST.SRVY_NO
 	                                    AND         X.TRGT_USER_ID  = ST.TRGT_USER_ID
 	                                    )
-                <if test=' roleCd != "SYS" and roleCd != "OPER" '>
+	            <if test=' roleCd != "SYS" and roleCd != "OPER" and srchAuthYn != "Y" '>
 	            AND         ST.TRGT_USER_ID IN 
 	                                    (
 	                                    SELECT      #{userId} AS TRGT_USER_ID /* 로그인한 본인 */
@@ -215,7 +215,7 @@
 				AND			TI.TRGT_USER_ID = #{trgtUserId}
 				</if>
 				<if test ="trgtOrgNm != null and trgtOrgNm != ''">
-				AND			UI.ORG_NM LIKE '%'||#{trgtOrgNm}||'%'
+				AND			UI.BLNG_ORG LIKE '%'||#{trgtOrgNm}||'%'
 				</if>
 				<if test ="trgtEmpNm != null and trgtEmpNm != ''">
 				AND			UI.EMP_NM LIKE '%'||#{trgtEmpNm}||'%'
