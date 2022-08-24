@@ -153,7 +153,7 @@
             :pdf-quality="options.pdfQuality"
             :manual-pagination="options.manualPagination"
             margin=0
-            filename="직무스트레스분석표"
+            :filename="options.filename"
             pdf-format="a4"
             pdf-orientation="portrait"
             pdf-content-width="800px"
@@ -161,7 +161,6 @@
             @progress="onProgress($event)"
             @hasStartedGeneration="hasStartedGeneration()"
             @hasGenerated="hasGenerated($event)"
-            @beforeDownload="beforeDownload($event)"
             @hasDownloaded="hasDownloaded($event)"
             ref="html2Pdf"
         >
@@ -387,7 +386,7 @@ export default {
                 previewModal: false,
                 paginateElementsByHeight: 1200,
                 filename: '직무스트레스분석표1.pdf',
-                pdfQuality: 2,
+                pdfQuality: 3,
                 manualPagination: false,
                 pdfFormat: "a4",
                 pdfOrientation: "portrait",
@@ -428,6 +427,7 @@ export default {
                     if(!!response.data["rtnData"]["anal"]) {                       
                         $this.anal  = response.data["rtnData"]["anal"];
                     }
+                    $this.options.filename = $this.anal.srvyNm + "_" + $this.anal.empNm + "_" + $this.anal.srvyRd;
 
                 } else {
                     $this.alert("분석표 조회 실패 :: ", response.data["rtnCd"]);

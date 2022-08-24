@@ -407,7 +407,7 @@
             :pdf-quality="options.pdfQuality"
             :manual-pagination="options.manualPagination"
             margin=0
-            filename="안전특성분석표"
+            :filename="options.filename"
             pdf-format="a4"
             pdf-orientation="portrait"
             pdf-content-width="800px"
@@ -415,7 +415,6 @@
             @progress="onProgress($event)"
             @hasStartedGeneration="hasStartedGeneration()"
             @hasGenerated="hasGenerated($event)"
-            @beforeDownload="beforeDownload($event)"
             @hasDownloaded="hasDownloaded($event)"
             ref="html2Pdf"
         >
@@ -1020,6 +1019,8 @@ export default {
                         $this.brkIdx        = response.data["rtnData"]["brkIdx"];
                         $this.knlgIdx       = response.data["rtnData"]["knlgIdx"];
                     }
+                    $this.options.filename = $this.trgtUserInfo.srvyNm + "_" + $this.trgtUserInfo.empNm + "_" + $this.trgtUserInfo.srvyRd;
+
                     $this.setChartData();
                     $this.setAfterData();
                     $this.setDscrStr();
@@ -1096,6 +1097,7 @@ export default {
                 srvyNo:     0,
                 srvyRd:     0,
                 trgtUserId: '',
+                srvyNm:     '',
                 empNm:      '',
                 blngOrg:    '',
                 titleNm:    '',
