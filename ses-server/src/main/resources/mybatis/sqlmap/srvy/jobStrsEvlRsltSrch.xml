@@ -176,7 +176,6 @@
 	                        SHEM_HEALTH.TB_SES_SRVY_BASE SB
 	                        ON  ST.SRVY_NO 		= SB.SRVY_NO
 	                        AND	SB.SRVY_DIV_CD	= 'JOB_STRS'
-	                        AND	SB.S
 	            WHERE       1=1
 	            AND         ST.DEL_YN   = 'N'
 	            AND         TO_CHAR(SYSDATE, 'YYYYMMDD') BETWEEN SB.RSLT_SRCH_PER_FR AND SB.RSLT_SRCH_PER_TO
