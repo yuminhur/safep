@@ -167,7 +167,8 @@
 	                        ON  SB.SRVY_NO = WCER.SRVY_NO
 	                        AND SB.SRVY_DIV_CD = 'WORK_CHAR'
 	            WHERE       1=1
-	            AND         SB.DEL_YN   = 'N'            
+	            AND         SB.DEL_YN   = 'N'
+	            AND         TO_CHAR(SYSDATE, 'YYYYMMDD') BETWEEN SB.RSLT_SRCH_PER_FR AND SB.RSLT_SRCH_PER_TO
 	            <if test=' trgtUserId != null and trgtUserId != "" '>
 	            AND         JSER.TRGT_USER_ID = #{trgtUserId} 
 	            </if>
