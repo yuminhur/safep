@@ -114,7 +114,93 @@
             <a class="btn_next_m">저장</a>
         </div>
     </div>
-    <!--검색 트리-->
+    <!--팝업-->
+    <div class="popup_wrap" v-show="showYn">
+        <div class="popup_box_lg center">
+            <a class="popup_close" v-on:click="showYn= false"><i class="pi pi-times" style="font-size:24px;"></i></a>
+            <div class="authority_search">
+                <ul class="search_list">
+                    <li>
+                        <span class="dot_text">시행연도</span><br>
+                        <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="시행년도" />
+                    </li>
+                    <li>
+                        <span class="dot_text">평가명</span><br>
+                        <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="직무스트레스 평가" />
+                    </li>
+                    <li>
+                        <span class="dot_text">평가명</span><br>
+                        <Dropdown v-model="selectedCity" :options="cities" optionLabel="name"
+                            placeholder="2022 직무스트레스 평가" />
+                    </li>
+                    <li>
+                        <Button label="검색" class="authority_btn p-button-sm" />
+                    </li>
+                </ul>
+            </div>
+            <br>
+            <div class="authority_popup">
+                <div class="tree_wrap left">
+                    <div class="tree_h">
+                        <Tree :value="nodes" selectionMode="checkbox" v-model:selectionKeys="selectedKeys3"
+                        @nodeSelect="onNodeSelect" @nodeUnselect="onNodeUnselect">
+                        </Tree>
+                    </div>
+                    <a class="btn_next_sm">선택</a>
+                </div>
+                <div class="border_box right" style="width:65%;">
+                    <ul class="search_list">
+                        <li>
+                            <span class="dot_text">소속</span><br>
+                            <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="부서명" />
+                        </li>
+                        <li>
+                            <span class="dot_text">성명</span><br>
+                            <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="성명" />
+                        </li>
+                        <li>
+                            <span class="dot_text">ID</span><br>
+                            <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="ID" />
+                        </li>
+                        <li>
+                            <Button label="검색" class="authority_btn p-button-sm" />
+                        </li>
+                    </ul>
+                    <br><br>
+                    <div class="suvy_target">
+                        <DataTable :value="customers" :paginator="true" :rows="10"
+                        paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown"
+                        :rows-per-page-options="[10,20,50]" responsiveLayout="scroll"
+                        currentPageReportTemplate="Showing {first} to {last} of {totalRecords}">
+                            <ColumnGroup type="header">
+                                <Row>
+                                    <Column style="width:6%">
+                                        <template #header>
+                                            <Checkbox name="" value="" v-model="cities" />
+                                        </template>
+                                    </Column>
+                                    <Column header="소속" />
+                                    <Column header="성명" />
+                                    <Column header="ID" />
+                                </Row>
+                            </ColumnGroup>
+                            <Column>
+                                <template #body>
+                                    <Checkbox name="" value="" v-model="cities" />
+                                </template>
+                            </Column>
+                            <Column field="part" style="text-align:left;"></Column>
+                            <Column style="width:16%" field="name"></Column>
+                            <Column style="width:12%" field="id"></Column>
+                        </DataTable>
+                    </div>
+                    <a class="btn_next_m">삭제</a>
+                </div>
+            </div>
+            <a class="btn_next_m">저장</a>
+        </div>
+    </div>
+    <!--검색 트리
     <div class="popup_wrap" v-show="showYn">
         <div class="popup_box_s center">
             <a class="popup_close" v-on:click="showYn = false"><i class="pi pi-times" style="font-size:24px;"></i></a>
@@ -127,6 +213,7 @@
             <a class="btn_next_sm">선택</a>
         </div>
     </div>
+    -->
 </template>
 
 <script>

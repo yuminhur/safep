@@ -265,3 +265,10 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .authority_popup_tit {overflow: hidden;margin-bottom:10px;}
 .authority_popup_tit > div {text-align:left;font-weight:bold;}
 .authority_popup_tit > div:first-child {margin-right:602px;}
+
+/*설문대상관리*/
+.authority_popup .tree_wrap {margin-top:0;width:33%;height:645px;position:relative;}
+.authority_popup .tree_wrap a {position:absolute;bottom:30px;left:165px;}
+.tree_h {height:550px;overflow:scroll;}
+.authority_popup > div:last-child {position:relative;}
+.suvy_target {height:422px;overflow: scroll;}
