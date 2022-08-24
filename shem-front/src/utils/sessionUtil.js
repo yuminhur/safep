@@ -159,5 +159,13 @@ export const SessionUtil = {
 
     clearSrvyTrgtList: function() {
         this.removeLocalStorageData('SRVY_TRGT_LIST');
+    },
+    changeSrvyPrcsStat: function(srvyDivCd) {
+        let list = this.getSrvyTrgtList();
+        let srvyItem = _.find(list = (item) => item.srvyDivCd === srvyDivCd);
+        srvyItem.srvyPrcsStatCd = 'CPL';
+
+        this.setSrvyTrgtList(list);
+        console.log(this.getSrvyTrgtList());
     }
 }
