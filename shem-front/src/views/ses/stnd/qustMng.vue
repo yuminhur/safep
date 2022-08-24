@@ -75,7 +75,7 @@
                         <Row>
                             <Column style="width:7%">
                                 <template #header>
-                                    <Checkbox name="" value="" />
+                                    <Checkbox v-model="qustType.chk" value="Y" :binary="true" true-value="Y" false-value="N" @change="onChangeQustTypeList(idx)"/>
                                 </template>
                             </Column>
                             <Column header="질문내용" />
@@ -104,21 +104,21 @@
                                 :options="codes.examList"
                                 optionLabel="examTypeNm"
                                 optionValue="examTypeNo"
-                                placeholder="사지선다">
+                                placeholder="선택">
                             </Dropdown>
                         </template>
                     </Column>
                     <Column>
                         <template #body="{data}">
-                            <Checkbox v-model="data.safeKnlgYn" value="Y" placeholder="N" />
+                            <Checkbox v-model="data.safeKnlgYn" value="Y" :binary="true" true-value="Y" false-value="N"/>
                         </template>
                     </Column>
                     <Column>
                         <template #body="{data}">
-                            <Checkbox v-model="data.pstgYn" value="Y" placeholder="Y" />
+                            <Checkbox v-model="data.pstgYn" value="Y" :binary="true" true-value="Y" false-value="N"/>
                         </template>
                     </Column>
-                    <Column field="qustOrdr" header="보기순서">
+                    <Column>
                         <template #body="{data}">
                             <InputNumber v-model="data.qustOrdr" />
                         </template>
@@ -131,7 +131,7 @@
                     </template>
                 </DataTable>
             </Panel>
-        <a class="btn_next_m" @click="saveData">저장</a>
+        <a v-if="qustTypeList.length>0" class="btn_next_m" @click="saveData">저장</a>
         </div>
     </div>
 </template>
@@ -342,6 +342,16 @@ export default {
                 qust[colNm] = $this.qustTypeList[idx][colNm];
             });
         },
+        onChangeQustTypeList(idx) {
+            let $this = this;
+            _.forEach($this.qustTypeList[idx].qustList, function(qust) {
+                if ( $this.qustTypeList[idx].chk === 'Y' ) {
+                    $this.qustTypeList[idx]['delList'] = $this.qustTypeList[idx]['qustList'];
+                } else {
+                    $this.qustTypeList[idx]['delList'] = [];
+                }
+            });
+        }
     },
     computed: {
         getHeader(qustType) {
