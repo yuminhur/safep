@@ -1049,7 +1049,7 @@ export default {
                             align: 'top',
                             offset: 2
                         },
-                        order: 1
+                        order: 2
                     }, {
                         data: [idx.aaa03Idx, idx.aaa03Idx, idx.aaa03Idx, idx.aaa03Idx, idx.aaa03Idx, idx.aaa03Idx, idx.aaa03Idx, idx.aaa03Idx],
                         type: 'line',
@@ -1062,7 +1062,7 @@ export default {
                             align: 'top',
                             offset: 2
                         },
-                        order: 2
+                        order: 1
                     }]
                 },
             }
