@@ -76,8 +76,7 @@
     AND     B.SRVY_RD = (SELECT MAX(SRVY_RD)
                          FROM   SHEM_HEALTH.TB_SES_SRVY_TRGT X
                          WHERE  X.SRVY_NO           = B.SRVY_NO
-                         AND    X.TRGT_USER_ID      = B.TRGT_USER_ID
-                         AND    X.SRVY_PRCS_STAT_CD = 'INCPL')
+                         AND    X.TRGT_USER_ID      = B.TRGT_USER_ID)
     
     </select>
 
