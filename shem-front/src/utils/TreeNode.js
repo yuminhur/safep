@@ -1,4 +1,5 @@
-class Trees {
+class Trees
+{
     constructor(key, value = key)
     {
         // this.root = new TreeNode(key, value);

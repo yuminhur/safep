@@ -52,9 +52,19 @@ router.beforeEach(function(to, from, next) {
                 if ( to.path.indexOf('/ses/srvy/srvyGuide') > -1 ||
                      to.path.indexOf('/ses/srvy/srvyPrcs')  > -1 )
                 {
-                    if ( ComUtil.validSrvyPrcs(to.params.srvyDivCds) ) {
-                        next();
-                    } else {
+                    const srvyInfo = ComUtil.validSrvyPrcs(to.params.srvyDivCds)
+
+                    if ( !!srvyInfo )
+                    {
+                        if ( srvyInfo.srvyPrcsStatCd === 'INCPL' ) {
+                            next();
+                        } else {
+                            alert('이미 완료하신 설문입니다.');
+                            next(false);
+                        }                        
+                    }
+                    else
+                    {
                         alert('대상이 아니거나 설문이 가능한 기간이 아닙니다.');
                         next(false);
                     }
