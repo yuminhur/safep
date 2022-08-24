@@ -353,7 +353,7 @@
                 <table class="table_a">
                     <tbody>
                         <tr>   
-                            <th rowspan="5">최근 3년간<br>사고 경험의 정도</th>
+                            <th rowspan="5" width="190px">최근 3년간<br>사고 경험의 정도</th>
                             <template v-if="acdtDgr.indc1 == 1">
                                 <td>{{acdtDgr.qustCntn1}}</td>
                             </template>
