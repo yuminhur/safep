@@ -162,7 +162,11 @@ export const SessionUtil = {
     },
     changeSrvyPrcsStat: function(srvyDivCd) {
         let list = this.getSrvyTrgtList();
-        let srvyItem = _.find(list = (item) => item.srvyDivCd === srvyDivCd);
+        // let srvyItem = _.find(list = (item) => item.srvyDivCd === srvyDivCd);
+        let srvyItem = _.find(list, function(item) {
+            return item.srvyDivCd === srvyDivCd;
+        });
+        console.log(srvyItem);
         srvyItem.srvyPrcsStatCd = 'CPL';
 
         this.setSrvyTrgtList(list);
