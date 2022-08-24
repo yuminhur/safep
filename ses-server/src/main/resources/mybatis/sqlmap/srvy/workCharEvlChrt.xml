@@ -153,50 +153,42 @@
 					CASE
 						WHEN AAA01_BRK_VAL = 0 THEN 'A'
 						WHEN AAA01_BRK_VAL &gt; 0 AND AAA01_BRK_VAL &lt; 3 THEN 'B'
-						WHEN AAA01_BRK_VAL &gt; 2 AND AAA01_BRK_VAL &lt; 6 THEN 'C'
-						ELSE	'ERROR'
+                        ELSE 'C'
 					END AS AAA01_BRK_GRD,
 					CASE
 						WHEN AAA02_BRK_VAL = 0 THEN 'A'
 						WHEN AAA02_BRK_VAL &gt; 0 AND AAA02_BRK_VAL &lt; 3 THEN 'B'
-						WHEN AAA02_BRK_VAL &gt; 2 AND AAA02_BRK_VAL &lt; 6 THEN 'C'
-						ELSE	'ERROR'
+                        ELSE 'C'
 					END AS AAA02_BRK_GRD,
 					CASE
 						WHEN AAA03_BRK_VAL = 0 THEN 'A'
 						WHEN AAA03_BRK_VAL &gt; 0 AND AAA03_BRK_VAL &lt; 3 THEN 'B'
-						WHEN AAA03_BRK_VAL &gt; 2 AND AAA03_BRK_VAL &lt; 6 THEN 'C'
-						ELSE	'ERROR'
+                        ELSE 'C'
 					END AS AAA03_BRK_GRD,
 					CASE
 						WHEN AAA04_BRK_VAL = 0 THEN 'A'
 						WHEN AAA04_BRK_VAL &gt; 0 AND AAA04_BRK_VAL &lt; 3 THEN 'B'
-						WHEN AAA04_BRK_VAL &gt; 2 AND AAA04_BRK_VAL &lt; 6 THEN 'C'
-						ELSE	'ERROR'
+                        ELSE 'C'
 					END AS AAA04_BRK_GRD,
 					CASE
 						WHEN AAA05_BRK_VAL = 0 THEN 'A'
 						WHEN AAA05_BRK_VAL &gt; 0 AND AAA05_BRK_VAL &lt; 3 THEN 'B'
-						WHEN AAA05_BRK_VAL &gt; 2 AND AAA05_BRK_VAL &lt; 6 THEN 'C'
-						ELSE	'ERROR'
+                        ELSE 'C'
 					END AS AAA05_BRK_GRD,
 					CASE
 						WHEN AAA06_BRK_VAL = 0 THEN 'A'
 						WHEN AAA06_BRK_VAL &gt; 0 AND AAA06_BRK_VAL &lt; 3 THEN 'B'
-						WHEN AAA06_BRK_VAL &gt; 2 AND AAA06_BRK_VAL &lt; 6 THEN 'C'
-						ELSE	'ERROR'
+                        ELSE 'C'
 					END AS AAA06_BRK_GRD,
 					CASE
 						WHEN AAA07_BRK_VAL = 0 THEN 'A'
 						WHEN AAA07_BRK_VAL &gt; 0 AND AAA07_BRK_VAL &lt; 3 THEN 'B'
-						WHEN AAA07_BRK_VAL &gt; 2 AND AAA07_BRK_VAL &lt; 6 THEN 'C'
-						ELSE	'ERROR'
+                        ELSE 'C'
 					END AS AAA07_BRK_GRD,
 					CASE
 						WHEN AAA08_BRK_VAL = 0 THEN 'A'
 						WHEN AAA08_BRK_VAL &gt; 0 AND AAA08_BRK_VAL &lt; 3 THEN 'B'
-						WHEN AAA08_BRK_VAL &gt; 2 AND AAA08_BRK_VAL &lt; 6 THEN 'C'
-						ELSE	'ERROR'
+                        ELSE 'C'
 					END AS AAA08_BRK_GRD				
 		FROM		(
 					SELECT		SUM(CASE
