@@ -208,7 +208,6 @@ export default {
         },
         selectAnsr: function(){
             let $this = this;
-            console.log( $this.qust.qustList);
         },
         //페이지_이동
         moveSrvyPage: function(val)
@@ -261,7 +260,7 @@ export default {
                 {
                     $this.alert("저장 오류");
                 }else{
-                        SessionUtil.clearSrvyTrgtList();
+                        SessionUtil.changeSrvyPrcsStat($this.srvyInfo.srvyDivCd);
                         WebUtil.setStorageData('srvyInfo',
                         {  srvyNo        : $this.srvyInfo.srvyNo
                          , rsltSrchPerFr : $this.srvyInfo.rsltSrchPerFr
@@ -273,8 +272,6 @@ export default {
             }, function(error) {
                 console.log(error);
             });
-            
-            //return false;
         },
         //답변_여부_검증
         ValidAnsrYn: function()
@@ -307,7 +304,6 @@ export default {
                 $this.srvyInfo.trgtUserId = userInfo.userId;
                 $this.srvyInfo.sexCd      = userInfo.sexCd;
             } 
-            console.log(userInfo);
         },
         //getData 설문_정보
         getDataSrvyInfo: function()
