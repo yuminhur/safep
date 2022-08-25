@@ -538,7 +538,8 @@ export default {
               , 'userId'         : $this.params.userId
               , 'srchInsertlist' : $this.srchAuthInfo.insertList
               , 'trgtInsertlist' : $this.trgtAuthInfo.insertList
-            };
+              , 'srvyNo'         : $this.srvyInfo.srvyNo
+            }; 
             $this.doPost("/ses/stnd/rsltSrchAuthMng/saveRsltSrchAuthData.ss", params).then(function(response)
             {
                 if(response.data.rtnCd==='00'){
