@@ -1,0 +1,326 @@
+<template>
+    <div class="popup_wrap">
+        <div class="popup_box_lg center">
+            <a class="popup_close" v-on:click="closePopup"><i class="pi pi-times" style="font-size:24px;"></i></a>
+            <!-- 설문 선택 영역 -->
+            <div class="authority_search">
+                <ul class="search_list">
+                    <li>
+                        <span class="dot_text">시행 연도</span><br>
+                        <Dropdown 
+                        v-model="srvyInfo.srvyEnfcYy" :options="codes.srvyEnfcYyList"  optionLabel="cdNm"   optionValue="cdVal" placeholder="시행연도" @change="selectSrvyEnfcYy"/>
+                    </li>
+                    <li>
+                        <span class="dot_text">설문 구분</span><br>
+                        <Dropdown v-model="srvyInfo.srvyDivCd" :options="codes.srvyDivCdList" optionLabel="cdNm" optionValue="cdVal" placeholder="설문구분" @change="selectSrvyDivCd"/>
+                    </li>
+                    <li>
+                        <span class="dot_text">설문 명</span><br>
+                        <Dropdown v-model="srvyInfo.srvyNo" :options="codes.srvyNmList" optionLabel="srvyNm"  optionValue="srvyNo" placeholder="설문명" :disabled="srvyInfo.srvyDivCd == '' || codes.srvyNmList == '' " v-on:change="test"/>
+                    </li>
+                    <li>
+                    </li>
+                </ul>
+            </div>
+            <br>
+            <div class="authority_popup suvy_target_wrap">
+                <div class="tree_wrap left">
+                    <div class="tree_h">
+                        <OrgTree></OrgTree>
+                        <!-- <Tree :value="nodes" selectionMode="checkbox" v-model:selectionKeys="selectedKeys3"
+                        @nodeSelect="onNodeSelect" @nodeUnselect="onNodeUnselect">
+                        </Tree> -->
+                    </div>
+                    <a class="btn_next_sm">선택</a>
+                </div>
+                <div class="border_box right" style="width:65%;height:505px;">
+                     <ul class="search_list">
+                        <li>
+                            <span class="dot_text">소속</span><br>
+                            <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model.trim="params.trgtUserOrgFullNm" placeholder="소속" v-on:keyup.enter="searchSrvyTrgt(true)"/>
+                            <!-- <a class="tree_btn" v-on:click="showYn= true">검색</a> -->
+                        </li>
+                        <li>
+                            <span class="dot_text">성명</span><br>
+                            <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model.trim="params.trgtUserNm" placeholder="성명" v-on:keyup.enter="searchSrvyTrgt(true)"/>
+                        </li>
+                        <li>
+                            <span class="dot_text">ID</span><br>
+                            <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model.trim="params.trgtUserId" placeholder="ID" v-on:keyup.enter="searchSrvyTrgt(true)"/>
+                        </li>
+                        <li>
+                            <Button label="검색" class="authority_btn p-button-sm" v-on:click="searchSrvyTrgt(true)" />
+                        </li>
+                    </ul>
+                    <br><br>
+                    <div class="suvy_target">
+                        <!-- 조회자 조회목록 -->
+                        <DataTable  
+                            class="p-datatable-sm"  
+                            dataKey="id1"
+                            :paginator="true"
+                            v-model:rows="srvyTrgtInfo.rowCount"
+                            :rowsPerPageOptions="[5,10,15]" 
+                            responsiveLayout="scroll"
+                            v-model:first="srvyTrgtInfo.first"
+
+                            :value="srvyTrgtInfo.srchRsltList"
+                            :lazy="true" 
+                            :totalRecords="srvyTrgtInfo.totalCount"
+                            @page="onPageSrvyTrgt($event)"
+                            :rowHover="true" 
+                        >   
+                            <ColumnGroup type="header">
+                                <Row>
+                                    <Column style="width:6%">
+                                        <template #header>
+                                            <Checkbox name="srchRslt" v-model="srvyTrgtInfo.rsltCheckAll" value="Y" :binary="true" true-value="Y" false-value="N"  v-on:change="selectAll(srvyTrgtInfo.srchRsltList)" />
+                                        </template>
+                                    </Column>
+                                    <Column v-for="col of srvyTrgtInfo.colModels" :key="col.field" :header="col.header" :hidden="col.hidden"  :headerStyle="col.headerStyle"></Column>
+                                </Row>
+                            </ColumnGroup>
+                            <Column field="result" header="선택">
+                                <template #body="{data}">
+                                    <Checkbox :name="data" :value="data" v-model="srvyTrgtInfo.selectedData"></Checkbox>
+                                </template>
+                            </Column>  
+                            <Column v-for="col of srvyTrgtInfo.colModels" :key="col.field" :field="col.field" :hidden="col.hidden" :bodyStyle="col.bodyStyle" :headerStyle="col.headerStyle"></Column>
+                        </DataTable>
+                    </div>
+                    <a class="btn_next_m">삭제</a>
+                </div>
+            </div>
+            <a class="btn_next_m">닫기</a>
+        </div>
+    </div>
+</template>
+
+<script>
+import baseMixins    from '@/views/mixins/baseMixins.vue'    
+import {SessionUtil} from '@/utils/sessionUtil';
+import InputText     from 'primevue/inputtext' 
+import Dropdown      from 'primevue/dropdown'
+import Checkbox      from 'primevue/checkbox'
+import DataTable     from 'primevue/datatable'
+import Row           from 'primevue/row'
+import ColumnGroup   from 'primevue/columngroup'
+import Column        from 'primevue/column'
+import Button        from 'primevue/button'
+import { WebUtil }   from '@/utils/webUtil';
+import OrgTree       from '@/components/orgTree.vue'
+
+export default {
+    mixins: [baseMixins],
+    components: {
+        InputText
+      , Dropdown
+      , DataTable
+      , Column
+      , Button
+      , ColumnGroup
+      , Row
+      , Checkbox
+      , OrgTree
+    },
+    data: function() {
+        return {
+            params:{
+                userId:'' 
+              , trgtUserOrgFullNm : '' //대상자_부서_전체_명
+              , trgtUserNm        : '' //대상자_명
+              , trgtUserId        : '' //대상자_ID  
+            },
+            srvyInfo:{            
+                srvyEnfcYy: ''             //설문_시행_년             
+              , srvyDivCd : ''             //설문_구분_코드
+              , srvyNo    : 1             //설문_번호
+              , divCd     : 'rsltSrchAuth' //설문명_조회_시_구분_코드
+            },
+            //설문대상정보
+            srvyTrgtInfo:{
+                paging        : 'Y'
+              , rowCount      : 5
+              , currentIndex  : 0
+              , totalCount    : 0
+              , first         : 0
+              , colModels     : []
+              , srchRsltList  : [] //조회_결과_리스트
+              , selectedData  : [] //선택 리스트
+              , deleteList    : [] // 삭제 선택 리스트
+              , insertList    : [] //삭제 리스트
+              , rsltCheckAll  :''
+              , isrtCheckAll  :''
+            },
+            codes:{
+                srvyEnfcYyList: [] //설문_시행_년_리스트
+              , srvyDivCdList : [] //설문_구분_코드_리스트
+              , srvyNmList    : [] //설문_명_리스트
+
+            }
+        }
+    },
+    methods: {
+        init: function() 
+        {
+            let $this = this;
+            $this.initData();
+        },
+        initData: function() 
+        {
+            let $this = this;
+            $this.initCodeList();
+            $this.initGridSrvyTrgt();
+            
+            let userInfo = SessionUtil.getUserInfo();
+            if (WebUtil.isNotNull(userInfo))
+            {   
+                $this.params.userId     = userInfo.userId;
+            }
+        },
+        initCodeList() 
+        {
+            let $this = this;
+            $this.getCurYrList(5, $this.codes.srvyEnfcYyList);             // 시행년도 
+            $this.getCmonCdList("SRVY_DIV_CD", $this.codes.srvyDivCdList); // 설문구분
+        },
+        //시행_연도-선택
+        selectSrvyEnfcYy: function()
+        {
+            let $this = this;
+            $this.srvyInfo.srvyDivCd = '' ;
+            $this.srvyInfo.srvyNo    = '' ;
+        }, 
+        //설문_구분_선택
+        selectSrvyDivCd: function()
+        {
+            let $this = this;
+            $this.srvyInfo.srvyNo = '' ;
+            $this.srvyInfo.srvyNm = '' ;
+            $this.searchSrvyNm();
+        },
+        //설문_명 조회
+        searchSrvyNm: function()
+        {
+            let $this  = this;
+            const params = _.cloneDeep($this.srvyInfo);
+
+            $this.codes.srvyNmList = [];
+
+            $this.doPost("/ses/stnd/rsltSrchAuthMng/searchSrvyNm.ss", params).then(function(response)
+            {   
+                if ( response.data.rtnCd === '00' )
+                {
+                    $this.codes.srvyNmList = response.data.rtnData.srvyNmList;
+                }
+                else
+                {
+                    $this.alert(response.data.rtnMsg);    
+                }
+            });
+        },
+        //설문대상 그리드 init
+        initGridSrvyTrgt: function()
+        {
+            let $this = this;
+            $this.srvyTrgtInfo.colModels  = 
+            ([  
+                {field: "trgtUserOrgFullNm" , header: "소속"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  }                                    },
+                {field: "trgtUserNm"        , header: "성명"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}, headerStyle:{ 'width':'16%' }     },
+                {field: "trgtUserId"        , header: "ID"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  }, headerStyle:{ 'width':'16%' }     },
+            ]);
+        },
+        //설문대상 조회
+        searchSrvyTrgt: function(isSearch)
+        {
+            let $this = this;    
+            if($this.valid() == false)
+            {
+                return false;
+            }
+
+            $this.srvyTrgtInfo.srchRsltList = [];
+
+            if ( isSearch ) 
+            {
+                $this.srvyTrgtInfo.currentIndex = 0;
+                $this.srvyTrgtInfo.first        = 0;
+            }
+            let params = {
+                'paging'            : $this.srvyTrgtInfo.paging       
+              , 'rowCount'          : $this.srvyTrgtInfo.rowCount     
+              , 'currentIndex'      : $this.srvyTrgtInfo.currentIndex 
+              , 'totalCount'        : $this.srvyTrgtInfo.totalCount   
+              , 'srvyNo'            : $this.srvyInfo.srvyNo
+              , 'trgtUserOrgFullNm' : $this.params.trgtUserOrgFullNm //조회자_부서_전체_명
+              , 'trgtUserNm'        : $this.params.trgtUserNm        //조회자_명
+              , 'trgtUserId'        : $this.params.trgtUserId        //조회자_ID
+            }
+            $this.doPost("/ses/stnd/srvyTrgtMng/searchSrvyTrgtDetlList.ss", params).then(function(response)
+            {
+                if ( response.data.rtnCd === '00' )
+                { 
+                    $this.srvyTrgtInfo.srchRsltList = response.data.rtnData.srchRsltList;
+                    $this.srvyTrgtInfo.totalCount   = response.data.totalCount;
+
+                    console.log(response.data.rtnData.srchRsltList);
+                    console.log($this.srvyTrgtInfo.srchRsltList);
+                }
+                else
+                {
+                    $this.srvyTrgtInfo.totalCount = 0;
+                    $this.alert(response.data.rtnMsg);    
+                }
+            });
+                console.log($this.srvyTrgtInfo.srchRsltList);
+        },
+        onPageSrvyTrgt(event) 
+        {
+            console.log(event);
+            this.srvyTrgtInfo.currentIndex = event.page;
+            this.searchSrvyTrgt(false);
+        },
+        //설문대상 저장
+        saveSrvyTrgt: function()
+        {
+            
+        },
+        //삭제
+        delRow: function()
+        {
+            
+        },
+       
+        selectAll: function(div)
+        {
+            console.log(div);
+        },
+        valid: function()
+        {
+            let $this = this;
+            if(WebUtil.isNull($this.srvyInfo.srvyNo))
+            {
+                alert("설문을 선택해주세요");
+                return false;
+            }
+            // if()
+            // {
+            //     alert("설문 대상을 선택해주세요");
+            //     return false;
+            // }
+            return true;
+        },
+        //닫기
+        closePopup: function(){
+            this.$parent.closePopup();
+        },
+        test: function(){
+            console.log(this.srvyInfo);
+        }
+    },
+    mounted: function() {
+        let $this = this;
+        $this.init();
+    }  
+};
+</script>
