@@ -66,7 +66,6 @@
                         :totalRecords="srchAuthInfo.totalCount"
                         @page="onPageSrchAuth($event)"
                         :rowHover="true" 
-                        :resizableColumns="true" 
                     >   
                         <template #header>
                             <span class="authority_list_tit">조회목록</span>
@@ -75,13 +74,13 @@
                                 <a v-else style="background-color: #F5F5F5;" class="table_icons"><i class="pi pi-plus"></i></a>
                             </div>
                         </template>
-                        <Column field="result" header="선택">
+                        <Column field="result" style="width:6%" header="선택">
                             <template #body="{data}">
                                 <Checkbox :name="data" :value="data"  v-model="srchAuthInfo.selectedData"></Checkbox>
                             </template>
                         </Column>  
-                        <Column v-for="col of srchAuthInfo.colModels" :key="col.field" :field="col.field" :header="col.header" :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
-                        <Column field="result" header="추가">
+                        <Column v-for="col of srchAuthInfo.colModels" :key="col.field" :field="col.field" :header="col.header" :hidden="col.hidden" :bodyStyle="col.bodyStyle" :headerStyle="col.headerStyle" ></Column>
+                        <Column style="width:6%" field="result" header="추가">
                             <template #body="{data}">
                                 <Button :name="data" :value="data"  v-model="srchAuthInfo.selectedData"  v-on:click="rowPlusBtn(data,'srch')">+</Button>
                             </template>
@@ -96,7 +95,6 @@
                         responsiveLayout="scroll"
                         :value="srchAuthInfo.insertList"
                         :rowHover="true" 
-                        :resizableColumns="true" 
                     >   
                         <template #header>
                             <!-- 아래로 추가 -->
@@ -111,7 +109,7 @@
                                 <Checkbox :name="data" :value="data"  v-model="srchAuthInfo.insertSelectedData"></Checkbox>
                             </template>
                         </Column>  
-                        <Column v-for="col of srchAuthInfo.insertColModels" :key="col.field" :field="col.field" :header="col.header" :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
+                        <Column v-for="col of srchAuthInfo.insertColModels" :key="col.field" :field="col.field" :header="col.header" :hidden="col.hidden" :bodyStyle="col.bodyStyle" :headerStyle="col.headerStyle" ></Column>
                         <Column field="result" header="삭제">
                             <template #body="{data}">
                                 <Button :name="data" :value="data"  v-model="srchAuthInfo.insertSelectedData"  v-on:click="rowMinusBtn(data,'srch')">-</Button>
@@ -155,7 +153,6 @@
                         :totalRecords="trgtAuthInfo.totalCount"
                         @page="onPageTrgtAuth($event)"
                         :rowHover="true" 
-                        :resizableColumns="true" 
                     >   
                         <template #header>
                             <!-- 아래로 추가 -->
@@ -170,7 +167,7 @@
                                 <Checkbox :name="data" :value="data"  v-model="trgtAuthInfo.selectedData"></Checkbox>
                             </template>
                         </Column>  
-                        <Column v-for="col of trgtAuthInfo.colModels" :key="col.field" :field="col.field" :header="col.header" :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
+                        <Column v-for="col of trgtAuthInfo.colModels" :key="col.field" :field="col.field" :header="col.header" :hidden="col.hidden" :bodyStyle="col.bodyStyle" :headerStyle="col.headerStyle" ></Column>
                         <Column field="result" header="추가">
                             <template #body="{data}">
                                 <Button :name="data" :value="data"  v-model="trgtAuthInfo.selectedData"  v-on:click="rowPlusBtn(data,'trgt')">+</Button>
@@ -185,7 +182,6 @@
                         responsiveLayout="scroll"
                         :value="trgtAuthInfo.insertList"
                         :rowHover="true" 
-                        :resizableColumns="true" 
                     >   
                         <template #header>
                             <!-- 아래로 추가 -->
@@ -200,7 +196,7 @@
                                 <Checkbox :name="data" :value="data"  v-model="trgtAuthInfo.insertSelectedData"></Checkbox>
                             </template>
                         </Column>  
-                        <Column v-for="col of trgtAuthInfo.insertColModels" :key="col.field" :field="col.field" :header="col.header" :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
+                        <Column v-for="col of trgtAuthInfo.insertColModels" :key="col.field" :field="col.field" :header="col.header" :hidden="col.hidden" :bodyStyle="col.bodyStyle" :headerStyle="col.headerStyle" ></Column>
                         <Column field="result" header="삭제">
                             <template #body="{data}">
                                 <Button :name="data" :value="data"  v-model="trgtAuthInfo.insertSelectedData"  v-on:click="rowMinusBtn(data,'trgt')">-</Button>
@@ -348,30 +344,30 @@ export default {
             let $this = this;
             $this.srchAuthInfo.colModels  = 
             ([  
-                {field: "unitFullName"  , header: "소속"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  }     },
-                {field: "displayName"   , header: "성명"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "socialPerId"   , header: "ID"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  }     },
+                {field: "unitFullName"  , header: "소속"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  }                                    },
+                {field: "displayName"   , header: "성명"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}, headerStyle:{ 'width':'16%' }     },
+                {field: "socialPerId"   , header: "ID"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  }, headerStyle:{ 'width':'12%' }     },
             ]);
             
             $this.srchAuthInfo.insertColModels  = 
             ([  
-                {field: "unitFullName"  , header: "소속"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  }     },
-                {field: "displayName"   , header: "성명"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "socialPerId"   , header: "ID"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  }     },
+                {field: "unitFullName"  , header: "소속"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'   }                                     },
+                {field: "displayName"   , header: "성명"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center' },  headerStyle:{ 'width':'16%' }     },
+                {field: "socialPerId"   , header: "ID"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'   },  headerStyle:{ 'width':'12%' }     },
             ]);
             
             $this.trgtAuthInfo.colModels  = 
             ([  
-                {field: "unitFullName"  , header: "소속"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  }     },
-                {field: "displayName"   , header: "성명"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "socialPerId"   , header: "ID"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  }     },
+                {field: "unitFullName"  , header: "소속"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  }                                     },
+                {field: "displayName"   , header: "성명"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'},  headerStyle:{ 'width':'16%' }     },
+                {field: "socialPerId"   , header: "ID"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  },  headerStyle:{ 'width':'12%' }     },
             ]);
             
             $this.trgtAuthInfo.insertColModels  = 
             ([  
-                {field: "unitFullName"  , header: "소속"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  }     },
-                {field: "displayName"   , header: "성명"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "socialPerId"   , header: "ID"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  }     },
+                {field: "unitFullName"  , header: "소속"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  }                                     },
+                {field: "displayName"   , header: "성명"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'},  headerStyle:{ 'width':'16%' }     },
+                {field: "socialPerId"   , header: "ID"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  },  headerStyle:{ 'width':'12%' }     },
             ]);
         },
         //조회자 조회
