@@ -91,7 +91,7 @@ export default {
     },
     data: function() {
         return {            
-            showYn : false
+            showYn : true
             //설문 대상 기본 
           , trgtBaseParams : {
                 paging            : 'Y'
