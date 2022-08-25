@@ -85,16 +85,6 @@
                 <Column field="rsltSrchPerFr"></Column>
                 <Column field="rsltSrchPerTo"></Column>
                 <Column field="prgsStatNm"></Column>
-                <!-- <template #body="rslt">
-                    <template v-if="rslt.qustCnt != 0">
-                        <Column field="qustCnt"></Column>
-                    </template>
-                    <template v-else>                    
-                        <Column>
-                                <Button type="button" label="등록" class="p-button-primary"></Button>                            
-                        </Column>
-                    </template>
-                </template> -->
                 <Column field="qustCnt">
                     <template #body="rslt">
                         <template v-if="rslt.data.qustCnt != 0">
@@ -126,21 +116,6 @@
                     </template>
                 </Column>
                 <Column field="updateUserId"></Column>
-                <!-- <Column>
-                    <template #body>
-                        <Button type="button" label="등록" class="p-button-primary"></Button>
-                    </template>
-                </Column>
-                <Column>
-                    <template #body>
-                        <Button type="button" label="등록" class="p-button-primary"></Button>
-                    </template>
-                </Column>
-                <Column>
-                    <template #body>
-                        <Button type="button" label="등록" class="p-button-primary"></Button>
-                    </template>
-                </Column> -->
             </DataTable>
         </div>
     </div>
