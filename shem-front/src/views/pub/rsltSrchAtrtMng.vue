@@ -145,7 +145,7 @@
         </div>
     </div>
     <!--팝업-->
-    <div class="popup_wrap">
+    <div class="popup_wrap" v-show="showYn">
         <div class="popup_box_lg center">
             <a class="popup_close" v-on:click="showYn= false"><i class="pi pi-times" style="font-size:24px;"></i></a>
             <div class="authority_search">
@@ -318,7 +318,7 @@
                         <Column style="width:12%" field="id"></Column>
                         <Column style="width:6%">
                             <template #body>
-                                <a href="#none" class="table_icons_s"><i class="pi pi-plus"></i></a>
+                                <Button icon="pi pi-plus" class="table_icons_s" />
                             </template>
                         </Column>
                     </DataTable>
@@ -327,7 +327,7 @@
                         <template #header>
                             <span class="authority_list_tit">등록목록</span>
                             <div style="text-align:right">
-                                <a href="#none" class="table_icons"><i class="pi pi-minus"></i></a>
+                                <Button icon="pi pi-minus" class="table_icons_s" />
                             </div>
                         </template>
                         <ColumnGroup type="header">
