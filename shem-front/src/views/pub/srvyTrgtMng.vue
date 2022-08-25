@@ -139,7 +139,7 @@
                 </ul>
             </div>
             <br>
-            <div class="authority_popup">
+            <div class="authority_popup suvy_target_wrap">
                 <div class="tree_wrap left">
                     <div class="tree_h">
                         <Tree :value="nodes" selectionMode="checkbox" v-model:selectionKeys="selectedKeys3"
@@ -148,7 +148,7 @@
                     </div>
                     <a class="btn_next_sm">선택</a>
                 </div>
-                <div class="border_box right" style="width:65%;">
+                <div class="border_box right" style="width:65%;height:505px;">
                     <ul class="search_list">
                         <li>
                             <span class="dot_text">소속</span><br>
@@ -168,7 +168,7 @@
                     </ul>
                     <br><br>
                     <div class="suvy_target">
-                        <DataTable :value="customers" :paginator="true" :rows="10"
+                        <DataTable :value="customers" class="p-datatable-sm" :paginator="true" :rows="10"
                         paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown"
                         :rows-per-page-options="[10,20,50]" responsiveLayout="scroll"
                         currentPageReportTemplate="Showing {first} to {last} of {totalRecords}">
