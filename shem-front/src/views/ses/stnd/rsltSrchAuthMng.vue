@@ -62,7 +62,7 @@
         <br><br>
         <!-- 권한 기본 리스트 영역 -->
         <div class="border_box">
-            <DataTable 
+            <DataTable
             ref="dt"
             dataKey="id"
             :paginator="true"
