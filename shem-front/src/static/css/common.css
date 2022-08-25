@@ -279,4 +279,4 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .tree_h {height:410px;overflow:scroll;}
 .authority_popup > div:last-child {position:relative;}
 .suvy_target {height:290px;overflow-y:scroll;}
-.suvy_target_wrap > div:last-child {overflow-y:hidden !important;}
+.suvy_target_wrap > div {overflow-y:hidden !important;}
