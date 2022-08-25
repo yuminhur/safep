@@ -16,7 +16,7 @@
                     </li>
                     <li>
                         <span class="dot_text">설문 명</span><br>
-                        <Dropdown v-model="srvyInfo.srvyNm" :options="codes.srvyNmList" optionLabel="srvyNm"  optionValue="srvyNo" placeholder="설문명" :disabled="srvyInfo.srvyDivCd == '' || codes.srvyNmList == '' "/>
+                        <Dropdown v-model="srvyInfo.srvyNo" :options="codes.srvyNmList" optionLabel="srvyNm"  optionValue="srvyNo" placeholder="설문명" :disabled="srvyInfo.srvyDivCd == '' || codes.srvyNmList == '' " v-on:change="test"/>
                     </li>
                     <li>
                     </li>
@@ -52,9 +52,9 @@
                     <div class="line"></div>
 
                     <!-- 조회자 조회목록 -->
-                    <DataTable 
-                        ref="dt"
-                        dataKey="id"
+                    <DataTable  
+                        class="p-datatable-sm"  
+                        dataKey="id1"
                         :paginator="true"
                         v-model:rows="srchAuthInfo.rowCount"
                         :rowsPerPageOptions="[5,10,15]" 
@@ -70,8 +70,8 @@
                         <template #header>
                             <span class="authority_list_tit">조회목록</span>
                             <div style="text-align:right;">
-                                <a v-if="srchAuthInfo.selectedData.length !== 0 " href="#none" class="table_icons" v-on:click="moveRow('srch')"><i class="pi pi-plus"></i></a>
-                                <a v-else style="background-color: #F5F5F5;" class="table_icons"><i class="pi pi-plus"></i></a>
+                                <Button v-if="srchAuthInfo.selectedData.length !== 0 " class="table_icons_s" icon="pi pi-plus"  v-on:click="moveRow('srch')"></Button>
+                                <Button v-else icon="pi pi-plus" class="table_icons_s" style="background-color: #F5F5F5;" ></Button>
                             </div>
                         </template>
                         <Column field="result" header="선택">
@@ -82,16 +82,16 @@
                         <Column v-for="col of srchAuthInfo.colModels" :key="col.field" :field="col.field" :header="col.header" :hidden="col.hidden" :bodyStyle="col.bodyStyle" :headerStyle="col.headerStyle"></Column>
                         <Column field="result" header="추가">
                             <template #body="{data}">
-                            <Button icon="pi pi-plus" class="table_icons_s"  :name="data" :value="data"  v-model="srchAuthInfo.selectedData"  v-on:click="rowPlusBtn(data,'srch')"></Button>
+                                <Button icon="pi pi-plus" class="table_icons_s"  :name="data" :value="data"  v-model="srchAuthInfo.selectedData"  v-on:click="rowPlusBtn(data,'srch')"></Button>
                             </template>
                         </Column>  
                     </DataTable>
                     <div class="line"></div>
 
                     <!-- 조회자  저장목록 -->
-                    <DataTable 
-                        ref="dt"
-                        dataKey="id"
+                    <DataTable  
+                        class="p-datatable-sm"  
+                        dataKey="id2"
                         responsiveLayout="scroll"
                         :value="srchAuthInfo.insertList"
                         :rowHover="true" 
@@ -100,8 +100,8 @@
                             <!-- 아래로 추가 -->
                             <span class="authority_list_tit"> 저장목록</span>
                             <div style="text-align:right;">
-                                <a v-if="srchAuthInfo.insertSelectedData.length !== 0 " href="#none" class="table_icons" v-on:click="delRow(srch)"><i class="pi pi-minus"></i></a>
-                                 <a v-else  style="background-color: #F5F5F5;" class="table_icons"><i class="pi pi-minus"></i></a>
+                                <Button v-if="srchAuthInfo.insertSelectedData.length !== 0 " class="table_icons_s" icon="pi pi-minus"  v-on:click="delRow('srch')"></Button>
+                                <Button v-else icon="pi pi-minus" class="table_icons_s" style="background-color: #F5F5F5;" ></Button>
                             </div>
                         </template>
                         <Column field="result" header="선택">
@@ -139,9 +139,9 @@
                     </ul>
                     <div class="line"></div>
                     <!-- 대상자 조회목록 -->
-                    <DataTable 
-                        ref="dt"
-                        dataKey="id"
+                    <DataTable  
+                        class="p-datatable-sm"  
+                        dataKey="id3"
                         :paginator="true"
                         v-model:rows="trgtAuthInfo.rowCount"
                         :rowsPerPageOptions="[5,10,15]" 
@@ -158,8 +158,8 @@
                             <!-- 아래로 추가 -->
                             <span class="authority_list_tit">조회목록</span>
                             <div style="text-align:right;">
-                                <a v-if="trgtAuthInfo.selectedData.length !== 0 " href="#none" class="table_icons" v-on:click="moveRow('trgt')"><i class="pi pi-plus"></i></a>
-                                <a v-else style="background-color: #F5F5F5;" class="table_icons"><i class="pi pi-plus"></i></a>
+                                <Button v-if="trgtAuthInfo.selectedData.length !== 0 " class="table_icons_s" icon="pi pi-plus"  v-on:click="moveRow('trgt')"></Button>
+                                <Button v-else icon="pi pi-plus" class="table_icons_s" style="background-color: #F5F5F5;" ></Button>
                             </div>
                         </template>
                         <Column field="result" header="선택">
@@ -176,9 +176,9 @@
                     </DataTable>
                     <div class="line"></div>
                     <!-- 조회자  저장목록 -->
-                    <DataTable 
-                        ref="dt"
-                        dataKey="id"
+                    <DataTable  
+                        class="p-datatable-sm"  
+                        dataKey="id4"
                         responsiveLayout="scroll"
                         :value="trgtAuthInfo.insertList"
                         :rowHover="true" 
@@ -187,8 +187,8 @@
                             <!-- 아래로 추가 -->
                             <span class="authority_list_tit"> 저장목록</span>
                             <div style="text-align:right;">
-                                <a v-if="trgtAuthInfo.insertSelectedData.length !== 0 " href="#none" class="table_icons" v-on:click="delRow('trgt')"><i class="pi pi-minus"></i></a>
-                                 <a v-else  style="background-color: #F5F5F5;" class="table_icons"><i class="pi pi-minus"></i></a>
+                                <Button v-if="trgtAuthInfo.insertSelectedData.length !== 0 " class="table_icons_s" icon="pi pi-minus"  v-on:click="delRow('trgt')"></Button>
+                                <Button v-else icon="pi pi-minus" class="table_icons_s" style="background-color: #F5F5F5;" ></Button>
                             </div>
                         </template>
                         <Column field="result" header="선택">
@@ -551,8 +551,7 @@ export default {
                 }
             });
 
-            $this.alert('저장이 완료되었습니다');
-            $this.closePopup();
+//            $this.closePopup();
 
         },
         valid: function()
@@ -574,6 +573,9 @@ export default {
         //닫기
         closePopup: function(){
             this.$parent.closePopup();
+        },
+        test: function(){
+            console.log(this.srvyInfo);
         }
     },
     mounted: function() {
