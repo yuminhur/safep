@@ -92,7 +92,6 @@ import ColumnGroup from 'primevue/columngroup'
 import Row         from 'primevue/row'
 import Button      from 'primevue/button'
 import baseMixins  from '@/views/mixins/baseMixins.vue'
-import {WebUtil  } from '@/utils/webUtil.js'
 
 import WorkCharEvlAnal   from '@/views/ses/srvy/workCharEvlAnal.vue'
 
@@ -238,22 +237,6 @@ export default {
             let params = _.extend({}, $this.params);
             this.doDownExcel('/ses/rprt/workCharEvlRprt/searchWorkCharRprtList/excel.ss', params, 'workCharEvlRprt.xls');
         },
-    //    calculateCustomerTotal: function(phclEvmtVal) {
-    //         let total = 0;
-    //         let $this = this;
-    //         if ($this.workCharRprtList) {
-    //             _.forEach(function($this.workCharRprtList, list){
-
-    //             })
-    //             for (let workCharRprtList of this.$this.workCharRprtList) {
-    //                 if (workCharRprtList.phclEvmtVal === phclEvmtVal) {
-    //                     total++;
-    //                 }
-    //             }
-    //         }
-
-    //         return total;
-    //     },
         onPage(event) {
             console.log(event);
             this.params.currentIndex = event.page;

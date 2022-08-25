@@ -80,7 +80,7 @@
             :resizableColumns="true" 
             >   <template #header>
                     <div style="float:left;">
-                        <Button label="권한등록" class="registration_btn p-button-sm" v-on:click="regSrchAuth"></Button>
+                        <Button label="권한등록" class="registration_btn p-button-sm" v-on:click="authDetlPopup"></Button>
                     </div>
                     <!-- 행삭제 -->
                     <div style="text-align:right;">
@@ -98,6 +98,9 @@
             <a class="btn_next_m" v-on:click="saveRsltSrchAuthData()">저장</a>
         </div>  
     </div>
+    <div v-if="showYn">
+        <RsltSrchAuthDetl></RsltSrchAuthDetl>
+    </div>
 </template>
 
 <script>
@@ -110,8 +113,9 @@ import Row           from 'primevue/row'                  ;
 import Button        from 'primevue/button'               ;
 import Checkbox      from 'primevue/checkbox'             ;
 import baseMixins    from '@/views/mixins/baseMixins.vue' ;
-import {WebUtil  }   from '@/utils/webUtil.js'            ;
-import {SessionUtil} from '@/utils/sessionUtil.js'     ;
+import {SessionUtil} from '@/utils/sessionUtil.js'        ;
+
+import RsltSrchAuthDetl   from '@/views/ses/stnd/rsltSrchAuthDetl.vue'
 
 export default {
     mixins : [baseMixins],
@@ -124,12 +128,13 @@ export default {
       , Row
       , Button
       , Checkbox
-      
+      , RsltSrchAuthDetl
     },
     data: function() {
         return {            
+            showYn: false
             //결과 조회 권한 기본 params
-            authBaseParams : {
+          , authBaseParams : {
                 paging            : 'Y'
               , rowCount          : 5
               , currentIndex      : 0
@@ -335,9 +340,18 @@ export default {
                 $this.authBaseList.selectedData = [];
             });
         },
-
-        // //권한등록
-        regSrchAuth: function(){}
+        closePopup: function()
+        {
+            let $this = this;
+            $this.authDetlPopup();
+            $this.searchRsltSrchAuthBaseList(true);
+        },
+        //권한상세 팝업
+        authDetlPopup: function()
+        {
+            let $this = this;       
+            $this.showYn = !$this.showYn;
+        },
         // {
         //     let $this = this;
         //     //$this.authReg.modalShow = true;
