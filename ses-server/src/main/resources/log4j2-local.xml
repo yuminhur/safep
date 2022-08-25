@@ -37,6 +37,16 @@
             <AppenderRef ref="file" />
         </logger>
 	
+		<Logger name="jdbc.sqltiming" level="debug" additivity="false">
+      		<AppenderRef ref="console" />
+            <AppenderRef ref="file" />
+    	</Logger>
+    	
+    	<Logger name="jdbc.resultsettable" level="debug" additivity="false">
+      		<AppenderRef ref="console" />
+            <AppenderRef ref="file" />
+    	</Logger>
+	
 		<Root level="debug">
 			<AppenderRef ref="console" />
             <AppenderRef ref="file" />
