@@ -74,15 +74,15 @@
                                 <a v-else style="background-color: #F5F5F5;" class="table_icons"><i class="pi pi-plus"></i></a>
                             </div>
                         </template>
-                        <Column field="result" style="width:6%" header="선택">
+                        <Column field="result" header="선택">
                             <template #body="{data}">
                                 <Checkbox :name="data" :value="data"  v-model="srchAuthInfo.selectedData"></Checkbox>
                             </template>
                         </Column>  
-                        <Column v-for="col of srchAuthInfo.colModels" :key="col.field" :field="col.field" :header="col.header" :hidden="col.hidden" :bodyStyle="col.bodyStyle" :headerStyle="col.headerStyle" ></Column>
-                        <Column style="width:6%" field="result" header="추가">
+                        <Column v-for="col of srchAuthInfo.colModels" :key="col.field" :field="col.field" :header="col.header" :hidden="col.hidden" :bodyStyle="col.bodyStyle" :headerStyle="col.headerStyle"></Column>
+                        <Column field="result" header="추가">
                             <template #body="{data}">
-                                <Button :name="data" :value="data"  v-model="srchAuthInfo.selectedData"  v-on:click="rowPlusBtn(data,'srch')">+</Button>
+                            <Button icon="pi pi-plus" class="table_icons_s"  :name="data" :value="data"  v-model="srchAuthInfo.selectedData"  v-on:click="rowPlusBtn(data,'srch')"></Button>
                             </template>
                         </Column>  
                     </DataTable>
@@ -112,7 +112,7 @@
                         <Column v-for="col of srchAuthInfo.insertColModels" :key="col.field" :field="col.field" :header="col.header" :hidden="col.hidden" :bodyStyle="col.bodyStyle" :headerStyle="col.headerStyle" ></Column>
                         <Column field="result" header="삭제">
                             <template #body="{data}">
-                                <Button :name="data" :value="data"  v-model="srchAuthInfo.insertSelectedData"  v-on:click="rowMinusBtn(data,'srch')">-</Button>
+                             <Button icon="pi pi-minus" class="table_icons_s" :name="data" :value="data"  v-model="srchAuthInfo.insertSelectedData"  v-on:click="rowMinusBtn(data,'srch')"></Button>
                             </template>
                         </Column>  
                     </DataTable>
@@ -170,7 +170,7 @@
                         <Column v-for="col of trgtAuthInfo.colModels" :key="col.field" :field="col.field" :header="col.header" :hidden="col.hidden" :bodyStyle="col.bodyStyle" :headerStyle="col.headerStyle" ></Column>
                         <Column field="result" header="추가">
                             <template #body="{data}">
-                                <Button :name="data" :value="data"  v-model="trgtAuthInfo.selectedData"  v-on:click="rowPlusBtn(data,'trgt')">+</Button>
+                                <Button icon="pi pi-plus" class="table_icons_s"  :name="data" :value="data"  v-model="trgtAuthInfo.selectedData"  v-on:click="rowPlusBtn(data,'trgt')"></Button>
                             </template>
                         </Column>  
                     </DataTable>
@@ -199,7 +199,7 @@
                         <Column v-for="col of trgtAuthInfo.insertColModels" :key="col.field" :field="col.field" :header="col.header" :hidden="col.hidden" :bodyStyle="col.bodyStyle" :headerStyle="col.headerStyle" ></Column>
                         <Column field="result" header="삭제">
                             <template #body="{data}">
-                                <Button :name="data" :value="data"  v-model="trgtAuthInfo.insertSelectedData"  v-on:click="rowMinusBtn(data,'trgt')">-</Button>
+                             <Button icon="pi pi-minus" class="table_icons_s" :name="data" :value="data"  v-model="trgtAuthInfo.insertSelectedData"  v-on:click="rowMinusBtn(data,'trgt')"></Button>
                             </template>
                         </Column>  
                     </DataTable>
@@ -211,15 +211,17 @@
 </template>
 
 <script>
-import baseMixins  from '@/views/mixins/baseMixins.vue'       
-import InputText   from 'primevue/inputtext' 
-import Dropdown    from 'primevue/dropdown'
-import Checkbox    from 'primevue/checkbox'
-import DataTable   from 'primevue/datatable'
-import Row         from 'primevue/row'
-import ColumnGroup from 'primevue/columngroup'
-import Column      from 'primevue/column'
-import Button      from 'primevue/button'
+import baseMixins    from '@/views/mixins/baseMixins.vue'    
+import {SessionUtil} from '@/utils/sessionUtil';
+import InputText     from 'primevue/inputtext' 
+import Dropdown      from 'primevue/dropdown'
+import Checkbox      from 'primevue/checkbox'
+import DataTable     from 'primevue/datatable'
+import Row           from 'primevue/row'
+import ColumnGroup   from 'primevue/columngroup'
+import Column        from 'primevue/column'
+import Button        from 'primevue/button'
+import { WebUtil } from '@/utils/webUtil';
 
 export default {
     mixins: [baseMixins],
@@ -236,7 +238,7 @@ export default {
     data: function() {
         return {
             params:{
-                userInfo:'' 
+                userId:'' 
               , srchUserOrgFullNm : '' //조회자_부서_전체_명
               , srchUserNm        : '' //조회자_명
               , srchUserId        : '' //조회자_ID
@@ -296,6 +298,12 @@ export default {
             let $this = this;
             $this.initCodeList();
             $this.initGridSrchAuth();
+            
+            let userInfo = SessionUtil.getUserInfo();
+            if (WebUtil.isNotNull(userInfo))
+            {   
+                $this.params.userId     = userInfo.userId;
+            }
         },
         initCodeList() 
         {
@@ -521,20 +529,30 @@ export default {
         //결과조회권한 저장
         saveRsltSrchAuth: function()
         {
-           // 조회자/대상자 모두 선택 되었는지
-           let $this = this;
-           $this.valid();
+            // 조회자/대상자 모두 선택 되었는지
+            let $this = this;
+            $this.valid();
 
-        //    let params =  {$this.params
-        //         , $this.srchAuthInfo.insertList
-        //         ,$this.trgtAuthInfo.insertList
-        //         };
-           console.log(params);
+            let params = {
+                'crud'           : 'C'
+              , 'userId'         : $this.params.userId
+              , 'srchInsertlist' : $this.srchAuthInfo.insertList
+              , 'trgtInsertlist' : $this.trgtAuthInfo.insertList
+            };
+            $this.doPost("/ses/stnd/rsltSrchAuthMng/saveRsltSrchAuthData.ss", params).then(function(response)
+            {
+                if(response.data.rtnCd==='00'){
+                    this.alert('저장이 완료되었습니다')
+                }
+                else
+                {
+                    $this.alert(response.data.rtnMsg);    
+                }
+            });
 
-        //    console.log('조회자얌');
-        //    console.log($this.srchAuthInfo.insertList);
-        //    console.log('대상자얌');
-        //    console.log($this.trgtAuthInfo.insertList);
+            $this.alert('저장이 완료되었습니다');
+            $this.closePopup();
+
         },
         valid: function()
         {
