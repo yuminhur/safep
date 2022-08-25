@@ -278,5 +278,5 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .authority_popup .tree_wrap a {position:absolute;bottom:30px;left:165px;}
 .tree_h {height:410px;overflow-y:scroll;overflow-x:hidden;}
 .authority_popup > div:last-child {position:relative;}
-.suvy_target {height:290px;overflow-y:scroll;}
+.suvy_target {height:380px;overflow-y:scroll;}
 .suvy_target_wrap > div {overflow-y:hidden !important;overflow-x:hidden !important;}

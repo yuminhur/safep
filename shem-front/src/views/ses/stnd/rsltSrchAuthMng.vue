@@ -107,9 +107,7 @@
 import InputText     from 'primevue/inputtext'            ;
 import Dropdown      from 'primevue/dropdown'             ;
 import DataTable     from 'primevue/datatable'            ;
-import Column        from 'primevue/column'               ; 
-import ColumnGroup   from 'primevue/columngroup'          ;
-import Row           from 'primevue/row'                  ;
+import Column        from 'primevue/column'               ;
 import Button        from 'primevue/button'               ;
 import Checkbox      from 'primevue/checkbox'             ;
 import baseMixins    from '@/views/mixins/baseMixins.vue' ;
@@ -124,8 +122,6 @@ export default {
       , Dropdown
       , DataTable
       , Column
-      , ColumnGroup
-      , Row
       , Button
       , Checkbox
       , RsltSrchAuthDetl

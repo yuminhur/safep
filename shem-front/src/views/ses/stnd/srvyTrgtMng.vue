@@ -52,20 +52,18 @@
             :rowHover="true" 
             :resizableColumns="true" 
             >   
-              <!-- 헤더 -->
-                <ColumnGroup type="header">
-                    <Row>
-                        <Column header ="설문 정보"   :colspan="3" ></Column>
-                        <Column header ="설문 대상 정보" :colspan="3" ></Column>                                          
-                    </Row>
-                    <Row>
-                        <Column v-for="col of trgtBaseList.colModels" :key="col.field" :header="col.header" :hidden="col.hidden"  :field="col.field" ></Column>
-                    </Row>
-                </ColumnGroup> 
+                <template #header>
+                    <div style="text-align:right;">
+                        <Button label="대상등록" class="registration_btn p-button-sm" v-on:click="srvyTrgtDetlPopup"></Button>
+                    </div>
+                </template>
                 <!-- 리스트 -->
-                <Column v-for="col of trgtBaseList.colModels" :key="col.field" :field="col.field"  :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
+                <Column v-for="col of trgtBaseList.colModels" :key="col.field" :field="col.field" :header="col.header" :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
             </DataTable>
         </div>
+    </div>
+    <div v-if="showYn">
+        <SrvyTrgtDetl></SrvyTrgtDetl>
     </div>
 </template>
 
@@ -73,13 +71,12 @@
 import InputText   from 'primevue/inputtext'            ;
 import Dropdown    from 'primevue/dropdown'             ;
 import DataTable   from 'primevue/datatable'            ;
+import Button      from 'primevue/button'               ; 
 import Column      from 'primevue/column'               ; 
-import ColumnGroup from 'primevue/columngroup'          ;
-import Row         from 'primevue/row'                  ;
-import Toolbar     from 'primevue/toolbar'              ;
 import baseMixins  from '@/views/mixins/baseMixins.vue' ;
 import {WebUtil  } from '@/utils/webUtil.js'            ;
 import { SessionUtil} from '@/utils/sessionUtil.js'     ; 
+import SrvyTrgtDetl from '@/views/ses/stnd/srvyTrgtDetl.vue'
 
 export default {
     mixins : [baseMixins],
@@ -88,14 +85,15 @@ export default {
       , Dropdown
       , DataTable
       , Column
-      , ColumnGroup
-      , Row
+      , Button
+      , SrvyTrgtDetl
       
     },
     data: function() {
         return {            
+            showYn : false
             //설문 대상 기본 
-            trgtBaseParams : {
+          , trgtBaseParams : {
                 paging            : 'Y'
               , rowCount          : 5
               , currentIndex      : 0
@@ -189,6 +187,18 @@ export default {
             this.trgtBaseParams.currentIndex = event.page;
             this.searchSrvyTrgtBaseList(false);
         },
+        //설문대상 팝업 
+        srvyTrgtDetlPopup: function()
+        {
+            let $this = this;
+            $this.showYn = !$this.showYn;
+        },
+        //팝업 닫기
+        closePopup: function()
+        {
+            let $this = this;
+            $this.srvyTrgtDetlPopup();
+        }
     },
     updated: function () {
     

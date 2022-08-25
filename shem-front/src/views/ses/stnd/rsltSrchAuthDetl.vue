@@ -74,12 +74,23 @@
                                 <Button v-else icon="pi pi-plus" class="table_icons_s" style="background-color: #F5F5F5;" ></Button>
                             </div>
                         </template>
+                        <ColumnGroup type="header">
+                            <Row>
+                                <Column style="width:6%">
+                                    <template #header>
+                                        <Checkbox name="srchRslt" v-model="srchAuthInfo.rsltCheckAll" value="Y" :binary="true" true-value="Y" false-value="N"  v-on:change="selectAll(srchAuthInfo.srchRsltList)" />
+                                    </template>
+                                </Column>
+                                <Column v-for="col of srchAuthInfo.colModels" :key="col.field" :header="col.header" :hidden="col.hidden"  :headerStyle="col.headerStyle"></Column>
+                                <Column style="width:6%"></Column>
+                           </Row>
+                        </ColumnGroup>
                         <Column field="result" header="선택">
                             <template #body="{data}">
-                                <Checkbox :name="data" :value="data"  v-model="srchAuthInfo.selectedData"></Checkbox>
+                                <Checkbox :name="data" :value="data" v-model="srchAuthInfo.selectedData"></Checkbox>
                             </template>
                         </Column>  
-                        <Column v-for="col of srchAuthInfo.colModels" :key="col.field" :field="col.field" :header="col.header" :hidden="col.hidden" :bodyStyle="col.bodyStyle" :headerStyle="col.headerStyle"></Column>
+                        <Column v-for="col of srchAuthInfo.colModels" :key="col.field" :field="col.field" :hidden="col.hidden" :bodyStyle="col.bodyStyle" :headerStyle="col.headerStyle"></Column>
                         <Column field="result" header="추가">
                             <template #body="{data}">
                                 <Button icon="pi pi-plus" class="table_icons_s"  :name="data" :value="data"  v-model="srchAuthInfo.selectedData"  v-on:click="rowPlusBtn(data,'srch')"></Button>
@@ -104,7 +115,18 @@
                                 <Button v-else icon="pi pi-minus" class="table_icons_s" style="background-color: #F5F5F5;" ></Button>
                             </div>
                         </template>
-                        <Column field="result" header="선택">
+                        <ColumnGroup type="header">
+                            <Row>
+                                <Column style="width:6%">
+                                    <template #header>
+                                        <Checkbox name="srchInsert" v-model="srchAuthInfo.isrtCheckAll" value="Y" :binary="true" true-value="Y" false-value="N"  v-on:change="selectAll(srchAuthInfo.insertList)" />
+                                    </template>
+                                </Column>
+                                <Column v-for="col of srchAuthInfo.colModels" :key="col.field" :header="col.header" :hidden="col.hidden"  :headerStyle="col.headerStyle"></Column>
+                                <Column style="width:6%"></Column>
+                           </Row>
+                        </ColumnGroup>
+                        <Column field="result">
                             <template #body="{data}">
                                 <Checkbox :name="data" :value="data"  v-model="srchAuthInfo.insertSelectedData"></Checkbox>
                             </template>
@@ -162,12 +184,23 @@
                                 <Button v-else icon="pi pi-plus" class="table_icons_s" style="background-color: #F5F5F5;" ></Button>
                             </div>
                         </template>
-                        <Column field="result" header="선택">
+                        <ColumnGroup type="header">
+                            <Row>
+                                <Column style="width:6%">
+                                    <template #header>
+                                        <Checkbox name="trgtRslt" v-model="trgtAuthInfo.rsltCheckAll" value="Y" :binary="true" true-value="Y" false-value="N"  v-on:change="selectAll(trgtAuthInfo.trgtRsltList)" />
+                                    </template>
+                                </Column>
+                                <Column v-for="col of trgtAuthInfo.colModels" :key="col.field" :header="col.header" :hidden="col.hidden"  :headerStyle="col.headerStyle"></Column>
+                                <Column style="width:6%"></Column>
+                           </Row>
+                        </ColumnGroup>
+                        <Column field="result">
                             <template #body="{data}">
                                 <Checkbox :name="data" :value="data"  v-model="trgtAuthInfo.selectedData"></Checkbox>
                             </template>
                         </Column>  
-                        <Column v-for="col of trgtAuthInfo.colModels" :key="col.field" :field="col.field" :header="col.header" :hidden="col.hidden" :bodyStyle="col.bodyStyle" :headerStyle="col.headerStyle" ></Column>
+                        <Column v-for="col of trgtAuthInfo.colModels" :key="col.field" :field="col.field" :hidden="col.hidden" :bodyStyle="col.bodyStyle" :headerStyle="col.headerStyle" ></Column>
                         <Column field="result" header="추가">
                             <template #body="{data}">
                                 <Button icon="pi pi-plus" class="table_icons_s"  :name="data" :value="data"  v-model="trgtAuthInfo.selectedData"  v-on:click="rowPlusBtn(data,'trgt')"></Button>
@@ -191,12 +224,23 @@
                                 <Button v-else icon="pi pi-minus" class="table_icons_s" style="background-color: #F5F5F5;" ></Button>
                             </div>
                         </template>
-                        <Column field="result" header="선택">
+                        <ColumnGroup type="header">
+                            <Row>
+                                <Column style="width:6%">
+                                    <template #header>
+                                        <Checkbox name="trgtInsert" v-model="trgtAuthInfo.isrtCheckAll" value="Y" :binary="true" true-value="Y" false-value="N"  v-on:change="selectAll('trgtInsert')" />
+                                    </template>
+                                </Column>
+                                <Column v-for="col of trgtAuthInfo.colModels" :key="col.field" :header="col.header" :hidden="col.hidden"  :headerStyle="col.headerStyle"></Column>
+                                <Column style="width:6%"></Column>
+                           </Row>
+                        </ColumnGroup>
+                        <Column field="result">
                             <template #body="{data}">
                                 <Checkbox :name="data" :value="data"  v-model="trgtAuthInfo.insertSelectedData"></Checkbox>
                             </template>
                         </Column>  
-                        <Column v-for="col of trgtAuthInfo.insertColModels" :key="col.field" :field="col.field" :header="col.header" :hidden="col.hidden" :bodyStyle="col.bodyStyle" :headerStyle="col.headerStyle" ></Column>
+                        <Column v-for="col of trgtAuthInfo.insertColModels" :key="col.field" :field="col.field" :hidden="col.hidden" :bodyStyle="col.bodyStyle" :headerStyle="col.headerStyle" ></Column>
                         <Column field="result" header="삭제">
                             <template #body="{data}">
                              <Button icon="pi pi-minus" class="table_icons_s" :name="data" :value="data"  v-model="trgtAuthInfo.insertSelectedData"  v-on:click="rowMinusBtn(data,'trgt')"></Button>
@@ -264,6 +308,8 @@ export default {
               , selectedData  : [] //선택 리스트
               , insertSelectedData : [] // 삭제 선택 리스트
               , insertList    : [] //삭제 리스트
+              , rsltCheckAll  :''
+              , isrtCheckAll  :''
             },
             //대상자권한정보
             trgtAuthInfo:{
@@ -278,6 +324,8 @@ export default {
               , selectedData  : [] //선택 리스트
               , insertSelectedData : [] // 삭제 선택 리스트
               , insertList    : [] //삭제 리스트
+              , rsltCheckAll  :''
+              , isrtCheckAll  :''
             },
             codes:{
                 srvyEnfcYyList: [] //설문_시행_년_리스트
@@ -389,8 +437,15 @@ export default {
                 $this.srchAuthInfo.currentIndex = 0;
                 $this.srchAuthInfo.first        = 0;
             }
-
-            let params = _.extend({}, $this.params,$this.srchAuthInfo);
+            let params = {
+               'paging'            : $this.srchAuthInfo.paging       
+             , 'rowCount'          : $this.srchAuthInfo.rowCount     
+             , 'currentIndex'      : $this.srchAuthInfo.currentIndex 
+             , 'totalCount'        : $this.srchAuthInfo.totalCount   
+             , 'srchUserOrgFullNm' : $this.params.srchUserOrgFullNm  //조회자_부서_전체_명
+             , 'srchUserNm'        : $this.params.srchUserNm         //조회자_명
+             , 'srchUserId'        : $this.params.srchUserId         //조회자_ID
+            }
             $this.doPost("/ses/stnd/rsltSrchAuthMng/searchRsltSrchAuthDetlList.ss", params).then(function(response)
             {
                 if ( response.data.rtnCd === '00' )
@@ -422,8 +477,15 @@ export default {
                 $this.trgtAuthInfo.currentIndex = 0;
                 $this.trgtAuthInfo.first        = 0;
             }
-
-            let params = _.extend({}, $this.params,$this.trgtAuthInfo);
+            let params = {
+                'paging'            : $this.trgtAuthInfo.paging       
+              , 'rowCount'          : $this.trgtAuthInfo.rowCount     
+              , 'currentIndex'      : $this.trgtAuthInfo.currentIndex 
+              , 'totalCount'        : $this.trgtAuthInfo.totalCount   
+              , 'trgtUserOrgFullNm' : $this.params.trgtUserOrgFullNm //조회자_부서_전체_명
+              , 'trgtUserNm'        : $this.params.trgtUserNm        //조회자_명
+              , 'trgtUserId'        : $this.params.trgtUserId        //조회자_ID
+            }
             $this.doPost("/ses/stnd/rsltSrchAuthMng/searchRsltSrchAuthDetlList.ss", params).then(function(response)
             {
                 if ( response.data.rtnCd === '00' )
@@ -531,41 +593,49 @@ export default {
         {
             // 조회자/대상자 모두 선택 되었는지
             let $this = this;
-            $this.valid();
-
+            if($this.valid()==false)
+            {
+                return false;
+            }
             let params = {
                 'crud'           : 'C'
-              , 'userId'         : $this.params.userId
               , 'srchInsertlist' : $this.srchAuthInfo.insertList
               , 'trgtInsertlist' : $this.trgtAuthInfo.insertList
               , 'srvyNo'         : $this.srvyInfo.srvyNo
             }; 
             $this.doPost("/ses/stnd/rsltSrchAuthMng/saveRsltSrchAuthData.ss", params).then(function(response)
             {
-                if(response.data.rtnCd==='00'){
-                    this.alert('저장이 완료되었습니다')
+                if(response.data.rtnCd==='00')
+                {
+                    $this.alert('저장이 완료되었습니다');
+                    $this.closePopup();     
                 }
                 else
                 {
                     $this.alert(response.data.rtnMsg);    
                 }
             });
-
-//            $this.closePopup();
-
+        },
+        selectAll: function(div)
+        {
+            console.log(div);
         },
         valid: function()
         {
             let $this = this;
-
+            if(WebUtil.isNull($this.srvyInfo.srvyNo))
+            {
+                alert("설문을 선택해주세요");
+                return false;
+            }
             if($this.srchAuthInfo.insertList == null || $this.srchAuthInfo.insertList.length == 0 )
             {
-                alert("저장목록에 조회자가 없습니다");
+                alert("조회자를 저장목록에 추가해주세요");
                 return false;
             }
             if($this.trgtAuthInfo.insertList == null || $this.trgtAuthInfo.insertList.length == 0 )
             {
-                alert("저장목록에 대상자가 없습니다");
+                alert("대상자를 저장목록에 추가해주세요");
                 return false;
             }
             return true;
