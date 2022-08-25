@@ -231,9 +231,15 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .table_icons {border:1px solid #e3e3e3;display:inline-block;border-radius:5px;padding:7px 8px;margin-left:5px;background-color: #fff;}
 .table_icons:hover {background-color: #F5F5F5;color:#fff;transition:0.3s;}
 .table_icons i {font-size:14px;color:#6C757D;}
+/*
 .table_icons_s {border:1px solid #e3e3e3;display:inline-block;border-radius:5px;padding:4px 6px;margin-left:5px;background-color: #fff;}
 .table_icons_s:hover {background-color: #F5F5F5;color:#fff;transition:0.3s;}
 .table_icons_s i {font-size:12px;color:#6C757D;}
+*/
+.table_icons_s {border:1px solid #e3e3e3;background-color: #fff;color:#6C757D}
+.table_icons_s:hover {background-color: #F5F5F5 !important;transition:0.3s;border:1px solid #e3e3e3 !important;color:#6C757D !important;}
+.p-button.p-button-icon-only {width:28px !important;padding:3px 0px !important;}
+
 .list_area {margin-top:50px;max-height:390px;overflow:scroll;}
 .list_area_r {max-height:500px;overflow:scroll;}
 .input_lg .p-inputtext.p-inputtext-sm {padding:1.2rem 1rem !important;}
@@ -254,7 +260,7 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .authority_popup {overflow:hidden;}
 .authority_popup .border_box {padding:30px;}
 .authority_popup > div {width:49.5%;height:645px;overflow-y:scroll;}
-.authority_search .search_list li:last-child {min-width:50px !important;margin-top:30px;}
+.authority_search .search_list li:last-child {min-width:50px !important;margin-top:28px;}
 .authority_search .search_list li:last-child .authority_btn {margin-left:0px;}
 .authority_popup .search_list .authority_btn {width:69px;margin:30px 0px 0px 0px;}
 .authority_popup .search_list li {display:block;float:left;min-width:150px;}
