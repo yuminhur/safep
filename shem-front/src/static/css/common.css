@@ -156,7 +156,7 @@ footer .w1200 {border-top:1px solid #e3e3e3;padding:25px 0px;}
 .popup_wrap .popup_box .btn_next_sm {display:inline-block;}
 .popup_wrap .popup_box_s {width:600px;height:800px;background:#fff;border:1px solid #e3e3e3;border-radius:10px;position:absolute;padding:55px 0;top:50%;left:50%;transform:translate(-50%,-50%);}
 .popup_wrap .popup_box_lg {width:1400px;height:800px;background:#fff;border:1px solid #e3e3e3;border-radius:10px;position:absolute;padding:50px 50px;top:50%;left:50%;transform:translate(-50%,-50%);}
-.popup_wrap .tree_wrap {width:380px;height:550px;overflow:scroll;border:1px solid #e3e3e3;border-radius:10px;margin:auto;margin-top:20px;padding:5px;}
+.popup_wrap .tree_wrap {width:380px;height:550px;border:1px solid #e3e3e3;border-radius:10px;margin:auto;margin-top:20px;padding:5px;}
 .popup_wrap .popup_box_s .tree_wrap {width:440px !important;}
 .popup_wrap .tree_wrap .p-tree {border:0px;}
 .popup_wrap .popup_box .chart_wrap {width:800px;height:530px;overflow-y:scroll;box-sizing: border-box;}
@@ -274,8 +274,9 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .authority_popup_tit > div:first-child {margin-right:602px;}
 
 /*설문대상관리*/
-.authority_popup .tree_wrap {margin-top:0;width:33%;height:505px;position:relative;}
+.authority_popup .tree_wrap {margin-top:0;width:33%;height:505px;position:relative;overflow-x:hidden;}
 .authority_popup .tree_wrap a {position:absolute;bottom:30px;left:165px;}
 .tree_h {height:410px;overflow:scroll;}
 .authority_popup > div:last-child {position:relative;}
-.suvy_target {height:290px;overflow: scroll;}
+.suvy_target {height:290px;overflow-y:scroll;}
+.suvy_target_wrap > div:last-child {overflow-y:hidden !important;}
