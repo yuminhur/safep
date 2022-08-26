@@ -22,12 +22,14 @@
             :rowHover="true" 
             :resizableColumns="true" 
             >   
-                <!-- 엑셀 다운로드 -->
                 <template #header>
                     <div class="table_header_wrap_l">
                         <div style="text-align:">
                             <div>
                                 <Dropdown v-model="params.srvyEnfcYy" :options="codeList.srvyEnfcYyList" optionLabel="cdNm" optionValue="cdVal" placeholder="시행년도" v-on:change="searchWorkCharRprtList(true)"/>
+                            </div>
+                            <div>
+                                <Dropdown v-model="params.srvyEnfcYy" :options="codeList.srvyEnfcYyList" optionLabel="cdNm" optionValue="cdVal" placeholder="설문명" v-on:change="searchWorkCharRprtList(true)"/>
                             </div>
                             <div>
                                 <Button label="검색" class="authority_btn p-button-sm" v-on:click="searchWorkCharRprtList(true)"></Button>
