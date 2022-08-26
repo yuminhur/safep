@@ -5,7 +5,7 @@
                 평가 제출이 완료되었습니다.<br>
                 <span class="sub_tit_b">평가에 응해주셔서 감사드립니다.</span>
             </div>
-            <br><br>
+            <br>
             <a hef="#" class="btn_next_lg center" v-on:click="goToRsltPg">평가 결과보기</a>
         </div>
     </div>

@@ -35,7 +35,7 @@
                 </ul>
                 <div class="guide_caution">※ 본 설문은 동국제강 내 안전보건의 목적으로만 활용됩니다. </div>
             </div>
-            <br><br>
+            <br>
             <a hef="#" class="btn_next_lg center" v-on:click="srvyGuideBtn">평가 참여하기</a>
         </div>
     </div>
