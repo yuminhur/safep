@@ -18,10 +18,10 @@
                 </li>
                 <li>
                     <span class="dot_text">설문기간</span><br>
-                    <Calendar v-model="params.srvyPerFr" dateFormat="yy-mm-dd" selectionMode="single" placeholder="설문시작일" />
+                    <Calendar v-model="selectedSrvyPerFr" dateFormat="yy-mm-dd" selectionMode="single" placeholder="설문시작일" />
                 </li>
                 <li>
-                    <Calendar class="period" v-model="params.srvyPerTo" dateFormat="yy-mm-dd" selectionMode="single" placeholder="설문종료일" />
+                    <Calendar class="period" v-model="selectedSrvyPerTo" dateFormat="yy-mm-dd" selectionMode="single" placeholder="설문종료일" />
                 </li>
                 <li>
                     <span class="dot_text">진행상태</span><br>
@@ -44,12 +44,21 @@
             <a class="btn_next_m" @click="searchSrvyMngList()">검색</a>
         </div>
         <div class="border_box">
-            <DataTable 
+            <DataTable
+                ref="dt"
+                dataKey="id"
                 :value="srvyMngList" 
+                :lazy="true" 
                 :paginator="true" 
                 :rows="params.rowCount"
+                :totalRecords="params.totalCount"
                 :rowsPerPageOptions="paging.rowsPerPageOptions"
+                v-model:first="params.first"
+                :rowHover="true" 
+                :resizableColumns="true"
+                @page="onPage($event)"
                 currentPageReportTemplate="Showing {first} to {last} of {totalRecords}">
+
                 <template #header>
                     <div style="text-align:right">
                         <Button label="설문등록" class="registration_btn p-button-sm" v-on:click="showSn= true" />
@@ -124,6 +133,7 @@
 <script>
 import baseMixins   from '@/views/mixins/baseMixins.vue'
 import { WebUtil }  from '@/utils/webUtil.js'
+import { DateUtil } from '@/utils/dateUtil.js'
 
 import InputText    from 'primevue/inputtext' 
 import Dropdown     from 'primevue/dropdown'
@@ -161,11 +171,20 @@ export default {
             },
             srvyMngList:        [],
             srvyEnfcYyList:     [],
-            selectedSrvyEnfcYy: {key: '', val:''},
             srvyDivList:        [],
-            selectedSrvyDiv:    []
+            selectedSrvyEnfcYy: {key: '', val:''},
+            selectedSrvyDiv:    [],
+            selectedSrvyPerFr:  '',
+            selectedSrvyPerTo:  ''
         }
     },
+    // jcw :: 0825
+    // 1. 그리드 날짜 타입 변경 (완료)
+    // 2. 팝업
+    // 3. 설문등록
+    // 4. 조회조건 설문기간 데이터 입수 (완료)
+    // 5. totalCount 처리 (완료)
+    // 6. 조회조건 설문기간 유효성 체크 (완료)
     methods: {
         init: function() {
             let $this = this;
@@ -217,10 +236,11 @@ export default {
             
             // 조회 조건 '진행상태' 체크 여부에 따른 데이터 셋팅
             $this.setPrgsStatCd();
-
-            console.log("jcw !!날짜!! params.srvyPerFr 조회 전 :: ", $this.params.srvyPerFr);
-            console.log("jcw !!날짜!! params.srvyPerTo 조회 전 :: ", $this.params.srvyPerTo);
-
+            // 조회 조건 '설문기간' 유효성 검사 및 날짜 포매팅.            
+            if(!$this.chkVaild()) {
+                return false;
+            }
+               
             
             if(clickYn) {
                 $this.params.currentIndex = 0;
@@ -242,22 +262,27 @@ export default {
                     if(response.data["rtnCd"] == '00') {
 
                         if (!!response.data["rtnData"] && response.data["rtnData"]["srvyMngList"].length > 0) {
-                            console.log("jcw 데이터 입수 :: ");
-                            $.each(response.data["rtnData"]["srvyMngList"], function (index, item) {
+                            $.each(response.data["rtnData"]["srvyMngList"], function(index, item) {
 
                                 $this.srvyMngList.push(item);
+                                if(!!$this.srvyMngList[index].srvyPerFr) {
+                                    $this.srvyMngList[index].srvyPerFr      = DateUtil.getDate(item.srvyPerFr);
+                                    $this.srvyMngList[index].srvyPerTo      = DateUtil.getDate(item.srvyPerTo);
+                                    $this.srvyMngList[index].btnActvPerFr   = DateUtil.getDate(item.btnActvPerFr);
+                                    $this.srvyMngList[index].btnActvPerTo   = DateUtil.getDate(item.btnActvPerTo);
+                                    $this.srvyMngList[index].rsltSrchPerFr  = DateUtil.getDate(item.rsltSrchPerFr);
+                                    $this.srvyMngList[index].rsltSrchPerTo  = DateUtil.getDate(item.rsltSrchPerTo);
+                                    $this.srvyMngList[index].retryPerFr     = DateUtil.getDate(item.retryPerFr);
+                                    $this.srvyMngList[index].retryPerTo     = DateUtil.getDate(item.retryPerTo);
+                                }
                                 
                             });
                             $this.params.totalCount = response.data.totalCount;
-
                         }
 
                     } else {
                         $this.alert("설문 결과 조회 실패 :: ",response.data["rtnCd"]);
                     }
-
-                    console.log("jcw this.srvyMngList :: ", $this.srvyMngList);
-                    console.log("jcw response :: ", response);
                 }, 
                 function(error) {
                     $this.alert(error.response.data["rtnMsg"]);
@@ -266,21 +291,44 @@ export default {
         },
         setPrgsStatCd: function() {
             let $this = this;
+
             $this.params.prgsStatCd = [];
 
-            console.log("jcw setPrgsStatCd");
             if($this.params.chkPrgsSchd == "Y") {
-                console.log("jcw setPrgsStatCd chkPrgsSchd");
                 $this.params.prgsStatCd.push("SCHD");
             }
             if($this.params.chkPrgsIng == "Y") {
-                console.log("jcw setPrgsStatCd chkPrgsIng");
                 $this.params.prgsStatCd.push("ING");
             }
             if($this.params.chkPrgsCmpl == "Y") {           
-                console.log("jcw setPrgsStatCd chkPrgsCmpl");
                 $this.params.prgsStatCd.push("CMPL");
             }
+        },
+        chkVaild: function() {
+            let $this = this;
+
+            let srvyPerFr = $this.selectedSrvyPerFr;
+            let srvyPerTo = $this.selectedSrvyPerTo;
+
+            if( WebUtil.isNull(srvyPerFr) && WebUtil.isNotNull(srvyPerTo) ) {
+                alert("종료일자만 존재하고 시작일자가 입력되지 않았습니다.");
+                return false;  
+            }
+            if(WebUtil.isNotNull(srvyPerFr) && WebUtil.isNull(srvyPerTo)) {
+                alert("시작일자만 존재하고 종료일자가 입력되지 않았습니다.");
+                return false;
+            }
+            if ( WebUtil.isNotNull(srvyPerFr) && WebUtil.isNotNull(srvyPerTo) ) {                
+                if(!DateUtil.isValidTerm(srvyPerFr, srvyPerTo)) {
+                    alert("조회 조건 설문 기간의 시작일이 종료일보다 미래입니다.");
+                    return false;
+                }
+            }
+            
+            $this.params.srvyPerFr = DateUtil.getFormatDate(srvyPerFr, 'YYYYMMDD');
+            $this.params.srvyPerTo = DateUtil.getFormatDate(srvyPerTo, 'YYYYMMDD');
+
+            return true;
         }
     },
     updated: function () {
