@@ -1,6 +1,5 @@
 package com.dksys.shem.web.srvy.service;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -16,8 +15,6 @@ import com.dksys.shem.api.domain.SessionVO;
 import com.dksys.shem.exception.BizException;
 import com.dksys.shem.util.GEUtil;
 import com.dksys.shem.web.cmon.service.WorkCharEvlAnalService;
-
-import lombok.extern.slf4j.Slf4j;
 
 @Service("WorkCharEvlRsltSrchService")
 public class WorkCharEvlRsltSrchServiceImpl implements WorkCharEvlRsltSrchService

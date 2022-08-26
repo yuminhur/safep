@@ -5,7 +5,7 @@
 
 
 	<!-- 직무_스트레스_평가_분석표 조회 -->
-	<select id="searchJobStrsAnal" resultType="mybatisMap">
+	<select id="searchJobStrsAnal" resultType="MybatisMap">
 	WITH        REF_INFO AS
 	            (
 	            SELECT      SB.SRVY_NO, SB.QUST_TYPE_GRP_NO, RD.SEX_CD, RD.QUST_TYPE_CD, RD.VAL_FR, RD. VAL_TO, RD.QUTY_DIV_CD

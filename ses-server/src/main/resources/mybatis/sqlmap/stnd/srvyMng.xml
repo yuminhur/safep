@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="srvy.srvyMng">
+
+
+	<select id ="searchSrvyEnfcYyList" resultType="MybatisMap">
+	
+		SELECT      DISTINCT SRVY_ENFC_YY
+		FROM        SHEM_HEALTH.TB_SES_SRVY_BASE
+		WHERE       1=1
+		AND         DEL_YN = 'N'
+	
+	</select>
+
+	<!-- 설문 관리 조회 -->
+	<select id="searchSrvyMngList" resultType="MybatisMap">	
+	<include refid="srvyMngList"></include>
+	<include refid="SYS.PAGE"></include>	
+	</select>
+	
+	<!-- 설문 관리 조회 totalCount -->
+	<select id="searchSrvyMngListTotalCount" resultType="int">
+	<include refid="srvyMngList"></include>
+	SELECT		COUNT(1)
+	FROM		_TMP
+	</select>
+	
+	
+	<!-- 설문 관리 조회 query OBJ-->
+	<sql id="srvyMngList">
+	WITH        QUST_BASE AS
+	            (
+	            SELECT      SRVY_NO, COUNT(1) AS QUST_CNT
+	            FROM        TB_SES_QUST_BASE QB
+	            WHERE       1=1
+	            AND         DEL_YN = 'N'
+	            AND         PSTG_YN = 'Y'
+	            GROUP BY    SRVY_NO
+	            ),
+	            SRVY_TRGT AS
+	            (
+	            SELECT      SRVY_NO, COUNT(1) AS TRGT_CNT
+	            FROM        TB_SES_SRVY_TRGT ST
+	            WHERE       1=1
+	            AND         DEL_YN = 'N'
+	            GROUP BY    SRVY_NO
+	            ),
+	            SRCH_AUTH AS
+	            (
+	            SELECT      SRVY_NO, COUNT(1) AS SRCH_CNT
+	            FROM        TB_SES_RSLT_SRCH_AUTH RSA
+	            WHERE       1=1
+	            AND         DEL_YN = 'N'
+	            GROUP BY    SRVY_NO
+	            ),
+	            C_DATE AS
+	            (
+	            SELECT      TO_CHAR(SYSDATE, 'YYYYMMDD') AS C_DATE
+	            FROM        DUAL
+	            ),
+	            CMON_CD AS
+	            (
+	            SELECT      CD_VAL, CD_NM
+	            FROM        SHEM_MAIN.TB_SHEM_CD_DETL
+	            WHERE       1=1
+	            AND         CD_GRP = 'SRVY_DIV_CD'
+	            AND         USE_YN = 'Y'
+	            ),
+	            OBJ AS
+	            (
+	            SELECT      SB.SRVY_NO,
+	                        SB.SRVY_DIV_CD,
+	                        (SELECT CD_NM FROM CMON_CD X WHERE X.CD_VAL = SB.SRVY_DIV_CD) AS SRVY_DIV_NM,
+	                        SB.SRVY_ENFC_YY,
+	                        SB.SRVY_NM,
+	                        SB.SRVY_PER_FR,
+	                        SB.SRVY_PER_TO,
+	                        SB.BTN_ACTV_PER_FR,
+	                        SB.BTN_ACTV_PER_TO,
+	                        SB.RSLT_SRCH_PER_FR,
+	                        SB.RSLT_SRCH_PER_TO,
+	                        SB.RETRY_PER_FR,
+	                        SB.RETRY_PER_TO,
+	                        CASE
+	                            WHEN CD.C_DATE &gt; SB.SRVY_PER_FR AND CD.C_DATE &gt; SB.SRVY_PER_TO THEN 'SCHD'
+	                            WHEN CD.C_DATE BETWEEN SB.SRVY_PER_FR AND SB.SRVY_PER_TO THEN 'ING'
+	                            WHEN CD.C_DATE &lt; SB.SRVY_PER_TO THEN 'CMPL'
+	                        END AS PRGS_STAT_CD,
+	                        CASE
+	                            WHEN CD.C_DATE &gt; SB.SRVY_PER_FR AND CD.C_DATE &gt; SB.SRVY_PER_TO THEN '진행예정'
+	                            WHEN CD.C_DATE BETWEEN SB.SRVY_PER_FR AND SB.SRVY_PER_TO THEN '진행중'
+	                            WHEN CD.C_DATE &lt; SB.SRVY_PER_TO THEN '완료'
+	                        END AS PRGS_STAT_NM,
+	                        QB.QUST_CNT,
+	                        ST.TRGT_CNT,
+	                        SA.SRCH_CNT,
+	                        SB.CREAT_DT,
+	                        SB.CREAT_USER_ID,
+	                        SB.UPDATE_DT,
+	                        SB.UPDATE_USER_ID
+	            FROM        SHEM_HEALTH.TB_SES_SRVY_BASE SB
+	                        INNER JOIN
+	                        QUST_BASE QB
+	                        ON  SB.SRVY_NO = QB.SRVY_NO
+	                        INNER JOIN
+	                        SRVY_TRGT ST
+	                        ON  SB.SRVY_NO = ST.SRVY_NO
+	                        INNER JOIN
+	                        SRCH_AUTH SA
+	                        ON  SB.SRVY_NO = SA.SRVY_NO
+	                        LEFT OUTER JOIN
+	                        C_DATE CD
+	                        ON  1=1
+	            WHERE       1=1
+	            AND         SB.DEL_YN = 'N'
+	            <if test=' srvyEnfcYy != "" and srvyEnfcYy != null '>            
+	            AND         SB.SRVY_ENFC_YY = #{srvyEnfcYy}
+	            </if>
+	            <if test=' srvyDivCd != "" and srvyDivCd != null '>
+	            AND         SB.SRVY_DIV_CD = #{srvyDivCd}
+	            </if>
+	            <if test=' srvyNm != "" and srvyNm != null '>
+	            AND         SB.SRVY_NM LIKE '%'||#{srvyNm}||'%'
+	            </if>
+	            <if test=' srvyPerFr != "" and srvyPerFr != null and srvyPerTo != "" and srvyPerTo != null '>
+	            AND         (
+                            (SB.SRVY_PER_FR BETWEEN #{srvyPerFr} AND #{srvyPerTo} 					/* 설문시작일 조건 AND 설문종료일 조건 */
+			                            OR SB.SRVY_PER_TO BETWEEN #{srvyPerFr} AND #{srvyPerTo}) 	/* 설문시작일 조건 AND 설문종료일 조건 */                
+                			OR (#{srvyPerFr} BETWEEN SB.SRVY_PER_FR AND SB.SRVY_PER_TO
+                            			OR #{srvyPerTo} BETWEEN SB.SRVY_PER_FR AND SB.SRVY_PER_TO)
+                            )                            
+	            </if>
+	            ),
+	            _TMP AS
+	            (
+				SELECT      SRVY_NO,
+				            SRVY_DIV_CD,
+				            SRVY_DIV_NM,
+				            SRVY_ENFC_YY,
+				            SRVY_NM,
+				            SRVY_PER_FR,
+				            SRVY_PER_TO,
+				            BTN_ACTV_PER_FR,
+				            BTN_ACTV_PER_TO,
+				            RSLT_SRCH_PER_FR,
+				            RSLT_SRCH_PER_TO,
+				            RETRY_PER_FR,
+				            RETRY_PER_TO,
+				            PRGS_STAT_CD,
+				            PRGS_STAT_NM,
+				            QUST_CNT,
+				            TRGT_CNT,
+				            SRCH_CNT,
+				            CREAT_DT,
+				            CREAT_USER_ID,
+				            UPDATE_DT,
+				            UPDATE_USER_ID
+				FROM        OBJ
+				WHERE       1=1
+				<if test=' prgsStatCd.size > 0 and prgsStatCd != null '>
+				AND         PRGS_STAT_CD IN <foreach collection="prgsStatCd" item="cd" open="(" separator="," close=")">#{cd}</foreach>				
+				</if>
+				)
+	</sql>	
+</mapper>

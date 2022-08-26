@@ -4,7 +4,7 @@
 <mapper namespace="srvy.workCharEvlRsltSrch">
 
 
-	<select id ="searchSrvyNmList" resultType="mybatisMap">
+	<select id ="searchSrvyNmList" resultType="MybatisMap">
 	
 		SELECT		SRVY_NO, SRVY_NM
 		FROM		SHEM_HEALTH.TB_SES_SRVY_BASE
@@ -13,7 +13,7 @@
 	
 	</select>
 	
-	<select id ="searchSrvyEnfcYyList" resultType="mybatisMap">
+	<select id ="searchSrvyEnfcYyList" resultType="MybatisMap">
 	
 		SELECT		DISTINCT SRVY_ENFC_YY
 		FROM		SHEM_HEALTH.TB_SES_SRVY_BASE
@@ -23,10 +23,9 @@
 	</select>
 	
 	<!-- 근로자_특성_평가_결과 조회 List-->
-	<select id="searchWorkCharEvlRslt" resultType="mybatisMap">
+	<select id="searchWorkCharEvlRslt" resultType="MybatisMap">
 	   <include refid="workCharEvlRslt" />
-	   <include refid="SYS.PAGE" />
-	   
+	   <include refid="SYS.PAGE" />	   
 	</select>
 	   
 	<select id="searchWorkCharEvlRsltTotalCount" resultType="int">

@@ -5,7 +5,7 @@
 
 
 	<!-- 근로자_특성_평가_분석표 :: 직원 정보 -->
-	<select id="searchTrgtUserInfo" resultType="mybatisMap">
+	<select id="searchTrgtUserInfo" resultType="MybatisMap">
 	SELECT		WCER.SRVY_NO, 
 				WCER.TRGT_USER_ID, 
 				WCER.SRVY_RD,
@@ -27,7 +27,7 @@
 	</select>	
 
 	<!-- 근로자_특성_평가_분석표 :: 안전/불안전행동 지수, 등급, 주의력과의 관계 -->
-	<select id ="searchBhvrIdx" resultType="mybatisMap">
+	<select id ="searchBhvrIdx" resultType="MybatisMap">
 	
 		SELECT		AAA01_IDX,
 					AAA02_IDX,
@@ -144,7 +144,7 @@
 	</select>
 	
 	<!-- 근로자_특성_평가_분석표 :: 이탈행동 문항수 및 등급 -->
-	<select id ="searchBrkIdx" resultType="mybatisMap">
+	<select id ="searchBrkIdx" resultType="MybatisMap">
 	
 		SELECT		AAA01_BRK_VAL,
 					AAA02_BRK_VAL,
@@ -244,7 +244,7 @@
 	</select>
 	
 	<!-- 근로자_특성_평가_분석표 :: 안전소양 지수, 합계, 등급 -->
-	<select id ="searchKnlgIdx" resultType="mybatisMap">
+	<select id ="searchKnlgIdx" resultType="MybatisMap">
 	
 		SELECT		KNLG_9,
 					KNLG_14,
@@ -291,7 +291,7 @@
 	</select>
 	
 	<!-- 근로자_특성_평가_분석표 :: 최근 3년 사고 경험 정도 (질문, 점수) -->
-	<select id ="searchAcdtDgr" resultType="mybatisMap">
+	<select id ="searchAcdtDgr" resultType="MybatisMap">
 	
 		SELECT		MAX(A.QUST_CNTN_1) 	AS QUST_CNTN_1, 
 					MAX(A.INDC_1) 		AS INDC_1, 
