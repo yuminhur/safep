@@ -2,12 +2,16 @@
     <div class="w1200 cont_s center">
         <ul class="main_menu">
             <li>
+                <div>근로자 안전특성 평가</div>
+                <div>평가기간 : 2022.10.01 - 10.31</div>
                 <img :src="require('@/static/img/custom/menu1.png')" class="logo"><br>
                <router-link to="/ses/srvy/srvyGuide/WORK_CHAR">
                     <Button type="button" label="시작하기" class="p-button-primary"></Button>
                </router-link>
             </li>
             <li>
+                <div>직무스트레스 평가</div>
+                <div>평가기간 : 2022.10.01 - 10.31</div>
                 <img :src="require('@/static/img/custom/menu2.png')" class="logo"><br>
                 <router-link to="/ses/srvy/srvyGuide/JOB_STRS">
                     <Button type="button" label="시작하기" class="p-button-primary"></Button>
