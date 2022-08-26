@@ -167,7 +167,7 @@ export default {
                 {field: "empNo"              , header: "사번"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "jobDivCdNm"         , header: "직무 구분"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
              // {field: "jobDivCd"           , header: "직무 구분"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "cnsvPer"            , header: "근속 기간"	    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "cnsvPer"            , header: "근속 연수"	    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "obsrVal"            , header: "준수"	        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "habiVal"            , header: "습관"	        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "attnVal"            , header: "주의력"         , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
