@@ -1,6 +1,6 @@
 <template>
-<div class="tree_wrap left" style="height:900px; width:450px; ">
-    <div class="tree_h" style="height:900px; width:450px;  text-align: center ">
+<div class="tree_wrap left">
+    <div class="tree_h">
         <Tree 
             selectionMode="single"
             :value="orgList" 
@@ -9,7 +9,7 @@
             v-model:selectionKeys="selectedKeys"
             >
         </Tree>
-        <a class="btn_next_sm" style="position:fixed; bottom:50px;;" >선택</a>
+        <a class="btn_next_sm">선택</a>
     </div>
 </div>
 </template>
