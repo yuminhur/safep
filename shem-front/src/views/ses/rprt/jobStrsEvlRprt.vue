@@ -165,6 +165,7 @@ export default {
                 {field: "srvyRd"        , header: "설문 회차"   , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "upprOrgId3"    , header: "실(공장)"    , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "upprOrgId2"    , header: "담당"        , hidden : false ,  sortable: true , bodyStyle: {}                           },
+                {field: "upprOrgId1"    , header: "팀"          , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "orgId"         , header: "소속(파트)"  , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "empNm"         , header: "성명"        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "empNo"         , header: "사번"        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },

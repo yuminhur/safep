@@ -24,15 +24,7 @@
             </div>
             <br>
             <div class="authority_popup suvy_target_wrap">
-                <div class="tree_wrap left">
-                    <div class="tree_h">
-                        <OrgTree></OrgTree>
-                        <!-- <Tree :value="nodes" selectionMode="checkbox" v-model:selectionKeys="selectedKeys3"
-                        @nodeSelect="onNodeSelect" @nodeUnselect="onNodeUnselect">
-                        </Tree> -->
-                    </div>
-                    <a class="btn_next_sm">선택</a>
-                </div>
+                <OrgPersonTree></OrgPersonTree>
                 <div class="border_box right" style="width:65%;height:505px;">
                      <ul class="search_list">
                         <li>
@@ -108,7 +100,7 @@ import ColumnGroup   from 'primevue/columngroup'
 import Column        from 'primevue/column'
 import Button        from 'primevue/button'
 import { WebUtil }   from '@/utils/webUtil';
-import OrgTree       from '@/components/orgTree.vue'
+import OrgPersonTree       from '@/components/orgPersonTree.vue'
 
 export default {
     mixins: [baseMixins],
@@ -121,7 +113,7 @@ export default {
       , ColumnGroup
       , Row
       , Checkbox
-      , OrgTree
+      , OrgPersonTree
     },
     data: function() {
         return {
