@@ -135,6 +135,15 @@
             </table>
             <!--안전소양-->
             <table v-if="roleCd=='SYS' || roleCd=='OPER'" class="table_b">
+                <colgroup>
+                        <col width="17%">
+                        <col width="12%">
+                        <col width="12%">
+                        <col width="12%">
+                        <col width="12%">
+                        <col width="12%">
+                        <col width="23%">
+                    </colgroup>
                 <tbody>
                     <tr class="table_tit">
                         <th rowspan="2">안전소양</th>
