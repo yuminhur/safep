@@ -1,34 +1,8 @@
-<template>
-    <div class="w1800 cont center">
+    <template>
+        <OrgPersonTree @selectOrg="selectOrg"></OrgPersonTree>
+    <div class="w1200 cont center">
         <div class="tit_a">근로자 안전특성 평가 결과 리포트</div>
-        <br><br>
-        <!-- 검색조건 영역 -->
-        <div class="border_box_n">
-            <ul class="search_list">
-                <li>
-                    <span class="dot_text">시행 연도</span><br>
-                    <Dropdown v-model="params.srvyEnfcYy" :options="codeList.srvyEnfcYyList" optionLabel="cdNm" optionValue="cdVal" placeholder="시행년도" />
-                </li>
-                <li>
-                    <span class="dot_text">설문 명</span><br>
-                    <InputText class="p-inputtext-sm" type="text" v-model="params.srvyNm" placeholder="" />
-                </li>
-                <li>
-                    <span class="dot_text">부서 명</span><br>
-                    <InputText class="p-inputtext-sm" type="text" v-model="params.orgId" placeholder="" />
-                    <!-- <a class="tree_btn" v-on:click="showYn= true">검색</a> -->
-                </li>
-                <li>
-                    <span class="dot_text">성명</span><br>         
-                    <InputText class="p-inputtext-sm" type="text" v-model="params.empNm" placeholder="" />       
-                </li>
-                <li>
-                    <span class="dot_text">사번</span><br>     
-                    <InputText class="p-inputtext-sm" type="text" v-model="params.empNo" placeholder="" />              
-                </li>
-            </ul>
-            <a class="btn_next_m" v-on:click="searchWorkCharRprtList(true)">검색</a>
-        </div>    
+        <br><br>    
         <!-- 리스트 영역 --> 
         <div class="border_box">
             <DataTable 
@@ -50,6 +24,16 @@
             >   
                 <!-- 엑셀 다운로드 -->
                 <template #header>
+                    <div class="table_header_wrap_l">
+                        <div style="text-align:">
+                            <div>
+                                <Dropdown v-model="params.srvyEnfcYy" :options="codeList.srvyEnfcYyList" optionLabel="cdNm" optionValue="cdVal" placeholder="시행년도" v-on:change="searchWorkCharRprtList(true)"/>
+                            </div>
+                            <div>
+                                <Button label="검색" class="authority_btn p-button-sm" v-on:click="searchWorkCharRprtList(true)"></Button>
+                            </div>
+                        </div>
+                    </div>
                     <div style="text-align: right" class="excel_btn">
                         <Button label="Excel download" v-on:click="downExcel"></Button>
                     </div>
@@ -92,21 +76,25 @@ import ColumnGroup from 'primevue/columngroup'
 import Row         from 'primevue/row'
 import Button      from 'primevue/button'
 import baseMixins  from '@/views/mixins/baseMixins.vue'
+import {SessionUtil} from '@/utils/sessionUtil.js'
 
 import WorkCharEvlAnal   from '@/views/ses/srvy/workCharEvlAnal.vue'
+import OrgPersonTree from '@/components/orgPersonTree.vue'
+import { WebUtil } from '@/utils/webUtil.js'
 
 export default {
     mixins : [baseMixins],
     components: {
-        InputText
-      , Dropdown
-      , DataTable
-      , Column
-      , ColumnGroup
-      , Row
-      , Button
-      , WorkCharEvlAnal
-    },
+    InputText,
+    Dropdown,
+    DataTable,
+    Column,
+    ColumnGroup,
+    Row,
+    Button,
+    WorkCharEvlAnal,
+    OrgPersonTree
+},
     data() {
         return {            
             params : {
@@ -145,6 +133,10 @@ export default {
         initData: function()
         {
             let $this = this;
+            let userInfo = SessionUtil.getUserInfo();
+            if(WebUtil.isNotNull(userInfo)){
+                $this.params.orgId = userInfo.orgNm;
+            }
             $this.initCdList();
         },
         initCdList: function()
@@ -215,14 +207,12 @@ export default {
                 {
                     $this.rprtData.rprtList = response.data.rtnData.workCharRprtList;
                     $this.params.totalCount = response.data.totalCount;
-            console.log($this.rprtData.rprtList );
                 }
                 else
                 { 
                    $this.alert(response.data.rtnMsg);
                 }
             });
-            console.log('머얌');
         },
         //분석표 팝업
         openAnal: function(data)
@@ -241,6 +231,12 @@ export default {
             console.log(event);
             this.params.currentIndex = event.page;
             this.searchWorkCharRprtList();
+        },
+        selectOrg: function(node)
+        {
+            let $this = this;
+            $this.params.orgId = node.label;
+            $this.searchWorkCharRprtList();
         }
     },
     mounted: function() {
