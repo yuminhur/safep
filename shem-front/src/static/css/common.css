@@ -20,7 +20,7 @@ ul {padding:0px;margin:0;}
 .sub_tit_c {font-size:14px;color:#737373;font-weight:500;line-height:24px;}
 .border_box {border:1px solid #e3e3e3;border-radius:10px;padding:40px;background:#fff;}
 .border_box_n {border:1px solid #e3e3e3;border-radius:10px;padding:30px 40px;background:#fff;margin-bottom:12px;}
-.btn_next_lg {padding:12px 48px;background:#002452;border-radius:50px;color:#fff;font-weight:500;margin:25px 5px 0px 5px;display:inline-block;}
+.btn_next_lg {padding:12px 42px;background:#002452;border-radius:50px;color:#fff;font-weight:500;margin:25px 5px 0px 5px;display:inline-block;}
 .btn_next_m {width:134px;height:42px;line-height:42px;background:#002452;border-radius:50px;color:#fff;font-weight:500;margin:auto;margin-top:30px;display:block;}
 .btn_next:hover {transition:0.3s;filter: brightness(65%);}
 .btn_next {width:134px;height:42px;line-height:42px;background:#002452;border-radius:50px;color:#fff;font-weight:500;margin:auto;margin:30px 5px 0px 5px;display:inline-block;}
