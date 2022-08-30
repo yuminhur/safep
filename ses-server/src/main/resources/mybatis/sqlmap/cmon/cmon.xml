@@ -50,6 +50,7 @@
 	                ON  CD.CD_GRP  =  CG.CD_GRP 
 	                AND CD.USE_YN = 'Y'
 	WHERE    1=1
+	AND      CG.USE_YN = 'Y'
 	AND      CG.CD_GRP = #{cdGrp}
 	ORDER BY CD.SORT_ORDR
     </select>
