@@ -3,19 +3,15 @@
         <ul class="main_menu">
             <li>
                 <div>근로자 안전특성 평가</div>
-                <div>평가기간 : 2022.10.01 - 10.31</div>
+                <div>{{getSrvyTerm('WORK_CHAR')}}</div>
                 <img :src="require('@/static/img/custom/menu1.png')" class="logo"><br>
-               <router-link to="/ses/srvy/srvyGuide/WORK_CHAR">
-                    <Button type="button" label="시작하기" class="p-button-primary"></Button>
-               </router-link>
+                <Button type="button" class="p-button-primary" @click="gotoLink('WORK_CHAR')">{{getLinkText('WORK_CHAR')}}</Button>
             </li>
             <li>
                 <div>직무스트레스 평가</div>
-                <div>평가기간 : 2022.10.01 - 10.31</div>
+                <div>{{getSrvyTerm('JOB_STRS')}}</div>
                 <img :src="require('@/static/img/custom/menu2.png')" class="logo"><br>
-                <router-link to="/ses/srvy/srvyGuide/JOB_STRS">
-                    <Button type="button" label="시작하기" class="p-button-primary"></Button>
-                </router-link>
+                <Button type="button" class="p-button-primary" @click="gotoLink('JOB_STRS')">{{getLinkText('JOB_STRS')}}</Button>
             </li>
             <!--
             <li>
@@ -31,6 +27,7 @@
 
 <script>
 import { ComUtil } from '@/utils/commonUtil.js'
+import { SessionUtil } from '@/utils/sessionUtil.js'
 import baseMixins from '@/views/mixins/baseMixins.vue'
 import router from '@/router'
 import Button from 'primevue/button'
@@ -66,15 +63,49 @@ export default {
                 router.replace({name: 'home'});
             }
         },
-    },
-    updated: function () {
-    
+        gotoLink(srvyDivCd) {
+            const srvyInfo = _.find(SessionUtil.getSrvyTrgtList(), function(srvy) { return srvy.srvyDivCd ===  srvyDivCd });
+            if ( srvyInfo ) {
+                if ( srvyInfo.srvyPrcsStatCd === 'CPL' ) {
+                    if ( srvyDivCd === 'WORK_CHAR' ) {
+                        router.push({name: 'srvy/workCharEvlRsltSrch'});
+                    } else {
+                        router.push({name: 'srvy/jobStrsEvlRsltSrch'});
+                    }
+                } else {
+                    router.push({
+                        name: 'srvy/srvyGuide',
+                        params: {
+                            srvyDivCds: srvyDivCd
+                        }
+                    });
+                }
+            }
+        },
+        getSrvyTerm: function(srvyDivCd) {
+            const srvyInfo = _.find(SessionUtil.getSrvyTrgtList(), function(srvy) { return srvy.srvyDivCd ===  srvyDivCd });
+            if ( !!srvyInfo ) {
+                return '평가기간 : ' + this.formatDate(srvyInfo.srvyPerFr) + ' ~ ' + this.formatDate(srvyInfo.srvyPerTo);
+            } else {
+                return '';
+            }
+        },
+        getLinkText(srvyDivCd) {
+            const srvyInfo = _.find(SessionUtil.getSrvyTrgtList(), function(srvy) { return srvy.srvyDivCd ===  srvyDivCd });
+            if ( srvyInfo ) {
+                if ( srvyInfo.srvyPrcsStatCd === 'CPL' ) {
+                    return '결과보기';
+                } else {
+                    return '평가시작';
+                }
+            } else {
+                return '준비중';
+            }
+        }
     },
     computed: {
-    
-    },
-    watch: {
-    
+
+
     },
     mounted: function() {
         let $this = this;
