@@ -149,9 +149,9 @@ export default [
 
     // 직무스트레스평가 참조치관리
     {
-        path     : '/ses/stnd/jobStrsEvlMng',
-        name     : 'stnd/jobStrsEvlMng',
-        component: () => import('@/views/ses/stnd/jobStrsEvlMng.vue'),
+        path     : '/ses/stnd/jobStrsEvlRefMng',
+        name     : 'stnd/jobStrsEvlRefMng',
+        component: () => import('@/views/ses/stnd/jobStrsEvlRefMng.vue'),
         props    : true,
         meta     : {
             requiresAuth : true,

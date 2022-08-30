@@ -24,8 +24,8 @@
             </div>
             <br>
             <div class="authority_popup suvy_target_wrap">
-                <OrgPersonTree></OrgPersonTree>
-                <div class="border_box right" style="width:65%;height:505px;">
+                <CheckBoxTree @selectOrg="selectOrg"></CheckBoxTree>
+                <div class="border_box right" >
                      <ul class="search_list">
                         <li>
                             <span class="dot_text">소속</span><br>
@@ -36,17 +36,17 @@
                             <span class="dot_text">성명</span><br>
                             <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model.trim="params.trgtUserNm" placeholder="성명" v-on:keyup.enter="searchSrvyTrgt(true)"/>
                         </li>
-                        <li>
+                        <!-- <li>
                             <span class="dot_text">ID</span><br>
                             <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model.trim="params.trgtUserId" placeholder="ID" v-on:keyup.enter="searchSrvyTrgt(true)"/>
-                        </li>
+                        </li> -->
                         <li>
                             <Button label="검색" class="authority_btn p-button-sm" v-on:click="searchSrvyTrgt(true)" />
                         </li>
                     </ul>
                     <br><br>
                     <div class="suvy_target">
-                        <!-- 조회자 조회목록 -->
+                        <!-- 설문대상 조회목록 -->
                         <DataTable  
                             class="p-datatable-sm"  
                             dataKey="id1"
@@ -100,7 +100,7 @@ import ColumnGroup   from 'primevue/columngroup'
 import Column        from 'primevue/column'
 import Button        from 'primevue/button'
 import { WebUtil }   from '@/utils/webUtil';
-import OrgPersonTree       from '@/components/orgPersonTree.vue'
+import CheckBoxTree from '@/components/checkBoxTree.vue'
 
 export default {
     mixins: [baseMixins],
@@ -113,7 +113,7 @@ export default {
       , ColumnGroup
       , Row
       , Checkbox
-      , OrgPersonTree
+      , CheckBoxTree
     },
     data: function() {
         return {
@@ -138,8 +138,9 @@ export default {
               , first         : 0
               , colModels     : []
               , srchRsltList  : [] //조회_결과_리스트
+              , trgtPersonList: [] //대상_사람_별_리스트
               , selectedData  : [] //선택 리스트
-              , deleteList    : [] // 삭제 선택 리스트
+              , deleteList    : [] //삭제 선택 리스트
               , insertList    : [] //삭제 리스트
               , rsltCheckAll  :''
               , isrtCheckAll  :''
@@ -219,7 +220,7 @@ export default {
             ([  
                 {field: "trgtUserOrgFullNm" , header: "소속"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  }                                    },
                 {field: "trgtUserNm"        , header: "성명"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}, headerStyle:{ 'width':'16%' }     },
-                {field: "trgtUserId"        , header: "ID"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  }, headerStyle:{ 'width':'16%' }     },
+                // {field: "trgtUserId"        , header: "ID"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  }, headerStyle:{ 'width':'16%' }     },
             ]);
         },
         //설문대상 조회
@@ -254,9 +255,6 @@ export default {
                 { 
                     $this.srvyTrgtInfo.srchRsltList = response.data.rtnData.srchRsltList;
                     $this.srvyTrgtInfo.totalCount   = response.data.totalCount;
-
-                    console.log(response.data.rtnData.srchRsltList);
-                    console.log($this.srvyTrgtInfo.srchRsltList);
                 }
                 else
                 {
@@ -264,7 +262,6 @@ export default {
                     $this.alert(response.data.rtnMsg);    
                 }
             });
-                console.log($this.srvyTrgtInfo.srchRsltList);
         },
         onPageSrvyTrgt(event) 
         {
@@ -281,8 +278,7 @@ export default {
         delRow: function()
         {
             
-        },
-       
+        },       
         selectAll: function(div)
         {
             console.log(div);
@@ -301,6 +297,30 @@ export default {
             //     return false;
             // }
             return true;
+        },
+        //부서 선택 시
+        selectOrg: function(node)
+        {
+            let $this    = this;
+            const params = { 'ordId' : node.key }
+            
+            $this.doPost("/ses/stnd/srvyTrgtMng/searchTrgtPerson.ss", params).then(function(response)
+            {   
+                if ( response.data.rtnCd === '00' )
+                {
+                    $this.srvyTrgtInfo.trgtPersonList = response.data.rtnData.trgtPersonList;
+                }
+                else
+                {
+                    $this.alert(response.data.rtnMsg);    
+                }
+            });
+
+            console.log($this.srvyTrgtInfo.trgtPersonList);
+        },  
+        unSelectOrg: function(node)
+        {
+
         },
         //닫기
         closePopup: function(){

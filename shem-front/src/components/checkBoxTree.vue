@@ -1,5 +1,5 @@
 <template>
-<div class="tree_wrap left" style="width:28%" >
+<div class="tree_wrap left" >
     <div class="tree_h">
         <Tree 
             selectionMode="checkbox"
