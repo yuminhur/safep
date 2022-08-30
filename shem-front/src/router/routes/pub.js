@@ -63,9 +63,9 @@ export default [
     },
     // 직무스트레스 참조치관리
     {
-        path: '/pub/jobStrsEvlMng',
-        name: 'pub/jobStrsEvlMng',
-        component: () => import('@/views/pub/jobStrsEvlMng.vue'),
+        path: '/pub/jobStrsEvlRefMng',
+        name: 'pub/jobStrsEvlRefMng',
+        component: () => import('@/views/pub/jobStrsEvlRefMng.vue'),
         meta: {
             requiresAuth: false
         }
