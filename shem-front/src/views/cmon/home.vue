@@ -90,7 +90,7 @@ export default {
                 return '';
             }
         },
-        getLinkText(srvyDivCd) {
+        getLinkText: function(srvyDivCd) {
             const srvyInfo = _.find(SessionUtil.getSrvyTrgtList(), function(srvy) { return srvy.srvyDivCd ===  srvyDivCd });
             if ( srvyInfo ) {
                 if ( srvyInfo.srvyPrcsStatCd === 'CPL' ) {
@@ -102,10 +102,6 @@ export default {
                 return '준비중';
             }
         }
-    },
-    computed: {
-
-
     },
     mounted: function() {
         let $this = this;
