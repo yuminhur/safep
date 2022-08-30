@@ -1,5 +1,5 @@
     <template>
-        <OrgPersonTree @selectOrg="selectOrg"></OrgPersonTree>
+        <OrgSelectTree @selectOrg="selectOrg"></OrgSelectTree>
     <div class="w1200 cont center">
         <div class="tit_a">근로자 안전특성 평가 결과 리포트</div>
         <br><br>    
@@ -81,7 +81,7 @@ import baseMixins  from '@/views/mixins/baseMixins.vue'
 import {SessionUtil} from '@/utils/sessionUtil.js'
 
 import WorkCharEvlAnal   from '@/views/ses/srvy/workCharEvlAnal.vue'
-import OrgPersonTree from '@/components/orgPersonTree.vue'
+import OrgSelectTree from '@/components/orgSelectTree.vue'
 import { WebUtil } from '@/utils/webUtil.js'
 
 export default {
@@ -95,7 +95,7 @@ export default {
     Row,
     Button,
     WorkCharEvlAnal,
-    OrgPersonTree
+    OrgSelectTree
 },
     data() {
         return {            

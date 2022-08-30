@@ -127,7 +127,7 @@ export default {
       , RsltSrchAuthDetl
     },
     data: function() {
-        return {            
+        return {   
             showYn: false
             //결과 조회 권한 기본 params
           , authBaseParams : {
@@ -351,7 +351,7 @@ export default {
         // {
         //     let $this = this;
         //     //$this.authReg.modalShow = true;
-        //     $this.$refs.orgPersonTreePopup.openPopup();
+        //     $this.$refs.orgSelectTree.openPopup();
         // },
         // onNodeSelect: function(node) {
         //     console.log('onNodeSelect');
