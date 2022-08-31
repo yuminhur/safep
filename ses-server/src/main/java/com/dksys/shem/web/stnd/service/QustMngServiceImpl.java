@@ -61,6 +61,10 @@ public class QustMngServiceImpl implements QustMngService
 				{
 					dao.insert("stnd.qustMng.insertQustBase", param);
 				}
+				else
+				{
+					dao.insert("stnd.qustMng.updateQustBase", param);
+				}
 			}
 		}
 	}

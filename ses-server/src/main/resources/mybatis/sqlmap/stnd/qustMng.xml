@@ -68,11 +68,6 @@
     FROM    TB_SES_EXAM_BASE A
     WHERE   1 = 1
     AND     A.DEL_YN = 'N'
-    <if test=" srvyNo != null and srvyNo != '' ">
-    AND     EXISTS(SELECT 1
-                   FROM   TB_SES_QUST_BASE
-                   WHERE  SRVY_NO = #{srvyNo})
-    </if>
     </select>
     
     <insert id="insertQustBase">
@@ -122,6 +117,20 @@
 		,#{updateUserId}
 	)
     </insert>
+    
+    <update id="updateQustBase">
+    UPDATE TB_SES_QUST_BASE
+    SET    UPDATE_USER_ID = #{updateUserId}
+		  ,UPDATE_DT      = SYSDATE
+		  ,QUST_ORDR      = #{qustOrdr}
+		  ,QUST_CNTN      = #{qustCntn}
+		  ,EXAM_TYPE_NO   = #{examTypeNo}
+		  ,SAFE_KNLG_YN   = #{safeKnlgYn}
+		  ,PSTG_YN        = #{pstgYn}
+    WHERE  1 = 1
+    AND    SRVY_NO = #{srvyNo}
+    AND    QUST_NO = #{qustNo}
+    </update>
     
     <update id="updateQustBaseDelYn">
 	UPDATE TB_SES_QUST_BASE
