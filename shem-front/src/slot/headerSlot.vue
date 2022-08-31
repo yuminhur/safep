@@ -41,7 +41,7 @@
                             <router-link to="/ses/stnd/qustMng">질문관리</router-link>
                             <router-link to="/ses/stnd/srvyTrgtMng">설문대상관리</router-link>
                             <router-link to="/ses/stnd/rsltSrchAuthMng">결과조회권한관리</router-link>
-                            <router-link to="/ses/stnd/jobStrsEvlRefMng">참조치관리</router-link>
+                            <router-link to="/ses/stnd/jobStrsEvlRefMng">참고치관리</router-link>
                         </div>
                     </li>
                 </ul>

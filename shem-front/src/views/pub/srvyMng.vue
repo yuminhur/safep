@@ -194,7 +194,7 @@
                             <th>직무스트레스 참고치</th>
                             <td>
                                 <Dropdown v-model="selectedCity" :options="cities" optionLabel="name"
-                                    placeholder="2022 공단 참조치" />
+                                    placeholder="2022 공단 참고치" />
                             </td>
                         </tr>
                         <tr>

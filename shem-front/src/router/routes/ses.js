@@ -147,7 +147,7 @@ export default [
         }
     },
 
-    // 직무스트레스평가 참조치관리
+    // 직무스트레스평가 참고치관리
     {
         path     : '/ses/stnd/jobStrsEvlRefMng',
         name     : 'stnd/jobStrsEvlRefMng',

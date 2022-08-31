@@ -61,7 +61,7 @@ export default [
             requiresAuth: false
         }
     },
-    // 직무스트레스 참조치관리
+    // 직무스트레스 참고치관리
     {
         path: '/pub/jobStrsEvlRefMng',
         name: 'pub/jobStrsEvlRefMng',

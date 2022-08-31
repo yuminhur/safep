@@ -11,7 +11,7 @@
                 <li><router-link to="/pub/qustMng" class="navi_home">질문관리</router-link></li>
                 <li><router-link to="/pub/rsltSrchAtrtMng" class="navi_home">결과조회 권한관리</router-link></li>
                 <li><router-link to="/pub/srvyTrgtMng" class="navi_home">설문대상관리</router-link></li>
-                <li><router-link to="/pub/jobStrsEvlRefMng" class="navi_home">직무스트레스평가 참조치관리</router-link></li>
+                <li><router-link to="/pub/jobStrsEvlRefMng" class="navi_home">직무스트레스평가 참고치관리</router-link></li>
             </ul>
             <ul style="display:inline-block; float:right">
                 <li><router-link to="/pub/srvyGuide" class="navi_home">설문시작</router-link></li>
