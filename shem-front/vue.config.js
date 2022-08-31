@@ -5,20 +5,26 @@
 
 module.exports = {
 	lintOnSave: false,
+	pages: {
+		index: {
+			title: '안전환경 시스템',
+			entry: 'src/main.js'
+		}
+	},
 	devServer: {
 		// overlay: false,
 		proxy: {
 			'.sm$': {
 				target: 'http://10.90.9.42:8300',
-				ws: true,
+				ws: true
 			},
 			'.ss$': {
 				target: 'http://10.90.9.42:8320',
-				ws: true,
+				ws: true
 			},
 			'.sp$': {
 				target: 'http://10.90.9.42:8310',
-				ws: true,
+				ws: true
 			}
 
 			/*
