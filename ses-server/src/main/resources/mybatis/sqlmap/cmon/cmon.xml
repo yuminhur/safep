@@ -28,6 +28,52 @@
 			 A.ORG_ID
     </select>
     
+    <select id="searchOrgPersonTree" resultType="MybatisMap">
+	WITH ORG_TMP AS
+	(
+	   SELECT A.ORG_ID
+		      ,A.ORG_NM
+		      ,A.UP_ORG_ID
+		      ,A.UNIT_FULL_SORT_KEY
+		      ,A.SORT_KEY
+		FROM   SHEM_MAIN.ORG_UNIT A
+		       INNER JOIN SHEM_MAIN.ORG_UNIT B
+		       ON  B.ORG_ID = A.UP_ORG_ID
+		WHERE  1 = 1
+		AND    A.USAGE_STATE   = 'A' 
+		AND    A.COM_ORG_ID    = 'DKS'
+		AND    A.UNIT_TYPE_CD  = 'EMP'
+		START WITH A.UP_ORG_ID = 'DKS'
+		CONNECT BY PRIOR A.ORG_ID = A.UP_ORG_ID
+	)
+	SELECT A.ORG_ID
+		  , A.ORG_NM
+		  , A.UP_ORG_ID
+		  , B.DISPLAY_NAME
+		  , B.SABUN
+		  , B.SOCIAL_PER_ID
+	FROM   ORG_TMP A
+	       INNER JOIN SHEM_MAIN.ORG_PERSON B
+	       ON  B.ORG_ID = A.UP_ORG_ID
+	WHERE  1 = 1
+	AND    B.USAGE_STATE = 'A' 
+	AND	 B.COM_ORG_ID  = 'DKS' --회사_코드
+	AND    B.MEM_TYPE_CD = 'EMP' -- 데이터 NULL
+	AND    B.EXIT_DATE IS NULL
+	AND    B.SHARE_YN = 'N'
+	--AND	 B.LOCAL_EMP_YN ='N'
+	ORDER BY TO_NUMBER(SUBSTR(A.UNIT_FULL_SORT_KEY||'\', 1, INSTR(A.UNIT_FULL_SORT_KEY||'\', '\', 1)-1)),
+			 TO_NUMBER(NVL(SUBSTR(A.UNIT_FULL_SORT_KEY||'\', INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 1)+1, (INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)-INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 1))-1), 0)),
+			 TO_NUMBER(NVL(SUBSTR(A.UNIT_FULL_SORT_KEY||'\', INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)+1, (INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)-INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 2))-1), 0)),
+			 TO_NUMBER(NVL(SUBSTR(A.UNIT_FULL_SORT_KEY||'\', INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)+1, (INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)-INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 3))-1), 0)),
+			 TO_NUMBER(NVL(SUBSTR(A.UNIT_FULL_SORT_KEY||'\', INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)+1, (INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)-INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 4))-1), 0)),
+			 TO_NUMBER(NVL(SUBSTR(A.UNIT_FULL_SORT_KEY||'\', INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)+1, (INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)-INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 5))-1), 0)),
+			 TO_NUMBER(NVL(SUBSTR(A.UNIT_FULL_SORT_KEY||'\', INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)+1, (INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)-INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 6))-1), 0)),
+			 TO_NUMBER(NVL(SUBSTR(A.UNIT_FULL_SORT_KEY||'\', INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)+1, (INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 8)-INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 7))-1), 0)),
+			 A.SORT_KEY,
+			 A.ORG_ID
+    </select>
+    
     <select id="downloadExcel" resultType="MybatisMap">
 	SELECT  TITLE_CODE
            ,ENT_CODE
