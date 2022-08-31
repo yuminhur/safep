@@ -13,9 +13,9 @@ const baseMixins = {
         return {
             paging: {
                 paging        : 'Y',
-                pageCount     : 10,
+                pageCount     : 20,
                 currentPageNo : 0,
-                rowsPerPageOptions: [5, 10, 15]
+                rowsPerPageOptions: [20, 50, 100]
             },
         }
     },

@@ -5,14 +5,11 @@ import _ from "lodash";
 import store from '@/store'
 import router from '@/router'
 import VueCookies from 'vue3-cookies'
-import $ from 'jquery' // 프로젝트 경로에서 설치 npm install jquery
+import $ from 'jquery'
 import mitt from 'mitt'
 import globalMethods from '@/utils/globalMethods.js'
 import { WebUtil } from '@/utils/webUtil.js'
 import PrimeVue from 'primevue/config';
-
-// 날짜 안되면 다시 넣기 path
-//npm install --save-dev @types/node
 
 /**
  * vue3-cookies
@@ -36,18 +33,6 @@ import PrimeVue from 'primevue/config';
 
 /**
  * npm i jquery-ui
- */
-
-/**
- * Vue 3 Datepicker 적용버전
- * https://vue3datepicker.com
- * npm install vue3-date-time-picker --save
- */
-
-/**
- * npm install vue3-loading-overlay -> npm install --save vue-loading-overlay
- * https://moyoujun.github.io/vue3-loading-overlay/ 
- * components/loading.vue
  */
 
 /**
@@ -75,11 +60,6 @@ import PrimeVue from 'primevue/config';
 /**
  * Axios
  * npm install --save axios
- */
-
-/**
- * 
- * npm install --save vuex-persistedstate
  */
 
 /**
