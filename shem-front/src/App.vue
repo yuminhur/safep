@@ -12,7 +12,7 @@
 
         </template>
     </main-slot>
-
+<!--
     <footer>
         <footer-slot>
             <template v-slot:footer>
@@ -20,7 +20,7 @@
             </template>
         </footer-slot>
     </footer>
-
+-->
 </template>
 
 <script>
@@ -36,7 +36,7 @@ import '@/static/css/component.css'
 // @ is an alias to /src
 import headerSlot from '@/slot/headerSlot.vue'
 import mainSlot from '@/slot/mainSlot.vue'
-import footerSlot from '@/slot/footerSlot.vue'
+// import footerSlot from '@/slot/footerSlot.vue'
 
 import { SessionUtil } from '@/utils/sessionUtil.js'
 import * as types from '@/store/mutation-types'
@@ -45,7 +45,7 @@ export default {
     components: {
         'header-slot' : headerSlot,
         'main-slot'   : mainSlot,
-        'footer-slot' : footerSlot,
+        // 'footer-slot' : footerSlot,
     },
     data: function() {
         return {
