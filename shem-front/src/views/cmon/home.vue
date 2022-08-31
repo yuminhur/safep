@@ -87,7 +87,7 @@ export default {
             if ( !!srvyInfo ) {
                 return '평가기간 : ' + this.formatDate(srvyInfo.srvyPerFr) + ' ~ ' + this.formatDate(srvyInfo.srvyPerTo);
             } else {
-                return '';
+                return '평가 기간이 아닙니다';
             }
         },
         getLinkText: function(srvyDivCd) {
