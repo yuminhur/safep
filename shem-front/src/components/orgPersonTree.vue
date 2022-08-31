@@ -77,87 +77,137 @@ export default {
 
                     idx_1 = orgList.length - 1;
                 }
-                else if ( rawDataList[i].level === 2 ) {
+                else 
+                {
+                    let orgInfo = {};
+                    let orgChildInfo = {};
+
+                    switch ( rawDataList[i].level )
+                    {
+                        case 2: orgInfo = orgList[idx_1];   break;
+                        case 3: orgInfo = orgList[idx_1].children[idx_2];   break;
+                        case 4: orgInfo = orgList[idx_1].children[idx_2].children[idx_3];   break;
+                        case 5: orgInfo = orgList[idx_1].children[idx_2].children[idx_3].children[idx_4];   break;
+                    }
 
                     // 부서
                     if ( rawDataList[i].orgId !== rawDataList[i - 1].orgId )
                     {
-                        orgList[idx_1].children.push({
+                        orgInfo.children.push({
                             key      : rawDataList[i].orgId,
                             label    : rawDataList[i].orgNm,
                             children : []
                         });
 
-                        idx_2 = orgList[idx_1].children.length - 1;
+                        switch ( rawDataList[i].level )
+                        {
+                            case 2: 
+                                idx_2 = orgInfo.children.length - 1;
+                                orgChildInfo = orgInfo.children[idx_2];
+                                break;
+                            case 3: 
+                                idx_3 = orgInfo.children.length - 1;
+                                orgChildInfo = orgInfo.children[idx_3];
+                                break;
+                            case 4: 
+                                idx_4 = orgInfo.children.length - 1;
+                                orgChildInfo = orgInfo.children[idx_4];
+                                break;
+                            case 5: 
+                                idx_5 = orgInfo.children.length - 1;
+                                orgChildInfo = orgInfo.children[idx_5];
+                                break;
+                        }
                     }
 
                     // 사람
-                    orgList[idx_1].children[idx_2].children.push({
+                    orgChildInfo.children.push({
                         key      : rawDataList[i].socialPerId,
                         label    : rawDataList[i].displayName
                     });
+                }
+
+                // else if ( rawDataList[i].level === 2 ) {
+
+                //     // 부서
+                //     if ( rawDataList[i].orgId !== rawDataList[i - 1].orgId )
+                //     {
+                //         orgList[idx_1].children.push({
+                //             key      : rawDataList[i].orgId,
+                //             label    : rawDataList[i].orgNm,
+                //             children : []
+                //         });
+
+                //         idx_2 = orgList[idx_1].children.length - 1;
+                //     }
+
+                //     // 사람
+                //     orgList[idx_1].children[idx_2].children.push({
+                //         key      : rawDataList[i].socialPerId,
+                //         label    : rawDataList[i].displayName
+                //     });
                     
-                }
-                else if ( rawDataList[i].level === 3 )
-                {
-                    // 부서
-                    if ( rawDataList[i].orgId !== rawDataList[i - 1].orgId )
-                    {
-                        orgList[idx_1].children[idx_2].children.push({
-                            key      : rawDataList[i].orgId,
-                            label    : rawDataList[i].orgNm,
-                            children : []
-                        });
+                // }
+                // else if ( rawDataList[i].level === 3 )
+                // {
+                //     // 부서
+                //     if ( rawDataList[i].orgId !== rawDataList[i - 1].orgId )
+                //     {
+                //         orgList[idx_1].children[idx_2].children.push({
+                //             key      : rawDataList[i].orgId,
+                //             label    : rawDataList[i].orgNm,
+                //             children : []
+                //         });
 
-                        idx_3 = orgList[idx_1].children[idx_2].children.length - 1;
-                    }
+                //         idx_3 = orgList[idx_1].children[idx_2].children.length - 1;
+                //     }
 
-                    // 사람
-                    orgList[idx_1].children[idx_2].children[idx_3].children.push({
-                        key      : rawDataList[i].socialPerId,
-                        label    : rawDataList[i].displayName
-                    });
-                }
-                else if ( rawDataList[i].level === 4 )
-                {
-                    // 부서
-                    if ( rawDataList[i].orgId !== rawDataList[i - 1].orgId )
-                    {
-                        orgList[idx_1].children[idx_2].children[idx_3].children.push({
-                            key      : rawDataList[i].orgId,
-                            label    : rawDataList[i].orgNm,
-                            children : []
-                        });
+                //     // 사람
+                //     orgList[idx_1].children[idx_2].children[idx_3].children.push({
+                //         key      : rawDataList[i].socialPerId,
+                //         label    : rawDataList[i].displayName
+                //     });
+                // }
+                // else if ( rawDataList[i].level === 4 )
+                // {
+                //     // 부서
+                //     if ( rawDataList[i].orgId !== rawDataList[i - 1].orgId )
+                //     {
+                //         orgList[idx_1].children[idx_2].children[idx_3].children.push({
+                //             key      : rawDataList[i].orgId,
+                //             label    : rawDataList[i].orgNm,
+                //             children : []
+                //         });
 
-                        idx_4 = orgList[idx_1].children[idx_2].children[idx_3].children.length - 1;
-                    }
+                //         idx_4 = orgList[idx_1].children[idx_2].children[idx_3].children.length - 1;
+                //     }
 
-                    // 사람
-                    orgList[idx_1].children[idx_2].children[idx_3].children[idx_4].children.push({
-                        key      : rawDataList[i].socialPerId,
-                        label    : rawDataList[i].displayName
-                    });
-                }
-                else if ( rawDataList[i].level === 5 )
-                {
-                    // 부서
-                    if ( rawDataList[i].orgId !== rawDataList[i - 1].orgId )
-                    {
-                        orgList[idx_1].children[idx_2].children[idx_3].children[idx_4].children.push({
-                            key      : rawDataList[i].orgId,
-                            label    : rawDataList[i].orgNm,
-                            children : []
-                        });
+                //     // 사람
+                //     orgList[idx_1].children[idx_2].children[idx_3].children[idx_4].children.push({
+                //         key      : rawDataList[i].socialPerId,
+                //         label    : rawDataList[i].displayName
+                //     });
+                // }
+                // else if ( rawDataList[i].level === 5 )
+                // {
+                //     // 부서
+                //     if ( rawDataList[i].orgId !== rawDataList[i - 1].orgId )
+                //     {
+                //         orgList[idx_1].children[idx_2].children[idx_3].children[idx_4].children.push({
+                //             key      : rawDataList[i].orgId,
+                //             label    : rawDataList[i].orgNm,
+                //             children : []
+                //         });
 
-                        idx_5 = orgList[idx_1].children[idx_2].children[idx_3].children[idx_4].children.length - 1;
-                    }
+                //         idx_5 = orgList[idx_1].children[idx_2].children[idx_3].children[idx_4].children.length - 1;
+                //     }
 
-                    // 사람
-                    orgList[idx_1].children[idx_2].children[idx_3].children[idx_4].children[idx_5].children.push({
-                        key      : rawDataList[i].socialPerId,
-                        label    : rawDataList[i].displayName
-                    });
-                }
+                //     // 사람
+                //     orgList[idx_1].children[idx_2].children[idx_3].children[idx_4].children[idx_5].children.push({
+                //         key      : rawDataList[i].socialPerId,
+                //         label    : rawDataList[i].displayName
+                //     });
+                // }
             }
 
             $this.orgList = orgList;
