@@ -250,7 +250,12 @@ export default {
                                    qustType.qustTypeCdMid === qust.qustTypeCdMid &&
                                    qustType.qustTypeCdSml === qust.qustTypeCdSml;
                         });
-                        qustType['questTypeNm'] = qustType.qustTypeNmMid + ' > ' + qustType.qustTypeNmSml;
+
+                        if ( $this.params.srvyDivCd === 'WORK_CHAR' ) {
+                            qustType['questTypeNm'] = qustType.qustTypeNmMid + ' > ' + qustType.qustTypeNmSml;
+                        } else {
+                            qustType['questTypeNm'] = qustType.qustTypeNmSml;
+                        }
                         qustType['qustList'] = qustList;
                     });
                     
@@ -270,38 +275,47 @@ export default {
 
             let $this = this;
             const srvyInfo = _.find($this.codes.srvyNmList, function(srvy) { return srvy.srvyNo === $this.params.srvyNo; });
-            if ( moment().diff(srvyInfo.srvyPerFr, 'minutes') > 0 )
-            {
-                $this.alert("설문시작일자가 지난 질문은 변경할 수 없습니다.");
-                return false;
-            }
+            // if ( moment().diff(srvyInfo.srvyPerFr, 'minutes') > 0 )
+            // {
+            //     $this.alert("설문시작일자가 지난 질문은 변경할 수 없습니다.");
+            //     return false;
+            // }
 
             _.forEach($this.qustTypeList, function(qustType) {
                 
-                _.forEach(qustType.qustList, function(qust) {
+                if ( !qustType.qustList || qustType.qustList.length === 0 )
+                {
+                    $this.alert('[' + qustType.qustTypeNmMid + '>' + qustType.qustTypeNmSml + ']' + '질문을 입력해 주세요.');
+                    return false;
+                }
+                else
+                {
+                    _.forEach(qustType.qustList, function(qust) {
                     
-                    if ( WebUtil.isNull(qust.qustCntn) ) {
-                        $this.alert('[' + qustType.qustTypeNmMid + '>' + qustType.qustTypeNmSml + ']' + '질문내용을 입력해 주세요.');
-                        return false;
-                    }
+                        if ( WebUtil.isNull(qust.qustCntn) ) {
+                            $this.alert('[' + qustType.qustTypeNmMid + '>' + qustType.qustTypeNmSml + ']' + '질문내용을 입력해 주세요.');
+                            return false;
+                        }
 
-                    if ( WebUtil.isNull(qust.examTypeNo) ) {
-                        $this.alert('[' + qustType.qustTypeNmMid + '>' + qustType.qustTypeNmSml + ']' + '보기유형을 선택해 주세요.');
-                        return false;
-                    }
+                        if ( WebUtil.isNull(qust.examTypeNo) ) {
+                            $this.alert('[' + qustType.qustTypeNmMid + '>' + qustType.qustTypeNmSml + ']' + '보기유형을 선택해 주세요.');
+                            return false;
+                        }
 
-                });
+                    });
+                }
             });
             
 
             let params = {
                 'qustTypeList': $this.qustTypeList
             }
-
+            console.log($this.qustTypeList);
             $this.doPost("/ses/stnd/qustMng/insertQustBase.ss", params).then(function(response)
             {
                 if ( response.data.rtnCd === '00' )
                 {
+                    $this.alert('질문이 저장되었습니다.');
                     $this.searchQustInfo();
                 }
             });
