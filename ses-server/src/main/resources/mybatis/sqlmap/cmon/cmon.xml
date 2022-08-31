@@ -34,6 +34,7 @@
 	         , A.UP_ORG_ID
 	         , C.DISPLAY_NAME 
              , C.SOCIAL_PER_ID 	
+             , LEVEL
 	FROM       SHEM_MAIN.ORG_UNIT A
 	           INNER JOIN SHEM_MAIN.ORG_UNIT B
 	           ON  B.ORG_ID = A.UP_ORG_ID
