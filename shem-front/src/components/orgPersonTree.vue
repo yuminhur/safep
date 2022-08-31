@@ -49,7 +49,7 @@ export default {
             const $this = this;
             const params = {
             }
-            $this.doPost("/ses/cmon/searchOrgTree.ss", params).then(function(response) {
+            $this.doPost("/ses/cmon/searchOrgPersonTree.ss", params).then(function(response) {
                 $this.setOrgList(response.data.rtnData);
             },
             function(error){
@@ -59,16 +59,108 @@ export default {
         },
         setOrgList: function(rawDataList) {
             let $this = this;
-            // console.log(rawDataList);
 
-            let tree = new Trees("DKS", '동국제강');
-
-            _.forEach(rawDataList, function(data) 
+            let orgList = [];
+            let idx_1 = -1;
+            let idx_2 = -1;
+            let idx_3 = -1;
+            let idx_4 = -1;
+            let idx_5 = -1;
+            for ( let i = 0 ; i < rawDataList.length ; i++ )
             {
-                tree.insert(data.upOrgId, data.orgId, data.orgNm);
-                
-             });
-            $this.orgList = [tree.get()]; 
+                if ( rawDataList[i].level === 1 ) {
+                    orgList.push({
+                        key      : rawDataList[i].orgId,
+                        label    : rawDataList[i].orgNm,
+                        children : []
+                    });
+
+                    idx_1 = orgList.length - 1;
+                }
+                else if ( rawDataList[i].level === 2 ) {
+
+                    // 부서
+                    if ( rawDataList[i].orgId !== rawDataList[i - 1].orgId )
+                    {
+                        orgList[idx_1].children.push({
+                            key      : rawDataList[i].orgId,
+                            label    : rawDataList[i].orgNm,
+                            children : []
+                        });
+
+                        idx_2 = orgList[idx_1].children.length - 1;
+                    }
+
+                    // 사람
+                    orgList[idx_1].children[idx_2].children.push({
+                        key      : rawDataList[i].socialPerId,
+                        label    : rawDataList[i].displayName
+                    });
+                    
+                }
+                else if ( rawDataList[i].level === 3 )
+                {
+                    // 부서
+                    if ( rawDataList[i].orgId !== rawDataList[i - 1].orgId )
+                    {
+                        orgList[idx_1].children[idx_2].children.push({
+                            key      : rawDataList[i].orgId,
+                            label    : rawDataList[i].orgNm,
+                            children : []
+                        });
+
+                        idx_3 = orgList[idx_1].children[idx_2].children.length - 1;
+                    }
+
+                    // 사람
+                    orgList[idx_1].children[idx_2].children[idx_3].children.push({
+                        key      : rawDataList[i].socialPerId,
+                        label    : rawDataList[i].displayName
+                    });
+                }
+                else if ( rawDataList[i].level === 4 )
+                {
+                    // 부서
+                    if ( rawDataList[i].orgId !== rawDataList[i - 1].orgId )
+                    {
+                        orgList[idx_1].children[idx_2].children[idx_3].children.push({
+                            key      : rawDataList[i].orgId,
+                            label    : rawDataList[i].orgNm,
+                            children : []
+                        });
+
+                        idx_4 = orgList[idx_1].children[idx_2].children[idx_3].children.length - 1;
+                    }
+
+                    // 사람
+                    orgList[idx_1].children[idx_2].children[idx_3].children[idx_4].children.push({
+                        key      : rawDataList[i].socialPerId,
+                        label    : rawDataList[i].displayName
+                    });
+                }
+                else if ( rawDataList[i].level === 5 )
+                {
+                    // 부서
+                    if ( rawDataList[i].orgId !== rawDataList[i - 1].orgId )
+                    {
+                        orgList[idx_1].children[idx_2].children[idx_3].children[idx_4].children.push({
+                            key      : rawDataList[i].orgId,
+                            label    : rawDataList[i].orgNm,
+                            children : []
+                        });
+
+                        idx_5 = orgList[idx_1].children[idx_2].children[idx_3].children[idx_4].children.length - 1;
+                    }
+
+                    // 사람
+                    orgList[idx_1].children[idx_2].children[idx_3].children[idx_4].children[idx_5].children.push({
+                        key      : rawDataList[i].socialPerId,
+                        label    : rawDataList[i].displayName
+                    });
+                }
+            }
+
+            $this.orgList = orgList;
         },
         onNodeSelect: function(node) {
             console.log('onNodeSelect');
