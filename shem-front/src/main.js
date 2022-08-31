@@ -69,7 +69,7 @@ import PrimeVue from 'primevue/config';
  */
 
 window.$ = $;
-	
+
 const emitter = mitt();
 
 const app = createApp(App);
