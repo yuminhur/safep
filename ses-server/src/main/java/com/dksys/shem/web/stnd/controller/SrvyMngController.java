@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.dksys.shem.api.domain.RtnMsg;
 import com.dksys.shem.exception.BizException;
+import com.dksys.shem.util.XUtil;
 import com.dksys.shem.web.stnd.service.SrvyMngService;
 
 @RestController
@@ -43,16 +44,64 @@ public class SrvyMngController
 		return rtnMsg;
 	}
 	
+	// 설문_관리 저장
+	@RequestMapping("/ses/srvy/srvyMng/saveSrvyBase.ss")
+	public RtnMsg<Map<String, Object>> saveSrvyBase(@RequestBody Map<String, Object> params) throws BizException
+	{
+		log.info("jcw params 저장 :: {} ", params);
+		String srvyNo	= String.valueOf(params.get("srvyNo"));
+		String delYn	= String.valueOf(params.get("delYn"));
+		
+		if(XUtil.isEmpty(srvyNo)) {
+			srvyMngService.insertSrvyBase(params);
+		} else {
+			if("Y".equals(delYn)) {
+				log.info("jcw delYn :: {} ", delYn);
+				srvyMngService.deleteSrvyBase(params);
+			} else {
+				srvyMngService.updateSrvyBase(params);
+			}
+		}
+		
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+		
+		return rtnMsg;
+	}
+	
+	// 설문_관리 팝업 조회
+	@RequestMapping("/ses/srvy/srvyMng/searchSrvyBase.ss")
+	public RtnMsg<Map<String, Object>> searchSrvyBase(@RequestBody Map<String, Object> params) throws BizException
+	{	
+		log.info("jcw 팝업 조회  params :: {} ", params);
+		String srvyNo = String.valueOf(params.get("srvyNo"));
+		
+		log.info("jcw 팝업 조회  srvyNo :: {} ", srvyNo);
+		
+		Map<String, Object> srvyBase = new HashMap<>();
+		
+		if(XUtil.isEmpty(srvyNo)) {			
+			throw new BizException("ECOM999", new String[]{"설문번호가 존재하지 않습니다."});			
+		} else {
+			srvyBase.put("srvyBase", srvyMngService.searchSrvyBase(params));
+		}
+		
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();		
+		rtnMsg.setRtnData(srvyBase);
+		
+		return rtnMsg;
+	}
+	
 	// 설문_관리 조회 : 시행연도
 	@RequestMapping("/ses/srvy/srvyMng/searchCdList.ss")
 	public RtnMsg<Map<String, Object>> searchCdList() throws BizException
-	{
-		
-		List<Map<String, Object>> srvyEnfcYyList = srvyMngService.searchSrvyEnfcYyList();
+	{	
+		List<Map<String, Object>> refList 			= srvyMngService.searchRefList();
+		List<Map<String, Object>> qustTypeGrpList 	= srvyMngService.searchQustTypeGrpList();
 		
 		Map<String, Object> rtnMap = new HashMap<>();
-		rtnMap.put("srvyEnfcYyList", srvyEnfcYyList);
-		
+		rtnMap.put("refList", refList);
+		rtnMap.put("qustTypeGrpList", qustTypeGrpList);
+				
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
 		rtnMsg.setRtnData(rtnMap);
 		

@@ -3,11 +3,18 @@
 
 <mapper namespace="srvy.srvyMng">
 
-
-	<select id ="searchSrvyEnfcYyList" resultType="MybatisMap">
+	<select id ="searchRefList" resultType="MybatisMap">
 	
-		SELECT      DISTINCT SRVY_ENFC_YY
-		FROM        SHEM_HEALTH.TB_SES_SRVY_BASE
+		SELECT      REF_NO, REF_NM
+		FROM        SHEM_HEALTH.TB_SES_REF_BASE
+		WHERE       1=1
+	
+	</select>
+	
+	<select id ="searchQustTypeGrpList" resultType="MybatisMap">
+	
+		SELECT      QUST_TYPE_GRP_NO, QUST_TYPE_GRP_NM, SRVY_DIV_CD
+		FROM        SHEM_HEALTH.TB_SES_QUST_TYPE_BASE
 		WHERE       1=1
 		AND         DEL_YN = 'N'
 	
@@ -83,14 +90,14 @@
 	                        SB.RETRY_PER_FR,
 	                        SB.RETRY_PER_TO,
 	                        CASE
-	                            WHEN CD.C_DATE &gt; SB.SRVY_PER_FR AND CD.C_DATE &gt; SB.SRVY_PER_TO THEN 'SCHD'
+	                            WHEN CD.C_DATE &lt; SB.SRVY_PER_FR AND CD.C_DATE &lt; SB.SRVY_PER_TO THEN 'SCHD'
 	                            WHEN CD.C_DATE BETWEEN SB.SRVY_PER_FR AND SB.SRVY_PER_TO THEN 'ING'
-	                            WHEN CD.C_DATE &lt; SB.SRVY_PER_TO THEN 'CMPL'
+	                            WHEN CD.C_DATE &gt; SB.SRVY_PER_TO THEN 'CMPL'
 	                        END AS PRGS_STAT_CD,
 	                        CASE
-	                            WHEN CD.C_DATE &gt; SB.SRVY_PER_FR AND CD.C_DATE &gt; SB.SRVY_PER_TO THEN '진행예정'
+	                            WHEN CD.C_DATE &lt; SB.SRVY_PER_FR AND CD.C_DATE &lt; SB.SRVY_PER_TO THEN '진행예정'
 	                            WHEN CD.C_DATE BETWEEN SB.SRVY_PER_FR AND SB.SRVY_PER_TO THEN '진행중'
-	                            WHEN CD.C_DATE &lt; SB.SRVY_PER_TO THEN '완료'
+	                            WHEN CD.C_DATE &gt; SB.SRVY_PER_TO THEN '완료'
 	                        END AS PRGS_STAT_NM,
 	                        QB.QUST_CNT,
 	                        ST.TRGT_CNT,
@@ -100,13 +107,13 @@
 	                        SB.UPDATE_DT,
 	                        SB.UPDATE_USER_ID
 	            FROM        SHEM_HEALTH.TB_SES_SRVY_BASE SB
-	                        INNER JOIN
+	                        LEFT OUTER JOIN
 	                        QUST_BASE QB
 	                        ON  SB.SRVY_NO = QB.SRVY_NO
-	                        INNER JOIN
+	                        LEFT OUTER JOIN
 	                        SRVY_TRGT ST
 	                        ON  SB.SRVY_NO = ST.SRVY_NO
-	                        INNER JOIN
+	                        LEFT OUTER JOIN
 	                        SRCH_AUTH SA
 	                        ON  SB.SRVY_NO = SA.SRVY_NO
 	                        LEFT OUTER JOIN
@@ -162,5 +169,156 @@
 				AND         PRGS_STAT_CD IN <foreach collection="prgsStatCd" item="cd" open="(" separator="," close=")">#{cd}</foreach>				
 				</if>
 				)
-	</sql>	
+	</sql>
+	
+	<insert id="insertSrvyBase" parameterType="MybatisMap">	
+	INSERT INTO SHEM_HEALTH.TB_SES_SRVY_BASE
+	            (
+	            SRVY_NO,
+	            SRVY_DIV_CD,
+	            SRVY_NM,
+	            SRVY_ENFC_YY,
+	            SRVY_PER_FR,
+	            SRVY_PER_TO,
+	            <if test=' btnActvPerFr != "" and btnActvPerFr != null '>
+	            BTN_ACTV_PER_FR,
+	            </if>
+	            <if test=' btnActvPerTo != "" and btnActvPerTo != null '>
+	            BTN_ACTV_PER_TO,
+	            </if>
+	            <if test=' retryPerFr != "" and retryPerFr != null '>
+	            RETRY_PER_FR,
+	            </if>
+	            <if test=' retryPerTo != "" and retryPerTo != null '>
+	            RETRY_PER_TO,
+	            </if>
+	            <if test=' rsltSrchPerFr != "" and rsltSrchPerFr != null '>
+	            RSLT_SRCH_PER_FR,
+	            </if>
+	            <if test=' rsltSrchPerTo != "" and rsltSrchPerTo != null '>
+	            RSLT_SRCH_PER_TO,
+	            </if>
+	            QUST_SEQ_YN,
+	            BACK_YN,
+	            PAUS_YN,
+	            <if test=' lmitTm != "" and lmitTm != null '>
+	            LMIT_TM,
+	            </if>
+	            <if test=' refNo != "" and refNo != null '>
+	            REF_NO,
+	            </if>
+	            QUST_TYPE_GRP_NO,
+	            DEL_YN,
+	            CREAT_DT,
+	            CREAT_USER_ID,
+	            UPDATE_DT,
+	            UPDATE_USER_ID
+	            )
+	            VALUES
+	            (
+	            (SELECT MAX(NVL(SRVY_NO, 0)) + 1 FROM SHEM_HEALTH.TB_SES_SRVY_BASE),
+	            #{srvyDiv},
+	            #{srvyNm},
+	            #{srvyEnfcYy},
+	            #{srvyPerFr},
+	            #{srvyPerTo},
+	            <if test=' btnActvPerFr != "" and btnActvPerFr != null '>
+	            #{btnActvPerFr},
+	            </if>
+	            <if test=' btnActvPerTo != "" and btnActvPerTo != null '>
+	            #{btnActvPerTo},
+	            </if>
+	            <if test=' retryPerFr != "" and retryPerFr != null '>
+	            #{retryPerFr},
+	            </if>
+	            <if test=' retryPerTo != "" and retryPerTo != null '>
+	            #{retryPerTo},
+	            </if>
+	            <if test=' rsltSrchPerFr != "" and rsltSrchPerFr != null '>
+	            #{rsltSrchPerFr},
+	            </if>
+	            <if test=' rsltSrchPerTo != "" and rsltSrchPerTo != null '>
+	            #{rsltSrchPerTo},
+	            </if>
+	            #{chkSeqYn},
+	            #{chkBackYn},
+	            #{chkPausYn},
+	            <if test=' lmitTm != "" and lmitTm != null '>
+	            ${lmitTm},
+	            </if>
+	            <if test=' refNo != "" and refNo != null '>
+	            ${refNo},
+	            </if>
+	            ${qustTypeGrpNo},
+	            'N',
+	            SYSDATE,
+	            #{creatUserId},
+	            SYSDATE,	            
+				#{updateUserId}
+	            )
+	</insert>
+	
+	<update id="updateSrvyBase" parameterType="MybatisMap">
+	UPDATE      SHEM_HEALTH.TB_SES_SRVY_BASE
+	SET
+	            SRVY_DIV_CD 		= #{srvyDiv},
+	            SRVY_NM 			= #{srvyNm},
+	            SRVY_ENFC_YY 		= #{srvyEnfcYy},
+	            SRVY_PER_FR 		= #{srvyPerFr},
+	            SRVY_PER_TO 		= #{srvyPerTo},
+	            BTN_ACTV_PER_FR 	= #{btnActvPerFr},
+	            BTN_ACTV_PER_TO 	= #{btnActvPerTo},
+	            RETRY_PER_FR 		= #{retryPerFr},
+	            RETRY_PER_TO 		= #{retryPerTo},
+	            RSLT_SRCH_PER_FR 	= #{rsltSrchPerFr},
+	            RSLT_SRCH_PER_TO 	= #{rsltSrchPerTo},
+	            QUST_SEQ_YN 		= #{chkSeqYn},
+	            BACK_YN 			= #{chkBackYn},
+	            PAUS_YN 			= #{chkPausYn},
+	            LMIT_TM 			= ${lmitTm},
+	            REF_NO 				= ${refNo},
+	            QUST_TYPE_GRP_NO 	= ${qustTypeGrpNo},
+	            DEL_YN 				= 'N',
+	            UPDATE_DT 			= SYSDATE,
+	            UPDATE_USER_ID 		= #{updateUserId}
+	WHERE       1=1
+	AND         SRVY_NO 			= ${srvyNo}
+	AND         DEL_YN 				= 'N'
+	</update>
+	
+	<update id="deleteSrvyBase" parameterType="MybatisMap">
+	UPDATE      SHEM_HEALTH.TB_SES_SRVY_BASE
+	SET
+	            DEL_YN 				= 'Y',
+	            UPDATE_DT 			= SYSDATE,
+	            UPDATE_USER_ID 		= #{updateUserId}
+	WHERE       1=1
+	AND         SRVY_NO 			= ${srvyNo}
+	AND         DEL_YN 				= 'N'
+	</update>
+	
+	<select id="searchSrvyBase" resultType="MybatisMap">
+	SELECT      SRVY_NO,
+	            SRVY_NM,
+	            SRVY_ENFC_YY,
+	            SRVY_DIV_CD AS SRVY_DIV,
+	            SRVY_PER_FR,
+	            SRVY_PER_TO,
+	            BTN_ACTV_PER_FR,
+	            BTN_ACTV_PER_TO,
+	            RSLT_SRCH_PER_FR,
+	            RSLT_SRCH_PER_TO,
+	            RETRY_PER_FR,
+	            RETRY_PER_TO,
+	            QUST_SEQ_YN AS CHK_SEQ_YN,
+	            BACK_YN AS CHK_BACK_YN,
+	            PAUS_YN AS CHK_PAUS_YN,
+	            LMIT_TM,
+	            REF_NO,
+	            QUST_TYPE_GRP_NO
+	FROM        SHEM_HEALTH.TB_SES_SRVY_BASE
+	WHERE       1=1
+	AND         SRVY_NO = #{srvyNo}
+	AND         DEL_YN = 'N'
+	</select>
 </mapper>
