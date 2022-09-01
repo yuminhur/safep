@@ -35,9 +35,13 @@
 	         , C.DISPLAY_NAME 
              , C.SOCIAL_PER_ID
              , C.PSTN_CODE
+             , C.TITLE_CODE
              , (SELECT NAME
                 FROM   SHEM_MAIN.ORG_JOBPOSITION X
                 WHERE  X.PSTN_CODE = C.PSTN_CODE)    AS PSTN_NM
+             , (SELECT NAME
+                FROM   SHEM_MAIN.ORG_JOBTITLE X
+                WHERE  X.TITLE_CODE = C.TITLE_CODE)  AS TITLE_NM
              , LEVEL
 	FROM       SHEM_MAIN.ORG_UNIT A
 	           INNER JOIN SHEM_MAIN.ORG_UNIT B
