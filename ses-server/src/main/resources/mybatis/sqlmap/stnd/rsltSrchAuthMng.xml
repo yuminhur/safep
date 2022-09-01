@@ -8,95 +8,79 @@
 	<sql id="search">
 		WITH _TMP AS
 		(
-		SELECT TSB.SRVY_NO AS SRVY_NO --설문_번호
-			, TSB.SRVY_ENFC_YY AS SRVY_ENFC_YY --설문_시행_년
-			, TSB.SRVY_DIV_CD AS SRVY_DIV_CD --설문_구분_코드
-			, (
-				SELECT CD_NM
-				FROM SHEM_MAIN.TB_SHEM_CD_DETL CD
-				WHERE TSB.SRVY_DIV_CD = CD.CD_VAL
-				) AS SRVY_DIV_CD_NM --설문_구분_코드_명
-			, TSB.SRVY_NM AS SRVY_NM --설문_명
-			, RSA.SRCH_AUTH_NO AS SRCH_AUTH_NO --조회_권한_번호
-			, RSA.SRCH_USER_ORG_FULL_NM AS SRCH_USER_ORG_FULL_NM --조회_자_부서_전체_명
-			, OPS.DISPLAY_NAME AS SRCH_USER_NM --조회_자_명
-			, RSA.SRCH_USER_ID AS SRCH_USER_ID --조회_자_ID
-			, RSA.TRGT_USER_ORG_FULL_NM AS TRGT_USER_ORG_FULL_NM --대상_자_부서_전체_명
-			, OPT.DISPLAY_NAME AS TRGT_USER_NM --대상_자_명
-			, RSA.TRGT_USER_ID AS TRGT_USER_ID --대상_자_ID
-		FROM SHEM_HEALTH.TB_SES_RSLT_SRCH_AUTH RSA
-		INNER JOIN SHEM_HEALTH.TB_SES_SRVY_BASE TSB
-		ON RSA.SRVY_NO = TSB.SRVY_NO
-		INNER JOIN SHEM_MAIN.ORG_PERSON OPS
-		ON RSA.SRCH_USER_ID = OPS.SOCIAL_PER_ID
-		INNER JOIN SHEM_MAIN.ORG_PERSON OPT
-		ON RSA.TRGT_USER_ID = OPT.SOCIAL_PER_ID
-		LEFT OUTER JOIN SHEM_MAIN.ORG_JOBPOSITION OJS
-		ON OPS.PSTN_CODE = OJS.PSTN_CODE
-		AND OJS.USAGE_STATE = 'A'
-		AND OJS.ENT_CODE = 'DKS'
-		LEFT OUTER JOIN SHEM_MAIN.ORG_JOBPOSITION OJT
-		ON OPT.PSTN_CODE = OJT.PSTN_CODE
-		AND OJT.USAGE_STATE = 'A'
-		AND OJT.ENT_CODE = 'DKS'
-		LEFT OUTER JOIN SHEM_MAIN.ORG_UNIT OUS
-		ON RSA.SRCH_USER_ORG_FULL_ID = OUS.UNIT_FULL_ID
-		AND OUS.USAGE_STATE = 'A'
-		LEFT OUTER JOIN SHEM_MAIN.ORG_UNIT OUT
-		ON RSA.TRGT_USER_ORG_FULL_ID = OUT.UNIT_FULL_ID
-		AND OUT.USAGE_STATE = 'A'
-		WHERE 1=1
-		AND RSA.DEL_YN = 'N'
-		AND TSB.SRVY_ENFC_YY BETWEEN TO_CHAR(add_months(sysdate,-48),'yyyy') AND
-		TO_CHAR(sysdate,'yyyy-mm-dd')
-		<if test="srvyEnfcYy != null and srvyEnfcYy != '' ">
-			AND TSB.SRVY_ENFC_YY = #{srvyEnfcYy}
-		</if>
-		--설문_시행_연도
-		<if test="srvyDivCd != null and srvyDivCd != '' ">
-			AND TSB.SRVY_DIV_CD = #{srvyDivCd}
-		</if>
-		--설문_구분_코드
-		<if test="srvyNm != null and srvyNm != '' ">
-			AND TSB.SRVY_NM LIKE '%'||#{srvyNm}||'%'                            </if>
-		--설문_명
+		    SELECT TSB.SRVY_NO                                     AS SRVY_NO               --설문_번호
+		         , TSB.SRVY_ENFC_YY                                AS SRVY_ENFC_YY          --설문_시행_년
+		         , TSB.SRVY_DIV_CD                                 AS SRVY_DIV_CD           --설문_구분_코드
+		         , (
+		         	    SELECT CD_NM
+		         	    FROM   SHEM_MAIN.TB_SHEM_CD_DETL CD
+		         	    WHERE  TSB.SRVY_DIV_CD = CD.CD_VAL
+		         	)                                              AS SRVY_DIV_CD_NM        --설문_구분_코드_명
+		         , TSB.SRVY_NM                                     AS SRVY_NM               --설문_명
+		         , RSA.SRCH_AUTH_NO                                AS SRCH_AUTH_NO          --조회_권한_번호
+		         , RSA.SRCH_USER_ORG_FULL_NM                       AS SRCH_USER_ORG_FULL_NM --조회_자_부서_전체_명
+		         , OPS.DISPLAY_NAME                                AS SRCH_USER_NM          --조회_자_명
+		         , RSA.SRCH_USER_ID                                AS SRCH_USER_ID          --조회_자_ID
+		         , RSA.TRGT_USER_ORG_FULL_NM                       AS TRGT_USER_ORG_FULL_NM --대상_자_부서_전체_명
+		         , OPT.DISPLAY_NAME                                AS TRGT_USER_NM          --대상_자_명
+		         , RSA.TRGT_USER_ID                                AS TRGT_USER_ID          --대상_자_ID
+		    FROM SHEM_HEALTH.TB_SES_RSLT_SRCH_AUTH RSA
+		         INNER JOIN SHEM_HEALTH.TB_SES_SRVY_BASE TSB
+		                 ON RSA.SRVY_NO      = TSB.SRVY_NO
+		         INNER JOIN SHEM_MAIN.ORG_PERSON OPS
+		                 ON RSA.SRCH_USER_ID = OPS.SOCIAL_PER_ID
+		         INNER JOIN SHEM_MAIN.ORG_PERSON OPT
+		                 ON RSA.TRGT_USER_ID = OPT.SOCIAL_PER_ID
+		         LEFT OUTER JOIN SHEM_MAIN.ORG_JOBPOSITION OJS
+		                 ON OPS.PSTN_CODE    = OJS.PSTN_CODE
+		                AND OJS.USAGE_STATE  = 'A'
+		                AND OJS.ENT_CODE     = 'DKS'
+		         LEFT OUTER JOIN SHEM_MAIN.ORG_JOBPOSITION OJT
+		                 ON OPT.PSTN_CODE    = OJT.PSTN_CODE
+		                AND OJT.USAGE_STATE  = 'A'
+		                AND OJT.ENT_CODE     = 'DKS'
+		         LEFT OUTER JOIN SHEM_MAIN.ORG_UNIT OUS
+		                 ON RSA.SRCH_USER_ORG_FULL_ID = OUS.UNIT_FULL_ID
+		                AND OUS.USAGE_STATE  = 'A'
+		         LEFT OUTER JOIN SHEM_MAIN.ORG_UNIT OUT
+		                 ON RSA.TRGT_USER_ORG_FULL_ID = OUT.UNIT_FULL_ID
+		                AND OUT.USAGE_STATE  = 'A'
+	        WHERE 1=1
+		    AND RSA.DEL_YN = 'N'
+		    AND TSB.SRVY_ENFC_YY BETWEEN TO_CHAR(add_months(sysdate,-48),'yyyy') AND TO_CHAR(sysdate,'yyyy-mm-dd')         
+	    <if test="srvyEnfcYy != null and srvyEnfcYy != '' ">
+	        AND TSB.SRVY_ENFC_YY = #{srvyEnfcYy}                              </if>   --설문_시행_연도 
+	    <if test="srvyDivCd != null and srvyDivCd != '' ">
+	        AND TSB.SRVY_DIV_CD  = #{srvyDivCd}                               </if>   --설문_구분_코드
+	    <if test="srvyNm != null and srvyNm != '' ">
+	        AND TSB.SRVY_NM LIKE  '%'||#{srvyNm}||'%'                         </if>   --설문_명     
 		<if test="srchUserOrgFullNm != null and srchUserOrgFullNm != '' ">
-			AND RSA.SRCH_USER_ORG_FULL_NM LIKE '%'||#{srchUserOrgFullNm}||'%'    </if>
-		--조회_자_부서_전체_명
-		<if test="srchUserNm != null and srchUserNm != '' ">
+			AND RSA.SRCH_USER_ORG_FULL_NM LIKE '%'||#{srchUserOrgFullNm}||'%'  </if> --조회_자_부서_전체_명
+	    <if test="srchUserNm != null and srchUserNm != '' ">
 			AND (SELECT OP.DISPLAY_NAME FROM SHEM_MAIN.ORG_PERSON OP WHERE
-			OP.SOCIAL_PER_ID = RSA.SRCH_USER_ID ) = #{srchUserNm}
-		</if>
-		--조회_자_이름
-		<if test="srchUserId != null and srchUserId != '' ">
-			AND RSA.SRCH_USER_ID = #{srchUserId}
-		</if>
-		--조회_자_ID
+			OP.SOCIAL_PER_ID = RSA.SRCH_USER_ID ) = #{srchUserNm}              </if> --조회_자_이름
+	    <if test="srchUserId != null and srchUserId != '' ">
+			AND RSA.SRCH_USER_ID = #{srchUserId}                               </if> --조회_자_ID
 		<if test="trgtUserOrgFullNm != null and trgtUserOrgFullNm != '' ">
-			AND RSA.TRGT_USER_ORG_FULL_NM LIKE '%'||#{trgtUserOrgFullNm}||'%'    </if>
-		--대상_자_부서_전체_명
-		<if test="trgtUserNm != null and trgtUserNm != '' ">
+			AND RSA.TRGT_USER_ORG_FULL_NM LIKE '%'||#{trgtUserOrgFullNm}||'%'  </if>--대상_자_부서_전체_명
+	    <if test="trgtUserNm != null and trgtUserNm != '' ">
 			AND (SELECT OP.DISPLAY_NAME FROM SHEM_MAIN.ORG_PERSON OP WHERE
-			OP.SOCIAL_PER_ID = RSA.TRGT_USER_ID ) = #{trgtUserNm}
-		</if>
-		--대상_자_이름
+			OP.SOCIAL_PER_ID = RSA.TRGT_USER_ID ) = #{trgtUserNm}              </if>--대상_자_이름
 		<if test="trgtUserId != null and trgtUserId != '' ">
-			AND RSA.TRGT_USER_ID = #{trgtUserId}
-		</if>
-		--대상_자_ID
-		ORDER BY TSB.SRVY_ENFC_YY --설문_시행_연도
-		, TSB.SRVY_DIV_CD --설문_구분_코드
-		, TSB.SRVY_NO --설문_번호
-		, OUS.UNIT_FULL_SORT_KEY --조회자_전체_부서_정렬
-		, OJS.PSTN_CODE --조회자_직위_코드
-		, OUT.UNIT_FULL_SORT_KEY --대상자_전체_부서_정렬
-		, OJT.PSTN_CODE --대상자_직위_코드
-		)
+			AND RSA.TRGT_USER_ID = #{trgtUserId}                               </if>--대상_자_ID
+		    ORDER BY TSB.SRVY_ENFC_YY       --설문_시행_연도
+				   , TSB.SRVY_DIV_CD        --설문_구분_코드
+				   , TSB.SRVY_NO            --설문_번호
+				   , OUS.UNIT_FULL_SORT_KEY --조회자_전체_부서_정렬
+				   , OJS.PSTN_CODE          --조회자_직위_코드
+				   , OUT.UNIT_FULL_SORT_KEY --대상자_전체_부서_정렬
+				   , OJT.PSTN_CODE          --대상자_직위_코드
+		    )
 	</sql>
 
 
 	<!--결과조회권한 조회 -->
-	<select id="searchRsltSrchAuthBaseList" resultType="mybatisMap">
+	<select id="searchRsltSrchAuthBaseList" resultType="MybatisMap">
 		<include refid="search" />
 		<if test='paging.equals("Y")'>
 			<include refid="SYS.PAGE" />
@@ -115,7 +99,7 @@
 	</select>
 
 	<!--설문명 조회 -->
-	<select id="searchSrvyNm" resultType="mybatisMap">
+	<select id="searchSrvyNm" resultType="MybatisMap">
 		SELECT SB.SRVY_NO
 		, SB.SRVY_NM
 		, SB.SRVY_PER_FR
@@ -132,12 +116,8 @@
 		</if>
 		<if test="srvyEnfcYy != null and srvyEnfcYy != '' ">
 			AND SB.SRVY_ENFC_YY = #{srvyEnfcYy}
-		</if>
-		--설문_시행_연도
-		<if test="srvyEnfcYy == null and srvyEnfcYy == '' ">
-			AND TSB.SRVY_ENFC_YY BETWEEN TO_CHAR(add_months(sysdate,-48),'yyyy') AND
-			TO_CHAR(sysdate,'yyyy-mm-dd')
-		</if>
+		</if>--설문_시행_연도
+		AND TSB.SRVY_ENFC_YY BETWEEN TO_CHAR(add_months(sysdate,-48),'yyyy') AND		TO_CHAR(sysdate,'yyyy-mm-dd')
 		--설문_시행_연도
 		AND SB.SRVY_DIV_CD = #{srvyDivCd}
 		ORDER BY SB.SRVY_ENFC_YY
@@ -145,65 +125,65 @@
 
 	<!--결과조회권한 상세 조회 -->
 	<sql id="searchDetl">
-		
-WITH ORG_TMP AS
-(
-   SELECT OU.ORG_ID
-	      ,OU.ORG_NM
-	      ,OU.SORT_KEY
-	      ,OU.UNIT_FULL_SORT_KEY 
-	      ,OU.UNIT_FULL_NAME 
-	      ,OU.UNIT_FULL_ID 
-	FROM   SHEM_MAIN.ORG_UNIT OU
+			
+	WITH ORG_TMP AS
+	(
+	   SELECT OU.ORG_ID
+		      ,OU.ORG_NM
+		      ,OU.SORT_KEY
+		      ,OU.UNIT_FULL_SORT_KEY 
+		      ,OU.UNIT_FULL_NAME 
+		      ,OU.UNIT_FULL_ID 
+		FROM   SHEM_MAIN.ORG_UNIT OU
+		WHERE  1 = 1
+		AND    OU.USAGE_STATE   = 'A' 
+		AND    OU.COM_ORG_ID    = 'DKS'
+		AND    OU.UNIT_TYPE_CD  = 'EMP'
+	),
+	_TMP AS
+	(
+	SELECT OT.UNIT_FULL_ID
+	     , OT.UNIT_FULL_NAME
+		  , OP.DISPLAY_NAME
+		  , OP.SOCIAL_PER_ID
+	FROM   ORG_TMP OT
+	       INNER JOIN SHEM_MAIN.ORG_PERSON OP
+			         ON OP.ORG_ID = OT.ORG_ID
+					  AND OP.USAGE_STATE = 'A' 
+					  AND	OP.COM_ORG_ID  = 'DKS' --회사_코드
+					  AND OP.MEM_TYPE_CD = 'EMP' -- 데이터 NULL
+					  AND OP.EXIT_DATE IS NULL
+					  AND OP.SHARE_YN    = 'N'
+					--AND	 B.LOCAL_EMP_YN ='N'
 	WHERE  1 = 1
-	AND    OU.USAGE_STATE   = 'A' 
-	AND    OU.COM_ORG_ID    = 'DKS'
-	AND    OU.UNIT_TYPE_CD  = 'EMP'
-),
-_TMP AS
-(
-SELECT OT.UNIT_FULL_ID
-     , OT.UNIT_FULL_NAME
-	  , OP.DISPLAY_NAME
-	  , OP.SOCIAL_PER_ID
-FROM   ORG_TMP OT
-       INNER JOIN SHEM_MAIN.ORG_PERSON OP
-		         ON OP.ORG_ID = OT.ORG_ID
-				  AND OP.USAGE_STATE = 'A' 
-				  AND	OP.COM_ORG_ID  = 'DKS' --회사_코드
-				  AND OP.MEM_TYPE_CD = 'EMP' -- 데이터 NULL
-				  AND OP.EXIT_DATE IS NULL
-				  AND OP.SHARE_YN    = 'N'
-				--AND	 B.LOCAL_EMP_YN ='N'
-WHERE  1 = 1
-	<if test="srchUserOrgFullNm != null and srchUserOrgFullNm != '' ">
-			AND OT.UNIT_FULL_NAME LIKE '%'||#{srchUserOrgFullNm}||'%'    </if>
-		<if test="srchUserNm != null and srchUserNm != '' ">
-			AND OP.DISPLAY_NAME = #{srchUserNm}
-		</if>
-		<if test="srchUserId != null and srchUserId != '' ">
-			AND OP.SOCIAL_PER_ID = #{srchUserId}
-		</if>
-		<if test="trgtUserOrgFullNm != null and trgtUserOrgFullNm != '' ">
-			AND OT.UNIT_FULL_NAME LIKE '%'||#{trgtUserOrgFullNm}||'%'    </if>
-		<if test="trgtUserNm != null and trgtUserNm != '' ">
-			AND OP.DISPLAY_NAME = #{trgtUserNm}
-		</if>
-		<if test="trgtUserId != null and trgtUserId != '' ">
-			AND OP.SOCIAL_PER_ID = #{trgtUserId}
-		</if>
---조회_자_부서_전체_명
-ORDER BY TO_NUMBER(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', 1, INSTR(OT.UNIT_FULL_SORT_KEY||'\', '\', 1)-1)),
-		 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 1)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 1))-1), 0)),
-		 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 2))-1), 0)),
-		 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 3))-1), 0)),
-		 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 4))-1), 0)),
-		 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 5))-1), 0)),
-		 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 6))-1), 0)),
-		 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 8)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 7))-1), 0)),
-		 OT.SORT_KEY,
-		 OT.ORG_ID
-)
+		<if test="srchUserOrgFullNm != null and srchUserOrgFullNm != '' ">
+				AND OT.UNIT_FULL_NAME LIKE '%'||#{srchUserOrgFullNm}||'%'    </if>
+			<if test="srchUserNm != null and srchUserNm != '' ">
+				AND OP.DISPLAY_NAME = #{srchUserNm}
+			</if>
+			<if test="srchUserId != null and srchUserId != '' ">
+				AND OP.SOCIAL_PER_ID = #{srchUserId}
+			</if>
+			<if test="trgtUserOrgFullNm != null and trgtUserOrgFullNm != '' ">
+				AND OT.UNIT_FULL_NAME LIKE '%'||#{trgtUserOrgFullNm}||'%'    </if>
+			<if test="trgtUserNm != null and trgtUserNm != '' ">
+				AND OP.DISPLAY_NAME = #{trgtUserNm}
+			</if>
+			<if test="trgtUserId != null and trgtUserId != '' ">
+				AND OP.SOCIAL_PER_ID = #{trgtUserId}
+			</if>
+	--조회_자_부서_전체_명
+	ORDER BY TO_NUMBER(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', 1, INSTR(OT.UNIT_FULL_SORT_KEY||'\', '\', 1)-1)),
+			 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 1)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 1))-1), 0)),
+			 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 2))-1), 0)),
+			 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 3))-1), 0)),
+			 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 4))-1), 0)),
+			 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 5))-1), 0)),
+			 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 6))-1), 0)),
+			 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 8)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 7))-1), 0)),
+			 OT.SORT_KEY,
+			 OT.ORG_ID
+	)
 	</sql>
 
 	<!--결과조회권한 상세 조회 -->
@@ -236,5 +216,78 @@ ORDER BY TO_NUMBER(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', 1, INSTR(OT.UNIT_FULL_SORT
 		AND RSA.SRCH_AUTH_NO = #{srchAuthNo} --조회_권한_번호
 	</update>
 
+
+	<insert id="saveRsltSrchAuth">
+	
+	INSERT INTO SHEM_HEALTH.TB_SES_RSLT_SRCH_AUTH
+	WITH SRCH_TMP AS
+	(
+		SELECT A.SOCIAL_PER_ID  AS SRCH_USER_ID
+		      ,B.UNIT_FULL_ID   AS SRCH_USER_ORG_FULL_ID
+		      ,B.UNIT_FULL_NAME AS SRCH_USER_ORG_FULL_NM
+		FROM   SHEM_MAIN.ORG_PERSON A
+		       INNER JOIN SHEM_MAIN.ORG_UNIT B
+		       ON  B.ORG_ID = A.ORG_ID
+		WHERE  1 = 1
+		AND    A.SOCIAL_PER_ID IN <foreach collection="srchInsertlist" item="item" open="(" separator="," close=")">#{item.socialPerId}</foreach>
+		AND    A.MEM_TYPE_CD = 'EMP'
+		AND    A.SHARE_YN    = 'N'
+		AND    A.USAGE_STATE = 'A'
+		AND    B.USAGE_STATE = 'A'
+	)
+	, TRGT_TMP AS
+	(
+		SELECT A.SOCIAL_PER_ID  AS TRGT_USER_ID
+		      ,B.UNIT_FULL_ID   AS TRGT_USER_ORG_FULL_ID
+		      ,B.UNIT_FULL_NAME AS TRGT_USER_ORG_FULL_NM
+		FROM   SHEM_MAIN.ORG_PERSON A
+		       INNER JOIN SHEM_MAIN.ORG_UNIT B
+		       ON  B.ORG_ID = A.ORG_ID
+		WHERE  1 = 1
+		AND    A.SOCIAL_PER_ID IN <foreach collection="trgtInsertlist" item="item" open="(" separator="," close=")">#{item.socialPerId}</foreach>
+		AND    A.MEM_TYPE_CD = 'EMP'
+		AND    A.SHARE_YN    = 'N'
+		AND    A.USAGE_STATE = 'A'
+		AND    B.USAGE_STATE = 'A'
+	)
+	, INS_TMP AS
+	(
+		SELECT ROWNUM                  AS SEQ
+		      ,A.SRCH_USER_ID
+		      ,A.SRCH_USER_ORG_FULL_ID
+		      ,A.SRCH_USER_ORG_FULL_NM
+		      ,B.TRGT_USER_ID
+		      ,B.TRGT_USER_ORG_FULL_ID
+		      ,B.TRGT_USER_ORG_FULL_NM
+		FROM   SRCH_TMP A
+		       CROSS JOIN TRGT_TMP B
+		WHERE  1 = 1		       
+	)
+	SELECT #{srvyNo}                     AS SRVY_NO
+	      ,(SELECT CASE WHEN MAX(SRCH_AUTH_NO) IS NULL THEN 1 
+	                    ELSE MAX(SRCH_AUTH_NO) + SEQ END
+	        FROM   SHEM_HEALTH.TB_SES_RSLT_SRCH_AUTH
+	        WHERE  SRVY_NO = #{srvyNo})  AS SRCH_AUTH_NO
+	      ,SRCH_USER_ID
+	      ,SRCH_USER_ORG_FULL_ID
+	      ,SRCH_USER_ORG_FULL_NM
+	      ,TRGT_USER_ID
+	      ,TRGT_USER_ORG_FULL_ID
+	      ,TRGT_USER_ORG_FULL_NM
+	      ,'N'                           AS DEL_YN
+	      ,SYSDATE                       AS CREAT_DT
+	      ,#{creatUserId}                AS CREAT_USER_ID
+	      ,SYSDATE                       AS UPDATE_DT
+	      ,#{updateUserId}               AS UPDATE_USER_ID
+	FROM   INS_TMP A
+	WHERE  1 = 1
+	AND    NOT EXISTS(SELECT 1
+	                  FROM   SHEM_HEALTH.TB_SES_RSLT_SRCH_AUTH X
+	                  WHERE  1 = 1
+	                  AND    X.SRVY_NO      = #{srvyNo}
+	                  AND    X.SRCH_USER_ID = A.SRCH_USER_ID
+	                  AND    X.TRGT_USER_ID = A.TRGT_USER_ID)
+	
+	</insert>
 
 </mapper>

@@ -33,9 +33,9 @@ public class SrvyTrgtMngServiceImpl implements SrvyTrgtMngService
    //설문대상 상세 조회	
    public List<Map<String, Object>> searchSrvyTrgtDetlList(Map<String, Object> params)
    {  
-      List<Map<String, Object>> srvyTrgtList = dao.selectList("stnd.srvyTrgtMng.searchSrvyTrgtDetlList", params);
+      List<Map<String, Object>> srchRsltList = dao.selectList("stnd.srvyTrgtMng.searchSrvyTrgtDetlList", params);
       
-      return srvyTrgtList;
+      return srchRsltList;
    }
    
    //설문대상 상세 cnt
@@ -43,7 +43,7 @@ public class SrvyTrgtMngServiceImpl implements SrvyTrgtMngService
    {
       return dao.selectOne("stnd.srvyTrgtMng.searchSrvyTrgtDetlTotalCount", params);
    }
-  
+
    //결과조회권한 저장
    public void saveSrvyTrgtData(Map<String, Object> params) throws BizException
    {

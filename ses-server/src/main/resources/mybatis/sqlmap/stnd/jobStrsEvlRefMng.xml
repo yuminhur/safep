@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="stnd.jobStrsEvlRefMng">
+
+	<!--참고치기본 조회 -->
+	<select id = "searchRefBaseList" resultType="MybatisMap">
+		WITH QUST_TYPE_GRP_NO_TEMP
+		AS(
+		SELECT DISTINCT(RD.QUST_TYPE_GRP_NO) AS QUST_TYPE_GRP_NO 
+		     , RD.REF_NO                     AS REF_NO
+		FROM   SHEM_HEALTH.TB_SES_REF_DETL RD
+		WHERE  1=1
+		),
+		SRVY_FER
+		AS(
+		SELECT   SB.REF_NO                 AS REF_NO
+		       , MAX(SB.SRVY_PER_FR)       AS SRVY_PER_FR
+		       , CASE
+		            WHEN MAX(SB.SRVY_PER_FR) &lt;= (SELECT TO_CHAR(SYSDATE,'YYYYMMDD')FROM DUAL)
+		            THEN 'N'
+		            ELSE 'A'
+		            END DEL_YN_DIV
+		FROM     SHEM_HEALTH.TB_SES_SRVY_BASE SB 
+		         INNER JOIN SHEM_HEALTH.TB_SES_REF_BASE RB
+		                 ON SB.REF_NO = RB.REF_NO
+		                AND RB.DEL_YN = 'N' 
+		WHERE    1=1
+		AND      SB.REF_NO IS NOT NULL
+		GROUP BY SB.REF_NO
+		)
+		SELECT   RB.REF_NO        AS REF_NO    
+		       , RB.REF_NM        AS REF_NM    
+		       , RB.REF_DIV_CD    AS REF_DIV_CD
+		       , RB.DEL_YN        AS DEL_YN     
+		       , RD.QUST_TYPE_GRP_NO 
+		       , NVL(SF.DEL_YN_DIV, 'A') AS DEL_YN_DIV
+		FROM     SHEM_HEALTH.TB_SES_REF_BASE RB 
+		         LEFT OUTER JOIN QUST_TYPE_GRP_NO_TEMP RD
+		                      ON RB.REF_NO = RD.REF_NO
+		         LEFT OUTER JOIN SRVY_FER SF
+		                      ON RD.REF_NO = SF.REF_NO 
+		WHERE    1=1
+		AND      RB.DEL_YN = 'N'
+	 <if test =" refDivCd != null and refDivCd != '' ">
+	    AND      RB.REF_DIV_CD = #{refDivCd}</if>
+	 <if test =" refNm    != null and refNm    != '' ">
+	    AND      RB.REF_NM LIKE '%'||#{refNm}||'%'</if>
+	    ORDER BY RB.REF_NO   
+	</select>
+	
+	<!--질문유형그룹 조회-->
+	<select id = "searchQustTypeGrpList" resultType = "MybatisMap">
+	   SELECT   QTB.QUST_TYPE_GRP_NO  AS QUST_TYPE_GRP_NO
+	          , QTB.QUST_TYPE_GRP_NM  AS QUST_TYPE_GRP_NM
+	   FROM     SHEM_HEALTH.TB_SES_QUST_TYPE_BASE QTB
+	   WHERE    1=1
+	   AND      QTB.DEL_YN = 'N'
+	   ORDER BY QTB.QUST_TYPE_GRP_NO
+	</select>
+	
+	<!--참고치상세 조회-->
+	<select id = "searchRefDetlList" resultType="MybatisMap">
+	SELECT RD.REF_NO             AS REF_NO        
+	     , RD.SEX_CD             AS SEX_CD        
+	     , RD.QUST_TYPE_CD       AS QUST_TYPE_CD  
+	     , QTD.QUST_TYPE_NM      AS QUST_TYPE_NM 
+	     , RD.QUTY_DIV_CD        AS QUTY_DIV_CD   
+	     , RD.VAL_FR             AS VAL_FR        
+	     , RD.VAL_TO             AS VAL_TO        
+	FROM   SHEM_HEALTH.TB_SES_REF_DETL RD
+	       LEFT OUTER JOIN SHEM_HEALTH.TB_SES_QUST_TYPE_DETL QTD
+	                    ON RD.QUST_TYPE_GRP_NO = QTD.QUST_TYPE_GRP_NO
+	                   AND RD.QUST_TYPE_CD     = QTD.QUST_TYPE_CD 
+	                   AND QTD.DEL_YN = 'N'
+	WHERE  1=1
+  <if test="refNo != null and refNo != '' ">	
+	AND    RD.REF_NO = #{refNo} </if>
+	AND    RD.SEX_CD = #{sexCd}
+	ORDER BY QTD.PSTG_ORDR 
+	</select>
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+</mapper>

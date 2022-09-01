@@ -70,7 +70,7 @@
       <if test ="srvyNm != null and srvyNm != '' ">
       AND   SWCER.SRVY_NM LIKE '%'||#{srvyNm}||'%' </if>
       <if test ="orgId != null and orgId != '' ">
-      AND   (SWCER.ORG_ID LIKE '%'||#{orgId}||'%' OR SWCER.UPPR_ORG_ID_1 LIKE '%'||#{orgId}||'%' OR SWCER.UPPR_ORG_ID_2 LIKE '%'||#{orgId}||'%' OR SWCER.UPPR_ORG_ID_3 LIKE '%'||#{orgId}||'%') </if>
+      AND   SWCER.ORG_ID =#{orgId}</if>
       <if test ="empNm != null and empNm != '' "> 
       AND   SWCER.EMP_NM = #{empNm} </if>
       <if test ="empNo != null and empNo != '' ">

@@ -5,14 +5,18 @@ import java.util.Map;
 
 import javax.annotation.Resource;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.dksys.shem.exception.BizException;
 
 @Service("rsltSrchAuthMngService")
 public class RsltSrchAuthMngServiceImpl implements RsltSrchAuthMngService
 {
+   private final Logger log = LogManager.getLogger(this.getClass());	
    @Resource(name="sqlSessionTemplate")
    private SqlSessionTemplate dao;
    
@@ -53,13 +57,16 @@ public class RsltSrchAuthMngServiceImpl implements RsltSrchAuthMngService
    }
    
    //결과조회권한 저장
+   @Transactional
    public void saveRsltSrchAuthData(Map<String, Object> params) throws BizException
    {
 	  int saveCnt = 0;
 	  if(params.get("crud").equals("D")) {
 		  saveCnt += this.deleteRsltSrchAuthData(params);
-	  }else {
+	  }else if(params.get("crud").equals("C")){
 		  saveCnt += this.insertRsltSrchAuthData(params);
+	  }else {
+		  throw new BizException("ECOM999", new String[]{"저장이 실행되지 않았습니다"});
 	  }
 	  if ( saveCnt == 0 )
 	  {
@@ -86,16 +93,9 @@ public class RsltSrchAuthMngServiceImpl implements RsltSrchAuthMngService
    private int insertRsltSrchAuthData(Map<String, Object> params) throws BizException
    {
       int saveCnt = 0;
-
-  	  List<Map<String, Object>> insertList = (List<Map<String, Object>>) params.get("insertList");
-	  Object userId = params.get("userId");
-
-	  	 for (Map<String, Object> info : insertList) 
-		 {
-	        info.put("userId", userId);
-		    saveCnt += dao.update("stnd.rsltSrchAuthMng.insertRsltSrchAuthData", info);
-		 }	  
-	  	 
+            
+      saveCnt +=dao.insert("stnd.rsltSrchAuthMng.saveRsltSrchAuth", params);
+      
 	  return saveCnt;
    }	
 }

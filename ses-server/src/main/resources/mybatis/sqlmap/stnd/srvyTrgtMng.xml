@@ -95,63 +95,59 @@
    
    <!--설문대상 상세 조회-->
    <sql id = "searchTrgtDetl">
-      WITH  
-	  TRGT_TEMP
-      AS
-      (
-	     SELECT  SST.SRVY_NO                              AS SRVY_NO                    --설문_번호	          
-	           , SST.TRGT_USER_ID                         AS TRGT_USER_ID               --대상_자_ID	       
-	           , SST.TRGT_USER_ORG_FULL_ID                AS TRGT_USER_ORG_FULL_ID      --대상_자_부서_전체_ID	    
-	           , SST.TRGT_USER_ORG_FULL_NM                AS TRGT_USER_ORG_FULL_NM      --대상_자_부서_전체_명	     
-	           , SST.DEL_YN                               AS DEL_YN                     --삭제_여부
-	           , OU.UNIT_FULL_SORT_KEY                    AS UNIT_FULL_SORT_KEY         --전체_부서_정렬
-	     FROM    SHEM_HEALTH.TB_SES_SRVY_TRGT SST                                       --TB_SES_설문_대상
-	             LEFT OUTER JOIN SHEM_MAIN.ORG_UNIT OU                                 
-	                        ON   SST.TRGT_USER_ORG_FULL_ID = OU.UNIT_FULL_ID           
-							AND  OU.USAGE_STATE            = 'A'                          
-							AND  OU.COM_ORG_ID             = 'DKS'                        
- 		 WHERE    1=1                                                                 
-	     AND      SST.DEL_YN = 'N'                                                      
-	     GROUP BY SST.SRVY_NO                                                           --설문_번호	   
-	            , SST.TRGT_USER_ID                                                      --대상_자_ID
-	            , SST.TRGT_USER_ORG_FULL_ID                                             --대상_자_부서_전체_ID	  
-	            , SST.TRGT_USER_ORG_FULL_NM                                             --대상_자_부서_전체_명
-	            , SST.DEL_YN                                                            --삭제_여부	 
-	            , OU.UNIT_FULL_SORT_KEY                                                 --전체_부서_정렬		          
-	  ),                                                                             
-	  _TMP                                                                            
-      AS                                                                              
-      (                                                                               
-	     SELECT  SB.SRVY_ENFC_YY                                                        
-	            , (                                                                   
-	                 SELECT CD.CD_NM                                                  
-	                 FROM   SHEM_MAIN.TB_SHEM_CD_DETL CD                                --TB_SHEM_코드_상세
-	                 WHERE  1=1                                                       
-	                 AND    CD.CD_VAL = SB.SRVY_DIV_CD     
-	              )                                        AS SRVY_DIV_CD_NM                                
-	            , SB.SRVY_NM                               AS SRVY_NM                   --설문_구분_코드_명          
-	            , OP.DISPLAY_NAME                          AS TRGT_USER_NM              --설문_명                
-	            , TT.SRVY_NO                               AS SRVY_NO                   --조회_자_명              
-	            , TT.TRGT_USER_ID                          AS TRGT_USER_ID                                  
-	            , TT.TRGT_USER_ORG_FULL_NM                 AS TRGT_USER_ORG_FULL_NM                         
-         FROM     SHEM_HEALTH.TB_SES_SRVY_BASE SB                                       --TB_SES_설문_기본
-	              INNER JOIN TRGT_TEMP TT
-	                      ON TT.SRVY_NO       = SB.SRVY_NO
-	              INNER JOIN SHEM_MAIN.ORG_PERSON OP
-	                      ON TT.TRGT_USER_ID  = OP.SOCIAL_PER_ID 
-				  INNER JOIN SHEM_MAIN.ORG_JOBPOSITION OJ
-				   		  ON OP.PSTN_CODE     = OJ.PSTN_CODE                              
-					     AND OJ.USAGE_STATE   = 'A'                                       
-					     AND OJ.ENT_CODE      = 'DKS'          
-	     WHERE    1=1
-		 AND      TT.SRVY_NO = #{srvyNo}    
-         ORDER BY SB.SRVY_ENFC_YY                                                      --설문_시행_년
-                , SB.SRVY_DIV_CD                                                       --설문_구분_코드
-	            , TT.SRVY_NO                                                           --설문_번호
-	            , TT.UNIT_FULL_SORT_KEY                                                --전체_부서_정렬
-				, OJ.PSTN_CODE                                                         --직위_코드
-      )
-				  
+     WITH ORG_TMP AS
+	(
+	   SELECT  OU.ORG_ID
+		      ,OU.ORG_NM
+		      ,OU.SORT_KEY
+		      ,OU.UNIT_FULL_SORT_KEY 
+		      ,OU.UNIT_FULL_NAME 
+		      ,OU.UNIT_FULL_ID 
+		FROM   SHEM_MAIN.ORG_UNIT OU
+		WHERE  1 = 1
+		AND    OU.USAGE_STATE   = 'A' 
+		AND    OU.COM_ORG_ID    = 'DKS'
+		AND    OU.UNIT_TYPE_CD  = 'EMP'
+	),
+	_TMP AS
+	(
+	SELECT OT.UNIT_FULL_ID         AS TRGT_USER_ORG_FULL_ID
+	     , OT.UNIT_FULL_NAME       AS TRGT_USER_ORG_FULL_NM
+		  , OP.DISPLAY_NAME        AS TRGT_USER_NM
+		  , OP.SOCIAL_PER_ID       AS TRGT_USER_ID
+	FROM   ORG_TMP OT
+	       INNER JOIN SHEM_MAIN.ORG_PERSON OP
+			         ON OP.ORG_ID = OT.ORG_ID
+				    AND OP.USAGE_STATE = 'A' 
+					  AND	OP.COM_ORG_ID  = 'DKS' --회사_코드
+					  AND OP.MEM_TYPE_CD = 'EMP' -- 데이터 NULL
+					  AND OP.EXIT_DATE IS NULL
+					  AND OP.SHARE_YN    = 'N'
+					--AND	 B.LOCAL_EMP_YN ='N'
+		   LEFT OUTER JOIN SHEM_HEALTH.TB_SES_SRVY_TRGT ST
+			            ON OP.SOCIAL_PER_ID = ST.TRGT_USER_ID 
+	WHERE  1 = 1
+	AND ST.SRVY_NO = #{srvyNo} 
+			<if test="trgtUserOrgFullNm != null and trgtUserOrgFullNm != '' ">
+				AND OT.UNIT_FULL_NAME LIKE '%'||#{trgtUserOrgFullNm}||'%'    </if>
+			<if test="trgtUserNm != null and trgtUserNm != '' ">
+				AND OP.DISPLAY_NAME = #{trgtUserNm}
+			</if>
+			<if test="trgtUserId != null and trgtUserId != '' ">
+				AND OP.SOCIAL_PER_ID = #{trgtUserId}
+			</if>
+	--조회_자_부서_전체_명
+	ORDER BY TO_NUMBER(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', 1, INSTR(OT.UNIT_FULL_SORT_KEY||'\', '\', 1)-1)),
+			 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 1)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 1))-1), 0)),
+			 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 2))-1), 0)),
+			 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 3))-1), 0)),
+			 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 4))-1), 0)),
+			 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 5))-1), 0)),
+			 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 6))-1), 0)),
+			 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 8)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 7))-1), 0)),
+			 OT.SORT_KEY,
+			 OT.ORG_ID
+	)
    </sql>
    
    <!--설문대상 상세 조회-->
@@ -170,6 +166,7 @@
       SELECT COUNT(1)
       FROM   _TMP
    </select>
+   
    
    <!--설문대상 삭제-->
    <update id="deleteSrvyTrgtData">
