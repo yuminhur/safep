@@ -11,20 +11,22 @@
                 </div>
             </div>
         </template>
-        <!--
         <ColumnGroup type="header">
             <Row>
                 <Column header="유형 구분" />
                 <Column v-for="item in codes.qutyDivCdList" v-bind:key="item" :header="item.cdNm+'%'" />
             </Row>
         </ColumnGroup>
-        <Column v-for="col of codes.colModels" :key="col.field" :field="col.field" :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column> -->
-        <Column field="qustTypeNm" header="유형 구분" />
-    
-        <template #body="row">
-            <span v-for="typeVal in row.data.valueList" :key="typeVal">{{typeVal.valFr}}</span>
-        </template>
-        
+        <!--
+        <Column v-for="col of codes.colModels" :key="col.field" :field="col.field" :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
+        -->
+        <Column field="qustTypeNm" />
+        <Column v-for="(item, idx) in codes.qutyDivCdList" :key="item" field="valueList" >
+            <template #body="row">
+                {{row.data.valueList[idx].valFr}}
+                {{row.data.valueList[idx].valTo}}
+            </template>
+        </Column>
     </DataTable>    
     <a class="btn_next_m">저장</a>
 </template>
@@ -138,6 +140,17 @@ export default {
                             $this.codes.refDetlList.push(masterInfo);
                         }
                     });
+
+                    console.log(valueList);
+
+                    _.forEach($this.codes.refDetlList, function(detl) {
+                        let valList = _.filter(valueList, function(val) {
+                            return val.qustTypeCd === detl.qustTypeCd;
+                        });
+
+                        detl.valueList = valList;
+                    });
+                    /*
                     _.forEach($this.codes.refDetlList, function(master){
                         
                         _.forEach(response.data.rtnData.refDetlList, function(refDetl)
@@ -154,6 +167,7 @@ export default {
                             }
                         });
                     })
+                    */
                     console.log($this.codes.refDetlList);
                 }
             });
