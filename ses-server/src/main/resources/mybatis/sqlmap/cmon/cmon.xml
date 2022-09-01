@@ -33,15 +33,22 @@
 	         , A.ORG_NM
 	         , A.UP_ORG_ID
 	         , C.DISPLAY_NAME 
-             , C.SOCIAL_PER_ID 	
+             , C.SOCIAL_PER_ID
+             , C.PSTN_CODE
+             , (SELECT NAME
+                FROM   SHEM_MAIN.ORG_JOBPOSITION X
+                WHERE  X.PSTN_CODE = C.PSTN_CODE)    AS PSTN_NM
              , LEVEL
 	FROM       SHEM_MAIN.ORG_UNIT A
 	           INNER JOIN SHEM_MAIN.ORG_UNIT B
 	           ON  B.ORG_ID = A.UP_ORG_ID
 	           LEFT OUTER JOIN SHEM_MAIN.ORG_PERSON C 
-	           ON A.ORG_ID = C.ORG_ID 
+	           ON  A.ORG_ID = C.ORG_ID
+	           AND C.USAGE_STATE   = 'A'
+               AND C.SHARE_YN      = 'N'  
 	WHERE      1 = 1
-	AND        A.USAGE_STATE   = 'A' 
+    AND        A.USAGE_STATE   = 'A' 
+    AND        B.USAGE_STATE   = 'A' 
 	AND        A.COM_ORG_ID    = 'DKS'
 	AND        A.UNIT_TYPE_CD  = 'EMP'
 	START WITH A.UP_ORG_ID = 'DKS'
