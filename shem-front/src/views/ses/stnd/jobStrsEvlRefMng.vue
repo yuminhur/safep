@@ -19,16 +19,19 @@
             <div class="border_box left">
                 <DataTable 
                     :paginator="false"
-                    responsiveLayout="scroll"
+                     responsiveLayout="scroll"
                     :value="codes.refBaseList"
                     :lazy="true" 
                     :rowHover="true" 
                     :resizableColumns="true"
+                    v-model:selection="codes.selectedRefBase"
+                    selectionMode="single"
+                    @rowSelect="onRowSelect"
                 >
                     <template #header>
                         <div style="text-align:right">
-                            <a href="#none" class="table_icons"><i class="pi pi-plus"></i></a>
-                            <a href="#none" class="table_icons"><i class="pi pi-minus"></i></a>
+                            <a href="#none" class="table_icons" @click="addRow"><i class="pi pi-plus"></i></a>
+                            <a href="#none" class="table_icons" @click="delRow"><i class="pi pi-minus"></i></a>
                         </div>
                     </template>
                     <ColumnGroup type="header">
@@ -44,55 +47,31 @@
                         </Row>
                     </ColumnGroup>
                     <Column>
-                        <template #body>
-                            <Checkbox name="" value="" v-model="codes.selectList" />
+                        <template #body="{data}" >
+                            <Checkbox :value="data" v-model="codes.selectList" :disabled='data.delYnDiv=="N" ? true : false '/>
                         </template>
                     </Column>
                     <Column style="width:18%;">
                         <template #body="{data}">
-                             <Dropdown v-model="data.refDivCd" :options="codes.refDivCdList" optionLabel="cdNm" optionValue="cdVal" placeholder="공단/회사" />
+                             <Dropdown v-model="data.refDivCd" :options="codes.refDivCdList" optionLabel="cdNm" optionValue="cdVal" placeholder="공단/회사" :disabled='data.delYnDiv=="N" ? true : false '/>
                         </template>
                     </Column>
                     <Column style="width:38%;">
                         <template #body="{data}">
-                             <InputText v-model="data.refNm" :options="cities" optionLabel="name" placeholder="직무스트레스 평가유형" />
+                             <InputText v-model="data.refNm" placeholder="참고치 명" :disabled='data.delYnDiv=="N" ? true : false ' />
                         </template>
                     </Column>
                     <Column style="width:38%;">
                         <template #body="{data}">
-                             <Dropdown v-model="data.qustTypeGrpNo" :options="codes.qustTypeGrpList" optionLabel="qustTypeGrpNm" optionValue="qustTypeGrpNo" placeholder="질문유형그룹" />
+                             <Dropdown v-model="data.qustTypeGrpNo" :options="codes.qustTypeGrpList" optionLabel="qustTypeGrpNm" optionValue="qustTypeGrpNo" placeholder="질문유형그룹" :disabled='data.delYnDiv=="N" ? true : false '/>
                         </template>
                     </Column>
                 </DataTable>
-                <a class="btn_next_m">저장</a>
+                <a class="btn_next_m" v-on:click="saveRefBase">저장</a>
             </div>
-
             <div class="border_box right">
-                <!-- <DataTable :value="customers">
-                    <template #header>
-                        <div class="table_header_wrap_l" style="margin-bottom:0.6rem;">
-                            <div>
-                                <Dropdown v-model="selectedCity" :options="cities" optionLabel="name"
-                                    placeholder="성별" />
-                            </div>
-                        </div>
-                    </template>
-                    <ColumnGroup type="header">
-                        <Row>
-                            <Column header="질문유형" />
-                            <Column header="하위25%" />
-                            <Column header="하위50%" />
-                            <Column header="상위50%" />
-                            <Column header="상위25%" />
-                        </Row>
-                    </ColumnGroup>
-                    <Column field="qustName"></Column>
-                    <Column field="top25"></Column>
-                    <Column field="top25"></Column>
-                    <Column field="top25"></Column>
-                    <Column field="top25"></Column>
-                </DataTable> -->
-                <a class="btn_next_m">저장</a>
+                <JobStrsEvlRefDetl ref="jobStrsEvlRefDetl">
+                </JobStrsEvlRefDetl>
             </div>
         </div>
     </div>
@@ -107,6 +86,7 @@ import Row from 'primevue/row'
 import ColumnGroup from 'primevue/columngroup'
 import Checkbox from 'primevue/checkbox'
 import Column from 'primevue/column'
+import JobStrsEvlRefDetl from '@/views/ses/stnd/jobStrsEvlRefDetl.vue'
 
 export default {
     components: {
@@ -117,6 +97,7 @@ export default {
       , ColumnGroup
       , Column
       , Checkbox
+      , JobStrsEvlRefDetl
     },
     mixins: [baseMixins],
     data: function() {
@@ -131,8 +112,9 @@ export default {
               , refBaseList    : [] //참고치_기본_리스트
               , selectList     : [] //참고치_기본_선택_리스트
               , deleteList     : [] //참고치_기본_삭제_리스트
-              , refDetlList    : [] //참고치_상세_리스트
               , qustTypeGrpList: [] //질문_유형_그룹_리스트
+              , editingRows    : []
+              , selectedRefBase: [] //참고치_기본_선택_데이터
             }
             
         }
@@ -153,13 +135,13 @@ export default {
         {
             let $this = this;
             $this.getCmonCdList("REF_DIV_CD", $this.codes.refDivCdList); //참고치_구분_코드_리스트
-            $this.searchRefBaseList();
+            $this.searchQustTypeGrpList();
         },
         //질문유형그룹 조회
         searchQustTypeGrpList: function()
         {
-            let $this = this;
-            let params = null;
+            let $this  = this;
+            let params = $this.params;
             $this.doPost("/ses/stnd/jobStrsEvlRefMng/searchQustTypeGrpList.ss", params).then(function(response)
             {
                 if(response.data.rtnCd== '00')
@@ -169,7 +151,6 @@ export default {
                 {
                     $this.alert(response.data.rtnMsg);
                 }
-
             })
         },  
         //참고치기본 조회
@@ -187,11 +168,70 @@ export default {
                 {
                     $this.alert(response.data.rtnMsg);
                 }
-
-                console.log($this.codes.qustTypeGrpList);
-
             })
         },
+        //참고치기본 저장
+        saveRefBase: function()
+        {
+            let $this = this;
+            $this.valid();
+        },
+        //행 추가
+        addRow: function() {
+            let $this = this;
+
+            let refNo = $this.codes.refBaseList[$this.codes.refBaseList.length-1].refNo;
+
+            $this.codes.refBaseList.push({
+                'delYn'        : 'N'
+              , 'delYnDiv'     : 'A'
+              , 'qustTypeGrpNo': ''  
+              , 'refDivCd'     : ''
+              , 'refNm'        : ''
+              , 'refNo'        : refNo+1
+            });
+        },
+        //행 삭제
+        delRow: function() 
+        {
+            let $this = this;            
+            $this.valid();
+
+            _.forEach($this.codes.selectList, function(selectData)
+            {
+                //삭제 리스트에 없는 값이면 삭제 리스트에 추가
+                if(_.findIndex($this.codes.deleteList, selectData) == -1)
+                {
+                    $this.codes.deleteList.push(selectData);
+                }
+                //화면에 보여지는 리스트에서 제거
+                let idx = _.findIndex($this.codes.refBaseList, selectData);
+                $this.codes.refBaseList.splice(idx, 1);
+            });            
+                //선택데이터 초기화
+                $this.codes.selectedData = [];
+        },
+        valid: function()
+        {
+            let $this = this;
+            if($this.codes.selectList == null)
+            {
+                alert("선택 된  데이터가 없습니다.");
+                return false;
+            }
+            if($this.codes.selectList.length == 0 )
+            {
+                alert("선택 된  데이터가 없습니다.");
+                return false;
+            }
+            return true;
+        },
+        //행 선택 시
+        onRowSelect: function()
+        {
+            let $this = this;
+            $this.$refs.jobStrsEvlRefDetl.searchRefDetlList($this.codes.selectedRefBase);
+        }
     },
     computed: {
     
