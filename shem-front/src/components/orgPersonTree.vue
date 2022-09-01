@@ -123,11 +123,13 @@ export default {
                     }
                     
                     // 사람
-                    orgChildInfo.children.push({
-                        key      : rawDataList[i].socialPerId,
-                        label    : rawDataList[i].displayName + ' ' + rawDataList[i].pstnNm,
-                        div      : 'EMP'
-                    });
+                    if ( !!rawDataList[i].socialPerId ) {
+                        orgChildInfo.children.push({
+                            key      : rawDataList[i].socialPerId,
+                            label    : rawDataList[i].displayName + ' ' + rawDataList[i].pstnNm,
+                            div      : 'EMP'
+                        });
+                    }
                 }
             }
 
