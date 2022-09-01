@@ -24,7 +24,7 @@
             </div>
             <br>
             <div class="authority_popup suvy_target_wrap">
-                <OrgPersonTree selection-mode="checkbox" @selectOrg="selectOrg"></OrgPersonTree>
+                <OrgPersonTree selection-mode="checkbox" @nodeSelect="onNodeSelect" @nodeUnselect="onNodeUnselect"></OrgPersonTree>
                 <div class="border_box right" >
                      <ul class="search_list">
                         <li>
@@ -321,6 +321,14 @@ export default {
         unSelectOrg: function(node)
         {
 
+        },
+        onNodeSelect: function(node)
+        {
+            console.log(node);
+        },
+        nodeUnselect: function(node)
+        {
+            console.log(node);
         },
         //닫기
         closePopup: function(){

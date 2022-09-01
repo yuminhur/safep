@@ -1,7 +1,10 @@
 <template>
     <div class="tree_wrap left">
         <div class="tree_h" style="width:350px; height:600px;" >
-            <OrgPersonTree @selectOrg="selectOrg"></OrgPersonTree>
+            <OrgPersonTree
+                selection-mode="single"
+                @nodeSelect="onNodeSelect"
+                @nodeUnselect="onNodeUnselect"></OrgPersonTree>
         </div>
     </div>
     <div class="w1200 cont center">
@@ -243,6 +246,14 @@ export default {
             let $this = this;
             $this.params.orgId = node.label;
             $this.searchWorkCharRprtList();
+        },
+        onNodeSelect: function(node)
+        {
+            console.log(node);
+        },
+        nodeUnselect: function(node)
+        {
+            console.log(node);
         }
     },
     mounted: function() {
