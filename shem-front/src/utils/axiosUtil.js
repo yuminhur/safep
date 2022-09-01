@@ -14,11 +14,13 @@ instance.interceptors.request.use(
         // console.log(config);
         config.headers["Content-Type" ] = "application/json; charset=utf-8";
 
-        if ( config.url !== "/shem/login.sm" &&
-             config.url !== "/ses/download/excel" && 
-             config.url !== "/ses/download/pdf" )
+        if ( config.url !== "/shem/login.sm" )
         {
-            config.headers["Authorization"] = 'Bearer ' + SessionUtil.getToken();
+            if ( !SessionUtil.getToken() ) {
+                router.replace({name: 'login'});
+            } else {
+                config.headers["Authorization"] = 'Bearer ' + SessionUtil.getToken();
+            }            
         }
         
         return config;

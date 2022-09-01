@@ -24,7 +24,7 @@
             </div>
             <br>
             <div class="authority_popup suvy_target_wrap">
-                <CheckBoxTree @selectOrg="selectOrg"></CheckBoxTree>
+                <OrgPersonTree selection-mode="checkbox" @selectOrg="selectOrg"></OrgPersonTree>
                 <div class="border_box right" >
                      <ul class="search_list">
                         <li>
@@ -100,7 +100,7 @@ import ColumnGroup   from 'primevue/columngroup'
 import Column        from 'primevue/column'
 import Button        from 'primevue/button'
 import { WebUtil }   from '@/utils/webUtil';
-import CheckBoxTree from '@/components/checkBoxTree.vue'
+import OrgPersonTree from '@/components/orgPersonTree.vue'
 
 export default {
     mixins: [baseMixins],
@@ -113,7 +113,7 @@ export default {
       , ColumnGroup
       , Row
       , Checkbox
-      , CheckBoxTree
+      , OrgPersonTree
     },
     data: function() {
         return {

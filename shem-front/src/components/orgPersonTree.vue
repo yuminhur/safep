@@ -1,33 +1,33 @@
 <template>
-<div class="tree_wrap left">
-    <div class="tree_h">
-        <Tree 
-            selectionMode="single"
-            :value="orgList" 
-            @nodeSelect="onNodeSelect"
-            @nodeUnselect="onNodeUnselect"
-            v-model:selectionKeys="selectedKeys"
-            >
-        </Tree>
-        <a class="btn_next_sm">선택</a>
-    </div>
-</div>
+    <Tree 
+        :selectionMode="selectionMode"
+        :value="orgList" 
+        @nodeSelect="onNodeSelect"
+        @nodeUnselect="onNodeUnselect"
+        v-model:selectionKeys="selectedKeys"
+        >
+    </Tree>
+    
 </template>
 
 <script>
 
 import baseMixins from '@/views/mixins/baseMixins.vue'
 import Tree from 'primevue/tree'
-import Trees from '@/utils/TreeNode.js'
 
 export default {
     name: 'orgPersonTree',
     mixins: [baseMixins],
+    emits: ['selectOrg', 'onNodeSelect'],
+    props: [
+        'selectionMode'
+    ],
     components: {
          Tree
     },
     data: function() {
 		return {
+            selectMode: 'checkbox',
             orgList: [],
             selectedKeys: null        
         }
@@ -72,6 +72,7 @@ export default {
                     orgList.push({
                         key      : rawDataList[i].orgId,
                         label    : rawDataList[i].orgNm,
+                        div      : 'ORG',
                         children : []
                     });
 
@@ -96,125 +97,46 @@ export default {
                         orgInfo.children.push({
                             key      : rawDataList[i].orgId,
                             label    : rawDataList[i].orgNm,
+                            div      : 'ORG',
                             children : []
                         });
-
-                        switch ( rawDataList[i].level )
-                        {
-                            case 2: 
-                                idx_2 = orgInfo.children.length - 1;
-                                orgChildInfo = orgInfo.children[idx_2];
-                                break;
-                            case 3: 
-                                idx_3 = orgInfo.children.length - 1;
-                                orgChildInfo = orgInfo.children[idx_3];
-                                break;
-                            case 4: 
-                                idx_4 = orgInfo.children.length - 1;
-                                orgChildInfo = orgInfo.children[idx_4];
-                                break;
-                            case 5: 
-                                idx_5 = orgInfo.children.length - 1;
-                                orgChildInfo = orgInfo.children[idx_5];
-                                break;
-                        }
                     }
 
+                    switch ( rawDataList[i].level )
+                    {
+                        case 2: 
+                            idx_2 = orgInfo.children.length - 1;
+                            orgChildInfo = orgInfo.children[idx_2];
+                            break;
+                        case 3: 
+                            idx_3 = orgInfo.children.length - 1;
+                            orgChildInfo = orgInfo.children[idx_3];
+                            break;
+                        case 4: 
+                            idx_4 = orgInfo.children.length - 1;
+                            orgChildInfo = orgInfo.children[idx_4];
+                            break;
+                        case 5: 
+                            idx_5 = orgInfo.children.length - 1;
+                            orgChildInfo = orgInfo.children[idx_5];
+                            break;
+                    }
+                    
                     // 사람
                     orgChildInfo.children.push({
                         key      : rawDataList[i].socialPerId,
-                        label    : rawDataList[i].displayName
+                        label    : rawDataList[i].displayName + ' ' + rawDataList[i].pstnNm,
+                        div      : 'EMP'
                     });
                 }
-
-                // else if ( rawDataList[i].level === 2 ) {
-
-                //     // 부서
-                //     if ( rawDataList[i].orgId !== rawDataList[i - 1].orgId )
-                //     {
-                //         orgList[idx_1].children.push({
-                //             key      : rawDataList[i].orgId,
-                //             label    : rawDataList[i].orgNm,
-                //             children : []
-                //         });
-
-                //         idx_2 = orgList[idx_1].children.length - 1;
-                //     }
-
-                //     // 사람
-                //     orgList[idx_1].children[idx_2].children.push({
-                //         key      : rawDataList[i].socialPerId,
-                //         label    : rawDataList[i].displayName
-                //     });
-                    
-                // }
-                // else if ( rawDataList[i].level === 3 )
-                // {
-                //     // 부서
-                //     if ( rawDataList[i].orgId !== rawDataList[i - 1].orgId )
-                //     {
-                //         orgList[idx_1].children[idx_2].children.push({
-                //             key      : rawDataList[i].orgId,
-                //             label    : rawDataList[i].orgNm,
-                //             children : []
-                //         });
-
-                //         idx_3 = orgList[idx_1].children[idx_2].children.length - 1;
-                //     }
-
-                //     // 사람
-                //     orgList[idx_1].children[idx_2].children[idx_3].children.push({
-                //         key      : rawDataList[i].socialPerId,
-                //         label    : rawDataList[i].displayName
-                //     });
-                // }
-                // else if ( rawDataList[i].level === 4 )
-                // {
-                //     // 부서
-                //     if ( rawDataList[i].orgId !== rawDataList[i - 1].orgId )
-                //     {
-                //         orgList[idx_1].children[idx_2].children[idx_3].children.push({
-                //             key      : rawDataList[i].orgId,
-                //             label    : rawDataList[i].orgNm,
-                //             children : []
-                //         });
-
-                //         idx_4 = orgList[idx_1].children[idx_2].children[idx_3].children.length - 1;
-                //     }
-
-                //     // 사람
-                //     orgList[idx_1].children[idx_2].children[idx_3].children[idx_4].children.push({
-                //         key      : rawDataList[i].socialPerId,
-                //         label    : rawDataList[i].displayName
-                //     });
-                // }
-                // else if ( rawDataList[i].level === 5 )
-                // {
-                //     // 부서
-                //     if ( rawDataList[i].orgId !== rawDataList[i - 1].orgId )
-                //     {
-                //         orgList[idx_1].children[idx_2].children[idx_3].children[idx_4].children.push({
-                //             key      : rawDataList[i].orgId,
-                //             label    : rawDataList[i].orgNm,
-                //             children : []
-                //         });
-
-                //         idx_5 = orgList[idx_1].children[idx_2].children[idx_3].children[idx_4].children.length - 1;
-                //     }
-
-                //     // 사람
-                //     orgList[idx_1].children[idx_2].children[idx_3].children[idx_4].children[idx_5].children.push({
-                //         key      : rawDataList[i].socialPerId,
-                //         label    : rawDataList[i].displayName
-                //     });
-                // }
             }
 
             $this.orgList = orgList;
         },
         onNodeSelect: function(node) {
             console.log('onNodeSelect');
-            this.selectOrg(node);
+            console.log(node);
+            this.$emit('onNodeSelect', node);
         },
         onNodeUnselect: function(node) {
             console.log('onNodeUnselect');
