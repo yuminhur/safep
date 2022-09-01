@@ -86,7 +86,7 @@
                             <Column v-for="col of srvyTrgtInfo.colModels" :key="col.field" :field="col.field" :hidden="col.hidden" :bodyStyle="col.bodyStyle" :headerStyle="col.headerStyle"></Column>
                         </DataTable>
                     </div>
-                    <a class="btn_next_m">삭제</a>
+                    <a class="btn_next_m" v-on:click="delData">삭제</a>
                 </div>
             </div>
             <a class="btn_next_m">닫기</a>
@@ -146,8 +146,7 @@ export default {
               , srchRsltList  : [] //조회_결과_리스트
               , trgtPersonList: [] //대상_사람_별_리스트
               , selectedData  : [] //선택 리스트
-              , deleteList    : [] //삭제 선택 리스트
-              , insertList    : [] //삭제 리스트
+              , insertList    : [] //저장 리스트
               , rsltCheckAll  :''
               , isrtCheckAll  :''
             },
@@ -281,10 +280,21 @@ export default {
         {
             
         },
-        //삭제
-        delRow: function()
+        //설문대상 삭제
+        delData: function()
         {
-            
+            let $this = this;
+            let params = {
+                'srvyNo'  : $this.srvyInfo.srvyNo
+              , 'selectedData' : $this.srvyTrgtInfo 
+            }
+            $this.doPost("/ses/stnd/srvyTrgtMng/deleteSrvyTrgtData.ss", params).then(function(response)
+            {
+                if(response.data.rtnCd =='00')
+                {
+                    $this.alert()
+                }
+            })
         },       
         selectAll: function(div)
         {

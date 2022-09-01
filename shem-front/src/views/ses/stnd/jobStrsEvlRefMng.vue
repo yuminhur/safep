@@ -13,7 +13,7 @@
                     <InputText class="p-inputtext-sm" type="text" v-model.trim="params.refNm" placeholder="2022 공단 참고치" />
                 </li>
             </ul>
-            <a class="btn_next_m">검색</a>
+            <a class="btn_next_m" v-on:click="searchRefBaseList()" v-on:keyup.enter="searchRefBaseList()">검색</a>
         </div>
         <div class="box_wrap">
             <div class="border_box left">
@@ -69,7 +69,10 @@
                 </DataTable>
                 <a class="btn_next_m" v-on:click="saveRefBase">저장</a>
             </div>
-            <div class="border_box right">
+            <div v-show="codes.selectedRefBase == null || codes.selectedRefBase == ''" class="border_box right" style="padding-top:15%">
+                참고치를 선택해주세요
+            </div>
+            <div v-show="codes.selectedRefBase != null && codes.selectedRefBase != ''" class="border_box right" >
                 <JobStrsEvlRefDetl ref="jobStrsEvlRefDetl">
                 </JobStrsEvlRefDetl>
             </div>
@@ -157,6 +160,7 @@ export default {
         searchRefBaseList: function()
         {
             let $this  = this;
+            $this.codes.refBaseList = [];
             let params = _.cloneDeep($this.params);
             $this.doPost("/ses/stnd/jobStrsEvlRefMng/searchRefBaseList.ss", params).then(function(response){
 
@@ -179,8 +183,12 @@ export default {
         //행 추가
         addRow: function() {
             let $this = this;
-
-            let refNo = $this.codes.refBaseList[$this.codes.refBaseList.length-1].refNo;
+            let refNo = 0;
+            
+            if($this.codes.refBaseList != null && $this.codes.refBaseList != '')
+            {
+                refNo = $this.codes.refBaseList[$this.codes.refBaseList.length-1].refNo;
+            }
 
             $this.codes.refBaseList.push({
                 'delYn'        : 'N'

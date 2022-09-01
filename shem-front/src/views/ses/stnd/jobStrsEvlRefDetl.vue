@@ -11,20 +11,15 @@
                 </div>
             </div>
         </template>
-        <ColumnGroup type="header">
-            <Row>
-                <Column header="유형 구분" />
-                <Column v-for="item in codes.qutyDivCdList" v-bind:key="item" :header="item.cdNm+'%'" />
-            </Row>
-        </ColumnGroup>
         <!--
         <Column v-for="col of codes.colModels" :key="col.field" :field="col.field" :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
         -->
-        <Column field="qustTypeNm" />
-        <Column v-for="(item, idx) in codes.qutyDivCdList" :key="item" field="valueList" >
+        <Column field="qustTypeNm" header="유형 구분"  header-style="width:15%;"/>
+        <Column v-for="(item, idx) in codes.qutyDivCdList" :key="item" field="valueList" :header="item.cdNm+'%'" >
             <template #body="row">
-                {{row.data.valueList[idx].valFr}}
-                {{row.data.valueList[idx].valTo}}
+                <InputText v-model="row.data.valueList[idx].valFr" style="width:40%; text-align:right" :disabled="params.delYnDiv == 'N'? true : false"></InputText>
+                <span> ~ </span>
+                <InputText v-model="row.data.valueList[idx].valTo" style="width:40%; text-align:right" :disabled="params.delYnDiv == 'N'? true : false"></InputText>
             </template>
         </Column>
     </DataTable>    
@@ -36,9 +31,6 @@ import { WebUtil } from '@/utils/webUtil.js'
 import InputText from 'primevue/inputtext'
 import Dropdown from 'primevue/dropdown'
 import DataTable from 'primevue/datatable'
-import Row from 'primevue/row'
-import ColumnGroup from 'primevue/columngroup'
-import Checkbox from 'primevue/checkbox'
 import Column from 'primevue/column'
 
 export default {
@@ -47,10 +39,7 @@ export default {
         InputText
       , Dropdown 
       , DataTable
-      , Row
-      , ColumnGroup
       , Column
-      , Checkbox
     },
     mixins: [baseMixins],
     data: function() {
@@ -59,7 +48,8 @@ export default {
                 refNo         : '' //참고치_번호
               , refNm         : '' //참고치_명
               , qustTypeGrpNo : '' //질문_유형_그룹_번호
-              , sexCd         : 'F' //성별_코드
+              , sexCd         : 'M' //성별_코드
+              , delYnDiv      : '' //삭제_구분_코드
             },
             codes:{
                 qutyDivCdList : [] //사분위_구분_코드_리스트
@@ -91,11 +81,12 @@ export default {
         searchRefDetlList: function(data)
         {
             let $this = this;
-            $this.initGridRefDetlList();
 
             if(WebUtil.isNotNull(data))
             {
-                $this.params.refNo = data.refNo;
+                $this.params.refNo    = data.refNo;
+                $this.params.delYnDiv = data.delYnDiv;
+                $this.params.sexCd    = 'M';
             }
 
             let params = {
@@ -140,9 +131,6 @@ export default {
                             $this.codes.refDetlList.push(masterInfo);
                         }
                     });
-
-                    console.log(valueList);
-
                     _.forEach($this.codes.refDetlList, function(detl) {
                         let valList = _.filter(valueList, function(val) {
                             return val.qustTypeCd === detl.qustTypeCd;
@@ -150,38 +138,8 @@ export default {
 
                         detl.valueList = valList;
                     });
-                    /*
-                    _.forEach($this.codes.refDetlList, function(master){
-                        
-                        _.forEach(response.data.rtnData.refDetlList, function(refDetl)
-                        {
-                            if(master.qustTypeCd == refDetl.qustTypeCd)
-                            {
-                                let valuInfo =   
-                                {   qustTypeCd: refDetl.qustTypeCd
-                                    , qutyDivCd : refDetl.qutyDivCd
-                                    , valFr     : refDetl.valFr
-                                    , valTo     : refDetl.valTo  
-                                }
-                                master.valueList.push(valuInfo);
-                            }
-                        });
-                    })
-                    */
-                    console.log($this.codes.refDetlList);
                 }
             });
-        },
-        //참고치상세 그리드 init
-        initGridRefDetlList: function()
-        {
-            let $this = this;
-            $this.codes.colModels  = 
-            ([          
-                {field: "qustTypeNm"  , header: "유형 구분"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-            ])
-
-
         },
         selectSexCd: function()
         {
