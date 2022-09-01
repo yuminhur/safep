@@ -50,23 +50,23 @@
                 :value="srvyMngList" 
                 :lazy="true" 
                 :paginator="true" 
-                :rows="params.rowCount"
+                v-model:rows="paging.pageCount"
                 :totalRecords="params.totalCount"
                 :rowsPerPageOptions="paging.rowsPerPageOptions"
                 v-model:first="params.first"
                 :rowHover="true" 
                 :resizableColumns="true"
                 @page="onPage($event)"
-                currentPageReportTemplate="Showing {first} to {last} of {totalRecords}">
+                >
 
                 <template #header>
                     <div style="text-align:right">
-                        <Button label="설문등록" class="registration_btn p-button-sm" v-on:click="showSn= true" />
+                        <Button label="설문등록" class="registration_btn p-button-sm" v-on:click="openSrvyReg()" />
                     </div>
                 </template>
                 <ColumnGroup type="header">
                     <Row>
-                        <Column header="순번"               field="srvyNo" />
+                        <!-- <Column header="순번"               field="srvyNo" /> -->
                         <Column header="시행년도"           field="srvyEnfcYy" />
                         <Column header="설문구분"           field="srvyDivNm" />
                         <Column header="설문명"             field="srvyNm" />
@@ -81,9 +81,10 @@
                         <Column header="설문대상"           field="trgtCnt" />
                         <Column header="조회권한"           field="srchCnt" />
                         <Column header="수정자ID"           field="updateUserId" />
+                        <Column header="수정/삭제"          field="detlSrch" />
                     </Row>
                 </ColumnGroup>
-                <Column field="srvyNo"></Column>
+                <!-- <Column field="srvyNo"></Column> -->
                 <Column field="srvyEnfcYy"></Column>
                 <Column field="srvyDivNm"></Column>
                 <Column field="srvyNm"></Column>
@@ -125,29 +126,39 @@
                     </template>
                 </Column>
                 <Column field="updateUserId"></Column>
+                <Column field="detlSrch">
+                    <template #body="rslt">
+                        <Button type="button" label="상세보기" class="p-button-primary" @click="openSrvyUdt(rslt.data.srvyNo)"></Button>  
+                    </template>                    
+                </Column>
             </DataTable>
         </div>
     </div>
+    <SrvyReg
+        ref="srvyReg"
+        @onClose="searchSrvyMngList">
+    </SrvyReg>
 </template>
 
 <script>
-import baseMixins   from '@/views/mixins/baseMixins.vue'
-import { WebUtil }  from '@/utils/webUtil.js'
-import { DateUtil } from '@/utils/dateUtil.js'
+import baseMixins       from '@/views/mixins/baseMixins.vue'
+import { WebUtil }      from '@/utils/webUtil.js'
+import { DateUtil }     from '@/utils/dateUtil.js'
 
-import InputText    from 'primevue/inputtext' 
-import Dropdown     from 'primevue/dropdown'
-import DataTable    from 'primevue/datatable'
-import Row          from 'primevue/row'
-import ColumnGroup  from 'primevue/columngroup'
-import Column       from 'primevue/column'
-import Button       from 'primevue/button'
-import Checkbox     from 'primevue/checkbox'
-import Calendar     from 'primevue/calendar'
+import SrvyReg          from '@/views/ses/stnd/srvyReg.vue';
+import InputText        from 'primevue/inputtext' 
+import Dropdown         from 'primevue/dropdown'
+import DataTable        from 'primevue/datatable'
+import Row              from 'primevue/row'
+import ColumnGroup      from 'primevue/columngroup'
+import Column           from 'primevue/column'
+import Button           from 'primevue/button'
+import Checkbox         from 'primevue/checkbox'
+import Calendar         from 'primevue/calendar'
 
 export default {
     components: {
-        InputText, Dropdown, DataTable, Row, ColumnGroup, Column, Button, Checkbox, Calendar
+        SrvyReg, InputText, Dropdown, DataTable, Row, ColumnGroup, Column, Button, Checkbox, Calendar
     },
     mixins: [baseMixins],
     data: function() {
@@ -175,16 +186,10 @@ export default {
             selectedSrvyEnfcYy: {key: '', val:''},
             selectedSrvyDiv:    [],
             selectedSrvyPerFr:  '',
-            selectedSrvyPerTo:  ''
+            selectedSrvyPerTo:  '',
+            prntSearch:         false
         }
     },
-    // jcw :: 0825
-    // 1. 그리드 날짜 타입 변경 (완료)
-    // 2. 팝업
-    // 3. 설문등록
-    // 4. 조회조건 설문기간 데이터 입수 (완료)
-    // 5. totalCount 처리 (완료)
-    // 6. 조회조건 설문기간 유효성 체크 (완료)
     methods: {
         init: function() {
             let $this = this;
@@ -217,8 +222,8 @@ export default {
             $this.doPost('/ses/srvy/srvyMng/searchCdList.ss').then(function(response) {
                 if(response.data["rtnCd"] == '00') {
                     if (!!response.data["rtnData"]) {
+                        $this.srvyEnfcYyList.push({'key': "", 'val': "전체"});
                         $.each(response.data["rtnData"]["srvyEnfcYyList"], function(index, item){
-                            $this.srvyEnfcYyList.push({'key': "", 'val': "전체"});
                             $this.srvyEnfcYyList.push({'key': item.srvyEnfcYy, 'val': item.srvyEnfcYy + '년'});
                         });
                     }
@@ -237,24 +242,21 @@ export default {
             // 조회 조건 '진행상태' 체크 여부에 따른 데이터 셋팅
             $this.setPrgsStatCd();
             // 조회 조건 '설문기간' 유효성 검사 및 날짜 포매팅.            
-            if(!$this.chkVaild()) {
+            if(!$this.chkValid()) {
                 return false;
-            }
-               
+            }               
             
             if(clickYn) {
                 $this.params.currentIndex = 0;
                 $this.params.first        = 0;
-            }
+            }            
+            $this.params.rowCount     = $this.paging.pageCount;
 
             const params = $this.params;
 
             params.srvyEnfcYy   = $this.selectedSrvyEnfcYy.key;
             params.srvyDivCd    = $this.selectedSrvyDiv.cdVal;
             
-            console.log("jcw this.params :: ", $this.params);
-            console.log("jcw params :: ", params);
-
             if(WebUtil.isNotNull(params)) {
                 $this.doPost('/ses/srvy/srvyMng/searchSrvyMngList.ss', params).then(function(response) {
                     
@@ -289,6 +291,12 @@ export default {
                 });
             }
         },
+        onPage: function(event) {
+            let $this = this;
+
+            $this.params.currentIndex = event.page;
+            $this.searchSrvyMngList(false);
+        },
         setPrgsStatCd: function() {
             let $this = this;
 
@@ -304,7 +312,7 @@ export default {
                 $this.params.prgsStatCd.push("CMPL");
             }
         },
-        chkVaild: function() {
+        chkValid: function() {
             let $this = this;
 
             let srvyPerFr = $this.selectedSrvyPerFr;
@@ -329,6 +337,16 @@ export default {
             $this.params.srvyPerTo = DateUtil.getFormatDate(srvyPerTo, 'YYYYMMDD');
 
             return true;
+        },
+        openSrvyReg: function() {
+            let $this = this;
+
+            $this.$refs.srvyReg.openRegPopup();
+        },
+        openSrvyUdt: function(srvyNo) {
+            let $this = this;
+
+            $this.$refs.srvyReg.openUdtPopup(srvyNo);
         }
     },
     updated: function () {

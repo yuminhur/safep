@@ -30,7 +30,7 @@
                 :value="rsltDataList" 
                 :lazy="true" 
                 :paginator="true" 
-                :rows="params.rowCount"
+                v-model:rows="paging.pageCount"
                 :totalRecords="params.totalCount"
                 :rowsPerPageOptions="paging.rowsPerPageOptions"
                 v-model:first="params.first"
@@ -240,6 +240,7 @@ export default {
                 $this.params.currentIndex = 0;
                 $this.params.first        = 0;
             }
+            $this.params.rowCount = $this.paging.pageCount;
 
             const params = $this.params;
 

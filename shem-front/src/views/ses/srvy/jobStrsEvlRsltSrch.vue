@@ -33,7 +33,7 @@
                 :value="rsltDataList" 
                 :lazy="true" 
                 :paginator="true" 
-                :rows="params.rowCount"
+                v-model:rows="paging.pageCount"
                 :totalRecords="params.totalCount"
                 :rowsPerPageOptions="paging.rowsPerPageOptions"
                 v-model:first="params.first"
@@ -199,51 +199,6 @@
                 $this.searchCdList();
                 $this.searchCmonCdList();
             },
-            // // jcw Test Logic
-            // srchTest() {
-            //     let $this = this;
-
-            //     const test = $this.params;
-            //     test.srvyNo = '2';
-            //     test.srvyRd = '1';
-            //     test.trgtUserId = 'yongjun.shin';
-
-            //     console.log("jcw 직무 조회 테스트 test :: ", test);
-
-            //     $this.doPost('/ses/srvy/jobStrsEvlAnal/searchJobStrsEvlRsltTdo.ss', test).then(function(response) {
-            //         console.log("jcw 직무스트레스 결과 저장용 데이터 조회 테스트~~!!! response :: ", response);
-    
-            //         if(response.data["rtnCd"] == '00') {
-            //             $this.testData = response.data.rtnData.result;
-            //         }                    
-            //     },
-            //     function(error) {
-            //         $this.alert(error.response.data["rtnMsg"]);
-            //     });  
-
-            // },
-            // // jcw Test Logic
-            // saveTest() {
-            //     let $this = this;
-
-            //     const test = $this.params;
-            //     // $this.params.srvyNo = this.srvyNo;
-            //     // $this.params.srvyRd = this.srvyRd;
-            //     // $this.params.trgtUserId = this.trgtUserId;
-            //     test.srvyNo = '2';
-            //     test.srvyRd = '1';
-            //     test.trgtUserId = 'yongjun.shin';
-
-            //     console.log("jcw 직무 저장 테스트 test :: ", test);
-
-            //     $this.doPost('/ses/srvy/jobStrsEvlAnal/saveJobStrsEvlRsltTest.ss', test).then(function(response) {
-            //         console.log("jcw 직무스트레스 결과 저장 테스트~~!!! response :: ", response);
-            //     },
-            //     function(error) {
-            //         $this.alert(error.response.data["rtnMsg"]);
-            //     });  
-
-            // },
             enterKey: function()
             {
                 let $this = this;
@@ -295,6 +250,8 @@
                     $this.params.currentIndex = 0;
                     $this.params.first        = 0;
                 }
+
+                $this.params.rowCount = $this.paging.pageCount;
                 
                 const params = $this.params;
 
