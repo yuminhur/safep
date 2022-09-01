@@ -367,11 +367,6 @@ export default {
             });
         }
     },
-    computed: {
-        getHeader(qustType) {
-            console.log(qustType);
-        }
-    },
     mounted: function() {
         let $this = this;
         $this.init();
