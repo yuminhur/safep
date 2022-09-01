@@ -332,9 +332,9 @@ export default {
                 let idx = _.findIndex($this.authBaseList.rsltSrchAuthList, selectData);
                 $this.authBaseList.rsltSrchAuthList.splice(idx, 1);
 
+            });
                 //선택데이터 초기화
                 $this.authBaseList.selectedData = [];
-            });
         },
         closePopup: function()
         {

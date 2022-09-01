@@ -24,8 +24,14 @@
             </div>
             <br>
             <div class="authority_popup suvy_target_wrap">
-                <OrgPersonTree selection-mode="checkbox" @nodeSelect="onNodeSelect" @nodeUnselect="onNodeUnselect"></OrgPersonTree>
-                <div class="border_box right" >
+                
+                <div class="tree_wrap left">
+                    <div class="tree_h" style="width:400px; height:400px;" >
+                        <OrgPersonTree selection-mode="checkbox" @nodeSelect="onNodeSelect" @nodeUnselect="onNodeUnselect"></OrgPersonTree>
+                    </div>
+                    <a class="btn_next_m">저장</a>
+                </div>
+                <div class="border_box right" style="width:65%; height:500px;">
                      <ul class="search_list">
                         <li>
                             <span class="dot_text">소속</span><br>
@@ -158,6 +164,7 @@ export default {
         {
             let $this = this;
             $this.initData();
+            $this.searchSrvyTrgt();
         },
         initData: function() 
         {
