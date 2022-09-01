@@ -73,11 +73,14 @@
 	                    ON RD.QUST_TYPE_GRP_NO = QTD.QUST_TYPE_GRP_NO
 	                   AND RD.QUST_TYPE_CD     = QTD.QUST_TYPE_CD 
 	                   AND QTD.DEL_YN = 'N'
+		        INNER JOIN SHEM_MAIN.TB_SHEM_CD_DETL TSCD
+	                    ON TSCD.CD_GRP    = 'QUTY_DIV_CD'
+	                   AND RD.QUTY_DIV_CD = TSCD.CD_VAL		                   
 	WHERE  1=1
   <if test="refNo != null and refNo != '' ">	
 	AND    RD.REF_NO = #{refNo} </if>
 	AND    RD.SEX_CD = #{sexCd}
-	ORDER BY QTD.PSTG_ORDR 
+	ORDER BY QTD.PSTG_ORDR, TSCD.SORT_ORDR
 	</select>
 	
 	
