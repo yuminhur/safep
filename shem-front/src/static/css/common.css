@@ -292,3 +292,4 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .wrap .wrap_cont > div:last-child {margin-left:15px;height:calc(100vh - 233px);}
 .wrap .wrap_cont .group_tree_wrap .group_tree {height:calc(100vh - 233px);background-color: #fff;padding:15px;border:1px solid #e3e3e3;border-radius: 5px;}
 .tree_search {width:100%;}
+.p-paginator .p-dropdown {position:absolute;top:10px;right:148px;}
