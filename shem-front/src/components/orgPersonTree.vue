@@ -76,7 +76,8 @@ export default {
                     orgList.push({
                         key      : $this.rawDataList[i].orgId,
                         label    : $this.rawDataList[i].orgNm,
-                        div      : 'ORG',
+                        div      : 'ORG',                        
+                        icon     : 'pi pi-folder',
                         children : []
                     });
 
@@ -102,6 +103,7 @@ export default {
                             key      : $this.rawDataList[i].orgId,
                             label    : $this.rawDataList[i].orgNm,
                             div      : 'ORG',
+                            icon     : 'pi pi-folder',
                             children : []
                         });
                     }
@@ -131,7 +133,8 @@ export default {
                         orgChildInfo.children.push({
                             key      : $this.rawDataList[i].socialPerId,
                             label    : $this.rawDataList[i].displayName + ' ' + $this.rawDataList[i].pstnNm,
-                            div      : 'EMP'
+                            div      : 'EMP',
+                            icon     : 'pi pi-user',
                         });
                     }
                 }
