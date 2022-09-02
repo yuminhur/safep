@@ -41,6 +41,17 @@ router.beforeEach(function(to, from, next) {
         {
             // 권한체크
             const menuList = SessionUtil.getMenuAuthList();
+            if ( !menuList || menuList.length === 0 )
+            {
+                ComUtil.clearSession();
+                next({
+                    name: 'login',
+                    query: {
+                        redirect: to.fullPath
+                    }
+                });
+            }
+
             if ( !record.meta.menuNo || !menuList.some(data => data.menuNo === record.meta.menuNo) )
             {
                 alert('해당 메뉴에 대한 권한이 없습니다.\n관리자에게 문의하시기 바랍니다.');
