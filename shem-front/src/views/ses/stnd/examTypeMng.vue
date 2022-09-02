@@ -1,23 +1,387 @@
 <template>
-    <div>
-    
+    <div class="w1800 center cont">
+        <div class="tit_a">보기 유형 관리</div>
+        <br><br>
+        <div class="box_wrap">
+            <div class="left border_box">
+                <div class="search_area">
+                    <ul class="search_list">
+                        <li>
+                            <span class="dot_text">보기유형명</span><br>
+                            <InputText class="p-inputtext-sm" type="text" v-model="params.examTypeNm" placeholder="보기유형" @keyup.enter="enterKey()"/>
+                        </li>
+                    </ul>
+                    <a hef="#" class="btn_next_m center" @click="searchExamBase()">검색</a>
+                </div>
+                <div class="list_area">
+                    <DataTable 
+                        :value="gridBase"
+                        selectionMode="single"
+                        @rowSelect="searchExamDetl"
+                    >
+                        <template #header>
+                            <div style="text-align:right">
+                                <a class="table_icons"><i class="pi pi-plus" @click="addRowBase()"></i></a>
+                                <a class="table_icons"><i class="pi pi-minus" @click="delRowBase()"></i></a>
+                            </div>
+                        </template>
+                        <ColumnGroup type="header">
+                            <Row>
+                                <Column style="width:7%">
+                                    <template #header>
+                                        <Checkbox :binary="true" trueValue="Y" falseValue="N" v-model="chkAllBase" @change="chkAllHdBase()"/>
+                                    </template>
+                                </Column>
+                                <Column header="보기유형" style="width:40%;" />
+                                <Column header="비고" />
+                            </Row>
+                        </ColumnGroup>
+                        <Column>
+                            <template #body="row">
+                                <Checkbox :binary="true" trueValue="Y" falseValue="N" v-model="row.data.chkYn" />
+                            </template>
+                        </Column>
+                        <Column field="examTypeNm">
+                            <template #body="row">
+                               <InputText class="p-inputtext-sm" type="text" v-model="row.data.examTypeNm"/>
+                            </template>
+                        </Column>
+                        <Column field="note">
+                            <template #body="row">
+                                <InputText class="p-inputtext-sm" type="text" v-model="row.data.note"/>
+                            </template>
+                        </Column>
+                    </DataTable>
+                </div>
+                <a class="btn_next_m center">저장</a>
+            </div>
+            <div>
+            </div>
+            <div class="right border_box">
+                <div class="input_lg">
+                    <InputText :disabled="true" class="p-inputtext-sm" type="text" v-model="seltExamTypeNm" placeholder="보기유형 명" />
+                </div>
+                <br>
+                <div class="list_area_r">
+                    <DataTable :value="gridDetl">
+                        <template #header>
+                            <div style="text-align:right">
+                                <a class="table_icons"><i class="pi pi-plus" @click="addRowDetl()"></i></a>
+                                <a class="table_icons"><i class="pi pi-minus" @click="delRowDetl()"></i></a>
+                            </div>
+                        </template>
+                        <ColumnGroup type="header">
+                            <Row>
+                                <Column style="width:7%">
+                                    <template #header>
+                                        <Checkbox :binary="true" trueValue="Y" falseValue="N" v-model="chkAllDetl" @change="chkAllHdDetl()" />
+                                    </template>
+                                </Column>
+                                <!-- <Column header="보기번호" /> -->
+                                <Column header="보기내용" />
+                                <Column header="보기순서" />
+                                <Column header="배점" />
+                            </Row>
+                        </ColumnGroup>
+                        <Column>
+                            <template #body="row">
+                                <Checkbox :binary="true" trueValue="Y" falseValue="N" v-model="row.data.chkYn" />
+                            </template>
+                        </Column>
+                        <!-- <Column field="examNo">
+                            <template #body="row">
+                                <InputText :disabled="row.data.delAbleYn=='N'" class="p-inputtext-sm" type="text" v-model="row.data.examNo" />
+                            </template>
+                        </Column> -->
+                        <Column field="examCntn">
+                            <template #body="row">
+                                <InputText class="p-inputtext-sm" type="text" v-model="row.data.examCntn" />
+                            </template>
+                        </Column>
+                        <Column field="examOrdr">
+                            <template #body="row">
+                                <InputText :disabled="row.data.delAbleYn=='N'" class="p-inputtext-sm" type="text" v-model="row.data.examOrdr" />
+                            </template>
+                        </Column>
+                        <Column field="indc">
+                            <template #body="row">
+                                <InputText :disabled="row.data.delAbleYn=='N'" class="p-inputtext-sm" type="text" v-model="row.data.indc" />
+                            </template>
+                        </Column>
+                    </DataTable>
+                </div>
+                <div class="center">
+                    <a hef="#" class="btn_pre_m center">돌아가기</a>
+                    <a hef="#" class="btn_next center">저장</a>
+                </div>
+            </div>
+        </div>
     </div>
 </template>
 
 <script>
-import baseMixins from '@/views/mixins/baseMixins.vue'
-import { WebUtil } from '@/utils/webUtil.js'
+import baseMixins       from '@/views/mixins/baseMixins.vue'
+import { WebUtil }      from '@/utils/webUtil.js'
+import { DateUtil }     from '@/utils/dateUtil.js'
+
+import InputText        from 'primevue/inputtext' 
+import DataTable        from 'primevue/datatable'
+import Row              from 'primevue/row'
+import ColumnGroup      from 'primevue/columngroup'
+import Column           from 'primevue/column'
+import Checkbox         from 'primevue/checkbox'
 
 export default {
+    components: {
+        InputText, DataTable, Row, ColumnGroup, Column, Checkbox
+    },
     mixins: [baseMixins],
     data: function() {
 		return {
-            
+            params: {                
+                examTypeNo: null,
+                examTypeNm: ''
+            },
+            rsltBase: [{
+                crud:       '',
+                chkYn:      '',
+                delAbleYn:  'Y',
+                seq:        '',
+                examTypeNo: '',
+                examTypeNm: '',
+                note:       ''
+            }],
+            rsltDetl: [{
+                crud:       '',
+                chkYn:      '',
+                delAbleYn:  '',
+                seq:        '',
+                examTypeNo: '',
+                examNo:     '',
+                examCntn:   '',
+                examOrdr:   '',
+                indc:       ''
+            }],
+            gridBase: [{
+                crud:       '',
+                chkYn:      '',
+                delAbleYn:  'Y',
+                seq:        '',
+                examTypeNo: '',
+                examTypeNm: '',
+                note:       ''
+            }],
+            gridDetl: [{
+                crud:       '',
+                chkYn:      '',
+                delAbleYn:  'Y',
+                seq:        '',
+                examTypeNo: '',
+                examNo:     '',
+                examCntn:   '',
+                examOrdr:   '',
+                indc:       ''
+            }],
+            reqDataBase:    [],
+            reqDataDetl:    [],
+            seltExamTypeNm: '',
+            chkAllBase:     'N',
+            chkAllDetl:     'N',
+            cities: ''
         }
     },
     methods: {
         init: function() {
+            let $this = this;
+            $this.searchExamBase();
+        },
+        initData: function() {
+            let $this = this;
+        },
+        chkAllHdBase: function() {
+            let $this = this;
 
+            let chkAllBase = $this.chkAllBase;
+
+            if(chkAllBase == 'Y') {
+                $.each($this.gridBase, function(index, item) {
+                    item.chkYn = 'Y';
+                });
+            } else if(chkAllBase == 'N') {
+                $.each($this.gridBase, function(index, item) {
+                    item.chkYn = 'N';
+                });
+            }
+
+        },
+        chkAllHdDetl: function() {
+            let $this = this;
+
+            let chkAllDetl = $this.chkAllDetl;
+
+            if(chkAllDetl == 'Y') {
+                $.each($this.gridDetl, function(index, item) {
+                    item.chkYn = 'Y';
+                });
+            } else if(chkAllDetl == 'N') {
+                $.each($this.gridDetl, function(index, item) {
+                    item.chkYn = 'N';
+                });
+            }
+
+        },
+        chkDelAble: function(gridData) {
+
+            let rtn = true;            
+            $.each(gridData, function(index, item) {                
+                if(item.delAbleYn != 'Y' && item.chkYn == 'Y') {
+                    alert(item.examTypeNm + " 보기는 이미 설문에 사용된 보기이므로 삭제 및 수정할 수 없습니다.");
+                    return rtn = false;
+                }
+            });
+            return rtn;
+        },
+        addRowBase: function(row) {
+            let $this = this;
+            
+            console.log("jcw addRowBase length:: ", $this.gridBase.length);
+            $this.gridBase.push({
+                crud:       'I',
+                chkYn:      'N',
+                delAbleYn:  'Y',
+                seq:        $this.gridBase.length,
+                examTypeNo: '',
+                examTypeNm: '',
+                note:       ''
+            });
+        },
+        delRowBase: function() {
+            let $this = this;
+            let gridBase = $this.gridBase;
+
+            if($this.chkDelAble(gridBase)) {
+
+                let filData = gridBase.filter(item => item.chkYn == 'Y' && item.crud == 'U')
+                $.each(filData, function(index, item) { 
+
+                    $this.reqDataBase.push({
+                        crud :      'D',
+                        chkYn:      '',
+                        delAbleYn:  '',
+                        seq:        '',
+                        examTypeNo: item.examTypeNo,
+                        examTypeNm: item.examTypeNm,
+                        note:       item.note
+                    });
+
+                });
+                $this.gridBase      = gridBase.filter(item => item.chkYn == 'N');
+
+                console.log("jcw $this.reqDataBase :: ", $this.reqDataBase);
+            }
+        },
+        addRowDetl: function(row) {
+            let $this = this;
+            
+            console.log("jcw gridDetl length:: ", $this.gridDetl.length);
+            $this.gridDetl.push({
+                crud:       'c',
+                chkYn:      'N',
+                seq:        $this.gridDetl.length,                
+                examTypeNo: '',
+                examNo:     '',
+                examCntn:   '',
+                examOrdr:   '',
+                indc:       ''
+            });
+        },
+        delRowDetl: function() {
+            let $this = this;
+
+            console.log("jcw cities :: ", $this.cities);
+            console.log("jcw gridBase :: ", $this.gridBase);
+            
+        },
+        searchExamBase: function() {
+            let $this = this;
+
+            $this.rsltBase = [];
+            $this.rsltDetl = [];
+            $this.gridBase = [];
+            $this.gridDetl = [];
+
+            $this.doPost('/ses/stnd/examTypeMng/searchExamBaseList.ss', $this.params).then(
+                function(response) {
+                    console.log("jcw response :: ", response);
+                    if(response.data['rtnCd'] == '00' && !!response.data['rtnData']['examBaseList']) {
+
+                        $this.rsltBase = [];
+                        $this.rsltDetl = [];
+                        $this.gridBase = [];
+                        $this.gridDetl = [];
+
+                        $.each(response.data['rtnData']['examBaseList'], function(index, item) {
+                            $this.rsltBase.push({
+                                crud:       'U',
+                                chkYn:      'N',
+                                delAbleYn:  'N', // jcw 임시
+                                seq:        index,
+                                examTypeNo: item.examTypeNo,
+                                examTypeNm: item.examTypeNm,
+                                note:       item.note
+                            });
+                        });
+
+                        $this.gridBase = $this.rsltBase;
+
+                        console.log("jcw 조회 후 gridBase :: ", $this.gridBase);
+                    }
+                }, 
+                function(error) {
+                    this.alert(error.response.data['rtnMsg']);
+                }
+            );
+        },
+        searchExamDetl: function(row) {
+            let $this = this;
+
+            $this.rsltDetl = [];
+            $this.gridDetl = [];
+
+            console.log("jcw detl 조회 examTypeNo :: ", row);            
+            $this.params.examTypeNo = row.data.examTypeNo;
+            $this.doPost('/ses/stnd/examTypeMng/searchExamDetlList.ss', $this.params).then(
+                function(response) {
+
+                    console.log("jcw detl 조회 response :: ", response);
+                    if(response.data['rtnCd'] == '00' && !!response.data['rtnData']['examDetlList']) {
+                        
+                        $this.rsltDetl = [];
+                        $this.gridDetl = [];
+                        
+                        $.each(response.data['rtnData']['examDetlList'], function(index, item) {
+                            $this.gridDetl.push({
+                                crud:       'U',
+                                chkYn:      'N',
+                                delAbleYn:  'N', // jcw 임시
+                                seq:        index,
+                                examTypeNo: item.examTypeNo,
+                                examNo:     item.examNo,
+                                examCntn:   item.examCntn,
+                                examOrdr:   item.examOrdr,
+                                indc:       item.indc
+                            })
+                        });
+                    }
+                },
+                function(error) {
+                    this.alert(error.response.data['rtnMsg']);
+                }
+            );
+        },
+        enterKey: function() {
+            let $this = this;
+            $this.searchExamBase();
         }
     },
     updated: function () {
@@ -32,6 +396,9 @@ export default {
     mounted: function() {
         let $this = this;
         $this.init();
+
+        // 보기 유형 및 내용 삭제는 해당 보기가 사용되지 않았을때만 (설문)
+        // gridBase 및 gridDetl 저장 시 정합성 체크 (빈 행 등)
     }   
 }
 </script>

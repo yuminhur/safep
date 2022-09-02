@@ -236,7 +236,7 @@ export default {
             $this.qustTypeGrpList       = [];
             $this.qustTypeGrpListTemp   = [];
             
-            $this.doPost('/ses/srvy/srvyMng/searchCdList.ss').then(function(response) {
+            $this.doPost('/ses/stnd/srvyMng/searchCdList.ss').then(function(response) {
                 if(response.data["rtnCd"] == '00') {
                     if (!!response.data["rtnData"]) {
                         
@@ -291,7 +291,7 @@ export default {
                 return false;
             }
 
-            $this.doPost('/ses/srvy/srvyMng/saveSrvyBase.ss', $this.params).then(function(response) {
+            $this.doPost('/ses/stnd/srvyMng/saveSrvyBase.ss', $this.params).then(function(response) {
 
                 if(response.data["rtnCd"] == '00') {
 
@@ -306,7 +306,7 @@ export default {
         searchSrvyBase: function() {
             let $this = this;
 
-            $this.doPost('/ses/srvy/srvyMng/searchSrvyBase.ss', $this.params).then(function(response) {
+            $this.doPost('/ses/stnd/srvyMng/searchSrvyBase.ss', $this.params).then(function(response) {
                 if(response.data["rtnCd"] == '00') {
                     if(!!response.data["rtnData"]["srvyBase"]) {
                         $this.params = response.data["rtnData"]["srvyBase"];

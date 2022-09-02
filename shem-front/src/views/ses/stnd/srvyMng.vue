@@ -219,7 +219,7 @@ export default {
 
             $this.srvyEnfcYyList = [];
             
-            $this.doPost('/ses/srvy/srvyMng/searchCdList.ss').then(function(response) {
+            $this.doPost('/ses/stnd/srvyMng/searchCdList.ss').then(function(response) {
                 if(response.data["rtnCd"] == '00') {
                     if (!!response.data["rtnData"]) {
                         $this.srvyEnfcYyList.push({'key': "", 'val': "전체"});
@@ -258,7 +258,7 @@ export default {
             params.srvyDivCd    = $this.selectedSrvyDiv.cdVal;
             
             if(WebUtil.isNotNull(params)) {
-                $this.doPost('/ses/srvy/srvyMng/searchSrvyMngList.ss', params).then(function(response) {
+                $this.doPost('/ses/stnd/srvyMng/searchSrvyMngList.ss', params).then(function(response) {
                     
                     $this.srvyMngList = [];
                     if(response.data["rtnCd"] == '00') {
