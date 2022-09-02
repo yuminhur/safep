@@ -69,7 +69,7 @@
 	            SRVY_INFO SI
 	            ON  ED.EXAM_TYPE_NO = SI.EXAM_TYPE_NO
 	WHERE       1=1
-	AND         EXAM_TYPE_NO = ${examTypeNo}
+	AND         ED.EXAM_TYPE_NO = ${examTypeNo}
 	</select>
 	
 </mapper>
