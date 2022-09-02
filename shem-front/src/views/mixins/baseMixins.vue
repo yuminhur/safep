@@ -11,6 +11,7 @@ import moment       from  "moment"
 const baseMixins = {
     data () {
         return {
+            IMAGE_URL : 'https://band.dongkuk.com/service/getProfileImage.action?socialPerId=',
             paging: {
                 paging        : 'Y',
                 pageCount     : 20,
