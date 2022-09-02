@@ -1,5 +1,5 @@
 <template>
-    <InputText type="text" v-model="searchKey" placeholder="부서" @keyup="onKeyup"/>
+    <InputText type="text" v-model="searchKey" placeholder="부서" @keyup="onKeyup" />
     <Tree
         :selectionMode="selectionMode"
         :expandedKeys="expandedKeys"
@@ -163,6 +163,8 @@ export default {
         },
         setExpandKeys: function() {
             let $this = this;
+            
+            $this.onNodeSelect();
             let findItemList = [];
             if ( !!$this.searchKey.trim() && $this.searchKey.trim().length >= 2 ) {
 
@@ -197,7 +199,7 @@ export default {
                         this.setSelectKeys(orgInfo.children, orgId);
                     }
                 }
-            };
+            }
         },
         expandAll() {
             for (let node of this.orgList) {
@@ -216,6 +218,21 @@ export default {
         collapseAll() {
             this.expandedKeys = {};
         },
+        extractKeys() {
+            let $this = this;
+            let extractKeys = [];
+            _.forEach(this.selectedKeys, function(data, key) {
+                if ( _.some($this.rawDataList, function(data) { return data.socialPerId === key; }) )
+                {
+                    extractKeys.push(key);
+                }
+            });
+            console.log(extractKeys);
+            return extractKeys;
+        }
+    },
+    watch() {
+        console.log(this.selectedKeys);
     },
     mounted: function() {
         let $this = this;
