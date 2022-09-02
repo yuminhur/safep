@@ -1,11 +1,12 @@
 <template>
-    <Tree 
+    <InputText type="text" v-model="searchKey" placeholder="부서" @keyup="onKeyup"/>
+    <Tree
         :selectionMode="selectionMode"
-        :value="orgList" 
+        :expandedKeys="expandedKeys"
+        :value="orgList"
         @nodeSelect="onNodeSelect"
         @nodeUnselect="onNodeUnselect"
-        v-model:selectionKeys="selectedKeys"
-        >
+        v-model:selectionKeys="selectedKeys">
     </Tree>
     
 </template>
@@ -13,23 +14,25 @@
 <script>
 
 import baseMixins from '@/views/mixins/baseMixins.vue'
+import InputText from 'primevue/inputtext'
+
 import Tree from 'primevue/tree'
 
 export default {
     name: 'orgPersonTree',
     mixins: [baseMixins],
-    emits: ['onNodeSelect', 'onNodeUnselect'],
-    props: [
-        'selectionMode'
-    ],
+    // emits: ['onNodeSelect', 'onNodeUnselect'],
+    props: ['selectionMode'],
     components: {
-         Tree
+         Tree, InputText
     },
     data: function() {
 		return {
-            selectMode: 'checkbox',
+            rawDataList: [],
+            searchKey: '',
             orgList: [],
-            selectedKeys: null        
+            selectedKeys: null,
+            expandedKeys: {}
         }
     },
     methods: {
@@ -50,14 +53,15 @@ export default {
             const params = {
             }
             $this.doPost("/ses/cmon/searchOrgPersonTree.ss", params).then(function(response) {
-                $this.setOrgList(response.data.rtnData);
+                $this.rawDataList = response.data.rtnData;
+                $this.setOrgList();
             },
             function(error){
                 console.log(error);
             });
 
         },
-        setOrgList: function(rawDataList) {
+        setOrgList: function() {
             let $this = this;
 
             let orgList = [];
@@ -66,12 +70,12 @@ export default {
             let idx_3 = -1;
             let idx_4 = -1;
             let idx_5 = -1;
-            for ( let i = 0 ; i < rawDataList.length ; i++ )
+            for ( let i = 0 ; i < $this.rawDataList.length ; i++ )
             {
-                if ( rawDataList[i].level === 1 ) {
+                if ( $this.rawDataList[i].level === 1 ) {
                     orgList.push({
-                        key      : rawDataList[i].orgId,
-                        label    : rawDataList[i].orgNm,
+                        key      : $this.rawDataList[i].orgId,
+                        label    : $this.rawDataList[i].orgNm,
                         div      : 'ORG',
                         children : []
                     });
@@ -83,7 +87,7 @@ export default {
                     let orgInfo = {};
                     let orgChildInfo = {};
 
-                    switch ( rawDataList[i].level )
+                    switch ( $this.rawDataList[i].level )
                     {
                         case 2: orgInfo = orgList[idx_1];   break;
                         case 3: orgInfo = orgList[idx_1].children[idx_2];   break;
@@ -92,17 +96,17 @@ export default {
                     }
 
                     // 부서
-                    if ( rawDataList[i].orgId !== rawDataList[i - 1].orgId )
+                    if ( $this.rawDataList[i].orgId !== $this.rawDataList[i - 1].orgId )
                     {
                         orgInfo.children.push({
-                            key      : rawDataList[i].orgId,
-                            label    : rawDataList[i].orgNm,
+                            key      : $this.rawDataList[i].orgId,
+                            label    : $this.rawDataList[i].orgNm,
                             div      : 'ORG',
                             children : []
                         });
                     }
 
-                    switch ( rawDataList[i].level )
+                    switch ( $this.rawDataList[i].level )
                     {
                         case 2: 
                             idx_2 = orgInfo.children.length - 1;
@@ -123,10 +127,10 @@ export default {
                     }
                     
                     // 사람
-                    if ( !!rawDataList[i].socialPerId ) {
+                    if ( !!$this.rawDataList[i].socialPerId ) {
                         orgChildInfo.children.push({
-                            key      : rawDataList[i].socialPerId,
-                            label    : rawDataList[i].displayName + ' ' + rawDataList[i].pstnNm,
+                            key      : $this.rawDataList[i].socialPerId,
+                            label    : $this.rawDataList[i].displayName + ' ' + $this.rawDataList[i].pstnNm,
                             div      : 'EMP'
                         });
                     }
@@ -136,11 +140,79 @@ export default {
             $this.orgList = orgList;
         },
         onNodeSelect: function(node) {
+            console.log(node);
+            console.log(this.selectedKeys);
             this.$emit('onNodeSelect', node);
         },
         onNodeUnselect: function(node) {
             this.$emit('onNodeUnselect', node);
-        }
+        },
+        onKeyup: function() {
+
+            let $this = this;
+            $this.collapseAll();
+            let findItemList = $this.setExpandKeys();
+            _.forEach(findItemList, function(item) {
+                $this.setSelectKeys($this.orgList, item.orgId);
+            });
+            console.log(this.selectedKeys);
+            
+        },
+        setExpandKeys: function() {
+            let $this = this;
+            let findItemList = [];
+            if ( !!$this.searchKey.trim() && $this.searchKey.trim().length >= 2 ) {
+
+                let levelOrg = [[],[],[],[],[]];
+                findItemList = _.filter($this.rawDataList, function(org) { return org.orgNm.indexOf($this.searchKey) > -1; })
+                _.forEach(findItemList, function(item) {
+                    levelOrg[item.level -1].push(item);
+                    $this.expandedKeys[item.orgId] = true;
+                });
+
+                _.forEach(levelOrg.reverse(), function(stepOrg) {
+                    _.forEach(stepOrg, function(org) {
+                        let upOrgInfo = _.find($this.rawDataList, function(data) { return data.orgId === org.upOrgId; });
+                        if ( !!upOrgInfo ) {
+                            levelOrg[5 - upOrgInfo.level].push(upOrgInfo);
+                            $this.expandedKeys[upOrgInfo.orgId] = true;
+                        }
+                    });
+                });
+            }
+
+            return findItemList;
+        },
+        setSelectKeys(orgList, orgId) {
+            for ( let orgInfo of orgList )
+            {
+                if ( orgInfo.key === orgId ) {
+                    this.selectedKeys = orgInfo;
+                    return ;
+                } else {
+                    if ( !!orgInfo.children && orgInfo.children.length > 0 ) {
+                        this.setSelectKeys(orgInfo.children, orgId);
+                    }
+                }
+            };
+        },
+        expandAll() {
+            for (let node of this.orgList) {
+                this.expandNode(node);
+            }
+            this.expandedKeys = {...this.expandedKeys};
+        },
+        expandNode(node) {
+            this.expandedKeys[node.key] = true;
+            if (node.children && node.children.length) {
+                for (let child of node.children) {
+                    this.expandNode(child);
+                }
+            }
+        },
+        collapseAll() {
+            this.expandedKeys = {};
+        },
     },
     mounted: function() {
         let $this = this;
