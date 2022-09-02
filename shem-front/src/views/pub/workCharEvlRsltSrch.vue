@@ -1,4 +1,21 @@
 <template>
+    <div class="wrap">
+        <div class="wrap_cont">
+            <div class="group_tree_wrap left">
+                <div class="group_tree">
+                    <OrgPersonTree
+                selection-mode="single"
+                @nodeSelect="onNodeSelect"
+                @nodeUnselect="onNodeUnselect"></OrgPersonTree>
+                </div>
+            </div>
+            <div class="w1200 border_box left">
+                <span class="tit_d">근로자 안전특성 평가 결과</span>
+                
+            </div>
+        </div>
+    </div>
+    <!--
     <div class="w1200 cont center">
         <div class="tit_a">근로자 안전특성 평가 결과</div>
         <br><br>
@@ -84,7 +101,7 @@
             </DataTable>
         </div>
     </div>
-    <!--검색 트리-->
+
     <div class="popup_wrap" v-show="showYn">
         <div class="popup_box_s center">
             <a class="popup_close" v-on:click="showYn= false"><i class="pi pi-times" style="font-size:24px;"></i></a>
@@ -97,6 +114,7 @@
             <a class="btn_next_sm">선택</a>
         </div>
     </div>
+    -->
 </template>
 
 <script>
@@ -109,10 +127,11 @@ import ColumnGroup from 'primevue/columngroup'
 import Column from 'primevue/column'
 import Button from 'primevue/button'
 import Tree from 'primevue/tree'
+import OrgPersonTree from '@/components/orgPersonTree.vue'
 
 export default {
     components: {
-        InputText, Dropdown, DataTable, Column, Button, Tree, ColumnGroup, Row
+        InputText, Dropdown, DataTable, Column, Button, Tree, ColumnGroup, Row, OrgPersonTree
     },
     data() {
         return {

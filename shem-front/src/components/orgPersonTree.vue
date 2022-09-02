@@ -1,5 +1,8 @@
 <template>
-    <InputText type="text" v-model="searchKey" placeholder="부서" @keyup="onKeyup" />
+    <span class="p-input-icon-right tree_search">
+        <i class="pi pi-search" />
+        <InputText type="text" v-model="searchKey" placeholder="검색어를 입력해주세요" @keyup="onKeyup"/>
+    </span>
     <Tree
         :selectionMode="selectionMode"
         :expandedKeys="expandedKeys"
