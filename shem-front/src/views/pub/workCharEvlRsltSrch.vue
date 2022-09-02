@@ -10,7 +10,7 @@
                 </div>
             </div>
             <div class="w1200 border_box left">
-                <span class="tit_d">근로자 안전특성 평가 결과</span>
+                <div class="tit_d">근로자 안전특성 평가 결과</div>
                 
             </div>
         </div>

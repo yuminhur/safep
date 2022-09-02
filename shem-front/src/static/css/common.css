@@ -15,7 +15,7 @@ ul {padding:0px;margin:0;}
 .tit_a {font-size:28px;font-weight:700;color:#002452;}
 .tit_b {font-size:30px;font-weight:bold;color:#002452;}
 .tit_c {font-size:26px;font-weight:500;color:#002452;text-align:center;}
-.tit_d {font-size:20px;font-weight:700;color:#002452;}
+.tit_d {font-size:20px;font-weight:700;color:#002452;width:100%;text-align:left;border-bottom:1px solid #e3e3e3;padding-bottom:15px;}
 .sub_tit_a {font-size:16px;color:#737373;margin-top:10px;font-weight:500;}
 .sub_tit_b {font-size:16px;color:#737373;margin-top:10px;font-weight:500;}
 .sub_tit_c {font-size:14px;color:#737373;font-weight:500;line-height:24px;}
@@ -116,7 +116,7 @@ footer .w1200 {border-top:1px solid #e3e3e3;padding:25px 0px;}
 .pause_active div a img:hover {filter: brightness(65%);transition:0.1s;}
 
 /*설문 end 페이지*/
-.cont_s {height:calc(100vh - (173px + 71px));position:relative;}
+.cont_s {height:calc(100vh - 173px);position:relative;}
 .survey_end {position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);}
 
 /*설문 guide 페이지*/
@@ -208,7 +208,7 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 
 /*primevue table*/
 .table_pf {overflow:hidden;margin:auto;display:inline-block;}
-.table_pf div:first-child img {width:28px;height:28px;margin-bottom:2px;}
+.table_pf div:first-child img {width:28px;height:28px;margin-bottom:2px;border-radius:50%;}
 .table_pf div:first-child b {font-weight:400 !important;}
 .table_pf div:last-child span {display:none;}
 /*.table_pf div:last-child span {font-size:12px;color:#737373;margin-left:-6px;}*/
@@ -285,11 +285,10 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .suvy_target_wrap > div {overflow-y:hidden !important;overflow-x:hidden !important;}
 
 /*리포트, 결과조회*/
-.wrap {padding:30px 0px;text-align: center;}
+.wrap {height:calc(100vh - 173px);position:relative;padding:30px 0px;text-align: center;}
 .wrap .wrap_cont {overflow:hidden;display:inline-block;}
-.wrap .wrap_cont > div {height:830px;}
 .wrap .wrap_cont .group_tree_wrap .p-tree {width:245px;max-height:750px;overflow:auto;margin-top:10px;border:none;padding:0;}
 .group_tree_wrap .p-tree .p-treenode-children {padding:0;}
-.wrap .wrap_cont > div:last-child {margin-left:15px;}
-.wrap .wrap_cont .group_tree_wrap .group_tree {height:830px;background-color: #fff;padding:15px;border:1px solid #e3e3e3;border-radius: 5px;}
+.wrap .wrap_cont > div:last-child {margin-left:15px;height:calc(100vh - 233px);}
+.wrap .wrap_cont .group_tree_wrap .group_tree {height:calc(100vh - 233px);background-color: #fff;padding:15px;border:1px solid #e3e3e3;border-radius: 5px;}
 .tree_search {width:100%;}
