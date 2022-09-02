@@ -59,7 +59,7 @@
                 <Column field="empNm" class="table_name">
                     <template #body="rslt">
                             <div class="table_pf">
-                                <div><img :src="require('@/static/img/custom/profile.png')" /></div>
+                                <div><img :src="IMAGE_URL + rlst.data.trgtUserId" /></div>
                                 <div>
                                     <b>{{rslt.data.empNm}}&nbsp;{{rslt.data.titleNm}}</b>
                                     <!-- <br> <span>{{rslt.data.levelNm}}</span> --> <!-- 김민석 과장 요청으로 주석 -->
