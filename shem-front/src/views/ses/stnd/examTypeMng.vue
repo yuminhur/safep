@@ -347,8 +347,9 @@ export default {
 
             $this.rsltDetl = [];
             $this.gridDetl = [];
+            $this.seltExamTypeNm = row.data.examTypeNm;
 
-            console.log("jcw detl 조회 examTypeNo :: ", row);            
+            console.log("jcw detl 조회 examTypeNo :: ", row);
             $this.params.examTypeNo = row.data.examTypeNo;
             $this.doPost('/ses/stnd/examTypeMng/searchExamDetlList.ss', $this.params).then(
                 function(response) {
