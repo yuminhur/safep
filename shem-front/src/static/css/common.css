@@ -1,5 +1,5 @@
 /*공통*/
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;600;700;900&display=swap');
 body {margin:0px;color:#383737;background:#fafafa;font-size:15px;font-family: 'Noto Sans KR', sans-serif;}
 a {cursor:pointer;color:#383737;text-decoration:none;}
 ul, li {list-style:none;}
@@ -7,19 +7,19 @@ ul {padding:0px;margin:0;}
 .w1200 {width:1200px;margin:auto;}
 .w1800 {width:1800px;margin:auto;}
 .w800 {width:800px;margin:auto;}
-.cont {padding:100px 0px 120px 0px;}
+.cont {padding:80px 0px 120px 0px;}
 .left {float:left;}
 .right {float:right;}
 .center {text-align:center;margin:auto;}
-.tit_box {margin-bottom:100px;}
-.tit_a {font-size:32px;font-weight:700;color:#002452;}
+.tit_box {margin-bottom:80px;}
+.tit_a {font-size:28px;font-weight:700;color:#002452;}
 .tit_b {font-size:30px;font-weight:bold;color:#002452;}
 .tit_c {font-size:26px;font-weight:500;color:#002452;text-align:center;}
-.sub_tit_a {font-size:18px;color:#737373;margin-top:10px;font-weight:500;}
+.sub_tit_a {font-size:16px;color:#737373;margin-top:10px;font-weight:500;}
 .sub_tit_b {font-size:16px;color:#737373;margin-top:10px;font-weight:500;}
 .sub_tit_c {font-size:14px;color:#737373;font-weight:500;line-height:24px;}
-.border_box {border:1px solid #e3e3e3;border-radius:10px;padding:40px;background:#fff;}
-.border_box_n {border:1px solid #e3e3e3;border-radius:10px;padding:30px 40px;background:#fff;margin-bottom:12px;}
+.border_box {border:1px solid #e3e3e3;border-radius:5px;padding:35px;background:#fff;}
+.border_box_n {border:1px solid #e3e3e3;border-radius:5px;padding:30px 40px;background:#fff;margin-bottom:12px;}
 .btn_next_lg {padding:12px 42px;background:#002452;border-radius:50px;color:#fff;font-weight:500;margin:25px 5px 0px 5px;display:inline-block;}
 .btn_next_m {width:134px;height:42px;line-height:42px;background:#002452;border-radius:50px;color:#fff;font-weight:500;margin:auto;margin-top:30px;display:block;}
 .btn_next:hover {transition:0.3s;filter: brightness(65%);}
@@ -50,7 +50,7 @@ header .top .right .user_info img {width:17px;margin-right:5px;margin-bottom:-3p
 header .top .logo {width:210px;}
 header nav {border-top:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;position:relative;}
 header nav .menu {text-align:center;overflow:hidden;padding-top:4px;margin:auto;}
-header nav .menu li {display:inline-block;font-size:20px;padding:18px 0px;width:230px;border-bottom:2px solid #ffffff;}
+header nav .menu li {display:inline-block;font-size:18px;padding:18px 0px;width:230px;border-bottom:2px solid #ffffff;}
 header nav .menu li a {color:#002452;font-weight:bold;}
 header nav .menu li:hover {font-weight:700;border-bottom:2px solid #002452;transition:0.2s;}
 header nav .menu li .sub_menu {width:230px;background-color:#fff;box-shadow: 0 8px 16px rgb(14 42 71 / 3%);position:absolute;top:73px;display:none;z-index:1000;}
@@ -87,7 +87,7 @@ footer .w1200 {border-top:1px solid #e3e3e3;padding:25px 0px;}
 /*설문조사*/
 .progress_bar {margin-top:30px;overflow:hidden;}
 .progress_bar_on {background-color:#002452 !important;color:#fff !important;font-weight:900 !important;}
-.progress_bar li {background-color:#E1E5E9;position:relative;display:inline-block;font-size:16px;text-align:center;width:102px;height:42px;line-height:46px;color:#70849E;margin-right:6px;font-weight:500;}
+.progress_bar li {background-color:#E1E5E9;position:relative;display:inline-block;font-size:16px;text-align:center;width:90px;height:34px;line-height:34px;color:#70849E;margin-right:6px;font-weight:500;}
 .progress_bar li:first-child {border-radius:10px 0px 0px 10px;}
 .progress_bar li:last-child {border-radius:0px 10px 10px 0px;margin-right:0px;}
 .user_data_list {border:1px solid #e3e3e3;border-radius:10px;padding:28px 0px;text-align:center;background:#fff;overflow:hidden;}
@@ -158,7 +158,7 @@ footer .w1200 {border-top:1px solid #e3e3e3;padding:25px 0px;}
 .popup_wrap .popup_box .btn_next_sm {display:inline-block;}
 .popup_wrap .popup_box_s {width:600px;height:800px;background:#fff;border:1px solid #e3e3e3;border-radius:10px;position:absolute;padding:55px 0;top:50%;left:50%;transform:translate(-50%,-50%);}
 .popup_wrap .popup_box_lg {width:1400px;height:800px;background:#fff;border:1px solid #e3e3e3;border-radius:10px;position:absolute;padding:50px 50px;top:50%;left:50%;transform:translate(-50%,-50%);}
-.popup_wrap .tree_wrap {width:380px;height:550px;border:1px solid #e3e3e3;border-radius:10px;margin:auto;margin-top:20px;padding:5px;}
+.popup_wrap .tree_wrap {width:380px;height:550px;border:1px solid #e3e3e3;border-radius:5px;margin:auto;margin-top:20px;padding:5px;}
 .popup_wrap .popup_box_s .tree_wrap {width:440px !important;}
 .popup_wrap .tree_wrap .p-tree {border:0px;}
 .popup_wrap .popup_box .chart_wrap {width:800px;height:535px;overflow-y:scroll;box-sizing: border-box;}
@@ -243,8 +243,8 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .p-button.p-button-icon-only {width:25px !important;padding:0px 0px 4px 0px!important;}
 .table_icons_s .pi::before {font-size:10px !important;color:#6C757D;font-weight:bold;}
 
-.list_area {margin-top:50px;max-height:390px;overflow:scroll;}
-.list_area_r {max-height:500px;overflow:scroll;}
+.list_area {margin-top:50px;max-height:420px;overflow-y:auto;overflow-x:hidden;}
+.list_area_r {max-height:530px;overflow-y:auto;overflow-x:hidden;}
 .input_lg .p-inputtext.p-inputtext-sm {padding:1.2rem 1rem !important;}
 
 /*질문관리*/
@@ -270,7 +270,7 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .authority_popup .search_list li:last-child {min-width:69px;}
 .authority_popup .search_list li .p-inputtext-sm {width:150px;}
 .authority_list_tit {float:left;margin-top:7px;color:#666;}
-.authority_search {background-color:#FBFBFB;padding:15px 0px;border-radius:10px;border:1px solid #e3e3e3;}
+.authority_search {background-color:#FBFBFB;padding:15px 0px;border-radius:5px;border:1px solid #e3e3e3;}
 .authority_popup_tit {overflow: hidden;margin-bottom:10px;}
 .authority_popup_tit > div {text-align:left;font-weight:bold;}
 .authority_popup_tit > div:first-child {margin-right:602px;}

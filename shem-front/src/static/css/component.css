@@ -10,7 +10,7 @@
 .p-radiobutton-box  
 {display: inline-grid;align-items: center;justify-content: space-around;align-content: space-around;justify-items: stretch; }  
 
-.p-inputtext {border-color:#e3e3e3 !important;width:100%;box-shadow:none;font-size:14px;height:32.5px;}
+.p-inputtext {border-color:#e3e3e3 !important;width:100%;box-shadow:none;font-size:12px;height:32.5px;text-align:left;}
 .p-inputtext:enabled:hover {box-shadow:none !important;border:1px solid #e3e3e3;}
 .p-inputtext::placeholder {color:#6C757D;opacity:0.45;}
 
@@ -27,7 +27,7 @@
 /*table*/
 .vue-html2pdf .layout-container[data-v-1bae9565] {background-color:none;}
 .p-datatable .p-datatable-header {background-color:#fff;border:none;padding:0.6rem 0rem;}
-.p-datatable .p-paginator-bottom {margin-top:18px;border:0px;}
+.p-datatable .p-paginator-bottom {margin-top:15px;border:0px;}
 .p-paginator .p-paginator-pages .p-paginator-page.p-highlight {border-radius:50%;}
 .p-datatable .p-datatable-thead {
     background-color:#F3F5FA;
@@ -40,15 +40,16 @@
     color:#002452 !important;
     background-color:#F3F5FA;
     border:1px solid #CDD2DD;
-    padding:12px 5px;
+    padding:8px 5px;
 }
-.p-datatable {font-size:14px;}
+.p-datatable {font-size:12px;}
 .p-datatable .p-datatable-thead > tr > th:first-child {border-left:0px;}
 .p-datatable .p-datatable-thead > tr > th:last-child {border-right:0px;}
 .p-datatable .p-datatable-tbody > tr > td {
     text-align:center;
     border:1px solid #e3e3e3;
     color:#383737;
+    padding:0.8rem 0.8rem !important;
 }
 .p-datatable .p-datatable-tbody > tr > td:first-child {border-left:0px;}
 .p-datatable .p-datatable-tbody > tr > td:last-child {border-right:0px;}
@@ -66,13 +67,13 @@
     border:0px;
     border-radius:50px;
     font-weight:700;
-    font-size:13px;
+    font-size:12px;
 }
 .p-button-primary:hover {filter: brightness(65%);transition:0.15s;box-shadow:none;}
 .p-button.p-button-secondary, .p-buttonset.p-button-secondary > .p-button, .p-splitbutton.p-button-secondary > .p-button {
     background-color:transparent;
     border:1.5px solid #002452;
-    font-size:13px;
+    font-size:12px;
     color:#002452;
     border-radius:50px;
     font-weight:700;
@@ -96,7 +97,12 @@
 .registration_btn:hover {border:1px solid #fff !important;}
 
 /*Tree*/
-.p-treenode-icon {display:none;}
+.p-treenode-icon {}
+.p-treenode {font-size:14px;background-color: #fff;}
+.p-tree-toggler-icon {font-size:12px;}
+.p-tree .p-treenode-children {padding:0 0 0 0.6rem;}
+.pi-chevron-right {font-size:10.5px;}
+.p-tree {padding:0.7rem;}
 
 /*Checkbox*/
 .p-field-checkbox label {margin-left:5px;color:#6C757D;}

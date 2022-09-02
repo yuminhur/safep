@@ -9,7 +9,7 @@
     </div>
     <div class="w1200 cont center">
         <div class="tit_a">근로자 안전특성 평가 결과 리포트</div>
-        <br><br>    
+        <br>    
         <!-- 리스트 영역 --> 
         <div class="border_box">
             <DataTable 

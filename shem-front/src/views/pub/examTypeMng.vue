@@ -40,8 +40,8 @@
                         <Column field="example"></Column>
                         <Column field="note"></Column>
                     </DataTable>
-                    <a hef="#" class="btn_next_m center">저장</a>
                 </div>
+                <a hef="#" class="btn_next_m center">저장</a>
             </div>
 
             <div class="right border_box">
