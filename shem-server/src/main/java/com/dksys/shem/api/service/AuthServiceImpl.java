@@ -54,10 +54,6 @@ public class AuthServiceImpl implements AuthService
 			throw new BizException("ECOM001", new String[] {"사용자ID"});
 		}
 		
-		if ( XUtil.isEmpty(params.getUserPw()) ) {
-			throw new BizException("ECOM001", new String[] {"비밀번호"});
-		}
-		
 		if ( !XUtil.isEmpty(params.getLinkYn()) && "Y".equals(params.getLinkYn()) )
 		{
 			String decUserId = "";
@@ -70,15 +66,18 @@ public class AuthServiceImpl implements AuthService
 			}
 			
 			params.setUserId(decUserId);
-			params.setEncUserPw(params.getUserPw());
 		}
 		else
 		{
+			if ( XUtil.isEmpty(params.getUserPw()) ) {
+				throw new BizException("ECOM001", new String[] {"비밀번호"});
+			}
+			
 			String encUserPw = ""; 
 			// password1234 / B9C950640E1B3740E98ACB93E669C65766F6670DD1609BA91FF41052BA48C6F3
 			try {
 				encUserPw = EncryptUtil.getSHA256(params.getUserPw());
-				log.debug("encUserPw : {}", encUserPw);
+//				log.debug("encUserPw : {}", encUserPw);
 			} catch ( NoSuchAlgorithmException e ) {
 				e.printStackTrace();
 			}
