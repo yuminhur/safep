@@ -25,7 +25,7 @@ public class SrvyMngController
 	private SrvyMngService srvyMngService;
 	
 	// 설문_관리 조회
-	@RequestMapping("/ses/srvy/srvyMng/searchSrvyMngList.ss")
+	@RequestMapping("/ses/stnd/srvyMng/searchSrvyMngList.ss")
 	public RtnMsg<Map<String, Object>> searchSrvyMngList(@RequestBody Map<String, Object> params) throws BizException
 	{	
 		log.info("jcw params :: {} ", params);
@@ -45,7 +45,7 @@ public class SrvyMngController
 	}
 	
 	// 설문_관리 저장
-	@RequestMapping("/ses/srvy/srvyMng/saveSrvyBase.ss")
+	@RequestMapping("/ses/stnd/srvyMng/saveSrvyBase.ss")
 	public RtnMsg<Map<String, Object>> saveSrvyBase(@RequestBody Map<String, Object> params) throws BizException
 	{
 		log.info("jcw params 저장 :: {} ", params);
@@ -69,7 +69,7 @@ public class SrvyMngController
 	}
 	
 	// 설문_관리 팝업 조회
-	@RequestMapping("/ses/srvy/srvyMng/searchSrvyBase.ss")
+	@RequestMapping("/ses/stnd/srvyMng/searchSrvyBase.ss")
 	public RtnMsg<Map<String, Object>> searchSrvyBase(@RequestBody Map<String, Object> params) throws BizException
 	{	
 		log.info("jcw 팝업 조회  params :: {} ", params);
@@ -92,7 +92,7 @@ public class SrvyMngController
 	}
 	
 	// 설문_관리 조회 : 시행연도
-	@RequestMapping("/ses/srvy/srvyMng/searchCdList.ss")
+	@RequestMapping("/ses/stnd/srvyMng/searchCdList.ss")
 	public RtnMsg<Map<String, Object>> searchCdList() throws BizException
 	{	
 		List<Map<String, Object>> refList 			= srvyMngService.searchRefList();

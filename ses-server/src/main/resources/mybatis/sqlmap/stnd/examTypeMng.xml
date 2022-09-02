@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="stnd.examTypeMng">
+	
+	<!-- 보기_유형_관리 조회 : examBase -->
+	<select id="searchExamBaseList" resultType="MybatisMap">
+	WITH        SRVY_INFO AS
+	            (
+	            SELECT      QB.EXAM_TYPE_NO, MIN(SB.SRVY_PER_FR) AS SRVY_PER_FR, TO_CHAR(SYSDATE, 'YYYYMMDD') AS CUR_DATE
+	            FROM        SHEM_HEALTH.TB_SES_SRVY_BASE SB
+	                        INNER JOIN
+	                        SHEM_HEALTH.TB_SES_ANSR_HIST AH
+	                        ON  SB.SRVY_NO = AH.SRVY_NO
+	                        INNER JOIN
+	                        SHEM_HEALTH.TB_SES_QUST_BASE QB
+	                        ON  SB.SRVY_NO = QB.SRVY_NO            
+	            WHERE       1=1
+	            AND         SB.DEL_YN = 'N'
+	            AND         QB.DEL_YN = 'N'
+	            GROUP BY    QB.EXAM_TYPE_NO, TO_CHAR(SYSDATE, 'YYYYMMDD')
+	            )
+	SELECT      EB.EXAM_TYPE_NO,
+	            EB.EXAM_TYPE_NM,
+	            EB.NOTE,
+	            SI.SRVY_PER_FR,
+	            CASE
+	                WHEN SI.SRVY_PER_FR &lt;= SI.CUR_DATE THEN 'N'
+	                ELSE 'Y'
+	            END AS DEL_ABLE_YN       
+	FROM        SHEM_HEALTH.TB_SES_EXAM_BASE EB
+	            LEFT OUTER JOIN
+	            SRVY_INFO SI
+	            ON  EB.EXAM_TYPE_NO = SI.EXAM_TYPE_NO
+	WHERE       1=1
+	AND         EB.DEL_YN = 'N'
+	AND         EB.EXAM_TYPE_NM LIKE '%'||#{examTypeNm}||'%'
+	</select>
+	
+	<!-- 보기_유형_관리 조회 : examDetl -->
+	<select id="searchExamDetlList" resultType="MybatisMap">
+	WITH        SRVY_INFO AS
+	            (
+	            SELECT      QB.EXAM_TYPE_NO, MIN(SB.SRVY_PER_FR) AS SRVY_PER_FR, TO_CHAR(SYSDATE, 'YYYYMMDD') AS CUR_DATE
+	            FROM        SHEM_HEALTH.TB_SES_SRVY_BASE SB
+	                        INNER JOIN
+	                        SHEM_HEALTH.TB_SES_ANSR_HIST AH
+	                        ON  SB.SRVY_NO = AH.SRVY_NO
+	                        INNER JOIN
+	                        SHEM_HEALTH.TB_SES_QUST_BASE QB
+	                        ON  SB.SRVY_NO = QB.SRVY_NO            
+	            WHERE       1=1
+	            AND         SB.DEL_YN = 'N'
+	            AND         QB.DEL_YN = 'N'
+	            GROUP BY    QB.EXAM_TYPE_NO, TO_CHAR(SYSDATE, 'YYYYMMDD')
+	            )
+	SELECT      ED.EXAM_TYPE_NO,
+	            ED.EXAM_NO,
+	            ED.EXAM_CNTN,
+	            ED.EXAM_ORDR,
+	            ED.INDC,
+	            SI.SRVY_PER_FR,
+	            CASE
+	                WHEN SI.SRVY_PER_FR &lt;= SI.CUR_DATE THEN 'N'
+	                ELSE 'Y'
+	            END AS DEL_ABLE_YN            
+	FROM        SHEM_HEALTH.TB_SES_EXAM_DETL ED
+	            LEFT OUTER JOIN
+	            SRVY_INFO SI
+	            ON  ED.EXAM_TYPE_NO = SI.EXAM_TYPE_NO
+	WHERE       1=1
+	AND         EXAM_TYPE_NO = ${examTypeNo}
+	</select>
+	
+</mapper>

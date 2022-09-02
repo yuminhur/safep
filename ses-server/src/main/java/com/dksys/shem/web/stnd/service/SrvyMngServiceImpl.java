@@ -23,25 +23,25 @@ public class SrvyMngServiceImpl implements SrvyMngService
 	// 설문_관리 조회
 	public List<Map<String, Object>> searchSrvyMngList(Map<String, Object> params) throws BizException
 	{
-		return dao.selectList("srvy.srvyMng.searchSrvyMngList", params);
+		return dao.selectList("stnd.srvyMng.searchSrvyMngList", params);
 	}
 	
 	// 설문_관리 조회 totalCount
 	public int searchSrvyMngListTotalCount(Map<String, Object> params) throws BizException
 	{	
-		return dao.selectOne("srvy.srvyMng.searchSrvyMngListTotalCount", params);
+		return dao.selectOne("stnd.srvyMng.searchSrvyMngListTotalCount", params);
 	}
 	
 	// 설문_관리 조회 : 참조치 (직무스트레스)
 	public List<Map<String, Object>> searchRefList() throws BizException
 	{
-		return dao.selectList("srvy.srvyMng.searchRefList");
+		return dao.selectList("stnd.srvyMng.searchRefList");
 	}
 	
 	// 설문_관리 조회 : 질문유형
 	public List<Map<String, Object>> searchQustTypeGrpList() throws BizException
 	{
-		return dao.selectList("srvy.srvyMng.searchQustTypeGrpList");
+		return dao.selectList("stnd.srvyMng.searchQustTypeGrpList");
 	}
 	
 	// 설문_관리 저장 : 신규등록
@@ -49,7 +49,7 @@ public class SrvyMngServiceImpl implements SrvyMngService
 	{
 		int cnt = 0;
 		
-		cnt = dao.insert("srvy.srvyMng.insertSrvyBase", params);
+		cnt = dao.insert("stnd.srvyMng.insertSrvyBase", params);
 		
 		if(cnt == 0) {
 			throw new BizException("ECOM999", new String[]{"설문 저장이 실패하였습니다."});
@@ -61,7 +61,7 @@ public class SrvyMngServiceImpl implements SrvyMngService
 	public void updateSrvyBase(Map<String, Object> params) throws BizException
 	{
 		int cnt = 0;		
-		cnt = dao.update("srvy.srvyMng.updateSrvyBase", params);
+		cnt = dao.update("stnd.srvyMng.updateSrvyBase", params);
 		
 		if(cnt == 0) {
 			throw new BizException("ECOM999", new String[]{"설문 수정이 실패하였습니다."});
@@ -72,14 +72,14 @@ public class SrvyMngServiceImpl implements SrvyMngService
 	// 설문_관리 팝업 조회
 	public Map<String, Object> searchSrvyBase(Map<String, Object> params) throws BizException
 	{		
-		return dao.selectOne("srvy.srvyMng.searchSrvyBase", params);
+		return dao.selectOne("stnd.srvyMng.searchSrvyBase", params);
 	}
 	
 	// 설문_관리 저장 : 삭제
 	public void deleteSrvyBase(Map<String, Object> params) throws BizException
 	{
 		int cnt = 0;		
-		cnt = dao.update("srvy.srvyMng.deleteSrvyBase", params);
+		cnt = dao.update("stnd.srvyMng.deleteSrvyBase", params);
 		
 		if(cnt == 0) {
 			throw new BizException("ECOM999", new String[]{"설문 삭제가 실패하였습니다."});
