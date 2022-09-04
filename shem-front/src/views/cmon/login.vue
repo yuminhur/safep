@@ -26,6 +26,7 @@ export default {
             params: {
                 userId: '',
                 userPw: '',
+                linkYn: 'N'
             }
         }
     },
@@ -52,28 +53,6 @@ export default {
             if ( WebUtil.isNotNull($this.params.userId) )
             {
                 ComUtil.login(params);
-                /*
-                $this.doPost('/shem/login.sm', params).then(function(response) {
-                    
-                    if ( response.data.rtnCd == '00' ) {
-                        SessionUtil.setUserInfo(response.data.rtnData.userInfo);
-                        SessionUtil.setMenuAuthList(response.data.rtnData.menuAuthList);
-                        SessionUtil.setSrvyTrgtList(response.data.rtnData.srvyTrgtList);
-                        $this.$store.commit(types.ROLE_CD, response.data.rtnData.userInfo.roleCd);
-                        $this.$store.commit(types.USER_NM, response.data.rtnData.userInfo.empNm);
-                        console.log(SessionUtil.getUserInfo());
-                        console.log(SessionUtil.getMenuAuthList());
-                        console.log(SessionUtil.getSrvyTrgtList());
-                        router.replace({name: 'home'});
-                    } else {
-                        $this.alert(response.data.rtnMsg);
-                    }
-                }, function(error) {
-                    if ( !!error.response.data.rtnMsg ) {
-                        $this.alert(error.response.data.rtnMsg);
-                    }
-                });
-                */
             }      
         },
     },

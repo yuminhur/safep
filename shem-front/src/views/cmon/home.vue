@@ -52,8 +52,6 @@ export default {
             let $this = this;
 
             $this.params.userId = $this.$route.params.userId;
-            // $this.params.userPw = $this.$route.params.userPw;
-            
             if ( $this.WebUtil.isNotNull($this.params.userId) )
             {
                 $this.params.linkYn = "Y";
