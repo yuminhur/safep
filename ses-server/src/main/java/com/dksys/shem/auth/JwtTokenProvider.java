@@ -95,14 +95,18 @@ public class JwtTokenProvider
 			}
 			else
 			{
-				String token = authorization.substring("Bearer".length() + 1);
-				
-				if ( token == null || token.length() < 20)
-				{
+				if ( authorization.length() > 7 ) {
+					String token = authorization.substring("Bearer".length() + 1);
+					
+					if ( token == null || token.length() < 20)
+					{
+						return null;
+					}
+					
+					return token;
+				} else {
 					return null;
 				}
-				
-				return token;
 			}
 		}
 	}
