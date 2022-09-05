@@ -63,10 +63,9 @@
                 <div class="header_btns" style="text-align:right">
                     <a class="table_icons" @click="addRowDetl()"><i class="pi pi-plus" ></i></a>
                     <a class="table_icons" @click="delRowDetl()"><i class="pi pi-minus"></i></a>
-                </div>
-                
+                </div>                
                 <div class="list_area_r">
-                    <DataTable :value="gridDetl" :scrollable="true">
+                    <DataTable :value="gridDetl">
                         <ColumnGroup type="header">
                             <Row>
                                 <Column style="width:7%">
