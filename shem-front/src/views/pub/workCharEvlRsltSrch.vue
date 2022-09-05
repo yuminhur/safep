@@ -11,74 +11,73 @@
             </div>
             <div class="w1200 border_box left">
                 <div class="tit_d">근로자 안전특성 평가 결과</div>
-                
-                <DataTable :value="customers" :paginator="true" :rows="10"
-                paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown"
-                :rowsPerPageOptions="[10,20,50]" responsiveLayout="scroll" currentPageReportTemplate="Showing {first} to {last} of {totalRecords}">
-                <!-- 엑셀 다운로드 -->
-                <template #header>
-                    <div style="overflow: hidden;">
-                        <div class="excel_btn">
-                            <span>정렬개수 : </span>
-                            <Button label="Excel download" icon="pi pi-file-excel" v-on:click="downExcel"></Button>
-                        </div>
-                        <div class="search_area">
-                            <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="시행년도" />
-                            <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="평가명" />
-                            <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="전체/실시/미실시" />
-                            <Button label="검색" class="p-button-sm" v-on:click="searchWorkCharRprtList(true)"></Button>
-                        </div>
-                    </div>
-                </template>
-
-                <ColumnGroup type="header">
-                    <Row>
-                        <Column header="성별" :rowspan="2" field="name" />
-                        <Column header="안전행동" :colspan="2" />
-                        <Column header="불안전행동" :colspan="2" />
-                        <Column header="안전소양" :colspan="2" />
-                        <Column header="분석표" :rowspan="2" />
-                        <Column header="재평가" :rowspan="2" />
-                    </Row>
-                    <Row>
-                        <Column header="평균" field="avg1" />
-                        <Column header="수준" field="grd1" />
-                        <Column header="평균" field="avg2" />
-                        <Column header="수준" field="grd2" />
-                        <Column header="평균" field="avg3" />
-                        <Column header="수준" field="grd3" />
-                    </Row>
-                </ColumnGroup>
-
-                <Column field="name">
-                    <template #body="rlst">
-                        <div class="table_pf">
-                            <div><img :src="require('@/static/img/custom/profile.png')" /></div>
-                            <div>
-                                <b>{{rlst.data.name}}</b>
-                                <span>{{rlst.data.titleNm}}</span>
+                <div class="test">
+                    <DataTable :value="customers" :paginator="true" :rows="10"
+                    paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown"
+                    :rowsPerPageOptions="[10,20,50]" responsiveLayout="scroll" currentPageReportTemplate="Showing {first} to {last} of {totalRecords}">
+                    <!-- 엑셀 다운로드 -->
+                    <template #header>
+                        <div style="overflow: hidden;">
+                            <div class="excel_btn">
+                                <span>정렬개수 : </span>
+                                <Button label="Excel download" icon="pi pi-file-excel" v-on:click="downExcel"></Button>
+                            </div>
+                            <div class="search_area">
+                                <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="시행년도" />
+                                <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="평가명" />
+                                <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="전체/실시/미실시" />
+                                <Button label="검색" class="p-button-sm" v-on:click="searchWorkCharRprtList(true)"></Button>
                             </div>
                         </div>
                     </template>
-                </Column>
-                <Column field="avg1"></Column>
-                <Column field="grd1"></Column>
-                <Column field="avg2"></Column>
-                <Column field="grd2"></Column>
-                <Column field="avg3"></Column>
-                <Column field="grd3"></Column>
-                <Column>
-                    <template #body>
-                        <Button type="button" label="보기" class="p-button-primary"></Button>
-                    </template>
-                </Column>
-                <Column>
-                    <template #body>
-                        <Button type="button" label="재평가" class="p-button-secondary"></Button>
-                    </template>
-                </Column>
+                    <ColumnGroup type="header">
+                        <Row>
+                            <Column header="성별" :rowspan="2" field="name" width/>
+                            <Column header="안전행동" :colspan="2" />
+                            <Column header="불안전행동" :colspan="2" />
+                            <Column header="안전소양" :colspan="2" />
+                            <Column header="분석표" :rowspan="2" />
+                            <Column header="재평가" :rowspan="2" />
+                        </Row>
+                        <Row>
+                            <Column header="평균" field="avg1" />
+                            <Column header="수준" field="grd1" />
+                            <Column header="평균" field="avg2" />
+                            <Column header="수준" field="grd2" />
+                            <Column header="평균" field="avg3" />
+                            <Column header="수준" field="grd3" />
+                        </Row>
+                    </ColumnGroup>
 
-            </DataTable>
+                    <Column field="name">
+                        <template #body="rlst">
+                            <div class="table_pf">
+                                <div><img :src="require('@/static/img/custom/profile.png')" /></div>
+                                <div>
+                                    <b>{{rlst.data.name}}</b>
+                                    <span>{{rlst.data.titleNm}}</span>
+                                </div>
+                            </div>
+                        </template>
+                    </Column>
+                    <Column field="avg1"></Column>
+                    <Column field="grd1"></Column>
+                    <Column field="avg2"></Column>
+                    <Column field="grd2"></Column>
+                    <Column field="avg3"></Column>
+                    <Column field="grd3"></Column>
+                    <Column>
+                        <template #body>
+                            <Button type="button" label="보기" class="p-button-primary"></Button>
+                        </template>
+                    </Column>
+                    <Column>
+                        <template #body>
+                            <Button type="button" label="재평가" class="p-button-secondary"></Button>
+                        </template>
+                    </Column>
+                </DataTable>
+            </div>
             </div>
         </div>
     </div>
