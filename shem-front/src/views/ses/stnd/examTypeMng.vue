@@ -53,7 +53,7 @@
                         </Column>
                     </DataTable>
                 </div>
-                <a class="btn_next_m center">저장</a>
+                <a class="btn_next_m center" @click="saveExamBase()">저장</a>
             </div>
             <div>
             </div>
@@ -100,19 +100,19 @@
                         </Column>
                         <Column field="examOrdr">
                             <template #body="row">
-                                <InputText :disabled="row.data.delAbleYn=='N'" class="p-inputtext-sm" type="text" v-model="row.data.examOrdr" />
+                                <InputText :disabled="row.data.delAbleYn=='N'" class="p-inputtext-sm" type="Number" v-model="row.data.examOrdr" />
                             </template>
                         </Column>
                         <Column field="indc">
                             <template #body="row">
-                                <InputText :disabled="row.data.delAbleYn=='N'" class="p-inputtext-sm" type="text" v-model="row.data.indc" />
+                                <InputText :disabled="row.data.delAbleYn=='N'" class="p-inputtext-sm" type="Number" v-model="row.data.indc" />
                             </template>
                         </Column>
                     </DataTable>
                 </div>
                 <div class="center">
                     <a hef="#" class="btn_pre_m center">돌아가기</a>
-                    <a hef="#" class="btn_next center">저장</a>
+                    <a hef="#" class="btn_next center" @click="saveExamDetl()">저장</a>
                 </div>
             </div>
         </div>
@@ -147,7 +147,7 @@ export default {
                 chkYn:      '',
                 delAbleYn:  'Y',
                 seq:        '',
-                examTypeNo: '',
+                examTypeNo: null,
                 examTypeNm: '',
                 note:       ''
             }],
@@ -156,7 +156,7 @@ export default {
                 chkYn:      '',
                 delAbleYn:  '',
                 seq:        '',
-                examTypeNo: '',
+                examTypeNo: null,
                 examNo:     '',
                 examCntn:   '',
                 examOrdr:   '',
@@ -167,7 +167,7 @@ export default {
                 chkYn:      '',
                 delAbleYn:  'Y',
                 seq:        '',
-                examTypeNo: '',
+                examTypeNo: null,
                 examTypeNm: '',
                 note:       ''
             }],
@@ -176,7 +176,7 @@ export default {
                 chkYn:      '',
                 delAbleYn:  'Y',
                 seq:        '',
-                examTypeNo: '',
+                examTypeNo: null,
                 examNo:     '',
                 examCntn:   '',
                 examOrdr:   '',
@@ -185,18 +185,32 @@ export default {
             reqDataBase:    [],
             reqDataDetl:    [],
             seltExamTypeNm: '',
+            seltExamTypeNo: null,
             chkAllBase:     'N',
-            chkAllDetl:     'N',
-            cities: ''
+            chkAllDetl:     'N'
         }
     },
     methods: {
         init: function() {
             let $this = this;
+            
+            $this.initData();
             $this.searchExamBase();
         },
         initData: function() {
             let $this = this;
+            
+            $this.params            = {};
+            $this.rsltBase          = [];
+            $this.rsltDetl          = [];
+            $this.gridBase          = [];
+            $this.gridDetl          = [];
+            $this.reqDataBase       = [];
+            $this.reqDataDetl       = [];
+            $this.seltExamTypeNm    = '';
+            $this.seltExamTypeNo    = null;
+            $this.chkAllBase        = 'N';
+            $this.chkAllDetl        = 'N';
         },
         chkAllHdBase: function() {
             let $this = this;
@@ -230,11 +244,26 @@ export default {
             }
 
         },
+        chkAddAble: function() {
+            let $this = this;
+
+            let examTypeNo = $this.seltExamTypeNo;
+            let filData = $this.gridBase.filter(item => item.examTypeNo == examTypeNo);
+            
+            return filData[0].delAbleYn;
+        },
         chkDelAble: function(gridData) {
+            let $this = this;
 
             let rtn = true;            
             $.each(gridData, function(index, item) {                
                 if(item.delAbleYn != 'Y' && item.chkYn == 'Y') {
+                    if(item.examTypeNm === undefined && WebUtil.isNotNull($this.seltExamTypeNm)) {
+                        item.examTypeNm = $this.seltExamTypeNm;
+                    } else {
+                        item.examTypeNm = '해당';
+                    }
+
                     alert(item.examTypeNm + " 보기는 이미 설문에 사용된 보기이므로 삭제 및 수정할 수 없습니다.");
                     return rtn = false;
                 }
@@ -244,13 +273,12 @@ export default {
         addRowBase: function(row) {
             let $this = this;
             
-            console.log("jcw addRowBase length:: ", $this.gridBase.length);
             $this.gridBase.push({
                 crud:       'I',
                 chkYn:      'N',
                 delAbleYn:  'Y',
                 seq:        $this.gridBase.length,
-                examTypeNo: '',
+                examTypeNo: null,
                 examTypeNm: '',
                 note:       ''
             });
@@ -277,54 +305,75 @@ export default {
                 });
                 $this.gridBase      = gridBase.filter(item => item.chkYn == 'N');
 
-                console.log("jcw $this.reqDataBase :: ", $this.reqDataBase);
             }
         },
-        addRowDetl: function(row) {
+        addRowDetl: function() {
             let $this = this;
             
-            console.log("jcw gridDetl length:: ", $this.gridDetl.length);
-            $this.gridDetl.push({
-                crud:       'c',
-                chkYn:      'N',
-                seq:        $this.gridDetl.length,                
-                examTypeNo: '',
-                examNo:     '',
-                examCntn:   '',
-                examOrdr:   '',
-                indc:       ''
-            });
+            let seltExamTypeNo = $this.seltExamTypeNo;
+            if(WebUtil.isNull(seltExamTypeNo)) {
+                this.alert("좌측 조회된 보기 유형을 먼저 선택 후 행추가 해주세요.");
+                return false;
+            } else if($this.chkAddAble() == 'N') {
+                this.alert("이미 설문에 사용된 보기이므로 행추가 할 수 없습니다.");
+                return false;
+            } else {
+                $this.gridDetl.push({
+                    crud:       'I',
+                    chkYn:      'N',
+                    delAbleYn:  'Y',
+                    seq:        $this.gridDetl.length,                
+                    examTypeNo: $this.seltExamTypeNo,
+                    examNo:     null,
+                    examCntn:   '',
+                    examOrdr:   null,
+                    indc:       null
+                });
+            }
+
         },
         delRowDetl: function() {
             let $this = this;
 
-            console.log("jcw cities :: ", $this.cities);
-            console.log("jcw gridBase :: ", $this.gridBase);
+            let gridDetl = $this.gridDetl;
+
+            if($this.chkDelAble(gridDetl)) {
+
+                let filData = gridDetl.filter(item => item.chkYn == 'Y' && item.crud == 'U')
+                $.each(filData, function(index, item) { 
+
+                    $this.reqDataDetl.push({
+                        crud :      'D',
+                        chkYn:      '',
+                        delAbleYn:  '',
+                        seq:        '',
+                        examTypeNo: item.examTypeNo,
+                        examNo:     item.examNo,
+                        examCntn:   '',
+                        examOrdr:   '',
+                        indc:       ''
+                    });
+
+                });
+                $this.gridDetl      = gridDetl.filter(item => item.chkYn == 'N');
+
+            }
             
         },
         searchExamBase: function() {
             let $this = this;
 
-            $this.rsltBase = [];
-            $this.rsltDetl = [];
-            $this.gridBase = [];
-            $this.gridDetl = [];
-
             $this.doPost('/ses/stnd/examTypeMng/searchExamBaseList.ss', $this.params).then(
                 function(response) {
-                    console.log("jcw response :: ", response);
+                    
+                    $this.initData();
                     if(response.data['rtnCd'] == '00' && !!response.data['rtnData']['examBaseList']) {
-
-                        $this.rsltBase = [];
-                        $this.rsltDetl = [];
-                        $this.gridBase = [];
-                        $this.gridDetl = [];
 
                         $.each(response.data['rtnData']['examBaseList'], function(index, item) {
                             $this.rsltBase.push({
                                 crud:       'U',
                                 chkYn:      'N',
-                                delAbleYn:  'N', // jcw 임시
+                                delAbleYn:  item.delAbleYn,
                                 seq:        index,
                                 examTypeNo: item.examTypeNo,
                                 examTypeNm: item.examTypeNm,
@@ -334,7 +383,6 @@ export default {
 
                         $this.gridBase = $this.rsltBase;
 
-                        console.log("jcw 조회 후 gridBase :: ", $this.gridBase);
                     }
                 }, 
                 function(error) {
@@ -345,26 +393,33 @@ export default {
         searchExamDetl: function(row) {
             let $this = this;
 
-            $this.rsltDetl = [];
-            $this.gridDetl = [];
-            $this.seltExamTypeNm = row.data.examTypeNm;
+            $this.rsltDetl          = [];
+            $this.gridDetl          = [];            
+            $this.seltExamTypeNm    = '';
+            $this.seltExamTypeNo    = null;            
+            $this.params.examTypeNo = null;
+    
+            if(!row.data.examTypeNo) {
+                return false;
+            }
 
-            console.log("jcw detl 조회 examTypeNo :: ", row);
+            $this.seltExamTypeNm    = row.data.examTypeNm;
+            $this.seltExamTypeNo    = row.data.examTypeNo;
             $this.params.examTypeNo = row.data.examTypeNo;
+
             $this.doPost('/ses/stnd/examTypeMng/searchExamDetlList.ss', $this.params).then(
                 function(response) {
 
-                    console.log("jcw detl 조회 response :: ", response);
                     if(response.data['rtnCd'] == '00' && !!response.data['rtnData']['examDetlList']) {
                         
-                        $this.rsltDetl = [];
-                        $this.gridDetl = [];
+                        $this.rsltDetl          = [];
+                        $this.gridDetl          = [];
                         
                         $.each(response.data['rtnData']['examDetlList'], function(index, item) {
                             $this.gridDetl.push({
                                 crud:       'U',
                                 chkYn:      'N',
-                                delAbleYn:  'N', // jcw 임시
+                                delAbleYn:  item.delAbleYn,
                                 seq:        index,
                                 examTypeNo: item.examTypeNo,
                                 examNo:     item.examNo,
@@ -379,6 +434,93 @@ export default {
                     this.alert(error.response.data['rtnMsg']);
                 }
             );
+        },
+        saveExamBase: function() {
+            let $this = this;
+
+            if(!$this.chkValidBase()) {      
+                return false;
+            }
+            
+            let params = $this.reqDataBase.concat($this.gridBase);
+
+            $this.doPost('/ses/stnd/examTypeMng/saveExamBaseList.ss', params).then(
+                function(response) {
+                    if(response.data['rtnCd'] == '00') {
+                        $this.alert("저장되었습니다.");
+                        $this.searchExamBase();
+                    }
+                }, 
+                function(error) {
+                    $this.alert(error.response.data['rtnMsg']);
+                }
+            );
+        },        
+        saveExamDetl: function() {
+            let $this = this;
+
+            if(!$this.chkValidDetl()) {      
+                return false;
+            }
+            
+            let params = $this.reqDataDetl.concat($this.gridDetl);
+
+            $this.doPost('/ses/stnd/examTypeMng/saveExamDetlList.ss', params).then(
+                function(response) {
+                    if(response.data['rtnCd'] == '00') {
+                        $this.alert("저장되었습니다.");
+                        $this.searchExamBase();
+                    }
+                }, 
+                function(error) {
+                    $this.alert(error.response.data['rtnMsg']);
+                }
+            );
+        },
+        chkValidBase: function() {
+            let $this = this;
+
+            let gridBase = [];
+            $.each($this.gridBase, function(index, item) {
+                if(WebUtil.isNotNull(item.examTypeNm) || WebUtil.isNotNull(item.note)) {
+                    gridBase.push(item);
+                }
+            });
+            $this.gridBase = gridBase;
+            
+            let filData = $this.gridBase.filter(item =>
+                WebUtil.isNull(item.examTypeNm) || WebUtil.isNull(item.note) || WebUtil.isNull(item.crud)
+            );
+
+            if(!!filData.length) {
+                this.alert((filData[0].seq + 1) + "번째 행에 빈 값이 존재 합니다.");
+                return false;
+            }
+
+            return true;
+        },        
+        chkValidDetl: function() {
+            let $this = this;
+
+            let gridDetl = [];
+            $.each($this.gridDetl, function(index, item) {
+                if(WebUtil.isNotNull(item.examCntn) || WebUtil.isNotNull(item.examOrdr) || WebUtil.isNotNull(item.indc)) {
+                    gridDetl.push(item);
+                }
+            });
+            $this.gridDetl = gridDetl;
+
+            let filData = $this.gridDetl.filter(item =>
+                
+                WebUtil.isNull(item.examCntn) || WebUtil.isNull(item.examOrdr) || WebUtil.isNull(item.indc) || WebUtil.isNull(item.crud)
+            );
+            
+            if(!!filData.length) {
+                this.alert((filData[0].seq + 1) + "번째 행에 빈 값이 존재 합니다.");
+                return false;
+            }
+
+            return true;
         },
         enterKey: function() {
             let $this = this;
@@ -398,8 +540,6 @@ export default {
         let $this = this;
         $this.init();
 
-        // 보기 유형 및 내용 삭제는 해당 보기가 사용되지 않았을때만 (설문)
-        // gridBase 및 gridDetl 저장 시 정합성 체크 (빈 행 등)
     }   
 }
 </script>
