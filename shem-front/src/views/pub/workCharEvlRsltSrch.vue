@@ -32,12 +32,12 @@
                     </template>
                     <ColumnGroup type="header">
                         <Row>
-                            <Column header="성별" :rowspan="2" field="name" width/>
-                            <Column header="안전행동" :colspan="2" />
-                            <Column header="불안전행동" :colspan="2" />
-                            <Column header="안전소양" :colspan="2" />
-                            <Column header="분석표" :rowspan="2" />
-                            <Column header="재평가" :rowspan="2" />
+                            <Column header="성별" :rowspan="2" field="name" style="width:20%"/>
+                            <Column header="안전행동" :colspan="2" style="width:20%"/>
+                            <Column header="불안전행동" :colspan="2" style="width:20%"/>
+                            <Column header="안전소양" :colspan="2" style="width:20%"/>
+                            <Column header="분석표" :rowspan="2" style="width:10%"/>
+                            <Column header="재평가" :rowspan="2" style="width:10%"/>
                         </Row>
                         <Row>
                             <Column header="평균" field="avg1" />
