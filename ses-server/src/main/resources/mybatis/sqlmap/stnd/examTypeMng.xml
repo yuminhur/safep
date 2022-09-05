@@ -72,4 +72,95 @@
 	AND         ED.EXAM_TYPE_NO = ${examTypeNo}
 	</select>
 	
+	<insert id="insertExamBaseList" parameterType="MybatisMap">
+	INSERT INTO SHEM_HEALTH.TB_SES_EXAM_BASE
+	            (
+	            EXAM_TYPE_NO,
+	            EXAM_TYPE_NM,
+	            NOTE,
+	            DEL_YN,
+	            CREAT_DT,
+	            CREAT_USER_ID,
+	            UPDATE_DT,
+	            UPDATE_USER_ID
+	            )
+	            VALUES
+	            (
+	            (SELECT NVL(MAX(EXAM_TYPE_NO), 0)+1 FROM SHEM_HEALTH.TB_SES_EXAM_BASE),
+	            TRIM(#{examTypeNm}),
+	            TRIM(#{note}),
+	            'N',
+	            SYSDATE,
+	            #{creatUserId},
+	            SYSDATE,
+	            #{updateUserId}
+	            )
+	</insert>
+	
+	<update id="updateExamBaseList" parameterType="MybatisMap">
+	UPDATE      SHEM_HEALTH.TB_SES_EXAM_BASE
+	SET         EXAM_TYPE_NM    = TRIM(#{examTypeNm}),
+	            NOTE            = TRIM(#{note}),
+	            UPDATE_DT       = SYSDATE,
+	            UPDATE_USER_ID  = #{updateUserId}
+	WHERE       1=1
+	AND         EXAM_TYPE_NO	= ${examTypeNo}
+	</update>
+	
+	<update id="deleteExamBaseList" parameterType="MybatisMap">
+	UPDATE      SHEM_HEALTH.TB_SES_EXAM_BASE
+	SET         DEL_YN = 'Y'
+	WHERE       1=1
+	AND         EXAM_TYPE_NO = ${examTypeNo}
+	</update>
+	
+	<insert id="insertExamDetlList" parameterType="MybatisMap">
+	INSERT INTO SHEM_HEALTH.TB_SES_EXAM_DETL
+	            (
+	            EXAM_TYPE_NO,
+	            EXAM_NO,
+	            EXAM_CNTN,
+	            EXAM_ORDR,
+	            INDC,
+	            CREAT_DT,
+	            CREAT_USER_ID,
+	            UPDATE_DT,
+	            UPDATE_USER_ID
+	            )
+	            VALUES
+	            (
+	            ${examTypeNo},
+	            (SELECT      NVL(MAX(EXAM_NO), 0)+1
+	            FROM        SHEM_HEALTH.TB_SES_EXAM_DETL
+	            WHERE       1=1
+	            AND         EXAM_TYPE_NO = ${examTypeNo}),
+	            TRIM(#{examCntn}),
+	            ${examOrdr},
+	            ${indc},
+	            SYSDATE,
+	            #{creatUserId},
+	            SYSDATE,
+	            #{updateUserId}
+	            )
+	</insert>
+	
+	<update id="updateExamDetlList" parameterType="MybatisMap">
+	UPDATE      SHEM_HEALTH.TB_SES_EXAM_DETL
+	SET         EXAM_CNTN       = TRIM(#{examCntn}),
+	            EXAM_ORDR       = ${examOrdr},
+	            INDC            = ${indc},
+	            UPDATE_DT       = SYSDATE,
+	            UPDATE_USER_ID  = #{updateUserId}
+	WHERE       1=1
+	AND         EXAM_TYPE_NO    = ${examTypeNo}
+	AND         EXAM_NO         = ${examNo}
+	</update>
+	
+	<update id="deleteExamDetlList" parameterType="MybatisMap">
+	DELETE      SHEM_HEALTH.TB_SES_EXAM_DETL
+	WHERE       1=1
+	AND         EXAM_TYPE_NO 	= ${examTypeNo}
+	AND         EXAM_NO 		= ${examNo}
+	</update>
+	
 </mapper>

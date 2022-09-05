@@ -32,4 +32,70 @@ public class ExamTypeMngServiceImpl implements ExamTypeMngService
 		return dao.selectList("stnd.examTypeMng.searchExamDetlList", params);
 	}
 	
+	// 보기_유형_관리 저장 : examBase insert
+	public void insertExamBaseList(Map<String, Object> params) throws BizException
+	{
+		int cnt = 0;		
+		cnt = dao.insert("stnd.examTypeMng.insertExamBaseList", params);
+		
+		if(cnt == 0) {
+			throw new BizException("ECOM999", new String[]{"보기 유형 저장이 실패하였습니다."});
+		}
+	}
+	
+	// 보기_유형_관리 저장 : examBase update
+	public void updateExamBaseList(Map<String, Object> params) throws BizException
+	{
+		int cnt = 0;		
+		cnt = dao.update("stnd.examTypeMng.updateExamBaseList", params);
+		
+		if(cnt == 0) {
+			throw new BizException("ECOM999", new String[]{"보기 유형 수정이 실패하였습니다."});
+		}
+	}
+	
+	// 보기_유형_관리 저장 : examBase delete
+	public void deleteExamBaseList(Map<String, Object> params) throws BizException
+	{
+		int cnt = 0;		
+		cnt = dao.update("stnd.examTypeMng.deleteExamBaseList", params);
+		
+		if(cnt == 0) {
+			throw new BizException("ECOM999", new String[]{"보기 유형 삭제가 실패하였습니다."});
+		}
+	}
+	
+	// 보기_유형_관리 저장 : examDetl insert
+	public void insertExamDetlList(Map<String, Object> params) throws BizException
+	{
+		int cnt = 0;		
+		cnt = dao.insert("stnd.examTypeMng.insertExamDetlList", params);
+		
+		if(cnt == 0) {
+			throw new BizException("ECOM999", new String[]{"보기 상세 저장이 실패하였습니다."});
+		}
+	}
+	
+	// 보기_유형_관리 저장 : examDetl update
+	public void updateExamDetlList(Map<String, Object> params) throws BizException
+	{
+		int cnt = 0;		
+		cnt = dao.update("stnd.examTypeMng.updateExamDetlList", params);
+		
+		if(cnt == 0) {
+			throw new BizException("ECOM999", new String[]{"보기 상세 수정이 실패하였습니다."});
+		}
+	}
+	
+	// 보기_유형_관리 저장 : examDetl delete
+	public void deleteExamDetlList(Map<String, Object> params) throws BizException
+	{
+		int cnt = 0;		
+		cnt = dao.update("stnd.examTypeMng.deleteExamDetlList", params);
+		
+		if(cnt == 0) {
+			throw new BizException("ECOM999", new String[]{"보기 상세 삭제가 실패하였습니다."});
+		}
+	}
+	
 }

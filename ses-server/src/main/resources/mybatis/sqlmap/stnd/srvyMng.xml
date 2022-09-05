@@ -216,7 +216,7 @@
 	            )
 	            VALUES
 	            (
-	            (SELECT MAX(NVL(SRVY_NO, 0)) + 1 FROM SHEM_HEALTH.TB_SES_SRVY_BASE),
+	            (SELECT NVL(MAX(SRVY_NO), 0)+1 FROM SHEM_HEALTH.TB_SES_SRVY_BASE),
 	            #{srvyDiv},
 	            #{srvyNm},
 	            #{srvyEnfcYy},
