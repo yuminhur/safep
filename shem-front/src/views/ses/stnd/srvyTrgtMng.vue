@@ -91,7 +91,7 @@ export default {
     },
     data: function() {
         return {            
-            showYn : true
+            showYn : false
             //설문 대상 기본 
           , trgtBaseParams : {
                 paging            : 'Y'
@@ -192,6 +192,7 @@ export default {
         {
             let $this = this;
             $this.showYn = !$this.showYn;
+            this.searchSrvyTrgtBaseList(true);
         },
         //팝업 닫기
         closePopup: function()

@@ -16,7 +16,7 @@
                     </li>
                     <li>
                         <span class="dot_text">설문 명</span><br>
-                        <Dropdown v-model="srvyInfo.srvyNo" :options="codes.srvyNmList" optionLabel="srvyNm"  optionValue="srvyNo" placeholder="설문명" :disabled="srvyInfo.srvyDivCd == '' || codes.srvyNmList == '' " v-on:change="test"/>
+                        <Dropdown v-model="srvyInfo.srvyNo" :options="codes.srvyNmList" optionLabel="srvyNm"  optionValue="srvyNo" placeholder="설문명" :disabled="srvyInfo.srvyDivCd == '' || codes.srvyNmList == '' " v-on:change="searchSrvyTrgt(true)"/>
                     </li>
                     <li>
                     </li>
@@ -24,12 +24,12 @@
             </div>
             <br>
             <div class="authority_popup suvy_target_wrap">
-                
+                <!-- Tree영역 -->
                 <div class="tree_wrap left">
                     <div class="tree_h" style="width:400px; height:400px;" >
-                        <OrgPersonTree selection-mode="checkbox" @nodeSelect="onNodeSelect" @nodeUnselect="onNodeUnselect"></OrgPersonTree>
+                        <OrgPersonTree ref="orgTree" selection-mode="checkbox" @nodeSelect="onNodeSelect" @nodeUnselect="onNodeUnselect"></OrgPersonTree>
                     </div>
-                    <a class="btn_next_m">저장</a>
+                    <a class="btn_next_m" v-on:click="saveSrvyTrgt">저장</a>
                 </div>
                 <div class="border_box right" style="width:65%; height:500px;">
                      <ul class="search_list">
@@ -61,6 +61,7 @@
                             :rowsPerPageOptions="[5,10,15]" 
                             responsiveLayout="scroll"
                             v-model:first="srvyTrgtInfo.first"
+                            v-model:selection="srvyTrgtInfo.selectedData"
 
                             :value="srvyTrgtInfo.srchRsltList"
                             :lazy="true" 
@@ -89,7 +90,7 @@
                     <a class="btn_next_m" v-on:click="delData">삭제</a>
                 </div>
             </div>
-            <a class="btn_next_m">닫기</a>
+            <a class="btn_next_m" v-on:click="closePopup">닫기</a>
         </div>
     </div>
 </template>
@@ -132,8 +133,8 @@ export default {
             srvyInfo:{            
                 srvyEnfcYy: ''             //설문_시행_년             
               , srvyDivCd : ''             //설문_구분_코드
-              , srvyNo    : 1             //설문_번호
-              , divCd     : 'rsltSrchAuth' //설문명_조회_시_구분_코드
+              , srvyNo    : ''             //설문_번호
+              , divCd     : 'srvyTrgt' //설문명_조회_시_구분_코드
             },
             //설문대상정보
             srvyTrgtInfo:{
@@ -163,7 +164,6 @@ export default {
         {
             let $this = this;
             $this.initData();
-            $this.searchSrvyTrgt();
         },
         initData: function() 
         {
@@ -195,7 +195,6 @@ export default {
         {
             let $this = this;
             $this.srvyInfo.srvyNo = '' ;
-            $this.srvyInfo.srvyNm = '' ;
             $this.searchSrvyNm();
         },
         //설문_명 조회
@@ -271,34 +270,80 @@ export default {
         },
         onPageSrvyTrgt(event) 
         {
-            console.log(event);
             this.srvyTrgtInfo.currentIndex = event.page;
             this.searchSrvyTrgt(false);
         },
         //설문대상 저장
         saveSrvyTrgt: function()
         {
-            
+            let $this  = this;
+            const extractKeys = $this.$refs.orgTree.extractKeys();
+
+            if($this.valid()===false)
+            {
+                return false;
+            }
+            if(extractKeys==null || extractKeys.length==0)
+            {
+                $this.alert("저장 대상을 선택해 주세요")
+                return false;
+            }else
+            {
+                _.forEach(extractKeys, function(trgtUserId){
+                    
+                    let idx = _.findIndex($this.srvyTrgtInfo.insertList, trgtUserId);
+                    if(idx == -1)
+                    {
+                        let trgtUserInfo = {'socialPerId': trgtUserId}
+                        $this.srvyTrgtInfo.insertList.push(trgtUserInfo);
+                    }
+                })   
+            }
+            let params = {
+                'insertList' : $this.srvyTrgtInfo.insertList
+              , 'srvyNo'     : $this.srvyInfo.srvyNo  
+            }
+            $this.doPost("/ses/stnd/srvyTrgtMng/saveSrvyTrgtData.ss", params).then(function(response){
+                if(response.data.rtnCd == '00')
+                {
+                    $this.alert('저장 완료되었습니다');
+                    $this.srvyTrgtInfo.insertList = [];
+                    $this.$refs.orgTree.initData();
+                    $this.searchSrvyTrgt(true);
+                }else
+                {
+                    $this.alert(response.data.rtnMsg);    
+                }
+            })
         },
         //설문대상 삭제
         delData: function()
         {
             let $this = this;
+
+            $this.valid();
+
             let params = {
-                'srvyNo'  : $this.srvyInfo.srvyNo
-              , 'selectedData' : $this.srvyTrgtInfo 
+                'srvyNo'       : $this.srvyInfo.srvyNo
+              , 'selectedData' : $this.srvyTrgtInfo.selectedData 
             }
             $this.doPost("/ses/stnd/srvyTrgtMng/deleteSrvyTrgtData.ss", params).then(function(response)
             {
+                
                 if(response.data.rtnCd =='00')
-                {
-                    $this.alert()
+                {                    
+                    $this.searchSrvyTrgt(); 
+                    $this.alert("삭제 완료되었습니다");
+                    $this.$refs.orgTree.initData();
+                    $this.srvyTrgtInfo.selectedData = [];
+
+                }else{
+                    $this.alert(response.data.rtnMsg);
                 }
             })
         },       
         selectAll: function(div)
         {
-            console.log(div);
         },
         valid: function()
         {
@@ -308,11 +353,6 @@ export default {
                 alert("설문을 선택해주세요");
                 return false;
             }
-            // if()
-            // {
-            //     alert("설문 대상을 선택해주세요");
-            //     return false;
-            // }
             return true;
         },
         //부서 선택 시
@@ -332,8 +372,6 @@ export default {
                     $this.alert(response.data.rtnMsg);    
                 }
             });
-
-            console.log($this.srvyTrgtInfo.trgtPersonList);
         },  
         unSelectOrg: function(node)
         {
@@ -341,19 +379,19 @@ export default {
         },
         onNodeSelect: function(node)
         {
-            console.log(node);
+            let $this = this;
+            $this.srvyTrgtInfo.insertList.push(node);
         },
-        nodeUnselect: function(node)
+        onNodeUnselect: function(node)
         {
-            console.log(node);
+            let $this = this;
+                let idx = _.findIndex($this.srvyTrgtInfo.insertList, node);
+                $this.srvyTrgtInfo.insertList.splice(idx, 1);
         },
         //닫기
         closePopup: function(){
             this.$parent.closePopup();
         },
-        test: function(){
-            console.log(this.srvyInfo);
-        }
     },
     mounted: function() {
         let $this = this;

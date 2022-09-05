@@ -37,13 +37,10 @@
                     <ColumnGroup type="header">
                         <Row>
                             <Column style="width:6%">
-                                <template #header>
-                                    <Checkbox name="" value="" v-model="codes.selectList" />
-                                </template>
                             </Column>
                             <Column header="참고치 구분" />
-                            <Column header="참고치명" />
-                            <Column header="질문유형그룹" />
+                            <Column header="참고치 명" />
+                            <Column header="질문 유형" />
                         </Row>
                     </ColumnGroup>
                     <Column>
@@ -167,31 +164,53 @@ export default {
                 if(response.data.rtnCd === '00')
                 {
                     $this.codes.refBaseList = response.data.rtnData.refBaseList;
+                    _.forEach($this.codes.refBaseList, function(refBase){
+                        refBase['crud'] = 'U';
+                    });
                 }
                 else
                 {
                     $this.alert(response.data.rtnMsg);
                 }
-            })
+                console.log($this.codes.refBaseList);
+            });
+            
         },
         //참고치기본 저장
         saveRefBase: function()
         {
             let $this = this;
-            $this.valid();
+
+            if($this.valid()==false){
+                return false;
+            }
+
+            let params = {'selectList':$this.codes.selectList
+                         ,'deleteList':$this.codes.deleteList};
+
+            $this.doPost("/ses/stnd/jobStrsEvlRefMng/saveRefBaseList.ss", params).then(function(response){
+
+            if(response.data.rtnCd === '00')
+            {
+                $this.alert('저장 완료되었습니다');
+                $this.codes.selectList = [];
+                $this.searchRefBaseList();   
+            }
+            else
+            {
+                $this.alert(response.data.rtnMsg);
+            }
+            })
         },
         //행 추가
         addRow: function() {
             let $this = this;
-            let refNo = 0;
             
-            if($this.codes.refBaseList != null && $this.codes.refBaseList != '')
-            {
-                refNo = $this.codes.refBaseList[$this.codes.refBaseList.length-1].refNo;
-            }
-
+            let listIdx = $this.codes.refBaseList.length;
+            let refNo = ($this.codes.refBaseList[listIdx-1].refNo);
             $this.codes.refBaseList.push({
-                'delYn'        : 'N'
+                'crud'         : 'C'
+              , 'delYn'        : 'N'
               , 'delYnDiv'     : 'A'
               , 'qustTypeGrpNo': ''  
               , 'refDivCd'     : ''
@@ -208,16 +227,24 @@ export default {
             _.forEach($this.codes.selectList, function(selectData)
             {
                 //삭제 리스트에 없는 값이면 삭제 리스트에 추가
-                if(_.findIndex($this.codes.deleteList, selectData) == -1)
+                if(_.findIndex($this.codes.deleteList, selectData) == -1 && selectData.crud== 'U')
                 {
                     $this.codes.deleteList.push(selectData);
                 }
                 //화면에 보여지는 리스트에서 제거
                 let idx = _.findIndex($this.codes.refBaseList, selectData);
+                
                 $this.codes.refBaseList.splice(idx, 1);
-            });            
+            }); 
                 //선택데이터 초기화
                 $this.codes.selectedData = [];
+
+                _.forEach($this.codes.deleteList, function(delList){
+                    delList.crud = 'D';
+                });
+
+                console.log($this.codes.deleteList);
+
         },
         valid: function()
         {

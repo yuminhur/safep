@@ -46,7 +46,9 @@ export default {
             $this.searchOrgTree();
         },
         initData: function() {
-
+            let $this = this;
+            $this.selectedKeys = null ;
+            $this.expandedKeys = {} ;
         },
         closePopup: function() {
             this.isOpen = false;

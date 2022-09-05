@@ -9,6 +9,7 @@
                 <div>
                     <Dropdown v-model="params.sexCd" :options="codes.sexCdList" optionLabel="cdNm" optionValue="cdVal" v-on:change="selectSexCd"/>
                 </div>
+                <span class="strCaution">*남성, 여성 </span>
             </div>
         </template>
         <!--
