@@ -17,11 +17,20 @@
                 :rowsPerPageOptions="[10,20,50]" responsiveLayout="scroll" currentPageReportTemplate="Showing {first} to {last} of {totalRecords}">
                 <!-- 엑셀 다운로드 -->
                 <template #header>
-                    <div style="text-align: right" class="excel_btn">
-                        <Button label="Excel download" v-on:click="downExcel"></Button>
+                    <div style="overflow: hidden;">
+                        <div class="excel_btn">
+                            <span>정렬개수 : </span>
+                            <Button label="Excel download" icon="pi pi-file-excel" v-on:click="downExcel"></Button>
+                        </div>
+                        <div class="search_area">
+                            <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="시행년도" />
+                            <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="평가명" />
+                            <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="전체/실시/미실시" />
+                            <Button label="검색" class="p-button-sm" v-on:click="searchWorkCharRprtList(true)"></Button>
+                        </div>
                     </div>
                 </template>
-                
+
                 <ColumnGroup type="header">
                     <Row>
                         <Column header="성별" :rowspan="2" field="name" />
@@ -40,13 +49,14 @@
                         <Column header="수준" field="grd3" />
                     </Row>
                 </ColumnGroup>
+
                 <Column field="name">
                     <template #body="rlst">
                         <div class="table_pf">
                             <div><img :src="require('@/static/img/custom/profile.png')" /></div>
                             <div>
-                                <b>{{rlst.data.name}}{{rlst.data.titleNm}}</b><br>
-                                <span>{{rlst.data.levelNm}}</span>
+                                <b>{{rlst.data.name}}</b>
+                                <span>{{rlst.data.titleNm}}</span>
                             </div>
                         </div>
                     </template>
@@ -67,6 +77,7 @@
                         <Button type="button" label="재평가" class="p-button-secondary"></Button>
                     </template>
                 </Column>
+
             </DataTable>
             </div>
         </div>

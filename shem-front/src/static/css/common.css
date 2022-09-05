@@ -206,11 +206,12 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .excel_btn .p-button {background:#fff !important;color:#002452 !important;border:1px solid #002452 !important;}
 .excel_btn .p-button:enabled:hover {border:1px solid #fff !important;}
 
-/*primevue table*/
+/*primevue table
 .table_pf {overflow:hidden;margin:auto;display:inline-block;}
 .table_pf div:first-child img {width:45px;height:45px;margin-bottom:2px;border-radius:50%;}
 .table_pf div:first-child b {font-weight:400 !important;}
 .table_pf div:last-child span {display:none;}
+*/
 /*.table_pf div:last-child span {font-size:12px;color:#737373;margin-left:-6px;}*/
 
 /*설문조회 화면*/
@@ -292,4 +293,19 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .wrap .wrap_cont > div:last-child {margin-left:15px;height:calc(100vh - 233px);}
 .wrap .wrap_cont .group_tree_wrap .group_tree {height:calc(100vh - 233px);background-color: #fff;padding:15px;border:1px solid #e3e3e3;border-radius: 5px;}
 .tree_search {width:100%;}
-.p-paginator .p-dropdown {position:absolute;top:10px;right:148px;}
+.wrap .wrap_cont .p-paginator .p-dropdown {position:absolute;top:10px;right:172px;}
+.wrap .wrap_cont .excel_btn {float:right;}
+.wrap .wrap_cont .excel_btn > span {font-size:14px;position:absolute;top:20px;right:268px;color:#585858;font-weight:400;}
+.wrap .wrap_cont .search_area {float:left;}
+.wrap .wrap_cont .search_area .p-dropdown {width:160px;margin-right:8px;}
+.wrap .wrap_cont .search_area .p-button {background-color:#002452;border:0px;}
+.wrap .wrap_cont .search_area .p-button:hover {filter: brightness(0.5);transition: 0.3s;}
+.wrap .wrap_cont .table_pf {}
+
+.wrap .wrap_cont .table_pf {overflow:hidden;margin:auto;display:inline-block;}
+.wrap .wrap_cont .table_pf div:first-child img {width:100%;border-radius:50%;}
+.wrap .wrap_cont .table_pf div:first-child {width:42px;height:42px;float:left;}
+.wrap .wrap_cont .table_pf div:last-child {float:right;margin-top:0.8rem;margin-left:10px;}
+.wrap .wrap_cont .table_pf div:last-child b {font-size:16px;padding-right:3px;}
+.wrap .wrap_cont .table_pf div:last-child span {font-size:16px;display:inline;font-weight:400 !important;}
+

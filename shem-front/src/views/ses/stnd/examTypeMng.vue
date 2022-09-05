@@ -79,6 +79,7 @@
                                 <Column header="배점" />
                             </Row>
                         </ColumnGroup>
+
                         <Column>
                             <template #body="row">
                                 <Checkbox :binary="true" trueValue="Y" falseValue="N" v-model="row.data.chkYn" />
