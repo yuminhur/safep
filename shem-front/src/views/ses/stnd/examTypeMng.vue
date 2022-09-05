@@ -13,18 +13,16 @@
                     </ul>
                     <a hef="#" class="btn_next_m center" @click="searchExamBase()">검색</a>
                 </div>
+                <div class="header_btns" style="text-align:right">
+                    <a class="table_icons" @click="addRowBase()"><i class="pi pi-plus"></i></a>
+                    <a class="table_icons" @click="delRowBase()"><i class="pi pi-minus"></i></a>
+                </div>
                 <div class="list_area">
                     <DataTable 
                         :value="gridBase"
                         selectionMode="single"
                         @rowSelect="searchExamDetl"
                     >
-                        <template #header>
-                            <div style="text-align:right">
-                                <a class="table_icons"><i class="pi pi-plus" @click="addRowBase()"></i></a>
-                                <a class="table_icons"><i class="pi pi-minus" @click="delRowBase()"></i></a>
-                            </div>
-                        </template>
                         <ColumnGroup type="header">
                             <Row>
                                 <Column style="width:7%">
@@ -60,16 +58,15 @@
             <div class="right border_box">
                 <div class="input_lg">
                     <InputText :disabled="true" class="p-inputtext-sm" type="text" v-model="seltExamTypeNm" placeholder="보기유형 명" />
-                </div>
+                </div>                
                 <br>
+                <div class="header_btns" style="text-align:right">
+                    <a class="table_icons" @click="addRowDetl()"><i class="pi pi-plus" ></i></a>
+                    <a class="table_icons" @click="delRowDetl()"><i class="pi pi-minus"></i></a>
+                </div>
+                
                 <div class="list_area_r">
-                    <DataTable :value="gridDetl">
-                        <template #header>
-                            <div style="text-align:right">
-                                <a class="table_icons"><i class="pi pi-plus" @click="addRowDetl()"></i></a>
-                                <a class="table_icons"><i class="pi pi-minus" @click="delRowDetl()"></i></a>
-                            </div>
-                        </template>
+                    <DataTable :value="gridDetl" :scrollable="true">
                         <ColumnGroup type="header">
                             <Row>
                                 <Column style="width:7%">
@@ -111,8 +108,8 @@
                     </DataTable>
                 </div>
                 <div class="center">
-                    <a hef="#" class="btn_pre_m center">돌아가기</a>
-                    <a hef="#" class="btn_next center" @click="saveExamDetl()">저장</a>
+                    <router-link to="/ses/stnd/srvyMng" class="btn_pre_m center"> 돌아가기 </router-link>
+                    <a class="btn_next center" @click="saveExamDetl()">저장</a>
                 </div>
             </div>
         </div>
@@ -199,7 +196,7 @@ export default {
         },
         initData: function() {
             let $this = this;
-            
+            // router.push({name: 'srvy/workCharEvlRsltSrch'});
             $this.params            = {};
             $this.rsltBase          = [];
             $this.rsltDetl          = [];
@@ -497,6 +494,11 @@ export default {
                 return false;
             }
 
+            if(!$this.gridBase.length) {
+                this.alert("저장할 데이터가 없습니다.");
+                return false;
+            }
+
             return true;
         },        
         chkValidDetl: function() {
@@ -517,6 +519,11 @@ export default {
             
             if(!!filData.length) {
                 this.alert((filData[0].seq + 1) + "번째 행에 빈 값이 존재 합니다.");
+                return false;
+            }
+
+            if(!$this.gridDetl.length) {
+                this.alert("저장할 데이터가 없습니다.");
                 return false;
             }
 
