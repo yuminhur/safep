@@ -103,6 +103,7 @@
 .p-tree .p-treenode-children {padding:0 0 0 0.6rem;}
 .pi-chevron-right {font-size:10.5px;}
 .p-tree {padding:0.7rem;}
+.p-treenode {font-size:13px;}
 .p-tree .p-tree-container .p-treenode .p-treenode-content .p-tree-toggler {margin-right:0;width:1.7rem;}
 
 /*Checkbox*/
