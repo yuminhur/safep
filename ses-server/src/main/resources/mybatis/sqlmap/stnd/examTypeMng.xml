@@ -34,7 +34,9 @@
 	            ON  EB.EXAM_TYPE_NO = SI.EXAM_TYPE_NO
 	WHERE       1=1
 	AND         EB.DEL_YN = 'N'
+	<if test=' examTypeNm != "" and examTypeNm != null '>
 	AND         EB.EXAM_TYPE_NM LIKE '%'||#{examTypeNm}||'%'
+	</if>
 	</select>
 	
 	<!-- 보기_유형_관리 조회 : examDetl -->
@@ -109,9 +111,11 @@
 	
 	<update id="deleteExamBaseList" parameterType="MybatisMap">
 	UPDATE      SHEM_HEALTH.TB_SES_EXAM_BASE
-	SET         DEL_YN = 'Y'
+	SET         DEL_YN 			= 'Y',
+	            UPDATE_DT       = SYSDATE,
+	            UPDATE_USER_ID  = #{updateUserId}
 	WHERE       1=1
-	AND         EXAM_TYPE_NO = ${examTypeNo}
+	AND         EXAM_TYPE_NO 	= ${examTypeNo}
 	</update>
 	
 	<insert id="insertExamDetlList" parameterType="MybatisMap">
@@ -156,11 +160,11 @@
 	AND         EXAM_NO         = ${examNo}
 	</update>
 	
-	<update id="deleteExamDetlList" parameterType="MybatisMap">
+	<delete id="deleteExamDetlList" parameterType="MybatisMap">
 	DELETE      SHEM_HEALTH.TB_SES_EXAM_DETL
 	WHERE       1=1
 	AND         EXAM_TYPE_NO 	= ${examTypeNo}
 	AND         EXAM_NO 		= ${examNo}
-	</update>
+	</delete>
 	
 </mapper>

@@ -13,9 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.dksys.shem.api.domain.RtnMsg;
 import com.dksys.shem.exception.BizException;
-import com.dksys.shem.util.XUtil;
 import com.dksys.shem.web.stnd.service.ExamTypeMngService;
-import com.dksys.shem.web.stnd.service.SrvyMngService;
 
 @RestController
 public class ExamTypeMngController
