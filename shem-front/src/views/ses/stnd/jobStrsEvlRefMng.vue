@@ -172,7 +172,6 @@ export default {
                 {
                     $this.alert(response.data.rtnMsg);
                 }
-                console.log($this.codes.refBaseList);
             });
             
         },
@@ -181,13 +180,13 @@ export default {
         {
             let $this = this;
 
-            if($this.valid()==false){
+            if($this.valid()===false){
                 return false;
             }
 
             let params = {'selectList':$this.codes.selectList
                          ,'deleteList':$this.codes.deleteList};
-
+            
             $this.doPost("/ses/stnd/jobStrsEvlRefMng/saveRefBaseList.ss", params).then(function(response){
 
             if(response.data.rtnCd === '00')
@@ -221,9 +220,12 @@ export default {
         //행 삭제
         delRow: function() 
         {
-            let $this = this;            
-            $this.valid();
+            let $this = this;     
 
+            if($this.codes.selectList == null || $this.codes.selectList.length == 0 ){
+                $this.alert("삭제 데이터가 없습니다");
+                return false;
+            }
             _.forEach($this.codes.selectList, function(selectData)
             {
                 //삭제 리스트에 없는 값이면 삭제 리스트에 추가
@@ -237,35 +239,58 @@ export default {
                 $this.codes.refBaseList.splice(idx, 1);
             }); 
                 //선택데이터 초기화
-                $this.codes.selectedData = [];
+                $this.codes.selectList = [];
 
                 _.forEach($this.codes.deleteList, function(delList){
                     delList.crud = 'D';
                 });
 
-                console.log($this.codes.deleteList);
-
         },
         valid: function()
         {
             let $this = this;
-            if($this.codes.selectList == null)
-            {
-                alert("선택 된  데이터가 없습니다.");
+
+
+            if($this.codes.deleteList == 0 && $this.codes.selectList.length == 0){
+                $this.alert('저장 데이터를 선택해주세요')
+
                 return false;
             }
-            if($this.codes.selectList.length == 0 )
-            {
-                alert("선택 된  데이터가 없습니다.");
+            if($this.codes.deleteList == 0 && $this.codes.selectList == null){
+                $this.alert('저장 데이터를 선택해주세요');
                 return false;
             }
+            for(let i = 0; i<$this.codes.selectList.length; i++){
+                if($this.codes.selectList[i].refDivCd == '')
+                {
+                    $this.alert('참고치 구분은 필수 값입니다.');
+                    return false;
+                }
+                else if($this.codes.selectList[i].refNm == '')
+                {
+                    $this.alert('참고치 명은 필수 값입니다.');
+                    return false;
+                }
+                else if($this.codes.selectList[i].qustTypeGrpNo == '')
+                {
+                    $this.alert('질문 유형은 필수 값입니다.');
+                    return false;
+                }
+                
+            }
+           
             return true;
         },
         //행 선택 시
         onRowSelect: function()
         {
             let $this = this;
-            $this.$refs.jobStrsEvlRefDetl.searchRefDetlList($this.codes.selectedRefBase);
+            if($this.codes.selectedRefBase.crud=='U')
+            {
+                $this.$refs.jobStrsEvlRefDetl.searchRefDetlList($this.codes.selectedRefBase);
+            }else{
+                $this.codes.selectedRefBase = null;
+            }
         }
     },
     computed: {
