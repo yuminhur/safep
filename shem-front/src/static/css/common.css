@@ -294,9 +294,9 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .wrap .wrap_cont > div:last-child {margin-left:10px;height:calc(100vh - 233px);}
 .wrap .wrap_cont .group_tree_wrap .group_tree {height:calc(100vh - 233px);background-color: #fff;padding:15px 10px;border:1px solid #e3e3e3;border-radius: 5px;}
 .tree_search {width:100%;}
-.wrap .wrap_cont .p-paginator .p-dropdown {position:absolute;top:10px;right:172px;}
+.wrap .wrap_cont .p-paginator .p-dropdown {position:absolute;top:10.5px;right:172px;height:2rem;}
 .wrap .wrap_cont .excel_btn {float:right;}
-.wrap .wrap_cont .excel_btn > span {font-size:14px;position:absolute;top:20px;right:268px;color:#585858;font-weight:400;}
+.wrap .wrap_cont .excel_btn > span {font-size:14px;position:absolute;top:18px;right:268px;color:#585858;font-weight:400;}
 .wrap .wrap_cont .search_area {float:left;}
 .wrap .wrap_cont .search_area .p-dropdown {width:160px;margin-right:8px;}
 .wrap .wrap_cont .search_area .p-button {background-color:#002452;border:0px;}
@@ -308,6 +308,6 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .wrap .wrap_cont .table_pf div:last-child b {font-size:16px;padding-right:3px;}
 .wrap .wrap_cont .table_pf div:last-child span {font-size:16px;display:inline;font-weight:400 !important;}
 .wrap .wrap_cont .wrap_chart {height:93.5%;overflow-y:auto;}
-.report_view {font-weight:bold;text-decoration: underline;}
-
 .wrap .wrap_cont .p-datatable .p-datatable-thead > tr > th {padding:8px 0px !important;}
+.wrap .wrap_cont .p-button {padding:0.4rem 1rem;}
+.report_view {font-weight:bold;text-decoration: underline;}
