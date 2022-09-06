@@ -247,7 +247,7 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .p-button.p-button-icon-only {width:25px !important;padding:0px 0px 4px 0px!important;}
 .table_icons_s .pi::before {font-size:10px !important;color:#6C757D;font-weight:bold;}
 
-.list_area {max-height:405px;overflow-y:auto;overflow-x:hidden;}
+.list_area {max-height:410px;overflow-y:auto;overflow-x:hidden;}
 .list_area_r {max-height:495px;overflow-y:auto;overflow-x:hidden;}
 .input_lg .p-inputtext.p-inputtext-sm {padding:1.2rem 1rem !important;}
 
