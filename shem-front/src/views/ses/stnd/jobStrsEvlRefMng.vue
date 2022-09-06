@@ -250,7 +250,6 @@ export default {
         {
             let $this = this;
 
-
             if($this.codes.deleteList == 0 && $this.codes.selectList.length == 0){
                 $this.alert('저장 데이터를 선택해주세요')
 
@@ -275,10 +274,8 @@ export default {
                 {
                     $this.alert('질문 유형은 필수 값입니다.');
                     return false;
-                }
-                
-            }
-           
+                }                
+            }           
             return true;
         },
         //행 선택 시

@@ -189,11 +189,15 @@ export default {
         saveRefDetlList: function()
         {
             let $this  = this;
-            $this.valid();
+            if($this.valid()==false)
+            {
+                return false;
+            }
             let params = { 'femaleRefDetlList' : $this.codes.femaleRefDetlList
                           ,'maleRefDetlList'   : $this.codes.maleRefDetlList
             }
 
+            $this.alert('저장완료데스네');
             // $this.doPost("ses/stnd/jobStrsEvlRefDetlMng/saveRefDetlList.ss", params).then(function(response)
             // {
             //     if(response.data.rtnCd == '00')
@@ -210,22 +214,24 @@ export default {
         {
             let $this = this;
             let validList = [];
-            let valList   = [];
 
             _.forEach($this.codes.femaleRefDetlList, function(fVal){
-                validList.push(fVal.valueList);
+                validList[0].push(fVal.valueList);
             })
             _.forEach($this.codes.maleRefDetlList, function(mVal){
-                validList.push(mVal.valueList);
+                validList[0].push(mVal.valueList);
             })
+            
+            console.log(validList);
             for(let i = 0; i < validList.length; i++)
             {
-                if(validList.valFr ==''|| validList.valFr ==null && validList.valTo ==''|| validList.valTo ==null )
+                if(validList.valFr ==''|| validList.valFr ==null)
                 {
-                    $this.alert('')
+                    $this.alert('빈 값은 저장할 수 없습니다')
+                    return false;
                 }
             }
-            
+            return true;
         }
     },
     computed: {
