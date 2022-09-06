@@ -27,7 +27,6 @@
                     v-model:selection="codes.selectedRefBase"
                     selectionMode="single"
                     @rowSelect="onRowSelect"
-                    style="max-height:88%;overflow-y:auto;"
                 >
                     <template #header>
                         <div style="text-align:right">

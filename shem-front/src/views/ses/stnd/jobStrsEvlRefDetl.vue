@@ -1,6 +1,6 @@
 <template>
     <div class="card">
-        <TabView>
+        <TabView v-model:activeIndex="params.tabIndex">
             <TabPanel header="남성">
                 <DataTable  :paginator="false"
                     :value="codes.maleRefDetlList"
@@ -64,6 +64,7 @@ export default {
               , qustTypeGrpNo : '' //질문_유형_그룹_번호
               , sexCd         : 'M' //성별_코드
               , delYnDiv      : '' //삭제_구분_코드
+              , tabIndex      : 0
             },
             codes:{
                 qutyDivCdList : [] //사분위_구분_코드_리스트
@@ -77,6 +78,9 @@ export default {
         }
     },
     methods: {
+        tabIndexd:function(){
+            console.log(this.params.tabIndex);
+        },
         init: function() 
         {
             let $this = this;
@@ -100,15 +104,10 @@ export default {
 
             if(WebUtil.isNotNull(data))
             {
-                $this.params.refNo    = data.refNo;
-                $this.params.delYnDiv = data.delYnDiv;
-                $this.params.sexCd    = 'M';
-            }else{
-                $this.params.refNo    = null;
-                $this.params.delYnDiv = '';
-                $this.params.sexCd    = '';
+                $this.params.refNo         = data.refNo;
+                $this.params.delYnDiv      = data.delYnDiv;
+                $this.params.qustTypeGrpNo = data.qustTypeGrpNo;
             }
-
             let params = {
                 'refNo' : $this.params.refNo
               , 'sexCd' : $this.params.sexCd 
@@ -121,7 +120,6 @@ export default {
                 if(response.data.rtnCd == '00')
                 {
                     let qustTypeCd = '';
-
                     _.forEach(response.data.rtnData.refDetlList, function(refDetl)
                     {
 
@@ -138,18 +136,13 @@ export default {
                         if(qustTypeCd != refDetl.qustTypeCd)
                         {
                             let masterInfo =   
-                                {   'qustTypeCd' : refDetl.qustTypeCd
-                                  , 'qustTypeNm' : refDetl.qustTypeNm
-                                  , 'refNo'      : refDetl.refNo
-                                  , 'sexCd'      : refDetl.sexCd  
-                                  , 'valueList'  : []
+                                {   'qustTypeGrpNo' : data.qustTypeGrpNo
+                                  , 'qustTypeCd'    : refDetl.qustTypeCd
+                                  , 'qustTypeNm'    : refDetl.qustTypeNm
+                                  , 'refNo'         : refDetl.refNo
+                                  , 'sexCd'         : refDetl.sexCd  
+                                  , 'valueList'     : []
                             }
-
-                            if(masterInfo.qustTypeNm == null && masterInfo.qustTypeCd =='TOTAL')
-                            {
-                                masterInfo.qustTypeNm ="총합"
-                            }
-                            
                             qustTypeCd = refDetl.qustTypeCd;
                             $this.codes.refDetlList.push(masterInfo);
                         }
@@ -189,43 +182,42 @@ export default {
         saveRefDetlList: function()
         {
             let $this  = this;
-            if($this.valid()==false)
-            {
-                return false;
-            }
-            let params = { 'femaleRefDetlList' : $this.codes.femaleRefDetlList
-                          ,'maleRefDetlList'   : $this.codes.maleRefDetlList
-            }
+            let refDetlList = $this.codes.maleRefDetlList;
+            if(params.sexCd ==='F')
+            { refDetlList = $this.codes.femaleRefDetlList}
+            
+            let params = { 'refDetlList' : refDetlList }
 
-            $this.alert('저장완료데스네');
-            // $this.doPost("ses/stnd/jobStrsEvlRefDetlMng/saveRefDetlList.ss", params).then(function(response)
-            // {
-            //     if(response.data.rtnCd == '00')
-            //     {
-            //         $this.alert('저장되었습니다');
-            //         $this.searchRefDetlList();
-            //     }else{
-            //         $this.alert('저장 오류');
-            //     }
-            // });
+            $this.doPost("/ses/stnd/jobStrsEvlRefMng/saveRefDetlList.ss", params).then(function(response)
+            {
+                if(response.data.rtnCd == '00')
+                {
+                    $this.alert('저장되었습니다');
+                    $this.searchRefDetlList();
+                }else
+                {
+                    $this.alert('저장 오류');
+                }
+            });
             
         },
         valid: function()
         {
             let $this = this;
-            let validList = [];
-
-            _.forEach($this.codes.femaleRefDetlList, function(fVal){
-                validList[0].push(fVal.valueList);
-            })
-            _.forEach($this.codes.maleRefDetlList, function(mVal){
-                validList[0].push(mVal.valueList);
-            })
+            let valList = [];
+            // console.log($this.codes.femaleRefDetlList);
+            // console.log($this.codes.maleRefDetlList);
             
-            console.log(validList);
-            for(let i = 0; i < validList.length; i++)
+            _.forEach($this.codes.femaleRefDetlList, function(fRef)
             {
-                if(validList.valFr ==''|| validList.valFr ==null)
+                valList = fRef.valueList;
+            });
+
+
+            return false;
+            for(let i = 0; i < valList.length; i++)
+            {
+                if(valList[i].valFr ==''|| valList[i].valFr ==null)
                 {
                     $this.alert('빈 값은 저장할 수 없습니다')
                     return false;
@@ -238,7 +230,16 @@ export default {
     
     },
     watch: {
-    
+        'params.tabIndex': function(newVal){
+            let $this = this;
+            if(newVal == 1)
+            {
+                $this.params.sexCd = 'F'
+            }else
+            {
+                $this.params.sexCd = 'M'
+            }
+        }
     },
     mounted: function() {
         let $this = this;
