@@ -137,10 +137,10 @@ footer .w1200 {border-top:1px solid #e3e3e3;padding:25px 0px;}
 
 .authority_list_wrap .search_list {float:left;}
 .authority_list_wrap .search_list li {min-width:220px !important;} 
-.authority_list_wrap .authority_tit {border:1px solid #e3e3e3;width:100px;height:99px;line-height:98px;display:inline-block;background-color: #F3F5FA;margin-right:-1px;color:#002452;float:left;font-weight:bold;font-size:14px;}
+.authority_list_wrap .authority_tit {border:1px solid #e3e3e3;width:12%;height:99px;line-height:98px;display:inline-block;background-color: #F3F5FA;margin-right:-1px;color:#002452;float:left;font-weight:bold;font-size:14px;}
 .authority_list_wrap > div:first-child .authority_tit {border-radius:5px 0px 0px 0px;}
 .authority_list_wrap > div:last-child .authority_tit {margin-top:-6px;height:103px;border-radius:0px 0px 0px 5px;}
-.authority_list_wrap ul {background-color:#fff;padding:20px;border:1px solid #e3e3e3;}
+.authority_list_wrap ul {background-color:#fff;padding:20px;border:1px solid #e3e3e3;width:88.1%;}
 .authority_list_wrap > div:first-child ul {border-radius:0px 5px 0px 0px;}
 .authority_list_wrap > div:last-child ul {border-radius:0px 0px 5px 0px;margin-top:-6px;}
 
