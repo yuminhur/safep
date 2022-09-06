@@ -59,28 +59,23 @@ export default {
     data: function() {
 		return {
             params:{
-                refNo         : '' //참고치_번호
-              , refNm         : '' //참고치_명
-              , qustTypeGrpNo : '' //질문_유형_그룹_번호
-              , sexCd         : 'M' //성별_코드
-              , delYnDiv      : '' //삭제_구분_코드
-              , tabIndex      : 0
-            },
-            codes:{
-                qutyDivCdList : [] //사분위_구분_코드_리스트
-              , sexCdList     : [] //성별_코드_리스트
-              , refDetlList   : [] //참고치_상세_조회_리스트 
-              , colModels     : []
+                refNo             : '' //참고치_번호
+              , refNm             : '' //참고치_명
+              , qustTypeGrpNo     : '' //질문_유형_그룹_번호
+              , sexCd             : '' //성별_코드
+              , delYnDiv          : '' //삭제_구분_코드
+              , tabIndex          : 0
+            },    
+            codes:{    
+                qutyDivCdList     : [] //사분위_구분_코드_리스트
+              , sexCdList         : [] //성별_코드_리스트
+              , refDetlList       : [] //참고치_상세_조회_리스트 
               , femaleRefDetlList : [] //참고치_상세_리스트_여성
-              , maleRefDetlList   : [] //참고치_상세_리스트_남성`
+              , maleRefDetlList   : [] //참고치_상세_리스트_남성
             }
-            
         }
     },
     methods: {
-        tabIndexd:function(){
-            console.log(this.params.tabIndex);
-        },
         init: function() 
         {
             let $this = this;
@@ -90,21 +85,22 @@ export default {
         initData: function()
         {
             let $this = this;
+            $this.params.sexCd = 'M';
         },
         initCodeList: function()
         {
             let $this = this;
-            $this.getCmonCdList("QUTY_DIV_CD", $this.codes.qutyDivCdList); //사분위_구분_코드
-            $this.getCmonCdList("SEX_CD"     , $this.codes.sexCdList); //성별_코드
+            $this.getCmonCdList("QUTY_DIV_CD", $this.codes.qutyDivCdList); //사분위_구분_코드_리스트
+            $this.getCmonCdList("SEX_CD"     , $this.codes.sexCdList);     //성별_코드_리스트
         },
         //참고치상세 조회
         searchRefDetlList: function(data)
         {
             let $this = this;
-
+            $this.params.tabIndex = 0;
             if(WebUtil.isNotNull(data))
             {
-                $this.params.refNo         = data.refNo;
+                $this.params.refNo         = data.refNo;         
                 $this.params.delYnDiv      = data.delYnDiv;
                 $this.params.qustTypeGrpNo = data.qustTypeGrpNo;
             }
@@ -122,7 +118,6 @@ export default {
                     let qustTypeCd = '';
                     _.forEach(response.data.rtnData.refDetlList, function(refDetl)
                     {
-
                         let valuInfo =   
                             {   qustTypeCd: refDetl.qustTypeCd
                               , sexCd     : refDetl.sexCd  
@@ -130,13 +125,12 @@ export default {
                               , valFr     : refDetl.valFr
                               , valTo     : refDetl.valTo  
                         }
-
                         valueList.push(valuInfo);
 
                         if(qustTypeCd != refDetl.qustTypeCd)
                         {
                             let masterInfo =   
-                                {   'qustTypeGrpNo' : data.qustTypeGrpNo
+                                {   'qustTypeGrpNo' : $this.params.qustTypeGrpNo
                                   , 'qustTypeCd'    : refDetl.qustTypeCd
                                   , 'qustTypeNm'    : refDetl.qustTypeNm
                                   , 'refNo'         : refDetl.refNo
@@ -172,28 +166,22 @@ export default {
                 }
             });
         },
-        //성별_선택
-        selectSexCd: function()
-        {
-            let $this = this;
-            $this.searchRefDetlList();
-        },
         //참고치상세 저장
         saveRefDetlList: function()
         {
             let $this  = this;
             let refDetlList = $this.codes.maleRefDetlList;
-            if(params.sexCd ==='F')
+            if($this.params.sexCd =='F')
             { refDetlList = $this.codes.femaleRefDetlList}
-            
-            let params = { 'refDetlList' : refDetlList }
 
+            let params = { 're fNo'       : $this.params.refNo
+                         , 'refDetlList' : refDetlList 
+            } 
             $this.doPost("/ses/stnd/jobStrsEvlRefMng/saveRefDetlList.ss", params).then(function(response)
             {
                 if(response.data.rtnCd == '00')
                 {
                     $this.alert('저장되었습니다');
-                    $this.searchRefDetlList();
                 }else
                 {
                     $this.alert('저장 오류');
