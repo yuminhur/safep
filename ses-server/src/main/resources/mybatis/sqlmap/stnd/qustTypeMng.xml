@@ -124,7 +124,7 @@
 	
 	<update id="deleteQustBaseList" parameterType="MybatisMap">
 	UPDATE      SHEM_HEALTH.TB_SES_QUST_TYPE_BASE
-	SET         DEL_YN 			= 'Y'
+	SET         DEL_YN 			= 'Y',
 	            UPDATE_DT       = SYSDATE,
 	            UPDATE_USER_ID  = #{updateUserId}
 	WHERE       1=1
@@ -173,7 +173,7 @@
 	
 	<update id="deleteQustDetlList" parameterType="MybatisMap">
 	UPDATE      SHEM_HEALTH.TB_SES_QUST_TYPE_DETL
-	SET         DEL_YN          = 'Y'
+	SET         DEL_YN          = 'Y',
 	            UPDATE_DT       = SYSDATE,
 	            UPDATE_USER_ID  = #{updateUserId}
 	WHERE       1=1
