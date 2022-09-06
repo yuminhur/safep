@@ -21,6 +21,9 @@ public interface SrvyTrgtMngService
 
 	//설문대상 저장
 	void saveSrvyTrgtData(Map<String, Object> params) throws BizException;
+
+	//설문대상 삭제
+	void deleteSrvyTrgtData(Map<String, Object> params) throws BizException;
 	
 
 }

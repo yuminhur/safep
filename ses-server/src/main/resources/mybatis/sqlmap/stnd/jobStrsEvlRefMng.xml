@@ -15,9 +15,9 @@
 		SRVY_FER
 		AS(
 		SELECT   SB.REF_NO                 AS REF_NO
-		       , MAX(SB.SRVY_PER_FR)       AS SRVY_PER_FR
+		       , MIN(SB.SRVY_PER_FR)       AS SRVY_PER_FR
 		       , CASE
-		            WHEN MAX(SB.SRVY_PER_FR) &lt;= (SELECT TO_CHAR(SYSDATE,'YYYYMMDD')FROM DUAL)
+		            WHEN MIN(SB.SRVY_PER_FR) &lt;= (SELECT TO_CHAR(SYSDATE,'YYYYMMDD')FROM DUAL)
 		            THEN 'N'
 		            ELSE 'A'
 		            END DEL_YN_DIV
@@ -29,17 +29,16 @@
 		AND      SB.REF_NO IS NOT NULL
 		GROUP BY SB.REF_NO
 		)
-		SELECT   RB.REF_NO        AS REF_NO    
-		       , RB.REF_NM        AS REF_NM    
-		       , RB.REF_DIV_CD    AS REF_DIV_CD
-		       , RB.DEL_YN        AS DEL_YN     
-		       , RD.QUST_TYPE_GRP_NO 
+		SELECT   RB.REF_NO               AS REF_NO    
+		       , RB.REF_NM               AS REF_NM    
+		       , RB.REF_DIV_CD           AS REF_DIV_CD
+		       , RB.DEL_YN               AS DEL_YN     
+		       , RB.QUST_TYPE_GRP_NO     AS QUST_TYPE_GRP_NO
 		       , NVL(SF.DEL_YN_DIV, 'A') AS DEL_YN_DIV
+		       , SF.SRVY_PER_FR
 		FROM     SHEM_HEALTH.TB_SES_REF_BASE RB 
-		         LEFT OUTER JOIN QUST_TYPE_GRP_NO_TEMP RD
-		                      ON RB.REF_NO = RD.REF_NO
 		         LEFT OUTER JOIN SRVY_FER SF
-		                      ON RD.REF_NO = SF.REF_NO 
+		                      ON RB.REF_NO = SF.REF_NO 
 		WHERE    1=1
 		AND      RB.DEL_YN = 'N'
 	 <if test =" refDivCd != null and refDivCd != '' ">
@@ -56,46 +55,174 @@
 	   FROM     SHEM_HEALTH.TB_SES_QUST_TYPE_BASE QTB
 	   WHERE    1=1
 	   AND      QTB.DEL_YN = 'N'
+	   AND      QTB.SRVY_DIV_CD = 'JOB_STRS'
 	   ORDER BY QTB.QUST_TYPE_GRP_NO
 	</select>
 	
 	<!--참고치상세 조회-->
 	<select id = "searchRefDetlList" resultType="MybatisMap">
-	SELECT RD.REF_NO             AS REF_NO        
-	     , RD.SEX_CD             AS SEX_CD        
-	     , RD.QUST_TYPE_CD       AS QUST_TYPE_CD  
-	     , QTD.QUST_TYPE_NM      AS QUST_TYPE_NM 
-	     , RD.QUTY_DIV_CD        AS QUTY_DIV_CD   
-	     , RD.VAL_FR             AS VAL_FR        
-	     , RD.VAL_TO             AS VAL_TO        
-	FROM   SHEM_HEALTH.TB_SES_REF_DETL RD
-	       LEFT OUTER JOIN SHEM_HEALTH.TB_SES_QUST_TYPE_DETL QTD
-	                    ON RD.QUST_TYPE_GRP_NO = QTD.QUST_TYPE_GRP_NO
-	                   AND RD.QUST_TYPE_CD     = QTD.QUST_TYPE_CD 
-	                   AND QTD.DEL_YN = 'N'
-		        INNER JOIN SHEM_MAIN.TB_SHEM_CD_DETL TSCD
-	                    ON TSCD.CD_GRP    = 'QUTY_DIV_CD'
-	                   AND RD.QUTY_DIV_CD = TSCD.CD_VAL		                   
-	WHERE  1=1
-  <if test="refNo != null and refNo != '' ">	
-	AND    RD.REF_NO = #{refNo} </if>
-	AND    RD.SEX_CD = #{sexCd}
-	ORDER BY QTD.PSTG_ORDR, TSCD.SORT_ORDR
+	WITH STND_TMP AS
+	(
+	    SELECT  A.CD_VAL AS SEX_CD
+		       ,B.CD_VAL AS QUTY_DIV_CD
+	           ,B.SORT_ORDR 
+	    FROM    SHEM_MAIN.TB_SHEM_CD_DETL A 
+	            CROSS JOIN SHEM_MAIN.TB_SHEM_CD_DETL B
+	    WHERE   A.CD_GRP = 'SEX_CD'
+	    AND     B.CD_GRP = 'QUTY_DIV_CD'
+	)
+	, QUST_TYPE_TMP AS
+	(
+	    SELECT  A.REF_NO
+	           ,C.QUST_TYPE_CD
+	           ,C.QUST_TYPE_NM
+	           ,C.PSTG_ORDR
+	    FROM   SHEM_HEALTH.TB_SES_REF_BASE A
+	           INNER JOIN SHEM_HEALTH.TB_SES_QUST_TYPE_BASE B
+	           ON  B.QUST_TYPE_GRP_NO = A.QUST_TYPE_GRP_NO
+	           AND B.SRVY_DIV_CD      = 'JOB_STRS'
+	           AND A.DEL_YN           = 'N'
+	           AND B.DEL_YN           = 'N'
+	           INNER JOIN SHEM_HEALTH.TB_SES_QUST_TYPE_DETL C
+	           ON  C.QUST_TYPE_GRP_NO = B.QUST_TYPE_GRP_NO
+	           AND C.DEL_YN           = 'N'
+	    WHERE  1 = 1
+	    AND    A.REF_NO = #{refNo}
+	    AND    NOT EXISTS(SELECT 1
+	                      FROM   SHEM_MAIN.TB_SHEM_CD_DETL 
+	                      WHERE  CD_GRP = 'SRVY_DIV_CD'
+	                      AND    CD_VAL = 'JOB_STRS'
+	                      AND    (C.QUST_TYPE_CD = FILT_VAL_1 OR C.UPPR_TYPE_CD = FILT_VAL_1))
+	    UNION ALL 
+	    SELECT  #{refNo} AS REF_NO
+	           ,'TOTAL'  AS QUST_TYPE_CD
+	           ,'총합'   AS QUST_TYPE_NM
+	           ,99       AS PSTG_ORDR
+	    FROM    DUAL
+	), OBJ_TMP AS
+	(
+	SELECT    A.*
+			, B.*
+	FROM   QUST_TYPE_TMP A
+	       CROSS JOIN STND_TMP B
+	WHERE  1 = 1
+	ORDER BY B.SEX_CD, A.PSTG_ORDR, B.SORT_ORDR
+	)
+	SELECT A.REF_NO
+	      ,A.SEX_CD
+	      ,A.QUST_TYPE_CD
+	      ,A.QUST_TYPE_NM
+	      ,A.QUTY_DIV_CD
+	      ,CASE WHEN B.VAL_FR IS NULL THEN 0 ELSE B.VAL_FR END AS VAL_FR
+	      ,CASE WHEN B.VAL_TO IS NULL THEN 0 ELSE B.VAL_TO END AS VAL_TO
+	FROM   OBJ_TMP A
+	       LEFT OUTER JOIN TB_SES_REF_DETL B
+				         ON B.REF_NO       = A.REF_NO
+				        AND B.SEX_CD       = A.SEX_CD
+				        AND B.QUST_TYPE_CD = A.QUST_TYPE_CD
+				        AND B.QUTY_DIV_CD  = A.QUTY_DIV_CD
+	WHERE  1=1				        
+	ORDER BY A.SEX_CD, A.PSTG_ORDR, A.SORT_ORDR
 	</select>
 	
+	<!--중복데이터 조회-->
+	<select id = "searchBaseListCnt" resultType ="int">
+		SELECT COUNT(*)
+        FROM   SHEM_HEALTH.TB_SES_REF_BASE RB  
+        WHERE  1=1
+        AND    RB.REF_NM           = #{refNm}  
+        AND    RB.REF_DIV_CD       = #{refDivCd}
+        AND    RB.QUST_TYPE_GRP_NO = #{qustTypeGrpNo}    
+        AND    RB.DEL_YN           = 'N'
+	</select>	
 	
+	<!--참고치기본 저장-->
+	<insert id = "insertRefBaseList">
+	INSERT INTO SHEM_HEALTH.TB_SES_REF_BASE RB
+	VALUES(
+           ( SELECT CASE WHEN MAX(RB.REF_NO) IS NULL 
+                         THEN 1 
+                         ELSE MAX(RB.REF_NO) + 1
+                    END  
+             FROM SHEM_HEALTH.TB_SES_REF_BASE RB
+           )
+           , #{qustTypeGrpNo}                                      
+           , #{refNm}                                
+ 		   , #{refDivCd}                             
+ 		   , 'N'
+	       , SYSDATE                                 
+	       , #{creatUserId}                          
+	       , SYSDATE                                 
+	       , #{updateUserId}                 
+	       )       
+	</insert>	
 	
+	<!--참고치기본 삭제 -->
+	<update id="deleteRefBaseList">
+		UPDATE SHEM_HEALTH.TB_SES_REF_BASE RB
+		SET    RB.DEL_YN         = 'Y'             --삭제_여부
+			 , RB.UPDATE_DT      = SYSDATE         --수정_일자
+			 , RB.UPDATE_USER_ID = #{updateUserId} --수정자
+		WHERE  1=1
+		AND    RB.REF_NO         = #{refNo}        --참고치_번호
+	</update>
 	
+	<!--참고치기본 수정 -->
+	<update id="updateRefBaseData">
+		UPDATE SHEM_HEALTH.TB_SES_REF_BASE RB
+		SET    RB.UPDATE_DT        = SYSDATE         --수정_일자
+			  <if test = "qustTypeGrpNo != null and qustTypeGrpNo != '' ">
+		     , RB.QUST_TYPE_GRP_NO = #{qustTypeGrpNo}     --참고치_구분_코드</if>
+		       <if test = "refNm != null  and refNm != '' ">
+		     , RB.REF_NM           = #{refNm}        --참고치_명</if>
+		       <if test = "refDivCd != null and refDivCd != '' ">
+		     , RB.REF_DIV_CD       = #{refDivCd}     --참고치_구분_코드</if>
+		WHERE  1=1
+		AND    RB.REF_NO            = #{refNo}        --참고치_번호    
+	</update>
 	
+	<!--참고치중복여부 조회-->
+	<select id = "searchDetlCnt" resultType="int">
+		SELECT COUNT(*)
+		FROM   SHEM_HEALTH.TB_SES_REF_DETL RD 
+		WHERE  1=1
+		AND    RD.REF_NO = #{refNo};
+	</select>
 	
+	<!--참고치상세 저장-->
+	<insert id = "insertRefDetlData">
+	INSERT INTO SHEM_HEALTH.TB_SES_REF_DETL RD
+	VALUES(
+             ${refNo}
+           , ${qustTypeGrpNo}
+           , #{sexCd}                                        
+           , #{qustTypeCd}                                
+ 		   , #{qutyDivCd}                                
+ 		   , ${valFr}                                
+ 		   , ${valTo}
+	       , SYSDATE                                 
+	       , #{creatUserId}                          
+	       , SYSDATE                                 
+	       , #{updateUserId}                 
+	       )       
+	</insert>	
 	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+	<!--참고치상세 수정 -->
+	<update id="updateRefDetlData">
+		UPDATE SHEM_HEALTH.TB_SES_REF_DETL RD
+		SET
+			   RD.UPDATE_DT        = SYSDATE         --수정_일자
+			 , RD.UPDATE_USER_ID   = #{updateUserId} --수정자
+			  <if test = "valFr != null and valFr != '' ">
+		     , RD.VAL_FR           = ${valFr}        --값_FR</if>
+		      <if test = "valTo != null  and valTo != '' ">
+		     , RD.VAL_TO           = ${valTo}        --값_TO</if>
+		WHERE  1=1
+		AND    RD.REF_NO            = ${refNo}        --참고치_번호
+		AND    RD.QUST_TYPE_GRP_NO  = ${qustTypeGrpNo}--질문_유형_그룹_번호
+		AND    RD.SEX_CD            = #{sexCd}        --성별_코드
+		AND    RD.QUST_TYPE_CD      = #{qustTypeCd}   --질문_유형_코드
+		AND    RD.QUTY_DIV_CD       = #{qutyDivCd}    --사분위_구분_코드
+		 
+	</update>
 </mapper>

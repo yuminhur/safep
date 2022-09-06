@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.dksys.shem.api.domain.RtnMsg;
 import com.dksys.shem.exception.BizException;
 import com.dksys.shem.web.stnd.service.SrvyTrgtMngService;
+import com.tmax.tibero.Debug;
 
 @RestController
 @RequestMapping("/ses")
@@ -80,10 +81,19 @@ public class SrvyTrgtMngController {
 	//설문대상 저장
 	@RequestMapping("/stnd/srvyTrgtMng/saveSrvyTrgtData.ss")
 	public RtnMsg<Map<String, Object>> saveSrvyTrgtData(@RequestBody Map<String, Object> params) throws BizException{
+				
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();		
+		srvyTrgtMngService.saveSrvyTrgtData(params);
+        
+		return rtnMsg;
+	}
+	//설문대상 삭제
+	@RequestMapping("/stnd/srvyTrgtMng/deleteSrvyTrgtData.ss")
+	public RtnMsg<Map<String, Object>> deleteSrvyTrgtData(@RequestBody Map<String, Object> params) throws BizException{
 		
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
 		
-		srvyTrgtMngService.saveSrvyTrgtData(params);
+		srvyTrgtMngService.deleteSrvyTrgtData(params);
         
 		return rtnMsg;
 	}

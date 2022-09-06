@@ -82,8 +82,24 @@ public class JobStrsEvlRefMngController {
 		
 		return rtnMsg;
 	}
-	
-	
+	//참고치기본 저장
+	@RequestMapping("/stnd/jobStrsEvlRefMng/saveRefBaseList.ss")
+	public RtnMsg<Map<String, Object>> saveRefBaseList(@RequestBody Map<String, Object> params) throws BizException{
+		
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+		jobStrsEvlRefMngService.saveRefBaseList(params);
+			
+		return rtnMsg;
+	}
+	//참고치상세 저장
+	@RequestMapping("/stnd/jobStrsEvlRefMng/saveRefDetlList.ss")
+	public RtnMsg<Map<String, Object>> saveRefDetlList(@RequestBody Map<String, Object> params) throws BizException{
+		
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+		jobStrsEvlRefMngService.saveRefDetlList(params);
+			
+		return rtnMsg;
+	}
 	
 	
 	

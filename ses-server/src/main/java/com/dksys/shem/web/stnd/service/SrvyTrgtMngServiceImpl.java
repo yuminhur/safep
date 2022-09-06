@@ -5,14 +5,19 @@ import java.util.Map;
 
 import javax.annotation.Resource;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.stereotype.Service;
 
 import com.dksys.shem.exception.BizException;
 
+
 @Service("srvyTrgtMngService")
 public class SrvyTrgtMngServiceImpl implements SrvyTrgtMngService
 {
+	
+   private final Logger log = LogManager.getLogger(this.getClass());
    @Resource(name="sqlSessionTemplate")
    private SqlSessionTemplate dao;
    
@@ -44,37 +49,33 @@ public class SrvyTrgtMngServiceImpl implements SrvyTrgtMngService
       return dao.selectOne("stnd.srvyTrgtMng.searchSrvyTrgtDetlTotalCount", params);
    }
 
-   //결과조회권한 저장
+   //설문대상 저장
    public void saveSrvyTrgtData(Map<String, Object> params) throws BizException
    {
 	  int saveCnt = 0;
 	  
-	  List<Map<String, Object>> srvyTrgtData = (List<Map<String, Object>>) params.get("selectedData");
+	  saveCnt += dao.insert("stnd.srvyTrgtMng.saveSrvyTrgtData", params);
 	  
-	  Object userId = params.get("userId");
-	  
-	  if(params.get("crud").equals("D"))
-	  {
-		  for (Map<String, Object> info : srvyTrgtData) 
-		  {
-			 info.put("userId", userId);
-		     saveCnt += dao.update("stnd.srvyTrgtMng.deleteSrvyTrgtData", info);
-		  }
-	  }else if(params.get("crud").equals("C"))
-	  {
-		  for (Map<String, Object> info : srvyTrgtData) 
-		  {
-			 info.put("userId", userId);
-		     //saveCnt += dao.delete("stnd.srvyTrgtMng.", info);
-		  }
-	  }else {
-		  throw new BizException("ECOM999", new String[]{"저장 대상이 아닙니다"});
-	  }  
-
 	  if ( saveCnt == 0 )
 	  {
 	     throw new BizException("ECOM999", new String[]{"저장 실패하였습니다"});
       }
    }
-
+   //설문대상 삭제
+   public void deleteSrvyTrgtData(Map<String, Object> params) throws BizException
+   {
+	  int saveCnt = 0;
+	  
+	  List<Map<String, Object>> srvyTrgtData = (List<Map<String, Object>>) params.get("selectedData");
+	    for (Map<String, Object> info : srvyTrgtData) 
+		  {
+	    	  info.put("srvyNo", params.get("srvyNo"));
+			  saveCnt += dao.update("stnd.srvyTrgtMng.deleteSrvyTrgtData", info);
+		  }
+	  
+	  if ( saveCnt == 0 )
+	  {
+	     throw new BizException("ECOM999", new String[]{"저장 실패하였습니다"});
+      }
+   }
 }

@@ -16,4 +16,10 @@ public interface JobStrsEvlRefMngService
 	//참고치상세 조회
 	List<Map<String, Object>> searchRefDetlList(Map<String, Object> params) throws BizException;
 	
+	//참고치기본 저장
+	public void saveRefBaseList(Map<String, Object> params) throws BizException;
+
+	//참고치상세 저장
+	public void saveRefDetlList(Map<String, Object> params) throws BizException;
+	
 }
