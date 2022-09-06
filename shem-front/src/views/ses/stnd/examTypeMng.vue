@@ -119,7 +119,6 @@
 <script>
 import baseMixins       from '@/views/mixins/baseMixins.vue'
 import { WebUtil }      from '@/utils/webUtil.js'
-import { DateUtil }     from '@/utils/dateUtil.js'
 
 import InputText        from 'primevue/inputtext' 
 import DataTable        from 'primevue/datatable'
@@ -196,7 +195,7 @@ export default {
         },
         initData: function() {
             let $this = this;
-            // router.push({name: 'srvy/workCharEvlRsltSrch'});
+
             $this.params            = {};
             $this.rsltBase          = [];
             $this.rsltDetl          = [];
@@ -252,20 +251,22 @@ export default {
         chkDelAble: function(gridData) {
             let $this = this;
 
-            let rtn = true;            
+            let rtn = true; 
+            let msg = '';
             $.each(gridData, function(index, item) {                
                 if(item.delAbleYn != 'Y' && item.chkYn == 'Y') {
                     if(item.examTypeNm === undefined && WebUtil.isNotNull($this.seltExamTypeNm)) {
-                        item.examTypeNm = $this.seltExamTypeNm;
+                        msg = $this.seltExamTypeNm;
+                    } else if (!!item.examTypeNm) {
+                        msg = item.examTypeNm;
                     } else {
-                        item.examTypeNm = '해당';
+                        msg = '해당';
                     }
-
-                    alert(item.examTypeNm + " 보기는 이미 설문에 사용된 보기이므로 삭제 및 수정할 수 없습니다.");
+                    alert(msg + " 보기는 이미 설문에 사용된 보기이므로 삭제 및 수정할 수 없습니다.");
                     return rtn = false;
                 }
             });
-            return rtn;
+            return rtn;            
         },
         addRowBase: function(row) {
             let $this = this;
@@ -477,13 +478,13 @@ export default {
         chkValidBase: function() {
             let $this = this;
 
-            let gridBase = [];
+            let gridBaseObj = [];
             $.each($this.gridBase, function(index, item) {
                 if(WebUtil.isNotNull(item.examTypeNm) || WebUtil.isNotNull(item.note)) {
-                    gridBase.push(item);
+                    gridBaseObj.push(item);
                 }
             });
-            $this.gridBase = gridBase;
+            $this.gridBase = gridBaseObj;
             
             let filData = $this.gridBase.filter(item =>
                 WebUtil.isNull(item.examTypeNm) || WebUtil.isNull(item.note) || WebUtil.isNull(item.crud)
@@ -504,13 +505,13 @@ export default {
         chkValidDetl: function() {
             let $this = this;
 
-            let gridDetl = [];
+            let gridDetlObj = [];
             $.each($this.gridDetl, function(index, item) {
                 if(WebUtil.isNotNull(item.examCntn) || WebUtil.isNotNull(item.examOrdr) || WebUtil.isNotNull(item.indc)) {
-                    gridDetl.push(item);
+                    gridDetlObj.push(item);
                 }
             });
-            $this.gridDetl = gridDetl;
+            $this.gridDetl = gridDetlObj;
 
             let filData = $this.gridDetl.filter(item =>
                 
