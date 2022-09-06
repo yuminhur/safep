@@ -289,10 +289,10 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 /*리포트, 결과조회*/
 .wrap {height:calc(100vh - 173px);position:relative;padding:30px 0px;text-align: center;}
 .wrap .wrap_cont {overflow:hidden;display:inline-block;}
-.wrap .wrap_cont .group_tree_wrap .p-tree {width:245px;max-height:755px;overflow:auto;margin-top:10px;border:none;padding:0;}
+.wrap .wrap_cont .group_tree_wrap .p-tree {width:245px;height:94%;overflow:auto;margin-top:10px;border:none;padding:0;}
 .group_tree_wrap .p-tree .p-treenode-children {padding:0;}
 .wrap .wrap_cont > div:last-child {margin-left:10px;height:calc(100vh - 233px);}
-.wrap .wrap_cont .group_tree_wrap .group_tree {height:calc(100vh - 233px);background-color: #fff;padding:15px;border:1px solid #e3e3e3;border-radius: 5px;}
+.wrap .wrap_cont .group_tree_wrap .group_tree {height:calc(100vh - 233px);background-color: #fff;padding:15px 10px;border:1px solid #e3e3e3;border-radius: 5px;}
 .tree_search {width:100%;}
 .wrap .wrap_cont .p-paginator .p-dropdown {position:absolute;top:10px;right:172px;}
 .wrap .wrap_cont .excel_btn {float:right;}
@@ -309,4 +309,3 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .wrap .wrap_cont .table_pf div:last-child span {font-size:16px;display:inline;font-weight:400 !important;}
 .wrap .wrap_cont .wrap_chart {height:93.5%;overflow-y:auto;}
 .report_view {font-weight:bold;text-decoration: underline;}
-

@@ -40,7 +40,7 @@
     color:#002452 !important;
     background-color:#F3F5FA;
     border:1px solid #CDD2DD;
-    padding:8px 5px;
+    padding:8px 3px;
 }
 .p-datatable {font-size:12px;}
 .p-datatable .p-datatable-thead > tr > th:first-child {border-left:0px;}
@@ -103,7 +103,7 @@
 .p-tree .p-treenode-children {padding:0 0 0 0.6rem;}
 .pi-chevron-right {font-size:10.5px;}
 .p-tree {padding:0.7rem;}
-.p-tree .p-tree-container .p-treenode .p-treenode-content .p-tree-toggler {margin-right:0;}
+.p-tree .p-tree-container .p-treenode .p-treenode-content .p-tree-toggler {margin-right:0;width:1.7rem;}
 
 /*Checkbox*/
 .p-field-checkbox label {margin-left:5px;color:#6C757D;}

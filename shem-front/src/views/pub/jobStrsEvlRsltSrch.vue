@@ -33,9 +33,9 @@
                     <ColumnGroup type="header">
                         <Row>
                             <Column header="인사정보" field="name" style="width:20%"/>
-                            <Column header="점수" style="width:10%"/>
-                            <Column header="참고치" style="width:10%"/>
-                            <Column header="결과" style="width:40%"/>
+                            <Column header="점수" style="width:7%"/>
+                            <Column header="참고치" style="width:7%"/>
+                            <Column header="결과" style="width:44%"/>
                             <Column header="분석표" style="width:10%"/>
                             <Column header="재평가" style="width:10%"/>
                         </Row>

@@ -39,22 +39,22 @@
                             <Column header="기타" :colspan="4" />
                         </Row>
                         <Row>
-                            <Column header="1" style="width:7.5%"/>
+                            <Column header="1" style="width:7%"/>
                             <Column header="2" style="width:8.5%"/>
-                            <Column header="3" style="width:9%"/>
-                            <Column header="4" style="width:8.5%"/>
+                            <Column header="3" style="width:8.5%"/>
+                            <Column header="4" style="width:7.5%"/>
                             <Column header="이름" style="width:5.5%"/>
                             <Column header="직급" style="width:4.5%"/>
                             <Column header="준수" style="width:3%"/>
                             <Column header="습관" style="width:3%"/>
                             <Column header="주의력" style="width:3%"/>
                             <Column header="안전지식" style="width:4%"/>
-                            <Column header="평균/등급" style="width:4%"/>
+                            <Column header="평균/등급" style="width:5%"/>
                             <Column header="준수" style="width:3%"/>
                             <Column header="습관" style="width:3%"/>
                             <Column header="주의력" style="width:3%"/>
                             <Column header="안전지식" style="width:4%"/>
-                            <Column header="평균/등급" style="width:4%"/>
+                            <Column header="평균/등급" style="width:5%"/>
                             <Column header="이탈행동" style="width:4%"/>
                             <Column header="안전소양/등급" style="width:5.5%"/>
                             <Column header="사고경험정도" style="width:5%"/>
