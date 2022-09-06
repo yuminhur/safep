@@ -82,7 +82,7 @@
 	            SRVY_INFO SI
 	            ON  QTD.QUST_TYPE_GRP_NO = SI.QUST_TYPE_GRP_NO
 	WHERE       1=1
-	--AND         QTD.DEL_YN = 'N'
+	AND         QTD.DEL_YN = 'N'
 	AND         QTD.QUST_TYPE_GRP_NO = ${qustTypeGrpNo}
 	</select>
 	
