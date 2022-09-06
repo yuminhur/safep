@@ -13,6 +13,7 @@
                     </ul>
                     <a hef="#" class="btn_next_m center" @click="searchExamBase()">검색</a>
                 </div>
+                <br>
                 <div class="header_btns" style="text-align:right">
                     <a class="table_icons" @click="addRowBase()"><i class="pi pi-plus"></i></a>
                     <a class="table_icons" @click="delRowBase()"><i class="pi pi-minus"></i></a>

@@ -23,7 +23,7 @@ ul {padding:0px;margin:0;}
 .border_box {border:1px solid #e3e3e3;border-radius:5px;padding:35px;background:#fff;}
 .border_box_n {border:1px solid #e3e3e3;border-radius:5px;padding:30px 40px;background:#fff;margin-bottom:12px;}
 .btn_next_lg {padding:12px 42px;background:#002452;border-radius:50px;color:#fff;font-weight:500;margin:25px 5px 0px 5px;display:inline-block;}
-.btn_next_m {width:134px;height:42px;line-height:42px;background:#002452;border-radius:50px;color:#fff;font-weight:500;margin:auto;margin-top:30px;display:block;}
+.btn_next_m {width:100px;height:38px;line-height:38px;background:#002452;border-radius:50px;color:#fff;font-weight:500;margin:auto;margin-top:25px;display:block;}
 .btn_next:hover {transition:0.3s;filter: brightness(65%);}
 .btn_next {width:134px;height:42px;line-height:42px;background:#002452;border-radius:50px;color:#fff;font-weight:500;margin:auto;margin:30px 5px 0px 5px;display:inline-block;}
 .btn_next_sm {padding:9px 34px;background:#002452;border-radius:50px;color:#fff;font-weight:500;margin:35px 5px 0px 5px;display:inline-block;}
@@ -55,7 +55,7 @@ header nav .menu {text-align:center;overflow:hidden;padding-top:4px;margin:auto;
 header nav .menu li {display:inline-block;font-size:18px;padding:18px 0px;width:230px;border-bottom:2px solid #ffffff;}
 header nav .menu li a {color:#002452;font-weight:bold;}
 header nav .menu li:hover {font-weight:700;border-bottom:2px solid #002452;transition:0.2s;}
-header nav .menu li .sub_menu {width:230px;background-color:#fff;box-shadow: 0 8px 16px rgb(14 42 71 / 3%);position:absolute;top:73px;display:none;z-index:1000;}
+header nav .menu li .sub_menu {width:230px;background-color:#fff;box-shadow: 0 8px 16px rgb(14 42 71 / 3%);position:absolute;top:68px;display:none;z-index:1000;}
 header nav .menu li .sub_menu a {font-size:16px;display:block;height:50px;line-height:50px;transition:0.2s;color:#6A6A6A;font-weight:normal;background-color:#fff;}
 header nav .menu li .sub_menu a:hover {background-color:#F5FBFF;color:#002452;font-weight:500;}
 
@@ -236,6 +236,7 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .table_icons {border:1px solid #e3e3e3;display:inline-block;border-radius:5px;padding:7px 8px;margin-left:5px;background-color: #fff;}
 .table_icons:hover {background-color: #F5F5F5;color:#fff;transition:0.3s;}
 .table_icons i {font-size:14px;color:#6C757D;}
+.header_btns .table_icons {padding:4px 8px !important;margin-bottom:10px;}
 /*
 .table_icons_s {border:1px solid #e3e3e3;display:inline-block;border-radius:5px;padding:4px 6px;margin-left:5px;background-color: #fff;}
 .table_icons_s:hover {background-color: #F5F5F5;color:#fff;transition:0.3s;}
@@ -246,8 +247,8 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .p-button.p-button-icon-only {width:25px !important;padding:0px 0px 4px 0px!important;}
 .table_icons_s .pi::before {font-size:10px !important;color:#6C757D;font-weight:bold;}
 
-.list_area {margin-top:50px;max-height:420px;overflow-y:auto;overflow-x:hidden;}
-.list_area_r {max-height:530px;overflow-y:auto;overflow-x:hidden;}
+.list_area {max-height:405px;overflow-y:auto;overflow-x:hidden;}
+.list_area_r {max-height:495px;overflow-y:auto;overflow-x:hidden;}
 .input_lg .p-inputtext.p-inputtext-sm {padding:1.2rem 1rem !important;}
 
 /*질문관리*/
@@ -279,11 +280,11 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .authority_popup_tit > div:first-child {margin-right:602px;}
 
 /*설문대상관리*/
-.authority_popup .tree_wrap {margin-top:0;width:33%;height:505px;position:relative;overflow-x:hidden;}
+.authority_popup .tree_wrap {margin-top:0;width:33%;height:520px;position:relative;overflow-x:hidden;}
 .authority_popup .tree_wrap a {position:absolute;bottom:30px;left:165px;}
 .tree_h {height:410px;overflow-y:scroll;overflow-x:hidden;}
 .authority_popup > div:last-child {position:relative;}
-.suvy_target {height:290px;overflow-y:scroll;}
+.suvy_target {height:310px;overflow-y:scroll;}
 .suvy_target_wrap > div {overflow-y:hidden !important;overflow-x:hidden !important;}
 
 /*리포트, 결과조회*/

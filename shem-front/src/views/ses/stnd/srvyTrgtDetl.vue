@@ -26,12 +26,12 @@
             <div class="authority_popup suvy_target_wrap">
                 <!-- Tree영역 -->
                 <div class="tree_wrap left">
-                    <div class="tree_h" style="width:400px; height:400px;" >
+                    <div class="tree_h" style="height:430px;" >
                         <OrgPersonTree ref="orgTree" selection-mode="checkbox" @nodeSelect="onNodeSelect" @nodeUnselect="onNodeUnselect"></OrgPersonTree>
                     </div>
                     <a class="btn_next_m" v-on:click="saveSrvyTrgt">저장</a>
                 </div>
-                <div class="border_box right" style="width:65%; height:500px;">
+                <div class="border_box right" style="width:65%; height:520px;">
                      <ul class="search_list">
                         <li>
                             <span class="dot_text">소속</span><br>
