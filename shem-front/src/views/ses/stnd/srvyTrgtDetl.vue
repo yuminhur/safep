@@ -31,7 +31,7 @@
                     </div>
                     <a class="btn_next_m" v-on:click="saveSrvyTrgt">저장</a>
                 </div>
-                <div class="border_box right" style="width:65%; height:520px;">
+                <div class="border_box right" style="width:70%; height:520px;">
                      <ul class="search_list">
                         <li>
                             <span class="dot_text">소속</span><br>

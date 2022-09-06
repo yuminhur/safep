@@ -17,6 +17,14 @@
         </div>
         <div class="box_wrap">
             <div class="border_box left">
+                <div style="text-align:right" class="header_btns">
+                    <a href="#none" class="table_icons" @click="addRow">
+                        <i class="pi pi-plus"></i>
+                    </a>
+                    <a href="#none" class="table_icons" @click="delRow">
+                        <i class="pi pi-minus"></i>
+                    </a>
+                </div>
                 <DataTable 
                     :paginator="false"
                      responsiveLayout="scroll"
@@ -27,13 +35,8 @@
                     v-model:selection="codes.selectedRefBase"
                     selectionMode="single"
                     @rowSelect="onRowSelect"
+                    style="max-height:83.5%;overflow-y:auto;"
                 >
-                    <template #header>
-                        <div style="text-align:right">
-                            <a href="#none" class="table_icons" @click="addRow"><i class="pi pi-plus"></i></a>
-                            <a href="#none" class="table_icons" @click="delRow"><i class="pi pi-minus"></i></a>
-                        </div>
-                    </template>
                     <ColumnGroup type="header">
                         <Row>
                             <Column style="width:6%">
