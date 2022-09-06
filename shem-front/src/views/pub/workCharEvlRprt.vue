@@ -1,102 +1,94 @@
 <template>
-    <div class="w1800 cont center">
-        <div class="tit_a">근로자 안전특성 평가 리포트</div>
-        <br><br>
-        <div class="border_box_n">
-             <ul class="search_list">
-                <li>
-                    <span class="dot_text">시행연도</span><br>
-                    <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="시행년도" />
-                </li>
-                <li>
-                    <span class="dot_text">평가명</span><br>
-                    <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="직무스트레스 평가" />
-                </li>
-                <li>
-                    <span class="dot_text">소속</span><br>
-                    <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="value1" placeholder="S1CCL" />
-                    <a class="tree_btn" v-on:click="showYn= true">검색</a>
-                </li>
-                <li>
-                    <span class="dot_text">성명</span><br>
-                    <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="value1" placeholder="김동국" />
-                </li>
-                <li>
-                    <span class="dot_text">사번</span><br>
-                    <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="value1" placeholder="00000000" />
-                </li>
-            </ul>
-            <a class="btn_next_m">검색</a>
-        </div>
-        <div class="border_box">
-            <DataTable :value="customers" :paginator="true" :rows="10"
-                paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink"
-                :responsiveLayout="scroll"
-                currentPageReportTemplate="Showing {first} to {last} of {totalRecords}">
-                <ColumnGroup type="header">
-                    <Row>
-                        <Column header="기본정보" :colspan="7" />
-                        <Column header="직업요소" :colspan="2" />
-                        <Column header="간접요소"   :colspan="2" />
-                        <Column header="평균" :rowspan="2" />
-                        <Column header="이탈행동" :rowspan="2" />
-                        <Column header="안전소양" :rowspan="2" />
-                        <Column header="사고의 경험" :rowspan="2" />
-                        <Column header="분석표" :rowspan="2" />
-                    </Row>
-                    <Row>
-                        <Column header="공장" field="grd1"/>
-                        <Column header="팀" field="grd2"/>
-                        <Column header="소속(파트)" field="grd3"/>
-                        <Column header="이름" field="grd4"/>
-                        <Column header="사번" field="grd5"/>
-                        <Column header="관리직/기능직" field="grd6"/>
-                        <Column header="근속기간" field="grd7"/>
-                        <Column header="실수" field="grd8"/>
-                        <Column header="위반" field="grd9"/>
-                        <Column header="심적갈등" field="grd10"/>
-                        <Column header="건강문제" field="grd11"/>
-                    </Row>
-                </ColumnGroup>
-                <Column field="grd1"></Column>
-                <Column field="grd2"></Column>
-                <Column field="grd3"></Column>
-                <Column field="grd4"></Column>
-                <Column field="grd5"></Column>
-                <Column field="grd6"></Column>
-                <Column field="grd7"></Column>
-
-                <Column field="grd8"></Column>
-                <Column field="grd9"></Column>
-                <Column field="grd10"></Column>
-                <Column field="grd11"></Column>
-                <Column field="grd12"></Column>
-                <Column field="grd13"></Column>
-                <Column field="grd15"></Column>
-                <Column field="grd16"></Column>
-                <Column>
-                    <template #body>
-                        <Button type="button" label="보기" class="p-button-primary"></Button>
-                    </template>
-                </Column>
-            </DataTable>  
-        </div>
-    </div>
-    <!--검색 트리-->
-    <div class="popup_wrap" v-show="showYn">
-        <div class="popup_box_s center">
-            <a class="popup_close" v-on:click="showYn= false"><i class="pi pi-times" style="font-size:24px;"></i></a>
-            <div class="tit_c">소속 선택</div>
-            <div class="tree_wrap">
-                <Tree 
-                    :value="nodes" 
-                    selectionMode="checkbox"
-                    v-model:selectionKeys="selectedKeys3"
-                    @nodeSelect="onNodeSelect"
-                    @nodeUnselect="onNodeUnselect">
-                </Tree>
+    <div class="wrap">
+        <div class="wrap_cont">
+            <div class="group_tree_wrap left">
+                <div class="group_tree">
+                    <OrgPersonTree
+                selection-mode="single"
+                @nodeSelect="onNodeSelect"
+                @nodeUnselect="onNodeUnselect"></OrgPersonTree>
+                </div>
             </div>
-            <a class="btn_next_sm">선택</a>
+            <div class="w1600 border_box left">
+                <div class="tit_d">근로자 안전특성 평가 리포트</div>
+                <div class="wrap_chart">
+                    <DataTable :value="customers" :paginator="true" :rows="10"
+                    paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown"
+                    :rowsPerPageOptions="[10,20,50]" responsiveLayout="scroll" currentPageReportTemplate="Showing {first} to {last} of {totalRecords}">
+                    <!-- 엑셀 다운로드 -->
+                    <template #header>
+                        <div style="overflow: hidden;">
+                            <div class="excel_btn">
+                                <span>정렬개수 : </span>
+                                <Button label="Excel download" icon="pi pi-file-excel" v-on:click="downExcel"></Button>
+                            </div>
+                            <div class="search_area">
+                                <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="시행년도" />
+                                <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="평가명" />
+                                <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="전체/실시/미실시" />
+                                <Button label="검색" class="p-button-sm" v-on:click="searchWorkCharRprtList(true)"></Button>
+                            </div>
+                        </div>
+                    </template>
+                    <ColumnGroup type="header">
+                        <Row>
+                            <Column header="인사정보" :colspan="6" />
+                            <Column header="설문회차" :rowspan="2" style="width:4%"/>
+                            <Column header="불안전행동" :colspan="5" />
+                            <Column header="안전행동" :colspan="5" />
+                            <Column header="기타" :colspan="4" />
+                        </Row>
+                        <Row>
+                            <Column header="1" style="width:7.5%"/>
+                            <Column header="2" style="width:8.5%"/>
+                            <Column header="3" style="width:9%"/>
+                            <Column header="4" style="width:8.5%"/>
+                            <Column header="이름" style="width:5.5%"/>
+                            <Column header="직급" style="width:4.5%"/>
+                            <Column header="준수" style="width:3%"/>
+                            <Column header="습관" style="width:3%"/>
+                            <Column header="주의력" style="width:3%"/>
+                            <Column header="안전지식" style="width:4%"/>
+                            <Column header="평균/등급" style="width:4%"/>
+                            <Column header="준수" style="width:3%"/>
+                            <Column header="습관" style="width:3%"/>
+                            <Column header="주의력" style="width:3%"/>
+                            <Column header="안전지식" style="width:4%"/>
+                            <Column header="평균/등급" style="width:4%"/>
+                            <Column header="이탈행동" style="width:4%"/>
+                            <Column header="안전소양/등급" style="width:5.5%"/>
+                            <Column header="사고경험정도" style="width:5%"/>
+                            <Column header="분석표" style="width:4%"/>
+                        </Row>
+                    </ColumnGroup>
+                    <Column field="grd1"></Column>
+                    <Column field="grd2"></Column>
+                    <Column field="grd3"></Column>
+                    <Column field="grd31"></Column>
+                    <Column field="grd4"></Column>
+                    <Column field="grd5"></Column>
+                    <Column ></Column>
+                    <Column ></Column>
+                    <Column ></Column>
+                    <Column ></Column>
+                    <Column ></Column>
+                    <Column field="grd15"></Column>
+                    <Column ></Column>
+                    <Column ></Column>
+                    <Column ></Column>
+                    <Column ></Column>
+                    <Column field="grd15"></Column>
+                    <Column ></Column>
+                    <Column ></Column>
+                    <Column ></Column>
+                    <Column>
+                        <template #body>
+                            <a class="report_view">보기</a>
+                        </template>
+                    </Column>
+                </DataTable>
+            </div>
+            </div>
         </div>
     </div>
 </template>
@@ -111,10 +103,11 @@ import ColumnGroup from 'primevue/columngroup'
 import Column from 'primevue/column'
 import Button from 'primevue/button'
 import Tree from 'primevue/tree'
+import OrgPersonTree from '@/components/orgPersonTree.vue'
 
 export default {
     components: {
-        InputText, Dropdown, DataTable, Column, Button, Tree, ColumnGroup, Row
+        InputText, Dropdown, DataTable, Column, Button, Tree, ColumnGroup, Row, OrgPersonTree
     },
     data() {
         return {
@@ -169,11 +162,12 @@ export default {
     mounted() {
         this.customers = [
             {
-                grd1: '부산공장',
-                grd2: '냉연도금생산팀',
-                grd3: '1EGL',
+                grd1: '부산공장(생)',
+                grd2: '중앙기술연구소(생)',
+                grd31: '안전환경기획팀',
+                grd3: 'Appsteel생산팀(생)',
                 grd4: '김현철',
-                grd5: '00000000',
+                grd5: '과장',
                 grd6: '관리직',
                 grd7: '20년 미만',
                 grd8: '54',

@@ -11,7 +11,7 @@
             </div>
             <div class="w1200 border_box left">
                 <div class="tit_d">근로자 안전특성 평가 결과</div>
-                <div class="test">
+                <div class="wrap_chart">
                     <DataTable :value="customers" :paginator="true" :rows="10"
                     paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown"
                     :rowsPerPageOptions="[10,20,50]" responsiveLayout="scroll" currentPageReportTemplate="Showing {first} to {last} of {totalRecords}">
@@ -32,7 +32,7 @@
                     </template>
                     <ColumnGroup type="header">
                         <Row>
-                            <Column header="성별" :rowspan="2" field="name" style="width:20%"/>
+                            <Column header="인사정보" :rowspan="2" field="name" style="width:20%"/>
                             <Column header="안전행동" :colspan="2" style="width:20%"/>
                             <Column header="불안전행동" :colspan="2" style="width:20%"/>
                             <Column header="안전소양" :colspan="2" style="width:20%"/>

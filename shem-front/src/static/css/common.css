@@ -6,6 +6,7 @@ ul, li {list-style:none;}
 ul {padding:0px;margin:0;}
 .w1200 {width:1200px;margin:auto;}
 .w1800 {width:1800px;margin:auto;}
+.w1600 {width:1600px;margin:auto;}
 .w800 {width:800px;margin:auto;}
 .cont {padding:80px 0px 120px 0px;}
 .left {float:left;}
@@ -290,7 +291,7 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .wrap .wrap_cont {overflow:hidden;display:inline-block;}
 .wrap .wrap_cont .group_tree_wrap .p-tree {width:245px;max-height:755px;overflow:auto;margin-top:10px;border:none;padding:0;}
 .group_tree_wrap .p-tree .p-treenode-children {padding:0;}
-.wrap .wrap_cont > div:last-child {margin-left:15px;height:calc(100vh - 233px);}
+.wrap .wrap_cont > div:last-child {margin-left:10px;height:calc(100vh - 233px);}
 .wrap .wrap_cont .group_tree_wrap .group_tree {height:calc(100vh - 233px);background-color: #fff;padding:15px;border:1px solid #e3e3e3;border-radius: 5px;}
 .tree_search {width:100%;}
 .wrap .wrap_cont .p-paginator .p-dropdown {position:absolute;top:10px;right:172px;}
@@ -301,11 +302,11 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .wrap .wrap_cont .search_area .p-button {background-color:#002452;border:0px;}
 .wrap .wrap_cont .search_area .p-button:hover {filter: brightness(0.5);transition: 0.3s;}
 .wrap .wrap_cont .table_pf {overflow:hidden;margin:auto;display:inline-block;}
-.wrap .wrap_cont .table_pf div:first-child img {width:100%;border-radius:50%;}
+.wrap .wrap_cont .table_pf div:first-child img {width:100%;border-radius:50%;border:1px solid #e3e3e3;}
 .wrap .wrap_cont .table_pf div:first-child {width:42px;height:42px;float:left;}
 .wrap .wrap_cont .table_pf div:last-child {float:right;margin-top:0.8rem;margin-left:10px;}
 .wrap .wrap_cont .table_pf div:last-child b {font-size:16px;padding-right:3px;}
 .wrap .wrap_cont .table_pf div:last-child span {font-size:16px;display:inline;font-weight:400 !important;}
-
-.test {height:715px;overflow-y:auto;}
+.wrap .wrap_cont .wrap_chart {height:715px;overflow-y:auto;}
+.report_view {font-weight:bold;text-decoration: underline;}
 
