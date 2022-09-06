@@ -1035,7 +1035,7 @@ export default {
                     $this.setDscrStr();
 
                 } else {
-                    $this.alert("분석표 조회 실패 :: ", response.data["rtnCd"]);
+                    $this.alert(response.data['rtnMsg']);
                 }
             },
             function(error) {

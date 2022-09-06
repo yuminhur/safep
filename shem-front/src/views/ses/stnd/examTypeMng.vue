@@ -381,6 +381,8 @@ export default {
 
                         $this.gridBase = $this.rsltBase;
 
+                    } else {
+                        $this.alert(response.data['rtnMsg']);
                     }
                 }, 
                 function(error) {
@@ -426,6 +428,8 @@ export default {
                                 indc:       item.indc
                             })
                         });
+                    } else {
+                        $this.alert(response.data['rtnMsg']);
                     }
                 },
                 function(error) {
@@ -447,6 +451,8 @@ export default {
                     if(response.data['rtnCd'] == '00') {
                         $this.alert("저장되었습니다.");
                         $this.searchExamBase();
+                    } else {
+                        $this.alert(response.data['rtnMsg']);
                     }
                 }, 
                 function(error) {
@@ -468,6 +474,8 @@ export default {
                     if(response.data['rtnCd'] == '00') {
                         $this.alert("저장되었습니다.");
                         $this.searchExamBase();
+                    } else {
+                        $this.alert(response.data['rtnMsg']);
                     }
                 }, 
                 function(error) {

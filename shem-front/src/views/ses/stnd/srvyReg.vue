@@ -273,7 +273,7 @@ export default {
                     }
                     
                 } else {
-                    console.log("CodeList 조회 실패 :: ", response.data["rtnCd"]);
+                    $this.alert(response.data['rtnMsg']);
                 }
             },
             function(error) {
@@ -296,6 +296,8 @@ export default {
                 if(response.data["rtnCd"] == '00') {
 
                     $this.closePopup();
+                } else {
+                    $this.alert(response.data['rtnMsg']);
                 }
             },
             function(error) {
@@ -328,6 +330,8 @@ export default {
                         $this.result.srvyPerFr      = DateUtil.getDate($this.params.srvyPerFr);
                         $this.result.srvyPerTo      = DateUtil.getDate($this.params.srvyPerTo);
                     }                    
+                } else {
+                    $this.alert(response.data['rtnMsg']);
                 }
             },
             function(error){

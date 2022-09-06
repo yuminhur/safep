@@ -123,11 +123,11 @@
                     <ul class="search_list">
                         <li>
                             <span class="dot_text">설문구분</span><br>
-                            <Dropdown v-model="params.srvyDivCd" :options="srvyDivCdList" optionValue="key" optionLabel="val" placeholder="설문구분" />
+                            <Dropdown v-model="srchSrvyDivCd" :options="srchSrvyDivCdList" optionValue="key" optionLabel="val" placeholder="설문구분" />
                         </li>
                         <li>
                             <span class="dot_text">질문유형명</span><br>
-                            <InputText class="p-inputtext-sm" type="text" v-model="params.qustTypeGrpNm" placeholder="질문유형" @keyup.enter="enterKey()"/>
+                            <InputText class="p-inputtext-sm" type="text" v-model="srchQustTypeGrpNm" placeholder="질문유형" @keyup.enter="enterKey()"/>
                         </li>
                     </ul>
                     <a hef="#" class="btn_next_m center" @click="searchQustBase()">검색</a>
@@ -138,7 +138,7 @@
                 </div>
                 <div class="list_area">
                     <DataTable 
-                        :value="gridBase"                        
+                        :value="gridBase"
                         selectionMode="single"
                         @rowSelect="searchQustDetl"
                     >
@@ -183,7 +183,11 @@
                     <a href="#none" class="table_icons" @click="delRowDetl()"><i class="pi pi-minus"></i></a>
                 </div>
                 <div class="list_area_r">
-                    <DataTable :value="gridDetl">
+                    <DataTable 
+                        :value="gridDetl"
+                        selectionMode="single"
+                        @rowSelect="rowSelectDetl"
+                    >
                         <ColumnGroup type="header">
                             <Row>
                                 <Column style="width:7%">
@@ -195,7 +199,7 @@
                                 <Column header="코드" />
                                 <Column header="코드명" />
                                 <Column header="게시순서" />
-                                <Column header="삭제여부" />
+                                <!-- <Column header="삭제여부" /> -->
                             </Row>
                         </ColumnGroup>
                         <Column>
@@ -223,11 +227,11 @@
                                 <InputText :disabled="row.data.delAbleYn=='N'" class="p-inputtext-sm" type="text" v-model="row.data.pstgOrdr" />
                             </template>
                         </Column>
-                        <Column field="delYn">
+                        <!-- <Column field="delYn">
                             <template #body="row">
                                 <Dropdown :disabled="row.data.delAbleYn=='N'" v-model="row.data.delYn" :options="ynCdList" optionValue="key" optionLabel="val" placeholder="설문구분" />
                             </template>
-                        </Column>
+                        </Column> -->
                         <!-- <Column field="upprTypeCd"></Column>
                         <Column field="qustTypeCd"></Column>
                         <Column field="qustTypeNm"></Column>
@@ -317,6 +321,9 @@ export default {
             chkAllBase:         'N',
             chkAllDetl:         'N',
             srvyDivCdList:      [],
+            srchSrvyDivCdList:  [],
+            srchSrvyDivCd:      '',
+            srchQustTypeGrpNm:  '',
             ynCdList: [{
                 key:            'Y',
                 val:            '예'
@@ -352,11 +359,19 @@ export default {
         searchSrvyDivCdList: function() {
             let $this = this;
             
-            $this.srvyDivCdList     = [];
+            $this.srvyDivCdList     = [];            
             $this.doPost('/ses/stnd/qustTypeMng/searchSrvyDivCdList.ss').then(
                 function(response) {
                     if(response.data['rtnCd'] == '00' && !!response.data['rtnData']['srvyDivCdList'].length) {
+                        $this.srchSrvyDivCdList.push({
+                            key:    '',
+                            val:    '전체'
+                        });
                         $.each(response.data['rtnData']['srvyDivCdList'], function(index, item) {
+                            $this.srchSrvyDivCdList.push({
+                                key:    item.srvyDivCd,
+                                val:    item.srvyDivNm
+                            })
                             $this.srvyDivCdList.push({
                                 key:    item.srvyDivCd,
                                 val:    item.srvyDivNm
@@ -524,7 +539,12 @@ export default {
         searchQustBase: function() {
             let $this = this;
 
-            $this.doPost('/ses/stnd/qustTypeMng/searchQustBaseList.ss', $this.params).then(
+            const params = $this.params;
+
+            params.srvyDivCd = $this.srchSrvyDivCd;
+            params.qustTypeGrpNm = $this.srchQustTypeGrpNm;
+
+            $this.doPost('/ses/stnd/qustTypeMng/searchQustBaseList.ss', params).then(
                 function(response) {
                     
                     $this.initData();
@@ -597,6 +617,11 @@ export default {
                 }
             );
         },
+        rowSelectDetl: function(row) {
+            let $this = this;
+
+            console.log("jcw detl row select row:: ", row);
+        },
         saveQustBase: function() {
             let $this = this;
 
@@ -627,12 +652,17 @@ export default {
             
             let params = $this.reqDataDetl.concat($this.gridDetl);
 
+            console.log("jcw detl 저장 전 params :: ", params);
+
             $this.doPost('/ses/stnd/qustTypeMng/saveQustDetlList.ss', params).then(
                 function(response) {
                     if(response.data['rtnCd'] == '00') {
                         $this.alert("저장되었습니다.");
                         $this.searchQustBase();
+                    } else {
+                        $this.alert(response.data['rtnMsg']);
                     }
+                    console.log("jcw detl 저장 후 response :: ", response);
                 }, 
                 function(error) {
                     $this.alert(error.response.data['rtnMsg']);

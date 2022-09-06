@@ -226,7 +226,7 @@ export default {
                     }
                     
                 } else {
-                    console.log("CodeList 조회 실패 :: ",response.data["rtnCd"]);
+                    $this.alert(response.data['rtnMsg']);
                 }
             },
             function(error) {
@@ -267,7 +267,7 @@ export default {
                         }
 
                     } else {
-                        $this.alert("설문 결과 조회 실패 :: ",response.data["rtnCd"]);
+                        $this.alert(response.data['rtnMsg']);
                     }
                 }, 
                 function(error) {
