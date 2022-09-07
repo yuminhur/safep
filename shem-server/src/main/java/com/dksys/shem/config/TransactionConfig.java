@@ -26,7 +26,7 @@ import org.springframework.transaction.interceptor.TransactionInterceptor;
 public class TransactionConfig
 {
 	private static final int TX_METHOD_TIMEOUT = 3;
-	private static final String AOP_POINTCUT_EXPRESSION = "execution(* com.dksys.shem.*ServiceImpl.*(..))";
+	private static final String AOP_POINTCUT_EXPRESSION = "execution(* com.dksys.shem..*ServiceImpl.*(..))";
 
 	@Autowired
 	@Qualifier("platformTransactionManager")
