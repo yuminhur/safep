@@ -24,7 +24,7 @@ import Tree from 'primevue/tree'
 export default {
     name: 'orgPersonTree',
     mixins: [baseMixins],
-    // emits: ['onNodeSelect', 'onNodeUnselect'],
+    emits: ['onNodeSelect', 'onNodeUnselect'],
     props: ['selectionMode'],
     components: {
          Tree, InputText
@@ -148,8 +148,8 @@ export default {
             $this.orgList = orgList;
         },
         onNodeSelect: function(node) {
-            console.log(node);
-            console.log(this.selectedKeys);
+            // console.log(node);
+            // console.log(this.selectedKeys);
             this.$emit('onNodeSelect', node);
         },
         onNodeUnselect: function(node) {
