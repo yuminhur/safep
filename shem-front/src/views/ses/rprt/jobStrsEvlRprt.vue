@@ -1,81 +1,74 @@
 <template>
-    <div class="w1800 cont center">
-        <div class="tit_a">직무 스트레스 평가 결과 리포트</div>
-        <br><br>
-        <!-- 검색조건 영역 -->
-        <div class="border_box_n">
-            <ul class="search_list">
-                <li>
-                    <span class="dot_text">시행 연도</span><br>
-                    <Dropdown v-model="params.srvyEnfcYy" :options="codeList.srvyEnfcYyList" optionLabel="cdNm" optionValue="cdVal" placeholder="시행년도" />
-                </li>
-                <li>
-                    <span class="dot_text">설문 명</span><br>
-                    <InputText class="p-inputtext-sm" type="text" v-model="params.srvyNm" placeholder="" />
-                </li>
-                <li>
-                    <span class="dot_text">부서 명</span><br>
-                    <InputText class="p-inputtext-sm" type="text" v-model="params.orgId" placeholder="" />
-                    <!-- <a class="tree_btn" v-on:click="showYn= true">검색</a> -->
-                </li>
-                <li>
-                    <span class="dot_text">성명</span><br>         
-                    <InputText class="p-inputtext-sm" type="text" v-model="params.empNm" placeholder="" />       
-                </li>
-                <li>
-                    <span class="dot_text">사번</span><br>     
-                    <InputText class="p-inputtext-sm" type="text" v-model="params.empNo" placeholder="" />              
-                </li>
-            </ul>
-            <a class="btn_next_m" v-on:click="searchJobStrsRprtList(true)">검색</a>
-        </div>    
-        <!-- 리스트 영역 --> 
-        <div class="border_box">
-            <DataTable 
-            ref="dt"
-            dataKey="id"
-            :paginator="true"
-            v-model:rows="params.rowCount"
-            :rowsPerPageOptions="[5,10,15]" 
-            responsiveLayout="scroll"
-            v-model:first="params.first"
+    <div class="wrap">
+        <div class="wrap_cont">
+            <div class="group_tree_wrap left">
+                <div class="group_tree">
+                    <OrgPersonTree
+                        selection-mode="single"
+                        @onNodeSelect="onNodeSelect">
+                    </OrgPersonTree>
+                </div>
+            </div>
+            <div class="w1600 border_box left">
+                <div class="tit_d">직무스트레스 평가 리포트</div>
+                <div class="wrap_chart">
+                    <DataTable
+                        ref="dt"
+                        dataKey="id"
+                        :paginator="true"
+                        v-model:rows="paging.pageCount"
+                        :rowsPerPageOptions="paging.rowsPerPageOptions" 
+                        responsiveLayout="scroll"
+                        v-model:first="params.first"
             
-            :value="rprtData.rprtList"
-            :lazy="true" 
-            :totalRecords="params.totalCount"
-            :loading="params.loading"
-            @page="onPage($event)"
-            v-model:selection="rprtData.selectedCustomers" 
-            :rowHover="true" 
-            :resizableColumns="true" 
-            >  
-                <!-- 엑셀 다운로드 -->
-                <template #header>
-                    <div style="text-align: right" class="excel_btn">
-                        <Button label="Excel download" v-on:click="downExcel"></Button>
-                    </div>
-                </template>
-                <!-- 헤더 -->
-                <ColumnGroup type="header">
-                    <Row>
-                        <Column header = "설문 정보"   :colspan = "3" />
-                        <Column header = "인사 정보"   :colspan = "8" />
-                        <Column header = "점수" :colspan = "15" />
-                    </Row>
-                    <Row>
-                        <Column v-for="col of colModels" :key="col.field" :header="col.header" :hidden="col.hidden"  :field="col.field" ></Column>
-                        <Column header = "분석표"/>
-                    </Row>
-                </ColumnGroup>  
-                <!-- 리스트 -->
-                <Column v-for="col of colModels" :key="col.field" :field="col.field"  :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
-                <Column field="result" header="분석표 보기">
-                    <template #body="{data}">
-                        <Button type="button" label="보기" class="p-button-primary" v-on:click="openAnal(data)"></Button>
-                    </template>
-                </Column>
-            </DataTable>
-        </div>  
+                        :value="rprtData.rprtList"
+                        :lazy="true" 
+                        :totalRecords="params.totalCount"
+                        :loading="params.loading"
+                        @page="onPage($event)"
+                        v-model:selection="rprtData.selectedCustomers" 
+                        :rowHover="true" 
+                        :resizableColumns="true">
+                        <!-- 엑셀 다운로드 -->
+                        <template #header>
+                            <div style="overflow: hidden;">
+                                <div class="excel_btn">
+                                    <span>정렬개수 : </span>
+                                    <Button label="Excel download" icon="pi pi-file-excel" v-on:click="downExcel"></Button>
+                                </div>
+                                <div class="search_area">
+                                    <Dropdown v-model="params.srvyEnfcYy"     :options="codeList.srvyEnfcYyList"     optionLabel="cdNm"   optionValue="cdVal"  placeholder="시행년도" />
+                                    <Dropdown v-model="params.srvyNo"         :options="codeList.srvyNmList"         optionLabel="srvyNm" optionValue="srvyNo" placeholder="평가명" />
+                                    <Dropdown v-model="params.srvyPrcsStatCd" :options="codeList.srvyPrcsStatCdList" optionLabel="cdNm"   optionValue="cdVal"  placeholder="전체/실시/미실시" />
+                                    <Button label="검색" class="p-button-sm" v-on:click="searchJobStrsRprtList(true)"></Button>
+                                </div>
+                            </div>
+                        </template>
+                        <ColumnGroup type="header">
+                            <Row>
+                                <Column header="인사정보" :colspan="6" />
+                                <Column header="설문회차" :rowspan="2" style="width:5%"/>
+                                <Column header="점수"     :colspan="8" />
+                                <Column header="분석표"   :rowspan="2" style="width:5%"/>
+                            </Row>
+                            <Row>
+                                <Column v-for="col of empColModels" :key="col.field" :header="col.header" :hidden="col.hidden"  :field="col.field" ></Column>
+                                <Column v-for="col of valColModels" :key="col.field" :header="col.header" :hidden="col.hidden"  :field="col.field" ></Column>
+                            </Row>
+                        </ColumnGroup>
+                        <!-- 리스트 -->
+                        <Column v-for="col of empColModels" :key="col.field" :field="col.field"  :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
+                        <Column field="srvyRd"></Column>
+                        <Column v-for="col of valColModels" :key="col.field" :field="col.field"  :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
+                        <Column field="result" header="분석표 보기">
+                            <template #body="{data}">
+                                <Button type="button" label="보기" class="p-button-primary" v-on:click="openAnal(data)"></Button>
+                            </template>
+                        </Column>
+                    </DataTable>
+                </div>
+            </div>
+        </div>
     </div>
     <div>
         <JobStrsEvlAnal ref="jobAnal"></JobStrsEvlAnal>
@@ -83,16 +76,16 @@
 </template>
 <script>
  
-import InputText   from 'primevue/inputtext'
-import Dropdown    from 'primevue/dropdown'
-import DataTable   from 'primevue/datatable'
-import Column      from 'primevue/column'
-import ColumnGroup from 'primevue/columngroup'
-import Row         from 'primevue/row'
-import Button      from 'primevue/button'
-import OrgTree     from '@/components/orgTree.vue'
-import baseMixins  from '@/views/mixins/baseMixins.vue'
-import {WebUtil  } from '@/utils/webUtil.js'
+import InputText     from 'primevue/inputtext'
+import Dropdown      from 'primevue/dropdown'
+import DataTable     from 'primevue/datatable'
+import Column        from 'primevue/column'
+import ColumnGroup   from 'primevue/columngroup'
+import Row           from 'primevue/row'
+import Button        from 'primevue/button'
+import OrgPersonTree from '@/components/orgPersonTree.vue'
+import baseMixins    from '@/views/mixins/baseMixins.vue'
+import { DateUtil, YEAR_FORMAT }  from '@/utils/dateUtil.js'
 
 import JobStrsEvlAnal   from '@/views/ses/srvy/jobStrsEvlAnal.vue'
 
@@ -106,7 +99,7 @@ export default {
       , ColumnGroup
       , Row
       , Button
-      , OrgTree
+      , OrgPersonTree
       , JobStrsEvlAnal
     },
     data() {
@@ -121,13 +114,17 @@ export default {
               , srvyEnfcYy      : '' //시행 연도  
               , srvyEnfcYyPerFr : '' //시행 연도 기간 FR
               , srvyEnfcYyPerTo : '' //시행 연도 기간 TO
+              , srvyNo          : '' //설문 번호
               , srvyNm          : '' //설문 명
               , orgId           : '' //부서 명
               , empNm           : '' //사원 이름
               , empNo           : '' //사원 번호
+              , srvyPrcsStatCd  : '' //설문진행상태코드
             },
             codeList: {
-                srvyEnfcYyList : [] //설문 시행 년
+                srvyEnfcYyList     : [] //설문 시행 년
+              , srvyNmList         : [] //설문명  
+              , srvyPrcsStatCdList : [] //설문진행상태코드
             },
             rprtData: {
                 rprtList : [],
@@ -135,13 +132,15 @@ export default {
             upprOrgId1: [],
             selectedCustomers: null,
             selectAll: false,
-            colModels :'',
+            empColModels :'',
+            valColModels :'',
         }
     },
     methods: {
         init: function()
         {
             let $this = this;
+            $this.initCdList();
             $this.initGrid();
             $this.initData();
             $this.searchJobStrsRprtList(true);
@@ -149,38 +148,62 @@ export default {
         initData: function()
         {
             let $this = this;
-            $this.initCdList();
+            $this.params.srvyEnfcYy = DateUtil.getCurrDate(YEAR_FORMAT);
         },
         initCdList: function()
         {
             let $this = this;
+
+            // 시행년도
             $this.getCurYrList(5,$this.codeList.srvyEnfcYyList);    
+
+            // 설문명
+            $this.getSrvyNmList('JOB_STRS', function(dataList) {
+                $this.codeList.srvyNmList = dataList;
+                if ( !!$this.codeList.srvyNmList && $this.codeList.srvyNmList.length > 0 ) {
+                    $this.params.srvyNo = $this.codeList.srvyNmList[0].srvyNo;
+                }
+            });
+
+            // 설문진행상태(전체/완료/미완료)
+            $this.getCmonCdList('SRVY_PRCS_STAT_CD', null, function(dataList) {
+                $this.codeList.srvyPrcsStatCdList = [{
+                    cdVal  : '',
+                    cdNm   : '전체',
+                    sortOrd: 0
+                }];
+                _.forEach(dataList, function(data) {
+                    $this.codeList.srvyPrcsStatCdList.push({
+                        cdVal   : data.cdVal, 
+                        cdNm    : data.cdNm,
+                        sortOrd : data.sortOrd
+                    });
+                });
+            });
         },
         initGrid: function(){
             let $this = this;
-            $this.colModels  = 
+            $this.empColModels = 
             ([
-                {field: "srvyEnfcYy"    , header: "시행 연도"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "srvyNm"        , header: "설문 명"     , hidden : false ,  sortable: true , bodyStyle: {}                           },
-                {field: "srvyRd"        , header: "설문 회차"   , hidden : false ,  sortable: true , bodyStyle: {}                           },
-                {field: "upprOrgId3"    , header: "실(공장)"    , hidden : false ,  sortable: true , bodyStyle: {}                           },
-                {field: "upprOrgId2"    , header: "담당"        , hidden : false ,  sortable: true , bodyStyle: {}                           },
-                {field: "upprOrgId1"    , header: "팀"          , hidden : false ,  sortable: true , bodyStyle: {}                           },
-                {field: "orgId"         , header: "소속(파트)"  , hidden : false ,  sortable: true , bodyStyle: {}                           },
-                {field: "empNm"         , header: "성명"        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "empNo"         , header: "사번"        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "jobDivCdNm"    , header: "직무 구분"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "cnsvPer"       , header: "근속 연수"	, hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "phclEvmtVal"   , header: "물리 환경"	, hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "jobRqstVal"    , header: "직무 요구"	, hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "jobUserperVal" , header: "직무 자율"	, hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "relConfVal"    , header: "관계 갈등"	, hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "jobUstbVal"    , header: "직무 불안정" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "cmpsIaptVal"   , header: "보상 부적절" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "grpSysVal"     , header: "조직 체계"	, hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "jobCltrVal"    , header: "직장 문화"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-             
-          ])
+                {field: "upprOrgId3"    , header: "1"    , hidden : false ,  sortable: true , bodyStyle: {}                           },
+                {field: "upprOrgId2"    , header: "2"    , hidden : false ,  sortable: true , bodyStyle: {}                           },
+                {field: "upprOrgId1"    , header: "3"    , hidden : false ,  sortable: true , bodyStyle: {}                           },
+                {field: "orgId"         , header: "4"    , hidden : false ,  sortable: true , bodyStyle: {}                           },
+                {field: "empNm"         , header: "이름" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}, headerStyle: {'width':'5.5%'}          },
+                {field: "titleNm"       , header: "직급" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}, headerStyle: {'width':'4.6%'}          },
+            ]);
+
+            $this.valColModels = 
+            ([
+                {field: "phclEvmtVal"   , header: "물리환경"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}, headerStyle: {'width':'5.8%'}     },
+                {field: "jobRqstVal"    , header: "직무요구"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}, headerStyle: {'width':'5.8%'}     },
+                {field: "jobUserperVal" , header: "직무자율"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}, headerStyle: {'width':'5.8%'}     },
+                {field: "relConfVal"    , header: "관계갈등"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}, headerStyle: {'width':'5.8%'}     },
+                {field: "jobUstbVal"    , header: "직무불안정" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}, headerStyle: {'width':'5.8%'}     },
+                {field: "cmpsIaptVal"   , header: "보상부적절" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}, headerStyle: {'width':'5.8%'}     },
+                {field: "grpSysVal"     , header: "조직체계"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}, headerStyle: {'width':'5.8%'}     },
+                {field: "jobCltrVal"    , header: "직장문화"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}, headerStyle: {'width':'5.8%'}     },
+            ]);
         },  
         //리포트 리스트 조회  
         searchJobStrsRprtList: function(isSearch)
@@ -233,6 +256,16 @@ export default {
             this.params.currentIndex = event.page;
             this.searchJobStrsRprtList(false);
         },
+        onNodeSelect: function(node) {
+            let $this = this;
+            $this.params.orgId  = '';
+            $this.params.userId = '';
+            if ( node.div === 'ORG' ) {
+                $this.params.orgId = node.key;
+            } else if ( node.div === 'EMP' ) {
+                $this.params.userId = node.key;
+            }
+        }
     },
     mounted: function() {
         let $this = this;

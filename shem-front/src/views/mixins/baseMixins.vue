@@ -32,12 +32,29 @@ const baseMixins = {
                 arrayObject.push({cdVal:'', cdNm:'최근 5년'})
                 curYr = curYr*-1;
                 for(let i = 0; i>curYr; i--){
-                arrayObject.push({  cdVal:(moment().add(i, "years").format(YEAR_FORMAT))
-                                  , cdNm :(moment().add(i, "years").format(YEAR_FORMAT))+'년'})
+                    arrayObject.push({  cdVal:(moment().add(i, "years").format(YEAR_FORMAT))
+                                      , cdNm :(moment().add(i, "years").format(YEAR_FORMAT))+'년'})
                 }    
             }else return arrayObject;
         },
-        /* 공통 코드 리스트 구하기
+        /* 설문명 리스트 구하기
+        *  srvyDivCd   : 설문구분코드
+        *  arrayObject : 코드 리스트 넣을 리스트
+        */ 
+        getSrvyNmList: function(srvyDivCd, callback)
+        {
+            let params = {
+                'srvyDivCd': srvyDivCd
+            }
+
+            this.doPost("/cmon/code/searchSrvyNmList.ss", params).then(function(response) {
+                if ( response.data.rtnCd === '00' )
+                {   
+                    callback(response.data.rtnData.result);
+                }
+            });
+        },
+       /* 공통 코드 리스트 구하기
         *  cdGrp       : 코드 그룹
         *  arrayObject : 코드 리스트 넣을 리스트
         */ 
