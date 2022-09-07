@@ -4,26 +4,7 @@
 <mapper namespace="srvy.srvyGuide">
 
 	<!--조회_(설문 정보)-->
-	<select id ="searchSrvyInfo" resultType="mybatisMap">
-		WITH SRVY_PER_TMP
-		AS 
-		(    SELECT MAX(SB.SRVY_PER_FR) AS SRVY_PER_FR
-			 FROM   SHEM_HEALTH.TB_SES_SRVY_BASE SB
-			 WHERE  1=1
-			 AND    SYSDATE BETWEEN SB.SRVY_PER_FR AND SB.SRVY_PER_TO
-			 AND    SB.SRVY_DIV_CD = #{srvyDivCd}
-		),
-		CD_DETL_TMP
-		AS
-		(	 SELECT CD.CD_VAL
-			      , CD.CD_NM
-			      , CD.SORT_ORDR 
-			 FROM   SHEM_MAIN.TB_SHEM_CD_DETL CD
-			 WHERE  1=1
-			 AND    CD.USE_YN    = 'Y'
-			 AND    CD.CD_GRP    = 'CONTACT_CD'
-			 AND    CD.CD_VAL    = '10' OR CD.CD_VAL    = '20' 
-		)                                                             
+	<select id ="searchSrvyInfo" resultType="mybatisMap">                                                         
 		SELECT  SB.SRVY_NO                                             AS SRVY_NO    
 		      , SB.SRVY_DIV_CD                                         AS SRVY_DIV_CD
 			  , ( SELECT CD_NM                                        
@@ -59,11 +40,10 @@
 			 	  AND    TSQB.QUST_TYPE_GRP_NO = SB.QUST_TYPE_GRP_NO   
 			 	  AND    (   TSQB.QUST_TYPE_CD_LRG='AAA09'             
 			 	          OR TSQB.QUST_TYPE_CD_MID='AAA09'             
-		 	             OR TSQB.QUST_TYPE_CD_SML='AAA09'))            AS QUST_ACDT_CNT    --사고_경험_문항_수
+		 	              OR TSQB.QUST_TYPE_CD_SML='AAA09'))            AS QUST_ACDT_CNT    --사고_경험_문항_수
 		FROM   SHEM_HEALTH.TB_SES_SRVY_BASE SB
-		       INNER JOIN SRVY_PER_TMP SPT
-		               ON SB.SRVY_PER_FR = SPT.SRVY_PER_FR
 		WHERE  1=1 
+  		AND    SB.DEL_YN  = 'N'
+  		AND    SB.SRVY_NO = #{srvyNo} 
 	</select>
-	
 </mapper>
