@@ -21,7 +21,7 @@ ul {padding:0px;margin:0;}
 .sub_tit_b {font-size:16px;color:#737373;margin-top:10px;font-weight:500;}
 .sub_tit_c {font-size:14px;color:#737373;font-weight:500;line-height:24px;}
 .border_box {border:1px solid #e3e3e3;border-radius:5px;padding:25px;background:#fff;}
-.border_box_n {border:1px solid #e3e3e3;border-radius:5px;padding:30px 40px;background:#fff;margin-bottom:12px;}
+.border_box_n {border:1px solid #e3e3e3;border-radius:5px;padding:25px 40px;background:#fff;margin-bottom:12px;}
 .btn_next_lg {padding:12px 42px;background:#002452;border-radius:50px;color:#fff;font-weight:500;margin:25px 5px 0px 5px;display:inline-block;}
 .btn_next_m {width:100px;height:38px;line-height:38px;background:#002452;border-radius:50px;color:#fff;font-weight:500;margin:auto;margin-top:25px;display:block;}
 .btn_next:hover {transition:0.3s;filter: brightness(65%);}
@@ -247,8 +247,8 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .p-button.p-button-icon-only {width:25px !important;padding:0px 0px 4px 0px!important;}
 .table_icons_s .pi::before {font-size:10px !important;color:#6C757D;font-weight:bold;}
 
-.list_area {max-height:410px;overflow-y:auto;overflow-x:hidden;}
-.list_area_r {max-height:495px;overflow-y:auto;overflow-x:hidden;}
+.list_area {max-height:460px;overflow-y:auto;overflow-x:hidden;}
+.list_area_r {max-height:522px;overflow-y:auto;overflow-x:hidden;}
 .input_lg .p-inputtext.p-inputtext-sm {padding:1.2rem 1rem !important;}
 
 /*질문관리*/
