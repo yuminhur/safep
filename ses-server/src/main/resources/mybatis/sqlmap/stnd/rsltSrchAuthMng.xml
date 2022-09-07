@@ -119,7 +119,7 @@
 		AND      SB.SRVY_PER_TO 	&gt;= TO_CHAR(sysdate,'yyyymmdd')                             </if>            --설문_종료 전 
 	<if test="srvyEnfcYy != null and srvyEnfcYy != '' ">                                                           
 		AND      SB.SRVY_ENFC_YY = #{srvyEnfcYy}                                                  </if>            --설문_시행_연도
-        ORDER BY SB.SRVY_NO DESC                                                                                   --설문_시행_연도
+        ORDER BY SB.SRVY_NO  DESC                                                                                  --설문_시행_연도
 	</select>
 	
 	<!--결과조회권한 상세 조회 -->
