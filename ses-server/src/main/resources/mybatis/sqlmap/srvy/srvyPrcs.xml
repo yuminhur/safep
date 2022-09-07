@@ -16,7 +16,7 @@
                    FROM   TB_SES_QUST_TYPE_DETL A                                   
                    WHERE  A.QUST_TYPE_CD     = SQTD.UPPR_TYPE_CD     
                    AND    A.QUST_TYPE_GRP_NO = SQTB.QUST_TYPE_GRP_NO   
-                   AND    A.DEL_YN ='N                        
+                   AND    A.DEL_YN ='N'                        
                 )                                            AS UPPR_TYPE_CD_NM    --상위_유형_코드_명
               , SQTD.QUST_TYPE_CD                            AS QUST_TYPE_CD       --질문_유형_코드
               , SQTD.QUST_TYPE_NM                            AS QUST_TYPE_NM       --질문_유형_명
