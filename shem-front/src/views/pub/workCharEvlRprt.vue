@@ -17,7 +17,7 @@
                     :rowsPerPageOptions="[10,20,50]" responsiveLayout="scroll" currentPageReportTemplate="Showing {first} to {last} of {totalRecords}">
                     <!-- 엑셀 다운로드 -->
                     <template #header>
-                        <div style="overflow: hidden;">
+                        <div class="test" style="overflow: hidden;">
                             <div class="excel_btn">
                                 <span>정렬개수 : </span>
                                 <Button label="Excel download" icon="pi pi-file-excel" v-on:click="downExcel"></Button>
@@ -30,7 +30,7 @@
                             </div>
                         </div>
                     </template>
-                    <ColumnGroup type="header">
+                    <ColumnGroup type="header" class="test">
                         <Row>
                             <Column header="인사정보" :colspan="5" :rowspan="2" style="width:35%"/>
                             <Column header="설문회차" :rowspan="2" style="width:4%"/>
