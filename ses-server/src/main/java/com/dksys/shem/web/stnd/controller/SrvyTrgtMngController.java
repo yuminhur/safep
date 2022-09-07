@@ -32,8 +32,8 @@ public class SrvyTrgtMngController {
 	
 	//설문대상 조회
 	@RequestMapping("/stnd/srvyTrgtMng/searchSrvyTrgtBaseList.ss")
-	public RtnMsg<Map<String, Object>> searchSrvyTrgtBaseList(@RequestBody Map<String, Object> params) throws BizException{
-		
+	public RtnMsg<Map<String, Object>> searchSrvyTrgtBaseList(@RequestBody Map<String, Object> params) throws BizException
+	{	
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
         Map<String, Object> rtnMap = new HashMap<>();
 		
