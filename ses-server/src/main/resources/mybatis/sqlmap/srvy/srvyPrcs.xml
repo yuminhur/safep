@@ -12,9 +12,11 @@
          SELECT SQTB.QUST_TYPE_GRP_NO                        AS QUST_TYPE_GRP_NO   --질문_유형_그룹_번호
               , SQTD.UPPR_TYPE_CD                            AS UPPR_TYPE_CD       --상위_유형_코드
               , (                                                                  
-                   SELECT QUST_TYPE_NM                                             
-                   FROM   TB_SES_QUST_TYPE_DETL                                    
-                   WHERE  QUST_TYPE_CD = SQTD.UPPR_TYPE_CD                         
+                   SELECT A.QUST_TYPE_NM                                             
+                   FROM   TB_SES_QUST_TYPE_DETL A                                   
+                   WHERE  A.QUST_TYPE_CD     = SQTD.UPPR_TYPE_CD     
+                   AND    A.QUST_TYPE_GRP_NO = SQTB.QUST_TYPE_GRP_NO   
+                   AND    A.DEL_YN ='N                        
                 )                                            AS UPPR_TYPE_CD_NM    --상위_유형_코드_명
               , SQTD.QUST_TYPE_CD                            AS QUST_TYPE_CD       --질문_유형_코드
               , SQTD.QUST_TYPE_NM                            AS QUST_TYPE_NM       --질문_유형_명
