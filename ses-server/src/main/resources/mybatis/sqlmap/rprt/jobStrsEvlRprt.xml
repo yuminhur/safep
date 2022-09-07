@@ -7,78 +7,79 @@
    <sql id = "search">   
    WITH _TMP AS
    (
-      SELECT SJSER.SRVY_NO           AS SRVY_NO          --설문_번호	   
-           , SJSER.TRGT_USER_ID      AS TRGT_USER_ID     --대상_자_ID	
-           , SJSER.SRVY_RD           AS SRVY_RD          --설문_회차	   
-           , SJSER.SRVY_NM           AS SRVY_NM          --설문_명  	
-           , SJSER.SRVY_ENFC_YY      AS SRVY_ENFC_YY     --설문_시행_년	
-           , SJSER.UPPR_ORG_ID_1     AS GR_OBJ           --그룹
-           , SJSER.UPPR_ORG_ID_1     AS UPPR_ORG_ID_1    --상위_부서_ID_1
-           , SJSER.UPPR_ORG_ID_2     AS UPPR_ORG_ID_2    --상위_부서_ID_2
-           , SJSER.UPPR_ORG_ID_3     AS UPPR_ORG_ID_3    --상위_부서_ID_3
-           , SJSER.ORG_ID            AS ORG_ID           --부서_ID	   
-           , SJSER.EMP_NM            AS EMP_NM           --사원_이름	   
-           , SJSER.EMP_NO            AS EMP_NO           --사원_번호	   
-           , SJSER.JOB_DIV_CD        AS JOB_DIV_CD       --직무_구분_코드	
-           , (SELECT CD.CD_NM	FROM SHEM_MAIN.TB_SHEM_CD_DETL CD
-								WHERE 1=1
-								AND CD.CD_GRP = 'JOB_DIV_CD'
-								AND CD.CD_VAL = SJSER.JOB_DIV_CD ) AS JOB_DIV_CD_NM 
-           , SJSER.LEVEL_NM          AS LEVEL_NM         --직급_명	   
-           , SJSER.TITLE_NM          AS TITLE_NM         --직책_명	   
-           , SJSER.PSTN_NM           AS PSTN_NM          --직위_명
-           , (   
-                SELECT OJ.NAME 
-                FROM   SHEM_MAIN.ORG_PERSON  OP
-                       LEFT OUTER JOIN SHEM_MAIN.ORG_JOBPOSITION OJ
-                                    ON OP.PSTN_CODE = OJ.PSTN_CODE 
-                                   AND OJ.USAGE_STATE = 'A'
-                WHERE  OP.SOCIAL_PER_ID = SJSER.TRGT_USER_ID 
-             )  AS PSTN_CD                               --직위_코드
-           , SJSER.CNSV_PER          AS CNSV_PER         --근속_기간	   
-           , SJSER.AGE               AS AGE              --나이	      
-           , SJSER.SEX_CD            AS  SEX_CD                   --성별
-           , (SELECT CD.CD_NM	FROM SHEM_MAIN.TB_SHEM_CD_DETL CD
-								WHERE 1=1
-								AND CD.CD_GRP = 'SEX_CD'
-								AND CD.CD_VAL = SJSER.SEX_CD ) AS SEX   
-           , SJSER.PHCL_EVMT_VAL     AS PHCL_EVMT_VAL    --물리_환경_값	
-           , SJSER.JOB_RQST_VAL      AS JOB_RQST_VAL     --직무_요구_값	
-           , SJSER.JOB_USERPER_VAL   AS JOB_USERPER_VAL  --직무_자율_값	
-           , SJSER.REL_CONF_VAL      AS REL_CONF_VAL     --관계_갈등_값	
-           , SJSER.JOB_USTB_VAL      AS JOB_USTB_VAL     --직무_불안정_값		
-           , SJSER.CMPS_IAPT_VAL     AS CMPS_IAPT_VAL    --보상_부적절_값	                      
-           , SJSER.GRP_SYS_VAL       AS GRP_SYS_VAL      --조직_체계_값	                  
-           , SJSER.JOB_CLTR_VAL      AS JOB_CLTR_VAL     --직장_문화_값	                          
-      FROM   SHEM_HEALTH.TB_SES_JOB_STRS_EVL_RSLT SJSER   --TB_SES_직무_스트레스_평가_결과          
-      WHERE  1=1
-      AND   SJSER.SRVY_ENFC_YY BETWEEN TO_CHAR(add_months(sysdate,-48),'yyyy') AND TO_CHAR(sysdate,'yyyy-mm-dd')
-      <if test ="srvyEnfcYyPerFr !=null and srvyEnfcYyPerFr != ''">
-      AND   SJSER.SRVY_ENFC_YY BETWEEN #{srvyEnfcYyPerFr} AND #{srvyEnfcYyPerTo}</if>
+      SELECT  A.SRVY_NO
+             ,A.TRGT_USER_ID
+             ,A.SRVY_RD
+             ,B.SRVY_NM
+             ,D.UNIT_FULL_ID
+             ,D.UNIT_FULL_NAME
+             ,E.UPPR_ORG_ID_3
+             ,E.UPPR_ORG_ID_2
+             ,E.UPPR_ORG_ID_1
+             ,E.ORG_ID
+             ,C.DISPLAY_NAME      AS EMP_NM
+             ,C.SABUN             AS EMP_NO
+             ,E.JOB_DIV_CD
+             ,(SELECT CD_NM
+               FROM   SHEM_MAIN.TB_SHEM_CD_DETL
+               WHERE  CD_GRP = 'JOB_DIV_CD'
+               AND    CD_VAL = E.JOB_DIV_CD) AS JOB_DIV_NM
+             ,(SELECT NAME
+               FROM   SHEM_MAIN.ORG_JOBTITLE 
+               WHERE  TITLE_CODE = C.TITLE_CODE) AS TITLE_NM
+			 ,(SELECT NAME
+               FROM   SHEM_MAIN.ORG_JOBPOSITION 
+               WHERE  PSTN_CODE = C.PSTN_CODE) AS PSTN_NM               
+             ,E.CNSV_PER          AS CNSV_PER         --근속_기간	   
+             ,E.AGE               AS AGE              --나이	      
+             ,E.SEX_CD            AS SEX_CD           --성별
+             ,(SELECT CD_NM
+               FROM   SHEM_MAIN.TB_SHEM_CD_DETL
+               WHERE  CD_GRP = 'SEX_CD'
+               AND    CD_VAL = E.SEX_CD) AS SEX_NM
+             ,E.PHCL_EVMT_VAL     AS PHCL_EVMT_VAL    --물리_환경_값	
+             ,E.JOB_RQST_VAL      AS JOB_RQST_VAL     --직무_요구_값	
+             ,E.JOB_USERPER_VAL   AS JOB_USERPER_VAL  --직무_자율_값	
+             ,E.REL_CONF_VAL      AS REL_CONF_VAL     --관계_갈등_값	
+             ,E.JOB_USTB_VAL      AS JOB_USTB_VAL     --직무_불안정_값		
+             ,E.CMPS_IAPT_VAL     AS CMPS_IAPT_VAL    --보상_부적절_값	                      
+             ,E.GRP_SYS_VAL       AS GRP_SYS_VAL      --조직_체계_값	                  
+             ,E.JOB_CLTR_VAL      AS JOB_CLTR_VAL     --직장_문화_값
+      FROM    SHEM_HEALTH.TB_SES_SRVY_TRGT A
+              INNER JOIN SHEM_HEALTH.TB_SES_SRVY_BASE B
+              ON  B.SRVY_NO = A.SRVY_NO
+              AND B.SRVY_DIV_CD = 'JOB_STRS'
+              INNER JOIN SHEM_MAIN.ORG_PERSON C
+              ON  C.SOCIAL_PER_ID = A.TRGT_USER_ID
+              INNER JOIN SHEM_MAIN.ORG_UNIT D
+              ON  D.ORG_ID = C.ORG_ID
+              LEFT OUTER JOIN SHEM_HEALTH.TB_SES_JOB_STRS_EVL_RSLT E
+              ON  E.SRVY_NO = A.SRVY_NO
+              AND E.TRGT_USER_ID = A.TRGT_USER_ID
+              AND E.SRVY_RD = A.SRVY_RD           
+      WHERE   1 = 1
+      AND     A.SRVY_RD = (SELECT MAX(SRVY_RD)
+                           FROM   SHEM_HEALTH.TB_SES_SRVY_TRGT X
+                           WHERE  1 = 1
+                           AND    X.SRVY_NO = A.SRVY_NO
+                           AND    X.TRGT_USER_ID = A.TRGT_USER_ID
+                           AND    X.SRVY_RD = A.SRVY_RD)
       <if test ="srvyEnfcYy !=null and srvyEnfcYy != ''">
-      AND   SJSER.SRVY_ENFC_YY = #{srvyEnfcYy}</if>
+      AND     B.SRVY_ENFC_YY = #{srvyEnfcYy}</if>
       <if test ="srvyNm != null and srvyNm != '' ">
-      AND   SJSER.SRVY_NM LIKE '%'||#{srvyNm}||'%' </if>
+      AND     B.SRVY_NM LIKE '%'||#{srvyNm}||'%' </if>
+      <if test ="srvyNo != null and srvyNo != '' ">
+      AND     B.SRVY_NO = #{srvyNo} </if>
       <if test ="orgId != null and orgId != '' ">
-      AND   (SJSER.ORG_ID LIKE '%'||#{orgId}||'%' OR SJSER.UPPR_ORG_ID_1 LIKE '%'||#{orgId}||'%' OR SJSER.UPPR_ORG_ID_2 LIKE '%'||#{orgId}||'%' OR SJSER.UPPR_ORG_ID_3 LIKE '%'||#{orgId}||'%') </if>
+      AND     C.ORG_ID = #{orgId} 	</if>
       <if test ="empNm != null and empNm != '' "> 
-      AND   SJSER.EMP_NM = #{empNm} </if>
+      AND     C.DISPLAY_NAME = #{empNm} </if>
       <if test ="empNo != null and empNo != '' ">
-      AND   SJSER.EMP_NO = #{empNo} </if>
-      ORDER BY  SRVY_ENFC_YY
-              , UPPR_ORG_ID_3
-              , UPPR_ORG_ID_2
-              , UPPR_ORG_ID_1
-              , ORG_ID
-              ,(   
-                  SELECT OJ.NAME 
-                  FROM   SHEM_MAIN.ORG_PERSON  OP
-                         LEFT OUTER JOIN SHEM_MAIN.ORG_JOBPOSITION OJ
-                                      ON OP.PSTN_CODE = OJ.PSTN_CODE 
-                                     AND OJ.USAGE_STATE = 'A'
-                  WHERE  OP.SOCIAL_PER_ID = SJSER.TRGT_USER_ID 
-                )
-              , EMP_NM 
+      AND     E.EMP_NO = #{empNo} </if>
+      <if test ="userId != null and userId != '' ">
+      AND     C.SOCIAL_PER_ID = #{userId}	</if>
+      <if test ="srvyPrcsStatCd != null and srvyPrcsStatCd != '' ">
+      AND     A.SRVY_PRCS_STAT_CD = #{srvyPrcsStatCd}</if>
    )       
    </sql>
 
