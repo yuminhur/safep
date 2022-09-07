@@ -147,6 +147,7 @@ export default {
         {
             let $this = this;
             $this.params.srvyEnfcYy = DateUtil.getCurrDate(YEAR_FORMAT);
+            $this.params.orgId      = $this.getSessionOrgId();
         },
         initCdList: function()
         {
@@ -160,6 +161,7 @@ export default {
                 $this.codeList.srvyNmList = dataList;
                 if ( !!$this.codeList.srvyNmList && $this.codeList.srvyNmList.length > 0 ) {
                     $this.params.srvyNo = $this.codeList.srvyNmList[0].srvyNo;
+                    $this.searchJobStrsRprtList(true);
                 }
             });
 
@@ -298,6 +300,8 @@ export default {
             } else if ( node.div === 'EMP' ) {
                 $this.params.userId = node.key;
             }
+
+            $this.searchJobStrsRprtList(true);
         }
     },
     mounted: function() {
