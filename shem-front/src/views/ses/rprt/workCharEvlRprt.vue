@@ -1,78 +1,90 @@
 <template>
-    <div class="tree_wrap left">
-        <div class="tree_h" style="width:350px; height:600px;" >
-            <OrgPersonTree
-                selection-mode="single"
-                @nodeSelect="onNodeSelect"
-                @nodeUnselect="onNodeUnselect"></OrgPersonTree>
+    <div class="wrap">
+        <div class="wrap_cont">
+            <div class="group_tree_wrap left">
+                <div class="group_tree">
+                    <OrgPersonTree
+                        selection-mode="single"
+                        @onNodeSelect="onNodeSelect"
+                        @nodeUnselect="onNodeUnselect">
+                    </OrgPersonTree>
+                </div>
+            </div>
+            <div class="w1600 border_box left">
+                <div class="tit_d">근로자 안전특성 평가 리포트</div>
+                <!-- 리스트 영역 --> 
+                <div class="wrap_chart">
+                    <DataTable 
+                    ref="dt"
+                    dataKey="id"
+                    :paginator="true"
+                    v-model:rows="params.rowCount"
+                    :rowsPerPageOptions="paging.rowsPerPageOptions"
+                    responsiveLayout="scroll"
+                    v-model:first="params.first"
+                    
+                    :value="rprtData.rprtList"
+                    :lazy="true" 
+                    :totalRecords="params.totalCount"
+                    :loading="params.loading"
+                    @page="onPage($event)"
+                    :rowHover="true" 
+                    :resizableColumns="true" 
+                    >   
+                        <template #header>
+                            <div style="overflow: hidden;">
+                                <div class="excel_btn">
+                                    <span>정렬개수 : </span>
+                                    <Button label="Excel download" icon="pi pi-file-excel" v-on:click="downExcel"></Button>
+                                </div>
+                                <div class="search_area">
+                                    <Dropdown v-model="params.srvyEnfcYy"     :options="codeList.srvyEnfcYyList"     optionLabel="cdNm"   optionValue="cdVal"  placeholder="시행년도" />
+                                    <Dropdown v-model="params.srvyNo"         :options="codeList.srvyNmList"         optionLabel="srvyNm" optionValue="srvyNo" placeholder="평가명" />
+                                    <Dropdown v-model="params.srvyPrcsStatCd" :options="codeList.srvyPrcsStatCdList" optionLabel="cdNm"   optionValue="cdVal"  placeholder="전체/실시/미실시" />
+                                    <Button label="검색" class="p-button-sm" v-on:click="searchWorkCharRprtList(true)"></Button>
+                                </div>
+                            </div>
+                        </template>
+                        <!-- 헤더 -->
+                        <ColumnGroup type="header">
+                            <Row>
+                            <Column header="인사정보" :colspan="5" :rowspan="2" style="width:35%"/>
+                            <Column header="설문회차" :rowspan="2" style="width:4%"/>
+                            <Column header="불안전행동" :colspan="5" />
+                            <Column header="안전행동" :colspan="5" />
+                            <Column header="기타" :colspan="4" />
+                        </Row>
+                        <Row>
+                            <Column header="준수" style="width:3.5%"/>
+                            <Column header="습관" style="width:3.5%"/>
+                            <Column header="주의력" style="width:3.5%"/>
+                            <Column header="안전지식" style="width:4.5%"/>
+                            <Column header="평균/등급" style="width:5.5%"/>
+                            <Column header="준수" style="width:3.5%"/>
+                            <Column header="습관" style="width:3.5%"/>
+                            <Column header="주의력" style="width:3.5%"/>
+                            <Column header="안전지식" style="width:4.5%"/>
+                            <Column header="평균/등급" style="width:5.5%"/>
+                            <Column header="이탈행동" style="width:4.5%"/>
+                            <Column header="안전소양/등급" style="width:6%"/>
+                            <Column header="사고경험정도" style="width:5.5%"/>
+                            <Column header="분석표" style="width:4%"/>
+                        </Row>
+                        </ColumnGroup> 
+                        <!-- 리스트 -->
+                        <Column v-for="col of colModels" :key="col.field" :field="col.field"  :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
+                        <Column field="result" header="분석표 보기">
+                            <template #body="{data}">
+                                <a class="report_view" v-on:click="openAnal(data)" >보기</a>
+                            </template>
+                        </Column>
+                    </DataTable>
+                </div>  
+            </div>
+            <div>
+                <WorkCharEvlAnal ref="workAnal"></WorkCharEvlAnal>
+            </div>
         </div>
-    </div>
-    <div class="w1200 cont center">
-        <div class="tit_a">근로자 안전특성 평가 결과 리포트</div>
-        <br>    
-        <!-- 리스트 영역 --> 
-        <div class="border_box">
-            <DataTable 
-            ref="dt"
-            dataKey="id"
-            :paginator="true"
-            v-model:rows="params.rowCount"
-            :rowsPerPageOptions="[5,10,15]" 
-            responsiveLayout="scroll"
-            v-model:first="params.first"
-            
-            :value="rprtData.rprtList"
-            :lazy="true" 
-            :totalRecords="params.totalCount"
-            :loading="params.loading"
-            @page="onPage($event)"
-            :rowHover="true" 
-            :resizableColumns="true" 
-            >   
-                <template #header>
-                    <div class="table_header_wrap_l">
-                        <div style="text-align:">
-                            <div>
-                                <Dropdown v-model="params.srvyEnfcYy" :options="codeList.srvyEnfcYyList" optionLabel="cdNm" optionValue="cdVal" placeholder="시행년도" v-on:change="searchWorkCharRprtList(true)"/>
-                            </div>
-                            <div>
-                                <Dropdown v-model="params.srvyEnfcYy" :options="codeList.srvyEnfcYyList" optionLabel="cdNm" optionValue="cdVal" placeholder="설문명" v-on:change="searchWorkCharRprtList(true)"/>
-                            </div>
-                            <div>
-                                <Button label="검색" class="authority_btn p-button-sm" v-on:click="searchWorkCharRprtList(true)"></Button>
-                            </div>
-                        </div>
-                    </div>
-                    <div style="text-align: right" class="excel_btn">
-                        <Button label="Excel download" v-on:click="downExcel"></Button>
-                    </div>
-                </template>
-                <!-- 헤더 -->
-                <ColumnGroup type="header">
-                    <Row>
-                        <Column header = "설문 정보"   :colspan = "3" />
-                        <Column header = "인사 정보"   :colspan = "8" />
-                        <Column header = "불안전 행동" :colspan = "5" />
-                        <Column header = "안전 행동"   :colspan = "5" />
-                        <Column header = "기타"        :colspan = "5" />
-                    </Row>
-                    <Row>
-                        <Column v-for="col of colModels" :key="col.field" :header="col.header" :hidden="col.hidden"  :field="col.field" ></Column>
-                        <Column header = "분석표"/>
-                    </Row>
-                </ColumnGroup> 
-                <!-- 리스트 -->
-                <Column v-for="col of colModels" :key="col.field" :field="col.field"  :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
-                <Column field="result" header="분석표 보기">
-                    <template #body="{data}">
-                        <Button type="button" label="보기" class="p-button-primary" v-on:click="openAnal(data)" ></Button>
-                    </template>
-                </Column>
-            </DataTable>
-        </div>  
-    </div>
-    <div>
-        <WorkCharEvlAnal ref="workAnal"></WorkCharEvlAnal>
     </div>
 </template>
 
@@ -122,7 +134,9 @@ export default {
               , empNo           : '' //사원_번호
             },
             codeList: {
-                srvyEnfcYyList : [] //설문_시행_년_리스트
+                srvyEnfcYyList     : [] //설문_시행_년_리스트
+              , srvyNmList         : [] //설문_명_리스트
+              , srvyPrcsStatCdList : [] //설문_진행_상태_코드_리스트
             },
             rprtData: {
                 rprtList : []
@@ -151,24 +165,23 @@ export default {
         initCdList: function()
         {
             let $this = this;
-            $this.getCurYrList(5,$this.codeList.srvyEnfcYyList);    
+            //설문_시행_년_리스트 
+            $this.getCurYrList(5,$this.codeList.srvyEnfcYyList);               
+
+            //설문진행상태(전체/완료/미완료)
+            $this.getCmonCdList('SRVY_PRCS_STAT_CD',  $this.codeList.srvyPrcsStatCdList,null, 'Y'); 
         },
         initGrid: function(){
             let $this = this;
             $this.colModels  = 
             ([
-                {field: "srvyEnfcYy"         , header: "시행 연도"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "srvyNm"             , header: "설문 명"        , hidden : false ,  sortable: true , bodyStyle: {}                           },
-                {field: "srvyRd"             , header: "설문 회차"      , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "upprOrgId3"         , header: "실(공장)"       , hidden : false ,  sortable: true , bodyStyle: {}                           },
-                {field: "upprOrgId2"         , header: "담당"           , hidden : false ,  sortable: true , bodyStyle: {}                           },
+                {field: "upprOrgId2"         , header: "담당"           , hidden : true ,  sortable: true , bodyStyle: {}                           },
                 {field: "upprOrgId1"         , header: "팀"             , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "orgId"              , header: "소속(파트)"     , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "empNm"              , header: "성명"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "empNo"              , header: "사번"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "jobDivCdNm"         , header: "직무 구분"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-             // {field: "jobDivCd"           , header: "직무 구분"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "cnsvPer"            , header: "근속 연수"	    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "titleNm"            , header: "직급"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "srvyRd"             , header: "설문 회차"      , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "obsrVal"            , header: "준수"	        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "habiVal"            , header: "습관"	        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "attnVal"            , header: "주의력"         , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
@@ -184,7 +197,6 @@ export default {
                 {field: "acdtExprDgrVal"     , header: "사고 경험 정도" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "srvyNo"             , header: "설문 번호"      , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "trgtUserId"         , header: "대상 자 ID"     , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                // {field: "srvyRd"             , header: "설문 회차"      , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "iscrBhvrAvgVal"     , header: "평균 값"        , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "levelNm"            , header: "직급 명"	    , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "titleNm"            , header: "직책 명"	    , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },

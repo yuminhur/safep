@@ -58,7 +58,7 @@ const baseMixins = {
         *  cdGrp       : 코드 그룹
         *  arrayObject : 코드 리스트 넣을 리스트
         */ 
-        getCmonCdList: function(cdGrp, arrayObject, callback)
+        getCmonCdList: function(cdGrp, arrayObject, callback, allAddYn )
         {
             let params = {
                 'cdGrp' : cdGrp
@@ -83,6 +83,9 @@ const baseMixins = {
                     }
                     if (typeof callback === "function") {
                         callback(dataList);
+                    }
+                    if (allAddYn === 'Y'){
+                        arrayObject.unshift({cdVal:'', cdNm:'전체'});
                     }
                 }else{
                     return arrayObject;
