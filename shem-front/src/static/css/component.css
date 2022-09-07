@@ -60,7 +60,17 @@
 .p-datatable .p-datatable-tbody .table_name {min-width:125px;max-width:125px !important;white-space:nowrap;text-overflow:ellipsis;}
 .p-datatable .p-datatable-footer {padding:0;background-color:#fff;border:none;margin-top:12px;}
 
-.p-paginator .p-dropdown {width:80px;/*position:absolute;right:0;margin:0;*/}
+.p-paginator {padding:0px;}
+.p-paginator .p-dropdown {width:80px;height:30px;}
+.p-paginator .p-dropdown .p-inputtext {padding:0.4rem 0.5rem;}
+.p-dropdown-panel .p-dropdown-items {padding:0.3rem 0 !important;}
+
+
+.p-paginator .p-paginator-pages .p-paginator-page {font-size:13px;min-width:1.6rem;width:1.6rem;height:1.6rem;margin:0.26rem;}
+.p-paginator .p-paginator-first, .p-paginator .p-paginator-prev, .p-paginator .p-paginator-next, .p-paginator .p-paginator-last
+{height:2rem;min-width:2rem;margin:0.26rem;}
+.p-paginator .p-paginator-first, .p-paginator .p-paginator-prev, .p-paginator .p-paginator-next, .p-paginator .p-paginator-first
+{height:2rem;min-width:2rem;margin:0.26rem;}
 
 /*Button*/
 .p-button:enabled:hover {background:#002452;border:none;}
