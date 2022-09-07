@@ -5,45 +5,65 @@
 
 	<!--조회_(설문 정보)-->
 	<select id ="searchSrvyInfo" resultType="mybatisMap">
-		SELECT SSB.SRVY_NO	                                AS SRVY_NO	        --설문_번호	        
-			 , SSB.SRVY_DIV_CD	                            AS SRVY_DIV_CD	    --설문_구분_코드  
-			 , ( SELECT CD_NM  FROM SHEM_MAIN.TB_SHEM_CD_DETL  WHERE 1=1
-			     AND   CD_GRP = 'CONTACT_CD'
-			     AND   CD_VAL = '10' )AS CNTC_TEAM
-			 , ( SELECT CD_NM  FROM SHEM_MAIN.TB_SHEM_CD_DETL  WHERE 1=1
-			     AND   CD_GRP = 'CONTACT_CD'
-			     AND   CD_VAL = '20' )AS CNTC_TEL_NO
-			 , SSB.SRVY_PER_FR                              AS SRVY_PER_FR      --설문_기간_FR	    
-			 , SSB.SRVY_PER_TO                              AS SRVY_PER_TO      --설문_기간_TO	    
-			 , SSB.BTN_ACTV_PER_FR                          AS BTN_ACTV_PER_FR  --버튼_활성화_기간_FR   
-			 , SSB.BTN_ACTV_PER_TO                          AS BTN_ACTV_PER_TO  --버튼_활성화_기간_TO   
-			 , SSB.RETRY_PER_FR                             AS RETRY_PER_FR     --재평가_기간_FR	    
-			 , SSB.RETRY_PER_TO                             AS RETRY_PER_TO     --재평가_기간_TO	    
-			 , SSB.RSLT_SRCH_PER_FR                         AS RSLT_SRCH_PER_FR --결과_조회_기간_FR    
-			 , SSB.RSLT_SRCH_PER_TO                         AS RSLT_SRCH_PER_TO --결과_조회_기간_TO    
-			 , SSB.QUST_SEQ_YN	                            AS QUST_SEQ_YN	    --질문_순차_여부	  
-			 , SSB.BACK_YN                                  AS BACK_YN          --뒤로가기_여부
-			 , SSB.PAUS_YN                                  AS PAUS_YN          --일시정지_여부   
-   	         , SSB.LMIT_TM                                  AS LMIT_TM		    --제한_시간
-			 , SSB.REF_NO	                                AS REF_NO	        --참고치_번호	        
-			 , SSB.QUST_TYPE_GRP_NO	                        AS QUST_TYPE_GRP_NO --질문_유형_그룹_번호 
-			 , SSB.DEL_YN          	                        AS DEL_YN           --삭제_여부      
-			 , (SELECT COUNT(TSQB.QUST_NO)	
-				 FROM   TB_SES_QUST_BASE TSQB
-				 WHERE  1=1
-				 AND    TSQB.SRVY_NO = #{srvyNo})           AS QUST_TOT_CNT     --총_문항_수
-			 , (SELECT COUNT(TSQB.QUST_NO)	
-		         FROM   TB_SES_QUST_BASE TSQB
-				 WHERE  1=1
-			 	 AND    TSQB.SRVY_NO = SSB.SRVY_NO
-			 	 AND    (   TSQB.QUST_TYPE_CD_LRG='AAA09' 
-			 	         OR TSQB.QUST_TYPE_CD_MID='AAA09'
-			 	         OR TSQB.QUST_TYPE_CD_SML='AAA09')) AS QUST_ACDT_CNT    --사고_경험_문항_수
-		FROM   TB_SES_SRVY_BASE SSB   
-		WHERE  1=1
-		AND    SSB.DEL_YN      = 'N'
-		AND    SSB.SRVY_NO     = #{srvyNo}
-		AND    SSB.SRVY_DIV_CD = #{srvyDivCd}
+		WITH SRVY_PER_TMP
+		AS 
+		(    SELECT MAX(SB.SRVY_PER_FR) AS SRVY_PER_FR
+			 FROM   SHEM_HEALTH.TB_SES_SRVY_BASE SB
+			 WHERE  1=1
+			 AND    SYSDATE BETWEEN SB.SRVY_PER_FR AND SB.SRVY_PER_TO
+			 AND    SB.SRVY_DIV_CD = #{srvyDivCd}
+		),
+		CD_DETL_TMP
+		AS
+		(	 SELECT CD.CD_VAL
+			      , CD.CD_NM
+			      , CD.SORT_ORDR 
+			 FROM   SHEM_MAIN.TB_SHEM_CD_DETL CD
+			 WHERE  1=1
+			 AND    CD.USE_YN    = 'Y'
+			 AND    CD.CD_GRP    = 'CONTACT_CD'
+			 AND    CD.CD_VAL    = '10' OR CD.CD_VAL    = '20' 
+		)                                                             
+		SELECT  SB.SRVY_NO                                             AS SRVY_NO    
+		      , SB.SRVY_DIV_CD                                         AS SRVY_DIV_CD
+			  , ( SELECT CD_NM                                        
+			      FROM   SHEM_MAIN.TB_SHEM_CD_DETL                    
+			      WHERE  1=1                                          
+		          AND    CD_GRP = 'CONTACT_CD'                        
+		          AND    CD_VAL = '10')                                AS CNTC_TEAM
+			  , ( SELECT CD_NM                                        
+			      FROM   SHEM_MAIN.TB_SHEM_CD_DETL                    
+			      WHERE   1=1                                         
+			      AND    CD_GRP = 'CONTACT_CD'                        
+			      AND    CD_VAL = '20')                                AS CNTC_TEL_NO
+		     , SB.SRVY_NM                                              AS SRVY_NM          
+		     , SB.SRVY_ENFC_YY                                         AS SRVY_ENFC_YY     
+		     , SB.SRVY_PER_FR                                          AS SRVY_PER_FR      
+		     , SB.SRVY_PER_TO                                          AS SRVY_PER_TO      
+		     , SB.BTN_ACTV_PER_FR                                      AS BTN_ACTV_PER_FR  
+		     , SB.BTN_ACTV_PER_TO                                      AS BTN_ACTV_PER_TO  
+		     , SB.RETRY_PER_FR                                         AS RETRY_PER_FR     
+		     , SB.RETRY_PER_TO                                         AS RETRY_PER_TO     
+		     , SB.RSLT_SRCH_PER_FR                                     AS RSLT_SRCH_PER_FR 
+		     , SB.RSLT_SRCH_PER_TO                                     AS RSLT_SRCH_PER_TO 
+		     , SB.QUST_TYPE_GRP_NO                                     AS QUST_TYPE_GRP_NO                                 
+			  , (SELECT COUNT(TSQB.QUST_NO)	
+				  FROM   TB_SES_QUST_BASE TSQB
+				  WHERE  1=1
+				  AND    TSQB.SRVY_NO = SB.SRVY_NO
+				  AND    TSQB.QUST_TYPE_GRP_NO = SB.QUST_TYPE_GRP_NO ) AS QUST_TOT_CNT     --총_문항_수
+			  , (SELECT COUNT(TSQB.QUST_NO)	                           
+			     FROM   TB_SES_QUST_BASE TSQB                          
+				  WHERE  1=1                                           
+			 	  AND    TSQB.SRVY_NO = SB.SRVY_NO                     
+			 	  AND    TSQB.QUST_TYPE_GRP_NO = SB.QUST_TYPE_GRP_NO   
+			 	  AND    (   TSQB.QUST_TYPE_CD_LRG='AAA09'             
+			 	          OR TSQB.QUST_TYPE_CD_MID='AAA09'             
+		 	             OR TSQB.QUST_TYPE_CD_SML='AAA09'))            AS QUST_ACDT_CNT    --사고_경험_문항_수
+		FROM   SHEM_HEALTH.TB_SES_SRVY_BASE SB
+		       INNER JOIN SRVY_PER_TMP SPT
+		               ON SB.SRVY_PER_FR = SPT.SRVY_PER_FR
+		WHERE  1=1 
 	</select>
 	
 </mapper>

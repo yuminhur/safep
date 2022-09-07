@@ -111,7 +111,8 @@
 		FROM     SHEM_HEALTH.TB_SES_SRVY_BASE SB																   --TB_SES_설문_기본
 		WHERE    1=1
 		AND      SB.SRVY_ENFC_YY BETWEEN TO_CHAR(add_months(sysdate,-48),'yyyy') AND TO_CHAR(sysdate,'yyyy-mm-dd') --설문_시행_연도  
-		AND      SB.SRVY_DIV_CD  = #{srvyDivCd}                                                                    --설문_구분코드            
+		AND      SB.SRVY_DIV_CD  = #{srvyDivCd}                                                                    --설문_구분코드
+		AND      SB.DEL_YN       = 'N'            
 	<if test='divCd      != null and divCd      != "" and divCd == "rsltSrchAuth"'>
 		AND      TO_CHAR(sysdate,'yyyymmdd') BETWEEN SB.RSLT_SRCH_PER_FR AND SB.RSLT_SRCH_PER_TO  </if>            --결과_조회_기간_중 
 	<if test='divCd      != null and divCd      != "" and divCd == "srvyTrgt"    '>                                              
