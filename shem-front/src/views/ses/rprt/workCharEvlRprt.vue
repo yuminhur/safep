@@ -5,14 +5,12 @@
                 <div class="group_tree">
                     <OrgPersonTree
                         selection-mode="single"
-                        @onNodeSelect="onNodeSelect"
-                        @nodeUnselect="onNodeUnselect">
+                        @onNodeSelect="onNodeSelect">
                     </OrgPersonTree>
                 </div>
             </div>
             <div class="w1600 border_box left">
                 <div class="tit_d">근로자 안전특성 평가 리포트</div>
-                <!-- 리스트 영역 --> 
                 <div class="wrap_chart">
                     <DataTable 
                     ref="dt"
@@ -38,7 +36,7 @@
                                     <Button label="Excel download" icon="pi pi-file-excel" v-on:click="downExcel"></Button>
                                 </div>
                                 <div class="search_area">
-                                    <Dropdown v-model="params.srvyEnfcYy"     :options="codeList.srvyEnfcYyList"     optionLabel="cdNm"   optionValue="cdVal"  placeholder="시행년도" />
+                                    <Dropdown v-model="params.srvyEnfcYy"     :options="codeList.srvyEnfcYyList"     optionLabel="cdNm"   optionValue="cdVal"  v-on:change="selectSrvyEnfcYy" placeholder="시행년도" />
                                     <Dropdown v-model="params.srvyNo"         :options="codeList.srvyNmList"         optionLabel="srvyNm" optionValue="srvyNo" placeholder="평가명" />
                                     <Dropdown v-model="params.srvyPrcsStatCd" :options="codeList.srvyPrcsStatCdList" optionLabel="cdNm"   optionValue="cdVal"  placeholder="전체/실시/미실시" />
                                     <Button label="검색" class="p-button-sm" v-on:click="searchWorkCharRprtList(true)"></Button>
@@ -81,15 +79,14 @@
                     </DataTable>
                 </div>  
             </div>
-            <div>
-                <WorkCharEvlAnal ref="workAnal"></WorkCharEvlAnal>
-            </div>
         </div>
     </div>
+    <div>
+        <WorkCharEvlAnal ref="workAnal"></WorkCharEvlAnal>
+    </div>
 </template>
-
 <script> 
-import InputText   from 'primevue/inputtext'
+
 import Dropdown    from 'primevue/dropdown'
 import DataTable   from 'primevue/datatable'
 import Column      from 'primevue/column'
@@ -106,7 +103,6 @@ import { WebUtil } from '@/utils/webUtil.js'
 export default {
     mixins : [baseMixins],
     components: {
-    InputText,
     Dropdown,
     DataTable,
     Column,
@@ -124,6 +120,9 @@ export default {
               , currentIndex    : 0
               , totalCount      : 0
               , first           : 0
+              , srvyDivCd       : 'WORK_CHAR' //설문_구분_코드
+              , srvyNo          : '' //설문_번호
+              , srvyPrcsStatCd  : '' //설문_진행_상태_코드
               , userId          : '' //사용자 ID
               , srvyEnfcYy      : '' //시행_연도  
               , srvyEnfcYyPerFr : '' //시행_연도_기간_FR
@@ -148,7 +147,7 @@ export default {
         init: function()
         {
             let $this = this;
-
+            $this.initCdList();
             $this.initGrid();
             $this.initData();
             $this.searchWorkCharRprtList(true);
@@ -160,16 +159,48 @@ export default {
             if(WebUtil.isNotNull(userInfo)){
                 $this.params.orgId = userInfo.orgNm;
             }
-            $this.initCdList();
+            $this.params.srvyEnfcYy = $this.codeList.srvyEnfcYyList[1].cdVal;
+            
+            console.log(SessionUtil.getSrvyTrgtList());
         },
         initCdList: function()
         {
             let $this = this;
             //설문_시행_년_리스트 
-            $this.getCurYrList(5,$this.codeList.srvyEnfcYyList);               
+            $this.getCurYrList(5,$this.codeList.srvyEnfcYyList);       
 
             //설문진행상태(전체/완료/미완료)
             $this.getCmonCdList('SRVY_PRCS_STAT_CD',  $this.codeList.srvyPrcsStatCdList,null, 'Y'); 
+            
+            $this.searchSrvyNm();
+        },
+        //시행_연도-선택
+        selectSrvyEnfcYy: function()
+        {
+            let $this = this;
+            $this.params.srvyDivCd = '' ;
+            $this.params.srvyNo    = '' ;
+        }, 
+        //설문_명 조회
+        searchSrvyNm: function()
+        {
+            let $this  = this;
+            const params = _.cloneDeep($this.params);
+
+            $this.codeList.srvyNmList = [];
+
+            $this.doPost("/ses/stnd/rsltSrchAuthMng/searchSrvyNm.ss", params).then(function(response)
+            {
+                if ( response.data.rtnCd === '00' )
+                {
+                    $this.codeList.srvyNmList = response.data.rtnData.srvyNmList;
+                    $this.params.srvyNo = $this.codeList.srvyNmList[0].srvyNo;   
+                }
+                else
+                {
+                    $this.alert(response.data.rtnMsg);    
+                }
+            });
         },
         initGrid: function(){
             let $this = this;
