@@ -62,26 +62,25 @@ export default {
             }
         },
         gotoLink(srvyDivCd) {
-            const srvyInfo = _.find(SessionUtil.getSrvyTrgtList(), function(srvy) { return srvy.srvyDivCd ===  srvyDivCd });
-            if ( srvyInfo ) {
-                if ( srvyInfo.srvyPrcsStatCd === 'CPL' ) {
-                    if ( srvyDivCd === 'WORK_CHAR' ) {
-                        router.push({name: 'srvy/workCharEvlRsltSrch'});
-                    } else {
-                        router.push({name: 'srvy/jobStrsEvlRsltSrch'});
+            
+            const srvyInfo = ComUtil.getSrvyInfo(srvyDivCd);
+            if ( !!srvyInfo ) {
+                router.push({
+                    name: 'srvy/srvyGuide',
+                    params: {
+                        srvyDivCds: srvyDivCd
                     }
+                });
+            } else {
+                if ( srvyDivCd === 'WORK_CHAR' ) {
+                    router.push({name: 'srvy/workCharEvlRsltSrch'});
                 } else {
-                    router.push({
-                        name: 'srvy/srvyGuide',
-                        params: {
-                            srvyDivCds: srvyDivCd
-                        }
-                    });
+                    router.push({name: 'srvy/jobStrsEvlRsltSrch'});
                 }
             }
         },
         getSrvyTerm: function(srvyDivCd) {
-            const srvyInfo = _.find(SessionUtil.getSrvyTrgtList(), function(srvy) { return srvy.srvyDivCd ===  srvyDivCd });
+            const srvyInfo = ComUtil.getSrvyInfo(srvyDivCd);
             if ( !!srvyInfo ) {
                 return '평가기간 : ' + this.formatDate(srvyInfo.srvyPerFr) + ' ~ ' + this.formatDate(srvyInfo.srvyPerTo);
             } else {
@@ -89,13 +88,11 @@ export default {
             }
         },
         getLinkText: function(srvyDivCd) {
-            const srvyInfo = _.find(SessionUtil.getSrvyTrgtList(), function(srvy) { return srvy.srvyDivCd ===  srvyDivCd });
-            if ( srvyInfo ) {
-                if ( srvyInfo.srvyPrcsStatCd === 'CPL' ) {
-                    return '결과보기';
-                } else {
-                    return '평가시작';
-                }
+            const srvyInfo = ComUtil.getSrvyInfo(srvyDivCd);
+            if ( !!srvyInfo ) {
+                return '평가시작';
+            } else if ( ComUtil.getSrvyInfo(srvyDivCd, 'CPL') ) {
+                return '결과보기';
             } else {
                 return '준비중';
             }
