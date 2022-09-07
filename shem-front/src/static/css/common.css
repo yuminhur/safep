@@ -152,7 +152,7 @@ footer .w1200 {border-top:1px solid #e3e3e3;padding:25px 0px;}
 .tree_btn:hover {background:#E7E7E7;color:#666;border-radius:0px 3px 3px 0px;transition:0.5s;}
 
 /*팝업 공통*/
-.popup_wrap {position:absolute;top:0;left:0;background:rgba(0, 0, 0, 0.85);width:100%;height:100%;position:fixed;}
+.popup_wrap {position:absolute;top:0;left:0;background:rgba(0, 0, 0, 0.85);width:100%;height:100%;position:fixed;z-index:1000;}
 .popup_wrap .popup_box {width:950px;background:#fff;border:1px solid #e3e3e3;border-radius:10px;position:absolute;padding:80px 0;top:50%;left:50%;transform:translate(-50%,-50%);overflow: hidden;}
 .popup_wrap .popup_box .trees_wrap {overflow: hidden;width:782.5px;}
 .popup_wrap .popup_box .trees_wrap > div {float:left;}
@@ -205,7 +205,7 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .stress_chart .table_align .table_a:last-child {float:right;width:76%;}
 .stress_chart .table_align .table_a:last-child tr td{padding:15px !important;text-align:center;}
 .excel_btn .p-button {background:#fff !important;color:#002452 !important;border:1px solid #002452 !important;}
-.excel_btn .p-button:enabled:hover {border:1px solid #fff !important;}
+.excel_btn .p-button:enabled:hover {background-color:rgb(0,36,82,0.1) !important;}
 
 /*primevue table
 .table_pf {overflow:hidden;margin:auto;display:inline-block;}
@@ -292,8 +292,9 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .wrap .wrap_cont {overflow:hidden;display:inline-block;}
 .wrap .wrap_cont .group_tree_wrap .p-tree {width:250px;height:94%;overflow:auto;margin-top:10px;border:none;padding:0;}
 .wrap .wrap_cont > div:last-child {margin-left:10px;height:calc(100vh - 233px);}
-.wrap .wrap_cont .group_tree_wrap .group_tree {height:calc(100vh - 233px);background-color: #fff;padding:15px 10px;border:1px solid #e3e3e3;border-radius: 5px;}
-.tree_search {width:100%;}
+.wrap .wrap_cont .group_tree_wrap .group_tree {height:calc(100vh - 233px);background-color: #fff;padding:15px 10px;border:1px solid #e3e3e3;border-radius: 5px;position:relative;}
+.tree_search_wrap {background-color:fff;position: sticky;top:0;z-index: 100;}
+.tree_search {width:100%;background-color: #fff;}
 .wrap .wrap_cont .p-paginator .p-dropdown {position:absolute;top:10.5px;right:172px;height:2rem;}
 .wrap .wrap_cont .excel_btn {float:right;}
 .wrap .wrap_cont .excel_btn > span {font-size:14px;position:absolute;top:18px;right:268px;color:#585858;font-weight:400;}
