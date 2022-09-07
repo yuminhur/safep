@@ -164,13 +164,11 @@ export default {
             _.forEach(findItemList, function(item) {
                 $this.setSelectKeys($this.orgList, item.orgId);
             });
-            console.log(this.selectedKeys);
             
         },
         setExpandKeys: function() {
             let $this = this;
             
-            $this.onNodeSelect();
             let findItemList = [];
             if ( !!$this.searchKey.trim() && $this.searchKey.trim().length >= 2 ) {
 

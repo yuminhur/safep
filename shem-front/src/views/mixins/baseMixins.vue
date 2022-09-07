@@ -1,6 +1,7 @@
 <script>
 
 // import * as types from '@/store/mutation-types'
+import { SessionUtil } from '@/utils/sessionUtil.js'
 import { WebUtil } from '@/utils/webUtil.js'
 import { DateUtil, YEAR_FORMAT } from '@/utils/dateUtil.js'
 // import { AjaxUtil } from '@/utils/ajaxUtil.js'
@@ -41,16 +42,17 @@ const baseMixins = {
         *  srvyDivCd   : 설문구분코드
         *  arrayObject : 코드 리스트 넣을 리스트
         */ 
-        getSrvyNmList: function(srvyDivCd, callback)
+        getSrvyNmList: function(srvyEnfcYy, srvyDivCd, callback)
         {
             let params = {
-                'srvyDivCd': srvyDivCd
+                'srvyEnfcYy': srvyEnfcYy,
+                'srvyDivCd' : srvyDivCd
             }
 
-            this.doPost("/cmon/code/searchSrvyNmList.ss", params).then(function(response) {
+            this.doPost("/ses/stnd/rsltSrchAuthMng/searchSrvyNm.ss", params).then(function(response) {
                 if ( response.data.rtnCd === '00' )
                 {   
-                    callback(response.data.rtnData.result);
+                    callback(response.data.rtnData.srvyNmList);
                 }
             });
         },
@@ -276,6 +278,9 @@ const baseMixins = {
         formatDateTime: function(val) {
             return DateUtil.getFormatDateTime(val);
         },
+        getSessionOrgId: function() {
+            return SessionUtil.getUserInfo().orgId;
+        }
     },
     computed: {
         // isOpen() {

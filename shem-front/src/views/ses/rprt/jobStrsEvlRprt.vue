@@ -139,10 +139,9 @@ export default {
         init: function()
         {
             let $this = this;
-            $this.initCdList();
             $this.initGrid();
             $this.initData();
-            $this.searchJobStrsRprtList(true);
+            $this.initCdList();
         },
         initData: function()
         {
@@ -157,7 +156,7 @@ export default {
             $this.getCurYrList(5,$this.codeList.srvyEnfcYyList);    
 
             // 설문명
-            $this.getSrvyNmList('JOB_STRS', function(dataList) {
+            $this.getSrvyNmList($this.params.srvyEnfcYy, 'JOB_STRS', function(dataList) {
                 $this.codeList.srvyNmList = dataList;
                 if ( !!$this.codeList.srvyNmList && $this.codeList.srvyNmList.length > 0 ) {
                     $this.params.srvyNo = $this.codeList.srvyNmList[0].srvyNo;
@@ -165,30 +164,17 @@ export default {
             });
 
             // 설문진행상태(전체/완료/미완료)
-            $this.getCmonCdList('SRVY_PRCS_STAT_CD', null, function(dataList) {
-                $this.codeList.srvyPrcsStatCdList = [{
-                    cdVal  : '',
-                    cdNm   : '전체',
-                    sortOrd: 0
-                }];
-                _.forEach(dataList, function(data) {
-                    $this.codeList.srvyPrcsStatCdList.push({
-                        cdVal   : data.cdVal, 
-                        cdNm    : data.cdNm,
-                        sortOrd : data.sortOrd
-                    });
-                });
-            });
+            $this.getCmonCdList('SRVY_PRCS_STAT_CD', $this.codeList.srvyPrcsStatCdList, null, 'Y');
         },
         initGrid: function(){
             let $this = this;
             $this.empColModels = 
             ([
-                {field: "upprOrgId3"    , header: "1"    , hidden : false ,  sortable: true , bodyStyle: {}                           },
-                {field: "upprOrgId2"    , header: "2"    , hidden : false ,  sortable: true , bodyStyle: {}                           },
-                {field: "upprOrgId1"    , header: "3"    , hidden : false ,  sortable: true , bodyStyle: {}                           },
-                {field: "empNm"         , header: "이름" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}, headerStyle: {'width':'5.5%'}          },
-                {field: "titleNm"       , header: "직급" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}, headerStyle: {'width':'4.6%'}          },
+                {field: "upprOrgId3"    , header: "최상위", hidden : false ,  sortable: true , bodyStyle: {}                           },
+                {field: "upprOrgId2"    , header: "상위"  , hidden : false ,  sortable: true , bodyStyle: {}                           },
+                {field: "upprOrgId1"    , header: "소속"  , hidden : false ,  sortable: true , bodyStyle: {}                           },
+                {field: "empNm"         , header: "이름"  , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}, headerStyle: {'width':'5.5%'}          },
+                {field: "titleNm"       , header: "직급"  , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}, headerStyle: {'width':'4.6%'}          },
             ]);
 
             $this.valColModels = 
@@ -207,6 +193,12 @@ export default {
         searchJobStrsRprtList: function(isSearch)
         {
             let $this = this;
+
+            if ( $this.WebUtil.isNull($this.params.orgId) && $this.WebUtil.isNull($this.params.userId) ) {
+                this.alert('조직도에서 조회할 부서를 선택하세요');
+                return false;
+            }
+
             $this.rprtData.rprtList = [];
 
             if (isSearch)
@@ -255,9 +247,17 @@ export default {
             });
             
             while(blngOrg.length < 3) {
-                // if ( blngOrg.some(orgNm => orgNm === '비서팀') ) {
                 if ( empType === 'M' ) {
+                    if ( blngOrg.length === 1 ) {
+                        if ( blngOrg.some(orgNm => orgNm === '비서팀') ) {
+                            blngOrg.unshift('');
+                        } else {
+                            blngOrg.push('');
+                        }
+                    }
+                    
                     blngOrg.unshift('');
+                    
                 } else {
                     blngOrg.push('');
                 }
