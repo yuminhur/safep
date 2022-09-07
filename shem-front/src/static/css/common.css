@@ -20,7 +20,7 @@ ul {padding:0px;margin:0;}
 .sub_tit_a {font-size:16px;color:#737373;margin-top:10px;font-weight:500;}
 .sub_tit_b {font-size:16px;color:#737373;margin-top:10px;font-weight:500;}
 .sub_tit_c {font-size:14px;color:#737373;font-weight:500;line-height:24px;}
-.border_box {border:1px solid #e3e3e3;border-radius:5px;padding:35px;background:#fff;}
+.border_box {border:1px solid #e3e3e3;border-radius:5px;padding:25px;background:#fff;}
 .border_box_n {border:1px solid #e3e3e3;border-radius:5px;padding:30px 40px;background:#fff;margin-bottom:12px;}
 .btn_next_lg {padding:12px 42px;background:#002452;border-radius:50px;color:#fff;font-weight:500;margin:25px 5px 0px 5px;display:inline-block;}
 .btn_next_m {width:100px;height:38px;line-height:38px;background:#002452;border-radius:50px;color:#fff;font-weight:500;margin:auto;margin-top:25px;display:block;}
@@ -231,8 +231,8 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 
 /*질문유형관리, 보기유형관리*/
 .box_wrap {overflow: hidden;}
-.box_wrap .left {width:790px;height:750px;}
-.box_wrap .right {width:990px;height:750px;}
+.box_wrap .left {width:35%;height:750px;}
+.box_wrap .right {width:64%;height:750px;}
 .table_icons {border:1px solid #e3e3e3;display:inline-block;border-radius:5px;padding:7px 8px;margin-left:5px;background-color: #fff;}
 .table_icons:hover {background-color: #F5F5F5;color:#fff;transition:0.3s;}
 .table_icons i {font-size:14px;color:#6C757D;}
