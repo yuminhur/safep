@@ -6,8 +6,6 @@ import java.util.Map;
 
 import javax.annotation.Resource;
 
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -17,15 +15,12 @@ import org.springframework.web.bind.annotation.RestController;
 import com.dksys.shem.api.domain.RtnMsg;
 import com.dksys.shem.exception.BizException;
 import com.dksys.shem.web.stnd.service.SrvyTrgtMngService;
-import com.tmax.tibero.Debug;
 
 @RestController
 @RequestMapping("/ses")
 public class SrvyTrgtMngController {
 	@Resource(name="sqlSessionTemplate")
     private SqlSessionTemplate dao;
-	
-	private final Logger log = LogManager.getLogger(this.getClass());
 	
 	@Autowired
 	private SrvyTrgtMngService srvyTrgtMngService;
