@@ -144,7 +144,7 @@
                     >
                         <ColumnGroup type="header">
                             <Row>
-                                <Column style="width:7%">
+                                <Column style="width:7%;">
                                     <template #header>
                                         <Checkbox :binary="true" trueValue="Y" falseValue="N" v-model="chkAllBase" @change="chkAllHdBase()"/>
                                     </template>
