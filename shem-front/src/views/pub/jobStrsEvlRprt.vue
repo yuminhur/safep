@@ -32,18 +32,12 @@
                     </template>
                     <ColumnGroup type="header">
                         <Row>
-                            <Column header="인사정보" :colspan="6" />
+                            <Column header="인사정보" :colspan="5" :rowspan="2" style="width:43.6%" />
                             <Column header="설문회차" :rowspan="2" style="width:5%"/>
                             <Column header="점수" :colspan="8" />
                             <Column header="분석표" :rowspan="2" style="width:5%"/>
                         </Row>
                         <Row>
-                            <Column header="1" style="width:7.5%"/>
-                            <Column header="2" style="width:8.5%"/>
-                            <Column header="3" style="width:9%"/>
-                            <Column header="4" style="width:8.5%"/>
-                            <Column header="이름" style="width:5.5%"/>
-                            <Column header="직급" style="width:4.6%"/>
                             <Column header="물리환경" style="width:5.8%"/>
                             <Column header="직무요구" style="width:5.8%"/>
                             <Column header="직무자율" style="width:5.8%"/>
@@ -54,7 +48,6 @@
                             <Column header="직장문화" style="width:5.8%"/>
                         </Row>
                     </ColumnGroup>
-                    <Column field="grd1"></Column>
                     <Column field="grd2"></Column>
                     <Column field="grd3"></Column>
                     <Column field="grd31"></Column>
