@@ -46,13 +46,12 @@
                         </template>
                         <ColumnGroup type="header">
                             <Row>
-                                <Column header="인사정보" :colspan="6" />
+                                <Column header="인사정보" :colspan="5" :rowspan="2"/>
                                 <Column header="설문회차" :rowspan="2" style="width:5%"/>
                                 <Column header="점수"     :colspan="8" />
                                 <Column header="분석표"   :rowspan="2" style="width:5%"/>
                             </Row>
                             <Row>
-                                <Column v-for="col of empColModels" :key="col.field" :header="col.header" :hidden="col.hidden"  :field="col.field" ></Column>
                                 <Column v-for="col of valColModels" :key="col.field" :header="col.header" :hidden="col.hidden"  :field="col.field" ></Column>
                             </Row>
                         </ColumnGroup>
@@ -62,7 +61,7 @@
                         <Column v-for="col of valColModels" :key="col.field" :field="col.field"  :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
                         <Column field="result" header="분석표 보기">
                             <template #body="{data}">
-                                <Button type="button" label="보기" class="p-button-primary" v-on:click="openAnal(data)"></Button>
+                                <a class="report_view" v-on:click="openAnal(data)">보기</a>
                             </template>
                         </Column>
                     </DataTable>
@@ -188,7 +187,6 @@ export default {
                 {field: "upprOrgId3"    , header: "1"    , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "upprOrgId2"    , header: "2"    , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "upprOrgId1"    , header: "3"    , hidden : false ,  sortable: true , bodyStyle: {}                           },
-                {field: "orgId"         , header: "4"    , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "empNm"         , header: "이름" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}, headerStyle: {'width':'5.5%'}          },
                 {field: "titleNm"       , header: "직급" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}, headerStyle: {'width':'4.6%'}          },
             ]);
@@ -221,8 +219,15 @@ export default {
             $this.doPost("/ses/rprt/jobStrsEvlRprt/searchJobStrsRprtList.ss", params).then(function(response)
             { 
                 if ( response.data.rtnCd === '00' )
-                {   
+                {
                     $this.rprtData.rprtList = response.data.rtnData.jobStrsRprtList;
+                    _.forEach($this.rprtData.rprtList, function(rprt) {
+                        let blngOrg = $this.setBlngOrgInfo(rprt);
+                        rprt.upprOrgId3 = blngOrg[0];
+                        rprt.upprOrgId2 = blngOrg[1];
+                        rprt.upprOrgId1 = blngOrg[2];
+                    });
+
                     $this.params.totalCount = response.data.totalCount;
                 }
                 else 
@@ -231,6 +236,34 @@ export default {
                     $this.alert(response.data.rtnMsg);
                 }
             });
+        },
+        setBlngOrgInfo: function(data) {
+
+            const arrRemoveOrgNm = ['사장', '생산담당(생)', '생산당담(생)'];
+            let empType = 'C';
+
+            if ( data.unitFullId.indexOf('DKSM') > -1 ) {
+                empType = 'M';
+            } 
+
+            let blngOrg = data.unitFullName.split('\\').slice(3);
+            _.forEach(arrRemoveOrgNm, function(removeOrgNm) {
+                let fidx = _.findIndex(blngOrg, function(orgNm) { return orgNm === removeOrgNm; });
+                if ( fidx > -1 ) {
+                    blngOrg.splice(fidx, 1);
+                }
+            });
+            
+            while(blngOrg.length < 3) {
+                // if ( blngOrg.some(orgNm => orgNm === '비서팀') ) {
+                if ( empType === 'M' ) {
+                    blngOrg.unshift('');
+                } else {
+                    blngOrg.push('');
+                }
+            }
+            // console.log(blngOrg);
+            return blngOrg;
         },
         //분석표 팝업
         openAnal: function(data)
