@@ -808,6 +808,7 @@ export const ComUtil = {
         SessionUtil.clearToken();
         SessionUtil.clearUserInfo();
         SessionUtil.clearMenuAuthList();
+        SessionUtil.clearSrvyTrgtList();
     },
 
     validSrvyPrcs: function(srvyDivCd) {
