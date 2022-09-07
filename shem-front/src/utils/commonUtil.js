@@ -812,7 +812,36 @@ export const ComUtil = {
 
     validSrvyPrcs: function(srvyDivCd) {
 
-        const srvyInfo = _.find(SessionUtil.getSrvyTrgtList(), ['srvyDivCd', srvyDivCd]);
+        const srvyInfo = _.find(SessionUtil.getSrvyTrgtList(), function(srvy) { return srvy.srvyDivCd === srvyDivCd; });
+        
+        if ( !srvyInfo )
+        {
+            return false;
+        }
+        else
+        {
+            const currDt = DateUtil.getCurrDate(DateUtil.DATE_FORMAT_WITHOUT_DELIMETER);
+            if ( srvyInfo.srvyRd === 1 && moment(currDt).isBetween(srvyInfo.srvyPerFr, srvyInfo.srvyPerTo) )
+            {
+                return srvyInfo;
+            }
+            else
+            {
+                if ( moment(currDt).isBetween(srvyInfo.retryPerFr, srvyInfo.retryPerTo) )
+                {
+                    return srvyInfo;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+        }
+    },
+
+    getSrvyInfo: function(srvyDivCd, srvyPrcsStatCd = 'INCPL') {
+
+        const srvyInfo = _.find(SessionUtil.getSrvyTrgtList(), function(srvy) { return srvy.srvyDivCd === srvyDivCd && srvy.srvyPrcsStatCd === srvyPrcsStatCd; });
         
         if ( !srvyInfo )
         {
