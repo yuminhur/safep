@@ -792,11 +792,11 @@ export const ComUtil = {
         let $this = this;
         axios.post('/shem/logout.sm').then(function(response) {
             $this.clearSession();
-            router.replace({name: 'home'});
+            router.replace({name: 'login'});
             WebUtil.alert('로그아웃이 되었습니다.');
         }, function(error) {
             $this.clearSession();
-            router.replace({name: 'home'});
+            router.replace({name: 'login'});
             WebUtil.alert('로그아웃이 되었습니다.');
     
         });
