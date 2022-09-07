@@ -10,9 +10,9 @@
                     <Column field="qustTypeNm" header="유형 구분"  header-style="width:15%;"/>
                     <Column v-for="(item, idx) in codes.qutyDivCdList" :key="item" field="valueList" :header="item.cdNm+'%'" >
                         <template #body="row">
-                            <InputText v-model="row.data.valueList[idx].valFr" style="width:40%; text-align:right" :disabled="params.delYnDiv == 'N'? true : false"></InputText>
+                            <InputNumber v-model="row.data.valueList[idx].valFr" style="width:40%; text-align:right" :disabled="params.delYnDiv == 'N'? true : false" :minFractionDigits="2" :maxFractionDigits="2" :min="0" :max="100" maxlength="4"></InputNumber>
                             <span> ~ </span>
-                            <InputText v-model="row.data.valueList[idx].valTo" style="width:40%; text-align:right" :disabled="params.delYnDiv == 'N'? true : false"></InputText>
+                            <InputNumber v-model="row.data.valueList[idx].valTo" style="width:40%; text-align:right" :disabled="params.delYnDiv == 'N'? true : false" :minFractionDigits="2" :maxFractionDigits="2" :min="0" :max="100" maxlength="4"></InputNumber>
                         </template>
                     </Column>
                 </DataTable>    
@@ -26,9 +26,9 @@
                     <Column field="qustTypeNm" header="유형 구분"  header-style="width:15%;"/>
                     <Column v-for="(item, idx) in codes.qutyDivCdList" :key="item" field="valueList" :header="item.cdNm+'%'" >
                         <template #body="row">
-                            <InputText v-model="row.data.valueList[idx].valFr" style="width:40%; text-align:right" :disabled="params.delYnDiv == 'N'? true : false"></InputText>
+                            <InputNumber v-model="row.data.valueList[idx].valFr" style="width:40%; text-align:right" :disabled="params.delYnDiv == 'N'? true : false" :minFractionDigits="2" :maxFractionDigits="2" :min="0" :max="100"></InputNumber>
                             <span> ~ </span>
-                            <InputText v-model="row.data.valueList[idx].valTo" style="width:40%; text-align:right" :disabled="params.delYnDiv == 'N'? true : false"></InputText>
+                            <InputNumber v-model="row.data.valueList[idx].valTo" style="width:40%; text-align:right" :disabled="params.delYnDiv == 'N'? true : false" :minFractionDigits="2" :maxFractionDigits="2" :min="0" :max="100"></InputNumber>
                         </template>
                     </Column>
                 </DataTable>    
@@ -40,7 +40,7 @@
 <script>
 import baseMixins  from '@/views/mixins/baseMixins.vue'   ;
 import { WebUtil } from '@/utils/webUtil.js'              ;
-import InputText   from 'primevue/inputtext'              ;
+import InputNumber from 'primevue/inputnumber'              ;
 import DataTable   from 'primevue/datatable'              ;
 import Column      from 'primevue/column'                 ;
 import TabView     from 'primevue/tabview'                ; 
@@ -49,7 +49,7 @@ import TabPanel    from 'primevue/tabpanel'               ;
 export default {
     name: 'JobStrsEvlRefDetl',
     components: {
-        InputText
+        InputNumber
       , DataTable
       , Column
       , TabView
@@ -201,18 +201,7 @@ export default {
                 valList = fRef.valueList;
             });
 
-
-            return false;
-            for(let i = 0; i < valList.length; i++)
-            {
-                if(valList[i].valFr ==''|| valList[i].valFr ==null)
-                {
-                    $this.alert('빈 값은 저장할 수 없습니다')
-                    return false;
-                }
-            }
-            return true;
-        }
+        },
     },
     computed: {
     

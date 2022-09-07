@@ -113,9 +113,7 @@ export default {
             if(WebUtil.isNotNull(userInfo)){
                 $this.params.userId = userInfo.userId;
             }
-            
-            $this.validSrvyPrcs();
-            
+                        
             //설문_타이틀
             if($this.srvyInfo.srvyDivCd=='WORK_CHAR')
             {
@@ -124,13 +122,6 @@ export default {
             {
                 $this.srvyInfo.srvyTitle = '직무 스트레스 평가';
             }
-        },
-        //정보_세팅 (설문_번호) * ComUtil.validSrvyPrcs : 설문기간, 대상 검증하는 함수
-        validSrvyPrcs: function()
-        {    
-            let $this    = this;
-            $this.srvyInfo.srvyNo = ComUtil.validSrvyPrcs($this.srvyInfo.srvyDivCd).srvyNo; //설문_번호
-            $this.srvyInfo.srvyRd = ComUtil.validSrvyPrcs($this.srvyInfo.srvyDivCd).srvyRd; //설문_회차
         },
         // 설문_정보_조회
         searchSrvyInfo: function()
