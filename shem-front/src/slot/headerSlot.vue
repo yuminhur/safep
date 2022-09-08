@@ -17,16 +17,6 @@
                 <ul class="menu">
                     <li>
                         <a href="#">안전신문고</a>
-                        <div class="sub_menu">
-                            <router-link to="/ses/srvy/srvyGuide/JOB_STRS">제안하기</router-link>
-                            <router-link to="/ses/srvy/jobStrsEvlRsltSrch">제안현황</router-link>
-                            <router-link to="/ses/srvy/jobStrsEvlRsltSrch">사업장별제안진행통계</router-link>
-                            <router-link to="/ses/srvy/jobStrsEvlRsltSrch">팀별제안진행통계</router-link>
-                            <router-link to="/ses/srvy/jobStrsEvlRsltSrch">평가현황</router-link>
-                            <router-link to="/ses/srvy/jobStrsEvlRsltSrch">평가기준관리</router-link>
-                            <router-link to="/ses/srvy/jobStrsEvlRsltSrch">평가점수/보상금관리</router-link>
-                            <router-link to="/ses/srvy/jobStrsEvlRsltSrch">평가담당자관리</router-link>
-                        </div>
                     </li>
                     <li @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
                         <a href="#">직무스트레스 평가</a>
