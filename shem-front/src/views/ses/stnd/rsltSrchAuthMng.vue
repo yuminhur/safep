@@ -226,7 +226,6 @@ export default {
             });
         },
         onPageAuthBase(event) {
-            console.log(event);
             this.authBaseParams.currentIndex = event.page;
             this.searchRsltSrchAuthBaseList(false);
         },

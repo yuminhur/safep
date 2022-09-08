@@ -192,15 +192,6 @@ export default {
         valid: function()
         {
             let $this = this;
-            let valList = [];
-            // console.log($this.codes.femaleRefDetlList);
-            // console.log($this.codes.maleRefDetlList);
-            
-            _.forEach($this.codes.femaleRefDetlList, function(fRef)
-            {
-                valList = fRef.valueList;
-            });
-
         },
     },
     computed: {

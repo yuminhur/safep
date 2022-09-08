@@ -16,7 +16,7 @@
                     </li>
                     <li>
                         <span class="dot_text">설문 명</span><br>
-                        <Dropdown v-model="srvyInfo.srvyNo" :options="codes.srvyNmList" optionLabel="srvyNm"  optionValue="srvyNo" placeholder="설문명" :disabled="srvyInfo.srvyDivCd == '' || codes.srvyNmList == '' " v-on:change="test"/>
+                        <Dropdown v-model="srvyInfo.srvyNo" :options="codes.srvyNmList" optionLabel="srvyNm"  optionValue="srvyNo" placeholder="설문명" :disabled="srvyInfo.srvyDivCd == '' || codes.srvyNmList == '' "/>
                     </li>
                     <li>
                     </li>
@@ -462,7 +462,6 @@ export default {
         },
         onPageSrchAuth(event) 
         {
-            console.log(event);
             this.srchAuthInfo.currentIndex = event.page;
             this.searchSrchAuth(false);
         },
@@ -502,7 +501,6 @@ export default {
         },
         onPageTrgtAuth(event) 
         {
-            console.log(event);
             this.trgtAuthInfo.currentIndex = event.page;
             this.searchTrgtAuth(false);
         },
@@ -618,7 +616,6 @@ export default {
         },
         selectAll: function(div)
         {
-            console.log(div);
         },
         valid: function()
         {
@@ -644,9 +641,6 @@ export default {
         closePopup: function(){
             this.$parent.closePopup();
         },
-        test: function(){
-            console.log(this.srvyInfo);
-        }
     },
     mounted: function() {
         let $this = this;

@@ -28,7 +28,7 @@
                         @page="onPage($event)"
                         v-model:selection="rprtData.selectedCustomers" 
                         :rowHover="true" 
-                        :resizableColumns="true">
+                        :resizableColumns="false">
                         <!-- 엑셀 다운로드 -->
                         <template #header>
                             <div style="overflow: hidden;">
@@ -264,7 +264,6 @@ export default {
                     blngOrg.push('');
                 }
             }
-            // console.log(blngOrg);
             return blngOrg;
         },
         //분석표 팝업
@@ -280,14 +279,7 @@ export default {
             let params = _.extend({}, $this.params);
             this.doDownExcel('/ses/rprt/jobStrsEvlRprt/searchJobStrsRprtList/excel.ss', params, 'jobStrsEvlRprt.xls');
         },
-        // openOrgTree: function() {
-        //     this.$refs.orgTreePopup.openPopup();
-        // },
-        selectedOrgList: function(data) {
-            console.log(data);
-        },
         onPage(event) {
-            console.log(event);
             this.params.currentIndex = event.page;
             this.searchJobStrsRprtList(false);
         },

@@ -153,8 +153,6 @@ export default {
                 { 
                     $this.alert(response.data.rtnMsg);
                 }            
-            }, function(error) {
-                console.log(error);
             });
 
         },

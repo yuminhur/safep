@@ -269,8 +269,6 @@ export default {
                         });
                         router.push({name:'srvy/srvyEnd'});
                 }
-            }, function(error) {
-                console.log(error);
             });
         },
         //답변_여부_검증
@@ -322,7 +320,7 @@ export default {
                 $this.timerInfo.lmitTm      = $this.srvyInfo.lmitTm;
                 $this.timerInfo.residueTime = $this.srvyInfo.lmitTm;
             }
-            //SessionUtil.removeStorageData('srvyInfo');
+            SessionUtil.removeStorageData('srvyInfo');
         },
         //setData 설문_타이틀
         setDataSrvyTitle: function(){
