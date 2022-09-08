@@ -36,16 +36,38 @@
             <AppenderRef ref="console" />
             <AppenderRef ref="file" />
         </logger>
+        
+        
+        <logger name="jdbc.connection" value="warn" additivity="false">
+			<appender-ref ref="console"/>
+			<AppenderRef ref="file" /> 
+		</logger>
+	
+		<logger name="jdbc.audit" value="warn" additivity="false">
+			<appender-ref ref="console"/>
+			<AppenderRef ref="file" /> 
+		</logger>
+	
+		<Logger name="jdbc.sqlonly" level="warn" additivity="false">
+      		<AppenderRef ref="console" />
+            <AppenderRef ref="file" />
+    	</Logger>
 	
 		<Logger name="jdbc.sqltiming" level="debug" additivity="false">
       		<AppenderRef ref="console" />
             <AppenderRef ref="file" />
     	</Logger>
     	
-    	<Logger name="jdbc.resultsettable" level="debug" additivity="false">
+    	<Logger name="jdbc.resultset" level="info" additivity="false">
       		<AppenderRef ref="console" />
             <AppenderRef ref="file" />
     	</Logger>
+    	
+    	<Logger name="jdbc.resultsettable" level="warn" additivity="false">
+      		<AppenderRef ref="console" />
+            <AppenderRef ref="file" />
+    	</Logger>
+	
 	
 		<Root level="debug">
 			<AppenderRef ref="console" />
