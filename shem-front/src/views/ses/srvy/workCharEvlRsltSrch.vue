@@ -1,4 +1,109 @@
 <template>
+    <div class="wrap">
+        <div class="wrap_cont">
+            <div class="group_tree_wrap left">
+                <div class="group_tree">
+                    <OrgPersonTree
+                        selection-mode="single"
+                        :set-init-data="true"
+                        @onNodeSelect="onNodeSelect">
+                    </OrgPersonTree>
+                </div>
+            </div>
+            <div class="w1200 border_box left">
+                <div class="tit_d">근로자 안전특성 평가 결과</div>
+                <div class="wrap_chart">
+                    <DataTable
+                        ref="dt"
+                        dataKey="id"
+                        :value="rsltDataList" 
+                        :lazy="true" 
+                        :paginator="true" 
+                        v-model:rows="paging.pageCount"
+                        :totalRecords="params.totalCount"
+                        :rowsPerPageOptions="paging.rowsPerPageOptions"
+                        v-model:first="params.first"
+                        :rowHover="true" 
+                        :resizableColumns="true"
+                        @page="onPage($event)">
+
+                    <!-- 엑셀 다운로드 -->
+                    <template #header>
+                        <div style="overflow: hidden;">
+                            <div class="excel_btn">
+                                <span>정렬개수 : </span>
+                                <Button label="Excel download" icon="pi pi-file-excel" v-on:click="downExcel"></Button>
+                            </div>
+                            <div class="search_area">
+                                <Dropdown v-model="selectedSrvyEnfcYy"   :options="srvyEnfcYyList"      optionLabel="val"  @keyup.enter="enterKey()"/>
+                                <Dropdown v-model="selectedSrvyNm"       :options="srvyNmList"          optionLabel="val"  @keyup.enter="enterKey()"/>
+                                <Dropdown v-model="selectedSrvyPrcsStat" :options="srvyPrcsStatList"    optionValue="cdVal" optionLabel="cdNm" placeholder="완료/미완료" />
+                                <Button label="검색" class="p-button-sm" v-on:click="searchWorkCharRprtList(true)"></Button>
+                            </div>
+                        </div>
+                    </template>
+                    <ColumnGroup type="header">
+                        <Row>
+                            <Column header="인사정보"   :rowspan="2" field="empNm" style="width:20%"/>
+                            <Column header="안전행동"   :colspan="2" style="width:20%"/>
+                            <Column header="불안전행동" :colspan="2" style="width:20%"/>
+                            <Column header="안전소양"   :colspan="2" style="width:20%"/>
+                            <Column header="분석표"     :rowspan="2" style="width:10%"/>
+                            <template v-if="params.roleCd=='SYS' || params.roleCd=='OPER' || params.cheifYn=='Y'">
+                            <Column header="재평가"     :rowspan="2" style="width:10%"/>
+                            </template>
+                        </Row>
+                        <Row>
+                            <Column header="평균" field="safeBhvrAvgVal"/>
+                            <Column header="수준" field="safeBhvrAvgGrad"/>
+                            <Column header="평균" field="iscrBhvrAvgVal"/>
+                            <Column header="수준" field="iscrBhvrAvgGrad"/>
+                            <Column header="합계" field="safeKnlgVal"/>
+                            <Column header="수준" field="safeKnlgGrad"/>
+                        </Row>
+                    </ColumnGroup>
+
+                    <Column field="empNm">
+                        <template #body="rslt">
+                            <div class="table_pf">
+                                <div><img :src="IMAGE_URL + rslt.data.trgtUserId" /></div>
+                                <div>
+                                    <b>{{rslt.data.empNm}}</b>
+                                    <span>{{rslt.data.titleNm}}</span>
+                                </div>
+                            </div>
+                        </template>
+                    </Column>
+                    <Column field="safeBhvrAvgVal"/>
+                    <Column field="safeBhvrAvgGrad"/>
+                    <Column field="iscrBhvrAvgVal"/>
+                    <Column field="iscrBhvrAvgGrad"/>
+                    <Column field="safeKnlgVal"/>
+                    <Column field="safeKnlgGrad"/>
+                    <Column>
+                        <template #body="rlst">
+                            <Button :disabled="rlst.data.safeBhvrAvgVal==null" type="button" label="보기" class="p-button-primary" @click="openAnal(rlst.data.srvyNo, rlst.data.srvyRd, rlst.data.trgtUserId)"></Button>
+                        </template>
+                    </Column>
+                    <Column>
+                        <template #body="rlst">
+                            <Button :disabled="rlst.data.retryAbleYn!='Y'" type="button" label="재평가" class="p-button-secondary" @click="saveSrvyRetry(rlst)"></Button>
+                        </template>
+                    </Column>
+                </DataTable>
+            </div>
+            </div>
+        </div>
+    </div>
+    <WorkAnal
+        ref="workCharEvlAnal" 
+        :srvyNo="anal.srvyNo"
+        :srvyRd="anal.srvyRd"
+        :trgtUserId="anal.trgtUserId"
+    >
+    </WorkAnal>
+
+    <!--
     <div class="w1200 cont center">
         <div class="tit_a">근로자 안전특성 평가 결과</div>
         <br><br>
@@ -67,7 +172,9 @@
                                 <div><img :src="IMAGE_URL + rlst.data.trgtUserId" /></div>
                                 <div>
                                     <b>{{rlst.data.empNm}}&nbsp;{{rlst.data.titleNm}}</b>
+    -->
                                     <!-- <br> <span>{{rlst.data.levelNm}}</span> --> <!-- 김민석 과장 요청으로 주석 -->
+    <!--
                                 </div>
                             </div>
                     </template>
@@ -103,6 +210,7 @@
         :trgtUserId="anal.trgtUserId"
     >
     </WorkAnal>
+    -->
 </template>
 
 <script>
@@ -118,6 +226,7 @@ import ColumnGroup      from 'primevue/columngroup';
 import Column           from 'primevue/column';
 import Row              from 'primevue/row';
 import Button           from 'primevue/button';
+import OrgPersonTree    from '@/components/orgPersonTree.vue';
 
 export default {
     mixins: [baseMixins],
@@ -129,7 +238,8 @@ export default {
         ColumnGroup,
         Column,
         Row,
-        Button
+        Button,
+        OrgPersonTree
     },
     data: function() {
 		return {
@@ -158,14 +268,16 @@ export default {
                 srvyRd:     '',
                 trgtUserId: ''
             },
-            selectedOrgId: null,
-            selectedEmpNm: null,
-            selectedSrvyNm: {key: '', val:''},
-            selectedSrvyEnfcYy: {key: '', val:''},
-            rsltDataList:   [],
-            srvyNmList:     [],
-            srvyEnfcYyList: [],
-            cmonSrchAuth:   []
+            selectedOrgId:          null,
+            selectedEmpNm:          null,
+            selectedSrvyNm:         {key: '', val:''},
+            selectedSrvyEnfcYy:     {key: '', val:''},
+            selectedSrvyPrcsStat:   '',
+            rsltDataList:           [],
+            srvyNmList:             [],
+            srvyEnfcYyList:         [],
+            srvyPrcsStatList:       [],
+            cmonSrchAuth:           [],
         }
     },
     methods: {
@@ -205,6 +317,7 @@ export default {
                 })
                 $this.searchWorkCharEvlRslt(true);
             });
+            $this.getCmonCdList("SRVY_PRCS_STAT_CD", $this.srvyPrcsStatList, null, 'Y');     
         },
         searchCdList: function() {
             let $this = this;
@@ -214,19 +327,22 @@ export default {
             
             $this.doPost('/ses/srvy/workCharEvlRsltSrch/searchCdList.ss').then(function(response) {
                 if(response.data["rtnCd"] == '00') {
-                    if (!!response.data["rtnData"]) {                        
+                    if (!!response.data["rtnData"]) {  
+                        // $this.srvyNmList.push({'key': "", 'val': "전체"});                      
                         $.each(response.data["rtnData"]["srvyNmList"], function(index, item){
-                            $this.srvyNmList.push({'key': "", 'val': "전체"});
-                            $this.srvyNmList.push({'key': item.srvyNm, 'val': item.srvyNm});
+                            $this.srvyNmList.push({'key': item.srvyNo, 'val': item.srvyNm});
                         }); 
+                        $this.selectedSrvyNm = $this.srvyNmList[0];
+
+                        // $this.srvyEnfcYyList.push({'key': "", 'val': "전체"});
                         $.each(response.data["rtnData"]["srvyEnfcYyList"], function(index, item){
-                            $this.srvyEnfcYyList.push({'key': "", 'val': "전체"});
                             $this.srvyEnfcYyList.push({'key': item.srvyEnfcYy, 'val': item.srvyEnfcYy + '년'});
                         });
+                        $this.selectedSrvyEnfcYy = $this.srvyEnfcYyList[0];
                     }
                     
                 } else {
-                    $this.alert(response.data['rtnMsg']);
+                    console.log("CodeList 조회 실패 :: ",response.data["rtnCd"]);
                 }
             },
             function(error) {
@@ -323,6 +439,34 @@ export default {
             $this.params.currentIndex = event.page;
             $this.searchWorkCharEvlRslt(false);
         },
+        downExcel: function() {
+            // let $this   = this;
+
+            // if(!$this.chkValid()) {
+            //     return false;
+            // }
+
+            // let curDate = DateUtil.getCurrDate('YYYYMMDD');
+            // let subject = '직무스트레스결과조회_' + curDate + '.xls';
+            // let params  = _.extend({}, $this.params);
+
+            // console.log("jcw 엑셀다운 params :: ", params);
+            // this.doDownExcel('/ses/srvy/workCharEvlRsltSrch/excel.ss', params, subject);
+        },
+        onNodeSelect: function(node) {
+            let $this = this;
+
+            $this.params.orgId  = '';
+            $this.params.userId = '';                
+            if ( node.div === 'ORG' ) {
+                $this.params.orgId = node.key;
+            } else if ( node.div === 'EMP' ) {
+                $this.params.userId = node.key;
+            }
+
+            $this.searchWorkCharEvlRslt(true);
+        },
+
     },
     computed: {
     
