@@ -97,8 +97,8 @@ public class OrgUnitJob
 	        }
 		}
 		
-		param.put("UP_ORG_NM_1", orgBlngOrgList.get(0));
-		param.put("UP_ORG_NM_2", orgBlngOrgList.get(1));
-		param.put("UP_ORG_NM_3", orgBlngOrgList.get(2));
+		param.put("BLNG_ORG_NM_1", orgBlngOrgList.get(0));
+		param.put("BLNG_ORG_NM_2", orgBlngOrgList.get(1));
+		param.put("BLNG_ORG_NM_3", orgBlngOrgList.get(2));
 	}
 }
