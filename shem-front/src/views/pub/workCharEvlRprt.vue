@@ -32,7 +32,7 @@
                     </template>
                     <ColumnGroup type="header" class="test">
                         <Row>
-                            <Column header="인사정보" :colspan="5" :rowspan="2" style="width:35%"/>
+                            <Column header="인사정보" :colspan="5" :rowspan="2" />
                             <Column header="설문회차" :rowspan="2" style="width:4%"/>
                             <Column header="불안전행동" :colspan="5" />
                             <Column header="안전행동" :colspan="5" />
@@ -55,11 +55,11 @@
                             <Column header="분석표" style="width:4%"/>
                         </Row>
                     </ColumnGroup>
-                    <Column field="grd2"></Column>
-                    <Column field="grd3"></Column>
-                    <Column field="grd31"></Column>
-                    <Column field="grd4"></Column>
-                    <Column field="grd5"></Column>
+                    <Column field="grd2" style="width:8%"></Column>
+                    <Column field="grd3" style="width:10%"></Column>
+                    <Column field="grd31" style="width:8%"></Column>
+                    <Column field="grd4" style="width:4%"></Column>
+                    <Column field="grd5" style="width:4%"></Column>
                     <Column ></Column>
                     <Column ></Column>
                     <Column ></Column>
