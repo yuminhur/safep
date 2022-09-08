@@ -36,7 +36,7 @@
          AND    SQTB.DEL_YN           = 'N'                                        --삭제_여부(질문_기본)    
          AND    SQTD.DEL_YN           = 'N'                                        --삭제_여부(질문_상세)    
          START  WITH SQTD.UPPR_TYPE_CD IS NULL                                                       
-         CONNECT BY PRIOR SQTD.QUST_TYPE_CD = SQTD.UPPR_TYPE_CD
+         CONNECT BY PRIOR SQTB.QUST_TYPE_GRP_NO||SQTD.QUST_TYPE_CD = SQTB.QUST_TYPE_GRP_NO||SQTD.UPPR_TYPE_CD
          ORDER SIBLINGS BY SQTD.UPPR_TYPE_CD           
                          , SQTD.PSTG_ORDR
       )

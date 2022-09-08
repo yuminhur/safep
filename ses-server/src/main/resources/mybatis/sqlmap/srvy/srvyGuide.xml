@@ -27,6 +27,11 @@
 		     , SB.RETRY_PER_TO                                         AS RETRY_PER_TO     
 		     , SB.RSLT_SRCH_PER_FR                                     AS RSLT_SRCH_PER_FR 
 		     , SB.RSLT_SRCH_PER_TO                                     AS RSLT_SRCH_PER_TO 
+		     , SB.QUST_SEQ_YN                                          AS QUST_SEQ_YN 
+			 , SB.BACK_YN                                              AS BACK_YN     
+			 , SB.PAUS_YN                                              AS PAUS_YN     
+			 , SB.LMIT_TM                                              AS LMIT_TM     
+			 , SB.REF_NO                                               AS REF_NO       
 		     , SB.QUST_TYPE_GRP_NO                                     AS QUST_TYPE_GRP_NO                                 
 			  , (SELECT COUNT(TSQB.QUST_NO)	
 				  FROM   TB_SES_QUST_BASE TSQB
