@@ -32,7 +32,7 @@
                     </template>
                     <ColumnGroup type="header">
                         <Row>
-                            <Column header="인사정보" :colspan="5" :rowspan="2" style="width:43.6%" />
+                            <Column header="인사정보" :colspan="5" :rowspan="2"/>
                             <Column header="설문회차" :rowspan="2" style="width:5%"/>
                             <Column header="점수" :colspan="8" />
                             <Column header="분석표" :rowspan="2" style="width:5%"/>
@@ -48,11 +48,11 @@
                             <Column header="직장문화" style="width:5.8%"/>
                         </Row>
                     </ColumnGroup>
-                    <Column field="grd2"></Column>
-                    <Column field="grd3"></Column>
-                    <Column field="grd31"></Column>
-                    <Column field="grd4"></Column>
-                    <Column field="grd5"></Column>
+                    <Column field="grd2" style="width:9.5%" ></Column>
+                    <Column field="grd3" style="width:12%" ></Column>
+                    <Column field="grd31" style="width:11.5%" ></Column>
+                    <Column field="grd4" style="width:6%" ></Column>
+                    <Column field="grd5" style="width:4.6%" ></Column>
                     <Column ></Column>
                     <Column ></Column>
                     <Column ></Column>
@@ -61,7 +61,7 @@
                     <Column ></Column>
                     <Column ></Column>
                     <Column ></Column>
-                    <Column ></Column>
+                    <Column field="grd16"></Column>
                     <Column>
                         <template #body>
                             <a class="report_view">보기</a>
