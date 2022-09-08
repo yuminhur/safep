@@ -253,7 +253,7 @@ export default {
 
             let rtn = true; 
             let msg = '';
-            $.each(gridData, function(index, item) {                
+            $.each(gridData, function(index, item) {
                 if(item.delAbleYn != 'Y' && item.chkYn == 'Y') {
                     if(item.examTypeNm === undefined && WebUtil.isNotNull($this.seltExamTypeNm)) {
                         msg = $this.seltExamTypeNm;
@@ -521,8 +521,7 @@ export default {
             });
             $this.gridDetl = gridDetlObj;
 
-            let filData = $this.gridDetl.filter(item =>
-                
+            let filData = $this.gridDetl.filter(item =>                
                 WebUtil.isNull(item.examCntn) || WebUtil.isNull(item.examOrdr) || WebUtil.isNull(item.indc) || WebUtil.isNull(item.crud)
             );
             

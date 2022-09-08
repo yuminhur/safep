@@ -160,7 +160,7 @@
                         </Column>
                         <Column field="srvyDivCd">
                             <template #body="row">
-                                <Dropdown :disabled="row.data.delAbleYn=='N'" v-model="row.data.srvyDivCd" :options="srvyDivCdList" optionValue="key" optionLabel="val" placeholder="설문구분" />
+                                <Dropdown :disabled="row.data.delAbleYn=='N'" v-model="row.data.srvyDivCd" :options="srvyDivCdList" optionValue="key" optionLabel="val" placeholder="설문구분 선택" />
                             </template>
                         </Column>
                         <Column field="qustTypeGrpNm">
@@ -176,6 +176,12 @@
             <div class="right border_box">
                 <div class="input_lg">
                     <InputText :disabled="true" class="p-inputtext-sm" type="text" v-model="seltQustTypeGrpNm" placeholder="질문유형 명" />
+                </div>
+                <div>
+                    <InputText :disabled="true" class="p-inputtext-sm" type="text" v-model="seltRow.qustTypeCd" placeholder="상위코드" />
+                </div>
+                <div>
+                    <InputText :disabled="true" class="p-inputtext-sm" type="text" v-model="seltRow.qustTypeNm" placeholder="상위코드명" />
                 </div>
                 <br>
                 <div class="header_btns" style="text-align:right">
@@ -224,7 +230,7 @@
                         </Column>
                         <Column field="pstgOrdr">
                             <template #body="row">
-                                <InputText :disabled="row.data.delAbleYn=='N'" class="p-inputtext-sm" type="text" v-model="row.data.pstgOrdr" />
+                                <InputText :disabled="row.data.delAbleYn=='N'" class="p-inputtext-sm" type="Number" v-model="row.data.pstgOrdr" />
                             </template>
                         </Column>
                         <!-- <Column field="delYn">
@@ -307,6 +313,7 @@ export default {
                 chkYn:          '',
                 delAbleYn:      'Y',
                 seq:            '',
+                levelCd:        null,
                 qustTypeGrpNo:  null,
                 qustTypeCd:     '',
                 qustTypeNm:     '',
@@ -324,6 +331,13 @@ export default {
             srchSrvyDivCdList:  [],
             srchSrvyDivCd:      '',
             srchQustTypeGrpNm:  '',
+            maxMidSeq:          '',
+            maxSmlSeq:          '',
+            seltRow: {
+                levelCd:        null,
+                qustTypeCd:     '',
+                qustTypeNm:     ''
+            },
             ynCdList: [{
                 key:            'Y',
                 val:            '예'
@@ -355,6 +369,7 @@ export default {
             $this.seltQustTypeGrpNo = null;
             $this.chkAllBase        = 'N';
             $this.chkAllDetl        = 'N';
+            $this.seltRow           = {};
         },
         searchSrvyDivCdList: function() {
             let $this = this;
@@ -481,31 +496,56 @@ export default {
 
             }
         },
+        rowSelectDetl: function(row) {
+            let $this = this;
+
+            console.log("jcw detl row select row:: ", row);
+            console.log("jcw detl row select gridDetl:: ", $this.gridDetl);
+            $this.seltRow = row.data;
+        },
+        createQustTypeCd: function() {
+            let $this = this;
+
+            
+
+        },
         addRowDetl: function() {
             let $this = this;
             
+            console.log("jcw 행추가 전 seltRow :: ", $this.seltRow);
+
             let seltQustTypeGrpNo = $this.seltQustTypeGrpNo;
             if(WebUtil.isNull(seltQustTypeGrpNo)) {
                 this.alert("좌측 조회된 질문 유형을 먼저 선택 후 행추가 해주세요.");
                 return false;
-            } else if($this.chkAddAble() == 'N') {
-                this.alert("이미 설문에 사용된 질문이므로 행추가 할 수 없습니다.");
-                return false;
-            } else {
+            } 
+            // else if($this.chkAddAble() == 'N') {
+            //     this.alert("이미 설문에 사용된 질문이므로 행추가 할 수 없습니다.");
+            //     return false;
+            // }
+            
+            let seltRowObj = $this.seltRow;
+
+            if(WebUtil.isNotNull(seltRowObj.qustTypeCd) && seltRowObj.levelCd != 3) {
                 $this.gridDetl.push({
                     crud:           'I',
                     chkYn:          'N',
                     delAbleYn:      'Y',
-                    seq:            $this.gridDetl.length,                
+                    seq:            $this.gridDetl.length,
+                    levelCd:        Number(seltRowObj.levelCd) + 1,
                     qustTypeGrpNo:  $this.seltQustTypeGrpNo,
                     qustTypeCd:     null,
                     qustTypeNm:     '',
-                    upprTypeCd:     '', // jcw 구현 필요.
+                    upprTypeCd:     seltRowObj.qustTypeCd, // jcw 구현 필요.
                     pstgOrdr:       null,
                     delYn:          'N'
                 });
+            } else if(seltRowObj.levelCd == 3) {
+                alert("선택된 행은 소분류에 해당하므로 하위 코드를 생성할 수 없습니다.");
+            } else {
+                alert("상위 분류에 해당하는 행을 먼저 선택해 주세요.");
             }
-
+            console.log("jcw 행추가 후 gridDetl :: ", $this.gridDetl);
         },
         delRowDetl: function() {
             let $this = this;
@@ -522,11 +562,12 @@ export default {
                         chkYn:          '',
                         delAbleYn:      '',
                         seq:            '',
+                        levelCd:        item.levelCd,
                         qustTypeGrpNo:  item.qustTypeGrpNo,
                         qustTypeCd:     item.qustTypeCd,
-                        qustTypeNm:     '',
-                        upprTypeCd:     '', // jcw 구현 필요.
-                        pstgOrdr:       '',
+                        qustTypeNm:     item.qustTypeNm,
+                        upprTypeCd:     item.upprTypeCd,
+                        pstgOrdr:       item.pstgOrdr,
                         delYn:          item.delYn
                     });
 
@@ -579,6 +620,7 @@ export default {
             $this.seltQustTypeGrpNm     = '';
             $this.seltQustTypeGrpNo     = null;            
             $this.params.qustTypeGrpNo  = null;
+            $this.seltRow               = {};
     
             if(!row.data.qustTypeGrpNo) {
                 return false;
@@ -602,6 +644,7 @@ export default {
                                 chkYn:          'N',
                                 delAbleYn:      item.delAbleYn,
                                 seq:            index,
+                                levelCd:        Number(item.levelCd),
                                 qustTypeGrpNo:  item.qustTypeGrpNo,
                                 qustTypeCd:     item.qustTypeCd,
                                 qustTypeNm:     item.qustTypeNm,
@@ -610,6 +653,8 @@ export default {
                                 delYn:          item.delYn
                             })
                         });
+
+                        $this.maxSeq($this.gridDetl);
                     }
                 },
                 function(error) {
@@ -617,10 +662,24 @@ export default {
                 }
             );
         },
-        rowSelectDetl: function(row) {
+        maxSeq: function(gridDetl) {
             let $this = this;
 
-            console.log("jcw detl row select row:: ", row);
+            console.log("jcw detl 조회 후 gridDetl.qustTypeCd :: ", gridDetl);
+            let midSeq = [];
+            let smlSeq = [];
+
+            $.each(gridDetl, function(index, item) {
+                if(item.levelCd == 2) {
+                    midSeq.push(Number(item.qustTypeCd.substr(3)));
+                }
+                else if(item.levelCd == 3) {
+                    smlSeq.push(Number(item.qustTypeCd.substr(3)));
+                }
+            });
+            $this.maxMidSeq = String(Math.max.apply(null, midSeq)).padStart(3,'0');
+            $this.maxSmlSeq = String(Math.max.apply(null, smlSeq)).padStart(2,'0');            
+
         },
         saveQustBase: function() {
             let $this = this;
@@ -630,7 +689,7 @@ export default {
             }
             
             let params = $this.reqDataBase.concat($this.gridBase);
-
+            console.log("jcw saveBase :: ", params);
             $this.doPost('/ses/stnd/qustTypeMng/saveQustBaseList.ss', params).then(
                 function(response) {
                     if(response.data['rtnCd'] == '00') {
@@ -639,6 +698,7 @@ export default {
                     }
                 }, 
                 function(error) {
+                    console.log("jcw error callback :: ", error);
                     $this.alert(error.response.data['rtnMsg']);
                 }
             );
