@@ -6,17 +6,18 @@
         </span>
     </div>
         <Tree
-        :selectionMode="selectionMode"
-        :expandedKeys="expandedKeys"
-        :value="orgList"
-        @nodeSelect="onNodeSelect"
-        @nodeUnselect="onNodeUnselect"
-        v-model:selectionKeys="selectedKeys"
-        >
+            :selectionMode="selectionMode"
+            :expandedKeys="expandedKeys"
+            :value="orgList"
+            @nodeSelect="onNodeSelect"
+            @nodeUnselect="onNodeUnselect"
+            v-model:selectionKeys="selectedKeys">
         </Tree>
 </template>
 
 <script>
+
+import { SessionUtil } from '@/utils/sessionUtil.js'
 
 import baseMixins from '@/views/mixins/baseMixins.vue'
 import InputText from 'primevue/inputtext'
@@ -27,7 +28,17 @@ export default {
     name: 'orgPersonTree',
     mixins: [baseMixins],
     emits: ['onNodeSelect', 'onNodeUnselect'],
-    props: ['selectionMode'],
+    props: {
+        'selectionMode': {
+            type: String,
+            default: 'single',
+            required: true
+        },
+        'setInitData': {
+            type: Boolean,
+            default: false
+        }
+    },
     components: {
          Tree, InputText
     },
@@ -36,30 +47,35 @@ export default {
             rawDataList: [],
             searchKey: '',
             orgList: [],
-            selectedKeys: null,
+            selectedKeys: {},
             expandedKeys: {}
         }
     },
     methods: {
         init: function() {
             const $this = this;
-            this.isOpen = true;
             $this.initData();
             $this.searchOrgTree();
         },
         initData: function() {
             let $this = this;
-            $this.selectedKeys = null ;
-            $this.expandedKeys = {} ;
+            $this.isOpen      = true;
+
+            console.log($this.selectionMode);
+            console.log($this.setInitData);
+
+            $this.selectedKeys = {};
+            $this.expandedKeys = {};
         },
         closePopup: function() {
             this.isOpen = false;
         },
-        searchOrgTree: function() {
+        async searchOrgTree() {
             const $this = this;
             const params = {
+
             }
-            $this.doPost("/ses/cmon/searchOrgPersonTree.ss", params).then(function(response) {
+            await $this.doPost("/ses/cmon/searchOrgPersonTree.ss", params).then(function(response) {
                 $this.rawDataList = response.data.rtnData;
                 $this.setOrgList();
             },
@@ -67,6 +83,15 @@ export default {
                 console.log(error);
             });
 
+            $this.selectedIntEmp();
+        },
+        selectedIntEmp: function() {
+            let $this = this;
+
+            if ( $this.setInitData ) {
+                $this.setExpandKeys(SessionUtil.getUserInfo().orgNm);
+                $this.setSelectKeys($this.orgList, SessionUtil.getUserInfo().userId);
+            }
         },
         setOrgList: function() {
             let $this = this;
@@ -150,8 +175,6 @@ export default {
             $this.orgList = orgList;
         },
         onNodeSelect: function(node) {
-            // console.log(node);
-            // console.log(this.selectedKeys);
             this.$emit('onNodeSelect', node);
         },
         onNodeUnselect: function(node) {
@@ -161,47 +184,46 @@ export default {
 
             let $this = this;
             $this.collapseAll();
-            let findItemList = $this.setExpandKeys();
-            _.forEach(findItemList, function(item) {
-                $this.setSelectKeys($this.orgList, item.orgId);
-            });
-            
+
+            if ( !!$this.searchKey.trim() && $this.searchKey.trim().length >= 2 ) {
+                let findItemList = $this.setExpandKeys($this.searchKey.trim());
+                _.forEach(findItemList, function(item) {
+                    $this.setSelectKeys($this.orgList, item.orgId);
+                });
+            }
         },
-        setExpandKeys: function() {
+        setExpandKeys: function(searchKey) {
             let $this = this;
             
             let findItemList = [];
-            if ( !!$this.searchKey.trim() && $this.searchKey.trim().length >= 2 ) {
+            let levelOrg = [[],[],[],[],[]];
+            findItemList = _.filter($this.rawDataList, function(org) { return org.orgNm.indexOf(searchKey) > -1; })
+            _.forEach(findItemList, function(item) {
+                levelOrg[item.level -1].push(item);
+                $this.expandedKeys[item.orgId] = true;
+            });
 
-                let levelOrg = [[],[],[],[],[]];
-                findItemList = _.filter($this.rawDataList, function(org) { return org.orgNm.indexOf($this.searchKey) > -1; })
-                _.forEach(findItemList, function(item) {
-                    levelOrg[item.level -1].push(item);
-                    $this.expandedKeys[item.orgId] = true;
+            _.forEach(levelOrg.reverse(), function(stepOrg) {
+                _.forEach(stepOrg, function(org) {
+                    let upOrgInfo = _.find($this.rawDataList, function(data) { return data.orgId === org.upOrgId; });
+                    if ( !!upOrgInfo ) {
+                        levelOrg[5 - upOrgInfo.level].push(upOrgInfo);
+                        $this.expandedKeys[upOrgInfo.orgId] = true;
+                    }
                 });
-
-                _.forEach(levelOrg.reverse(), function(stepOrg) {
-                    _.forEach(stepOrg, function(org) {
-                        let upOrgInfo = _.find($this.rawDataList, function(data) { return data.orgId === org.upOrgId; });
-                        if ( !!upOrgInfo ) {
-                            levelOrg[5 - upOrgInfo.level].push(upOrgInfo);
-                            $this.expandedKeys[upOrgInfo.orgId] = true;
-                        }
-                    });
-                });
-            }
+            });
 
             return findItemList;
         },
-        setSelectKeys(orgList, orgId) {
+        setSelectKeys(orgList, key) {
             for ( let orgInfo of orgList )
             {
-                if ( orgInfo.key === orgId ) {
-                    this.selectedKeys = orgInfo;
+                if ( orgInfo.key === key ) {
+                    this.selectedKeys[orgInfo.key] = true;
                     return ;
                 } else {
                     if ( !!orgInfo.children && orgInfo.children.length > 0 ) {
-                        this.setSelectKeys(orgInfo.children, orgId);
+                        this.setSelectKeys(orgInfo.children, key);
                     }
                 }
             }
@@ -234,6 +256,10 @@ export default {
             });
             console.log(extractKeys);
             return extractKeys;
+        },
+        keysLog() {
+            console.log(this.selectedKeys);
+            console.log(this.expandedKeys);
         }
     },
     watch() {
