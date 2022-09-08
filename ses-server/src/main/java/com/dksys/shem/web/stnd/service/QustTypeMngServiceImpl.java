@@ -47,6 +47,9 @@ public class QustTypeMngServiceImpl implements QustTypeMngService
 		if(cnt == 0) {
 			throw new BizException("ECOM999", new String[]{"질문 유형 저장이 실패하였습니다."});
 		}
+		
+		dao.insert("stnd.qustTypeMng.insertQustDetlFix", params);
+		
 	}
 	
 	// 질문_유형_관리 저장 : qustBase update
@@ -69,6 +72,8 @@ public class QustTypeMngServiceImpl implements QustTypeMngService
 		if(cnt == 0) {
 			throw new BizException("ECOM999", new String[]{"질문 유형 삭제가 실패하였습니다."});
 		}
+		
+		dao.update("stnd.qustTypeMng.deleteQustDetlFix", params);
 	}
 	
 	// 질문_유형_관리 저장 : qustDetl insert

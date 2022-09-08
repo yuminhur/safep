@@ -51,6 +51,7 @@
 	
 	<!-- 질문_유형_관리 조회 : qustDetl -->
 	<select id="searchQustDetlList" resultType="MybatisMap">
+	
 	WITH        SRVY_INFO AS
 	            (
 	            SELECT      QB.QUST_TYPE_GRP_NO, MIN(SB.SRVY_PER_FR) AS SRVY_PER_FR, TO_CHAR(SYSDATE, 'YYYYMMDD') AS CUR_DATE
@@ -65,6 +66,28 @@
 	            AND         SB.DEL_YN = 'N'
 	            AND         QB.DEL_YN = 'N'
 	            GROUP BY    QB.QUST_TYPE_GRP_NO, TO_CHAR(SYSDATE, 'YYYYMMDD')
+	            ),
+	            QUST_DETL AS
+	            (
+	            SELECT      QTD.QUST_TYPE_GRP_NO,
+	                        QTD.QUST_TYPE_CD,
+	                        QTD.QUST_TYPE_NM,
+	                        QTD.UPPR_TYPE_CD,
+	                        QTD.PSTG_ORDR,
+	                        QTD.DEL_YN,
+	                        QTD2.UPPR_TYPE_CD AS PRNT_UPPR_TYPE_CD,
+	                        CASE
+	                            WHEN QTD.UPPR_TYPE_CD IS NULL AND QTD2.UPPR_TYPE_CD IS NULL THEN 1
+	                            WHEN QTD.UPPR_TYPE_CD IS NOT NULL AND QTD2.UPPR_TYPE_CD IS NULL THEN 2
+	                            WHEN QTD.UPPR_TYPE_CD IS NOT NULL AND QTD2.UPPR_TYPE_CD IS NOT NULL THEN 3
+	                        END AS LEVEL_CD            
+	            FROM        SHEM_HEALTH.TB_SES_QUST_TYPE_DETL QTD
+	                        LEFT OUTER JOIN
+	                        SHEM_HEALTH.TB_SES_QUST_TYPE_DETL QTD2
+	                        ON  QTD.QUST_TYPE_GRP_NO    = QTD2.QUST_TYPE_GRP_NO
+	                        AND QTD.UPPR_TYPE_CD        = QTD2.QUST_TYPE_CD
+	            WHERE       1=1
+	            AND         QTD.QUST_TYPE_GRP_NO = ${qustTypeGrpNo}
 	            )
 	SELECT      QTD.QUST_TYPE_GRP_NO,
 	            QTD.QUST_TYPE_CD,
@@ -72,21 +95,27 @@
 	            QTD.UPPR_TYPE_CD,
 	            QTD.PSTG_ORDR,
 	            QTD.DEL_YN,
+	            QTD.PRNT_UPPR_TYPE_CD,
+	            QTD.LEVEL_CD,
 	            SI.SRVY_PER_FR,
 	            CASE
+	                WHEN QTD.UPPR_TYPE_CD IS NULL THEN 'N'
 	                WHEN SI.SRVY_PER_FR &lt;= SI.CUR_DATE THEN 'N'
 	                ELSE 'Y'
-	            END AS DEL_ABLE_YN            
-	FROM        SHEM_HEALTH.TB_SES_QUST_TYPE_DETL QTD
+	            END AS DEL_ABLE_YN
+	FROM        QUST_DETL QTD
 	            LEFT OUTER JOIN
 	            SRVY_INFO SI
 	            ON  QTD.QUST_TYPE_GRP_NO = SI.QUST_TYPE_GRP_NO
 	WHERE       1=1
 	AND         QTD.DEL_YN = 'N'
-	AND         QTD.QUST_TYPE_GRP_NO = ${qustTypeGrpNo}
 	</select>
 	
 	<insert id="insertQustBaseList" parameterType="MybatisMap">
+	<selectKey keyProperty="qustTypeGrpNo" resultType="int" order="BEFORE">
+	SELECT      NVL(MAX(QUST_TYPE_GRP_NO), 0) + 1 AS QUST_TYPE_GRP_NO
+    FROM        SHEM_HEALTH.TB_SES_QUST_TYPE_BASE
+	</selectKey>
 	INSERT INTO SHEM_HEALTH.TB_SES_QUST_TYPE_BASE
 	            (
 	            QUST_TYPE_GRP_NO,
@@ -100,8 +129,7 @@
 	            )
 	            VALUES
 	            (
-	            (SELECT      NVL(MAX(QUST_TYPE_GRP_NO), 0) + 1
-	            FROM        SHEM_HEALTH.TB_SES_QUST_TYPE_BASE),
+	            ${qustTypeGrpNo},
 	            #{qustTypeGrpNm},
 	            #{srvyDivCd},
 	            'N',
@@ -179,6 +207,48 @@
 	WHERE       1=1
 	AND         QUST_TYPE_GRP_NO= ${qustTypeGrpNo}
 	AND         QUST_TYPE_CD    = #{qustTypeCd}
+	</update>
+	
+	<insert id="insertQustDetlFix" parameterType="MybatisMap">
+	INSERT INTO SHEM_HEALTH.TB_SES_QUST_TYPE_DETL
+	            (
+	            QUST_TYPE_GRP_NO,
+	            QUST_TYPE_CD,
+	            QUST_TYPE_NM,
+	            UPPR_TYPE_CD,
+	            PSTG_ORDR,
+	            DEL_YN,
+	            CREAT_DT,
+	            CREAT_USER_ID,
+	            UPDATE_DT,
+	            UPDATE_USER_ID
+	            )
+	            VALUES
+	            (
+	            ${qustTypeGrpNo},
+	            (SELECT      FILT_VAL_1
+	            FROM        SHEM_MAIN.TB_SHEM_CD_DETL
+	            WHERE       1=1
+	            AND         CD_GRP = 'SRVY_DIV_CD'
+	            AND         CD_VAL = #{srvyDivCd}),  /* SRVY_DIV_CD */
+	            '대분류',              /* 고정 */
+	            NULL,              	/* (삭제 안되게 해야함)*/
+	            0,                  /* 고정 */
+	            'N',
+	            SYSDATE,
+	            #{creatUserId},
+	            SYSDATE,
+	            #{updateUserId}
+	            )
+	</insert>
+	
+	<update id="deleteQustDetlFix" parameterType="MybatisMap">
+	UPDATE      SHEM_HEALTH.TB_SES_QUST_TYPE_DETL
+	SET         DEL_YN          = 'Y',
+	            UPDATE_DT       = SYSDATE,
+	            UPDATE_USER_ID  = #{updateUserId}
+	WHERE       1=1
+	AND         QUST_TYPE_GRP_NO= ${qustTypeGrpNo}
 	</update>
 	
 </mapper>
