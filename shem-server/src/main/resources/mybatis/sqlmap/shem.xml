@@ -185,6 +185,10 @@
         ,SORT_NO
         ,ORG_TYPE
         ,BAND_YN
+        ,UP_ORG_NM_1
+        ,UP_ORG_NM_2
+        ,UP_ORG_NM_3
+        ,CREAT_DT
 	 )
 	 VALUES
 	 (
@@ -214,6 +218,10 @@
         ,#{sortNo}
         ,#{orgType}
         ,#{bandYn}
+        ,#{upOrgNm1}
+        ,#{upOrgNm2}
+        ,#{upOrgNm3}
+        ,SYSDATE
 	 )
     </insert>
 
