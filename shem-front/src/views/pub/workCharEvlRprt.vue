@@ -4,9 +4,10 @@
             <div class="group_tree_wrap left">
                 <div class="group_tree">
                     <OrgPersonTree
-                selection-mode="single"
-                @nodeSelect="onNodeSelect"
-                @nodeUnselect="onNodeUnselect"></OrgPersonTree>
+                    selection-mode="single"
+                    @nodeSelect="onNodeSelect"
+                    @nodeUnselect="onNodeUnselect">
+                    </OrgPersonTree>
                 </div>
             </div>
             <div class="w1600 border_box left">

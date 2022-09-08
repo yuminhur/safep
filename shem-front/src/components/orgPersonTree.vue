@@ -11,7 +11,8 @@
         :value="orgList"
         @nodeSelect="onNodeSelect"
         @nodeUnselect="onNodeUnselect"
-        v-model:selectionKeys="selectedKeys">
+        v-model:selectionKeys="selectedKeys"
+        >
         </Tree>
 </template>
 

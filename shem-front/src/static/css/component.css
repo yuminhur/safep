@@ -112,6 +112,7 @@
 
 /*Tree*/
 .p-treenode {font-size:13px;background-color: #fff;}
+.p-treenode-label {text-align:left;}
 .p-tree-toggler-icon {font-size:12px;}
 .p-tree .p-treenode-children {padding:0 0 0 0.6rem;}
 .pi-chevron-right {font-size:10.5px;}

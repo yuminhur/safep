@@ -291,6 +291,9 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .wrap {height:calc(100vh - 173px);position:relative;padding:30px 0px;text-align: center;}
 .wrap .wrap_cont {overflow:hidden;display:inline-block;}
 .wrap .wrap_cont .group_tree_wrap .p-tree {width:250px;height:94%;overflow:auto;margin-top:10px;border:none;padding:0;}
+.wrap .wrap_cont .p-tree .p-tree-container .p-treenode .p-treenode-content {min-width:200px;max-width:300px;overflow-x:auto;}
+
+
 .wrap .wrap_cont > div:last-child {margin-left:10px;height:calc(100vh - 233px);}
 .wrap .wrap_cont .group_tree_wrap .group_tree {height:calc(100vh - 233px);background-color: #fff;padding:15px 10px;border:1px solid #e3e3e3;border-radius: 5px;position:relative;}
 .tree_search_wrap {background-color:fff;position: sticky;top:0;z-index: 100;}
