@@ -37,9 +37,9 @@
                                     <Button label="Excel download" icon="pi pi-file-excel" v-on:click="downExcel"></Button>
                                 </div>
                                 <div class="search_area">
-                                    <Dropdown v-model="params.srvyEnfcYy"     :options="codeList.srvyEnfcYyList"     optionLabel="cdNm"   optionValue="cdVal"  placeholder="시행년도" />
-                                    <Dropdown v-model="params.srvyNo"         :options="codeList.srvyNmList"         optionLabel="srvyNm" optionValue="srvyNo" placeholder="평가명" />
-                                    <Dropdown v-model="params.srvyPrcsStatCd" :options="codeList.srvyPrcsStatCdList" optionLabel="cdNm"   optionValue="cdVal"  placeholder="전체/실시/미실시" />
+                                    <Dropdown v-model="params.srvyEnfcYy"     :options="codeList.srvyEnfcYyList"     optionLabel="cdNm"   optionValue="cdVal"  placeholder="시행년도" v-on:change="selectSrvyEnfcYy"/>
+                                    <Dropdown v-model="params.srvyNo"         :options="codeList.srvyNmList"         optionLabel="srvyNm" optionValue="srvyNo" placeholder="평가명" v-on:change="changeSrvyNm" />
+                                    <Dropdown v-model="params.srvyPrcsStatCd" :options="codeList.srvyPrcsStatCdList" optionLabel="cdNm"   optionValue="cdVal"  placeholder="전체/실시/미실시" v-on:change="changeSrvyStatCd"/>
                                     <Button label="검색" class="p-button-sm" v-on:click="btnSearch"></Button>
                                 </div>
                             </div>
@@ -104,7 +104,6 @@ export default {
         return {            
             params : {
                 paging          : 'Y'
-              , rowCount        : 50
               , currentIndex    : 0
               , totalCount      : 0
               , first           : 0
@@ -178,12 +177,17 @@ export default {
         changeSrvyNm: function()
         {
             let $this = this;
-            $this.searchJobStrsRprtList(true);
+            //$this.searchJobStrsRprtList(true);
         },
         //설문_진행_상태 선택
         changeSrvyStatCd: function()
         {
             let $this = this;
+            if($this.params.srvyNo =='')
+            {
+                $this.alert('설문 명을 선택해주세요')    
+                return false;
+            }
             $this.searchJobStrsRprtList(true);
         },
         initGrid: function(){
@@ -213,14 +217,13 @@ export default {
         searchJobStrsRprtList: function(isSearch)
         {
             let $this = this;
-
-            if ( $this.WebUtil.isNull($this.params.orgId) && $this.WebUtil.isNull($this.params.userId) ) {
-                this.alert('조직도에서 조회할 부서를 선택하세요');
+            
+            if($this.params.orgId =='' || $this.params.userId =='')
+            {
+                $this.alert('조직도에서 대상을 선택해주세요')    
                 return false;
             }
-
             $this.rprtData.rprtList = [];
-
             if (isSearch)
             {
                 $this.params.currentIndex = 0;
@@ -228,19 +231,11 @@ export default {
             }
 
             let params = _.extend({}, $this.paging,$this.params);
-            console.log(params);
             $this.doPost("/ses/rprt/jobStrsEvlRprt/searchJobStrsRprtList.ss", params).then(function(response)
             { 
                 if ( response.data.rtnCd === '00' )
                 {
                     $this.rprtData.rprtList = response.data.rtnData.jobStrsRprtList;
-                    _.forEach($this.rprtData.rprtList, function(rprt) {
-                        let blngOrg = $this.setBlngOrgInfo(rprt);
-                        rprt.upprOrgId3 = blngOrg[0];
-                        rprt.upprOrgId2 = blngOrg[1];
-                        rprt.upprOrgId1 = blngOrg[2];
-                    });
-
                     $this.params.totalCount = response.data.totalCount;
                 }
                 else 
@@ -250,51 +245,10 @@ export default {
                 }
             });
         },
-        setBlngOrgInfo: function(data) {
-
-            const arrRemoveOrgNm = ['사장', '생산담당(생)', '생산당담(생)'];
-            let empType = 'C';
-
-            if ( data.unitFullId.indexOf('DKSM') > -1 ) {
-                empType = 'M';
-            } 
-
-            let blngOrg = data.unitFullName.split('\\').slice(3);
-            _.forEach(arrRemoveOrgNm, function(removeOrgNm) {
-                let fidx = _.findIndex(blngOrg, function(orgNm) { return orgNm === removeOrgNm; });
-                if ( fidx > -1 ) {
-                    blngOrg.splice(fidx, 1);
-                }
-            });
-            
-            while(blngOrg.length < 3) {
-                if ( empType === 'M' ) {
-                    if ( blngOrg.length === 1 ) {
-                        if ( blngOrg.some(orgNm => orgNm === '비서팀') ) {
-                            blngOrg.unshift('');
-                        } else {
-                            blngOrg.push('');
-                        }
-                    }
-                    
-                    blngOrg.unshift('');
-                    
-                } else {
-                    blngOrg.push('');
-                }
-            }
-            // console.log(blngOrg);
-            return blngOrg;
-        },
         //검색 버튼
         btnSearch: function()
         {
             let $this = this;
-            if($this.params.orgId =='' || $this.params.userId)
-            {
-                $this.alert('조직도에서 대상을 선택해주세요')    
-                return false;
-            }
             $this.searchJobStrsRprtList(false);
         },  
         //분석표 팝업
@@ -307,7 +261,7 @@ export default {
         downExcel: function() 
         {
             let $this  = this;
-            if($this.params.orgId =='' || $this.params.userId)
+            if($this.params.orgId =='' || $this.params.userId =='')
             {
                 $this.alert('조직도에서 대상을 선택해주세요')    
                 return false;

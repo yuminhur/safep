@@ -16,7 +16,7 @@
                     ref="dt"
                     dataKey="id"
                     :paginator="true"
-                    v-model:rows="paging.pageCount"
+                    v-model:rows="paging.rowCount"
                     :rowsPerPageOptions="paging.rowsPerPageOptions" 
                     responsiveLayout="scroll"
                     v-model:first="params.first"
@@ -116,7 +116,6 @@ export default {
         return {            
             params : {
                 paging          : 'Y'
-              , rowCount        : 5
               , currentIndex    : 0
               , totalCount      : 0
               , first           : 0
@@ -189,6 +188,7 @@ export default {
                 }
                 else
                 {
+                    $this.params.totalCount = 0;
                     $this.alert(response.data.rtnMsg);    
                 }
             });
@@ -206,12 +206,17 @@ export default {
         changeSrvyNm: function()
         {
             let $this = this;
-            $this.searchWorkCharRprtList(true);
+            //$this.searchWorkCharRprtList(true);
         },
         //설문_진행_상태 선택
         changeSrvyStatCd: function()
         {
             let $this = this;
+            if($this.params.srvyNo =='')
+            {
+                $this.alert('설문 명을 선택해주세요')    
+                return false;
+            }
             $this.searchWorkCharRprtList(true);
         },
         initGrid: function(){
@@ -262,7 +267,7 @@ export default {
                 $this.params.currentIndex = 0;
                 $this.params.first        = 0;
             }
-            let params = _.extend({}, $this.params);
+            let params = _.extend({}, $this.paging,$this.params);
             $this.doPost("/ses/rprt/workCharEvlRprt/searchWorkCharRprtList.ss", params).then(function(response)
             { 
                 if ( response.data.rtnCd === '00' )
