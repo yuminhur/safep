@@ -26,7 +26,7 @@
  
 /*table*/
 .vue-html2pdf .layout-container[data-v-1bae9565] {background-color:none;}
-.p-datatable .p-datatable-header {background-color:#fff;border:none;padding:0.6rem 0rem;}
+.p-datatable .p-datatable-header {background-color:#fff;border:none;padding:0 0 0.6rem;}
 .p-datatable .p-paginator-bottom {margin-top:15px;border:0px;}
 .p-paginator .p-paginator-pages .p-paginator-page.p-highlight {border-radius:50%;}
 .p-datatable .p-datatable-thead {

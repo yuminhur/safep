@@ -174,7 +174,7 @@
             </div>
 
             <div class="right border_box">
-                <div class="input_lg">
+                <div>
                     <InputText :disabled="true" class="p-inputtext-sm" type="text" v-model="seltQustTypeGrpNm" placeholder="질문유형 명" />
                 </div>
                 <div>
