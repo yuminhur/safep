@@ -1,6 +1,6 @@
 <template>
     <div class="w1800 cont center">
-        <div class="tit_a">설문관리</div>
+        <div class="tit_a">설문 관리</div>
         <br><br>
         <div class="border_box_n">
             <ul class="search_list">

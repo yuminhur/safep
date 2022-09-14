@@ -27,7 +27,7 @@
                         </div>
                     </li>
                     <li @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
-                        <a href="#">안전특성평가</a>
+                        <a href="#">안전특성 평가</a>
                         <div class="sub_menu">
                             <router-link to="/ses/srvy/srvyGuide/WORK_CHAR">평가하기</router-link>
                             <router-link to="/ses/srvy/workCharEvlRsltSrch">결과보기</router-link>
@@ -37,13 +37,13 @@
                     <li v-if="isOper" @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
                         <a href="#">기준관리</a>
                         <div class="sub_menu">
-                            <router-link to="/ses/stnd/srvyMng">설문관리</router-link>
-                            <router-link to="/ses/stnd/qustTypeMng">질문유형관리</router-link>
-                            <router-link to="/ses/stnd/examTypeMng">보기유형관리</router-link>
-                            <router-link to="/ses/stnd/qustMng">질문관리</router-link>
-                            <router-link to="/ses/stnd/srvyTrgtMng">설문대상관리</router-link>
-                            <router-link to="/ses/stnd/rsltSrchAuthMng">결과조회권한관리</router-link>
-                            <router-link to="/ses/stnd/jobStrsEvlRefMng">참고치관리</router-link>
+                            <router-link to="/ses/stnd/srvyMng">설문 관리</router-link>
+                            <router-link to="/ses/stnd/qustTypeMng">질문 유형 관리</router-link>
+                            <router-link to="/ses/stnd/examTypeMng">보기 유형 관리</router-link>
+                            <router-link to="/ses/stnd/qustMng">질문 관리</router-link>
+                            <router-link to="/ses/stnd/srvyTrgtMng">설문 대상 관리</router-link>
+                            <router-link to="/ses/stnd/rsltSrchAuthMng">결과 조회 권한 관리</router-link>
+                            <router-link to="/ses/stnd/jobStrsEvlRefMng">직무스트레스 참고치 관리</router-link>
                         </div>
                     </li>
                 </ul>
