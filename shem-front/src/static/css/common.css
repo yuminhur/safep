@@ -122,12 +122,13 @@ footer .w1200 {border-top:1px solid #e3e3e3;padding:25px 0px;}
 
 /*설문 guide 페이지*/
 .survey_guide_wrap {position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);}
-.survey_guide {text-align:left;margin-bottom:30px;}
+.survey_guide_wrap .border_box {padding:40px !important;}
+.survey_guide {text-align:left;margin-bottom:20px;}
 .survey_guide li {margin-bottom:15px;}
 .survey_guide li:last-child {margin-bottom:0px;}
 .survey_guide .contact_num {color:#AFAFAF;}
 .survey_guide .limit_caution {font-size:12px;vertical-align: middle;text-decoration: underline;}
-.guide_caution {width:100%;font-size:14px;background:#FCF4F4;color:#C51F2A;padding:10px 0;border-radius:5px;}
+.guide_caution {width:100%;font-size:14px;background:#FCF4F4;color:#C51F2A;padding:10px 0;border-radius:3px;}
 
 /*검색 영역*/
 .search_list_wrap {overflow: hidden;}
