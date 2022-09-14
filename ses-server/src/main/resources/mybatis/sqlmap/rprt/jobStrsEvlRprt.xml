@@ -79,7 +79,53 @@
       <if test ="userId != null and userId != '' ">
       AND     C.SOCIAL_PER_ID = #{userId}	</if>
       <if test ="srvyPrcsStatCd != null and srvyPrcsStatCd != '' ">
-      AND     A.SRVY_PRCS_STAT_CD = #{srvyPrcsStatCd}</if>
+      AND     A.SRVY_PRCS_STAT_CD = #{srvyPrcsStatCd}</if> 
+      ORDER BY TO_NUMBER(SUBSTR(D.UNIT_FULL_SORT_KEY||'\', 1, INSTR(D.UNIT_FULL_SORT_KEY||'\', '\', 1)-1))
+			 , TO_NUMBER(NVL(SUBSTR(D.UNIT_FULL_SORT_KEY||'\', INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 1)+1, (INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)-INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 1))-1), 0))
+			 , TO_NUMBER(NVL(SUBSTR(D.UNIT_FULL_SORT_KEY||'\', INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)+1, (INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)-INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 2))-1), 0))
+			 , TO_NUMBER(NVL(SUBSTR(D.UNIT_FULL_SORT_KEY||'\', INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)+1, (INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)-INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 3))-1), 0))
+			 , TO_NUMBER(NVL(SUBSTR(D.UNIT_FULL_SORT_KEY||'\', INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)+1, (INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)-INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 4))-1), 0))
+			 , TO_NUMBER(NVL(SUBSTR(D.UNIT_FULL_SORT_KEY||'\', INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)+1, (INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)-INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 5))-1), 0))
+			 , TO_NUMBER(NVL(SUBSTR(D.UNIT_FULL_SORT_KEY||'\', INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)+1, (INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)-INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 6))-1), 0))
+			 , TO_NUMBER(NVL(SUBSTR(D.UNIT_FULL_SORT_KEY||'\', INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)+1, (INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 8)-INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 7))-1), 0))
+			 , D.SORT_KEY
+			 , D.ORG_ID
+	         , CASE WHEN (   SELECT COUNT(*)
+		                     FROM   SHEM_MAIN.ORG_JOBTITLE_SORT_MAPPING A
+		                     WHERE  A.USE_YN     = 'Y'
+		                     AND    A.TITLE_CODE = C.TITLE_CODE ) > 0 
+	                THEN (   SELECT A.MAPPING_CODE
+	                         FROM   SHEM_MAIN.ORG_JOBTITLE_SORT_MAPPING A
+	                         WHERE  A.USE_YN     = 'Y'
+	                         AND    A.TITLE_CODE = C.TITLE_CODE
+	                         AND    ROWNUM = 1 )
+	                ELSE  C.TITLE_CODE
+	                END
+	         , C.PSTN_CODE
+	         , CASE WHEN C.COM_ORG_ID = 'DKS'
+	                AND  (	SELECT COUNT(*)
+	                          FROM   SHEM_MAIN.ORG_JOBLEVEL_SORT_MAPPING B
+	                          WHERE  B.USE_YN     = 'Y'
+	                          AND    B.LEVEL_CODE = C.LEVEL_CODE ) > 0
+	                THEN (	SELECT SUBSTR(B.MAPPING_CODE, 4)
+	                          FROM   SHEM_MAIN.ORG_JOBLEVEL_SORT_MAPPING B
+	                          WHERE  B.USE_YN     = 'Y'
+	                          AND    B.LEVEL_CODE = C.LEVEL_CODE
+	                          AND    ROWNUM     = 1 )
+	                ELSE SUBSTR(C.LEVEL_CODE , 4)
+	                END  DESC
+	         , CASE WHEN C.COM_ORG_ID = 'ITG' 
+	                THEN ''
+	           END
+	         , CASE WHEN C.COM_ORG_ID = 'UNC'
+	                THEN SUBSTR(C.LEVEL_CODE , 4)
+	           END  DESC
+	         , CASE WHEN C.COM_ORG_ID = 'FEI'
+	                THEN ''
+	           END
+	         , C.PROMOTION_DT
+	         , C.ENTER_DT
+	         , C.DISPLAY_NAME
    )       
    </sql>
 
