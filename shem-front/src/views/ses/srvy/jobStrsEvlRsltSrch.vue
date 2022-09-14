@@ -146,9 +146,8 @@
                         <template #body="rslt">
                             <template v-if="!!rslt.data.refVal">
                                 귀하의 항목별 점수와 참고치는 <strong>{{rslt.data.refVal}}</strong>입니다.
-                                <br>점수가 <strong>{{rslt.data.str1}}</strong> 직무스트레스가 상대적으로
-                                <br><strong>{{rslt.data.str2}}</strong> 것을 의미합니다. 각 항목별 참고치의
-                                <br>점수가 낮은 방향으로 <strong>유지</strong>가 필요합니다.
+                                <br>점수가 <strong>{{rslt.data.str1}}</strong> 직무스트레스가 상대적으로 <strong>{{rslt.data.str2}}</strong> 것을 의미합니다.<br>
+                                각 항목별 참고치의 점수가 낮은 방향으로 <strong>유지</strong>가 필요합니다.
                             </template>
                         </template>                
                     </Column>
