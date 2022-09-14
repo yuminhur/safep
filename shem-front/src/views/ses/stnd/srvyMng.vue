@@ -47,7 +47,7 @@
             <DataTable
                 ref="dt"
                 dataKey="id"
-                :value="srvyMngList" 
+                :value="srvyMngList"
                 :lazy="true" 
                 :paginator="true" 
                 v-model:rows="paging.rowCount"
