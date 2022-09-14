@@ -4,15 +4,12 @@
         <br><br>
         <div class="box_wrap">
             <div class="left border_box">
-                <div class="search_area">
-                    <ul class="search_list">
-                        <li>
-                            <span class="dot_text">보기유형명</span><br>
-                            <InputText class="p-inputtext-sm" type="text" v-model="params.examTypeNm" placeholder="보기유형" @keyup.enter="enterKey()"/>
-                        </li>
-                    </ul>
-                    <a hef="#" class="btn_next_m center" @click="searchExamBase()">검색</a>
+                <div class="input_lg">
+                    <span class="dot_text">보기유형명</span>
+                    <InputText class="p-inputtext-sm" type="text" v-model="params.examTypeNm" placeholder="보기유형" @keyup.enter="enterKey()"/>
+                    <a @click="searchExamBase()">검색</a>
                 </div>
+                <div class="line"></div>
                 <div class="header_btns" style="text-align:right">
                     <a class="table_icons" @click="addRowBase()"><i class="pi pi-plus"></i></a>
                     <a class="table_icons" @click="delRowBase()"><i class="pi pi-minus"></i></a>
@@ -57,9 +54,10 @@
             </div>
             <div class="right border_box">
                 <div class="input_lg">
+                    <span class="dot_text">보기유형명</span>
                     <InputText :disabled="true" class="p-inputtext-sm" type="text" v-model="seltExamTypeNm" placeholder="보기유형 명" />
                 </div>                
-                <br>
+                <div class="line"></div>
                 <div class="header_btns" style="text-align:right">
                     <a class="table_icons" @click="addRowDetl()"><i class="pi pi-plus" ></i></a>
                     <a class="table_icons" @click="delRowDetl()"><i class="pi pi-minus"></i></a>

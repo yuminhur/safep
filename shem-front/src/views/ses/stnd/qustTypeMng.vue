@@ -119,6 +119,7 @@
         <br><br>
         <div class="box_wrap">
             <div class="left border_box">
+                <!--
                 <div class="search_area">
                     <ul class="search_list">
                         <li>
@@ -132,6 +133,17 @@
                     </ul>
                     <a hef="#" class="btn_next_m center" @click="searchQustBase()">검색</a>
                 </div>
+            -->
+
+                <div class="input_lg">
+                    <span class="dot_text">설문구분</span>
+                    <Dropdown v-model="srchSrvyDivCd" :options="srchSrvyDivCdList" optionValue="key" optionLabel="val" placeholder="설문구분" />
+                    <span class="dot_text" style="margin-left:15px">질문유형명</span>
+                    <InputText class="p-inputtext-sm" style="width:155px" type="text" v-model="srchQustTypeGrpNm" placeholder="질문유형" @keyup.enter="enterKey()"/>
+                    <a @click="searchQustBase()">검색</a>
+                </div>
+
+                <div class="line"></div>
                 <div class="header_btns" style="text-align:right">
                     <a href="#none" class="table_icons" @click="addRowBase()"><i class="pi pi-plus"></i></a>
                     <a href="#none" class="table_icons" @click="delRowBase()"><i class="pi pi-minus"></i></a>
@@ -174,16 +186,19 @@
             </div>
 
             <div class="right border_box">
-                <div>
+                <div class="input_lg">
+                    <span class="dot_text">질문유형명</span>
                     <InputText :disabled="true" class="p-inputtext-sm" type="text" v-model="seltQustTypeGrpNm" placeholder="질문유형 명" />
                 </div>
+                <!--
                 <div>
                     <InputText :disabled="true" class="p-inputtext-sm" type="text" v-model="seltRow.qustTypeCd" placeholder="상위코드" />
                 </div>
                 <div>
                     <InputText :disabled="true" class="p-inputtext-sm" type="text" v-model="seltRow.qustTypeNm" placeholder="상위코드명" />
                 </div>
-                <br>
+                -->
+                <div class="line"></div>
                 <div class="header_btns" style="text-align:right">
                     <a href="#none" class="table_icons" @click="addRowDetl()"><i class="pi pi-plus"></i></a>
                     <a href="#none" class="table_icons" @click="delRowDetl()"><i class="pi pi-minus"></i></a>
