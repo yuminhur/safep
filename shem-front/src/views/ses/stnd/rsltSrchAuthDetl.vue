@@ -430,6 +430,11 @@ export default {
         searchSrchAuth: function(isSearch)
         {
             let $this = this;    
+            if(WebUtil.isNull($this.srvyInfo.srvyNo))
+            {
+                alert("설문을 선택해주세요");
+                return false;
+            }
             $this.srchAuthInfo.srchRsltList = [];
 
             if ( isSearch ) 
@@ -469,6 +474,12 @@ export default {
         searchTrgtAuth: function(isSearch)
         {
             let $this = this;    
+            
+            if(WebUtil.isNull($this.srvyInfo.srvyNo))
+            {
+                alert("설문을 선택해주세요");
+                return false;
+            }
             $this.trgtAuthInfo.srchRsltList = [];
 
             if ( isSearch ) 
@@ -620,11 +631,6 @@ export default {
         valid: function()
         {
             let $this = this;
-            if(WebUtil.isNull($this.srvyInfo.srvyNo))
-            {
-                alert("설문을 선택해주세요");
-                return false;
-            }
             if($this.srchAuthInfo.insertList == null || $this.srchAuthInfo.insertList.length == 0 )
             {
                 alert("조회자를 저장목록에 추가해주세요");

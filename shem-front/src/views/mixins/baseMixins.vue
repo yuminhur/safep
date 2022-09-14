@@ -15,7 +15,7 @@ const baseMixins = {
             IMAGE_URL : 'https://band.dongkuk.com/service/getProfileImage.action?socialPerId=',
             paging: {
                 paging        : 'Y',
-                pageCount     : 20,
+                rowCount      : 20,
                 currentPageNo : 0,
                 rowsPerPageOptions: [20, 50, 100]
             },

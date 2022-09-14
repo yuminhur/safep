@@ -16,7 +16,7 @@
                         ref="dt"
                         dataKey="id"
                         :paginator="true"
-                        v-model:rows="paging.pageCount"
+                        v-model:rows="paging.rowCount"
                         :rowsPerPageOptions="paging.rowsPerPageOptions" 
                         responsiveLayout="scroll"
                         v-model:first="params.first"
@@ -28,7 +28,7 @@
                         @page="onPage($event)"
                         v-model:selection="rprtData.selectedCustomers" 
                         :rowHover="true" 
-                        :resizableColumns="false">
+                        :resizableColumns="true">
                         <!-- 엑셀 다운로드 -->
                         <template #header>
                             <div style="overflow: hidden;">
@@ -40,7 +40,7 @@
                                     <Dropdown v-model="params.srvyEnfcYy"     :options="codeList.srvyEnfcYyList"     optionLabel="cdNm"   optionValue="cdVal"  placeholder="시행년도" />
                                     <Dropdown v-model="params.srvyNo"         :options="codeList.srvyNmList"         optionLabel="srvyNm" optionValue="srvyNo" placeholder="평가명" />
                                     <Dropdown v-model="params.srvyPrcsStatCd" :options="codeList.srvyPrcsStatCdList" optionLabel="cdNm"   optionValue="cdVal"  placeholder="전체/실시/미실시" />
-                                    <Button label="검색" class="p-button-sm" v-on:click="searchJobStrsRprtList(true)"></Button>
+                                    <Button label="검색" class="p-button-sm" v-on:click="btnSearch"></Button>
                                 </div>
                             </div>
                         </template>
@@ -75,24 +75,23 @@
 </template>
 <script>
  
-import InputText     from 'primevue/inputtext'
-import Dropdown      from 'primevue/dropdown'
-import DataTable     from 'primevue/datatable'
-import Column        from 'primevue/column'
-import ColumnGroup   from 'primevue/columngroup'
-import Row           from 'primevue/row'
-import Button        from 'primevue/button'
-import OrgPersonTree from '@/components/orgPersonTree.vue'
-import baseMixins    from '@/views/mixins/baseMixins.vue'
+import baseMixins                 from '@/views/mixins/baseMixins.vue'
 import { DateUtil, YEAR_FORMAT }  from '@/utils/dateUtil.js'
-
-import JobStrsEvlAnal   from '@/views/ses/srvy/jobStrsEvlAnal.vue'
+import { WebUtil }                from '@/utils/webUtil.js'
+          
+import Dropdown                   from 'primevue/dropdown'
+import DataTable                  from 'primevue/datatable'
+import Column                     from 'primevue/column'
+import ColumnGroup                from 'primevue/columngroup'
+import Row                        from 'primevue/row'
+import Button                     from 'primevue/button'
+import OrgPersonTree              from '@/components/orgPersonTree.vue'
+import JobStrsEvlAnal             from '@/views/ses/srvy/jobStrsEvlAnal.vue'
 
 export default {
     mixins : [baseMixins],
     components: {
-        InputText
-      , Dropdown
+        Dropdown
       , DataTable
       , Column
       , ColumnGroup
@@ -105,7 +104,7 @@ export default {
         return {            
             params : {
                 paging          : 'Y'
-              , rowCount        : 5
+              , rowCount        : 50
               , currentIndex    : 0
               , totalCount      : 0
               , first           : 0
@@ -114,6 +113,7 @@ export default {
               , srvyEnfcYyPerFr : '' //시행 연도 기간 FR
               , srvyEnfcYyPerTo : '' //시행 연도 기간 TO
               , srvyNo          : '' //설문 번호
+              , srvyDivCd       : 'JOB_STRS' //설문 구분 코드
               , srvyNm          : '' //설문 명
               , orgId           : '' //부서 명
               , empNm           : '' //사원 이름
@@ -126,7 +126,7 @@ export default {
               , srvyPrcsStatCdList : [] //설문진행상태코드
             },
             rprtData: {
-                rprtList : [],
+                rprtList : [], 
             },
             upprOrgId1: [],
             selectedCustomers: null,
@@ -147,7 +147,6 @@ export default {
         {
             let $this = this;
             $this.params.srvyEnfcYy = DateUtil.getCurrDate(YEAR_FORMAT);
-            $this.params.orgId      = $this.getSessionOrgId();
         },
         initCdList: function()
         {
@@ -161,12 +160,31 @@ export default {
                 $this.codeList.srvyNmList = dataList;
                 if ( !!$this.codeList.srvyNmList && $this.codeList.srvyNmList.length > 0 ) {
                     $this.params.srvyNo = $this.codeList.srvyNmList[0].srvyNo;
-                    $this.searchJobStrsRprtList(true);
                 }
             });
 
             // 설문진행상태(전체/완료/미완료)
             $this.getCmonCdList('SRVY_PRCS_STAT_CD', $this.codeList.srvyPrcsStatCdList, null, 'Y');
+        },
+        //시행_연도-선택
+        selectSrvyEnfcYy: function()
+        {
+            let $this = this;
+            $this.params.srvyDivCd      = '' ;
+            $this.params.srvyNo         = '' ;
+            $this.params.srvyPrcsStatCd = '' ;
+        }, 
+        //설문_명 선택
+        changeSrvyNm: function()
+        {
+            let $this = this;
+            $this.searchJobStrsRprtList(true);
+        },
+        //설문_진행_상태 선택
+        changeSrvyStatCd: function()
+        {
+            let $this = this;
+            $this.searchJobStrsRprtList(true);
         },
         initGrid: function(){
             let $this = this;
@@ -209,7 +227,8 @@ export default {
                 $this.params.first        = 0;
             }
 
-            let params = _.extend({}, $this.params);
+            let params = _.extend({}, $this.paging,$this.params);
+            console.log(params);
             $this.doPost("/ses/rprt/jobStrsEvlRprt/searchJobStrsRprtList.ss", params).then(function(response)
             { 
                 if ( response.data.rtnCd === '00' )
@@ -264,8 +283,20 @@ export default {
                     blngOrg.push('');
                 }
             }
+            // console.log(blngOrg);
             return blngOrg;
         },
+        //검색 버튼
+        btnSearch: function()
+        {
+            let $this = this;
+            if($this.params.orgId =='' || $this.params.userId)
+            {
+                $this.alert('조직도에서 대상을 선택해주세요')    
+                return false;
+            }
+            $this.searchJobStrsRprtList(false);
+        },  
         //분석표 팝업
         openAnal: function(data)
         {
@@ -276,6 +307,11 @@ export default {
         downExcel: function() 
         {
             let $this  = this;
+            if($this.params.orgId =='' || $this.params.userId)
+            {
+                $this.alert('조직도에서 대상을 선택해주세요')    
+                return false;
+            }
             let params = _.extend({}, $this.params);
             this.doDownExcel('/ses/rprt/jobStrsEvlRprt/searchJobStrsRprtList/excel.ss', params, 'jobStrsEvlRprt.xls');
         },

@@ -16,8 +16,8 @@
                     ref="dt"
                     dataKey="id"
                     :paginator="true"
-                    v-model:rows="params.rowCount"
-                    :rowsPerPageOptions="paging.rowsPerPageOptions"
+                    v-model:rows="paging.pageCount"
+                    :rowsPerPageOptions="paging.rowsPerPageOptions" 
                     responsiveLayout="scroll"
                     v-model:first="params.first"
                     
@@ -39,7 +39,7 @@
                                     <Dropdown v-model="params.srvyEnfcYy"     :options="codeList.srvyEnfcYyList"     optionLabel="cdNm"  selectedValue="''" optionValue="cdVal"  v-on:change="selectSrvyEnfcYy" placeholder="시행년도" />
                                     <Dropdown v-model="params.srvyNo"         :options="codeList.srvyNmList"         optionLabel="srvyNm" optionValue="srvyNo" placeholder="평가명" v-on:change="changeSrvyNm" />
                                     <Dropdown v-model="params.srvyPrcsStatCd" :options="codeList.srvyPrcsStatCdList" optionLabel="cdNm"   optionValue="cdVal"  placeholder="전체/실시/미실시" v-on:change="changeSrvyStatCd"/>
-                                    <Button label="검색" class="p-button-sm" v-on:click="searchWorkCharRprtList(true)"></Button>
+                                    <Button label="검색" class="p-button-sm" v-on:click="btnSearch(true)"></Button>
                                 </div>
                             </div>
                         </template>
@@ -87,30 +87,30 @@
 </template>
 <script> 
 
-import Dropdown    from 'primevue/dropdown'
-import DataTable   from 'primevue/datatable'
-import Column      from 'primevue/column'
-import ColumnGroup from 'primevue/columngroup'
-import Row         from 'primevue/row'
-import Button      from 'primevue/button'
-import baseMixins  from '@/views/mixins/baseMixins.vue'
-import {SessionUtil} from '@/utils/sessionUtil.js'
+import baseMixins      from '@/views/mixins/baseMixins.vue'
+import {SessionUtil}   from '@/utils/sessionUtil.js'
+import { WebUtil }     from '@/utils/webUtil.js'
 
-import WorkCharEvlAnal   from '@/views/ses/srvy/workCharEvlAnal.vue'
-import OrgPersonTree from '@/components/orgPersonTree.vue'
-import { WebUtil } from '@/utils/webUtil.js'
+import Dropdown        from 'primevue/dropdown'
+import DataTable       from 'primevue/datatable'
+import Column          from 'primevue/column'
+import ColumnGroup     from 'primevue/columngroup'
+import Row             from 'primevue/row'
+import Button          from 'primevue/button'
+import OrgPersonTree   from '@/components/orgPersonTree.vue'
+import WorkCharEvlAnal from '@/views/ses/srvy/workCharEvlAnal.vue'
 
 export default {
     mixins : [baseMixins],
     components: {
-    Dropdown,
-    DataTable,
-    Column,
-    ColumnGroup,
-    Row,
-    Button,
-    WorkCharEvlAnal,
-    OrgPersonTree
+    Dropdown
+  , DataTable
+  , Column
+  , ColumnGroup
+  , Row
+  , Button
+  , OrgPersonTree
+  , WorkCharEvlAnal
 },
     data() {
         return {            
@@ -170,14 +170,6 @@ export default {
             $this.getCmonCdList('SRVY_PRCS_STAT_CD',  $this.codeList.srvyPrcsStatCdList,null, 'Y'); 
             $this.searchSrvyNm();
         },
-        //시행_연도-선택
-        selectSrvyEnfcYy: function()
-        {
-            let $this = this;
-            $this.params.srvyDivCd      = '' ;
-            $this.params.srvyNo         = '' ;
-            $this.params.srvyPrcsStatCd = '' ;
-        }, 
         //설문_명 조회
         searchSrvyNm: function()
         {
@@ -193,7 +185,7 @@ export default {
                     $this.codeList.srvyNmList = response.data.rtnData.srvyNmList;
                     $this.params.srvyNo = $this.codeList.srvyNmList[0].srvyNo;   
                     
-                    $this.searchWorkCharRprtList(true);
+                    // $this.searchWorkCharRprtList(true); 초기조회
                 }
                 else
                 {
@@ -202,6 +194,14 @@ export default {
             });
             
         },
+        //시행_연도-선택
+        selectSrvyEnfcYy: function()
+        {
+            let $this = this;
+            $this.params.srvyDivCd      = '' ;
+            $this.params.srvyNo         = '' ;
+            $this.params.srvyPrcsStatCd = '' ;
+        }, 
         //설문_명 선택
         changeSrvyNm: function()
         {
@@ -218,9 +218,9 @@ export default {
             let $this = this;
             $this.colModels  = 
             ([
-                {field: "upprOrgId3"         , header: "최상위"         , hidden : false ,  sortable: true , bodyStyle: {}                           },
-                {field: "upprOrgId2"         , header: "상위"           , hidden : false ,  sortable: true , bodyStyle: {}                           },
-                {field: "upprOrgId1"         , header: "소속"           , hidden : false ,  sortable: true , bodyStyle: {}                           },
+                {field: "blngOrgNm1"         , header: "최상위"         , hidden : false ,  sortable: true , bodyStyle: {}                           },
+                {field: "blngOrgNm2"         , header: "상위"           , hidden : false ,  sortable: true , bodyStyle: {}                           },
+                {field: "blngOrgNm3"         , header: "소속"           , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "empNm"              , header: "이름"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "titleNm"            , header: "직급"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "srvyRd"             , header: "설문 회차"      , hidden : false ,  sortable: true , bodyStyle: {}                           },
@@ -257,7 +257,6 @@ export default {
         {
             let $this = this;            
             $this.rprtData.rprtList = [];
-
             if (isSearch)
             {
                 $this.params.currentIndex = 0;
@@ -268,14 +267,7 @@ export default {
             { 
                 if ( response.data.rtnCd === '00' )
                 {
-                    $this.rprtData.rprtList = response.data.rtnData.workCharRprtList;
-                    _.forEach($this.rprtData.rprtList, function(rprt) {
-                        let blngOrg = $this.setBlngOrgInfo(rprt);
-                        rprt.upprOrgId3 = blngOrg[0];
-                        rprt.upprOrgId2 = blngOrg[1];
-                        rprt.upprOrgId1 = blngOrg[2];
-                    });
-                    
+                    $this.rprtData.rprtList = response.data.rtnData.workCharRprtList;               
                     $this.params.totalCount = response.data.totalCount;
                 }
                 else
@@ -285,42 +277,17 @@ export default {
                 }
             });
         },
-        setBlngOrgInfo: function(data) {
-
-            const arrRemoveOrgNm = ['사장', '생산담당(생)', '생산당담(생)'];
-            let empType = 'C';
-
-            if ( data.unitFullId.indexOf('DKSM') > -1 ) {
-                empType = 'M';
-            } 
-
-            let blngOrg = data.unitFullName.split('\\').slice(3);
-            _.forEach(arrRemoveOrgNm, function(removeOrgNm) {
-                let fidx = _.findIndex(blngOrg, function(orgNm) { return orgNm === removeOrgNm; });
-                if ( fidx > -1 ) {
-                    blngOrg.splice(fidx, 1);
-                }
-            });
-            
-            while(blngOrg.length < 3) {
-                if ( empType === 'M' ) {
-                    if ( blngOrg.length === 1 ) {
-                        if ( blngOrg.some(orgNm => orgNm === '비서팀') ) {
-                            blngOrg.unshift('');
-                        } else {
-                            blngOrg.push('');
-                        }
-                    }
-                    
-                    blngOrg.unshift('');
-                    
-                } else {
-                    blngOrg.push('');
-                }
+        //검색 버튼
+        btnSearch: function()
+        {
+            let $this = this;
+            if($this.params.orgId =='' || $this.params.userId)
+            {
+                $this.alert('조직도에서 대상을 선택해주세요')    
+                return false;
             }
-            // console.log(blngOrg);
-            return blngOrg;
-        },
+            $this.searchWorkCharRprtList(false);
+        },  
         //분석표 팝업
         openAnal: function(data)
         {
@@ -331,6 +298,11 @@ export default {
         downExcel: function() 
         {
             let $this  = this;
+            if($this.params.orgId =='' || $this.params.userId)
+            {
+                $this.alert('조직도에서 대상을 선택해주세요')    
+                return false;
+            }
             let params = _.extend({}, $this.params);
             this.doDownExcel('/ses/rprt/workCharEvlRprt/searchWorkCharRprtList/excel.ss', params, 'workCharEvlRprt.xls');
         },

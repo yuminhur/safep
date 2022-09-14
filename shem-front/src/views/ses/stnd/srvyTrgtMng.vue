@@ -183,7 +183,6 @@ export default {
             });
         },
         onPageBase(event) {
-            console.log(event);
             this.trgtBaseParams.currentIndex = event.page;
             this.searchSrvyTrgtBaseList(false);
         },
