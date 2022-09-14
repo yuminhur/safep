@@ -132,23 +132,138 @@
    )     
    </sql>
 
-   <select id="searchWorkCharRprtList" resultType="mybatisMap">
-   <include refid="search" />
-   <if test='paging.equals("Y")' >
-   	  <include refid="SYS.PAGE" />	</if>
-   <if test='paging.equals("N")' >
-      SELECT   *
-      FROM     _TMP   				</if>
+   <select id="searchWorkCharRprtList" resultType="MybatisMap">
+       <include refid="search" />
+       <if test='paging.equals("Y")' >
+       	  <include refid="SYS.PAGE" />	</if>
+       <if test='paging.equals("N")' >
+          SELECT   *
+          FROM     _TMP   				</if>
    </select>
    
    <select id="searchWorkCharRprtTotalCount" resultType="int">
-   <include refid="search" />
-   SELECT COUNT(1)
-   FROM   _TMP
-   </select>
-   
+       <include refid="search" />
+           SELECT COUNT(1)
+           FROM   _TMP
+       </select>
+       
    <select id ="excelDownLoadWorkCharRprtList" resultType="MybatisMap">
-   
+       SELECT  SB.SRVY_ENFC_YY                                     AS SRVY_ENFC_YY             --설문_시행_년
+             , SB.SRVY_NM                                          AS SRVY_NM                  --설문_명
+             , ST.SRVY_RD                                          AS SRVY_RD                  --설문_회차
+             , OU.BLNG_ORG_NM_1                                    AS BLNG_ORG_NM_1            --소속_부서_명_1
+             , OU.BLNG_ORG_NM_2                                    AS BLNG_ORG_NM_2            --소속_부서_명_2
+             , OU.BLNG_ORG_NM_3                                    AS BLNG_ORG_NM_3            --소속_부서_명_3
+             , OP.DISPLAY_NAME                                     AS EMP_NM                   --이름
+             , ( SELECT NAME                                                                   
+                 FROM   SHEM_MAIN.ORG_JOBTITLE                                                 
+                 WHERE  TITLE_CODE = OP.TITLE_CODE)                AS TITLE_NM                 --직급
+             , ( SELECT CD.CD_NM                                                               
+                 FROM   SHEM_MAIN.TB_SHEM_CD_DETL CD                                           
+                 WHERE  1=1                                                                    
+                 AND    CD.CD_GRP = 'JOB_DIV_CD'                                               
+                 AND    CD.CD_VAL = SUBSTR(OU.UNIT_FULL_ID, 9, 4)) AS JOB_DIV_NM               --직무_구분_코드
+             , OP.SABUN                                            AS EMP_NO                   --사번
+             , TRUNC(MONTHS_BETWEEN(SYSTIMESTAMP, OP.ENTER_DT)/12) AS CNSV_PER                 --근속_기간
+             , (SELECT CD_NM
+                FROM   SHEM_MAIN.TB_SHEM_CD_DETL
+                WHERE  CD_GRP = 'SEX_CD'
+                AND    CD_VAL = WCER.SEX_CD) AS SEX_NM --성별
+             , TRUNC(MONTHS_BETWEEN(SYSTIMESTAMP, OP.BIRTH_DT)/12) AS AGE                      --나이
+             , WCER.OBSR_VAL                                       AS OBSR_VAL                 --준수_값	
+             , WCER.HABI_VAL                                       AS HABI_VAL                 --습관_값	
+             , WCER.ATTN_VAL                                       AS ATTN_VAL                 --주의력_값
+             , WCER.SAFE_KNOW_VAL                                  AS SAFE_KNOW_VAL            --안전_지식_값
+             , WCER.SAFE_BHVR_AVG_VAL                              AS SAFE_BHVR_AVG_VAL        --안전_행동_평균_값	
+             , WCER.SAFE_BHVR_AVG_GRAD                             AS SAFE_BHVR_AVG_GRAD       --안전_행동_평균_등급          
+             , WCER.SAFE_BHVR_AVG_VAL||'/'||SAFE_BHVR_AVG_GRAD     AS SAFE_BHVR_AVG_VAL_GRAD   --안전_행동_평균_값/등급	             
+             , WCER.MSTK_VAL                                       AS MSTK_VAL                 --실수_값	                            
+             , WCER.OFNS_VAL                                       AS OFNS_VAL                 --위반_값	                            
+             , WCER.MTAL_CONF_VAL                                  AS MTAL_CONF_VAL            --심적_갈등_값                           
+             , WCER.HLTH_PRBL_VAL                                  AS HLTH_PRBL_VAL            --건강_문제_값                           
+             , WCER.ISCR_BHVR_AVG_VAL                              AS ISCR_BHVR_AVG_VAL        --불안전_행동_평균_값                       
+             , WCER.ISCR_BHVR_AVG_GRAD                             AS ISCR_BHVR_AVG_GRAD       --불안전_행동_평균_등급                  
+             , WCER.ISCR_BHVR_AVG_VAL||'/'||ISCR_BHVR_AVG_GRAD     AS ISCR_BHVR_AVG_VAL_GRAD   --불안전_행동_평균_값/등급	                    
+             , WCER.BRK_BHVR_VAL                                   AS BRK_BHVR_VAL             --이탈_행동_값	                        
+             , WCER.SAFE_KNLG_VAL                                  AS SAFE_KNLG_VAL            --안전_소양_값	                        
+             , WCER.SAFE_KNLG_GRAD                                 AS SAFE_KNLG_GRAD           --안전_소양_등급                        
+             , WCER.SAFE_KNLG_VAL||'/'||SAFE_KNLG_GRAD             AS SAFE_KNLG_VAL_GRAD       --안전_소양_값/등급	 	                        
+             , WCER.ACDT_EXPR_DGR_VAL                              AS ACDT_EXPR_DGR_VAL        --사고_경험_정도_값	                    
+       FROM    SHEM_HEALTH.TB_SES_SRVY_TRGT ST
+               INNER JOIN SHEM_HEALTH.TB_SES_SRVY_BASE SB
+                       ON SB.SRVY_NO     = ST.SRVY_NO
+    	   	  	      AND SB.SRVY_DIV_CD = #{srvyDivCd}
+    	   	  	      AND SB.DEL_YN      = 'N'
+               INNER JOIN SHEM_MAIN.ORG_PERSON OP
+                       ON OP.SOCIAL_PER_ID = ST.TRGT_USER_ID
+               INNER JOIN SHEM_MAIN.ORG_UNIT OU
+                       ON OU.ORG_ID = OP.ORG_ID
+               LEFT OUTER JOIN SHEM_HEALTH.TB_SES_WORK_CHAR_EVL_RSLT WCER
+    		               ON WCER.SRVY_NO = ST.SRVY_NO
+    		              AND WCER.TRGT_USER_ID = ST.TRGT_USER_ID
+    		              AND WCER.SRVY_RD = ST.SRVY_RD           
+        WHERE   1 = 1
+        AND     ST.SRVY_RD = ( SELECT MAX(SRVY_RD)
+                               FROM   SHEM_HEALTH.TB_SES_SRVY_TRGT X
+     	                       WHERE  1 = 1
+     	                       AND    X.SRVY_NO      = ST.SRVY_NO
+                               AND    X.TRGT_USER_ID = ST.TRGT_USER_ID
+                               AND    X.SRVY_RD      = ST.SRVY_RD)
+      <if test ="srvyEnfcYy     != null and srvyEnfcYy != '' ">
+        AND     SB.SRVY_ENFC_YY = #{srvyEnfcYy}               </if>
+        AND     SB.SRVY_NO = #{srvyNo}
+      <if test ="orgId          != null and orgId != '' ">
+        AND      OU.UNIT_FULL_ID LIKE '%'||#{orgId}||'%'      </if>
+      <if test ="userId         != null and userId != '' ">
+        AND     OP.SOCIAL_PER_ID = #{userId}	              </if>
+      <if test ="srvyPrcsStatCd != null and srvyPrcsStatCd != '' ">
+        AND      ST.SRVY_PRCS_STAT_CD = #{srvyPrcsStatCd}     </if>
+        ORDER BY TO_NUMBER(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', 1, INSTR(OU.UNIT_FULL_SORT_KEY||'\', '\', 1)-1))
+               , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 1)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)-INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 1))-1), 0))
+               , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)-INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 2))-1), 0))
+               , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)-INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 3))-1), 0))
+               , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)-INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 4))-1), 0))
+               , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)-INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 5))-1), 0))
+               , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)-INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 6))-1), 0))
+               , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 8)-INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 7))-1), 0))
+               , OU.SORT_KEY
+               , OU.ORG_ID
+               , CASE WHEN ( SELECT COUNT(*)
+                             FROM   SHEM_MAIN.ORG_JOBTITLE_SORT_MAPPING A
+                             WHERE  A.USE_YN     = 'Y'
+                             AND    A.TITLE_CODE = OP.TITLE_CODE ) > 0 
+                      THEN ( SELECT A.MAPPING_CODE
+                             FROM   SHEM_MAIN.ORG_JOBTITLE_SORT_MAPPING A
+                             WHERE  A.USE_YN     = 'Y'
+                             AND    A.TITLE_CODE = OP.TITLE_CODE
+                             AND    ROWNUM = 1 )
+                      ELSE  OP.TITLE_CODE
+                      END
+                , OP.PSTN_CODE
+                , CASE WHEN OP.COM_ORG_ID = 'DKS'
+                       AND  ( SELECT COUNT(*)
+                              FROM   SHEM_MAIN.ORG_JOBLEVEL_SORT_MAPPING B
+                              WHERE  B.USE_YN     = 'Y'
+                              AND    B.LEVEL_CODE = OP.LEVEL_CODE ) > 0
+                      THEN ( SELECT SUBSTR(B.MAPPING_CODE, 4)
+                             FROM   SHEM_MAIN.ORG_JOBLEVEL_SORT_MAPPING B
+                             WHERE  B.USE_YN     = 'Y'
+                             AND    B.LEVEL_CODE = OP.LEVEL_CODE
+                             AND    ROWNUM     = 1 )
+                      ELSE SUBSTR(OP.LEVEL_CODE , 4)
+                      END  DESC
+                , CASE WHEN OP.COM_ORG_ID = 'ITG' 
+                       THEN ''
+                  END
+                , CASE WHEN OP.COM_ORG_ID = 'UNC'
+                       THEN SUBSTR(OP.LEVEL_CODE , 4)
+                  END  DESC
+                , CASE WHEN OP.COM_ORG_ID = 'FEI'
+                       THEN ''
+                  END
+                , OP.PROMOTION_DT
+                , OP.ENTER_DT
+                , OP.DISPLAY_NAME
    </select>
    
 </mapper>
