@@ -63,7 +63,7 @@ export default {
                         });
                     }
 
-                    if ( !!list && list.length === $this.paging.pageCount ) {
+                    if ( !!list && list.length === $this.paging.rowCount ) {
                         state.loaded();
                     } else {
                         state.complete();
