@@ -75,10 +75,52 @@
 		    ORDER BY TSB.SRVY_ENFC_YY                                                          --설문_시행_연도
 				   , TSB.SRVY_DIV_CD                                                           --설문_구분_코드
 				   , TSB.SRVY_NO                                                               --설문_번호
-				   , OUS.UNIT_FULL_SORT_KEY                                                    --조회자_전체_부서_정렬
-				   , OJS.PSTN_CODE                                                             --조회자_직위_코드
-				   , OUT.UNIT_FULL_SORT_KEY                                                    --대상자_전체_부서_정렬
-				   , OJT.PSTN_CODE                                                             --대상자_직위_코드
+				   , TO_NUMBER(SUBSTR(OUS.UNIT_FULL_SORT_KEY||'\', 1, INSTR(OUS.UNIT_FULL_SORT_KEY||'\', '\', 1)-1))
+				   , TO_NUMBER(NVL(SUBSTR(OUS.UNIT_FULL_SORT_KEY||'\', INSTR( OUS.UNIT_FULL_SORT_KEY||'\', '\', 1, 1)+1, (INSTR( OUS.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)-INSTR( OUS.UNIT_FULL_SORT_KEY||'\', '\', 1, 1))-1), 0))
+				   , TO_NUMBER(NVL(SUBSTR(OUS.UNIT_FULL_SORT_KEY||'\', INSTR( OUS.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)+1, (INSTR( OUS.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)-INSTR( OUS.UNIT_FULL_SORT_KEY||'\', '\', 1, 2))-1), 0))
+				   , TO_NUMBER(NVL(SUBSTR(OUS.UNIT_FULL_SORT_KEY||'\', INSTR( OUS.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)+1, (INSTR( OUS.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)-INSTR( OUS.UNIT_FULL_SORT_KEY||'\', '\', 1, 3))-1), 0))
+				   , TO_NUMBER(NVL(SUBSTR(OUS.UNIT_FULL_SORT_KEY||'\', INSTR( OUS.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)+1, (INSTR( OUS.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)-INSTR( OUS.UNIT_FULL_SORT_KEY||'\', '\', 1, 4))-1), 0))
+				   , TO_NUMBER(NVL(SUBSTR(OUS.UNIT_FULL_SORT_KEY||'\', INSTR( OUS.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)+1, (INSTR( OUS.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)-INSTR( OUS.UNIT_FULL_SORT_KEY||'\', '\', 1, 5))-1), 0))
+				   , TO_NUMBER(NVL(SUBSTR(OUS.UNIT_FULL_SORT_KEY||'\', INSTR( OUS.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)+1, (INSTR( OUS.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)-INSTR( OUS.UNIT_FULL_SORT_KEY||'\', '\', 1, 6))-1), 0))
+				   , TO_NUMBER(NVL(SUBSTR(OUS.UNIT_FULL_SORT_KEY||'\', INSTR( OUS.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)+1, (INSTR( OUS.UNIT_FULL_SORT_KEY||'\', '\', 1, 8)-INSTR( OUS.UNIT_FULL_SORT_KEY||'\', '\', 1, 7))-1), 0))
+				   , OUS.SORT_KEY
+				   , OUS.ORG_ID
+		           , CASE WHEN (   SELECT COUNT(*)
+			                       FROM   SHEM_MAIN.ORG_JOBTITLE_SORT_MAPPING A
+			                       WHERE  A.USE_YN     = 'Y'
+			                       AND    A.TITLE_CODE = OPS.TITLE_CODE ) > 0 
+		                  THEN (   SELECT A.MAPPING_CODE
+		                           FROM   SHEM_MAIN.ORG_JOBTITLE_SORT_MAPPING A
+		                           WHERE  A.USE_YN     = 'Y'
+		                           AND    A.TITLE_CODE = OPS.TITLE_CODE
+		                           AND    ROWNUM = 1 )
+		                  ELSE  OPS.TITLE_CODE
+		                  END
+		           , OPS.PSTN_CODE
+		           , CASE WHEN OPS.COM_ORG_ID = 'DKS'
+		                  AND  (	SELECT COUNT(*)
+		                            FROM   SHEM_MAIN.ORG_JOBLEVEL_SORT_MAPPING B
+		                            WHERE  B.USE_YN     = 'Y'
+		                            AND    B.LEVEL_CODE = OPS.LEVEL_CODE ) > 0
+		                  THEN (	SELECT SUBSTR(B.MAPPING_CODE, 4)
+		                            FROM   SHEM_MAIN.ORG_JOBLEVEL_SORT_MAPPING B
+		                            WHERE  B.USE_YN     = 'Y'
+		                            AND    B.LEVEL_CODE = OPS.LEVEL_CODE
+		                            AND    ROWNUM     = 1 )
+		                  ELSE SUBSTR(OPS.LEVEL_CODE , 4)
+		                  END  DESC
+		           , CASE WHEN OPS.COM_ORG_ID = 'ITG' 
+		                  THEN ''
+		             END
+		           , CASE WHEN OPS.COM_ORG_ID = 'UNC'
+		                  THEN SUBSTR(OPS.LEVEL_CODE , 4)
+		             END  DESC
+		           , CASE WHEN OPS.COM_ORG_ID = 'FEI'
+		                  THEN ''
+		             END
+		           , OPS.PROMOTION_DT
+		           , OPS.ENTER_DT
+		           , OPS.DISPLAY_NAME
 		    )
 	</sql>
 	
@@ -148,17 +190,17 @@
 			FROM     ORG_TMP OT                                                                   
 			         INNER JOIN SHEM_MAIN.ORG_PERSON OP                                           --사람
 		                     ON OP.ORG_ID = OT.ORG_ID                                             
-		    AND      OP.USAGE_STATE  = 'A'                                                        --계정_상태 
-		    AND	     OP.COM_ORG_ID   = 'DKS'                                                      --회사_코드                        
-		    AND      OP.MEM_TYPE_CD  = 'EMP'                                                      --멤버_구분_코드
-		    AND      OP.SHARE_YN     = 'N'                                                        --공용_여부
-		    AND	     OP.LOCAL_EMP_YN = 'N'                                                        --지역_구분
+					        AND OP.USAGE_STATE  = 'A'                                                        --계정_상태 
+					        AND	OP.COM_ORG_ID   = 'DKS'                                                      --회사_코드                        
+					        AND OP.MEM_TYPE_CD  = 'EMP'                                                      --멤버_구분_코드
+					        AND OP.SHARE_YN     = 'N'                                                        --공용_여부
+					        AND	OP.LOCAL_EMP_YN = 'N'                                                        --지역_구분
 			WHERE    1 = 1
 	    <if test="srchUserOrgFullNm  != null and srchUserOrgFullNm != '' ">
 			AND      OT.UNIT_FULL_NAME LIKE '%'||#{srchUserOrgFullNm}||'%'         </if>          --조회자_부서_전체_명
 	    <if test="srchUserNm         != null and srchUserNm        != '' ">
 		    AND      OP.DISPLAY_NAME  = #{srchUserNm}                              </if>          --조회자_명
-	    <if test="srchUserId         != null and srchUserId        != '' ">
+	    <if test="srchUserId         != null and srchUserId        != '' ">`
 		    AND      OP.SOCIAL_PER_ID = #{srchUserId}                              </if>          --조회자_ID
 	    <if test="trgtUserOrgFullNm  != null and trgtUserOrgFullNm != '' ">
 		    AND      OT.UNIT_FULL_NAME LIKE '%'||#{trgtUserOrgFullNm}||'%'         </if>          --대상부서_전체_명   
