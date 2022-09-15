@@ -8,7 +8,7 @@
                     <img v-else :src="IMAGE_URL + getUserId" />
                     <div>
                         <span>{{getUserNm}}</span>
-                        <router-link v-show="!getUserNm" to="/login" class="navi_home">로그인</router-link>
+                        <router-link v-show="!getUserNm" to="/login" class="navi_home" stye="color:red">로그인</router-link>
                         <a><span v-show="getUserNm" @click="logout">로그아웃</span></a>
                     </div>
                 </div>
