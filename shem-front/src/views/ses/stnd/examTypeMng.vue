@@ -46,6 +46,9 @@
                                 <InputText class="p-inputtext-sm" type="text" v-model="row.data.note"/>
                             </template>
                         </Column>
+                        <template #empty>
+                            {{noDataBase}}
+                        </template>
                     </DataTable>
                 </div>
                 <a class="btn_next_m center" @click="saveExamBase()">저장</a>
@@ -103,6 +106,10 @@
                                 <InputText :disabled="row.data.delAbleYn=='N'" class="p-inputtext-sm" type="Number" v-model="row.data.indc" />
                             </template>
                         </Column>
+                        
+                        <template #empty>
+                            {{noDataDetl}}
+                        </template>
                     </DataTable>
                 </div>
                 <div class="center">
@@ -181,7 +188,9 @@ export default {
             seltExamTypeNm: '',
             seltExamTypeNo: null,
             chkAllBase:     'N',
-            chkAllDetl:     'N'
+            chkAllDetl:     'N',
+            noDataBase:     '',
+            noDataDetl:     ''            
         }
     },
     methods: {
@@ -362,22 +371,28 @@ export default {
             $this.doPost('/ses/stnd/examTypeMng/searchExamBaseList.ss', $this.params).then(
                 function(response) {
                     
-                    $this.initData();
-                    if(response.data['rtnCd'] == '00' && !!response.data['rtnData']['examBaseList']) {
+                    $this.initData();                    
+                    $this.noDataBase = '';
 
-                        $.each(response.data['rtnData']['examBaseList'], function(index, item) {
-                            $this.rsltBase.push({
-                                crud:       'U',
-                                chkYn:      'N',
-                                delAbleYn:  item.delAbleYn,
-                                seq:        index,
-                                examTypeNo: item.examTypeNo,
-                                examTypeNm: item.examTypeNm,
-                                note:       item.note
+                    if(response.data['rtnCd'] == '00') {
+
+                        if(!!response.data['rtnData']['examBaseList'].length > 0) {
+
+                            $.each(response.data['rtnData']['examBaseList'], function(index, item) {
+                                $this.rsltBase.push({
+                                    crud:       'U',
+                                    chkYn:      'N',
+                                    delAbleYn:  item.delAbleYn,
+                                    seq:        index,
+                                    examTypeNo: item.examTypeNo,
+                                    examTypeNm: item.examTypeNm,
+                                    note:       item.note
+                                });
                             });
-                        });
-
-                        $this.gridBase = $this.rsltBase;
+                            $this.gridBase = $this.rsltBase;
+                        } else {
+                            $this.noDataBase = '조회된 데이터가 없습니다.'
+                        }
 
                     } else {
                         $this.alert(response.data['rtnMsg']);
@@ -408,24 +423,30 @@ export default {
             $this.doPost('/ses/stnd/examTypeMng/searchExamDetlList.ss', $this.params).then(
                 function(response) {
 
-                    if(response.data['rtnCd'] == '00' && !!response.data['rtnData']['examDetlList']) {
-                        
-                        $this.rsltDetl          = [];
-                        $this.gridDetl          = [];
-                        
-                        $.each(response.data['rtnData']['examDetlList'], function(index, item) {
-                            $this.gridDetl.push({
-                                crud:       'U',
-                                chkYn:      'N',
-                                delAbleYn:  item.delAbleYn,
-                                seq:        index,
-                                examTypeNo: item.examTypeNo,
-                                examNo:     item.examNo,
-                                examCntn:   item.examCntn,
-                                examOrdr:   item.examOrdr,
-                                indc:       item.indc
-                            })
-                        });
+                    $this.rsltDetl          = [];
+                    $this.gridDetl          = [];
+                    $this.noDataDetl        = '';
+
+                    if(response.data['rtnCd'] == '00') {
+                        if(!!response.data['rtnData']['examDetlList'].length > 0) {                        
+                            $.each(response.data['rtnData']['examDetlList'], function(index, item) {
+                                $this.gridDetl.push({
+                                    crud:       'U',
+                                    chkYn:      'N',
+                                    delAbleYn:  item.delAbleYn,
+                                    seq:        index,
+                                    examTypeNo: item.examTypeNo,
+                                    examNo:     item.examNo,
+                                    examCntn:   item.examCntn,
+                                    examOrdr:   item.examOrdr,
+                                    indc:       item.indc
+                                })
+                            });
+                            console.log('jcw Data :: ');
+                        } else {
+                            console.log('jcw noData :: ');
+                            $this.noDataDetl = '선택한 보기 유형에 해당하는 상세 데이터가 없습니다.'
+                        }
                     } else {
                         $this.alert(response.data['rtnMsg']);
                     }
