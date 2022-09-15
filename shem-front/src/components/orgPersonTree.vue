@@ -259,7 +259,6 @@ export default {
                     extractKeys.push(key);
                 }
             });
-            console.log(extractKeys);
             return extractKeys;
         },
         keysLog() {
