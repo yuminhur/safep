@@ -376,7 +376,7 @@ export default {
 
                     if(response.data['rtnCd'] == '00') {
 
-                        if(!!response.data['rtnData']['examBaseList'].length > 0) {
+                        if(response.data['rtnData']['examBaseList'].length > 0) {
 
                             $.each(response.data['rtnData']['examBaseList'], function(index, item) {
                                 $this.rsltBase.push({
@@ -428,7 +428,7 @@ export default {
                     $this.noDataDetl        = '';
 
                     if(response.data['rtnCd'] == '00') {
-                        if(!!response.data['rtnData']['examDetlList'].length > 0) {                        
+                        if(response.data['rtnData']['examDetlList'].length > 0) {                        
                             $.each(response.data['rtnData']['examDetlList'], function(index, item) {
                                 $this.gridDetl.push({
                                     crud:       'U',

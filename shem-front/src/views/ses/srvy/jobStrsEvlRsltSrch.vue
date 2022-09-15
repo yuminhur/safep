@@ -356,7 +356,7 @@
                         $this.noData = '';
                         if(response.data["rtnCd"] == '00') {
 
-                            if (!!response.data["rtnData"] && response.data["rtnData"]["rsltDataList"].length > 0) {
+                            if (response.data["rtnData"] && response.data["rtnData"]["rsltDataList"].length > 0) {
                                 
                                 $.each(response.data["rtnData"]["rsltDataList"], function (index, item) {
                                     $this.rsltDataList.push(item);                                    

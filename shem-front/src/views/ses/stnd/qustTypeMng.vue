@@ -180,6 +180,9 @@
                                <InputText class="p-inputtext-sm" type="text" v-model="row.data.qustTypeGrpNm"/>
                             </template>
                         </Column>
+                        <template #empty>
+                            {{noDataBase}}
+                        </template>
                     </DataTable>
                 </div>
                 <a class="btn_next_m center" @click="saveQustBase()">저장</a>
@@ -248,6 +251,9 @@
                                 <InputText :disabled="row.data.delAbleYn=='N'" class="p-inputtext-sm" type="Number" v-model="row.data.pstgOrdr" />
                             </template>
                         </Column>
+                        <template #empty>
+                            {{noDataDetl}}
+                        </template>
                         <!-- <Column field="delYn">
                             <template #body="row">
                                 <Dropdown :disabled="row.data.delAbleYn=='N'" v-model="row.data.delYn" :options="ynCdList" optionValue="key" optionLabel="val" placeholder="설문구분" />
@@ -359,7 +365,9 @@ export default {
             },{
                 key:            'N',
                 val:            '아니오'
-            }]
+            }],
+            noDataBase:         '',
+            noDataDetl:         ''
         }
     },
     methods: {
@@ -604,22 +612,28 @@ export default {
                 function(response) {
                     
                     $this.initData();
-                    if(response.data['rtnCd'] == '00' && !!response.data['rtnData']['qustBaseList']) {
+                    $this.noDataBase = '';
 
-                        $.each(response.data['rtnData']['qustBaseList'], function(index, item) {
-                            $this.rsltBase.push({
-                                crud:           'U',
-                                chkYn:          'N',
-                                delAbleYn:      item.delAbleYn,
-                                seq:            index,
-                                qustTypeGrpNo:  item.qustTypeGrpNo,
-                                qustTypeGrpNm:  item.qustTypeGrpNm,
-                                srvyDivCd:      item.srvyDivCd
+                    if(response.data['rtnCd'] == '00') {
+                        if(response.data['rtnData']['qustBaseList'].length > 0) {
+
+                            $.each(response.data['rtnData']['qustBaseList'], function(index, item) {
+                                $this.rsltBase.push({
+                                    crud:           'U',
+                                    chkYn:          'N',
+                                    delAbleYn:      item.delAbleYn,
+                                    seq:            index,
+                                    qustTypeGrpNo:  item.qustTypeGrpNo,
+                                    qustTypeGrpNm:  item.qustTypeGrpNm,
+                                    srvyDivCd:      item.srvyDivCd
+                                });
                             });
-                        });
-
-                        $this.gridBase = $this.rsltBase;
-
+                            $this.gridBase = $this.rsltBase;
+                        } else {
+                            $this.noDataBase = '조회된 데이터가 없습니다.'
+                        }
+                    } else {
+                        $this.alert("설문 결과 조회 실패 :: ",response.data["rtnCd"]);
                     }
                 }, 
                 function(error) {
@@ -641,36 +655,43 @@ export default {
                 return false;
             }
 
-            $this.seltQustTypeGrpNm    = row.data.qustTypeGrpNm;
-            $this.seltQustTypeGrpNo    = row.data.qustTypeGrpNo;
-            $this.params.qustTypeGrpNo = row.data.qustTypeGrpNo;
+            $this.seltQustTypeGrpNm     = row.data.qustTypeGrpNm;
+            $this.seltQustTypeGrpNo     = row.data.qustTypeGrpNo;
+            $this.params.qustTypeGrpNo  = row.data.qustTypeGrpNo;
+            $this.noDataDetl            = '';
 
             $this.doPost('/ses/stnd/qustTypeMng/searchQustDetlList.ss', $this.params).then(
                 function(response) {
 
-                    if(response.data['rtnCd'] == '00' && !!response.data['rtnData']['qustDetlList']) {
-                        
-                        $this.rsltDetl          = [];
-                        $this.gridDetl          = [];
-                        
-                        $.each(response.data['rtnData']['qustDetlList'], function(index, item) {
-                            $this.gridDetl.push({
-                                crud:           'U',
-                                chkYn:          'N',
-                                delAbleYn:      item.delAbleYn,
-                                seq:            index,
-                                levelCd:        Number(item.levelCd),
-                                qustTypeGrpNo:  item.qustTypeGrpNo,
-                                qustTypeCd:     item.qustTypeCd,
-                                qustTypeNm:     item.qustTypeNm,
-                                upprTypeCd:     item.upprTypeCd,
-                                pstgOrdr:       item.pstgOrdr,
-                                delYn:          item.delYn
-                            })
-                        });
-
-                        $this.maxSeq($this.gridDetl);
+                    if(response.data['rtnCd'] == '00') {
+                        if(response.data['rtnData']['qustDetlList'].length > 0) {
+                            
+                            $this.rsltDetl          = [];
+                            $this.gridDetl          = [];
+                            
+                            $.each(response.data['rtnData']['qustDetlList'], function(index, item) {
+                                $this.gridDetl.push({
+                                    crud:           'U',
+                                    chkYn:          'N',
+                                    delAbleYn:      item.delAbleYn,
+                                    seq:            index,
+                                    levelCd:        Number(item.levelCd),
+                                    qustTypeGrpNo:  item.qustTypeGrpNo,
+                                    qustTypeCd:     item.qustTypeCd,
+                                    qustTypeNm:     item.qustTypeNm,
+                                    upprTypeCd:     item.upprTypeCd,
+                                    pstgOrdr:       item.pstgOrdr,
+                                    delYn:          item.delYn
+                                })
+                            });
+                            $this.maxSeq($this.gridDetl);
+                        } else {
+                            $this.noDataDetl = '선택한 질문 유형에 해당하는 상세 데이터가 없습니다.'
+                        }
+                    } else {
+                        $this.alert(response.data['rtnMsg']);
                     }
+                     
                 },
                 function(error) {
                     this.alert(error.response.data['rtnMsg']);

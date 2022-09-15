@@ -387,7 +387,7 @@ export default {
                     $this.noData = '';
                     if(response.data["rtnCd"] == '00') {
 
-                        if (!!response.data["rtnData"] && response.data["rtnData"]["rsltDataList"].length > 0) {
+                        if (response.data["rtnData"] && response.data["rtnData"]["rsltDataList"].length > 0) {
                             
                             $.each(response.data["rtnData"]["rsltDataList"], function (index, item) {
 
@@ -399,8 +399,6 @@ export default {
                         } else {
                             $this.noData = '조회된 데이터가 없습니다.  ' + DateUtil.getCurrDateTime('YYYY-MM-DD  HH시mm분ss초');
                         }
-                        
-                        console.log('jcw $this.rsltDataList :: ', $this.rsltDataList);
 
                     } else {
                         $this.alert(response.data['rtnMsg']);
