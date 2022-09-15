@@ -9,7 +9,7 @@
                     <router-link v-show="!getUserNm" to="/login" class="navi_home">로그인</router-link>
                     <a><span v-show="getUserNm" @click="logout">로그아웃</span></a>
                 </div>
-                <span>DK SHE에 오신걸 환영합니다!</span>
+                <!--<span>DK SHE에 오신걸 환영합니다!</span>-->
             </div>
         </div>
         <nav>

@@ -10,7 +10,7 @@
                     </OrgPersonTree>
                 </div>
             </div>
-            <div class="w1200 border_box left">
+            <div class="w1600 border_box left">
                 <div class="tit_d">근로자 안전특성 평가 결과</div>
                 <div class="wrap_chart">
                     <DataTable
