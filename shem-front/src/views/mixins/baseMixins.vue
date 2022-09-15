@@ -60,12 +60,12 @@ const baseMixins = {
         *  cdGrp       : 코드 그룹
         *  arrayObject : 코드 리스트 넣을 리스트
         */ 
-        getCmonCdList: function(cdGrp, arrayObject, callback, allAddYn )
+        async getCmonCdList(cdGrp, arrayObject, callback, allAddYn )
         {
             let params = {
                 'cdGrp' : cdGrp
             }
-            this.doPost("/cmon/code/searchCmonCdList.ss", params).then(function(response)
+            await this.doPost("/cmon/code/searchCmonCdList.ss", params).then(function(response)
             {
                 if ( response.data.rtnCd === '00' )
                 {   

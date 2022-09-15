@@ -38,7 +38,7 @@
                                 <Dropdown v-model="selectedSrvyEnfcYy"   :options="srvyEnfcYyList"      optionLabel="val"  @keyup.enter="enterKey()"/>
                                 <Dropdown v-model="selectedSrvyNm"       :options="srvyNmList"          optionLabel="val"  @keyup.enter="enterKey()"/>
                                 <Dropdown v-model="selectedSrvyPrcsStat" :options="srvyPrcsStatList"    optionValue="cdVal" optionLabel="cdNm" placeholder="완료/미완료" />
-                                <Button label="검색" class="p-button-sm" v-on:click="searchWorkCharRprtList(true)"></Button>
+                                <Button label="검색" class="p-button-sm" v-on:click="searchWorkCharEvlRslt(true)"></Button>
                             </div>
                         </div>
                     </template>
@@ -217,6 +217,7 @@
 import baseMixins       from '@/views/mixins/baseMixins.vue';
 import { WebUtil }      from '@/utils/webUtil.js';
 import { SessionUtil}   from '@/utils/sessionUtil.js';
+import { DateUtil }     from '@/utils/dateUtil.js';
 
 import InputText        from 'primevue/inputtext';
 import Dropdown         from 'primevue/dropdown';
@@ -281,11 +282,12 @@ export default {
         }
     },
     methods: {
-        init: function() {
+        async init() {
             let $this = this;
-            $this.initData();
+            await $this.initData();            
+            $this.searchWorkCharEvlRslt(true);
         },
-        initData: function() {
+        async initData() {
             let $this = this;
             
             let userInfo = SessionUtil.getUserInfo();
@@ -298,43 +300,40 @@ export default {
                 $this.params.cheifYn    = userInfo.cheifYn;
             }
 
-            $this.searchCdList();
-            $this.searchCmonCdList();
+            await $this.searchCdList();
+            await $this.searchCmonCdList();
         },
         enterKey: function()
         {
             let $this = this;
             $this.searchWorkCharEvlRslt(true);
         },
-        searchCmonCdList: function() {
+        async searchCmonCdList() {
             let $this = this;
 
-            this.getCmonCdList("SRVY_SRCH_AUTH", $this.cmonSrchAuth, function(data) {         
+            await this.getCmonCdList("SRVY_SRCH_AUTH", $this.cmonSrchAuth, function(data) {         
                 $.each(data, function(index, item) {
                     if($this.params.userId == item.cdVal) {
                         $this.params.srchAuthYn = 'Y';
                     }
                 })
-                $this.searchWorkCharEvlRslt(true);
             });
-            $this.getCmonCdList("SRVY_PRCS_STAT_CD", $this.srvyPrcsStatList, null, 'Y');     
+            await $this.getCmonCdList("SRVY_PRCS_STAT_CD", $this.srvyPrcsStatList, null, 'Y');     
         },
-        searchCdList: function() {
+        async searchCdList() {
             let $this = this;
 
             $this.srvyNmList = [];
             $this.srvyEnfcYyList = [];
             
-            $this.doPost('/ses/srvy/workCharEvlRsltSrch/searchCdList.ss').then(function(response) {
+            await $this.doPost('/ses/srvy/workCharEvlRsltSrch/searchCdList.ss').then(function(response) {
                 if(response.data["rtnCd"] == '00') {
-                    if (!!response.data["rtnData"]) {  
-                        // $this.srvyNmList.push({'key': "", 'val': "전체"});                      
+                    if (!!response.data["rtnData"]) {                    
                         $.each(response.data["rtnData"]["srvyNmList"], function(index, item){
                             $this.srvyNmList.push({'key': item.srvyNo, 'val': item.srvyNm});
                         }); 
                         $this.selectedSrvyNm = $this.srvyNmList[0];
-
-                        // $this.srvyEnfcYyList.push({'key': "", 'val': "전체"});
+                        
                         $.each(response.data["rtnData"]["srvyEnfcYyList"], function(index, item){
                             $this.srvyEnfcYyList.push({'key': item.srvyEnfcYy, 'val': item.srvyEnfcYy + '년'});
                         });
@@ -351,6 +350,10 @@ export default {
         },
         searchWorkCharEvlRslt: function(clickYn) {
             let $this = this;
+            
+            if(!$this.chkValid()) {
+                return false;
+            }
 
             if(clickYn) {
                 $this.params.currentIndex = 0;
@@ -380,7 +383,11 @@ export default {
                             });
                             $this.params.totalCount = response.data.totalCount;
 
-                        }
+                        } else {
+                                $this.rsltDataList.push({
+                                    'noData': '조회된 데이터가 없습니다. ' + DateUtil.getCurrDateTime('YYYY-MM-DD HH시mm분ss초')
+                                });
+                            }
 
                     } else {
                         $this.alert(response.data['rtnMsg']);
@@ -402,6 +409,7 @@ export default {
             $this.doPost("/ses/srvy/workCharEvlRsltSrch/saveSrvyRetry.ss", params).then(function (response) {
 
                 if(response.status == '200') {
+                    $this.alert(params.empNm + "직원은 재평가 처리되어 다시 진행 가능합니다.");
                     $this.searchWorkCharEvlRslt(true);
                 } else {
                     $this.alert("재평가 처리 중 오류가 발생하였습니다.");
@@ -423,6 +431,22 @@ export default {
             
             return disableYn;
         },
+        chkValid: function() {
+            let $this = this;
+            if(WebUtil.isNull($this.selectedSrvyEnfcYy.key) || WebUtil.isNull($this.selectedSrvyNm.key)) {
+                this.alert("시행연도 및 설문명 조회 조건은 필수 입력입니다.");
+                return false;
+            }
+            if(WebUtil.isNull($this.selectedSrvyEnfcYy.key) || WebUtil.isNull($this.selectedSrvyNm.key)) {
+                this.alert("시행연도 및 설문명 조회 조건은 필수 입력입니다.");
+                return false;
+            }
+            if(WebUtil.isNull($this.params.orgId) && WebUtil.isNull($this.params.userId)) {
+                this.alert('조직도에서 조회할 부서를 선택하세요');
+                return false;
+            }
+            return true;
+        },
         openAnal: function(srvyNo, srvyRd, trgtUserId) {            
             let $this = this;
 
@@ -440,18 +464,17 @@ export default {
             $this.searchWorkCharEvlRslt(false);
         },
         downExcel: function() {
-            // let $this   = this;
+            let $this   = this;
 
-            // if(!$this.chkValid()) {
-            //     return false;
-            // }
+            if(!$this.chkValid()) {
+                return false;
+            }
 
-            // let curDate = DateUtil.getCurrDate('YYYYMMDD');
-            // let subject = '직무스트레스결과조회_' + curDate + '.xls';
-            // let params  = _.extend({}, $this.params);
+            let curDate = DateUtil.getCurrDate('YYYYMMDD');
+            let subject = '근로자특성결과조회_' + curDate + '.xls';
+            let params  = _.extend({}, $this.params);
 
-            // console.log("jcw 엑셀다운 params :: ", params);
-            // this.doDownExcel('/ses/srvy/workCharEvlRsltSrch/excel.ss', params, subject);
+            this.doDownExcel('/ses/srvy/workCharEvlRsltSrch/excel.ss', params, subject);
         },
         onNodeSelect: function(node) {
             let $this = this;
@@ -480,6 +503,9 @@ export default {
     mounted: function() {
         let $this = this;
         $this.init();
+
+        // jcw :: 2022.09.14 
+        // 2. 결과 리스트 ORDER BY 확인
     }   
 }
 </script>

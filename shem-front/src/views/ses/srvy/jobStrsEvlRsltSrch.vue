@@ -116,16 +116,15 @@
                             </div>
                         </div>
                     </template>
-
                     <ColumnGroup type="header">
                         <Row>
-                            <Column header="인사정보"   field="empNm" style="width:20%"/>
-                            <Column header="점수"       field="avgVal"/>
-                            <Column header="참고치"     field="refVal"/>
-                            <Column header="결과"       field="rsltCntn"/>
-                            <Column header="분석표"     />
+                            <Column header="인사정보"   field="empNm"    style="width:20%"/>
+                            <Column header="점수"       field="avgVal"   style="width:7%"/>
+                            <Column header="참고치"     field="refVal"   style="width:7%"/>
+                            <Column header="결과"       field="rsltCntn" style="width:44%"/>
+                            <Column header="분석표"     style="width:10%"/>
                             <template v-if="params.roleCd=='SYS' || params.roleCd=='OPER' || params.cheifYn=='Y'">
-                            <Column header="재평가"     />
+                            <Column header="재평가"     style="width:10%"/>
                             </template>
                         </Row>
                     </ColumnGroup>
@@ -149,6 +148,9 @@
                                 <br>점수가 <strong>{{rslt.data.str1}}</strong> 직무스트레스가 상대적으로
                                 <br><strong>{{rslt.data.str2}}</strong> 것을 의미합니다. 각 항목별 참고치의
                                 <br>점수가 낮은 방향으로 <strong>유지</strong>가 필요합니다.
+                            </template>
+                            <template v-else-if="!!rslt.data.noData">
+                                {{rslt.data.noData}}
                             </template>
                         </template>                
                     </Column>
@@ -258,17 +260,18 @@
             }
         },
         methods: {
-            init: function() {
+            async init() {
                 let $this = this;
 
-                $this.initData();
-                setTimeout(function() {$this.searchJobStrsEvlRslt(true)}, 600);    
+                await $this.initData();
+                // setTimeout(function() {$this.searchJobStrsEvlRslt(true)}, 600);    
+                $this.searchJobStrsEvlRslt(true)
             },
-            initData: function() {
+            async initData() {
                 let $this = this;
-                
-                $this.searchCdList();
-                $this.searchCmonCdList();
+
+                await $this.searchCdList();
+                await $this.searchCmonCdList();
                 // $this.params.orgId      = $this.getSessionOrgId();
                 let userInfo = SessionUtil.getUserInfo();
                 if (WebUtil.isNotNull(userInfo))
@@ -284,34 +287,32 @@
                 }
                 
             },
-            searchCmonCdList: function() {
+            async searchCmonCdList() {
                 let $this = this;
 
-                this.getCmonCdList("SRVY_SRCH_AUTH", $this.cmonSrchAuth, function(data) {         
+                await this.getCmonCdList("SRVY_SRCH_AUTH", $this.cmonSrchAuth, function(data) {         
                     $.each(data, function(index, item) {
                         if($this.params.userId == item.cdVal) {
                             $this.params.srchAuthYn = 'Y';
                         }
                     })
                 });
-                $this.getCmonCdList("SRVY_PRCS_STAT_CD", $this.srvyPrcsStatList, null, 'Y');     
+                await $this.getCmonCdList("SRVY_PRCS_STAT_CD", $this.srvyPrcsStatList, null, 'Y');  
             },
-            searchCdList: function() {
+            async searchCdList() {
                 let $this = this;
-
+                
                 $this.srvyNmList = [];
                 $this.srvyEnfcYyList = [];
 
-                $this.doPost('/ses/srvy/jobStrsEvlRsltSrch/searchCdList.ss').then(function(response) {
+                await $this.doPost('/ses/srvy/jobStrsEvlRsltSrch/searchCdList.ss').then(function(response) {
                     if(response.data["rtnCd"] == '00') {
-                        if (!!response.data["rtnData"]) {  
-                            // $this.srvyNmList.push({'key': "", 'val': "전체"});                      
+                        if (!!response.data["rtnData"]) { 
                             $.each(response.data["rtnData"]["srvyNmList"], function(index, item){
                                 $this.srvyNmList.push({'key': item.srvyNo, 'val': item.srvyNm});
                             }); 
                             $this.selectedSrvyNm = $this.srvyNmList[0];
 
-                            // $this.srvyEnfcYyList.push({'key': "", 'val': "전체"});
                             $.each(response.data["rtnData"]["srvyEnfcYyList"], function(index, item){
                                 $this.srvyEnfcYyList.push({'key': item.srvyEnfcYy, 'val': item.srvyEnfcYy + '년'});
                             });
@@ -346,7 +347,7 @@
                 params.srvyEnfcYy       = $this.selectedSrvyEnfcYy.key;
                 params.srvyNo           = $this.selectedSrvyNm.key;
                 params.srvyPrcsStatCd   = $this.selectedSrvyPrcsStat;
-                
+
                 if(WebUtil.isNotNull(params)) {
                     $this.doPost('/ses/srvy/jobStrsEvlRsltSrch/searchJobStrsEvlRslt.ss', params).then(function(response) {
                         
@@ -359,8 +360,13 @@
                                     $this.rsltDataList.push(item);                                    
                                 });
                                 $this.params.totalCount = response.data.totalCount;
+                                
+                            } else {
+                                $this.rsltDataList.push({
+                                    'noData': '조회된 데이터가 없습니다. ' + DateUtil.getCurrDateTime('YYYY-MM-DD HH시mm분ss초')
+                                });
                             }
-
+                            console.log('jcw $this.rsltDataList :: ', $this.rsltDataList);
                         } else {
                             $this.alert("설문 결과 조회 실패 :: ",response.data["rtnCd"]);
                         }
@@ -381,6 +387,7 @@
                 $this.doPost("/ses/srvy/jobStrsEvlRsltSrch/saveSrvyRetry.ss", params).then(function (response) {
 
                     if(response.status == '200') {
+                        $this.alert(params.empNm + "직원은 재평가 처리되어 다시 진행 가능합니다.");
                         $this.searchJobStrsEvlRslt(true);
                     } else {
                         $this.alert("재평가 처리 중 오류가 발생하였습니다.");
@@ -413,8 +420,6 @@
                     this.alert("시행연도 및 설문명 조회 조건은 필수 입력입니다.");
                     return false;
                 }
-                console.log("jcw orgId ", $this.params.orgId);
-                console.log("jcw userId ", $this.params.userId);
                 if(WebUtil.isNull($this.params.orgId) && WebUtil.isNull($this.params.userId)) {
                     this.alert('조직도에서 조회할 부서를 선택하세요');
                     return false;
@@ -463,7 +468,6 @@
                 let subject = '직무스트레스결과조회_' + curDate + '.xls';
                 let params  = _.extend({}, $this.params);
 
-                console.log("jcw 엑셀다운 params :: ", params);
                 this.doDownExcel('/ses/srvy/jobStrsEvlRsltSrch/excel.ss', params, subject);
             },
         },
@@ -478,11 +482,7 @@
             $this.init();
 
             // jcw :: 2022.09.07 
-            // 1. 엑셀 기능 구현하기 (조직도 트리 선택한 부서 하위 전부(조회 대상 내) EXPORT, 엑셀 파일명 신경쓰기)
             // 2. 결과 리스트 ORDER BY 확인
-            // 3. 조직도 트리 로그인 사용자 부서 펼치기
-            // 4. IRIS3.0에서도 조직도 트리 자체에 사람 매핑 안되어 있음 ㅡㅡ
-            // 5. 조직도 트리 데이터 DB통신시 서버 로깅 때문에 느림.
         }   
     };
 </script>
