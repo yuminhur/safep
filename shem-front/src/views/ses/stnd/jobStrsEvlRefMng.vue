@@ -69,7 +69,7 @@
                 </DataTable>
                 <a class="btn_next_m" v-on:click="saveRefBase">저장</a>
             </div>
-            <div v-show="codes.selectedRefBase == null || codes.selectedRefBase == ''" class="border_box right" style="padding-top:15%">
+            <div v-show="codes.selectedRefBase == null || codes.selectedRefBase == ''" class="border_box right" style="padding-top:350px">
                 참고치를 선택해주세요
             </div>
             <div v-show="codes.selectedRefBase != null && codes.selectedRefBase != ''" class="border_box right" >
