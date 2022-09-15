@@ -82,9 +82,7 @@
 <script>
  
 import baseMixins                 from '@/views/mixins/baseMixins.vue'
-import { DateUtil, YEAR_FORMAT }  from '@/utils/dateUtil.js'
-import { WebUtil }                from '@/utils/webUtil.js'
-          
+import {DateUtil,DATE_FORMAT_WITHOUT_DELIMETER}      from '@/utils/dateUtil.js'          
 import Dropdown                   from 'primevue/dropdown'
 import DataTable                  from 'primevue/datatable'
 import Column                     from 'primevue/column'
@@ -268,8 +266,12 @@ export default {
                 $this.alert('조직도에서 대상을 선택해주세요')    
                 return false;
             }
+            
+            let currDt = DateUtil.getCurrDate(DATE_FORMAT_WITHOUT_DELIMETER);
+            let excelFileNm = '직무스트레스평가리포트'+currDt+'.xls';
+
             let params = _.extend({}, $this.params);
-            this.doDownExcel('/ses/rprt/jobStrsEvlRprt/searchJobStrsRprtList/excel.ss', params, 'jobStrsEvlRprt.xls');
+            this.doDownExcel('/ses/rprt/jobStrsEvlRprt/searchJobStrsRprtList/excel.ss', params, excelFileNm);
         },
         onPage(event) {
             this.params.currentIndex = event.page;

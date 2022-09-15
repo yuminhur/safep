@@ -89,9 +89,7 @@
 <script> 
 
 import baseMixins      from '@/views/mixins/baseMixins.vue'
-import {SessionUtil}   from '@/utils/sessionUtil.js'
-import { WebUtil }     from '@/utils/webUtil.js'
-
+import {DateUtil,DATE_FORMAT_WITHOUT_DELIMETER}      from '@/utils/dateUtil.js'
 import Dropdown        from 'primevue/dropdown'
 import DataTable       from 'primevue/datatable'
 import Column          from 'primevue/column'
@@ -154,10 +152,6 @@ export default {
         initData: function()
         {
             let $this = this;
-            let userInfo = SessionUtil.getUserInfo();
-            if(WebUtil.isNotNull(userInfo)){
-                $this.params.userId = userInfo.userId;
-            }
             $this.params.srvyEnfcYy = $this.codeList.srvyEnfcYyList[1].cdVal;
         },
         initCdList: function()
@@ -287,7 +281,7 @@ export default {
         btnSearch: function()
         {
             let $this = this;
-            if($this.params.orgId =='' || $this.params.userId)
+            if($this.params.orgId =='' && $this.params.userId =='')
             {
                 $this.alert('조직도에서 대상을 선택해주세요')    
                 return false;
@@ -304,13 +298,18 @@ export default {
         downExcel: function() 
         {
             let $this  = this;
-            if($this.params.orgId =='' || $this.params.userId)
+
+            if($this.params.orgId =='' && $this.params.userId =='')
             {
                 $this.alert('조직도에서 대상을 선택해주세요')    
                 return false;
             }
+
+            let currDt = DateUtil.getCurrDate(DATE_FORMAT_WITHOUT_DELIMETER);
+            let excelFileNm = '근로자안전특성평가리포트_'+currDt+'.xls';
+            
             let params = _.extend({}, $this.params);
-            this.doDownExcel('/ses/rprt/workCharEvlRprt/searchWorkCharRprtList/excel.ss', params, 'workCharEvlRprt.xls');
+            this.doDownExcel('/ses/rprt/workCharEvlRprt/searchWorkCharRprtList/excel.ss', params, excelFileNm);
         },
         onPage(event) {
             this.params.currentIndex = event.page;
