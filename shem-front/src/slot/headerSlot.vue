@@ -4,8 +4,7 @@
             <router-link to="/home"><img :src="require('@/static/img/custom/logo.png')" class="logo"></router-link>
             <div class="right">
                 <div class="user_info">
-                    <img v-if="!getUserId" :src="require('@/static/img/custom/profile.png')" />
-                    <img v-else :src="IMAGE_URL + getUserId" />
+                    <img v-if="getUserId" :src="IMAGE_URL + getUserId" />
                     <div>
                         <span>{{getUserNm}}</span>
                         <router-link v-show="!getUserNm" to="/login" class="navi_home" stye="color:red">로그인</router-link>
