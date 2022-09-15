@@ -48,25 +48,26 @@
                             <Row>
                                 <Column header="인사정보" :colspan="5" style="width:35%" :rowspan="2"/>
                                 <Column header="설문회차" :rowspan="2" style="width:5%"/>
-                                <Column header="점수" :colspan="8" />
-                                <Column header="분석표" :rowspan="2" style="width:5%"/>
+                                <Column header="점수"     :colspan="8" />
+                                <Column header="분석표"   :rowspan="2" style="width:5%"/>
                             </Row>
                             <Row>
-                                <Column header="물리환경" style="width:5.8%"/>
-                                <Column header="직무요구" style="width:5.8%"/>
-                                <Column header="직무자율" style="width:5.8%"/>
-                                <Column header="관계갈등" style="width:5.8%"/>
+                                <Column header="물리환경"   style="width:5.8%"/>
+                                <Column header="직무요구"   style="width:5.8%"/>
+                                <Column header="직무자율"   style="width:5.8%"/>
+                                <Column header="관계갈등"   style="width:5.8%"/>
                                 <Column header="직무불안정" style="width:5.8%"/>
                                 <Column header="보상부적절" style="width:5.8%"/>
-                                <Column header="조직체계" style="width:5.8%"/>
-                                <Column header="직장문화" style="width:5.8%"/>
+                                <Column header="조직체계"   style="width:5.8%"/>
+                                <Column header="직장문화"   style="width:5.8%"/>
                             </Row>
                         </ColumnGroup>
                         <!-- 리스트 -->
                         <Column v-for="col of colModels" :key="col.field" :field="col.field"  :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
                         <Column field="result" style="width:5%">
                             <template #body="{data}" >
-                                <a class="report_view" v-on:click="openAnal(data)">보기</a>
+                                <a v-if="data.cplYn=='Y' " class="report_view" v-on:click="openAnal(data)">보기</a>
+                                <span v-else class="report_view_disabled">보기</span>
                             </template>
                         </Column>
                     </DataTable>

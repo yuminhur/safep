@@ -322,6 +322,7 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .wrap .wrap_cont .p-datatable .p-datatable-thead > tr > th {padding:8px 0px !important;}
 .wrap .wrap_cont .p-button {padding:0.4rem 1rem;}
 .report_view {font-weight:bold;text-decoration: underline;}
+.report_view_disabled {font-weight:bold;text-decoration: underline; opacity: 50%;}
 .wrap .wrap_cont .p-datatable .p-datatable-header {/*position:sticky;top:0;*/z-index:200;padding:0.6rem 0;}
 .wrap .wrap_cont .p-datatable .p-datatable-tbody > tr > td {padding:0.5rem 0rem !important;}
 /*.p-datatable .p-paginator-bottom {position:sticky;bottom:0;z-index:100;}*/
