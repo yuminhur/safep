@@ -138,7 +138,8 @@
                             AND RD.QUST_TYPE_CD     = 'TOTAL'
                 WHERE       1=1
                 <if test=' trgtUserId != null and trgtUserId != "" '>
-                AND         JSER.TRGT_USER_ID = #{trgtUserId} </if>
+                AND         JSER.TRGT_USER_ID = #{trgtUserId} 
+                </if>
                 AND         JSER.AVG_VAL BETWEEN RD.VAL_FR AND RD.VAL_TO
                 ),
                 <if test=' roleCd != "SYS" and roleCd != "OPER" and srchAuthYn != "Y" '>
@@ -219,8 +220,8 @@
                             TI.SRVY_NM,
                             UI.EMP_NM,
                             UI.EMP_NO,
-                            UI.TITLE_NM,
                             UI.BLNG_ORG,
+                            UI.TITLE_NM,
                             UI.ORG_ID,
                             UI.ORG_NM,
                             UI.BLNG_ORG_NM_1,
@@ -393,6 +394,7 @@
 	                        OU.BLNG_ORG_NM_1,
 	                        OU.BLNG_ORG_NM_2,
 	                        OU.BLNG_ORG_NM_3,
+	                        OU.UNIT_FULL_ID,
 	                        OU.UNIT_FULL_NAME,
 	                        OU2.ORG_NM || ' &gt; '  ||  OU.ORG_NM AS BLNG_ORG,
 	                        TRUNC(MONTHS_BETWEEN(SYSTIMESTAMP, OP.ENTER_DT)/12) AS CNSV_PER,
@@ -462,7 +464,8 @@
 	                        AND RD.QUST_TYPE_CD     = 'TOTAL'
 	            WHERE       1=1
 	            <if test=' trgtUserId != null and trgtUserId != "" '>
-	            AND         JSER.TRGT_USER_ID = #{trgtUserId} </if>
+	            AND         JSER.TRGT_USER_ID = #{trgtUserId} 
+	            </if>
 	            AND         JSER.AVG_VAL BETWEEN RD.VAL_FR AND RD.VAL_TO
 	            ),
 	            <if test=' roleCd != "SYS" and roleCd != "OPER" and srchAuthYn != "Y" '>
@@ -497,7 +500,7 @@
 	                        AND         A.COM_ORG_ID    = 'DKS'
 	                        AND         A.UNIT_TYPE_CD  = 'EMP'
 	                        START WITH A.ORG_ID         = #{orgId} /* 로그인한 사람이 팀장일 경우 본인 부서 */
-	                        CONNECT BY PRIOR A.UI   = A.UP_ORG_ID
+	                        CONNECT BY PRIOR A.ORG_ID   = A.UP_ORG_ID
 	                        </if>                                       
 	                        )
 	            WHERE       1=1
@@ -534,100 +537,109 @@
 	                                    AND         X.TRGT_USER_ID  = ST.TRGT_USER_ID
 	                                    )
 	            )
-	            SELECT      TI.SRVY_NO,
-	                        TI.TRGT_USER_ID,
-	                        TI.SRVY_RD,
-	                        TI.SRVY_ENFC_YY,
-	                        TI.SRVY_NM,
-	                        UI.EMP_NM,
-	                        UI.EMP_NO,
-	                        UI.TITLE_NM,
-	                        UI.BLNG_ORG,
-	                        UI.ORG_ID,
-	                        UI.ORG_NM,
-	                        UI.BLNG_ORG_NM_1,
-	                        UI.BLNG_ORG_NM_2,
-	                        UI.BLNG_ORG_NM_3,
-	                        UI.JOB_DIV_CD,
-	                        UI.JOB_DIV_NM,
-	                        UI.CNSV_PER,
-	                        UI.AGE,
-	                        SI.SEX_CD,
-	                        NVL(SI.AVG_VAL, 0)  AS AVG_VAL,
-	                        SI.QUTY_DIV_CD,
-	                        NVL(SI.REF_VAL, '') AS REF_VAL,
-	                        NVL(SI.STR_1, '')   AS STR_1,
-	                        NVL(SI.STR_2, '')   AS STR_2,
-	                        CASE
-	                            WHEN SI.AVG_VAL IS NOT NULL THEN 
-	                                '귀하의 항목별 점수와 참고치는 ' || SI.REF_VAL || '입니다. 점수가 ' 
-	                                || SI.STR_1 || ' 직무스트레스가 상대적으로 ' 
-	                                || SI.STR_2 || ' 것을 의미합니다. 각 항목별 참고치의 점수가 낮은 방향으로 유지가 필요합니다.'
-	                            ELSE '결과 없음(미실시)'
-	                        END AS RSLT_STR,
-	                        TI.RETRY_ABLE_YN
-	            FROM        TRGT_INFO TI
-	                        <if test=' roleCd != "SYS" and roleCd != "OPER" and srchAuthYn != "Y" '>
-	                        INNER JOIN
-	                        TRGT_USER TU
-	                        ON  TI.TRGT_USER_ID = TU.TRGT_USER_ID
-	                        </if>
-	                        LEFT OUTER JOIN
-	                        SRVY_INFO SI
-	                        ON  TI.SRVY_NO      = SI.SRVY_NO
-	                        AND TI.TRGT_USER_ID = SI.TRGT_USER_ID
-	                        AND TI.SRVY_RD      = SI.SRVY_RD
-	                        LEFT OUTER JOIN
-	                        USER_INFO UI
-	                        ON  TI.TRGT_USER_ID = UI.TRGT_USER_ID
-	            WHERE       1=1
-	            START WITH  UI.ORG_ID         = #{orgId} /* 엑셀다운로드시 조직도 트리에서 선택한 부서 및 하위 포함 */
-	            CONNECT BY  PRIOR UI.ORG_ID   = UI.UP_ORG_ID
-	            <if test ="trgtUserId != null and trgtUserId != ''">
-	            AND         TI.TRGT_USER_ID = #{trgtUserId}
-	            </if>
-	            <if test ="trgtOrgNm != null and trgtOrgNm != ''">
-	            AND         UI.BLNG_ORG LIKE '%'||#{trgtOrgNm}||'%'
-	            </if>
-	            <if test ="trgtEmpNm != null and trgtEmpNm != ''">
-	            AND         UI.EMP_NM LIKE '%'||#{trgtEmpNm}||'%'
-	            </if>
-	            <if test ="srvyEnfcYy != null and srvyEnfcYy != ''">
-	            AND         TI.SRVY_ENFC_YY = #{srvyEnfcYy}
-	            </if>
-	            <if test ="srvyNo != null and srvyNo != ''">
-	            AND         TI.SRVY_NO      = ${srvyNo}
-	            </if>
-	            ORDER BY    UI.SORT_KEY,
-	                        CASE 
-	                            WHEN    (SELECT COUNT(*)
-	                                    FROM   SHEM_MAIN.ORG_JOBTITLE_SORT_MAPPING A
-	                                    WHERE  A.USE_YN     = 'Y'
-	                                    AND    A.TITLE_CODE = UI.TITLE_CODE ) > 0 
-	                            THEN    (SELECT A.MAPPING_CODE
-	                                    FROM   SHEM_MAIN.ORG_JOBTITLE_SORT_MAPPING A
-	                                    WHERE  A.USE_YN     = 'Y'
-	                                    AND    A.TITLE_CODE = UI.TITLE_CODE
-	                                    AND    ROWNUM = 1 )
-	                            ELSE    UI.TITLE_CODE
-	                        END,
-	                        UI.PSTN_CODE,
-	                        CASE
-	                            WHEN    UI.COM_ORG_ID = 'DKS' 
-	                                AND (SELECT COUNT(*)
-	                                    FROM   SHEM_MAIN.ORG_JOBLEVEL_SORT_MAPPING B
-	                                    WHERE  B.USE_YN     = 'Y'
-	                                    AND    B.LEVEL_CODE = UI.LEVEL_CODE ) > 0
-	                            THEN    (SELECT SUBSTR(B.MAPPING_CODE, 4)
-	                                    FROM   SHEM_MAIN.ORG_JOBLEVEL_SORT_MAPPING B
-	                                    WHERE  B.USE_YN     = 'Y'
-	                                    AND    B.LEVEL_CODE = UI.LEVEL_CODE
-	                                    AND    ROWNUM     = 1 )
-	                            ELSE  SUBSTR(UI.LEVEL_CODE , 4)
-	                        END DESC,
-	                        UI.PROMOTION_DT,
-	                        UI.ENTER_DT,
-	                        UI.DISPLAY_NAME
+    SELECT      TI.SRVY_NO,
+                TI.TRGT_USER_ID,
+                TI.SRVY_RD,
+                TI.SRVY_ENFC_YY,
+                TI.SRVY_NM,
+                UI.EMP_NM,
+                UI.EMP_NO,
+                UI.TITLE_NM,
+                UI.BLNG_ORG,
+                UI.ORG_ID,
+                UI.ORG_NM,
+                UI.BLNG_ORG_NM_1,
+                UI.BLNG_ORG_NM_2,
+                UI.BLNG_ORG_NM_3,
+                UI.JOB_DIV_CD,
+                UI.JOB_DIV_NM,
+                UI.CNSV_PER,
+                UI.AGE,
+                SI.SEX_CD,
+                SI.AVG_VAL,
+                SI.QUTY_DIV_CD,
+                SI.REF_VAL,
+                SI.STR_1,
+                SI.STR_2,
+                CASE
+                    WHEN SI.AVG_VAL IS NOT NULL THEN 
+                        '귀하의 항목별 점수와 참고치는 ' || SI.REF_VAL || '입니다. 점수가 ' 
+                        || SI.STR_1 || ' 직무스트레스가 상대적으로 ' 
+                        || SI.STR_2 || ' 것을 의미합니다. 각 항목별 참고치의 점수가 낮은 방향으로 유지가 필요합니다.'
+                    ELSE ''
+                END AS RSLT_STR,
+                TI.RETRY_ABLE_YN
+    FROM        TRGT_INFO TI
+                <if test=' roleCd != "SYS" and roleCd != "OPER" and srchAuthYn != "Y" '>
+                INNER JOIN
+                TRGT_USER TU
+                ON  TI.TRGT_USER_ID = TU.TRGT_USER_ID
+                </if>
+                LEFT OUTER JOIN
+                SRVY_INFO SI
+                ON  TI.SRVY_NO      = SI.SRVY_NO
+                AND TI.TRGT_USER_ID = SI.TRGT_USER_ID
+                AND TI.SRVY_RD      = SI.SRVY_RD
+                LEFT OUTER JOIN
+                USER_INFO UI
+                ON  TI.TRGT_USER_ID = UI.TRGT_USER_ID
+    WHERE       1=1
+	<choose>
+		<when test=' orgId != "" and orgId != null '>
+		AND         UI.UNIT_FULL_ID LIKE '%'||#{orgId}||'%'
+		</when>
+		<otherwise>
+		AND         UI.UNIT_FULL_ID LIKE '%'||(SELECT     ORG_ID
+	                                     FROM       SHEM_MAIN.ORG_PERSON
+	                                     WHERE      1=1
+	                                     AND        SOCIAL_PER_ID = #{userId})||'%' /* 엑셀다운로드시 조직도 트리에서 선택한 부서 및 하위 포함 */
+		</otherwise>
+	</choose>
+    <if test ="trgtUserId != null and trgtUserId != ''">
+    AND         TI.TRGT_USER_ID = #{trgtUserId}
+    </if>
+    <if test ="trgtOrgNm != null and trgtOrgNm != ''">
+    AND         UI.BLNG_ORG LIKE '%'||#{trgtOrgNm}||'%'
+    </if>
+    <if test ="trgtEmpNm != null and trgtEmpNm != ''">
+    AND         UI.EMP_NM LIKE '%'||#{trgtEmpNm}||'%'
+    </if>
+    <if test ="srvyEnfcYy != null and srvyEnfcYy != ''">
+    AND         TI.SRVY_ENFC_YY = #{srvyEnfcYy}
+    </if>
+    <if test ="srvyNo != null and srvyNo != ''">
+    AND         TI.SRVY_NO      = ${srvyNo}
+    </if>
+    ORDER BY    UI.SORT_KEY,
+                CASE 
+                    WHEN    (SELECT COUNT(*)
+                            FROM   SHEM_MAIN.ORG_JOBTITLE_SORT_MAPPING A
+                            WHERE  A.USE_YN     = 'Y'
+                            AND    A.TITLE_CODE = UI.TITLE_CODE ) > 0 
+                    THEN    (SELECT A.MAPPING_CODE
+                            FROM   SHEM_MAIN.ORG_JOBTITLE_SORT_MAPPING A
+                            WHERE  A.USE_YN     = 'Y'
+                            AND    A.TITLE_CODE = UI.TITLE_CODE
+                            AND    ROWNUM = 1 )
+                    ELSE    UI.TITLE_CODE
+                END,
+                UI.PSTN_CODE,
+                CASE
+                    WHEN    UI.COM_ORG_ID = 'DKS' 
+                        AND (SELECT COUNT(*)
+                            FROM   SHEM_MAIN.ORG_JOBLEVEL_SORT_MAPPING B
+                            WHERE  B.USE_YN     = 'Y'
+                            AND    B.LEVEL_CODE = UI.LEVEL_CODE ) > 0
+                    THEN    (SELECT SUBSTR(B.MAPPING_CODE, 4)
+                            FROM   SHEM_MAIN.ORG_JOBLEVEL_SORT_MAPPING B
+                            WHERE  B.USE_YN     = 'Y'
+                            AND    B.LEVEL_CODE = UI.LEVEL_CODE
+                            AND    ROWNUM     = 1 )
+                    ELSE  SUBSTR(UI.LEVEL_CODE , 4)
+                END DESC,
+                UI.PROMOTION_DT,
+                UI.ENTER_DT,
+                UI.DISPLAY_NAME
 	</select>
 	
 </mapper>

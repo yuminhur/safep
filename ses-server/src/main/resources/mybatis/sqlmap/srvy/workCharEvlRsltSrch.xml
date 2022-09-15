@@ -5,21 +5,26 @@
 
 
 	<select id ="searchSrvyNmList" resultType="MybatisMap">
-	
-		SELECT		SRVY_NO, SRVY_NM
-		FROM		SHEM_HEALTH.TB_SES_SRVY_BASE
-		WHERE		1=1
-		AND			SRVY_DIV_CD = 'WORK_CHAR'
-	
+	SELECT		SRVY_NO, SRVY_NM
+	FROM		SHEM_HEALTH.TB_SES_SRVY_BASE
+	WHERE		1=1
+	AND			SRVY_DIV_CD = 'WORK_CHAR'
+	AND         DEL_YN = 'N'
+	ORDER BY    SRVY_PER_FR DESC
 	</select>
 	
 	<select id ="searchSrvyEnfcYyList" resultType="MybatisMap">
-	
-		SELECT		DISTINCT SRVY_ENFC_YY
-		FROM		SHEM_HEALTH.TB_SES_SRVY_BASE
-		WHERE		1=1
-		AND			SRVY_DIV_CD = 'WORK_CHAR'
-	
+	SELECT      SRVY_ENFC_YY
+	FROM        (
+	            SELECT      SRVY_ENFC_YY, SRVY_PER_FR
+	            FROM        SHEM_HEALTH.TB_SES_SRVY_BASE
+	            WHERE       1=1
+	            AND         SRVY_DIV_CD = 'WORK_CHAR'
+	            AND         DEL_YN = 'N'                        
+	            ORDER BY    SRVY_PER_FR DESC
+	            )
+	WHERE       1=1
+	GROUP BY    SRVY_ENFC_YY
 	</select>
 	
 	<!-- 근로자_특성_평가_결과 조회 List-->
@@ -38,47 +43,60 @@
 	<sql id ="workCharEvlRslt">
 	WITH        USER_INFO AS
 	            (
-	            SELECT      M_OP.SOCIAL_PER_ID AS TRGT_USER_ID, 
-	                        M_OP.SABUN AS EMP_NO, 
-	                        M_OP.LEVEL_CODE AS LEVEL_NM, 
-	                        M_OP.DISPLAY_NAME AS EMP_NM, 
-	                        M_JT.NAME AS TITLE_NM, 
-	                        M_JP.NAME AS PSTN_NM, 
-	                        M_OU.ORG_ID AS ORG_ID,
-	                        M_OU.ORG_NM AS ORG_NM, 
-	                        M_OU2.ORG_NM AS UPPR_ORG_ID_1,  
-	                        M_OU3.ORG_NM AS UPPR_ORG_ID_2,
-	                        M_OU4.ORG_NM AS UPPR_ORG_ID_3, 
-	                        M_OU.UNIT_FULL_NAME, 
-	                        M_OU2.ORG_NM || ' > '  ||  M_OU.ORG_NM AS BLNG_ORG,
-	                        TRUNC(MONTHS_BETWEEN(SYSTIMESTAMP, M_OP.ENTER_DT)/12) AS CNSV_PER,
-	                        TRUNC(MONTHS_BETWEEN(SYSTIMESTAMP, M_OP.BIRTH_DT)/12) AS AGE,
-	                        SUBSTR(M_OU.UNIT_FULL_ID, 9, 4) AS JOB_DIV_CD
-	            FROM        SHEM_MAIN.ORG_PERSON                M_OP
+	            SELECT      OP.SOCIAL_PER_ID    AS TRGT_USER_ID, 
+	                        OP.SABUN            AS EMP_NO, 
+	                        OP.LEVEL_CODE       AS LEVEL_NM,
+	                        OP.LEVEL_CODE,
+	                        OP.TITLE_CODE,
+	                        OP.PSTN_CODE,
+	                        OP.COM_ORG_ID,
+	                        OP.PROMOTION_DT,
+	                        OP.ENTER_DT,
+	                        OP.DISPLAY_NAME,
+	                        OP.SORT_KEY,
+	                        OP.DISPLAY_NAME     AS EMP_NM, 
+	                        JT.NAME             AS TITLE_NM, 
+	                        JP.NAME             AS PSTN_NM, 
+	                        OU.ORG_ID           AS ORG_ID,
+	                        OU.ORG_NM           AS ORG_NM, 
+	                        OU.BLNG_ORG_NM_1,
+	                        OU.BLNG_ORG_NM_2,
+	                        OU.BLNG_ORG_NM_3,
+	                        OU.UNIT_FULL_NAME,
+	                        OU2.ORG_NM || ' &gt; '  ||  OU.ORG_NM AS BLNG_ORG,
+	                        TRUNC(MONTHS_BETWEEN(SYSTIMESTAMP, OP.ENTER_DT)/12) AS CNSV_PER,
+	                        TRUNC(MONTHS_BETWEEN(SYSTIMESTAMP, OP.BIRTH_DT)/12) AS AGE,
+	                        SUBSTR(OU.UNIT_FULL_ID, 9, 4) AS JOB_DIV_CD,
+	                        (SELECT      X.CD_NM
+	                        FROM        SHEM_MAIN.TB_SHEM_CD_DETL X
+	                        WHERE       1=1
+	                        AND         X.CD_GRP = 'JOB_DIV_CD'
+	                        AND         X.CD_VAL = SUBSTR(OU.UNIT_FULL_ID, 9, 4)) AS JOB_DIV_NM
+	            FROM        SHEM_MAIN.ORG_PERSON                OP
 	                        INNER JOIN
-	                        SHEM_MAIN.ORG_UNIT                  M_OU
-	                        ON  M_OP.ORG_ID     = M_OU.ORG_ID
+	                        SHEM_MAIN.ORG_UNIT                  OU
+	                        ON  OP.ORG_ID     = OU.ORG_ID
 	                        INNER JOIN
-	                        SHEM_MAIN.ORG_UNIT                  M_OU2
-	                        ON  M_OU.UP_ORG_ID  = M_OU2.ORG_ID
+	                        SHEM_MAIN.ORG_UNIT                  OU2
+	                        ON  OU.UP_ORG_ID  = OU2.ORG_ID
 	                        INNER JOIN
-	                        SHEM_MAIN.ORG_UNIT                  M_OU3
-	                        ON  M_OU2.UP_ORG_ID = M_OU3.ORG_ID
+	                        SHEM_MAIN.ORG_JOBTITLE              JT
+	                        ON  OP.TITLE_CODE = JT.TITLE_CODE
 	                        INNER JOIN
-	                        SHEM_MAIN.ORG_UNIT                  M_OU4
-	                        ON  M_OU3.UP_ORG_ID = M_OU4.ORG_ID
-	                        INNER JOIN
-	                        SHEM_MAIN.ORG_JOBTITLE              M_JT
-	                        ON  M_OP.TITLE_CODE = M_JT.TITLE_CODE
-	                        INNER JOIN
-	                        SHEM_MAIN.ORG_JOBPOSITION           M_JP
-	                        ON  M_OP.PSTN_CODE = M_JP.PSTN_CODE
+	                        SHEM_MAIN.ORG_JOBPOSITION           JP
+	                        ON  OP.PSTN_CODE = JP.PSTN_CODE
 	            WHERE       1=1             
-	            -- AND         M_OP.USAGE_STATE     = 'A'
-	            AND         M_OP.COM_ORG_ID     = 'DKS'
-	            AND         M_OP.MEM_TYPE_CD    = 'EMP'
+	            <!-- AND         OP.USAGE_STATE     = 'A' -->
+	            AND         OP.COM_ORG_ID     = 'DKS'
+	            AND         OP.MEM_TYPE_CD    = 'EMP'
+	            <if test=' orgId != "" and orgId != null '>
+	            AND         OU.ORG_ID       = #{orgId}
+	            </if>
+	            <if test=' userId != null and userId != "" '>
+	            AND         OP.SOCIAL_PER_ID = #{userId}
+	            </if>
 	            <if test=' trgtUserId != null and trgtUserId != "" '>
-	            AND         M_OP.SOCIAL_PER_ID = #{trgtUserId} 
+	            AND         OP.SOCIAL_PER_ID = #{trgtUserId}
 	            </if>
 	            ),
 	            <if test=' roleCd != "SYS" and roleCd != "OPER" and srchAuthYn != "Y" '>
@@ -112,7 +130,7 @@
 	                        --AND         A.USAGE_STATE   = 'A' 
 	                        AND         A.COM_ORG_ID    = 'DKS'
 	                        AND         A.UNIT_TYPE_CD  = 'EMP'
-	                        START WITH A.ORG_ID         = #{orgId} /* 로그인한 사람이 팀장일 경우 본인 부서 */
+	                        START WITH	A.ORG_ID		= #{orgId} /* 로그인한 사람이 팀장일 경우 본인 부서 */
 	                        CONNECT BY PRIOR A.ORG_ID   = A.UP_ORG_ID
 	                        </if>                                       
 	                        )
@@ -185,6 +203,11 @@
 	                        UI.TITLE_NM,
 	                        UI.ORG_ID,
 	                        UI.ORG_NM,
+	                        UI.BLNG_ORG_NM_1,
+	                        UI.BLNG_ORG_NM_2,
+	                        UI.BLNG_ORG_NM_3,
+	                        UI.JOB_DIV_CD,
+	                        UI.JOB_DIV_NM,
 	                        UI.CNSV_PER,
 	                        UI.AGE,
 	                        SI.SEX_CD,
@@ -210,6 +233,12 @@
 	                        USER_INFO UI
 	                        ON  TI.TRGT_USER_ID = UI.TRGT_USER_ID            
 	            WHERE       1=1
+	            <if test=' orgId != "" and orgId != null '>
+	            AND         UI.ORG_ID       = #{orgId}
+	            </if>
+	            <if test ="userId != null and userId != ''">
+	            AND         TI.TRGT_USER_ID = #{userId}
+	            </if>
 	            <if test ="trgtUserId != null and trgtUserId != ''">
 	            AND         TI.TRGT_USER_ID = #{trgtUserId}
 	            </if>
@@ -222,10 +251,39 @@
 	            <if test ="srvyEnfcYy != null and srvyEnfcYy != ''">
 	            AND         TI.SRVY_ENFC_YY = #{srvyEnfcYy}
 	            </if>
-	            <if test ="srvyNm != null and srvyNm != ''">
-	            AND         TI.SRVY_NM LIKE '%'||#{srvyNm}||'%'
+	            <if test ="srvyNo != null and srvyNo != ''">
+	            AND         TI.SRVY_NO      = ${srvyNo}
 	            </if>
-	            ORDER BY    SI.SAFE_BHVR_AVG_VAL NULLS LAST, UI.BLNG_ORG, UI.EMP_NM
+	            ORDER BY    UI.SORT_KEY,
+	                        CASE 
+	                            WHEN    (SELECT COUNT(*)
+	                                    FROM   SHEM_MAIN.ORG_JOBTITLE_SORT_MAPPING A
+	                                    WHERE  A.USE_YN     = 'Y'
+	                                    AND    A.TITLE_CODE = UI.TITLE_CODE ) > 0 
+	                            THEN    (SELECT A.MAPPING_CODE
+	                                    FROM   SHEM_MAIN.ORG_JOBTITLE_SORT_MAPPING A
+	                                    WHERE  A.USE_YN     = 'Y'
+	                                    AND    A.TITLE_CODE = UI.TITLE_CODE
+	                                    AND    ROWNUM = 1 )
+	                            ELSE    UI.TITLE_CODE
+	                        END,
+	                        UI.PSTN_CODE,
+	                        CASE
+	                            WHEN    UI.COM_ORG_ID = 'DKS' 
+	                                AND (SELECT COUNT(*)
+	                                    FROM   SHEM_MAIN.ORG_JOBLEVEL_SORT_MAPPING B
+	                                    WHERE  B.USE_YN     = 'Y'
+	                                    AND    B.LEVEL_CODE = UI.LEVEL_CODE ) > 0
+	                            THEN    (SELECT SUBSTR(B.MAPPING_CODE, 4)
+	                                    FROM   SHEM_MAIN.ORG_JOBLEVEL_SORT_MAPPING B
+	                                    WHERE  B.USE_YN     = 'Y'
+	                                    AND    B.LEVEL_CODE = UI.LEVEL_CODE
+	                                    AND    ROWNUM     = 1 )
+	                            ELSE  SUBSTR(UI.LEVEL_CODE , 4)
+	                        END DESC,
+	                        UI.PROMOTION_DT,
+	                        UI.ENTER_DT,
+	                        UI.DISPLAY_NAME
 	            )
 	</sql>
 	
@@ -289,5 +347,250 @@
 						#{userId}
 						)
 	</insert>
+	
+	<select id="excel" resultType="MybatisMap">
+	WITH        USER_INFO AS
+	            (
+	            SELECT      OP.SOCIAL_PER_ID    AS TRGT_USER_ID, 
+	                        OP.SABUN            AS EMP_NO, 
+	                        OP.LEVEL_CODE       AS LEVEL_NM,
+	                        OP.LEVEL_CODE,
+	                        OP.TITLE_CODE,
+	                        OP.PSTN_CODE,
+	                        OP.COM_ORG_ID,
+	                        OP.PROMOTION_DT,
+	                        OP.ENTER_DT,
+	                        OP.DISPLAY_NAME,
+	                        OP.SORT_KEY,
+	                        OP.DISPLAY_NAME     AS EMP_NM, 
+	                        JT.NAME             AS TITLE_NM, 
+	                        JP.NAME             AS PSTN_NM, 
+	                        OU.UP_ORG_ID      	AS UP_ORG_ID,
+	                        OU.ORG_ID           AS ORG_ID,
+	                        OU.ORG_NM           AS ORG_NM, 
+	                        OU.BLNG_ORG_NM_1,
+	                        OU.BLNG_ORG_NM_2,
+	                        OU.BLNG_ORG_NM_3,
+	                        OU.UNIT_FULL_ID,	                        
+	                        OU.UNIT_FULL_NAME,
+	                        OU2.ORG_NM || ' &gt; '  ||  OU.ORG_NM AS BLNG_ORG,
+	                        TRUNC(MONTHS_BETWEEN(SYSTIMESTAMP, OP.ENTER_DT)/12) AS CNSV_PER,
+	                        TRUNC(MONTHS_BETWEEN(SYSTIMESTAMP, OP.BIRTH_DT)/12) AS AGE,
+	                        SUBSTR(OU.UNIT_FULL_ID, 9, 4) AS JOB_DIV_CD,
+	                        (SELECT      X.CD_NM
+	                        FROM        SHEM_MAIN.TB_SHEM_CD_DETL X
+	                        WHERE       1=1
+	                        AND         X.CD_GRP = 'JOB_DIV_CD'
+	                        AND         X.CD_VAL = SUBSTR(OU.UNIT_FULL_ID, 9, 4)) AS JOB_DIV_NM
+	            FROM        SHEM_MAIN.ORG_PERSON                OP
+	                        INNER JOIN
+	                        SHEM_MAIN.ORG_UNIT                  OU
+	                        ON  OP.ORG_ID     = OU.ORG_ID
+	                        INNER JOIN
+	                        SHEM_MAIN.ORG_UNIT                  OU2
+	                        ON  OU.UP_ORG_ID  = OU2.ORG_ID
+	                        INNER JOIN
+	                        SHEM_MAIN.ORG_JOBTITLE              JT
+	                        ON  OP.TITLE_CODE = JT.TITLE_CODE
+	                        INNER JOIN
+	                        SHEM_MAIN.ORG_JOBPOSITION           JP
+	                        ON  OP.PSTN_CODE = JP.PSTN_CODE
+	            WHERE       1=1             
+	            <!-- AND         OP.USAGE_STATE     = 'A' -->
+	            AND         OP.COM_ORG_ID     = 'DKS'
+	            AND         OP.MEM_TYPE_CD    = 'EMP'
+	            <if test=' trgtUserId != null and trgtUserId != "" '>
+	            AND         OP.SOCIAL_PER_ID = #{trgtUserId}
+	            </if>
+	            ),
+	            <if test=' roleCd != "SYS" and roleCd != "OPER" and srchAuthYn != "Y" '>
+	            TRGT_USER AS
+	            (
+	            SELECT      TRGT_USER_ID
+	            FROM        (
+	                        SELECT      #{userId} AS TRGT_USER_ID /* 로그인한 본인 */
+	                        FROM        DUAL
+	                        UNION ALL
+	                        SELECT      RSA.TRGT_USER_ID
+	                        FROM        SHEM_HEALTH.TB_SES_SRVY_TRGT ST
+	                                    INNER JOIN
+	                                    SHEM_HEALTH.TB_SES_RSLT_SRCH_AUTH RSA
+	                                    ON  ST.SRVY_NO = RSA.SRVY_NO
+	                                    AND ST.TRGT_USER_ID = RSA.TRGT_USER_ID
+	                        WHERE       1=1
+	                        AND         RSA.DEL_YN          = 'N'
+	                        AND         RSA.SRCH_USER_ID    = #{userId} /* 로그인한 본인의 조회 권한 범위 */
+	                        <if test ='cheifYn != null and cheifYn != "" and cheifYn == "Y" and orgId != null and orgId != ""'>
+	                        UNION ALL
+	                        SELECT      OP.SOCIAL_PER_ID
+	                        FROM        SHEM_MAIN.ORG_UNIT A
+	                                    INNER JOIN SHEM_MAIN.ORG_UNIT B
+	                                    ON  B.ORG_ID = A.UP_ORG_ID
+	                                    INNER JOIN
+	                                    SHEM_MAIN.ORG_PERSON OP
+	                                    ON  A.ORG_ID = OP.ORG_ID
+	                        WHERE       1 = 1
+	                        --AND         OP.USAGE_STATE  = 'A'
+	                        --AND         A.USAGE_STATE   = 'A' 
+	                        AND         A.COM_ORG_ID    = 'DKS'
+	                        AND         A.UNIT_TYPE_CD  = 'EMP'
+	                        START WITH  A.ORG_ID        = #{orgId} /* 로그인한 사람이 팀장일 경우 본인 부서 */
+	                        CONNECT BY PRIOR A.ORG_ID   = A.UP_ORG_ID
+	                        </if>                                       
+	                        )
+	            WHERE       1=1
+	            GROUP BY    TRGT_USER_ID                           
+	            ),
+	            </if>
+	            TRGT_INFO AS
+	            (
+	            SELECT      ST.SRVY_NO, ST.TRGT_USER_ID, ST.SRVY_RD, SRVY_PRCS_STAT_CD, TRGT_USER_ORG_FULL_NM, SB.SRVY_ENFC_YY, SB.SRVY_NM,
+	                        CASE
+	                            WHEN ST.SRVY_PRCS_STAT_CD = 'CPL' 
+	                                AND (TO_CHAR(SYSDATE, 'YYYYMMDD') BETWEEN SB.RSLT_SRCH_PER_FR AND SB.RSLT_SRCH_PER_TO
+	                                    OR TO_CHAR(SYSDATE, 'YYYYMMDD') BETWEEN SB.RETRY_PER_FR AND SB.RETRY_PER_TO)
+	                            THEN 'Y'
+	                            ELSE 'N'
+	                        END AS RETRY_ABLE_YN
+	            FROM        SHEM_HEALTH.TB_SES_SRVY_TRGT ST
+	                        INNER JOIN
+	                        SHEM_HEALTH.TB_SES_SRVY_BASE SB
+	                        ON  ST.SRVY_NO      = SB.SRVY_NO
+	                        AND SB.SRVY_DIV_CD  = 'WORK_CHAR'
+	            WHERE       1=1
+	            AND         ST.DEL_YN   = 'N'
+	            AND         ST.SRVY_RD  =
+	                                    (
+	                                    SELECT      MAX(SRVY_RD)
+	                                    FROM        SHEM_HEALTH.TB_SES_SRVY_TRGT X
+	                                    WHERE       ST.DEL_YN       = 'N'
+	                                    AND         X.SRVY_NO       = ST.SRVY_NO
+	                                    AND         X.TRGT_USER_ID  = ST.TRGT_USER_ID
+	                                    )               
+	            ),
+	            SRVY_INFO AS
+	            (
+	            SELECT      WCER.SRVY_NO, 
+	                        WCER.TRGT_USER_ID, 
+	                        WCER.SRVY_RD, 
+	                        WCER.SEX_CD, 
+	                        SB.SRVY_ENFC_YY,
+	                        SB.SRVY_NM,
+	                        WCER.SAFE_BHVR_AVG_VAL, 
+	                        WCER.SAFE_BHVR_AVG_GRAD, 
+	                        WCER.ISCR_BHVR_AVG_VAL, 
+	                        WCER.ISCR_BHVR_AVG_GRAD, 
+	                        WCER.SAFE_KNLG_VAL, 
+	                        WCER.SAFE_KNLG_GRAD
+	            FROM        SHEM_HEALTH.TB_SES_SRVY_BASE SB
+	                        INNER JOIN
+	                        SHEM_HEALTH.TB_SES_WORK_CHAR_EVL_RSLT   WCER
+	                        ON  SB.SRVY_NO = WCER.SRVY_NO
+	                        AND SB.SRVY_DIV_CD = 'WORK_CHAR'
+	            WHERE       1=1
+	            AND         SB.DEL_YN   = 'N'
+	            AND         TO_CHAR(SYSDATE, 'YYYYMMDD') BETWEEN SB.RSLT_SRCH_PER_FR AND SB.RSLT_SRCH_PER_TO
+	            <if test=' trgtUserId != null and trgtUserId != "" '>
+	            AND         JSER.TRGT_USER_ID = #{trgtUserId} 
+	            </if>
+	            )
+	SELECT      TI.SRVY_NO,
+	            TI.TRGT_USER_ID,
+	            TI.SRVY_RD,
+	            TI.SRVY_ENFC_YY,
+	            TI.SRVY_NM,
+	            UI.EMP_NM,
+	            UI.EMP_NO,
+	            UI.BLNG_ORG,
+	            UI.TITLE_NM,
+	            UI.ORG_ID,
+	            UI.ORG_NM,
+	            UI.BLNG_ORG_NM_1,
+	            UI.BLNG_ORG_NM_2,
+	            UI.BLNG_ORG_NM_3,
+	            UI.JOB_DIV_CD,
+	            UI.JOB_DIV_NM,
+	            UI.CNSV_PER,
+	            UI.AGE,
+	            SI.SEX_CD,
+	            SI.SAFE_BHVR_AVG_VAL,
+	            SI.SAFE_BHVR_AVG_GRAD,
+	            SI.ISCR_BHVR_AVG_VAL,
+	            SI.ISCR_BHVR_AVG_GRAD,
+	            SI.SAFE_KNLG_VAL,
+	            SI.SAFE_KNLG_GRAD,	            
+	            TI.RETRY_ABLE_YN
+	FROM        TRGT_INFO TI
+	            <if test=' roleCd != "SYS" and roleCd != "OPER" and srchAuthYn != "Y" '>
+	            INNER JOIN
+	            TRGT_USER TU
+	            ON  TI.TRGT_USER_ID = TU.TRGT_USER_ID
+	            </if>
+	            LEFT OUTER JOIN
+	            SRVY_INFO SI
+	            ON  TI.SRVY_NO      = SI.SRVY_NO
+	            AND TI.TRGT_USER_ID = SI.TRGT_USER_ID
+	            AND TI.SRVY_RD      = SI.SRVY_RD
+	            LEFT OUTER JOIN
+	            USER_INFO UI
+	            ON  TI.TRGT_USER_ID = UI.TRGT_USER_ID            
+	WHERE       1=1
+	<choose>
+		<when test=' orgId != "" and orgId != null '>
+		AND         UI.UNIT_FULL_ID LIKE '%'||#{orgId}||'%'
+		</when>
+		<otherwise>
+		AND         UI.UNIT_FULL_ID LIKE '%'||(SELECT     ORG_ID
+	                                     FROM       SHEM_MAIN.ORG_PERSON
+	                                     WHERE      1=1
+	                                     AND        SOCIAL_PER_ID = #{userId})||'%' /* 엑셀다운로드시 조직도 트리에서 선택한 부서 및 하위 포함 */
+		</otherwise>
+	</choose>
+	<if test ="trgtUserId != null and trgtUserId != ''">
+	AND         TI.TRGT_USER_ID = #{trgtUserId}
+	</if>
+	<if test ="trgtOrgNm != null and trgtOrgNm != ''">
+	AND         UI.BLNG_ORG LIKE '%'||#{trgtOrgNm}||'%'
+	</if>
+	<if test ="trgtEmpNm != null and trgtEmpNm != ''">
+	AND         UI.EMP_NM LIKE '%'||#{trgtEmpNm}||'%'
+	</if>
+	<if test ="srvyEnfcYy != null and srvyEnfcYy != ''">
+	AND         TI.SRVY_ENFC_YY = #{srvyEnfcYy}
+	</if>
+	<if test ="srvyNo != null and srvyNo != ''">
+	AND         TI.SRVY_NO      = ${srvyNo}
+	</if>
+	ORDER BY    UI.SORT_KEY,
+	            CASE 
+	                WHEN    (SELECT COUNT(*)
+	                        FROM   SHEM_MAIN.ORG_JOBTITLE_SORT_MAPPING A
+	                        WHERE  A.USE_YN     = 'Y'
+	                        AND    A.TITLE_CODE = UI.TITLE_CODE ) > 0 
+	                THEN    (SELECT A.MAPPING_CODE
+	                        FROM   SHEM_MAIN.ORG_JOBTITLE_SORT_MAPPING A
+	                        WHERE  A.USE_YN     = 'Y'
+	                        AND    A.TITLE_CODE = UI.TITLE_CODE
+	                        AND    ROWNUM = 1 )
+	                ELSE    UI.TITLE_CODE
+	            END,
+	            UI.PSTN_CODE,
+	            CASE
+	                WHEN    UI.COM_ORG_ID = 'DKS' 
+	                    AND (SELECT COUNT(*)
+	                        FROM   SHEM_MAIN.ORG_JOBLEVEL_SORT_MAPPING B
+	                        WHERE  B.USE_YN     = 'Y'
+	                        AND    B.LEVEL_CODE = UI.LEVEL_CODE ) > 0
+	                THEN    (SELECT SUBSTR(B.MAPPING_CODE, 4)
+	                        FROM   SHEM_MAIN.ORG_JOBLEVEL_SORT_MAPPING B
+	                        WHERE  B.USE_YN     = 'Y'
+	                        AND    B.LEVEL_CODE = UI.LEVEL_CODE
+	                        AND    ROWNUM     = 1 )
+	                ELSE  SUBSTR(UI.LEVEL_CODE , 4)
+	            END DESC,
+	            UI.PROMOTION_DT,
+	            UI.ENTER_DT,
+	            UI.DISPLAY_NAME
+	</select>
 	
 </mapper>

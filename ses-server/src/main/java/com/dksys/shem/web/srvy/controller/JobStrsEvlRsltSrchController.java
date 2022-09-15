@@ -19,6 +19,7 @@ import org.springframework.web.servlet.ModelAndView;
 
 import com.dksys.shem.api.domain.RtnMsg;
 import com.dksys.shem.exception.BizException;
+import com.dksys.shem.util.XUtil;
 import com.dksys.shem.web.cmon.excel.ExcelConstant;
 import com.dksys.shem.web.srvy.service.JobStrsEvlRsltSrchService;
 
@@ -94,14 +95,15 @@ public class JobStrsEvlRsltSrchController
 		return new ModelAndView("excelXlsView", getExcelMap(result));
 	}	
 	
-	private Map<String, Object> getExcelMap(List<Map<String, String>> list) {
+	private Map<String, Object> getExcelMap(List<Map<String, String>> list) 
+	{
 		String[] arrHeader = {   "시행 연도"    
 							   , "설문 명"  
 							   , "설문 회차" 
 							   , "직무 구분" 
-							   , "조직정보1" // jcw :: 임시 세팅   
-							   , "조직정보2" // jcw :: 임시 세팅      
-							   , "조직정보3" // jcw :: 임시 세팅
+							   , "조직정보"  
+							   , "조직정보"
+							   , "조직정보"
 							   , "성명"
 							   , "직급"
 							   , "사번"  
@@ -120,22 +122,22 @@ public class JobStrsEvlRsltSrchController
 		for (Map<String, String> info : list) 
 		{
 			data = new ArrayList<String>();
-			data.add(String.valueOf(info.get( "srvyEnfcYy"	)));
-			data.add(info.get( "srvyNm"            			));
-			data.add(String.valueOf(info.get( "srvyRd"  	)));
-			data.add(info.get( "jobDivNm"          			));
-			data.add(info.get( "upprOrgId1"        			));
-			data.add(info.get( "upprOrgId2"        			));
-			data.add(info.get( "upprOrgId3"        			));
-			data.add(info.get( "empNm"             			));
-			data.add(info.get( "titleNm"           			));
-			data.add(String.valueOf(info.get( "empNo"   	)));
-			data.add(String.valueOf(info.get( "cnsvPer" 	)));
-			data.add(info.get( "sexCd"             			));
-			data.add(String.valueOf(info.get( "age"     	)));
-			data.add(String.valueOf(info.get( "avgVal"  	)));
-			data.add(info.get( "refVal"  					));
-			data.add(String.valueOf(info.get( "rsltStr" 	)));
+			data.add(info.get("srvyEnfcYy"));
+			data.add(info.get("srvyNm"));
+			data.add(XUtil.nvl(String.valueOf(info.get("srvyRd"))));
+			data.add(info.get("jobDivNm"));
+			data.add(info.get("blngOrgNm1"));
+			data.add(info.get("blngOrgNm2"));
+			data.add(info.get("blngOrgNm3"));
+			data.add(info.get("empNm"));
+			data.add(info.get("titleNm"));
+			data.add(info.get("empNo"));
+			data.add(XUtil.nvl(String.valueOf(info.get("cnsvPer"))));
+			data.add(info.get("sexCd"));
+			data.add(XUtil.nvl(String.valueOf(info.get("age"))));
+			data.add(XUtil.nvl(String.valueOf(info.get("avgVal"))));
+			data.add(info.get("refVal"));
+			data.add(info.get("rsltStr"));
 			dataList.add(data);
 		}
 
