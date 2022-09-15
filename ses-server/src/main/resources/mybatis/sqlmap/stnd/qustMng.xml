@@ -20,7 +20,8 @@
 		       ,A.PSTG_ORDR
 		FROM   TB_SES_QUST_TYPE_DETL A
 		       INNER JOIN TB_SES_QUST_TYPE_DETL B
-		       ON  A.UPPR_TYPE_CD = B.QUST_TYPE_CD
+		       ON  A.QUST_TYPE_GRP_NO = B.QUST_TYPE_GRP_NO
+		       AND A.UPPR_TYPE_CD     = B.QUST_TYPE_CD
 		WHERE  1 = 1
 		AND    A.DEL_YN           = 'N'
 		AND    B.DEL_YN           = 'N'
@@ -32,7 +33,7 @@
 	                                 FROM   SHEM_MAIN.TB_SHEM_CD_DETL
 	                                 WHERE  CD_GRP = 'SRVY_DIV_CD'
                                      AND    CD_VAL = #{srvyDivCd})
-		CONNECT BY PRIOR A.QUST_TYPE_CD = A.UPPR_TYPE_CD
+		CONNECT BY PRIOR A.QUST_TYPE_GRP_NO||A.QUST_TYPE_CD = A.QUST_TYPE_GRP_NO||A.UPPR_TYPE_CD
 		ORDER BY A.QUST_TYPE_CD
 	)
     SELECT *
