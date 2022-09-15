@@ -194,11 +194,11 @@ export default {
             let $this = this;
             $this.empColModels = 
             ([
-                {field: "upprOrgId3"    , header: "최상위", hidden : false ,  sortable: true , bodyStyle: {}                           },
-                {field: "upprOrgId2"    , header: "상위"  , hidden : false ,  sortable: true , bodyStyle: {}                           },
-                {field: "upprOrgId1"    , header: "소속"  , hidden : false ,  sortable: true , bodyStyle: {}                           },
-                {field: "empNm"         , header: "이름"  , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}, headerStyle: {'width':'5.5%'}          },
-                {field: "titleNm"       , header: "직급"  , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}, headerStyle: {'width':'4.6%'}          },
+                {field: "upprOrgId3"    , header: "최상위", hidden : false ,  sortable: true , bodyStyle: {'width':'7%'}                            },
+                {field: "upprOrgId2"    , header: "상위"  , hidden : false ,  sortable: true , bodyStyle: {'width':'7%'}                            },
+                {field: "upprOrgId1"    , header: "소속"  , hidden : false ,  sortable: true , bodyStyle: {'width':'7%'}                            },
+                {field: "empNm"         , header: "이름"  , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'6%'} , headerStyle: {'width':'5.5%'}          },
+                {field: "titleNm"       , header: "직급"  , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'5%'} , headerStyle: {'width':'4.6%'}          },
             ]);
 
             $this.valColModels = 
@@ -218,7 +218,7 @@ export default {
         {
             let $this = this;
             
-            if($this.params.orgId =='' || $this.params.userId =='')
+            if($this.params.orgId =='' && $this.params.userId =='')
             {
                 $this.alert('조직도에서 대상을 선택해주세요')    
                 return false;
@@ -261,7 +261,7 @@ export default {
         downExcel: function() 
         {
             let $this  = this;
-            if($this.params.orgId =='' || $this.params.userId =='')
+            if($this.params.orgId =='' && $this.params.userId =='')
             {
                 $this.alert('조직도에서 대상을 선택해주세요')    
                 return false;

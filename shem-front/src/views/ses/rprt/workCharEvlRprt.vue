@@ -46,27 +46,27 @@
                         <!-- 헤더 -->
                         <ColumnGroup type="header">
                             <Row>
-                                <Column header="인사정보" :colspan="5" :rowspan="2" style="width:35%"/>
-                                <Column header="설문회차" :rowspan="2" style="width:4%"/>
+                                <Column header="인사정보"   :colspan="5" :rowspan="2" style="width:35%"/>
+                                <Column header="설문회차"   :rowspan="2" style="width:4%"/>
                                 <Column header="불안전행동" :colspan="5" />
-                                <Column header="안전행동" :colspan="5" />
-                                <Column header="기타" :colspan="4" />
+                                <Column header="안전행동"   :colspan="5" />
+                                <Column header="기타"      :colspan="4" />
                             </Row>
                             <Row>
-                                <Column header="준수" style="width:3.5%"/>
-                                <Column header="습관" style="width:3.5%"/>
-                                <Column header="주의력" style="width:3.5%"/>
-                                <Column header="안전지식" style="width:4.5%"/>
-                                <Column header="평균/등급" style="width:5.5%"/>
-                                <Column header="준수" style="width:3.5%"/>
-                                <Column header="습관" style="width:3.5%"/>
-                                <Column header="주의력" style="width:3.5%"/>
-                                <Column header="안전지식" style="width:4.5%"/>
-                                <Column header="평균/등급" style="width:5.5%"/>
-                                <Column header="이탈행동" style="width:4.5%"/>
+                                <Column header="준수"         style="width:3.5%"/>
+                                <Column header="습관"         style="width:3.5%"/>
+                                <Column header="주의력"       style="width:3.5%"/>
+                                <Column header="안전지식"     style="width:4.5%"/>
+                                <Column header="평균/등급"    style="width:5.5%"/>
+                                <Column header="준수"         style="width:3.5%"/>
+                                <Column header="습관"         style="width:3.5%"/>
+                                <Column header="주의력"       style="width:3.5%"/>
+                                <Column header="안전지식"     style="width:4.5%"/>
+                                <Column header="평균/등급"    style="width:5.5%"/>
+                                <Column header="이탈행동"     style="width:4.5%"/>
                                 <Column header="안전소양/등급" style="width:6%"/>
-                                <Column header="사고경험정도" style="width:5.5%"/>
-                                <Column header="분석표" style="width:4%"/>
+                                <Column header="사고경험정도"  style="width:5.5%"/>
+                                <Column header="분석표"       style="width:4%"/>
                             </Row>
                         </ColumnGroup> 
                         <!-- 리스트 -->
@@ -223,11 +223,11 @@ export default {
             let $this = this;
             $this.colModels  = 
             ([
-                {field: "blngOrgNm1"         , header: "최상위"         , hidden : false ,  sortable: true , bodyStyle: {}                           },
-                {field: "blngOrgNm2"         , header: "상위"           , hidden : false ,  sortable: true , bodyStyle: {}                           },
-                {field: "blngOrgNm3"         , header: "소속"           , hidden : false ,  sortable: true , bodyStyle: {}                           },
-                {field: "empNm"              , header: "이름"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "titleNm"            , header: "직급"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
+                {field: "blngOrgNm1"         , header: "최상위"         , hidden : false ,  sortable: true , bodyStyle: {'width':'7%'}                           },
+                {field: "blngOrgNm2"         , header: "상위"           , hidden : false ,  sortable: true , bodyStyle: {'width':'7%'}                           },
+                {field: "blngOrgNm3"         , header: "소속"           , hidden : false ,  sortable: true , bodyStyle: {'width':'7%'}                           },
+                {field: "empNm"              , header: "이름"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'5.5%'}     },
+                {field: "titleNm"            , header: "직급"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'4.6%'}     },
                 {field: "srvyRd"             , header: "설문 회차"      , hidden : false ,  sortable: true , bodyStyle: {}                           },
                 {field: "obsrVal"            , header: "준수"	        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "habiVal"            , header: "습관"	        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
