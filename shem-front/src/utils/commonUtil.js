@@ -772,6 +772,7 @@ export const ComUtil = {
                 SessionUtil.setMenuAuthList(response.data.rtnData.menuAuthList);
                 SessionUtil.setSrvyTrgtList(response.data.rtnData.srvyTrgtList);
                 store.commit(types.ROLE_CD, response.data.rtnData.userInfo.roleCd);
+                store.commit(types.USER_ID, response.data.rtnData.userInfo.userId);
                 store.commit(types.USER_NM, response.data.rtnData.userInfo.empNm);
                 console.log(SessionUtil.getUserInfo());
                 console.log(SessionUtil.getMenuAuthList());
@@ -803,6 +804,7 @@ export const ComUtil = {
     },
 
     clearSession: function() {
+        store.commit(types.USER_ID, '');
         store.commit(types.USER_NM, '');
         store.commit(types.ROLE_CD, '');
         SessionUtil.clearToken();

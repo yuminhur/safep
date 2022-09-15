@@ -1,24 +1,33 @@
 <template>
     <header>
-        <header-slot>
-            <template v-slot:header>
+        <template v-if="getSafetyYn">
+            <HeaderSlot>
+                <template v-slot:header>
 
-            </template>
-        </header-slot>
+                </template>
+            </HeaderSlot>
+        </template>
+        <template v-else>
+            <EsgHeaderSlot>
+                <template v-slot:esgHeader>
+
+                </template>
+            </EsgHeaderSlot>
+        </template>
     </header>
 
-    <main-slot>
+    <MainSlot>
         <template v-slot:main>
 
         </template>
-    </main-slot>
+    </MainSlot>
 <!--
     <footer>
-        <footer-slot>
+        <FooterSlot>
             <template v-slot:footer>
                 
             </template>
-        </footer-slot>
+        </FooterSlot>
     </footer>
 -->
 </template>
@@ -34,18 +43,20 @@ import '@/static/css/common.css'
 import '@/static/css/component.css'
 
 // @ is an alias to /src
-import headerSlot from '@/slot/headerSlot.vue'
-import mainSlot from '@/slot/mainSlot.vue'
-// import footerSlot from '@/slot/footerSlot.vue'
+import HeaderSlot    from '@/slot/headerSlot.vue'
+import EsgHeaderSlot from '@/slot/esgHeaderSlot.vue'
+import MainSlot      from '@/slot/mainSlot.vue'
+// import FooterSlot from '@/slot/footerSlot.vue'
 
 import { SessionUtil } from '@/utils/sessionUtil.js'
 import * as types from '@/store/mutation-types'
 
+import router from '@/router'
+
 export default {
     components: {
-        'header-slot' : headerSlot,
-        'main-slot'   : mainSlot,
-        // 'footer-slot' : footerSlot,
+        HeaderSlot, EsgHeaderSlot, MainSlot
+        // FooterSlot
     },
     data: function() {
         return {
@@ -56,10 +67,20 @@ export default {
         init: function() {
             let $this = this;
             if ( !!SessionUtil.getUserInfo() ) {
+                $this.$store.commit(types.USER_ID, SessionUtil.getUserInfo().userId);
                 $this.$store.commit(types.USER_NM, SessionUtil.getUserInfo().empNm);
                 $this.$store.commit(types.ROLE_CD, SessionUtil.getUserInfo().roleCd);
             }
         },
+    },
+    computed: {
+        getSafetyYn() {
+            if ( !!router.currentRoute.value.path && router.currentRoute.value.path.indexOf('esg') > 0 ) {
+                return false;
+            } else {
+                return true;
+            }
+        }
     },
     mounted() {
         this.init();

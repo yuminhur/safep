@@ -16,7 +16,7 @@ export default [
         }
     },
     {
-        path: '/home/:userId?/:userPw?',
+        path: '/home/:userId?',
         name: 'home',
         component: () => import("@/views/cmon/home.vue"),
         props: true,

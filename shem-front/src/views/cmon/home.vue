@@ -34,7 +34,7 @@ import Button from 'primevue/button'
 
 export default {
     mixins: [baseMixins],
-    props: ['userId', 'userPw'],
+    props: ['userId'],
     components: {
         Button
     },
@@ -42,7 +42,6 @@ export default {
 		return {
             params: {
                 userId: '',
-                userPw: '',
                 linkYn: 'N'
             }
         }
