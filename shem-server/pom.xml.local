@@ -32,12 +32,6 @@
 			</exclusions>
 		</dependency>
 		
-		<!-- Log4j -->
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-log4j2</artifactId>
-		</dependency>
-		
 		<!-- tibero 6 -->
 		<dependency>
 			<groupId>com.tmax.tibero</groupId>
@@ -45,6 +39,12 @@
 			<version>6</version>
 			<scope>system</scope>
 			<systemPath>${project.lib.path}/tibero6-jdbc.jar</systemPath>
+		</dependency>
+		
+		<!-- Log4j -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-log4j2</artifactId>
 		</dependency>
 		
 		<!-- Aop -->
