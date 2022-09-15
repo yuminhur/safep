@@ -104,7 +104,7 @@
 	            (
 	            SELECT      TRGT_USER_ID
 	            FROM        (
-	                        SELECT      #{userId} AS TRGT_USER_ID /* 로그인한 본인 */
+	                        SELECT      #{loginUserId} AS TRGT_USER_ID /* 로그인한 본인 */
 	                        FROM        DUAL
 	                        UNION ALL
 	                        SELECT      RSA.TRGT_USER_ID
@@ -115,8 +115,8 @@
 	                                    AND ST.TRGT_USER_ID = RSA.TRGT_USER_ID
 	                        WHERE       1=1
 	                        AND         RSA.DEL_YN          = 'N'
-	                        AND         RSA.SRCH_USER_ID    = #{userId} /* 로그인한 본인의 조회 권한 범위 */
-	                        <if test ='cheifYn != null and cheifYn != "" and cheifYn == "Y" and orgId != null and orgId != ""'>
+	                        AND         RSA.SRCH_USER_ID    = #{loginUserId} /* 로그인한 본인의 조회 권한 범위 */
+	                        <if test ='cheifYn != null and cheifYn != "" and cheifYn == "Y" and loginOrgId != null and loginOrgId != ""'>
 	                        UNION ALL
 	                        SELECT      OP.SOCIAL_PER_ID
 	                        FROM        SHEM_MAIN.ORG_UNIT A
@@ -130,7 +130,7 @@
 	                        --AND         A.USAGE_STATE   = 'A' 
 	                        AND         A.COM_ORG_ID    = 'DKS'
 	                        AND         A.UNIT_TYPE_CD  = 'EMP'
-	                        START WITH	A.ORG_ID		= #{orgId} /* 로그인한 사람이 팀장일 경우 본인 부서 */
+	                        START WITH	A.ORG_ID		= #{loginOrgId} /* 로그인한 사람이 팀장일 경우 본인 부서 */
 	                        CONNECT BY PRIOR A.ORG_ID   = A.UP_ORG_ID
 	                        </if>                                       
 	                        )
@@ -253,6 +253,9 @@
 	            </if>
 	            <if test ="srvyNo != null and srvyNo != ''">
 	            AND         TI.SRVY_NO      = ${srvyNo}
+	            </if>
+	            <if test = "srvyPrcsStatCd != '' and srvyPrcsStatCd != null">
+	            AND         TI.SRVY_PRCS_STAT_CD = #{srvyPrcsStatCd}
 	            </if>
 	            ORDER BY    UI.SORT_KEY,
 	                        CASE 
@@ -409,7 +412,7 @@
 	            (
 	            SELECT      TRGT_USER_ID
 	            FROM        (
-	                        SELECT      #{userId} AS TRGT_USER_ID /* 로그인한 본인 */
+	                        SELECT      #{loginUserId} AS TRGT_USER_ID /* 로그인한 본인 */
 	                        FROM        DUAL
 	                        UNION ALL
 	                        SELECT      RSA.TRGT_USER_ID
@@ -420,8 +423,8 @@
 	                                    AND ST.TRGT_USER_ID = RSA.TRGT_USER_ID
 	                        WHERE       1=1
 	                        AND         RSA.DEL_YN          = 'N'
-	                        AND         RSA.SRCH_USER_ID    = #{userId} /* 로그인한 본인의 조회 권한 범위 */
-	                        <if test ='cheifYn != null and cheifYn != "" and cheifYn == "Y" and orgId != null and orgId != ""'>
+	                        AND         RSA.SRCH_USER_ID    = #{loginUserId} /* 로그인한 본인의 조회 권한 범위 */
+	                        <if test ='cheifYn != null and cheifYn != "" and cheifYn == "Y" and loginOrgId != null and loginOrgId != ""'>
 	                        UNION ALL
 	                        SELECT      OP.SOCIAL_PER_ID
 	                        FROM        SHEM_MAIN.ORG_UNIT A
@@ -435,7 +438,7 @@
 	                        --AND         A.USAGE_STATE   = 'A' 
 	                        AND         A.COM_ORG_ID    = 'DKS'
 	                        AND         A.UNIT_TYPE_CD  = 'EMP'
-	                        START WITH  A.ORG_ID        = #{orgId} /* 로그인한 사람이 팀장일 경우 본인 부서 */
+	                        START WITH  A.ORG_ID        = #{loginOrgId} /* 로그인한 사람이 팀장일 경우 본인 부서 */
 	                        CONNECT BY PRIOR A.ORG_ID   = A.UP_ORG_ID
 	                        </if>                                       
 	                        )
@@ -473,7 +476,8 @@
 	            (
 	            SELECT      WCER.SRVY_NO, 
 	                        WCER.TRGT_USER_ID, 
-	                        WCER.SRVY_RD, 
+	                        WCER.SRVY_RD,
+	                        (SELECT X.CD_NM FROM SHEM_MAIN.TB_SHEM_CD_DETL X WHERE X.CD_GRP = 'SEX_CD' AND X.CD_VAL = WCER.SEX_CD) AS SEX_NM,
 	                        WCER.SEX_CD, 
 	                        SB.SRVY_ENFC_YY,
 	                        SB.SRVY_NM,
@@ -513,6 +517,7 @@
 	            UI.JOB_DIV_NM,
 	            UI.CNSV_PER,
 	            UI.AGE,
+	            SI.SEX_NM,
 	            SI.SEX_CD,
 	            SI.SAFE_BHVR_AVG_VAL,
 	            SI.SAFE_BHVR_AVG_GRAD,
@@ -561,6 +566,9 @@
 	</if>
 	<if test ="srvyNo != null and srvyNo != ''">
 	AND         TI.SRVY_NO      = ${srvyNo}
+	</if>
+	<if test = "srvyPrcsStatCd != '' and srvyPrcsStatCd != null">
+	AND         TI.SRVY_PRCS_STAT_CD = #{srvyPrcsStatCd}
 	</if>
 	ORDER BY    
 				TO_NUMBER(SUBSTR(UI.UNIT_FULL_SORT_KEY||'\', 1, INSTR(UI.UNIT_FULL_SORT_KEY||'\', '\', 1)-1)),
