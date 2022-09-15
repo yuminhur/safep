@@ -182,7 +182,8 @@
              , WCER.SAFE_KNLG_VAL                                  AS SAFE_KNLG_VAL            --안전_소양_값	                        
              , WCER.SAFE_KNLG_GRAD                                 AS SAFE_KNLG_GRAD           --안전_소양_등급                        
              , WCER.SAFE_KNLG_VAL||'/'||SAFE_KNLG_GRAD             AS SAFE_KNLG_VAL_GRAD       --안전_소양_값/등급	 	                        
-             , WCER.ACDT_EXPR_DGR_VAL                              AS ACDT_EXPR_DGR_VAL        --사고_경험_정도_값	                    
+             , WCER.ACDT_EXPR_DGR_VAL                              AS ACDT_EXPR_DGR_VAL        --사고_경험_정도_값	 
+             , CASE WHEN ST.SRVY_PRCS_STAT_CD = 'INCPL' THEN 'N' ELSE 'Y'END CPL_YN            --설문_완료_여부	                         
        FROM    SHEM_HEALTH.TB_SES_SRVY_TRGT ST
                INNER JOIN SHEM_HEALTH.TB_SES_SRVY_BASE SB
                        ON SB.SRVY_NO     = ST.SRVY_NO

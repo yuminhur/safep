@@ -36,7 +36,8 @@
 	             , JSER.JOB_USTB_VAL                                   AS JOB_USTB_VAL     --직무_불안정_값	
 	             , JSER.CMPS_IAPT_VAL                                  AS CMPS_IAPT_VAL    --보상_부적절_값	      
 	             , JSER.GRP_SYS_VAL                                    AS GRP_SYS_VAL      --조직_체계_값	              
-	             , JSER.JOB_CLTR_VAL                                   AS JOB_CLTR_VAL     --직장_문화_값                  
+	             , JSER.JOB_CLTR_VAL                                   AS JOB_CLTR_VAL     --직장_문화_값                 
+                 , CASE WHEN ST.SRVY_PRCS_STAT_CD = 'INCPL' THEN 'N' ELSE 'Y'END CPL_YN    --설문_완료_여부	     
 	       FROM    SHEM_HEALTH.TB_SES_SRVY_TRGT ST
 	               INNER JOIN SHEM_HEALTH.TB_SES_SRVY_BASE SB
 	                       ON SB.SRVY_NO     = ST.SRVY_NO
