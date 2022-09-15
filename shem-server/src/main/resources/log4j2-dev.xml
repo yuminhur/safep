@@ -34,11 +34,11 @@
 
         <!-- rolling file에는 debug, console에는 info 분리하여 처리 가능하다. -->
         <logger name="com.dksys.shem" level="debug" additivity="false" >
-            <AppenderRef ref="file" level="debug" />
+            <AppenderRef ref="file" />
         </logger>
 
 		<logger name="com.dksys.shem.batch" level="debug" additivity="false" >
-            <AppenderRef ref="batch" level="debug" />
+            <AppenderRef ref="batch" />
         </logger>
     
 		<Root level="debug">
