@@ -442,9 +442,7 @@ export default {
                                     indc:       item.indc
                                 })
                             });
-                            console.log('jcw Data :: ');
                         } else {
-                            console.log('jcw noData :: ');
                             $this.noDataDetl = '선택한 보기 유형에 해당하는 상세 데이터가 없습니다.'
                         }
                     } else {
