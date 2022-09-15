@@ -82,7 +82,7 @@
 <script>
  
 import baseMixins                 from '@/views/mixins/baseMixins.vue'
-import {DateUtil,DATE_FORMAT_WITHOUT_DELIMETER}      from '@/utils/dateUtil.js'          
+import {DateUtil,DATE_FORMAT_WITHOUT_DELIMETER,YEAR_FORMAT}      from '@/utils/dateUtil.js'          
 import Dropdown                   from 'primevue/dropdown'
 import DataTable                  from 'primevue/datatable'
 import Column                     from 'primevue/column'
@@ -268,7 +268,7 @@ export default {
             }
             
             let currDt = DateUtil.getCurrDate(DATE_FORMAT_WITHOUT_DELIMETER);
-            let excelFileNm = '직무스트레스평가리포트'+currDt+'.xls';
+            let excelFileNm = '직무스트레스평가리포트_'+currDt+'.xls';
 
             let params = _.extend({}, $this.params);
             this.doDownExcel('/ses/rprt/jobStrsEvlRprt/searchJobStrsRprtList/excel.ss', params, excelFileNm);
