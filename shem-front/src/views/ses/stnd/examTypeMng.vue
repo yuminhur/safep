@@ -33,7 +33,7 @@
                         </ColumnGroup>
                         <Column>
                             <template #body="row">
-                                <Checkbox :binary="true" trueValue="Y" falseValue="N" v-model="row.data.chkYn" />
+                                <Checkbox :disabled="row.data.delAbleYn=='N'" :binary="true" trueValue="Y" falseValue="N" v-model="row.data.chkYn" />
                             </template>
                         </Column>
                         <Column field="examTypeNm">
@@ -222,7 +222,9 @@ export default {
 
             if(chkAllBase == 'Y') {
                 $.each($this.gridBase, function(index, item) {
-                    item.chkYn = 'Y';
+                    if(item.delAbleYn == 'Y') {
+                        item.chkYn = 'Y';
+                    }
                 });
             } else if(chkAllBase == 'N') {
                 $.each($this.gridBase, function(index, item) {

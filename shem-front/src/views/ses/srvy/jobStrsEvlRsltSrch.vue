@@ -226,6 +226,8 @@
                     empNm:          '',
                     orgId:          '',
                     userId:         '',
+                    loginOrgId:     '',
+                    loginUserId:    '',
                     roleCd:         '',
                     cheifYn:        '',
                     trgtUserId:     '',
@@ -277,11 +279,14 @@
                 let userInfo = SessionUtil.getUserInfo();
                 if (WebUtil.isNotNull(userInfo))
                 {   
-                    $this.params.userId     = userInfo.userId;
-                    $this.params.orgId      = userInfo.orgId;
+                    $this.params.loginUserId= userInfo.userId;
+                    $this.params.loginOrgId = userInfo.orgId;
                     $this.params.empNm      = userInfo.empNm;
                     $this.params.roleCd     = userInfo.roleCd;
                     $this.params.cheifYn    = userInfo.cheifYn;
+
+                    $this.params.userId= $this.params.loginUserId;
+                    $this.params.orgId = $this.params.loginOrgId;
                 }
                 else {
                     alert("사용자 정보 조회 실패");
@@ -293,7 +298,7 @@
 
                 await this.getCmonCdList("SRVY_SRCH_AUTH", $this.cmonSrchAuth, function(data) {         
                     $.each(data, function(index, item) {
-                        if($this.params.userId == item.cdVal) {
+                        if($this.params.loginUserId == item.cdVal) {
                             $this.params.srchAuthYn = 'Y';
                         }
                     })

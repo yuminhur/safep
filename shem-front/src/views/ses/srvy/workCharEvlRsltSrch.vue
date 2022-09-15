@@ -90,11 +90,14 @@
                             <Button :disabled="rlst.data.safeBhvrAvgVal==null" type="button" label="보기" class="p-button-primary" @click="openAnal(rlst.data.srvyNo, rlst.data.srvyRd, rlst.data.trgtUserId)"></Button>
                         </template>
                     </Column>
-                    <Column>
-                        <template #body="rlst">
-                            <Button :disabled="rlst.data.retryAbleYn!='Y'" type="button" label="재평가" class="p-button-secondary" @click="saveSrvyRetry(rlst)"></Button>
-                        </template>
-                    </Column>
+                    
+                    <template v-if="params.roleCd=='SYS' || params.roleCd=='OPER' || params.cheifYn=='Y'">
+                        <Column>
+                            <template #body="rlst">
+                                <Button :disabled="rlst.data.retryAbleYn!='Y'" type="button" label="재평가" class="p-button-secondary" @click="saveSrvyRetry(rlst)"></Button>
+                            </template>
+                        </Column>
+                    </template>
                     <template #empty>
                         {{noData}}
                     </template>
@@ -255,24 +258,27 @@ export default {
     data: function() {
 		return {
             params: {
-                srvyNo:     0,
-                srvyRd:     0,
-                empNm:      '',
-                orgId:      '',
-                userId:     '',
-                roleCd:     '',
-                cheifYn:    '',
-                trgtUserId: '',
-                trgtOrgNm:  '',
-                trgtEmpNm:  '',
-                srvyEnfcYy: '',
-                srvyNm:     '',
-                srchAuthYn: 'N',
-                first:      0,
-                paging:     'Y',
-                totalCount: 0,
-                rowCount:   5,
-                currentIndex: 0
+                srvyNo:         0,
+                srvyRd:         0,
+                empNm:          '',
+                orgId:          '',
+                userId:         '',
+                loginUserId:    '',
+                loginOrgId:     '',
+                roleCd:         '',
+                cheifYn:        '',
+                trgtUserId:     '',
+                trgtOrgNm:      '',
+                trgtEmpNm:      '',
+                srvyEnfcYy:     '',
+                srvyNm:         '',
+                srvyPrcsStatCd: '',
+                srchAuthYn:     'N',
+                first:          0,
+                paging:         'Y',
+                totalCount:     0,
+                rowCount:       5,
+                currentIndex:   0
             },
             anal: {
                 srvyNo:     '',
@@ -304,13 +310,15 @@ export default {
             let userInfo = SessionUtil.getUserInfo();
             if (WebUtil.isNotNull(userInfo))
             {   
-                $this.params.userId     = userInfo.userId;
-                $this.params.orgId      = userInfo.orgId;
+                $this.params.loginUserId= userInfo.userId;
+                $this.params.loginOrgId = userInfo.orgId;
                 $this.params.empNm      = userInfo.empNm;
                 $this.params.roleCd     = userInfo.roleCd;
                 $this.params.cheifYn    = userInfo.cheifYn;
+                
+                $this.params.userId     = $this.params.loginUserId;
+                $this.params.orgId      = $this.params.loginOrgId;
             }
-
             await $this.searchCdList();
             await $this.searchCmonCdList();
         },
@@ -324,7 +332,7 @@ export default {
 
             await this.getCmonCdList("SRVY_SRCH_AUTH", $this.cmonSrchAuth, function(data) {         
                 $.each(data, function(index, item) {
-                    if($this.params.userId == item.cdVal) {
+                    if($this.params.loginUserId == item.cdVal) {
                         $this.params.srchAuthYn = 'Y';
                     }
                 })
@@ -362,7 +370,6 @@ export default {
         searchWorkCharEvlRslt: function(clickYn) {
             let $this = this;
             
-            console.log('jcw :: ');
             if(!$this.chkValid()) {
                 return false;
             }
@@ -375,11 +382,12 @@ export default {
 
             const params = $this.params;
 
-            params.trgtOrgNm    = $this.selectedOrgId;
-            params.trgtEmpNm    = $this.selectedEmpNm;
-            params.srvyEnfcYy   = $this.selectedSrvyEnfcYy.key;
-            params.srvyNm       = $this.selectedSrvyNm.key;
-
+            params.trgtOrgNm        = $this.selectedOrgId;
+            params.trgtEmpNm        = $this.selectedEmpNm;
+            params.srvyEnfcYy       = $this.selectedSrvyEnfcYy.key;
+            params.srvyNo           = $this.selectedSrvyNm.key;
+            params.srvyPrcsStatCd   = $this.selectedSrvyPrcsStat;
+            
             if(WebUtil.isNotNull(params)) {
                 $this.doPost('/ses/srvy/workCharEvlRsltSrch/searchWorkCharEvlRslt.ss', params).then(function(response) {
                     

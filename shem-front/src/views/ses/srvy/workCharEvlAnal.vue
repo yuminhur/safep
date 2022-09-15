@@ -436,28 +436,28 @@
                     <table class="table_b">
                         <colgroup>
                             <col width="6%">
-                            <col width="11%">
-                            <col width="6%">
                             <col width="31%">
                             <col width="6%">
-                            <col width="8%">
+                            <col width="11%">
                             <col width="6%">
                             <col width="8%">
                             <col width="10%">
                             <col width="8%">
+                            <col width="6%">
+                            <col width="8%">
                         </colgroup>
                         <tbody>
                             <tr>
-                                <th>성명</th>
-                                <td>{{trgtUserInfo.empNm}}</td>
                                 <th>소속</th>
                                 <td>{{trgtUserInfo.blngOrg}}</td>
-                                <th>직책</th>
+                                <th>성명</th>
+                                <td>{{trgtUserInfo.empNm}}</td>
+                                <th>직급</th>
                                 <td>{{trgtUserInfo.titleNm}}</td>
-                                <th>나이</th>
-                                <td>{{trgtUserInfo.age}}</td>
                                 <th>근속연수</th>
                                 <td>{{trgtUserInfo.cnsvPer}}년</td>
+                                <th>나이</th>
+                                <td>{{trgtUserInfo.age}}</td>
                             </tr>
                         </tbody>
                     </table>

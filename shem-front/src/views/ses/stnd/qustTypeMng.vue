@@ -133,7 +133,7 @@
                     </ul>
                     <a hef="#" class="btn_next_m center" @click="searchQustBase()">검색</a>
                 </div>
-            -->
+                -->
 
                 <div class="input_lg">
                     <span class="dot_text">설문구분</span>
@@ -228,7 +228,7 @@
                         </ColumnGroup>
                         <Column>
                             <template #body="row">
-                                <Checkbox :binary="true" trueValue="Y" falseValue="N" v-model="row.data.chkYn" />
+                                <Checkbox :disabled="row.data.delAbleYn=='N'" :binary="true" trueValue="Y" falseValue="N" v-model="row.data.chkYn" />
                             </template>
                         </Column>
                         <Column field="upprTypeCd">
@@ -243,12 +243,12 @@
                         </Column>
                         <Column field="qustTypeNm">
                             <template #body="row">
-                                <InputText :disabled="row.data.delAbleYn=='N'" class="p-inputtext-sm" type="text" v-model="row.data.qustTypeNm" />
+                                <InputText class="p-inputtext-sm" type="text" v-model="row.data.qustTypeNm" />
                             </template>
                         </Column>
                         <Column field="pstgOrdr">
                             <template #body="row">
-                                <InputText :disabled="row.data.delAbleYn=='N'" class="p-inputtext-sm" type="Number" v-model="row.data.pstgOrdr" />
+                                <InputText class="p-inputtext-sm" type="Number" v-model="row.data.pstgOrdr" />
                             </template>
                         </Column>
                         <template #empty>
@@ -429,7 +429,9 @@ export default {
 
             if(chkAllBase == 'Y') {
                 $.each($this.gridBase, function(index, item) {
-                    item.chkYn = 'Y';
+                    if(item.delAbleYn == 'Y') {
+                        item.chkYn = 'Y';
+                    }                    
                 });
             } else if(chkAllBase == 'N') {
                 $.each($this.gridBase, function(index, item) {
@@ -445,7 +447,9 @@ export default {
 
             if(chkAllDetl == 'Y') {
                 $.each($this.gridDetl, function(index, item) {
-                    item.chkYn = 'Y';
+                    if(item.delAbleYn == 'Y') {
+                        item.chkYn = 'Y';
+                    }   
                 });
             } else if(chkAllDetl == 'N') {
                 $.each($this.gridDetl, function(index, item) {
@@ -542,6 +546,7 @@ export default {
                 this.alert("좌측 조회된 질문 유형을 먼저 선택 후 행추가 해주세요.");
                 return false;
             } 
+            // jcw :: 임시 주석
             // else if($this.chkAddAble() == 'N') {
             //     this.alert("이미 설문에 사용된 질문이므로 행추가 할 수 없습니다.");
             //     return false;
