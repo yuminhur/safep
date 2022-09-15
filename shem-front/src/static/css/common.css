@@ -44,11 +44,11 @@ ul {padding:0px;margin:0;}
 
 /*header*/
 header {width:100%;background:#fff;}
-header .top {padding:28px 0px;}
+header .top {padding:24px 0px;}
 header .top .right {text-align:right;color:#666666;}
 header .top .right .user_info {font-weight:700;overflow: hidden;}
 header .top .right .user_info > div {float:left;margin-top:7px;}
-header .top .right .user_info > div a {font-weight:500;}
+header .top .right .user_info > div a {font-weight:500;font-size:14px;}
 header .top .right .user_info span:last-child {margin-left:5px;}
 header .top .right .user_info img {width:35px;height:35px;margin-right:8px;border-radius:50%;border:1px solid #e3e3e3;display:block;float:left;}
 header .top .logo {width:200px;margin-bottom:-5px;}
