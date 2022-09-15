@@ -11,7 +11,10 @@
 				WCER.SRVY_RD,
 				SB.SRVY_NM,
 				WCER.EMP_NM, 
-				WCER.UPPR_ORG_ID_1 || ' ' || WCER.ORG_ID AS BLNG_ORG,
+				CASE
+	                WHEN WCER.BLNG_ORG_NM_2 IS NULL THEN WCER.BLNG_ORG_NM_3
+	                ELSE WCER.BLNG_ORG_NM_2 || ' > ' || WCER.BLNG_ORG_NM_3
+	            END AS BLNG_ORG,
 				WCER.TITLE_NM, 
 				WCER.CNSV_PER, 
 				WCER.AGE, 
