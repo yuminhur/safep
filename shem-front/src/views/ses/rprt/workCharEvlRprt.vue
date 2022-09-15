@@ -73,7 +73,8 @@
                         <Column v-for="col of colModels" :key="col.field" :field="col.field"  :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
                         <Column field="result">
                             <template #body="{data}">
-                                <a class="report_view" v-on:click="openAnal(data)" >보기</a>
+                                <a v-if="data.cplYn=='Y'" class="report_view" v-on:click="openAnal(data)" >보기</a>
+                                <span v-else class="report_view_disabled">보기</span>
                             </template>
                         </Column>
                     </DataTable>
