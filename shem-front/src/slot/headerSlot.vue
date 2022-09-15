@@ -4,12 +4,13 @@
             <router-link to="/home"><img :src="require('@/static/img/custom/logo.png')" class="logo"></router-link>
             <div class="right">
                 <div class="user_info">
-
                     <img v-if="!getUserId" :src="require('@/static/img/custom/profile.png')" />
                     <img v-else :src="IMAGE_URL + getUserId" />
-                    <span>{{getUserNm}}</span>
-                    <router-link v-show="!getUserNm" to="/login" class="navi_home">로그인</router-link>
-                    <a><span v-show="getUserNm" @click="logout">로그아웃</span></a>
+                    <div>
+                        <span>{{getUserNm}}</span>
+                        <router-link v-show="!getUserNm" to="/login" class="navi_home">로그인</router-link>
+                        <a><span v-show="getUserNm" @click="logout">로그아웃</span></a>
+                    </div>
                 </div>
                 <!--<span>DK SHE에 오신걸 환영합니다!</span>-->
             </div>
