@@ -1,7 +1,7 @@
 <template>
     <div class="tree_search_wrap">
         <span class="p-input-icon-right tree_search">
-            <i class="pi pi-search" />
+            <i style="cursor:pointer" class="pi pi-search" @click="onKeyup"></i>
             <InputText type="text" v-model="searchKey" placeholder="검색어를 입력해주세요" @keyup.enter="onKeyup"/>
         </span>
     </div>
@@ -180,6 +180,10 @@ export default {
         },
         onNodeUnselect: function(node) {
             this.$emit('onNodeUnselect', node);
+        },
+        searchBtn: function(){
+            let $this = this;
+            $this.onKeyup();
         },
         onKeyup: function() {
 
