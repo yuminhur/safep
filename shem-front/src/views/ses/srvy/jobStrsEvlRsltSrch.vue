@@ -366,7 +366,6 @@
                                     'noData': '조회된 데이터가 없습니다. ' + DateUtil.getCurrDateTime('YYYY-MM-DD HH시mm분ss초')
                                 });
                             }
-                            console.log('jcw $this.rsltDataList :: ', $this.rsltDataList);
                         } else {
                             $this.alert("설문 결과 조회 실패 :: ",response.data["rtnCd"]);
                         }

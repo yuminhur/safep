@@ -43,8 +43,10 @@
                         </div>
                     </template>
                     <ColumnGroup type="header">
+
+                        <template v-if="!!noData">
                         <Row>
-                            <Column header="인사정보"   :rowspan="2" field="empNm" style="width:20%"/>
+                            <Column header="인사정보"   :rowspan="2" style="width:20%"/>
                             <Column header="안전행동"   :colspan="2" style="width:20%"/>
                             <Column header="불안전행동" :colspan="2" style="width:20%"/>
                             <Column header="안전소양"   :colspan="2" style="width:20%"/>
@@ -54,13 +56,39 @@
                             </template>
                         </Row>
                         <Row>
-                            <Column header="평균" field="safeBhvrAvgVal"/>
-                            <Column header="수준" field="safeBhvrAvgGrad"/>
-                            <Column header="평균" field="iscrBhvrAvgVal"/>
-                            <Column header="수준" field="iscrBhvrAvgGrad"/>
-                            <Column header="합계" field="safeKnlgVal"/>
-                            <Column header="수준" field="safeKnlgGrad"/>
+                            <Column header="평균"/>
+                            <Column header="수준"/>
+                            <Column header="평균"/>
+                            <Column header="수준"/>
+                            <Column header="합계"/>
+                            <Column header="수준"/>
                         </Row>
+                        <Row>
+                            <Column header="조회된 데이터가 없습니다." :colspan="9">                            
+                            </Column>                  
+                        </Row>
+                        </template>
+
+                        <template v-else>
+                        <Row>
+                            <Column header="인사정보"   :rowspan="2" style="width:20%"/>
+                            <Column header="안전행동"   :colspan="2" style="width:20%"/>
+                            <Column header="불안전행동" :colspan="2" style="width:20%"/>
+                            <Column header="안전소양"   :colspan="2" style="width:20%"/>
+                            <Column header="분석표"     :rowspan="2" style="width:10%"/>
+                            <template v-if="params.roleCd=='SYS' || params.roleCd=='OPER' || params.cheifYn=='Y'">
+                            <Column header="재평가"     :rowspan="2" style="width:10%"/>
+                            </template>
+                        </Row>
+                        <Row>
+                            <Column header="평균"/>
+                            <Column header="수준"/>
+                            <Column header="평균"/>
+                            <Column header="수준"/>
+                            <Column header="합계"/>
+                            <Column header="수준"/>
+                        </Row>
+                        </template>
                     </ColumnGroup>
 
                     <Column field="empNm">
@@ -74,12 +102,35 @@
                             </div>
                         </template>
                     </Column>
-                    <Column field="safeBhvrAvgVal"/>
-                    <Column field="safeBhvrAvgGrad"/>
-                    <Column field="iscrBhvrAvgVal"/>
-                    <Column field="iscrBhvrAvgGrad"/>
-                    <Column field="safeKnlgVal"/>
-                    <Column field="safeKnlgGrad"/>
+                    <!-- <template v-if="!!noData">
+                        <Column field="noData" :colspan="1">
+                        </Column>
+                        <Column>
+                        </Column>
+                        <Column>
+                        </Column>
+                        <Column>
+                        </Column>
+                        <Column>
+                        </Column>
+                        <Column>
+                        </Column>
+                    </template> -->
+                    <template>
+                        <Column field="safeBhvrAvgVal">
+                        </Column>
+                        <Column field="safeBhvrAvgGrad">
+                        </Column>
+                        <Column field="iscrBhvrAvgVal">
+                        </Column>
+                        <Column field="iscrBhvrAvgGrad">
+                        </Column>
+                        <Column field="safeKnlgVal">
+                        </Column>
+                        <Column field="safeKnlgGrad">
+                        </Column>                            
+                    </template>
+                            
                     <Column>
                         <template #body="rlst">
                             <Button :disabled="rlst.data.safeBhvrAvgVal==null" type="button" label="보기" class="p-button-primary" @click="openAnal(rlst.data.srvyNo, rlst.data.srvyRd, rlst.data.trgtUserId)"></Button>
@@ -228,6 +279,7 @@ import Column           from 'primevue/column';
 import Row              from 'primevue/row';
 import Button           from 'primevue/button';
 import OrgPersonTree    from '@/components/orgPersonTree.vue';
+import Template from '@/views/sample/template.vue';
 
 export default {
     mixins: [baseMixins],
@@ -240,7 +292,8 @@ export default {
         Column,
         Row,
         Button,
-        OrgPersonTree
+        OrgPersonTree,
+        Template
     },
     data: function() {
 		return {
@@ -279,6 +332,7 @@ export default {
             srvyEnfcYyList:         [],
             srvyPrcsStatList:       [],
             cmonSrchAuth:           [],
+            noData:                 ''
         }
     },
     methods: {
@@ -351,6 +405,7 @@ export default {
         searchWorkCharEvlRslt: function(clickYn) {
             let $this = this;
             
+            console.log('jcw :: ');
             if(!$this.chkValid()) {
                 return false;
             }
@@ -372,6 +427,7 @@ export default {
                 $this.doPost('/ses/srvy/workCharEvlRsltSrch/searchWorkCharEvlRslt.ss', params).then(function(response) {
                     
                     $this.rsltDataList = [];
+                    $this.noData = '';
                     if(response.data["rtnCd"] == '00') {
 
                         if (!!response.data["rtnData"] && response.data["rtnData"]["rsltDataList"].length > 0) {
@@ -384,10 +440,13 @@ export default {
                             $this.params.totalCount = response.data.totalCount;
 
                         } else {
-                                $this.rsltDataList.push({
-                                    'noData': '조회된 데이터가 없습니다. ' + DateUtil.getCurrDateTime('YYYY-MM-DD HH시mm분ss초')
-                                });
-                            }
+                            // $this.rsltDataList.push({
+                            //     'noData': '조회된 데이터가 없습니다. ' + DateUtil.getCurrDateTime('YYYY-MM-DD HH시mm분ss초')
+                            // });
+                            $this.noData = 'Y';
+                        }
+                        
+                        console.log('jcw $this.rsltDataList :: ', $this.rsltDataList);
 
                     } else {
                         $this.alert(response.data['rtnMsg']);
