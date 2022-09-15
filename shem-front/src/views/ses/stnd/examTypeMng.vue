@@ -391,7 +391,7 @@ export default {
                             });
                             $this.gridBase = $this.rsltBase;
                         } else {
-                            $this.noDataBase = '조회된 데이터가 없습니다.'
+                            $this.noDataBase = '조회된 데이터가 없습니다.';
                         }
 
                     } else {

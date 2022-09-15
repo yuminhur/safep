@@ -123,12 +123,15 @@
                             <InputNumber v-model="data.qustOrdr" />
                         </template>
                     </Column>
+                    <template #empty>
+                        {{noData}}
+                    </template>
                     <template #footer>
                         <div style="text-align:right">
                             <a class="table_icons" @click="addRow(idx)"><i class="pi pi-plus"></i></a>
                             <a class="table_icons" @click="delRow(idx)"><i class="pi pi-minus"></i></a>
                         </div>
-                    </template>
+                    </template>                    
                 </DataTable>
             </Panel>
         <a v-if="qustTypeList.length>0" class="btn_next_m" @click="saveData">저장</a>
@@ -173,6 +176,7 @@ export default {
                 ]
             },
             qustTypeList: [],
+            noData      : ''
         }
     },
     methods: {
@@ -243,21 +247,25 @@ export default {
             {
                 if ( response.data.rtnCd === '00' )
                 {
-                    $this.qustTypeList = response.data.rtnData.qustTypeList;
-                    _.forEach($this.qustTypeList, function(qustType) {
-                        let qustList = _.filter(response.data.rtnData.qustList, function(qust) {
-                            return qustType.qustTypeCdLrg === qust.qustTypeCdLrg &&
-                                   qustType.qustTypeCdMid === qust.qustTypeCdMid &&
-                                   qustType.qustTypeCdSml === qust.qustTypeCdSml;
-                        });
+                    if(response.data.rtnData.qustTypeList.length > 0) {
+                        $this.qustTypeList = response.data.rtnData.qustTypeList;
+                        _.forEach($this.qustTypeList, function(qustType) {
+                            let qustList = _.filter(response.data.rtnData.qustList, function(qust) {
+                                return qustType.qustTypeCdLrg === qust.qustTypeCdLrg &&
+                                    qustType.qustTypeCdMid === qust.qustTypeCdMid &&
+                                    qustType.qustTypeCdSml === qust.qustTypeCdSml;
+                            });
 
-                        if ( $this.params.srvyDivCd === 'WORK_CHAR' ) {
-                            qustType['questTypeNm'] = qustType.qustTypeNmMid + ' > ' + qustType.qustTypeNmSml;
-                        } else {
-                            qustType['questTypeNm'] = qustType.qustTypeNmSml;
-                        }
-                        qustType['qustList'] = qustList;
-                    });
+                            if ( $this.params.srvyDivCd === 'WORK_CHAR' ) {
+                                qustType['questTypeNm'] = qustType.qustTypeNmMid + ' > ' + qustType.qustTypeNmSml;
+                            } else {
+                                qustType['questTypeNm'] = qustType.qustTypeNmSml;
+                            }
+                            qustType['qustList'] = qustList;
+                        });
+                    } else {
+                        $this.noData = '조회된 데이터가 없습니다.';
+                    }
                     
                     $this.codes.examList = response.data.rtnData.examList;
 

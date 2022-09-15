@@ -131,6 +131,9 @@
                         <Button type="button" label="상세보기" class="p-button-primary" @click="openSrvyUdt(rslt.data.srvyNo)"></Button>  
                     </template>                    
                 </Column>
+                <template #empty>
+                    {{noData}}
+                </template>
             </DataTable>
         </div>
     </div>
@@ -155,10 +158,12 @@ import Column           from 'primevue/column'
 import Button           from 'primevue/button'
 import Checkbox         from 'primevue/checkbox'
 import Calendar         from 'primevue/calendar'
+import Template from '@/views/sample/template.vue';
 
 export default {
     components: {
-        SrvyReg, InputText, Dropdown, DataTable, Row, ColumnGroup, Column, Button, Checkbox, Calendar
+        SrvyReg, InputText, Dropdown, DataTable, Row, ColumnGroup, Column, Button, Checkbox, Calendar,
+        Template
     },
     mixins: [baseMixins],
     data: function() {
@@ -187,7 +192,8 @@ export default {
             selectedSrvyDiv:    [],
             selectedSrvyPerFr:  '',
             selectedSrvyPerTo:  '',
-            prntSearch:         false
+            prntSearch:         false,
+            noData:             ''
         }
     },
     methods: {
@@ -263,7 +269,8 @@ export default {
                     $this.srvyMngList = [];
                     if(response.data["rtnCd"] == '00') {
 
-                        if (!!response.data["rtnData"] && response.data["rtnData"]["srvyMngList"].length > 0) {
+                        if(response.data["rtnData"]["srvyMngList"].length > 0) {
+                            
                             $.each(response.data["rtnData"]["srvyMngList"], function(index, item) {
 
                                 $this.srvyMngList.push(item);
@@ -280,11 +287,14 @@ export default {
                                 
                             });
                             $this.params.totalCount = response.data.totalCount;
+                        } else {
+                            $this.noData = '조회된 데이터가 없습니다.';
                         }
 
                     } else {
                         $this.alert(response.data['rtnMsg']);
                     }
+
                 }, 
                 function(error) {
                     $this.alert(error.response.data["rtnMsg"]);
