@@ -7,125 +7,111 @@
    <sql id = "search">   
 	   WITH _TMP AS
 	   (
-	      SELECT  A.SRVY_NO
-	             ,A.TRGT_USER_ID
-	             ,A.SRVY_RD
-	             ,B.SRVY_NM
-	             ,D.UNIT_FULL_ID
-	             ,D.UNIT_FULL_NAME
-	             ,E.UPPR_ORG_ID_3
-	             ,E.UPPR_ORG_ID_2
-	             ,E.UPPR_ORG_ID_1
-	             ,E.ORG_ID
-	             ,C.DISPLAY_NAME      AS EMP_NM
-	             ,C.SABUN             AS EMP_NO
-	             ,E.JOB_DIV_CD
-	             ,(SELECT CD_NM
-	               FROM   SHEM_MAIN.TB_SHEM_CD_DETL
-	               WHERE  CD_GRP = 'JOB_DIV_CD'
-	               AND    CD_VAL = E.JOB_DIV_CD) AS JOB_DIV_NM
-	             ,(SELECT NAME
-	               FROM   SHEM_MAIN.ORG_JOBTITLE 
-	               WHERE  TITLE_CODE = C.TITLE_CODE) AS TITLE_NM
-				 ,(SELECT NAME
-	               FROM   SHEM_MAIN.ORG_JOBPOSITION 
-	               WHERE  PSTN_CODE = C.PSTN_CODE) AS PSTN_NM               
-	             ,E.CNSV_PER          AS CNSV_PER         --근속_기간	   
-	             ,E.AGE               AS AGE              --나이	      
-	             ,E.SEX_CD            AS SEX_CD           --성별
-	             ,(SELECT CD_NM
-	               FROM   SHEM_MAIN.TB_SHEM_CD_DETL
-	               WHERE  CD_GRP = 'SEX_CD'
-	               AND    CD_VAL = E.SEX_CD) AS SEX_NM
-	             ,E.PHCL_EVMT_VAL     AS PHCL_EVMT_VAL    --물리_환경_값	
-	             ,E.JOB_RQST_VAL      AS JOB_RQST_VAL     --직무_요구_값	
-	             ,E.JOB_USERPER_VAL   AS JOB_USERPER_VAL  --직무_자율_값	
-	             ,E.REL_CONF_VAL      AS REL_CONF_VAL     --관계_갈등_값	
-	             ,E.JOB_USTB_VAL      AS JOB_USTB_VAL     --직무_불안정_값		
-	             ,E.CMPS_IAPT_VAL     AS CMPS_IAPT_VAL    --보상_부적절_값	                      
-	             ,E.GRP_SYS_VAL       AS GRP_SYS_VAL      --조직_체계_값	                  
-	             ,E.JOB_CLTR_VAL      AS JOB_CLTR_VAL     --직장_문화_값
-	      FROM    SHEM_HEALTH.TB_SES_SRVY_TRGT A
-	              INNER JOIN SHEM_HEALTH.TB_SES_SRVY_BASE B
-	              ON  B.SRVY_NO = A.SRVY_NO
-	              AND B.SRVY_DIV_CD = 'JOB_STRS'
-	              INNER JOIN SHEM_MAIN.ORG_PERSON C
-	              ON  C.SOCIAL_PER_ID = A.TRGT_USER_ID
-	              INNER JOIN SHEM_MAIN.ORG_UNIT D
-	              ON  D.ORG_ID = C.ORG_ID
-	              LEFT OUTER JOIN SHEM_HEALTH.TB_SES_JOB_STRS_EVL_RSLT E
-	              ON  E.SRVY_NO = A.SRVY_NO
-	              AND E.TRGT_USER_ID = A.TRGT_USER_ID
-	              AND E.SRVY_RD = A.SRVY_RD           
-	      WHERE   1 = 1
-	      AND     A.SRVY_RD = (SELECT MAX(SRVY_RD)
-	                           FROM   SHEM_HEALTH.TB_SES_SRVY_TRGT X
-	                           WHERE  1 = 1
-	                           AND    X.SRVY_NO = A.SRVY_NO
-	                           AND    X.TRGT_USER_ID = A.TRGT_USER_ID
-	                           AND    X.SRVY_RD = A.SRVY_RD)
-	      <if test ="srvyEnfcYy !=null and srvyEnfcYy != ''">
-	      AND     B.SRVY_ENFC_YY = #{srvyEnfcYy}</if>
-	      <if test ="srvyNm != null and srvyNm != '' ">
-	      AND     B.SRVY_NM LIKE '%'||#{srvyNm}||'%' </if>
-	      <if test ="srvyNo != null and srvyNo != '' ">
-	      AND     B.SRVY_NO = #{srvyNo} </if>
-	      <if test ="orgId != null and orgId != '' ">
-	      AND     C.ORG_ID = #{orgId} 	</if>
-	      <if test ="empNm != null and empNm != '' "> 
-	      AND     C.DISPLAY_NAME = #{empNm} </if>
-	      <if test ="empNo != null and empNo != '' ">
-	      AND     E.EMP_NO = #{empNo} </if>
-	      <if test ="userId != null and userId != '' ">
-	      AND     C.SOCIAL_PER_ID = #{userId}	</if>
+		   SELECT  SB.SRVY_ENFC_YY                                     AS SRVY_ENFC_YY     --설문_시행_년
+	             , SB.SRVY_NM                                          AS SRVY_NM          --설문_명
+	             , ST.SRVY_RD                                          AS SRVY_RD          --설문_회차
+	             , OU.BLNG_ORG_NM_1                                    AS BLNG_ORG_NM_1    --소속_부서_명_1
+	             , OU.BLNG_ORG_NM_2                                    AS BLNG_ORG_NM_2    --소속_부서_명_2
+	             , OU.BLNG_ORG_NM_3                                    AS BLNG_ORG_NM_3    --소속_부서_명_3
+	             , OP.DISPLAY_NAME                                     AS EMP_NM           --이름
+	             , ( SELECT NAME                                                           
+	                 FROM   SHEM_MAIN.ORG_JOBTITLE                                         
+	                 WHERE  TITLE_CODE = OP.TITLE_CODE)                AS TITLE_NM         --직급
+	             , ( SELECT CD.CD_NM                                                       
+	                 FROM   SHEM_MAIN.TB_SHEM_CD_DETL CD                                   
+	                 WHERE  1=1                                                            
+	                 AND    CD.CD_GRP = 'JOB_DIV_CD'                                       
+	                 AND    CD.CD_VAL = SUBSTR(OU.UNIT_FULL_ID, 9, 4)) AS JOB_DIV_NM       --직무_구분_코드
+	             , OP.SABUN                                            AS EMP_NO           --사번
+	             , TRUNC(MONTHS_BETWEEN(SYSTIMESTAMP, OP.ENTER_DT)/12) AS CNSV_PER         --근속_기간
+	             , (SELECT CD_NM                                                          
+	                FROM   SHEM_MAIN.TB_SHEM_CD_DETL                                      
+	                WHERE  CD_GRP = 'SEX_CD'                                              
+	                AND    CD_VAL = JSER.SEX_CD) AS SEX_NM --성별                         
+	             , TRUNC(MONTHS_BETWEEN(SYSTIMESTAMP, OP.BIRTH_DT)/12) AS AGE              --나이
+	             , JSER.PHCL_EVMT_VAL                                  AS PHCL_EVMT_VAL    --물리_환경_값	 
+	             , JSER.JOB_RQST_VAL                                   AS JOB_RQST_VAL     --직무_요구_값	 
+	             , JSER.JOB_USERPER_VAL                                AS JOB_USERPER_VAL  --직무_자율_값	 
+	             , JSER.REL_CONF_VAL                                   AS REL_CONF_VAL     --관계_갈등_값	 
+	             , JSER.JOB_USTB_VAL                                   AS JOB_USTB_VAL     --직무_불안정_값	
+	             , JSER.CMPS_IAPT_VAL                                  AS CMPS_IAPT_VAL    --보상_부적절_값	      
+	             , JSER.GRP_SYS_VAL                                    AS GRP_SYS_VAL      --조직_체계_값	              
+	             , JSER.JOB_CLTR_VAL                                   AS JOB_CLTR_VAL     --직장_문화_값                  
+	       FROM    SHEM_HEALTH.TB_SES_SRVY_TRGT ST
+	               INNER JOIN SHEM_HEALTH.TB_SES_SRVY_BASE SB
+	                       ON SB.SRVY_NO     = ST.SRVY_NO
+	    	   	  	      AND SB.SRVY_DIV_CD = #{srvyDivCd}
+	    	   	  	      AND SB.DEL_YN      = 'N'
+	               INNER JOIN SHEM_MAIN.ORG_PERSON OP
+	                       ON OP.SOCIAL_PER_ID = ST.TRGT_USER_ID
+	               INNER JOIN SHEM_MAIN.ORG_UNIT OU
+	                       ON OU.ORG_ID = OP.ORG_ID
+	               LEFT OUTER JOIN SHEM_HEALTH.TB_SES_JOB_STRS_EVL_RSLT JSER
+	    		               ON JSER.SRVY_NO = ST.SRVY_NO
+	    		              AND JSER.TRGT_USER_ID = ST.TRGT_USER_ID
+	    		              AND JSER.SRVY_RD = ST.SRVY_RD           
+	        WHERE   1 = 1
+	        AND     ST.SRVY_RD = ( SELECT MAX(SRVY_RD)
+	                               FROM   SHEM_HEALTH.TB_SES_SRVY_TRGT X
+	     	                       WHERE  1 = 1
+	     	                       AND    X.SRVY_NO      = ST.SRVY_NO
+	                               AND    X.TRGT_USER_ID = ST.TRGT_USER_ID
+	                               AND    X.SRVY_RD      = ST.SRVY_RD)
+	      <if test ="srvyEnfcYy     != null and srvyEnfcYy != '' ">
+	        AND      SB.SRVY_ENFC_YY = #{srvyEnfcYy}              </if>
+	        AND      SB.SRVY_NO      = #{srvyNo}
+	      <if test ="orgId          != null and orgId != '' ">
+	        AND      OP.ORG_ID = #{orgId}                         </if>
+	      <if test ="userId         != null and userId != '' ">
+	        AND      OP.SOCIAL_PER_ID = #{userId}	              </if>
 	      <if test ="srvyPrcsStatCd != null and srvyPrcsStatCd != '' ">
-	      AND     A.SRVY_PRCS_STAT_CD = #{srvyPrcsStatCd}</if> 
-	      ORDER BY TO_NUMBER(SUBSTR(D.UNIT_FULL_SORT_KEY||'\', 1, INSTR(D.UNIT_FULL_SORT_KEY||'\', '\', 1)-1))
-				 , TO_NUMBER(NVL(SUBSTR(D.UNIT_FULL_SORT_KEY||'\', INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 1)+1, (INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)-INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 1))-1), 0))
-				 , TO_NUMBER(NVL(SUBSTR(D.UNIT_FULL_SORT_KEY||'\', INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)+1, (INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)-INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 2))-1), 0))
-				 , TO_NUMBER(NVL(SUBSTR(D.UNIT_FULL_SORT_KEY||'\', INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)+1, (INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)-INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 3))-1), 0))
-				 , TO_NUMBER(NVL(SUBSTR(D.UNIT_FULL_SORT_KEY||'\', INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)+1, (INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)-INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 4))-1), 0))
-				 , TO_NUMBER(NVL(SUBSTR(D.UNIT_FULL_SORT_KEY||'\', INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)+1, (INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)-INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 5))-1), 0))
-				 , TO_NUMBER(NVL(SUBSTR(D.UNIT_FULL_SORT_KEY||'\', INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)+1, (INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)-INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 6))-1), 0))
-				 , TO_NUMBER(NVL(SUBSTR(D.UNIT_FULL_SORT_KEY||'\', INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)+1, (INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 8)-INSTR( D.UNIT_FULL_SORT_KEY||'\', '\', 1, 7))-1), 0))
-				 , D.SORT_KEY
-				 , D.ORG_ID
-		         , CASE WHEN (   SELECT COUNT(*)
-			                     FROM   SHEM_MAIN.ORG_JOBTITLE_SORT_MAPPING A
-			                     WHERE  A.USE_YN     = 'Y'
-			                     AND    A.TITLE_CODE = C.TITLE_CODE ) > 0 
-		                THEN (   SELECT A.MAPPING_CODE
-		                         FROM   SHEM_MAIN.ORG_JOBTITLE_SORT_MAPPING A
-		                         WHERE  A.USE_YN     = 'Y'
-		                         AND    A.TITLE_CODE = C.TITLE_CODE
-		                         AND    ROWNUM = 1 )
-		                ELSE  C.TITLE_CODE
-		                END
-		         , C.PSTN_CODE
-		         , CASE WHEN C.COM_ORG_ID = 'DKS'
-		                AND  (	SELECT COUNT(*)
-		                          FROM   SHEM_MAIN.ORG_JOBLEVEL_SORT_MAPPING B
-		                          WHERE  B.USE_YN     = 'Y'
-		                          AND    B.LEVEL_CODE = C.LEVEL_CODE ) > 0
-		                THEN (	SELECT SUBSTR(B.MAPPING_CODE, 4)
-		                          FROM   SHEM_MAIN.ORG_JOBLEVEL_SORT_MAPPING B
-		                          WHERE  B.USE_YN     = 'Y'
-		                          AND    B.LEVEL_CODE = C.LEVEL_CODE
-		                          AND    ROWNUM     = 1 )
-		                ELSE SUBSTR(C.LEVEL_CODE , 4)
-		                END  DESC
-		         , CASE WHEN C.COM_ORG_ID = 'ITG' 
-		                THEN ''
-		           END
-		         , CASE WHEN C.COM_ORG_ID = 'UNC'
-		                THEN SUBSTR(C.LEVEL_CODE , 4)
-		           END  DESC
-		         , CASE WHEN C.COM_ORG_ID = 'FEI'
-		                THEN ''
-		           END
-		         , C.PROMOTION_DT
-		         , C.ENTER_DT
-		         , C.DISPLAY_NAME
+	        AND      ST.SRVY_PRCS_STAT_CD = #{srvyPrcsStatCd}     </if>
+	        ORDER BY TO_NUMBER(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', 1, INSTR(OU.UNIT_FULL_SORT_KEY||'\', '\', 1)-1))
+	               , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 1)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)-INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 1))-1), 0))
+	               , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)-INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 2))-1), 0))
+	               , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)-INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 3))-1), 0))
+	               , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)-INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 4))-1), 0))
+	               , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)-INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 5))-1), 0))
+	               , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)-INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 6))-1), 0))
+	               , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 8)-INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 7))-1), 0))
+	               , OU.SORT_KEY
+	               , OU.ORG_ID
+	               , CASE WHEN ( SELECT COUNT(*)
+	                             FROM   SHEM_MAIN.ORG_JOBTITLE_SORT_MAPPING A
+	                             WHERE  A.USE_YN     = 'Y'
+	                             AND    A.TITLE_CODE = OP.TITLE_CODE ) > 0 
+	                      THEN ( SELECT A.MAPPING_CODE
+	                             FROM   SHEM_MAIN.ORG_JOBTITLE_SORT_MAPPING A
+	                             WHERE  A.USE_YN     = 'Y'
+	                             AND    A.TITLE_CODE = OP.TITLE_CODE
+	                             AND    ROWNUM = 1 )
+	                      ELSE  OP.TITLE_CODE
+	                      END
+	                , OP.PSTN_CODE
+	                , CASE WHEN OP.COM_ORG_ID = 'DKS'
+	                       AND  ( SELECT COUNT(*)
+	                              FROM   SHEM_MAIN.ORG_JOBLEVEL_SORT_MAPPING B
+	                              WHERE  B.USE_YN     = 'Y'
+	                              AND    B.LEVEL_CODE = OP.LEVEL_CODE ) > 0
+	                      THEN ( SELECT SUBSTR(B.MAPPING_CODE, 4)
+	                             FROM   SHEM_MAIN.ORG_JOBLEVEL_SORT_MAPPING B
+	                             WHERE  B.USE_YN     = 'Y'
+	                             AND    B.LEVEL_CODE = OP.LEVEL_CODE
+	                             AND    ROWNUM     = 1 )
+	                      ELSE SUBSTR(OP.LEVEL_CODE , 4)
+	                      END  DESC
+	                , CASE WHEN OP.COM_ORG_ID = 'ITG' 
+	                       THEN ''
+	                  END
+	                , CASE WHEN OP.COM_ORG_ID = 'UNC'
+	                       THEN SUBSTR(OP.LEVEL_CODE , 4)
+	                  END  DESC
+	                , CASE WHEN OP.COM_ORG_ID = 'FEI'
+	                       THEN ''
+	                  END
+	                , OP.PROMOTION_DT
+	                , OP.ENTER_DT
+	                , OP.DISPLAY_NAME
 	   )       
    </sql>
 
