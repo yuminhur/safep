@@ -15,9 +15,9 @@
         <nav>
             <div class="w1200">
                 <ul class="menu">
-                    <li>
+                    <!-- <li>
                         <a href="#">안전신문고</a>
-                    </li>
+                    </li> -->
                     <li @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
                         <a href="#">직무스트레스 평가</a>
                         <div class="sub_menu">

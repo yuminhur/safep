@@ -255,7 +255,7 @@ export default {
                 {field: "iscrBhvrAvgGrad"    , header: "평균 등급"      , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "safeKnlgVal"        , header: "안전 소양 값"	, hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "safeKnlgGrad"       , header: "안전 소양 등급" , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-            ])
+            ]);
         },
         //리포트 리스트 조회  
         searchWorkCharRprtList: function(isSearch)
