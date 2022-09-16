@@ -74,6 +74,8 @@
     WHERE   1 = 1
     AND     A.DEL_YN       = 'N'
     AND     B.TRGT_USER_ID = #{userId}
+    AND     TO_CHAR(SYSDATE, 'YYYYMMDD') BETWEEN A.SRVY_PER_FR  AND A.SRVY_PER_TO
+    AND     TO_CHAR(SYSDATE, 'YYYYMMDD') BETWEEN A.RETRY_PER_FR AND A.RETRY_PER_TO
     AND     B.SRVY_RD = (SELECT MAX(SRVY_RD)
                          FROM   SHEM_HEALTH.TB_SES_SRVY_TRGT X
                          WHERE  X.SRVY_NO           = B.SRVY_NO
