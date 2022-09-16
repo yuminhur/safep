@@ -24,13 +24,14 @@
             </div>
             <br>
             <div class="authority_popup suvy_target_wrap">
-                <!-- Tree영역 -->
+                <!-- OrgPersonTree-->
                 <div class="tree_wrap left">
                     <div class="tree_h" style="height:430px;" >
                         <OrgPersonTree ref="orgTree" selection-mode="checkbox" @onNodeSelect="onNodeSelect" @onNodeUnselect="onNodeUnselect"></OrgPersonTree>
                     </div>
                     <a class="btn_next_m" v-on:click="saveSrvyTrgt">저장</a>
                 </div>
+                <!-- DataTable -->
                 <div class="border_box right" style="width:70%; height:520px;">
                      <ul class="search_list">
                         <li>
@@ -57,8 +58,8 @@
                             class="p-datatable-sm"  
                             dataKey="id1"
                             :paginator="true"
-                            v-model:rows="srvyTrgtInfo.rowCount"
-                            :rowsPerPageOptions="[5,10,15]" 
+                            v-model:rows="paging.rowCount"
+                            :rowsPerPageOptions="paging.rowsPerPageOptions" 
                             responsiveLayout="scroll"
                             v-model:first="srvyTrgtInfo.first"
                             v-model:selection="srvyTrgtInfo.selectedData"
@@ -73,7 +74,7 @@
                                 <Row>
                                     <Column style="width:6%">
                                         <template #header>
-                                            <Checkbox name="srchRslt" v-model="srvyTrgtInfo.rsltCheckAll" value="Y" :binary="true" true-value="Y" false-value="N"  v-on:change="selectAll(srvyTrgtInfo.srchRsltList)" />
+                                            <Checkbox v-model="srvyTrgtInfo.selectAllYn" :binary="true" true-value="Y" false-value="N" v-on:change="selectAll" />
                                         </template>
                                     </Column>
                                     <Column v-for="col of srvyTrgtInfo.colModels" :key="col.field" :header="col.header" :hidden="col.hidden"  :headerStyle="col.headerStyle"></Column>
@@ -81,7 +82,7 @@
                             </ColumnGroup>
                             <Column field="result" header="선택">
                                 <template #body="{data}">
-                                    <Checkbox :name="data" :value="data" v-model="srvyTrgtInfo.selectedData"></Checkbox>
+                                    <Checkbox :name="data" v-model="data.checkedYn" :binary="true" true-value="Y" false-value="N" ></Checkbox>
                                 </template>
                             </Column>  
                             <Column v-for="col of srvyTrgtInfo.colModels" :key="col.field" :field="col.field" :hidden="col.hidden" :bodyStyle="col.bodyStyle" :headerStyle="col.headerStyle"></Column>
@@ -139,7 +140,6 @@ export default {
             //설문대상정보
             srvyTrgtInfo:{
                 paging        : 'Y'
-              , rowCount      : 5
               , currentIndex  : 0
               , totalCount    : 0
               , first         : 0
@@ -148,8 +148,7 @@ export default {
               , trgtPersonList: [] //대상_사람_별_리스트
               , selectedData  : [] //선택 리스트
               , insertList    : [] //저장 리스트
-              , rsltCheckAll  :''
-              , isrtCheckAll  :''
+              , selectAllYn   :'N'
             },
             codes:{
                 srvyEnfcYyList: [] //설문_시행_년_리스트
@@ -225,6 +224,7 @@ export default {
             ([  
                 {field: "trgtUserOrgFullNm" , header: "소속"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  }                                    },
                 {field: "trgtUserNm"        , header: "성명"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}, headerStyle:{ 'width':'16%' }     },
+                {field: "titleNm"           , header: "직급"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}, headerStyle:{ 'width':'16%' }     },
                 // {field: "trgtUserId"        , header: "ID"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  }, headerStyle:{ 'width':'16%' }     },
             ]);
         },
@@ -246,7 +246,7 @@ export default {
             }
             let params = {
                 'paging'            : $this.srvyTrgtInfo.paging       
-              , 'rowCount'          : $this.srvyTrgtInfo.rowCount     
+              , 'rowCount'          : $this.paging.rowCount     
               , 'currentIndex'      : $this.srvyTrgtInfo.currentIndex 
               , 'totalCount'        : $this.srvyTrgtInfo.totalCount   
               , 'srvyNo'            : $this.srvyInfo.srvyNo
@@ -260,6 +260,13 @@ export default {
                 { 
                     $this.srvyTrgtInfo.srchRsltList = response.data.rtnData.srchRsltList;
                     $this.srvyTrgtInfo.totalCount   = response.data.totalCount;
+
+                    _.forEach($this.srvyTrgtInfo.srchRsltList, function(rslt)
+                    {
+                        rslt['checkedYn'] = 'N';
+                    });
+                    
+                    console.log($this.srvyTrgtInfo.srchRsltList);
                 }
                 else
                 {
@@ -278,14 +285,14 @@ export default {
         {
             let $this  = this;
             const extractKeys = $this.$refs.orgTree.extractKeys();
-
+           
             if($this.valid()===false)
             {
                 return false;
             }
             if(extractKeys==null || extractKeys.length==0)
             {
-                $this.alert("저장 대상을 선택해 주세요")
+                $this.alert("대상을 선택해 주세요")
                 return false;
             }else
             {
@@ -320,9 +327,18 @@ export default {
         delData: function()
         {
             let $this = this;
+            if($this.valid() == false)
+            {
+                return false;
+            }
+            
+            $this.srvyTrgtInfo.selectedData = $this.srvyTrgtInfo.srchRsltList.filter(item => item.checkedYn == 'Y');
 
-            $this.valid();
-
+            if($this.srvyTrgtInfo.selectedData.length==0)
+            {
+                $this.alert('대상을 선택해 주세요')
+                return false;
+            }
             let params = {
                 'srvyNo'       : $this.srvyInfo.srvyNo
               , 'selectedData' : $this.srvyTrgtInfo.selectedData 
@@ -342,8 +358,17 @@ export default {
                 }
             })
         },       
-        selectAll: function(div)
+        selectAll: function()
         {
+            let $this = this;
+            if($this.srvyTrgtInfo.selectAllYn == 'Y')
+            {
+                $this.srvyTrgtInfo.srchRsltList.forEach(item => item.checkedYn = 'Y')
+            }else
+            {
+                $this.srvyTrgtInfo.srchRsltList.forEach(item => item.checkedYn = 'N')
+            }
+
         },
         valid: function()
         {

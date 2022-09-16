@@ -83,11 +83,12 @@ export default {
     components: {RadioButton: RadioButton, Button},
     data      : function() {
         return {
+            cheatKeyCnt    : 0,
             pageNo         : 0,      //페이지 번호
             btnText        : '',     //버튼_텍스트(다음/제출)
             href           : '#',
             params   : {
-                userId        : '' //아이디
+            userId        : '' //아이디
             },
             //설문_정보
             srvyInfo : {
@@ -127,7 +128,7 @@ export default {
             qust : {
                 qustInfo  : []  //전체
               , qustList  : []  //질문_정보_리스트
-              , idx       : ''   //질문_정보_리스트_사이즈
+              , idx       : ''  //질문_정보_리스트_사이즈
               , ansrList  : []  //답변_리스트
             },           
             //타이머_정보
@@ -365,18 +366,26 @@ export default {
         {
             let $this = this;
 
-            function shuffle(array) {
+            $this.cheatKeyCnt = $this.cheatKeyCnt+1;
+
+            function shuffle(array) 
+            {
                 array.sort(() => Math.random() - 0.5);
             }
-            _.forEach($this.qust.qustList, function(qust)
-            {
-                shuffle(qust.examlist);
+            console.log($this.qust.qustInfo.length)
+            console.log($this.cheatKeyCnt);
+            if($this.cheatKeyCnt <= $this.qust.qustInfo.length)
+            {   
+                _.forEach($this.qust.qustList, function(qust)
+                {
+                    shuffle(qust.examlist);
 
-                qust.ansrNo = qust.examlist[0].examNo;
-                qust.indc   = qust.examlist[0].indc;
-            });
-            
-            $this.moveSrvyPage('next');
+                    qust.ansrNo = qust.examlist[0].examNo;
+                    qust.indc   = qust.examlist[0].indc;
+                });
+                
+                $this.moveSrvyPage('next');
+            }
         }
     },
     watch: {

@@ -35,7 +35,8 @@
             </TabPanel>
         </TabView>
     </div>
-    <a class="btn_next_m" v-on:click="saveRefDetlList">저장</a>
+    <a v-if='params.delYnDiv=="A"' class="btn_next_m" v-on:click="saveRefDetlList">저장</a>
+    <a v-else class="btn_next_m_disabled">저장</a>
 </template>
 <script>
 import baseMixins  from '@/views/mixins/baseMixins.vue'   ;
@@ -104,6 +105,7 @@ export default {
                 $this.params.delYnDiv      = data.delYnDiv;
                 $this.params.qustTypeGrpNo = data.qustTypeGrpNo;
             }
+            console.log(data);
             let params = {
                 'refNo' : $this.params.refNo
               , 'sexCd' : $this.params.sexCd 
@@ -174,7 +176,7 @@ export default {
             if($this.params.sexCd =='F')
             { refDetlList = $this.codes.femaleRefDetlList}
 
-            let params = { 're fNo'       : $this.params.refNo
+            let params = { 'refNo'       : $this.params.refNo
                          , 'refDetlList' : refDetlList 
             } 
             $this.doPost("/ses/stnd/jobStrsEvlRefMng/saveRefDetlList.ss", params).then(function(response)

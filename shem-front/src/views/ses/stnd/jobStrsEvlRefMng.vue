@@ -58,7 +58,7 @@
                     </Column>
                     <Column style="width:38%;">
                         <template #body="{data}">
-                             <InputText v-model="data.refNm" placeholder="참고치 명" :disabled='data.delYnDiv=="N" ? true : false ' />
+                             <InputText v-model="data.refNm" placeholder="참고치 명" />
                         </template>
                     </Column>
                     <Column style="width:38%;">
@@ -183,10 +183,8 @@ export default {
         {
             let $this = this;
 
-            if($this.valid()===false){
-                return false;
-            }
-
+            $this.codes.selectList = $this.codes.refBaseList.filter(item => item != $this.codes.deleteList);
+            
             let params = {'selectList':$this.codes.selectList
                          ,'deleteList':$this.codes.deleteList};
             
