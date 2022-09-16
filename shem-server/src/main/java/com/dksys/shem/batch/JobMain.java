@@ -5,6 +5,7 @@ import java.text.SimpleDateFormat;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Profile;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
@@ -192,18 +193,24 @@ public class JobMain
 	/**
 	 * 비밀번호 초기화 1234로 변경
 	 * */
-	@Profile("dev")
-	@Scheduled(cron="0 55 4 * * ?")
-//	@Scheduled(cron="0 0/1 * * * ?")
+//	@Scheduled(cron="0 55 4 * * ?")
+	@Scheduled(cron="0 0/1 * * * ?")
     public void updatePswd() throws Exception
     {
-		startTime = System.currentTimeMillis();
-		jobNm     = "saveTbShemUserRoleJob";
+		final String SYS_DIV = System.getProperty("spring.profiles.active");
 		
-		stndDt = XUtil.getCurrDate();
-		tbShemUserRoleJob.updatePswd();
-		
-		processTime();
+		log.info("SYSTEM:{}", SYS_DIV);
+		if ( "dev".equals(SYS_DIV) )
+		{
+			startTime = System.currentTimeMillis();
+			jobNm     = "saveTbShemUserRoleJob";
+			
+			stndDt = XUtil.getCurrDate();
+			
+			tbShemUserRoleJob.updatePswd();
+			
+			processTime();
+		}
     }
 	
 	
