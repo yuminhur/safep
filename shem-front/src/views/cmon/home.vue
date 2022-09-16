@@ -2,17 +2,18 @@
     <div class="w1200 cont_s center">
         <ul class="main_menu">
             <li>
-                <div>근로자 안전특성 평가</div>
-                <div>{{getSrvyTerm('WORK_CHAR')}}</div>
-                <img :src="require('@/static/img/custom/menu1.png')" class="logo"><br>
-                <Button type="button" class="p-button-primary" @click="gotoLink('WORK_CHAR')">{{getLinkText('WORK_CHAR')}}</Button>
-            </li>
-            <li>
                 <div>직무스트레스 평가</div>
                 <div>{{getSrvyTerm('JOB_STRS')}}</div>
                 <img :src="require('@/static/img/custom/menu2.png')" class="logo"><br>
                 <Button type="button" class="p-button-primary" @click="gotoLink('JOB_STRS')">{{getLinkText('JOB_STRS')}}</Button>
             </li>
+            <li>
+                <div>근로자 안전특성 평가</div>
+                <div>{{getSrvyTerm('WORK_CHAR')}}</div>
+                <img :src="require('@/static/img/custom/menu1.png')" class="logo"><br>
+                <Button type="button" class="p-button-primary" @click="gotoLink('WORK_CHAR')">{{getLinkText('WORK_CHAR')}}</Button>
+            </li>
+            
             <!--
             <li>
                 <img :src="require('@/static/img/custom/menu3.png')" class="logo"><br>
