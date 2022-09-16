@@ -6,7 +6,7 @@
             <div class="left border_box">
                 <div class="input_lg">
                     <span class="dot_text">보기유형명</span>
-                    <InputText class="p-inputtext-sm" type="text" v-model="params.examTypeNm" placeholder="보기유형" @keyup.enter="enterKey()"/>
+                    <InputText class="p-inputtext-sm" type="text" v-model="srchExamTypeNm" placeholder="보기유형" @keyup.enter="enterKey()"/>
                     <a @click="searchExamBase()">검색</a>
                 </div>
                 <div class="line"></div>
@@ -190,7 +190,8 @@ export default {
             chkAllBase:     'N',
             chkAllDetl:     'N',
             noDataBase:     '',
-            noDataDetl:     ''            
+            noDataDetl:     '',
+            srchExamTypeNm: ''
         }
     },
     methods: {
@@ -203,7 +204,7 @@ export default {
         initData: function() {
             let $this = this;
 
-            $this.params            = {};
+            // $this.params            = {};
             $this.rsltBase          = [];
             $this.rsltDetl          = [];
             $this.gridBase          = [];
@@ -369,6 +370,8 @@ export default {
         },
         searchExamBase: function() {
             let $this = this;
+            
+            $this.params.examTypeNm = $this.srchExamTypeNm;
 
             $this.doPost('/ses/stnd/examTypeMng/searchExamBaseList.ss', $this.params).then(
                 function(response) {
@@ -408,19 +411,20 @@ export default {
         searchExamDetl: function(row) {
             let $this = this;
 
-            $this.rsltDetl          = [];
-            $this.gridDetl          = [];            
-            $this.seltExamTypeNm    = '';
-            $this.seltExamTypeNo    = null;            
-            $this.params.examTypeNo = null;
+            // $this.rsltDetl          = [];
+            // $this.gridDetl          = [];            
+            // $this.seltExamTypeNm    = '';
+            // $this.seltExamTypeNo    = null;            
+            // $this.params.examTypeNo = null;
     
-            if(!row.data.examTypeNo) {
-                return false;
-            }
-
-            $this.seltExamTypeNm    = row.data.examTypeNm;
-            $this.seltExamTypeNo    = row.data.examTypeNo;
-            $this.params.examTypeNo = row.data.examTypeNo;
+            // if(!row.data.examTypeNo) {
+            //     return false;
+            // }
+            if(!!row) {
+                $this.seltExamTypeNm    = row.data.examTypeNm;
+                $this.seltExamTypeNo    = row.data.examTypeNo;
+                $this.params.examTypeNo = row.data.examTypeNo;
+            }            
 
             $this.doPost('/ses/stnd/examTypeMng/searchExamDetlList.ss', $this.params).then(
                 function(response) {
@@ -428,6 +432,9 @@ export default {
                     $this.rsltDetl          = [];
                     $this.gridDetl          = [];
                     $this.noDataDetl        = '';
+                    $this.reqDataDetl       = [];
+                    $this.chkAllBase        = 'N';
+                    $this.chkAllDetl        = 'N';
 
                     if(response.data['rtnCd'] == '00') {
                         if(response.data['rtnData']['examDetlList'].length > 0) {                        
@@ -492,7 +499,7 @@ export default {
                 function(response) {
                     if(response.data['rtnCd'] == '00') {
                         $this.alert("저장되었습니다.");
-                        $this.searchExamBase();
+                        $this.searchExamDetl();
                     } else {
                         $this.alert(response.data['rtnMsg']);
                     }

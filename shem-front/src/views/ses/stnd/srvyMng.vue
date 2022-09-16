@@ -97,31 +97,31 @@
                 <Column field="prgsStatNm"></Column>
                 <Column field="qustCnt">
                     <template #body="rslt">
-                        <template v-if="rslt.data.qustCnt != 0">
+                        <template v-if="rslt.data.qustCnt > 0">
                             {{rslt.data.qustCnt}}
                         </template>
                         <template v-else>                    
-                            <Button type="button" label="등록" class="p-button-primary"></Button>  
+                            <Button type="button" label="등록" class="p-button-primary" @click="qustReg()"></Button>  
                         </template>
                     </template>
                 </Column>
                 <Column field="trgtCnt">
                     <template #body="rslt">
-                        <template v-if="rslt.data.trgtCnt != 0">
+                        <template v-if="rslt.data.trgtCnt > 0">
                             {{rslt.data.trgtCnt}}
                         </template>
                         <template v-else>                    
-                            <Button type="button" label="등록" class="p-button-primary"></Button>  
+                            <Button type="button" label="등록" class="p-button-primary" @click="trgtReg()"></Button>  
                         </template>
                     </template>
                 </Column>
                 <Column field="srchCnt">
                     <template #body="rslt">
-                        <template v-if="rslt.data.srchCnt != 0">
+                        <template v-if="rslt.data.srchCnt > 0">
                             {{rslt.data.srchCnt}}
                         </template>
                         <template v-else>                    
-                            <Button type="button" label="등록" class="p-button-primary"></Button>  
+                            <Button type="button" label="등록" class="p-button-primary" @click="srchReg()"></Button>  
                         </template>
                     </template>
                 </Column>
@@ -147,6 +147,7 @@
 import baseMixins       from '@/views/mixins/baseMixins.vue'
 import { WebUtil }      from '@/utils/webUtil.js'
 import { DateUtil }     from '@/utils/dateUtil.js'
+import router           from '@/router'
 
 import SrvyReg          from '@/views/ses/stnd/srvyReg.vue';
 import InputText        from 'primevue/inputtext' 
@@ -158,12 +159,10 @@ import Column           from 'primevue/column'
 import Button           from 'primevue/button'
 import Checkbox         from 'primevue/checkbox'
 import Calendar         from 'primevue/calendar'
-import Template from '@/views/sample/template.vue';
 
 export default {
     components: {
-        SrvyReg, InputText, Dropdown, DataTable, Row, ColumnGroup, Column, Button, Checkbox, Calendar,
-        Template
+        SrvyReg, InputText, Dropdown, DataTable, Row, ColumnGroup, Column, Button, Checkbox, Calendar
     },
     mixins: [baseMixins],
     data: function() {
@@ -218,14 +217,14 @@ export default {
 
             this.getCmonCdList("SRVY_DIV_CD", $this.srvyDivList, function(data) {   
                 $this.searchSrvyMngList(true);
-            });
+            }, 'Y');
         },
         searchCdList: function() {
             let $this = this;
 
             $this.srvyEnfcYyList = [];
             
-            $this.doPost('/ses/stnd/srvyMng/searchCdList.ss').then(function(response) {
+            $this.doPost('/ses/stnd/srvyMng/srvyEnfcYyList.ss').then(function(response) {
                 if(response.data["rtnCd"] == '00') {
                     if (!!response.data["rtnData"]) {
                         $this.srvyEnfcYyList.push({'key': "", 'val': "전체"});
@@ -328,7 +327,7 @@ export default {
             let srvyPerFr = $this.selectedSrvyPerFr;
             let srvyPerTo = $this.selectedSrvyPerTo;
 
-            if( WebUtil.isNull(srvyPerFr) && WebUtil.isNotNull(srvyPerTo) ) {
+            if(WebUtil.isNull(srvyPerFr) && WebUtil.isNotNull(srvyPerTo)) {
                 alert("종료일자만 존재하고 시작일자가 입력되지 않았습니다.");
                 return false;  
             }
@@ -336,7 +335,7 @@ export default {
                 alert("시작일자만 존재하고 종료일자가 입력되지 않았습니다.");
                 return false;
             }
-            if ( WebUtil.isNotNull(srvyPerFr) && WebUtil.isNotNull(srvyPerTo) ) {                
+            if(WebUtil.isNotNull(srvyPerFr) && WebUtil.isNotNull(srvyPerTo)) {                
                 if(!DateUtil.isValidTerm(srvyPerFr, srvyPerTo)) {
                     alert("조회 조건 설문 기간의 시작일이 종료일보다 미래입니다.");
                     return false;
@@ -357,6 +356,21 @@ export default {
             let $this = this;
 
             $this.$refs.srvyReg.openUdtPopup(srvyNo);
+        },
+        qustReg() {
+            router.push({
+                name: 'stnd/qustMng'
+            });
+        },
+        trgtReg() {
+            router.push({
+                name: 'stnd/srvyTrgtMng'
+            });
+        },
+        srchReg() {
+            router.push({
+                name: 'stnd/rsltSrchAuthMng'
+            });
         }
     },
     updated: function () {

@@ -468,6 +468,12 @@
                     return false;
                 }
 
+                $this.params.trgtOrgNm        = $this.selectedOrgId;
+                $this.params.trgtEmpNm        = $this.selectedEmpNm;
+                $this.params.srvyEnfcYy       = $this.selectedSrvyEnfcYy.key;
+                $this.params.srvyNo           = $this.selectedSrvyNm.key;
+                $this.params.srvyPrcsStatCd   = $this.selectedSrvyPrcsStat;
+
                 let curDate = DateUtil.getCurrDate('YYYYMMDD');
                 let subject = '직무스트레스결과조회_' + curDate + '.xls';
                 let params  = _.extend({}, $this.params);

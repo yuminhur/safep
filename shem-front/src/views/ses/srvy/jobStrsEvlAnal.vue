@@ -4,7 +4,6 @@
         <div class="chart_wrap stress_chart center">
             <!--인적사항-->
             <table class="table_b">
-
                 <colgroup>
                     <col width="6%">
                     <col width="31%">
@@ -169,34 +168,34 @@
                 <div class="tit_c">직무스트레스 평가 결과</div>
                 <div class="chart_wrap stress_chart center">
                     <!--인적사항-->
-                    <!-- <table class="table_b">
+                    <table class="table_b">
                         <colgroup>
-                            <col width="6%">
-                            <col width="11%">
                             <col width="6%">
                             <col width="31%">
                             <col width="6%">
-                            <col width="8%">
+                            <col width="11%">
                             <col width="6%">
                             <col width="8%">
                             <col width="10%">
                             <col width="8%">
+                            <col width="6%">
+                            <col width="8%">
                         </colgroup>
                         <tbody>
                             <tr>
-                                <th>성명</th>
-                                <td>{{anal.empNm}}</td>
                                 <th>소속</th>
                                 <td>{{anal.blngOrg}}</td>
-                                <th>직책</th>
+                                <th>성명</th>
+                                <td>{{anal.empNm}}</td>
+                                <th>직급</th>
                                 <td>{{anal.titleNm}}</td>
-                                <th>나이</th>
-                                <td>{{anal.age}}</td>
                                 <th>근속연수</th>
                                 <td>{{anal.cnsvPer}}년</td>
+                                <th>나이</th>
+                                <td>{{anal.age}}</td>
                             </tr>
                         </tbody>
-                    </table> -->
+                    </table>
                     <table class="table_b">
                         <colgroup>
                             <col width="12%">

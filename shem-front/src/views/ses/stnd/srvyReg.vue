@@ -283,8 +283,13 @@ export default {
         saveSrvyBase: function(delYn) {
             let $this = this;            
 
+            let saveDivNm = '저장';
+
             if(delYn == "Y" && !$this.chkDel(delYn)) {
                 return false;
+            }
+            if(delYn == "Y") {
+                saveDivNm = '삭제';
             }
 
             if(delYn != "Y" &&!$this.chkValid()) {
@@ -294,7 +299,7 @@ export default {
             $this.doPost('/ses/stnd/srvyMng/saveSrvyBase.ss', $this.params).then(function(response) {
 
                 if(response.data["rtnCd"] == '00') {
-
+                    $this.alert(saveDivNm + "되었습니다.");
                     $this.closePopup();
                 } else {
                     $this.alert(response.data['rtnMsg']);
@@ -417,24 +422,24 @@ export default {
             let srvyPerTo       = $this.selectedSrvyPerTo;
             let srvyNo          = $this.result.srvyNo;
 
-            if ( WebUtil.isNull(srvyNo) && WebUtil.isNotNull(curDate) && WebUtil.isNotNull(srvyPerFr) ) {                
+            if ( WebUtil.isNull(srvyNo) && WebUtil.isNotNull(curDate) && WebUtil.isNotNull(srvyPerFr)) {                
                 if(!DateUtil.isValidTerm(curDate, srvyPerFr)) {
                     alert("설문기간 시작일이 현재일보다 과거 날짜입니다.");
                     return false;
                 }
             }
-            if ( WebUtil.isNotNull(srvyNo) && WebUtil.isNotNull(curDate) && WebUtil.isNotNull(srvyPerFr) ) { 
+            if ( WebUtil.isNotNull(srvyNo) && WebUtil.isNotNull(curDate) && WebUtil.isNotNull(srvyPerFr)) { 
                 if(srvyPerFr != $this.result.srvyPerFr && !DateUtil.isValidTerm(curDate, srvyPerFr)) {
                     alert("설문기간 시작일을 과거일자로 수정할 수 없습니다.");
                     return false;
                 }
             }
 
-            if( WebUtil.isNull(srvyPerFr) && WebUtil.isNull(srvyPerTo) ) {
+            if(WebUtil.isNull(srvyPerFr) && WebUtil.isNull(srvyPerTo)) {
                 alert("설문기간은 필수 입력 값입니다.");
                 return false;  
             }
-            if( WebUtil.isNull(srvyPerFr) && WebUtil.isNotNull(srvyPerTo) ) {
+            if(WebUtil.isNull(srvyPerFr) && WebUtil.isNotNull(srvyPerTo)) {
                 alert("설문기간 종료일자만 존재하고 시작일자가 입력되지 않았습니다.");
                 return false;  
             }
@@ -442,24 +447,25 @@ export default {
                 alert("설문기간 시작일자만 존재하고 종료일자가 입력되지 않았습니다.");
                 return false;
             }
-            if ( WebUtil.isNotNull(srvyPerFr) && WebUtil.isNotNull(srvyPerTo) ) {                
+            if(WebUtil.isNotNull(srvyPerFr) && WebUtil.isNotNull(srvyPerTo)) {                
                 if(!DateUtil.isValidTerm(srvyPerFr, srvyPerTo)) {
                     alert("설문 기간의 시작일이 종료일보다 미래입니다.");
                     return false;
                 }
-            }
-            
-            $this.params.srvyPerFr = DateUtil.getFormatDate(srvyPerFr, 'YYYYMMDD');
-            $this.params.srvyPerTo = DateUtil.getFormatDate(srvyPerTo, 'YYYYMMDD');
+                else {
+                    $this.params.srvyPerFr = DateUtil.getFormatDate(srvyPerFr, 'YYYYMMDD');
+                    $this.params.srvyPerTo = DateUtil.getFormatDate(srvyPerTo, 'YYYYMMDD');
+                }
+            }            
             
             let btnActvPerFr    = $this.selectedBtnActvPerFr;
             let btnActvPerTo    = $this.selectedBtnActvPerTo;
 
-            if( WebUtil.isNull(btnActvPerFr) && WebUtil.isNull(btnActvPerTo) ) {
+            if(WebUtil.isNull(btnActvPerFr) && WebUtil.isNull(btnActvPerTo)) {
                 alert("버튼활성화 기간은 필수 입력 값입니다.");
                 return false;  
             }
-            if( WebUtil.isNull(btnActvPerFr) && WebUtil.isNotNull(btnActvPerTo) ) {
+            if(WebUtil.isNull(btnActvPerFr) && WebUtil.isNotNull(btnActvPerTo)) {
                 alert("버튼활성화 기간 종료일자만 존재하고 시작일자가 입력되지 않았습니다.");
                 return false;  
             }
@@ -467,24 +473,25 @@ export default {
                 alert("버튼활성화 기간 시작일자만 존재하고 종료일자가 입력되지 않았습니다.");
                 return false;
             }
-            if ( WebUtil.isNotNull(btnActvPerFr) && WebUtil.isNotNull(btnActvPerTo) ) {                
+            if(WebUtil.isNotNull(btnActvPerFr) && WebUtil.isNotNull(btnActvPerTo)) {                
                 if(!DateUtil.isValidTerm(btnActvPerFr, btnActvPerTo)) {
                     alert("버튼활성화 기간의 시작일이 종료일보다 미래입니다.");
                     return false;
                 }
+                else {
+                    $this.params.btnActvPerFr = DateUtil.getFormatDate(btnActvPerFr, 'YYYYMMDD');
+                    $this.params.btnActvPerTo = DateUtil.getFormatDate(btnActvPerTo, 'YYYYMMDD');
+                }
             }
-            
-            $this.params.btnActvPerFr = DateUtil.getFormatDate(btnActvPerFr, 'YYYYMMDD');
-            $this.params.btnActvPerTo = DateUtil.getFormatDate(btnActvPerTo, 'YYYYMMDD');
 
             let rsltSrchPerFr   = $this.selectedRsltSrchPerFr;
             let rsltSrchPerTo   = $this.selectedRsltSrchPerTo;
 
-            if( WebUtil.isNull(rsltSrchPerFr) && WebUtil.isNull(rsltSrchPerTo) ) {
+            if(WebUtil.isNull(rsltSrchPerFr) && WebUtil.isNull(rsltSrchPerTo)) {
                 alert("결과조회 기간은 필수 입력 값입니다.");
                 return false;  
             }
-            if( WebUtil.isNull(rsltSrchPerFr) && WebUtil.isNotNull(rsltSrchPerTo) ) {
+            if(WebUtil.isNull(rsltSrchPerFr) && WebUtil.isNotNull(rsltSrchPerTo)) {
                 alert("결과조회 기간 종료일자만 존재하고 시작일자가 입력되지 않았습니다.");
                 return false;  
             }
@@ -492,20 +499,22 @@ export default {
                 alert("결과조회 기간 시작일자만 존재하고 종료일자가 입력되지 않았습니다.");
                 return false;
             }
-            if ( WebUtil.isNotNull(rsltSrchPerFr) && WebUtil.isNotNull(rsltSrchPerTo) ) {                
+            if(WebUtil.isNotNull(rsltSrchPerFr) && WebUtil.isNotNull(rsltSrchPerTo)) {                
                 if(!DateUtil.isValidTerm(rsltSrchPerFr, rsltSrchPerTo)) {
                     alert("결과조회 기간의 시작일이 종료일보다 미래입니다.");
                     return false;
                 }
+                else {
+                    $this.params.rsltSrchPerFr = DateUtil.getFormatDate(rsltSrchPerFr, 'YYYYMMDD');
+                    $this.params.rsltSrchPerTo = DateUtil.getFormatDate(rsltSrchPerTo, 'YYYYMMDD');
+                }
             }
             
-            $this.params.rsltSrchPerFr = DateUtil.getFormatDate(rsltSrchPerFr, 'YYYYMMDD');
-            $this.params.rsltSrchPerTo = DateUtil.getFormatDate(rsltSrchPerTo, 'YYYYMMDD');
 
             let retryPerFr      = $this.selectedRetryPerFr;
             let retryPerTo      = $this.selectedRetryPerTo;
 
-            if( WebUtil.isNull(retryPerFr) && WebUtil.isNotNull(retryPerTo) ) {
+            if(WebUtil.isNull(retryPerFr) && WebUtil.isNotNull(retryPerTo)) {
                 alert("재평가 기간 종료일자만 존재하고 시작일자가 입력되지 않았습니다.");
                 return false;  
             }
@@ -513,15 +522,17 @@ export default {
                 alert("재평가 기간 시작일자만 존재하고 종료일자가 입력되지 않았습니다.");
                 return false;
             }
-            if ( WebUtil.isNotNull(retryPerFr) && WebUtil.isNotNull(retryPerTo) ) {                
+            if(WebUtil.isNotNull(retryPerFr) && WebUtil.isNotNull(retryPerTo)) {                
                 if(!DateUtil.isValidTerm(retryPerFr, retryPerTo)) {
                     alert("재평가 기간의 시작일이 종료일보다 미래입니다.");
                     return false;
                 }
-            }
+                else {
+                    $this.params.retryPerFr = DateUtil.getFormatDate(retryPerFr, 'YYYYMMDD');
+                    $this.params.retryPerTo = DateUtil.getFormatDate(retryPerTo, 'YYYYMMDD');
+                }
+            }            
             
-            $this.params.retryPerFr = DateUtil.getFormatDate(retryPerFr, 'YYYYMMDD');
-            $this.params.retryPerTo = DateUtil.getFormatDate(retryPerTo, 'YYYYMMDD');
 
             return true;
         },
