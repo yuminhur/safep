@@ -37,9 +37,10 @@
                                     <Button label="Excel download" icon="pi pi-file-excel" v-on:click="downExcel"></Button>
                                 </div>
                                 <div class="search_area">
-                                    <Dropdown v-model="params.srvyEnfcYy"     :options="codeList.srvyEnfcYyList"     optionLabel="cdNm"   optionValue="cdVal"  placeholder="시행년도" v-on:change="selectSrvyEnfcYy"/>
-                                    <Dropdown v-model="params.srvyNo"         :options="codeList.srvyNmList"         optionLabel="srvyNm" optionValue="srvyNo" placeholder="평가명" v-on:change="changeSrvyNm" />
-                                    <Dropdown v-model="params.srvyPrcsStatCd" :options="codeList.srvyPrcsStatCdList" optionLabel="cdNm"   optionValue="cdVal"  placeholder="전체/실시/미실시" v-on:change="changeSrvyStatCd"/>
+                                    <!-- 시행 연도 제거 -->
+                                    <!-- <Dropdown v-model="params.srvyEnfcYy"     :options="codeList.srvyEnfcYyList"     optionLabel="cdNm"   optionValue="cdVal"  placeholder="시행년도" v-on:change="selectSrvyEnfcYy"/> -->
+                                    <Dropdown v-model="params.srvyNo"         :options="codeList.srvyNmList"         optionLabel="srvyNm" optionValue="srvyNo" v-on:change="changeSrvyNm" />
+                                    <Dropdown v-model="params.srvyPrcsStatCd" :options="codeList.srvyPrcsStatCdList" optionLabel="cdNm"   optionValue="cdVal"  v-on:change="changeSrvyStatCd"/>
                                     <Button label="검색" class="p-button-sm" v-on:click="btnSearch"></Button>
                                 </div>
                             </div>
@@ -70,6 +71,9 @@
                                 <span v-else class="report_view_disabled">보기</span>
                             </template>
                         </Column>
+                        <template #empty>
+                            {{paging.noData}}
+                        </template>
                     </DataTable>
                 </div>
             </div>
@@ -148,14 +152,15 @@ export default {
         initData: function()
         {
             let $this = this;
-            $this.params.srvyEnfcYy = DateUtil.getCurrDate(YEAR_FORMAT);
+            //시행 연도 제거
+            //$this.params.srvyEnfcYy = $this.codeList.srvyEnfcYyList[0].cdVal;
         },
         initCdList: function()
         {
             let $this = this;
 
-            // 시행년도
-            $this.getCurYrList(5,$this.codeList.srvyEnfcYyList);    
+            // 시행년도 제거
+            //$this.getCurYrList(5,$this.codeList.srvyEnfcYyList);    
 
             // 설문명
             $this.getSrvyNmList($this.params.srvyEnfcYy, 'JOB_STRS', function(dataList) {
@@ -168,14 +173,14 @@ export default {
             // 설문진행상태(전체/완료/미완료)
             $this.getCmonCdList('SRVY_PRCS_STAT_CD', $this.codeList.srvyPrcsStatCdList, null, 'Y');
         },
-        //시행_연도-선택
-        selectSrvyEnfcYy: function()
-        {
-            let $this = this;
-            $this.params.srvyDivCd      = '' ;
-            $this.params.srvyNo         = '' ;
-            $this.params.srvyPrcsStatCd = '' ;
-        }, 
+        //시행_연도_선택_제거
+        // selectSrvyEnfcYy: function()
+        // {
+        //     let $this = this;
+        //     $this.params.srvyDivCd      = '' ;
+        //     $this.params.srvyNo         = '' ;
+        //     $this.params.srvyPrcsStatCd = '' ;
+        // }, 
         //설문_명 선택
         changeSrvyNm: function()
         {
@@ -216,13 +221,12 @@ export default {
         //리포트 리스트 조회  
         searchJobStrsRprtList: function(isSearch)
         {
-            let $this = this;
-            
-            if($this.params.orgId =='' && $this.params.userId =='')
+            let $this = this;     
+
+            if($this.valid()==false)
             {
-                $this.alert('조직도에서 대상을 선택해주세요')    
                 return false;
-            }
+            }            
             $this.rprtData.rprtList = [];
             if (isSearch)
             {
@@ -241,7 +245,7 @@ export default {
                 else 
                 { 
                     $this.params.totalCount = 0;
-                    $this.alert(response.data.rtnMsg);
+                    //$this.alert(response.data.rtnMsg);
                 }
             });
         },
@@ -257,16 +261,25 @@ export default {
             let $this = this;       
             $this.$refs.jobAnal.openPopup(data.srvyNo, data.srvyRd, data.trgtUserId);
         },
-        //엑셀다운로드
-        downExcel: function() 
+        valid: function()
         {
-            let $this  = this;
-            if($this.params.orgId =='' && $this.params.userId =='')
+          let $this = this;
+          if($this.params.orgId =='' && $this.params.userId =='')
             {
                 $this.alert('조직도에서 대상을 선택해주세요')    
                 return false;
             }
-            
+            return true;  
+        },
+        //엑셀다운로드
+        downExcel: function() 
+        {
+            let $this  = this;
+
+            if($this.valid()==false)
+            {
+                return false;
+            }
             let currDt = DateUtil.getCurrDate(DATE_FORMAT_WITHOUT_DELIMETER);
             let excelFileNm = '직무스트레스평가리포트_'+currDt+'.xls';
 

@@ -36,9 +36,10 @@
                                     <Button label="Excel download" icon="pi pi-file-excel" v-on:click="downExcel"></Button>
                                 </div>
                                 <div class="search_area">
-                                    <Dropdown v-model="params.srvyEnfcYy"     :options="codeList.srvyEnfcYyList"     optionLabel="cdNm"  selectedValue="''" optionValue="cdVal"  v-on:change="selectSrvyEnfcYy" placeholder="시행년도" />
-                                    <Dropdown v-model="params.srvyNo"         :options="codeList.srvyNmList"         optionLabel="srvyNm" optionValue="srvyNo" placeholder="평가명" v-on:change="changeSrvyNm" />
-                                    <Dropdown v-model="params.srvyPrcsStatCd" :options="codeList.srvyPrcsStatCdList" optionLabel="cdNm"   optionValue="cdVal"  placeholder="전체/실시/미실시" v-on:change="changeSrvyStatCd"/>
+                                    <!-- 시행 연도 제거 -->
+                                    <!-- <Dropdown v-model="params.srvyEnfcYy"     :options="codeList.srvyEnfcYyList"     optionLabel="cdNm"  selectedValue="''" optionValue="cdVal"  v-on:change="selectSrvyEnfcYy" placeholder="시행년도" /> -->
+                                    <Dropdown v-model="params.srvyNo"         :options="codeList.srvyNmList"         optionLabel="srvyNm" optionValue="srvyNo" v-on:change="changeSrvyNm" />
+                                    <Dropdown v-model="params.srvyPrcsStatCd" :options="codeList.srvyPrcsStatCdList" optionLabel="cdNm"   optionValue="cdVal"  v-on:change="changeSrvyStatCd"/>
                                     <Button label="검색" class="p-button-sm" v-on:click="btnSearch(true)"></Button>
                                 </div>
                             </div>
@@ -77,6 +78,9 @@
                                 <span v-else class="report_view_disabled">보기</span>
                             </template>
                         </Column>
+                        <template #empty>
+                        {{paging.noData}}
+                        </template>
                     </DataTable>
                 </div>  
             </div>
@@ -152,7 +156,8 @@ export default {
         initData: function()
         {
             let $this = this;
-            $this.params.srvyEnfcYy = $this.codeList.srvyEnfcYyList[1].cdVal;
+            //시행 연도 제거
+            //$this.params.srvyEnfcYy = $this.codeList.srvyEnfcYyList[0].cdVal;
         },
         initCdList: function()
         {
@@ -184,24 +189,24 @@ export default {
                 else
                 {
                     $this.params.totalCount = 0;
-                    $this.alert(response.data.rtnMsg);    
+                    //$this.alert(response.data.rtnMsg);    
                 }
             });
             
         },
-        //시행_연도-선택
-        selectSrvyEnfcYy: function()
-        {
-            let $this = this;
-            $this.params.srvyDivCd      = '' ;
-            $this.params.srvyNo         = '' ;
-            $this.params.srvyPrcsStatCd = '' ;
-        }, 
+        //시행_연도-선택 제거
+        // selectSrvyEnfcYy: function()
+        // {
+        //     let $this = this;
+        //     $this.params.srvyDivCd      = '' ;
+        //     $this.params.srvyNo         = '' ;
+        //     $this.params.srvyPrcsStatCd = '' ;
+        // }, 
         //설문_명 선택
         changeSrvyNm: function()
         {
             let $this = this;
-            //$this.searchWorkCharRprtList(true);
+            $this.searchWorkCharRprtList(true);
         },
         //설문_진행_상태 선택
         changeSrvyStatCd: function()
@@ -256,6 +261,10 @@ export default {
         searchWorkCharRprtList: function(isSearch)
         {
             let $this = this;            
+            if($this.valid()==false)
+            {
+                return false;
+            }
             $this.rprtData.rprtList = [];
             if (isSearch)
             {
@@ -273,7 +282,7 @@ export default {
                 else
                 { 
                     $this.params.totalCount = 0;
-                    $this.alert(response.data.rtnMsg);
+                    ////$this.alert(response.data.rtnMsg);
                 }
             });
         },
@@ -281,11 +290,6 @@ export default {
         btnSearch: function()
         {
             let $this = this;
-            if($this.params.orgId =='' && $this.params.userId =='')
-            {
-                $this.alert('조직도에서 대상을 선택해주세요')    
-                return false;
-            }
             $this.searchWorkCharRprtList(false);
         },  
         //분석표 팝업
@@ -294,17 +298,25 @@ export default {
             let $this = this;      
             $this.$refs.workAnal.openPopup(data.srvyNo, data.srvyRd, data.trgtUserId);
         },
+        valid: function()
+        {
+          let $this = this;
+          if($this.params.orgId =='' && $this.params.userId =='')
+            {
+                $this.alert('조직도에서 대상을 선택해주세요')    
+                return false;
+            }
+            return true;  
+        },
         //엑셀다운로드
         downExcel: function() 
         {
             let $this  = this;
 
-            if($this.params.orgId =='' && $this.params.userId =='')
+            if($this.valid()==false)
             {
-                $this.alert('조직도에서 대상을 선택해주세요')    
                 return false;
             }
-
             let currDt = DateUtil.getCurrDate(DATE_FORMAT_WITHOUT_DELIMETER);
             let excelFileNm = '근로자안전특성평가리포트_'+currDt+'.xls';
             
