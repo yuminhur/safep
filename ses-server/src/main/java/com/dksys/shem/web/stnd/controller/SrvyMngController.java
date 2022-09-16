@@ -92,9 +92,27 @@ public class SrvyMngController
 	}
 	
 	// 설문_관리 조회 : 시행연도
+	@RequestMapping("/ses/stnd/srvyMng/srvyEnfcYyList.ss")
+	public RtnMsg<Map<String, Object>> searchSrvyEnfcYyList() throws BizException
+	{	
+		
+		// 설문_관리 조건 리스트 조회 :: 시행연도
+		List<Map<String, Object>> srvyEnfcYyList 	= srvyMngService.searchSrvyEnfcYyList();
+		
+		Map<String, Object> rtnMap = new HashMap<>();
+		rtnMap.put("srvyEnfcYyList", srvyEnfcYyList);
+				
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+		rtnMsg.setRtnData(rtnMap);
+		
+		return rtnMsg;
+	}
+	
+	// 설문_관리 등록 팝업 :: 기타 코드 조회
 	@RequestMapping("/ses/stnd/srvyMng/searchCdList.ss")
 	public RtnMsg<Map<String, Object>> searchCdList() throws BizException
 	{	
+		
 		List<Map<String, Object>> refList 			= srvyMngService.searchRefList();
 		List<Map<String, Object>> qustTypeGrpList 	= srvyMngService.searchQustTypeGrpList();
 		

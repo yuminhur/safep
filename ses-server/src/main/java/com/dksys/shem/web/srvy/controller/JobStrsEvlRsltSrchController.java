@@ -133,7 +133,7 @@ public class JobStrsEvlRsltSrchController
 			data.add(info.get("titleNm"));
 			data.add(info.get("empNo"));
 			data.add(XUtil.nvl(String.valueOf(info.get("cnsvPer"))));
-			data.add(info.get("sexCd"));
+			data.add(info.get("sexNm"));
 			data.add(XUtil.nvl(String.valueOf(info.get("age"))));
 			data.add(XUtil.nvl(String.valueOf(info.get("avgVal"))));
 			data.add(info.get("refVal"));

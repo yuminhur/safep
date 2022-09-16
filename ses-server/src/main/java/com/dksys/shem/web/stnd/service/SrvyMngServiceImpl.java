@@ -20,6 +20,13 @@ public class SrvyMngServiceImpl implements SrvyMngService
 	@Resource(name="sqlSessionTemplate")
 	private SqlSessionTemplate dao;
 	
+	
+	// 설문_관리 조건 조회 : 시행년도
+	public List<Map<String, Object>> searchSrvyEnfcYyList() throws BizException
+	{
+		return dao.selectList("stnd.srvyMng.searchSrvyEnfcYyList");
+	}
+	
 	// 설문_관리 조회
 	public List<Map<String, Object>> searchSrvyMngList(Map<String, Object> params) throws BizException
 	{

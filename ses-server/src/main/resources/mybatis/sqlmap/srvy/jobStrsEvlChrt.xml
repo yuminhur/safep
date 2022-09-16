@@ -38,7 +38,7 @@
 	                        (SELECT CD_NM
 	                         FROM   SHEM_MAIN.TB_SHEM_CD_DETL
 	                         WHERE  CD_GRP = 'SEX_CD'
-	                         AND    CD_VAL = 'ER.SEX_CD') AS SEX,
+	                         AND    CD_VAL = ER.SEX_CD) AS SEX,
 	                        ER.PHCL_EVMT_VAL,
 	                        ER.JOB_RQST_VAL,
 	                        ER.JOB_USERPER_VAL,

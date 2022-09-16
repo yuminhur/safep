@@ -19,6 +19,19 @@
 		AND         DEL_YN = 'N'
 	
 	</select>
+	
+	<select id ="searchSrvyEnfcYyList" resultType="MybatisMap">
+	SELECT      SRVY_ENFC_YY
+	FROM        (
+	            SELECT      SRVY_ENFC_YY, SRVY_PER_FR
+	            FROM        SHEM_HEALTH.TB_SES_SRVY_BASE
+	            WHERE       1=1
+	            AND         DEL_YN = 'N'                        
+	            ORDER BY    SRVY_PER_FR DESC
+	            )
+	WHERE       1=1
+	GROUP BY    SRVY_ENFC_YY
+	</select>
 
 	<!-- 설문 관리 조회 -->
 	<select id="searchSrvyMngList" resultType="MybatisMap">	

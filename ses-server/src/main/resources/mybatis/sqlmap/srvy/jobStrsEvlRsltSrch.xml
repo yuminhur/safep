@@ -436,7 +436,8 @@
 	            SELECT      JSER.SRVY_NO, 
 	                        JSER.TRGT_USER_ID, 
 	                        JSER.SRVY_RD, 
-	                        JSER.SEX_CD, 
+	                        JSER.SEX_CD,
+	                        (SELECT X.CD_NM FROM SHEM_MAIN.TB_SHEM_CD_DETL X WHERE X.CD_GRP = 'SEX_CD' AND X.CD_VAL = JSER.SEX_CD) AS SEX_NM,
 	                        SB.SRVY_ENFC_YY,
 	                        SB.SRVY_NM,
 	                        JSER.AVG_VAL, 
@@ -465,6 +466,7 @@
 	                        INNER JOIN
 	                        SHEM_HEALTH.TB_SES_REF_DETL RD
 	                        ON  SB.QUST_TYPE_GRP_NO = RD.QUST_TYPE_GRP_NO
+	                        AND SB.REF_NO           = RD.REF_NO
 	                        AND JSER.SEX_CD         = RD.SEX_CD
 	                        AND RD.QUST_TYPE_CD     = 'TOTAL'
 	            WHERE       1=1
@@ -561,6 +563,7 @@
                 UI.CNSV_PER,
                 UI.AGE,
                 SI.SEX_CD,
+                SI.SEX_NM,
                 SI.AVG_VAL,
                 SI.QUTY_DIV_CD,
                 SI.REF_VAL,

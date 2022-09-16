@@ -7,6 +7,9 @@ import com.dksys.shem.exception.BizException;
 
 public interface SrvyMngService
 {
+	// 설문_관리 조건 조회 : 시행년도
+	List<Map<String, Object>> searchSrvyEnfcYyList() throws BizException;
+	
 	// 설문_관리 조회
 	List<Map<String, Object>> searchSrvyMngList(Map<String, Object> params) throws BizException;
 	
