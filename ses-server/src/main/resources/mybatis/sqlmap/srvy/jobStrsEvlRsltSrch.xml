@@ -134,6 +134,7 @@
                             INNER JOIN
                             SHEM_HEALTH.TB_SES_REF_DETL RD
                             ON  SB.QUST_TYPE_GRP_NO = RD.QUST_TYPE_GRP_NO
+                            AND SB.REF_NO           = RD.REF_NO
                             AND JSER.SEX_CD         = RD.SEX_CD
                             AND RD.QUST_TYPE_CD     = 'TOTAL'
                 WHERE       1=1
