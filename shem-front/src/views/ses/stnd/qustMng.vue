@@ -4,6 +4,7 @@
         <br><br>
         <div class="border_box_n">
             <ul class="search_list">
+                <!--
                 <li>
                     <span class="dot_text">시행연도</span><br>
                     <Dropdown 
@@ -12,6 +13,7 @@
                         optionLabel="cdNm"
                         optionValue="cdVal" placeholder="시행연도" @change="selectSrvyEnfcYy"/>
                 </li>
+                -->
                 <li>
                     <span class="dot_text">설문구분</span><br>
                     <Dropdown v-model="params.srvyDivCd" :options="codes.srvyDivCdList" optionLabel="cdNm" optionValue="cdVal" placeholder="설문구분" @change="selectSrvyDivCd"/>
@@ -88,12 +90,12 @@
 
                     <Column>
                         <template #body="{data}">
-                            <Checkbox :value="data" v-model="qustType.delList" />
+                            <Checkbox v-model="data.chk" value="Y" :binary="true" true-value="Y" false-value="N" />
                         </template>
                     </Column>
                     <Column>
                         <template #body="{data}">
-                            <InputText class="p-inputtext-sm" type="text" v-model="data.qustCntn" placeholder="ex) 수시로 업무에 필요한 장비 및 공구의 이상유무 확인을 노력한다."/>
+                            <InputText class="p-inputtext-sm" type="text" v-model="data.qustCntn" maxlength="200" placeholder="ex) 수시로 업무에 필요한 장비 및 공구의 이상유무 확인을 노력한다."/>
                         </template>
                     </Column>
 
@@ -120,11 +122,11 @@
                     </Column>
                     <Column>
                         <template #body="{data}">
-                            <InputNumber v-model="data.qustOrdr" />
+                            <InputNumber v-model="data.qustOrdr" :min="0" :max="100" />
                         </template>
                     </Column>
                     <template #empty>
-                        {{noData}}
+                        {{paging.noData}}
                     </template>
                     <template #footer>
                         <div style="text-align:right">
@@ -142,8 +144,6 @@
 <script>
 import baseMixins from '@/views/mixins/baseMixins.vue'
 import { WebUtil } from '@/utils/webUtil.js'
-import moment from "moment";
-
 
 import Panel       from 'primevue/panel'
 import DataTable   from 'primevue/datatable'
@@ -201,24 +201,21 @@ export default {
         },
 
         //시행_연도-선택
-        selectSrvyEnfcYy: function()
-        {
+        selectSrvyEnfcYy: function() {
             let $this = this;
             $this.params.srvyDivCd = '' ;
             $this.params.srvyNo    = '' ;
             $this.qustTypeList     = [];
         }, 
         //설문_구분_선택
-        selectSrvyDivCd: function()
-        {
+        selectSrvyDivCd: function() {
             let $this = this;
             $this.params.srvyNo = '' ;
             $this.qustTypeList  = [];
             $this.searchSrvyNm();
         },
         //설문_명 조회
-        searchSrvyNm: function()
-        {
+        searchSrvyNm: function() {
             let $this  = this;
             const params = _.cloneDeep($this.params);
 
@@ -236,8 +233,7 @@ export default {
                 }
             });
         },
-        searchQustInfo: function()
-        {
+        searchQustInfo: function() {
             let $this  = this;
             const params = _.cloneDeep($this.params);
 
@@ -250,7 +246,6 @@ export default {
                 $this.alert("설문명을 선택하세요");
                 return false;
             }
-
 
             $this.qustTypeList = [];
 
@@ -374,8 +369,12 @@ export default {
             });
         },
         delRow(idx) {
-            let $this = this;            
-            _.forEach($this.qustTypeList[idx].delList, function(del) {
+            let $this = this;
+
+            let delList = _.filter($this.qustTypeList[idx].qustList, function(qust) { return qust.chk === 'Y'; });
+            _.forEach(delList, function(del) {
+                $this.qustTypeList[idx].delList.push(del);
+
                 const fidx = _.findIndex($this.qustTypeList[idx].qustList, del);
                 $this.qustTypeList[idx].qustList.splice(fidx, 1);
             });
