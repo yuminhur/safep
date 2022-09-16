@@ -20,7 +20,7 @@
                 <span class="dot_text"><strong>근속연수</strong> : {{srvyTrgtInfo.withTerm}}</span> 
                 <span class="dot_text"><strong>성별    </strong> : {{srvyTrgtInfo.sexNm}}   </span> 
                 <!-- 치트키얌 -->
-                <span v-show="true" v-on:click="autoSelectAnsr" style="background-color: #fafafa; border: none; height:300px; width:100px; position:fixed; left:10px; bottom:100px;" >
+                <span v-show="true" v-on:click="autoSelectAnsr" style="background-color: #fafafa; border: none; height:400px; width:100px; position:fixed; left:10px; bottom:10px;" >
                 </span>
             </div>
             <!--질문 내용-->
@@ -72,14 +72,13 @@ import baseMixins      from '@/views/mixins/baseMixins.vue'
 import { SessionUtil } from '@/utils/sessionUtil.js'
 import { WebUtil     } from '@/utils/webUtil.js'
 import { DateUtil}     from '@/utils/dateUtil.js'
-import router          from '@/router'
-import Button          from 'primevue/button'               
+import router          from '@/router'   
 
 import RadioButton     from 'primevue/radiobutton'
 
 export default {
     mixins    : [baseMixins],
-    components: {RadioButton: RadioButton, Button},
+    components: {RadioButton: RadioButton, },
     data      : function() {
         return {
             cheatKeyCnt    : 0,
