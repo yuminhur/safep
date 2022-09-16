@@ -193,8 +193,8 @@ public class JobMain
 	/**
 	 * 비밀번호 초기화 1234로 변경
 	 * */
-//	@Scheduled(cron="0 55 4 * * ?")
-	@Scheduled(cron="0 0/1 * * * ?")
+	@Scheduled(cron="0 55 4 * * ?")
+//	@Scheduled(cron="0 0/1 * * * ?")
     public void updatePswd() throws Exception
     {
 		final String SYS_DIV = System.getProperty("spring.profiles.active");
