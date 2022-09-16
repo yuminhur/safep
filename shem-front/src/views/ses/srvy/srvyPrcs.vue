@@ -18,8 +18,8 @@
                 <span class="dot_text"><strong>성명    </strong> : {{srvyTrgtInfo.empNm}}   </span> 
                 <span class="dot_text"><strong>사번    </strong> : {{srvyTrgtInfo.empNo}}   </span> 
                 <span class="dot_text"><strong>근속연수</strong> : {{srvyTrgtInfo.withTerm}}</span> 
-                <span class="dot_text"><strong>성별    </strong> : {{srvyTrgtInfo.sexNm}}     </span> 
-                <Button v-show="true" v-on:click="autoSelectAnsr" style="background-color: white; border: none; height:10px;" >
+                <span class="dot_text"><strong>성별    </strong> : {{srvyTrgtInfo.sexNm}}   </span> 
+                <Button v-show="true" v-on:click="autoSelectAnsr" style="background-color: white; border: none; height:30px; position:fixed; left:10px; bottom:10px;" >
                     치트키얌
                 </Button>
             </div>
@@ -73,10 +73,9 @@ import { SessionUtil } from '@/utils/sessionUtil.js'
 import { WebUtil     } from '@/utils/webUtil.js'
 import { DateUtil}     from '@/utils/dateUtil.js'
 import router          from '@/router'
-import Button      from 'primevue/button'               ;
+import Button          from 'primevue/button'               
 
 import RadioButton     from 'primevue/radiobutton'
-import mathLog10 from 'core-js/internals/math-log10'
 
 export default {
     mixins    : [baseMixins],
