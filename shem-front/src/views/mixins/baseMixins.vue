@@ -18,7 +18,7 @@ const baseMixins = {
                 rowCount      : 20,
                 currentPageNo : 0,
                 rowsPerPageOptions: [20, 50, 100],
-                noData        : '조회된 데이터가 없습니다.'
+                noData        : '조회된 데이터가 없습니다'
             },
         }
     },
