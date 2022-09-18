@@ -219,6 +219,7 @@
                                         <Checkbox :binary="true" trueValue="Y" falseValue="N" v-model="chkAllDetl" @change="chkAllHdDetl()" />
                                     </template>
                                 </Column>
+                                <Column header="분류" />
                                 <Column header="상위코드" />
                                 <Column header="코드" />
                                 <Column header="코드명" />
@@ -229,6 +230,11 @@
                         <Column>
                             <template #body="row">
                                 <Checkbox :disabled="row.data.delAbleYn=='N'" :binary="true" trueValue="Y" falseValue="N" v-model="row.data.chkYn" />
+                            </template>
+                        </Column>                        
+                        <Column field="levelCd">
+                            <template #body="row">
+                                <InputText :disabled="row.data.delAbleYn=='N'" class="p-inputtext-sm" type="text" v-model="row.data.levelDivNm" />
                             </template>
                         </Column>
                         <Column field="upprTypeCd">
@@ -335,6 +341,7 @@ export default {
                 delAbleYn:      'Y',
                 seq:            '',
                 levelCd:        null,
+                levelDivNm:     '',
                 qustTypeGrpNo:  null,
                 qustTypeCd:     '',
                 qustTypeNm:     '',
@@ -352,8 +359,8 @@ export default {
             srchSrvyDivCdList:  [],
             srchSrvyDivCd:      '',
             srchQustTypeGrpNm:  '',
-            maxMidSeq:          '',
-            maxSmlSeq:          '',
+            maxMidSeq:          null,
+            maxSmlSeq:          null,
             seltRow: {
                 levelCd:        null,
                 qustTypeCd:     '',
@@ -490,13 +497,13 @@ export default {
             let $this = this;
             
             $this.gridBase.push({
-                crud:       'I',
-                chkYn:      'N',
-                delAbleYn:  'Y',
-                seq:        $this.gridBase.length,
-                qustTypeGrpNo: null,
-                qustTypeGrpNm: '',
-                srvyDivCd:       ''
+                crud:           'I',
+                chkYn:          'N',
+                delAbleYn:      'Y',
+                seq:            $this.gridBase.length,
+                qustTypeGrpNo:  null,
+                qustTypeGrpNm:  '',
+                srvyDivCd:      ''
             });
         },
         delRowBase: function() {
@@ -509,13 +516,13 @@ export default {
                 $.each(filData, function(index, item) { 
 
                     $this.reqDataBase.push({
-                        crud :      'D',
-                        chkYn:      '',
-                        delAbleYn:  '',
-                        seq:        '',
-                        qustTypeGrpNo: item.qustTypeGrpNo,
-                        qustTypeGrpNm: item.qustTypeGrpNm,
-                        srvyDivCd:       item.srvyDivCd
+                        crud :          'D',
+                        chkYn:          '',
+                        delAbleYn:      '',
+                        seq:            '',
+                        qustTypeGrpNo:  item.qustTypeGrpNo,
+                        qustTypeGrpNm:  item.qustTypeGrpNm,
+                        srvyDivCd:      item.srvyDivCd
                     });
 
                 });
@@ -530,11 +537,19 @@ export default {
             console.log("jcw detl row select gridDetl:: ", $this.gridDetl);
             $this.seltRow = row.data;
         },
-        createQustTypeCd: function() {
+        createQustTypeCd: function(levelCd, qustTypeCd) {
             let $this = this;
 
+            if(levelCd == 2) {
+                let nSeq = ++$this.maxMidSeq;                
+                return qustTypeCd.substr(0,1) + 'A' + String(nSeq).padStart(3,'0');
+            }
+            if(levelCd == 3) {
+                let nSeq = ++$this.maxSmlSeq;
+                return qustTypeCd.substr(0,2) + 'A' + String(nSeq).padStart(2,'0');
+            }            
             
-
+            return false;
         },
         addRowDetl: function() {
             let $this = this;
@@ -546,7 +561,7 @@ export default {
                 this.alert("좌측 조회된 질문 유형을 먼저 선택 후 행추가 해주세요.");
                 return false;
             } 
-            // jcw :: 임시 주석
+            // jcw :: 임시 주석 (다시 풀어야 함.)
             // else if($this.chkAddAble() == 'N') {
             //     this.alert("이미 설문에 사용된 질문이므로 행추가 할 수 없습니다.");
             //     return false;
@@ -555,14 +570,24 @@ export default {
             let seltRowObj = $this.seltRow;
 
             if(WebUtil.isNotNull(seltRowObj.qustTypeCd) && seltRowObj.levelCd != 3) {
+
+                let level = Number(seltRowObj.levelCd) + 1
+                let qustType = $this.createQustTypeCd(level, seltRowObj.qustTypeCd);
+
+                if(!qustType) {
+                    alert("코드 자동 생성 중 오류가 발생하였습니다.");
+                    return false;
+                }
+                
                 $this.gridDetl.push({
                     crud:           'I',
                     chkYn:          'N',
-                    delAbleYn:      'Y',
+                    delAbleYn:      'Y', 
                     seq:            $this.gridDetl.length,
-                    levelCd:        Number(seltRowObj.levelCd) + 1,
+                    levelCd:        level,
+                    levelDivNm:     $this.levelDivNm(level),
                     qustTypeGrpNo:  $this.seltQustTypeGrpNo,
-                    qustTypeCd:     null,
+                    qustTypeCd:     qustType,
                     qustTypeNm:     '',
                     upprTypeCd:     seltRowObj.qustTypeCd, // jcw 구현 필요.
                     pstgOrdr:       null,
@@ -591,6 +616,7 @@ export default {
                         delAbleYn:      '',
                         seq:            '',
                         levelCd:        item.levelCd,
+                        levelDivNm:     item.levelDivNm,
                         qustTypeGrpNo:  item.qustTypeGrpNo,
                         qustTypeCd:     item.qustTypeCd,
                         qustTypeNm:     item.qustTypeNm,
@@ -655,6 +681,8 @@ export default {
             $this.seltQustTypeGrpNo     = null;            
             $this.params.qustTypeGrpNo  = null;
             $this.seltRow               = {};
+            $this.maxMidSeq             = null;
+            $this.maxSmlSeq             = null;
     
             if(!row.data.qustTypeGrpNo) {
                 return false;
@@ -681,6 +709,7 @@ export default {
                                     delAbleYn:      item.delAbleYn,
                                     seq:            index,
                                     levelCd:        Number(item.levelCd),
+                                    levelDivNm:     $this.levelDivNm(Number(item.levelCd)),
                                     qustTypeGrpNo:  item.qustTypeGrpNo,
                                     qustTypeCd:     item.qustTypeCd,
                                     qustTypeNm:     item.qustTypeNm,
@@ -699,9 +728,20 @@ export default {
                      
                 },
                 function(error) {
-                    this.alert(error.response.data['rtnMsg']);
+                    alert(error.response.data['rtnMsg']);
                 }
             );
+        },
+        levelDivNm(levelCd) {
+            if(levelCd == 1) {
+                return '대분류';
+            }
+            if(levelCd == 2) {
+                return '중분류';
+            }
+            if(levelCd == 3) {
+                return '소분류';
+            }
         },
         maxSeq: function(gridDetl) {
             let $this = this;
@@ -712,14 +752,28 @@ export default {
 
             $.each(gridDetl, function(index, item) {
                 if(item.levelCd == 2) {
+                    console.log('jcw levelCd 2', item);
                     midSeq.push(Number(item.qustTypeCd.substr(3)));
                 }
                 else if(item.levelCd == 3) {
+                    console.log('jcw levelCd 3', item);
                     smlSeq.push(Number(item.qustTypeCd.substr(3)));
                 }
             });
-            $this.maxMidSeq = String(Math.max.apply(null, midSeq)).padStart(3,'0');
-            $this.maxSmlSeq = String(Math.max.apply(null, smlSeq)).padStart(2,'0');            
+
+            if(!!midSeq.length) {
+                console.log('jcw midSeq not Null');
+                $this.maxMidSeq = String(Math.max.apply(null, midSeq)).padStart(3,'0');
+            }
+            if(!!smlSeq.length) {
+                console.log('jcw smlSeq not Null');
+                $this.maxSmlSeq = String(Math.max.apply(null, smlSeq)).padStart(2,'0');
+            }
+            
+                        
+
+            console.log("jcw detl 조회 후 maxMidSeq :: ", $this.maxMidSeq);
+            console.log("jcw detl 조회 후 maxSmlSeq :: ", $this.maxSmlSeq);
 
         },
         saveQustBase: function() {
@@ -790,7 +844,7 @@ export default {
                 return false;
             }
 
-            if(!$this.gridBase.length) {
+            if(!$this.gridBase.length && !$this.reqDataBase.length) {
                 this.alert("저장할 데이터가 없습니다.");
                 return false;
             }
@@ -808,17 +862,20 @@ export default {
             });
             $this.gridDetl = gridDetlObj;
 
-            let filData = $this.gridDetl.filter(item =>                
+            let filData = $this.gridDetl.filter(item =>
+                item.levelCd != 1 && (                
                 WebUtil.isNull(item.qustTypeCd) || WebUtil.isNull(item.qustTypeNm) || WebUtil.isNull(item.upprTypeCd) || 
-                WebUtil.isNull(item.pstgOrdr) || WebUtil.isNull(item.delYn) || WebUtil.isNull(item.crud)
+                WebUtil.isNull(item.pstgOrdr) || WebUtil.isNull(item.delYn) || WebUtil.isNull(item.crud))
             );
             
+            console.log('jcw filData :: ', filData);
+            console.log('jcw filData.levelCd :: ', filData.levelCd);
             if(!!filData.length) {
                 this.alert((filData[0].seq + 1) + "번째 행에 빈 값이 존재 합니다.");
                 return false;
             }
 
-            if(!$this.gridDetl.length) {
+            if(!$this.gridDetl.length && !$this.reqDataDetl.length) {
                 this.alert("저장할 데이터가 없습니다.");
                 return false;
             }
@@ -842,6 +899,12 @@ export default {
     mounted: function() {
         let $this = this;
         $this.init();
+
+        // jcw :: 2022.09.18
+        // 1. 질문유형 상세 조회 시 삭제 가능 여부 쿼리 수정하기. (SRVY_INFO 잘못 됨. 직무스트레스일 경우 중분류도 삭제 불가능 처리)
+        // 2. 질문유형 상세 저장 후 해당 저장 내역 재조회 처리.
+        // 3. 직무스트레스일 경우 코드 자동 생성 로직 분리 구현 (대분류와 마찬가지로 중분류도 생성 못하도록 등).
+        // 4. 기타 직무스트레스일 경우에 해당하는 disable 및 delAble, create코드 등 로직 체크하기
 
     }   
 }

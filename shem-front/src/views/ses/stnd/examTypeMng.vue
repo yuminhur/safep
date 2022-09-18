@@ -529,7 +529,7 @@ export default {
                 return false;
             }
 
-            if(!$this.gridBase.length) {
+            if(!$this.gridBase.length && !$this.reqDataDetl.length) {
                 this.alert("저장할 데이터가 없습니다.");
                 return false;
             }
