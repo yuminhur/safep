@@ -50,6 +50,10 @@ public class QustTypeMngServiceImpl implements QustTypeMngService
 		
 		dao.insert("stnd.qustTypeMng.insertQustDetlFix", params);
 		
+		if("JOB_STRS".equals(params.get("srvyDivCd"))) {
+			dao.insert("stnd.qustTypeMng.insertQustDetlJobStrsFix", params);
+		}
+		
 	}
 	
 	// 질문_유형_관리 저장 : qustBase update

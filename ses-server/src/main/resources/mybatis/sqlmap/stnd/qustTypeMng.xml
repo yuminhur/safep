@@ -54,7 +54,7 @@
 	
 	WITH        SRVY_INFO AS
 	            (
-	            SELECT      QB.QUST_TYPE_GRP_NO, MIN(SB.SRVY_PER_FR) AS SRVY_PER_FR, TO_CHAR(SYSDATE, 'YYYYMMDD') AS CUR_DATE
+	            SELECT      QB.QUST_TYPE_GRP_NO, MIN(SB.SRVY_PER_FR) AS SRVY_PER_FR, TO_CHAR(SYSDATE, 'YYYYMMDD') AS CUR_DATE, SB.SRVY_DIV_CD
 	            FROM        SHEM_HEALTH.TB_SES_SRVY_BASE SB
 	                        INNER JOIN
 	                        SHEM_HEALTH.TB_SES_ANSR_HIST AH
@@ -65,7 +65,7 @@
 	            WHERE       1=1
 	            AND         SB.DEL_YN = 'N'
 	            AND         QB.DEL_YN = 'N'
-	            GROUP BY    QB.QUST_TYPE_GRP_NO, TO_CHAR(SYSDATE, 'YYYYMMDD')
+	            GROUP BY    QB.QUST_TYPE_GRP_NO, TO_CHAR(SYSDATE, 'YYYYMMDD'), SB.SRVY_DIV_CD
 	            ),
 	            QUST_DETL AS
 	            (
@@ -99,8 +99,10 @@
 	            QTD.LEVEL_CD,
 	            SI.SRVY_PER_FR,
 	            CASE
+	            	WHEN QTD.LEVEL_CD = 1 THEN 'N'
 	                WHEN QTD.UPPR_TYPE_CD IS NULL THEN 'N'
 	                WHEN SI.SRVY_PER_FR &lt;= SI.CUR_DATE THEN 'N'
+	                WHEN SI.SRVY_DIV_CD = 'JOB_STRS' AND (QTD.LEVEL_CD = 1 OR QTD.LEVEL_CD = 2) THEN 'N'
 	                ELSE 'Y'
 	            END AS DEL_ABLE_YN
 	FROM        QUST_DETL QTD
@@ -233,6 +235,39 @@
 	            AND         CD_VAL = #{srvyDivCd}),  /* SRVY_DIV_CD */
 	            '대분류',              /* 고정 */
 	            NULL,              	/* (삭제 안되게 해야함)*/
+	            0,                  /* 고정 */
+	            'N',
+	            SYSDATE,
+	            #{creatUserId},
+	            SYSDATE,
+	            #{updateUserId}
+	            )
+	</insert>
+	
+	<insert id="insertQustDetlJobStrsFix" parameterType="MybatisMap">
+	INSERT INTO SHEM_HEALTH.TB_SES_QUST_TYPE_DETL
+	            (
+	            QUST_TYPE_GRP_NO,
+	            QUST_TYPE_CD,
+	            QUST_TYPE_NM,
+	            UPPR_TYPE_CD,
+	            PSTG_ORDR,
+	            DEL_YN,
+	            CREAT_DT,
+	            CREAT_USER_ID,
+	            UPDATE_DT,
+	            UPDATE_USER_ID
+	            )
+	            VALUES
+	            (
+	            ${qustTypeGrpNo},
+	            'BA001',  /* SRVY_DIV_CD : 소스 정리 때 화면에서 받아오게 처리 하기*/
+	            '직무(중)',           /* 고정 */
+	            (SELECT      FILT_VAL_1
+	            FROM        SHEM_MAIN.TB_SHEM_CD_DETL
+	            WHERE       1=1
+	            AND         CD_GRP = 'SRVY_DIV_CD'
+	            AND         CD_VAL = #{srvyDivCd}),  /* SRVY_DIV_CD */
 	            0,                  /* 고정 */
 	            'N',
 	            SYSDATE,
