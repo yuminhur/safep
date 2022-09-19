@@ -758,23 +758,30 @@ export default {
                 function(response) {
                     if(response.data['rtnCd'] == '00') {
                         if(response.data['rtnData']['qustDetlList'].length > 0) {
+                            let gridDetlAll = [];
                             $.each(response.data['rtnData']['qustDetlList'], function(index, item) {
-                                $this.gridDetl.push({
-                                    crud:           'U',
-                                    chkYn:          'N',
-                                    delAbleYn:      item.delAbleYn,
-                                    seq:            index,
+                                if(item.delYn == 'N') {
+                                    $this.gridDetl.push({
+                                        crud:           'U',
+                                        chkYn:          'N',
+                                        delAbleYn:      item.delAbleYn,
+                                        seq:            index,
+                                        levelCd:        Number(item.levelCd),
+                                        levelDivNm:     $this.levelDivNm(Number(item.levelCd)),
+                                        qustTypeGrpNo:  item.qustTypeGrpNo,
+                                        qustTypeCd:     item.qustTypeCd,
+                                        qustTypeNm:     item.qustTypeNm,
+                                        upprTypeCd:     item.upprTypeCd,
+                                        pstgOrdr:       item.pstgOrdr,
+                                        delYn:          item.delYn
+                                    });
+                                } 
+                                gridDetlAll.push({
                                     levelCd:        Number(item.levelCd),
-                                    levelDivNm:     $this.levelDivNm(Number(item.levelCd)),
-                                    qustTypeGrpNo:  item.qustTypeGrpNo,
-                                    qustTypeCd:     item.qustTypeCd,
-                                    qustTypeNm:     item.qustTypeNm,
-                                    upprTypeCd:     item.upprTypeCd,
-                                    pstgOrdr:       item.pstgOrdr,
-                                    delYn:          item.delYn
-                                })
+                                    qustTypeCd:     item.qustTypeCd
+                                });
                             });
-                            $this.maxSeq($this.gridDetl);
+                            $this.maxSeq(gridDetlAll);
                         } else {
                             $this.noDataDetl = '선택한 질문 유형에 해당하는 상세 데이터가 없습니다.'
                         }
