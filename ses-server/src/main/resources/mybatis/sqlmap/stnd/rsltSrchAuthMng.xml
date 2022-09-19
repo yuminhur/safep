@@ -47,13 +47,11 @@
 			               AND OUT.USAGE_STATE  = 'A'
 		    WHERE   1=1
 			AND     RSA.DEL_YN = 'N'
-			AND     TSB.SRVY_ENFC_YY BETWEEN TO_CHAR(add_months(sysdate,-48),'yyyy') AND TO_CHAR(sysdate,'yyyy-mm-dd')         
+	        AND     TSB.SRVY_NO      = #{srvyNo}                                               --설문_번호         
 	    <if test="srvyEnfcYy        != null and srvyEnfcYy        != '' ">
 	        AND     TSB.SRVY_ENFC_YY = #{srvyEnfcYy}                               </if>       --설문_시행_연도 
 	    <if test="srvyDivCd         != null and srvyDivCd         != '' ">                                 
 	        AND     TSB.SRVY_DIV_CD  = #{srvyDivCd}                                </if>       --설문_구분_코드
-	    <if test="srvyNm            != null and srvyNm            != '' ">                                       
-	        AND     TSB.SRVY_NM LIKE  '%'||#{srvyNm}||'%'                          </if>       --설문_명     
 		<if test="srchUserOrgFullNm != null and srchUserOrgFullNm != '' ">                 
 			AND     RSA.SRCH_USER_ORG_FULL_NM LIKE '%'||#{srchUserOrgFullNm}||'%'  </if>       --조회_자_부서_전체_명
 	    <if test="srchUserNm        != null and srchUserNm        != '' ">                               
@@ -148,19 +146,21 @@
 	<select id="searchSrvyNm" resultType="MybatisMap">
 		SELECT   SB.SRVY_NO                          AS SRVY_NO                                                    --설문_번호
 			   , SB.SRVY_NM                          AS SRVY_NM                                                    --설문_명
+			   , SB.SRVY_DIV_CD                      AS SRVY_DIV_CD
 			   , SB.SRVY_PER_FR                      AS SRVY_PER_FR                                                --설문_기간_Fr
 			   , SB.SRVY_PER_TO                      AS SRVY_PER_TO                                                --설문_기간_To
 		FROM     SHEM_HEALTH.TB_SES_SRVY_BASE SB																   --TB_SES_설문_기본
 		WHERE    1=1
-		AND      SB.SRVY_ENFC_YY BETWEEN TO_CHAR(add_months(sysdate,-48),'yyyy') AND TO_CHAR(sysdate,'yyyy-mm-dd') --설문_시행_연도  
-		AND      SB.SRVY_DIV_CD  = #{srvyDivCd}                                                                    --설문_구분코드
+		<!-- AND      SB.SRVY_ENFC_YY BETWEEN TO_CHAR(add_months(sysdate,-48),'yyyy') AND TO_CHAR(sysdate,'yyyy-mm-dd') 설문_시행_연도 -->  
+	<if test="srvyDivCd  != null and srvyDivCd  != '' " >
+		AND      SB.SRVY_DIV_CD  = #{srvyDivCd}     </if>                                                             --설문_구분코드
 		AND      SB.DEL_YN       = 'N'            
-	<if test='divCd      != null and divCd      != "" and divCd == "rsltSrchAuth"'>
+	<if test=' divCd == "rsltSrchAuth"'>
 		AND      TO_CHAR(sysdate,'yyyymmdd') BETWEEN SB.RSLT_SRCH_PER_FR AND SB.RSLT_SRCH_PER_TO  </if>            --결과_조회_기간_중 
-	<if test='divCd      != null and divCd      != "" and divCd == "srvyTrgt"    '>                                              
+	<if test=' divCd == "srvyTrgt"    '>                                              
 		AND      SB.SRVY_PER_TO 	&gt;= TO_CHAR(sysdate,'yyyymmdd')                             </if>            --설문_종료 전 
-	<if test="srvyEnfcYy != null and srvyEnfcYy != '' ">                                                           
-		AND      SB.SRVY_ENFC_YY = #{srvyEnfcYy}                                                  </if>            --설문_시행_연도
+<!-- 	<if test="srvyEnfcYy != null and srvyEnfcYy != '' ">                                                           
+		AND      SB.SRVY_ENFC_YY = #{srvyEnfcYy}                                                  </if>            설문_시행_연도 -->
         ORDER BY SB.SRVY_NO  DESC                                                                                  --설문_시행_연도
 	</select>
 	
@@ -196,18 +196,12 @@
 					        AND OP.SHARE_YN     = 'N'                                                        --공용_여부
 					        AND	OP.LOCAL_EMP_YN = 'N'                                                        --지역_구분
 			WHERE    1 = 1
-	    <if test="srchUserOrgFullNm  != null and srchUserOrgFullNm != '' ">
-			AND      OT.UNIT_FULL_NAME LIKE '%'||#{srchUserOrgFullNm}||'%'         </if>          --조회자_부서_전체_명
-	    <if test="srchUserNm         != null and srchUserNm        != '' ">
-		    AND      OP.DISPLAY_NAME  = #{srchUserNm}                              </if>          --조회자_명
-	    <if test="srchUserId         != null and srchUserId        != '' ">`
-		    AND      OP.SOCIAL_PER_ID = #{srchUserId}                              </if>          --조회자_ID
-	    <if test="trgtUserOrgFullNm  != null and trgtUserOrgFullNm != '' ">
-		    AND      OT.UNIT_FULL_NAME LIKE '%'||#{trgtUserOrgFullNm}||'%'         </if>          --대상부서_전체_명   
-	    <if test="trgtUserNm         != null and trgtUserNm        != '' ">                                       
-		    AND      OP.DISPLAY_NAME  = #{trgtUserNm}                              </if>          --대상자_명         
-	    <if test="trgtUserId         != null and trgtUserId        != '' ">                                       
-		    AND      OP.SOCIAL_PER_ID = #{trgtUserId}                              </if>          --대상자_ID        
+	    <if test="unitFullName  != null and unitFullName != '' ">
+			AND      OT.UNIT_FULL_NAME LIKE '%'||#{unitFullName}||'%'         </if>          --조회자_부서_전체_명
+	    <if test="displayName         != null and displayName        != '' ">
+		    AND      OP.DISPLAY_NAME  = #{displayName}                              </if>          --조회자_명
+	    <if test="socialPerId         != null and socialPerId        != '' ">`
+		    AND      OP.SOCIAL_PER_ID = #{socialPerId}                              </if>          --조회자_ID     
 			ORDER BY TO_NUMBER(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', 1, INSTR(OT.UNIT_FULL_SORT_KEY||'\', '\', 1)-1)),
 					 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 1)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 1))-1), 0)),
 					 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 2))-1), 0)),
