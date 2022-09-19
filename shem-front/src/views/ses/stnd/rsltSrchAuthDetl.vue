@@ -31,10 +31,10 @@
             <div class="authority_popup">
                 <!-- 조회자 조회목록 -->
                 <div class=" border_box left">
-                    <RsltSrchAuth trgt-type="srch"></RsltSrchAuth>
+                    <RsltSrchAuth trgt-type="srch" v-on:rsltList="srchList"></RsltSrchAuth>
                 </div>
                 <div class=" border_box right">
-                    <RsltSrchAuth trgt-type="trgt"></RsltSrchAuth>
+                    <RsltSrchAuth trgt-type="trgt" v-on:rsltList="trgtList"></RsltSrchAuth>
                 </div>
                 <!-- 대상자 영역 -->
                 <!-- <div class=" border_box right">
@@ -433,6 +433,14 @@ export default {
         //         $this.trgtAuthInfo.insertSelectedData = []; 
         //     }
         // },
+      , srchList(data){
+            console.log('srchList얌');
+            console.log(data);
+      }
+      , trgtList(data){
+            console.log('trgtList얌');
+            console.log(data);
+      }
         //결과조회권한 저장
       , saveRsltSrchAuth: function()
         {

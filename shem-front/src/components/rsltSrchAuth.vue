@@ -36,7 +36,7 @@
             <template #header>
                 <span class="authority_list_tit">조회목록</span>
                 <div style="text-align:right">
-                    <Button icon="pi pi-plus" class="table_icons_s" v-on:click="plusSelect(params.trgtType)"></Button>
+                    <Button icon="pi pi-plus" class="table_icons_s" v-on:click="plusBtn('List',null)"></Button>
                 </div>
             </template>
             <ColumnGroup type="header">
@@ -62,7 +62,7 @@
             <Column field="socialPerId"  style="width:12%" ></Column>
             <Column style="width:6%">
                 <template #body={data}>
-                    <Button icon="pi pi-plus" class="table_icons_s" v-on:click="plusOne(data)"></Button>
+                    <Button icon="pi pi-plus" class="table_icons_s" v-on:click="plusBtn('one',data)"></Button>
                 </template>
             </Column>
         </DataTable>
@@ -230,28 +230,40 @@ export default
       , checkAll(div) 
         {
             let $this = this;
-            console.log(div);
-            console.log($this[div].rsltList);
             if($this[div].checkAll == 'Y') {
                 $this[div].rsltList.forEach(item => item.checkYn = 'Y');
             } else {
                 $this[div].rsltList.forEach(item => item.checkYn = 'N');
             }
-            console.log( $this.insrt.rsltList);
         }
-        //더하기_선택데이터
-      , plusSelect(div){
+      , plusBtn(div,data){
+            let $this = this;
+
+            if(div=='one'){
+                $this.srch.selectData = [];
+                $this.srch.selectData.push(data);
+                $this.srch.selectData[0].checkYn = 'N'
+            }else{
+                $this.srch.selectData =  [...new Set([...$this.insrt.rsltList, ...$this.srch.rsltList.filter(item => item.checkYn == 'Y')])];
+                $this.srch.selectData.forEach(item => item.checkYn = 'N');
+            }
+
+            $this.srch.selectData.forEach(function(item){
+                
+                console.log(_.findIndex($this.insrt.rsltList, item));
+                // const fidx = $this.insrt.rsltList.findIndex(item);
+                // if(fidx == -1){
+                //     $this.insrt.rsltList.push(item)
+                // }
+            });
+      } 
+        //insrt.rsltList 추가
+      , rsltListAdd(){
             let $this = this;
             
-            // $this.insrt.rsltList = [...new Set([...$this.insrt.rsltList, ...$this.srch.rsltList.filter(item => item.checkYn == 'Y')])];
-            console.log(div);
-            return false;
+            let rsltList = [...new Set([...$this.insrt.rsltList, ...$this.srch.rsltList.filter(item => item.checkYn == 'Y')])];
 
-            $this[div].rsltList
-
-            $this.insrt.rsltList = _.cloneDeep($this.insrt.rsltList.concat($this.srch.rsltList.filter(item => item.checkYn == 'Y')));
-            console.log($this.insrt.rsltList);
-
+            $this.insrt.rsltList = _.cloneDeep(rsltList);
             $this.srch.checkAll  = 'N' ;
             $this.insrt.checkAll = 'N' ;
             $this.srch.rsltList.forEach(item => item.checkYn = 'N');
@@ -263,15 +275,22 @@ export default
             if(data.checkYn == 'Y'){
                 data.checkYn = 'N'
             }
-            $this.insrt.rsltList.push(_.cloneDeep(data));
-            console.log($this.insrt.rsltList );
-
+            let selectData=[]
+            selectData.push(data);
+            let a = []
+            a = [...new Set([...$this.insrt.rsltList, ...selectData])];
+            $this.insrt.rsltList = _.cloneDeep(a);
+            //$this.onEmit();
         }
-      , onPage(event) 
-        {
+      , onPage(event){
             this.params.currentIndex = event.page;
             this.searchRsltSrchAuth(false);
-        },
+        }
+      , onEmit(){
+            let $this = this;
+            this.$parent.rsltList($this.srvyInfo.saveYn);
+            //$this.$emit("rsltList",$this.insrt.rsltList);
+      }
     }
   , mounted(){
         let $this = this;
