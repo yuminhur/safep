@@ -170,7 +170,7 @@ export default {
             selectedRefNo:          null,
             selectedQustTypeGrpNo:  null,
             
-            isOpen: false            
+            isOpen: false
         }
     },
     methods: {
