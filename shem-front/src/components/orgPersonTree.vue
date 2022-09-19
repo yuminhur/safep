@@ -274,11 +274,6 @@ export default {
         let $this = this;
         $this.init();
         this.loading = true;
-
-        setTimeout(() => {
-            this.nodes = this.initateNodes();
-            //this.loading = false;
-        }, 500);
     }   
 }
 </script>
