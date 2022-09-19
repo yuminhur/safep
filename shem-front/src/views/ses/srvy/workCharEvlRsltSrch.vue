@@ -12,11 +12,13 @@
             </div>
             <div class="w1600 border_box left">
                 <div class="tit_d">근로자 안전특성 평가 결과</div>
-                <div class="wrap_chart">
+                <div class="wrap_chart" style="height: calc(100vh - 143px)">
                     <DataTable
                         ref="dt"
                         dataKey="id"
                         :value="rsltDataList" 
+                        :scrollable="true"
+                        scrollHeight="flex"
                         :lazy="true" 
                         :paginator="true" 
                         v-model:rows="paging.rowCount"
@@ -62,7 +64,7 @@
                             <Column header="수준"/>
                         </Row>
                     </ColumnGroup>
-                    <Column field="empNm">
+                    <Column field="empNm" style="width:20.04%">
                         <template #body="rslt">
                             <div class="table_pf">
                                 <div><img :src="IMAGE_URL + rslt.data.trgtUserId" /></div>
@@ -73,33 +75,33 @@
                             </div>
                         </template>
                     </Column>
-                    <Column field="safeBhvrAvgVal">
+                    <Column style="width:10%" field="safeBhvrAvgVal">
                     </Column>
-                    <Column field="safeBhvrAvgGrad">
+                    <Column style="width:9.97%" field="safeBhvrAvgGrad">
                     </Column>
-                    <Column field="iscrBhvrAvgVal">
+                    <Column style="width:10.01%" field="iscrBhvrAvgVal">
                     </Column>
-                    <Column field="iscrBhvrAvgGrad">
+                    <Column style="width:10.01%" field="iscrBhvrAvgGrad">
                     </Column>
-                    <Column field="safeKnlgVal">
+                    <Column style="width:10%" field="safeKnlgVal">
                     </Column>
-                    <Column field="safeKnlgGrad">
+                    <Column style="width:10%" field="safeKnlgGrad">
                     </Column>                            
-                    <Column>
+                    <Column style="width:10%">
                         <template #body="rlst">
                             <Button :disabled="rlst.data.safeBhvrAvgVal==null" type="button" label="보기" class="p-button-primary" @click="openAnal(rlst.data.srvyNo, rlst.data.srvyRd, rlst.data.trgtUserId)"></Button>
                         </template>
                     </Column>
                     
                     <template v-if="params.roleCd=='SYS' || params.roleCd=='OPER' || params.cheifYn=='Y'">
-                        <Column>
+                        <Column style="width:10%">
                             <template #body="rlst">
                                 <Button :disabled="rlst.data.retryAbleYn!='Y'" type="button" label="재평가" class="p-button-secondary" @click="saveSrvyRetry(rlst)"></Button>
                             </template>
                         </Column>
                     </template>
                     <template #empty>
-                        {{noData}}
+                        <div class="nodata_alret">{{noData}}</div>
                     </template>
                 </DataTable>
             </div>

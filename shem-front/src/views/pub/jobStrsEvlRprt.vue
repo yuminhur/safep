@@ -59,7 +59,7 @@
                                 <Column header="직무자율"   style="width:6.875%"/>
                                 <Column header="관계갈등"   style="width:6.875%"/>
                                 <Column header="직무불안정" style="width:6.875%"/>
-                                <Column header="보상부적절" style="width:6.875%%"/>
+                                <Column header="보상부적절" style="width:6.875%"/>
                                 <Column header="조직체계"   style="width:6.875%"/>
                                 <Column header="직장문화"   style="width:6.875%"/>
                             </Row>

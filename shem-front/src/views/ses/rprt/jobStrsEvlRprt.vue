@@ -11,7 +11,7 @@
             </div>
             <div class="w1600 border_box left">
                 <div class="tit_d">직무스트레스 평가 리포트</div>
-                <div class="wrap_chart">
+                <div class="wrap_chart" style="height: calc(100vh - 143px)">
                     <DataTable
                         ref="dt"
                         dataKey="id"
@@ -22,6 +22,8 @@
                         v-model:first="params.first"
             
                         :value="rprtData.rprtList"
+                        :scrollable="true"
+                        scrollHeight="flex"
                         :lazy="true" 
                         :totalRecords="params.totalCount"
                         :loading="params.loading"
@@ -49,18 +51,18 @@
                             <Row>
                                 <Column header="인사정보" :colspan="5" style="width:35%" :rowspan="2"/>
                                 <Column header="설문회차" :rowspan="2" style="width:5%"/>
-                                <Column header="점수"     :colspan="8" />
+                                <Column header="점수"     :colspan="8" style="width:55%"/>
                                 <Column header="분석표"   :rowspan="2" style="width:5%"/>
                             </Row>
                             <Row>
-                                <Column header="물리환경"   style="width:5.8%"/>
-                                <Column header="직무요구"   style="width:5.8%"/>
-                                <Column header="직무자율"   style="width:5.8%"/>
-                                <Column header="관계갈등"   style="width:5.8%"/>
-                                <Column header="직무불안정" style="width:5.8%"/>
-                                <Column header="보상부적절" style="width:5.8%"/>
-                                <Column header="조직체계"   style="width:5.8%"/>
-                                <Column header="직장문화"   style="width:5.8%"/>
+                                <Column header="물리환경"   style="width:6.875%"/>
+                                <Column header="직무요구"   style="width:6.875%"/>
+                                <Column header="직무자율"   style="width:6.875%"/>
+                                <Column header="관계갈등"   style="width:6.875%"/>
+                                <Column header="직무불안정" style="width:6.875%"/>
+                                <Column header="보상부적절" style="width:6.875%"/>
+                                <Column header="조직체계"   style="width:6.875%"/>
+                                <Column header="직장문화"   style="width:6.875%"/>
                             </Row>
                         </ColumnGroup>
                         <!-- 리스트 -->
@@ -71,8 +73,9 @@
                                 <span v-else class="report_view_disabled">보기</span>
                             </template>
                         </Column>
-                        <template #empty>
-                            {{paging.noData}}
+
+                        <template #empty >
+                            <div class="nodata_alret">{{paging.noData}}</div>
                         </template>
                     </DataTable>
                 </div>
@@ -202,20 +205,20 @@ export default {
             let $this = this;
             $this.colModels = 
             ([
-                {field: "blngOrgNm1"    , header: "최상위"     , hidden : false ,  sortable: true , bodyStyle: {'width':'8.3%'}                          },
-                {field: "blngOrgNm2"    , header: "상위"       , hidden : false ,  sortable: true , bodyStyle: {'width':'8.3%'}                          },
-                {field: "blngOrgNm3"    , header: "소속"       , hidden : false ,  sortable: true , bodyStyle: {'width':'8.3%'}                          },
+            {field: "blngOrgNm1"    , header: "최상위"     , hidden : false ,  sortable: true , bodyStyle: {'width':'7.1%'}                          },
+                {field: "blngOrgNm2"    , header: "상위"       , hidden : false ,  sortable: true , bodyStyle: {'width':'10.3%'}                          },
+                {field: "blngOrgNm3"    , header: "소속"       , hidden : false ,  sortable: true , bodyStyle: {'width':'7.5%'}                          },
                 {field: "empNm"         , header: "이름"       , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'5.5%'} },
-                {field: "titleNm"       , header: "직급"       , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'4.6%'} },
-                {field: "srvyRd"        , header: "설문 회차"  , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'5%'} },                  
-                {field: "phclEvmtVal"   , header: "물리환경"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'5.8%'} },
-                {field: "jobRqstVal"    , header: "직무요구"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'5.8%'} },
-                {field: "jobUserperVal" , header: "직무자율"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'5.8%'} },
-                {field: "relConfVal"    , header: "관계갈등"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'5.8%'} },
-                {field: "jobUstbVal"    , header: "직무불안정" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'5.8%'} },
-                {field: "cmpsIaptVal"   , header: "보상부적절" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'5.8%'} },
-                {field: "grpSysVal"     , header: "조직체계"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'5.8%'} },
-                {field: "jobCltrVal"    , header: "직장문화"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'5.8%'} },
+                {field: "titleNm"       , header: "직급"       , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'4.65%'} },
+                {field: "srvyRd"        , header: "설문 회차"  , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'4.96%'} },                  
+                {field: "phclEvmtVal"   , header: "물리환경"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'6.9%'} },
+                {field: "jobRqstVal"    , header: "직무요구"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'6.875%'} },
+                {field: "jobUserperVal" , header: "직무자율"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'6.875%'} },
+                {field: "relConfVal"    , header: "관계갈등"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'6.875%'} },
+                {field: "jobUstbVal"    , header: "직무불안정" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'6.875%'} },
+                {field: "cmpsIaptVal"   , header: "보상부적절" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'6.875%'} },
+                {field: "grpSysVal"     , header: "조직체계"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'6.875%'} },
+                {field: "jobCltrVal"    , header: "직장문화"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'6.875%'} },
             ]);
         },  
         //리포트 리스트 조회  

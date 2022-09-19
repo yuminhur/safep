@@ -13,7 +13,7 @@
             </div>
             <div class="w1600 border_box left">
                 <div class="tit_d">직무스트레스 평가 결과</div>
-                <div class="wrap_chart">
+                <div class="wrap_chart" style="height: calc(100vh - 143px)">
                     <!-- <DataTable 
                         :value="customers" 
                         :paginator="true" 
@@ -26,7 +26,9 @@
                     <DataTable
                         ref="dt"
                         dataKey="id"
-                        :value="rsltDataList" 
+                        :value="rsltDataList"
+                        :scrollable="true"
+                        scrollHeight="flex"
                         :lazy="true" 
                         :paginator="true" 
                         v-model:rows="paging.rowCount"
@@ -118,7 +120,7 @@
                     </template>
                     <ColumnGroup type="header">
                         <Row>
-                            <Column header="인사정보"   field="empNm"    style="width:20%"/>
+                            <Column header="인사정보"   field="empNm"    style="width:21%"/>
                             <Column header="점수"       field="avgVal"   style="width:7%"/>
                             <Column header="참고치"     field="refVal"   style="width:7%"/>
                             <Column header="결과"       field="rsltCntn" style="width:44%"/>
@@ -128,7 +130,7 @@
                             </template>
                         </Row>
                     </ColumnGroup>
-                    <Column field="empNm">
+                    <Column field="empNm" style="width:21.25%">
                         <template #body="rslt">
                             <div class="table_pf">
                                 <div><img :src="IMAGE_URL + rslt.data.trgtUserId" /></div>
@@ -139,9 +141,9 @@
                             </div>
                         </template>
                     </Column>
-                    <Column field="avgVal" ></Column>
-                    <Column field="refVal" ></Column>
-                    <Column field="rsltCntn">
+                    <Column field="avgVal" style="width:7.09%"></Column>
+                    <Column field="refVal" style="width:7.05%"></Column>
+                    <Column field="rsltCntn" style="width:44.45%">
                         <template #body="rslt">
                             <template v-if="!!rslt.data.refVal">
                                 귀하의 항목별 점수와 참고치는 <strong>{{rslt.data.refVal}}</strong>입니다.
@@ -153,20 +155,20 @@
                     </Column>
 
 
-                    <Column>
+                    <Column style="width:10.07%">
                         <template #body="rslt">
                             <Button :disabled="rslt.data.avgVal==null" type="button" label="보기" class="p-button-primary" @click="openAnal(rslt.data.srvyNo, rslt.data.srvyRd, rslt.data.trgtUserId)"></Button>
                         </template>
                     </Column>
                     <template v-if="params.roleCd=='SYS' || params.roleCd=='OPER' || params.cheifYn=='Y'">
-                    <Column>
+                    <Column style="width:10%">
                         <template #body="rslt">
                             <Button :disabled="rslt.data.retryAbleYn!='Y'" type="button" label="재평가" class="p-button-secondary" @click="saveSrvyRetry(rslt)"></Button>
                         </template>
                     </Column>
                     </template>
                     <template #empty>
-                        {{noData}}
+                        <div class="nodata_alret">{{noData}}</div>
                     </template>
                 </DataTable>
             </div>

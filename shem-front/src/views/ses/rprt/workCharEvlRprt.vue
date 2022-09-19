@@ -11,7 +11,7 @@
             </div>
             <div class="w1600 border_box left">
                 <div class="tit_d">근로자 안전특성 평가 리포트</div>
-                <div class="wrap_chart">
+                <div class="wrap_chart" style="height: calc(100vh - 143px)">
                     <DataTable 
                     ref="dt"
                     dataKey="id"
@@ -22,6 +22,8 @@
                     v-model:first="params.first"
                     
                     :value="rprtData.rprtList"
+                    :scrollable="true"
+                    scrollHeight="flex"
                     :lazy="true" 
                     :totalRecords="params.totalCount"
                     :loading="params.loading"
@@ -49,9 +51,9 @@
                             <Row>
                                 <Column header="인사정보"   :colspan="5" :rowspan="2" style="width:35%"/>
                                 <Column header="설문회차"   :rowspan="2" style="width:4%"/>
-                                <Column header="불안전행동" :colspan="5" />
-                                <Column header="안전행동"   :colspan="5" />
-                                <Column header="기타"      :colspan="4" />
+                                <Column header="안전행동"   :colspan="5" style="width:20.5%"/>
+                                <Column header="불안전행동" :colspan="5"  style="width:20.5%"/>
+                                <Column header="기타"      :colspan="4" style="width:20%"/>
                             </Row>
                             <Row>
                                 <Column header="준수"         style="width:3.5%"/>
@@ -59,10 +61,10 @@
                                 <Column header="주의력"       style="width:3.5%"/>
                                 <Column header="안전지식"     style="width:4.5%"/>
                                 <Column header="평균/등급"    style="width:5.5%"/>
-                                <Column header="준수"         style="width:3.5%"/>
-                                <Column header="습관"         style="width:3.5%"/>
-                                <Column header="주의력"       style="width:3.5%"/>
-                                <Column header="안전지식"     style="width:4.5%"/>
+                                <Column header="실수"         style="width:3.5%"/>
+                                <Column header="위반"         style="width:3.5%"/>
+                                <Column header="심적갈등"       style="width:3.5%"/>
+                                <Column header="건강문제"     style="width:4.5%"/>
                                 <Column header="평균/등급"    style="width:5.5%"/>
                                 <Column header="이탈행동"     style="width:4.5%"/>
                                 <Column header="안전소양/등급" style="width:6%"/>
@@ -72,14 +74,14 @@
                         </ColumnGroup> 
                         <!-- 리스트 -->
                         <Column v-for="col of colModels" :key="col.field" :field="col.field"  :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
-                        <Column field="result">
+                        <Column field="result" style="width:4%;">
                             <template #body="{data}">
                                 <a v-if="data.cplYn=='Y'" class="report_view" v-on:click="openAnal(data)" >보기</a>
                                 <span v-else class="report_view_disabled">보기</span>
                             </template>
                         </Column>
                         <template #empty>
-                        {{paging.noData}}
+                            <div class="nodata_alret">{{paging.noData}}</div>
                         </template>
                     </DataTable>
                 </div>  
@@ -223,24 +225,24 @@ export default {
             let $this = this;
             $this.colModels  = 
             ([
-                {field: "blngOrgNm1"         , header: "최상위"         , hidden : false ,  sortable: true , bodyStyle: {'width':'8.3%'}                          },
-                {field: "blngOrgNm2"         , header: "상위"           , hidden : false ,  sortable: true , bodyStyle: {'width':'8.3%'}                          },
-                {field: "blngOrgNm3"         , header: "소속"           , hidden : false ,  sortable: true , bodyStyle: {'width':'8.3%'}                          },
-                {field: "empNm"              , header: "이름"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'5.5%'}   },
-                {field: "titleNm"            , header: "직급"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'4.6%'}   },
-                {field: "srvyRd"             , header: "설문 회차"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'4%'  }   },
-                {field: "obsrVal"            , header: "준수"	        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'3.5%'}   },
-                {field: "habiVal"            , header: "습관"	        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'3.5%'}   },
-                {field: "attnVal"            , header: "주의력"         , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'3.5%'}   },
-                {field: "safeKnowVal"        , header: "안전 지식"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'4.5%'}   },
+                {field: "blngOrgNm1"         , header: "최상위"         , hidden : false ,  sortable: true , bodyStyle: {'width':'8%'}                          },
+                {field: "blngOrgNm2"         , header: "상위"           , hidden : false ,  sortable: true , bodyStyle: {'width':'10%'}                          },
+                {field: "blngOrgNm3"         , header: "소속"           , hidden : false ,  sortable: true , bodyStyle: {'width':'9%'}                          },
+                {field: "empNm"              , header: "이름"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'4%'}   },
+                {field: "titleNm"            , header: "직급"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'4.05%'}   },
+                {field: "srvyRd"             , header: "설문 회차"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'3.96%'  }   },
+                {field: "obsrVal"            , header: "준수"	        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'3.54%'}   },
+                {field: "habiVal"            , header: "습관"	        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'3.47%'}   },
+                {field: "attnVal"            , header: "주의력"         , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'3.54%'}   },
+                {field: "safeKnowVal"        , header: "안전 지식"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'4.48%'}   },
                 {field: "safeBhvrAvgValGrad" , header: "평균/등급"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'5.5%'}   },
-                {field: "mstkVal"            , header: "실수"	        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'3.5%'}   },
+                {field: "mstkVal"            , header: "실수"	        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'3.49%'}   },
                 {field: "ofnsVal"            , header: "위반"	        , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'3.5%'}   },
                 {field: "mtalConfVal"        , header: "심적 갈등"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'3.5%'}   },
                 {field: "hlthPrblVal"        , header: "건강 문제"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'4.5%'}   },
                 {field: "iscrBhvrAvgValGrad" , header: "평균/등급"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'5.5%'}   },
                 {field: "brkBhvrVal"         , header: "이탈 행동"	    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'4.5%'}   },
-                {field: "safeKnlgValGrad"    , header: "안전 소양/등급" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'6%'  }   },
+                {field: "safeKnlgValGrad"    , header: "안전 소양/등급" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'6%' }   },
                 {field: "acdtExprDgrVal"     , header: "사고 경험 정도" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'5.5%'}   },
                 {field: "srvyNo"             , header: "설문 번호"      , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}                  },
                 {field: "trgtUserId"         , header: "대상 자 ID"     , hidden : true  ,  sortable: true , bodyStyle: {'text-align': 'center'}                  },
