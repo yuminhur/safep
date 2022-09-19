@@ -177,6 +177,7 @@ export default {
             }
 
             $this.orgList = orgList;
+            $this.loading = false;
         },
         onNodeSelect: function(node) {
             this.$emit('onNodeSelect', node);
@@ -276,7 +277,7 @@ export default {
 
         setTimeout(() => {
             this.nodes = this.initateNodes();
-            this.loading = false;
+            //this.loading = false;
         }, 500);
     }   
 }
