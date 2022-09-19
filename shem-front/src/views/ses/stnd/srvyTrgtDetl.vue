@@ -13,11 +13,11 @@
                     </li>-->
                     <li>
                         <span class="dot_text">설문 구분</span><br>
-                        <Dropdown v-model="srvyInfo.srvyDivCd" :options="codes.srvyDivCdList" optionLabel="cdNm" optionValue="cdVal" placeholder="설문구분" @change="selectSrvyDivCd"/>
+                        <Dropdown v-model="srvyInfo.srvyDivCd" :options="codes.srvyDivCdList" optionLabel="cdNm" optionValue="cdVal" placeholder="설문구분" v-on:change="selectSrvyDivCd"/>
                     </li>
                     <li>
                         <span class="dot_text">설문 명</span><br>
-                        <Dropdown v-model="srvyInfo.srvyNo" :options="codes.srvyNmList" optionLabel="srvyNm"  optionValue="srvyNo" placeholder="설문명" v-on:change="searchSrvyTrgt(true)"/>
+                        <Dropdown v-model="srvyInfo.srvyNo" :options="codes.srvyNmList" optionLabel="srvyNm"  optionValue="srvyNo" placeholder="설문명" v-on:change="changeSrvyNm"/>
                     </li>
                     <li>
                     </li>
@@ -235,11 +235,11 @@ export default {
         {
             let $this = this;
             //설문_구분_역선택
-            let _srvyDivCd = $this.codes.srvyNmList.filter(item=> item.srvyNo == $this.params.srvyNo);
-            $this.params.srvyDivCd = (_srvyDivCd[0].srvyDivCd);
+            let _srvyDivCd = $this.codes.srvyNmList.filter(item=> item.srvyNo == $this.srvyInfo.srvyNo);
+            $this.srvyInfo.srvyDivCd = (_srvyDivCd[0].srvyDivCd);
 
-            console.log(_srvyDivCd);
-            //$this.searchWorkCharRprtList(true);
+            $this.$refs.orgTree.initData();
+            $this.searchSrvyTrgt(true);
         },
         //설문대상 그리드 init
         initGridSrvyTrgt: function()
@@ -270,7 +270,7 @@ export default {
                 $this.srvyTrgtInfo.first        = 0;
             }
             let params = {
-                'paging'            : $this.srvyTrgtInfo.paging       
+                'paging'            : $this.paging.paging       
               , 'rowCount'          : $this.paging.rowCount     
               , 'currentIndex'      : $this.srvyTrgtInfo.currentIndex 
               , 'totalCount'        : $this.srvyTrgtInfo.totalCount   
@@ -309,6 +309,8 @@ export default {
         saveSrvyTrgt: function()
         {
             let $this  = this;
+            
+            $this.srvyTrgtInfo.insertList = [];
             const extractKeys = $this.$refs.orgTree.extractKeys();
             if($this.valid()===false)
             {
@@ -334,14 +336,11 @@ export default {
                 'insertList' : $this.srvyTrgtInfo.insertList
               , 'srvyNo'     : $this.srvyInfo.srvyNo  
             }
-            $this.params.saveYn = 'Y'
-
             $this.doPost("/ses/stnd/srvyTrgtMng/saveSrvyTrgtData.ss", params).then(function(response){
                 if(response.data.rtnCd == '00')
                 {
                     $this.params.saveYn = 'Y'
                     $this.alert('저장 완료되었습니다');
-                    $this.srvyTrgtInfo.insertList = [];
                     $this.$refs.orgTree.initData();
                     $this.searchSrvyTrgt(true);
                 }else

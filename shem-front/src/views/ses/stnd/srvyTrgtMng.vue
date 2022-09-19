@@ -97,6 +97,7 @@ export default {
     data() {
         return {            
             showYn : false
+          , valStat   : 'Y'
             //설문 대상 기본 
           , params : {
                 paging            : 'Y'
@@ -147,14 +148,14 @@ export default {
             $this.searchSrvyNm();
         },
         //설문_명 조회
-        async searchSrvyNm()
+        searchSrvyNm()
         {
             let $this  = this;
             const params = _.cloneDeep($this.params);
 
             $this.codes.srvyNmList = [];
 
-            await $this.doPost("/ses/stnd/rsltSrchAuthMng/searchSrvyNm.ss", params).then(function(response)
+            $this.doPost("/ses/stnd/rsltSrchAuthMng/searchSrvyNm.ss", params).then(function(response)
             {
                 if ( response.data.rtnCd === '00' )
                 {
@@ -166,9 +167,7 @@ export default {
                     $this.params.totalCount = 0;
                     //$this.alert(response.data.rtnMsg);    
                 }
-            });
-            $this.maxSrvyNo();
-            
+            });            
         },
         //시행_연도-선택_제거
         // selectSrvyEnfcYy()
@@ -180,7 +179,7 @@ export default {
         changeSrvyDivCd()
         {
             let $this = this;
-            $this.srvyInfo.srvyNo = '' ;
+            $this.params.srvyNo = '' ;
             $this.searchSrvyNm(); //설문_명 조회
         },
         //설문_명 선택
@@ -259,6 +258,10 @@ export default {
         {
             let $this = this;
             $this.showYn = true;
+            if(WebUtil.isNull($this.params.srvyNo)){
+                $this.maxSrvyNo();
+                $this.valStat = 'N'
+            }
         },
         //설문대상 팝업 
         srvyTrgtDetlPopup()
@@ -274,9 +277,11 @@ export default {
             if(saveYn == 'Y'){
                 $this.params.srvyNo    = srvyNo    ;
                 $this.params.srvyDivCd = srvyDivCd ;
+                $this.searchSrvycodes(true);
+            }else if($this.valStat =='N'){
+                $this.params.srvyNo    = '' ;
+                $this.params.srvyDivCd = '' ;
             }
-            await $this.srvyTrgtDetlPopup();
-            $this.searchSrvycodes(true);
         }
     },
     updated () {
