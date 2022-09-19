@@ -241,21 +241,26 @@ export default
 
             if(div=='one'){
                 $this.srch.selectData = [];
-                $this.srch.selectData.push(data);
+                $this.srch.selectData.push(_.cloneDeep(data));
                 $this.srch.selectData[0].checkYn = 'N'
             }else{
-                $this.srch.selectData =  [...new Set([...$this.insrt.rsltList, ...$this.srch.rsltList.filter(item => item.checkYn == 'Y')])];
+                let selectData        = [...new Set([...$this.insrt.rsltList, ...$this.srch.rsltList.filter(item => item.checkYn == 'Y')])];
+                $this.srch.selectData =  _.cloneDeep(selectData);
                 $this.srch.selectData.forEach(item => item.checkYn = 'N');
             }
 
             $this.srch.selectData.forEach(function(item){
                 
-                console.log(_.findIndex($this.insrt.rsltList, item));
+                if(_.findIndex($this.insrt.rsltList, item) == -1){
+                    $this.insrt.rsltList.push(item);
+                }
                 // const fidx = $this.insrt.rsltList.findIndex(item);
                 // if(fidx == -1){
                 //     $this.insrt.rsltList.push(item)
                 // }
             });
+            console.log('$this.insrt.rsltList얌');
+            console.log($this.insrt.rsltList);
       } 
         //insrt.rsltList 추가
       , rsltListAdd(){

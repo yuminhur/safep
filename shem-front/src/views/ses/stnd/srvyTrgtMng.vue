@@ -260,7 +260,7 @@ export default {
         scrollAble (){
             $('html, body').removeClass('hidden');
         },
-        openPopup()
+        async openPopup()
         {
             let $this = this;
             $this.showYn = true;
