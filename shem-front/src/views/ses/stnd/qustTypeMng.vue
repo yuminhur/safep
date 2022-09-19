@@ -247,7 +247,8 @@
                         <Column field="qustTypeCd">
                             <template #body="row">
                                 <!-- <InputText :disabled="true" class="p-inputtext-sm" type="text" v-model="row.data.qustTypeCd" /> -->
-                                {{row.data.qustTypeCd}}
+                                <div v-if="row.data.qustTypeCd == seltRow.qustTypeCd" style="background-color:#a6d5fa;">{{row.data.qustTypeCd}}</div>
+                                <div v-else>{{row.data.qustTypeCd}}</div>
                             </template>
                         </Column>
                         <Column field="qustTypeNm">
@@ -404,7 +405,11 @@ export default {
             $this.seltSrvyDivCd     = '';
             $this.chkAllBase        = 'N';
             $this.chkAllDetl        = 'N';
-            $this.seltRow           = {};
+            $this.seltRow           = {
+                levelCd:        null,
+                qustTypeCd:     '',
+                qustTypeNm:     ''
+            };
         },
         searchSrvyDivCdList: function() {
             let $this = this;
@@ -541,6 +546,8 @@ export default {
             let $this = this;
 
             $this.seltRow = row.data;
+
+            console.log('jcw :: ', $this.seltRow);
         },
         createQustTypeCd: function(levelCd, qustTypeCd) {
             let $this = this;
