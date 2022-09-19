@@ -172,7 +172,7 @@
                         </Column>
                         <Column field="srvyDivCd">
                             <template #body="row">
-                                <Dropdown :disabled="row.data.delAbleYn=='N'" v-model="row.data.srvyDivCd" :options="srvyDivCdList" optionValue="key" optionLabel="val" placeholder="설문구분 선택" />
+                                <Dropdown :disabled="row.data.delAbleYn=='N' || row.data.disable=='Y'" v-model="row.data.srvyDivCd" :options="srvyDivCdList" optionValue="key" optionLabel="val" placeholder="설문구분 선택" />
                             </template>
                         </Column>
                         <Column field="qustTypeGrpNm">
@@ -240,12 +240,14 @@
                         </Column>
                         <Column field="upprTypeCd">
                             <template #body="row">
-                                <InputText :disabled="true" class="p-inputtext-sm" type="text" v-model="row.data.upprTypeCd" />
+                                <!-- <InputText :disabled="true" class="p-inputtext-sm" type="text" v-model="row.data.upprTypeCd" /> -->
+                                {{row.data.upprTypeCd}}
                             </template>
                         </Column>
                         <Column field="qustTypeCd">
                             <template #body="row">
-                                <InputText :disabled="true" class="p-inputtext-sm" type="text" v-model="row.data.qustTypeCd" />
+                                <!-- <InputText :disabled="true" class="p-inputtext-sm" type="text" v-model="row.data.qustTypeCd" /> -->
+                                {{row.data.qustTypeCd}}
                             </template>
                         </Column>
                         <Column field="qustTypeNm">
@@ -354,6 +356,7 @@ export default {
             reqDataDetl:        [],
             seltQustTypeGrpNm:  '',
             seltQustTypeGrpNo:  null,
+            seltSrvyDivCd:      '',
             chkAllBase:         'N',
             chkAllDetl:         'N',
             srvyDivCdList:      [],
@@ -398,6 +401,7 @@ export default {
             $this.reqDataDetl       = [];
             $this.seltQustTypeGrpNm = '';
             $this.seltQustTypeGrpNo = null;
+            $this.seltSrvyDivCd     = '';
             $this.chkAllBase        = 'N';
             $this.chkAllDetl        = 'N';
             $this.seltRow           = {};
@@ -501,6 +505,7 @@ export default {
                 crud:           'I',
                 chkYn:          'N',
                 delAbleYn:      'Y',
+                disable:        'N',
                 seq:            $this.gridBase.length,
                 qustTypeGrpNo:  null,
                 qustTypeGrpNm:  '',
@@ -520,6 +525,7 @@ export default {
                         crud :          'D',
                         chkYn:          '',
                         delAbleYn:      '',
+                        disable:        '',
                         seq:            '',
                         qustTypeGrpNo:  item.qustTypeGrpNo,
                         qustTypeGrpNm:  item.qustTypeGrpNm,
@@ -548,7 +554,7 @@ export default {
             if(levelCd == 3) {
                 let nSeq = ++$this.maxSmlSeq;
                 return qustTypeCd.substr(0,2) + 'A' + String(nSeq).padStart(2,'0');
-            }            
+            }
             
             return false;
         },
@@ -563,42 +569,78 @@ export default {
                 return false;
             } 
             // jcw :: 임시 주석 (다시 풀어야 함.)
-            // else if($this.chkAddAble() == 'N') {
-            //     this.alert("이미 설문에 사용된 질문이므로 행추가 할 수 없습니다.");
-            //     return false;
-            // }
+            else if($this.chkAddAble() == 'N') {
+                this.alert("이미 설문에 사용된 질문이므로 행추가 할 수 없습니다.");
+                return false;
+            }
             
             let seltRowObj = $this.seltRow;
 
-            if(WebUtil.isNotNull(seltRowObj.qustTypeCd) && seltRowObj.levelCd != 3) {
+            console.log("jcw seltRowObj :: ", seltRowObj);
 
-                let level = Number(seltRowObj.levelCd) + 1
-                let qustType = $this.createQustTypeCd(level, seltRowObj.qustTypeCd);
+            if($this.seltSrvyDivCd == 'WORK_CHAR') {
+                if(WebUtil.isNotNull(seltRowObj.qustTypeCd) && seltRowObj.levelCd != 3) {
+                    let level = Number(seltRowObj.levelCd) + 1
+                    let qustType = $this.createQustTypeCd(level, seltRowObj.qustTypeCd);
 
-                if(!qustType) {
-                    alert("코드 자동 생성 중 오류가 발생하였습니다.");
-                    return false;
+                    if(!qustType) {
+                        alert("코드 자동 생성 중 오류가 발생하였습니다.");
+                        return false;
+                    }
+                    
+                    $this.gridDetl.push({
+                        crud:           'I',
+                        chkYn:          'N',
+                        delAbleYn:      'Y', 
+                        seq:            $this.gridDetl.length,
+                        levelCd:        level,
+                        levelDivNm:     $this.levelDivNm(level),
+                        qustTypeGrpNo:  $this.seltQustTypeGrpNo,
+                        qustTypeCd:     qustType,
+                        qustTypeNm:     '',
+                        upprTypeCd:     seltRowObj.qustTypeCd,
+                        pstgOrdr:       null,
+                        delYn:          'N'
+                    });
+                } else if(seltRowObj.levelCd == 3) {
+                    alert("선택된 행은 소분류에 해당하므로 하위 코드를 생성할 수 없습니다.");
+                } else {
+                    alert("상위 분류에 해당하는 행을 먼저 선택해 주세요.");
                 }
-                
-                $this.gridDetl.push({
-                    crud:           'I',
-                    chkYn:          'N',
-                    delAbleYn:      'Y', 
-                    seq:            $this.gridDetl.length,
-                    levelCd:        level,
-                    levelDivNm:     $this.levelDivNm(level),
-                    qustTypeGrpNo:  $this.seltQustTypeGrpNo,
-                    qustTypeCd:     qustType,
-                    qustTypeNm:     '',
-                    upprTypeCd:     seltRowObj.qustTypeCd, // jcw 구현 필요.
-                    pstgOrdr:       null,
-                    delYn:          'N'
-                });
-            } else if(seltRowObj.levelCd == 3) {
-                alert("선택된 행은 소분류에 해당하므로 하위 코드를 생성할 수 없습니다.");
-            } else {
-                alert("상위 분류에 해당하는 행을 먼저 선택해 주세요.");
             }
+            else if($this.seltSrvyDivCd == 'JOB_STRS') {
+                if(WebUtil.isNotNull(seltRowObj.qustTypeCd) && seltRowObj.levelCd == 2) {
+                    let level = Number(seltRowObj.levelCd) + 1
+                    let qustType = $this.createQustTypeCd(level, seltRowObj.qustTypeCd);
+
+                    if(!qustType) {
+                        alert("코드 자동 생성 중 오류가 발생하였습니다.");
+                        return false;
+                    }
+                    
+                    $this.gridDetl.push({
+                        crud:           'I',
+                        chkYn:          'N',
+                        delAbleYn:      'Y', 
+                        seq:            $this.gridDetl.length,
+                        levelCd:        level,
+                        levelDivNm:     $this.levelDivNm(level),
+                        qustTypeGrpNo:  $this.seltQustTypeGrpNo,
+                        qustTypeCd:     qustType,
+                        qustTypeNm:     '',
+                        upprTypeCd:     seltRowObj.qustTypeCd,
+                        pstgOrdr:       null,
+                        delYn:          'N'
+                    });
+                } else if(seltRowObj.levelCd == 1) {
+                    alert("선택된 행은 대분류에 해당하므로 직무스트레스평가에선 하위 코드를 생성할 수 없습니다.\n중분류를 선택해 주세요.");
+                } else if(seltRowObj.levelCd == 3) {
+                    alert("선택된 행은 소분류에 해당하므로 하위 코드를 생성할 수 없습니다.\n중분류를 선택해 주세요.");
+                } else {
+                    alert("중분류 행을 먼저 선택해 주세요.");
+                }
+            }
+            
             console.log("jcw 행추가 후 gridDetl :: ", $this.gridDetl);
         },
         delRowDetl: function() {
@@ -654,6 +696,7 @@ export default {
                                     crud:           'U',
                                     chkYn:          'N',
                                     delAbleYn:      item.delAbleYn,
+                                    disable:        'Y',
                                     seq:            index,
                                     qustTypeGrpNo:  item.qustTypeGrpNo,
                                     qustTypeGrpNm:  item.qustTypeGrpNm,
@@ -697,9 +740,11 @@ export default {
             // $this.seltQustTypeGrpNo     = null;            
             // $this.params.qustTypeGrpNo  = null;
             
+            console.log("jcw row !!!! :: ", row);
             if(!!row) {
                 $this.seltQustTypeGrpNm     = row.data.qustTypeGrpNm;
                 $this.seltQustTypeGrpNo     = row.data.qustTypeGrpNo;
+                $this.seltSrvyDivCd         = row.data.srvyDivCd;
                 $this.params.qustTypeGrpNo  = row.data.qustTypeGrpNo;
             }
 

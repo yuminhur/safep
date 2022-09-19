@@ -83,7 +83,7 @@
 
                         <Column>
                             <template #body="row">
-                                <Checkbox :binary="true" trueValue="Y" falseValue="N" v-model="row.data.chkYn" />
+                                <Checkbox :disabled="row.data.delAbleYn=='N'" :binary="true" trueValue="Y" falseValue="N" v-model="row.data.chkYn" />
                             </template>
                         </Column>
                         <!-- <Column field="examNo">
@@ -241,7 +241,9 @@ export default {
 
             if(chkAllDetl == 'Y') {
                 $.each($this.gridDetl, function(index, item) {
-                    item.chkYn = 'Y';
+                    if(item.delAbleYn == 'Y') {
+                        item.chkYn = 'Y';
+                    }
                 });
             } else if(chkAllDetl == 'N') {
                 $.each($this.gridDetl, function(index, item) {
@@ -441,7 +443,7 @@ export default {
             if(!$this.params.examTypeNo) {
                 return false;
             }
-            
+
             $this.doPost('/ses/stnd/examTypeMng/searchExamDetlList.ss', $this.params).then(
                 function(response) {
                     if(response.data['rtnCd'] == '00') {
