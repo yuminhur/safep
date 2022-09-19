@@ -36,7 +36,7 @@
             <template #header>
                 <span class="authority_list_tit">조회목록</span>
                 <div style="text-align:right">
-                    <Button icon="pi pi-plus" class="table_icons_s" v-on:click="plusSelect"></Button>
+                    <Button icon="pi pi-plus" class="table_icons_s" v-on:click="plusSelect(params.trgtType)"></Button>
                 </div>
             </template>
             <ColumnGroup type="header">
@@ -153,6 +153,7 @@ export default
               , unitFullName : '' //소속
               , displayName  : '' //성명
               , socialPerId  : '' //ID
+              , trgtType     : ''
             }
           , codes : {
            }  
@@ -239,20 +240,32 @@ export default
             console.log( $this.insrt.rsltList);
         }
         //더하기_선택데이터
-      , plusSelect(){
+      , plusSelect(div){
             let $this = this;
             
-            $this.insrt.rsltList = [...new Set([...$this.insrt.rsltList, ...$this.srch.rsltList.filter(item => item.checkYn == 'Y')])];
-            $this.srch.checkAll = 'N'
-            $this.insrt.checkAll = 'N'
+            // $this.insrt.rsltList = [...new Set([...$this.insrt.rsltList, ...$this.srch.rsltList.filter(item => item.checkYn == 'Y')])];
+            console.log(div);
+            return false;
+
+            $this[div].rsltList
+
+            $this.insrt.rsltList = _.cloneDeep($this.insrt.rsltList.concat($this.srch.rsltList.filter(item => item.checkYn == 'Y')));
+            console.log($this.insrt.rsltList);
+
+            $this.srch.checkAll  = 'N' ;
+            $this.insrt.checkAll = 'N' ;
             $this.srch.rsltList.forEach(item => item.checkYn = 'N');
             $this.insrt.rsltList.forEach(item => item.checkYn = 'N');
       } 
         //더하기_개별
       , plusOne(data){
             let $this = this;
-            $this.srch.selectData = $this.srch.selectData.concat(data);
-            $this.insrt.rsltList = [...new Set([...$this.insrt.rsltList, ...$this.srch.selectData])];
+            if(data.checkYn == 'Y'){
+                data.checkYn = 'N'
+            }
+            $this.insrt.rsltList.push(_.cloneDeep(data));
+            console.log($this.insrt.rsltList );
+
         }
       , onPage(event) 
         {
@@ -262,6 +275,7 @@ export default
     }
   , mounted(){
         let $this = this;
+        $this.params.trgtType = this.trgtType;
         $this.init();
   } 
 }

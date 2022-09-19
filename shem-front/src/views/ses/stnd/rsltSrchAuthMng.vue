@@ -389,6 +389,12 @@ export default {
             $this.authDetlPopup();
 
         },
+        scrollDisable (){
+            $('html, body').addClass('hidden');
+        },
+        scrollAble (){
+            $('html, body').removeClass('hidden');
+        },
         openPopup()
         {
             let $this = this;
@@ -397,6 +403,7 @@ export default {
                 $this.valStat = 'N'
                 $this.maxSrvyNo();
             }
+            $this.scrollDisable();
         },
         authDetlPopup(){
             let $this = this
@@ -425,6 +432,7 @@ export default {
                 $this.searchRsltSrchAuthBaseList(true);
                 
                 SessionUtil.removeStorageData('rsltSrchAuthSrvyinfo');
+                $this.scrollAble();
             }
             //팝업창 미저장 시
             if(saveYn =='N' && $this.valStat =='N'){

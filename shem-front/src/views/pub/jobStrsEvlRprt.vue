@@ -5,7 +5,8 @@
                 <div class="group_tree">
                     <OrgPersonTree
                         selection-mode="single"
-                        @onNodeSelect="onNodeSelect">
+                        @onNodeSelect="onNodeSelect"
+                        >
                     </OrgPersonTree>
                 </div>
             </div>
@@ -21,9 +22,9 @@
                         responsiveLayout="scroll"
                         v-model:first="params.first"
             
-                        :value="rprtData.rprtList"
                         :scrollable="true"
                         scrollHeight="flex"
+                        :value="rprtData.rprtList"
                         :lazy="true" 
                         :totalRecords="params.totalCount"
                         :loading="params.loading"

@@ -254,6 +254,12 @@ export default {
             $this.srvyTrgtDetlPopup();
 
         },
+        scrollDisable (){
+            $('html, body').addClass('hidden');
+        },
+        scrollAble (){
+            $('html, body').removeClass('hidden');
+        },
         openPopup()
         {
             let $this = this;
@@ -262,6 +268,7 @@ export default {
                 $this.maxSrvyNo();
                 $this.valStat = 'N'
             }
+            $this.scrollDisable();
         },
         //설문대상 팝업 
         srvyTrgtDetlPopup()
@@ -282,6 +289,7 @@ export default {
                 $this.params.srvyNo    = '' ;
                 $this.params.srvyDivCd = '' ;
             }
+            $this.scrollAble();
         }
     },
     updated () {
