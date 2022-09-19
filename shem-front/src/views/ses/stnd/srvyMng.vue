@@ -100,8 +100,7 @@
                         <template v-if="rslt.data.qustCnt > 0">
                             <a class="report_view" v-on:click="qustReg(rslt.data)" >{{rslt.data.qustCnt}}</a>                            
                         </template>
-                        <template v-else>                    
-                            <!-- <Button type="button" label="등록" class="p-button-primary" @click="qustReg()"></Button> -->
+                        <template v-else>
                             <!-- <Button type="button" label="등록" class="p-button-primary" @click="qustReg(rslt.data)"></Button> -->
                             <a class="report_view" v-on:click="qustReg(rslt.data)" >등록하기</a>
                         </template>
