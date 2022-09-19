@@ -134,6 +134,7 @@ export default {
     data() {
         return {   
             showYn: false
+          , valStat: 'Y' 
             //결과 조회 권한 기본 params
           , params : {
                 paging            : 'Y'
@@ -209,7 +210,7 @@ export default {
                 }
             });
             //WebUtil값 없으면 가장 큰(최신?) 설문 번호 세팅
-            $this.maxSrvyNo();
+            //$this.maxSrvyNo();
         },
         //설문_구분_선택
         changeSrvyDivCd()
@@ -380,18 +381,6 @@ export default {
             });
                 //선택데이터 초기화
                 $this.codes.selectedData = [];
-        }, closePopup(saveYn)
-        {
-            let $this = this;
-            $this.showYn = false;
-            if(saveYn=='Y'){
-                let srvyInfo = SessionUtil.getStorageData('rsltSrchAuthSrvyinfo');
-                console.log(srvyInfo);
-                $this.params.srvyDivCd = srvyInfo.srvyDivCd;
-                $this.params.srvyNo    = srvyInfo.srvyNo;
-            }
-            SessionUtil.removeStorageData('rsltSrchAuthSrvyinfo');
-            //$this.searchRsltSrchAuthBaseList(true);
         },
         async regAuth()
         {
@@ -404,6 +393,15 @@ export default {
         {
             let $this = this;
             $this.showYn = true;
+            if(WebUtil.isNull($this.params.srvyNo)){
+                $this.valStat = 'N'
+                $this.maxSrvyNo();
+            }
+        },
+        authDetlPopup(){
+            let $this = this
+            $this.$refs.rsltSrchAuthDetl.openPopup($this.params.srvyNo, $this.params.srvyDivCd);
+            
         },
         maxSrvyNo()
         {
@@ -414,11 +412,27 @@ export default {
                     $this.params.srvyDivCd = item.srvyDivCd ;
                 }
             });
-        },
-        authDetlPopup(){
-            let $this = this
-            $this.$refs.rsltSrchAuthDetl.openPopup($this.params.srvyNo,  $this.params.srvyDivCd);
-            
+        }, closePopup(saveYn)
+        {
+            let $this = this;
+            $this.showYn = false;
+            //팝업창 저장 시 해당 설문 조회
+            if(saveYn=='Y'){
+                let srvyInfo = SessionUtil.getStorageData('rsltSrchAuthSrvyinfo');
+                
+                $this.params.srvyDivCd = srvyInfo.srvyDivCd;
+                $this.params.srvyNo    = srvyInfo.srvyNo;
+                $this.searchRsltSrchAuthBaseList(true);
+                
+                SessionUtil.removeStorageData('rsltSrchAuthSrvyinfo');
+            }
+            //팝업창 미저장 시
+            if(saveYn =='N' && $this.valStat =='N'){
+                $this.params.srvyNo    = '' ;
+                $this.params.srvyDivCd = '' ;
+                $this.valStat = 'Y';
+            }
+            //$this.searchRsltSrchAuthBaseList(true);
         }
         // {
         //     let $this = this;
