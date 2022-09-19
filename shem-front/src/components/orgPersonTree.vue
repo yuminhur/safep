@@ -63,7 +63,8 @@ export default {
         },
         initData: function() {
             let $this = this;
-            $this.isOpen      = true;
+            $this.isOpen  = true;
+            $this.loading = true;
 
             // console.log($this.selectionMode);
             // console.log($this.setInitData);
@@ -273,7 +274,6 @@ export default {
     mounted: function() {
         let $this = this;
         $this.init();
-        this.loading = true;
     }   
 }
 </script>
