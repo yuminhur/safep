@@ -98,32 +98,35 @@
                 <Column field="qustCnt">
                     <template #body="rslt">
                         <template v-if="rslt.data.qustCnt > 0">
-                            {{rslt.data.qustCnt}}
+                            <a class="report_view" v-on:click="qustReg(rslt.data)" >{{rslt.data.qustCnt}}</a>                            
                         </template>
                         <template v-else>                    
                             <!-- <Button type="button" label="등록" class="p-button-primary" @click="qustReg()"></Button> -->
-                            <Button type="button" label="등록" class="p-button-primary" @click="qustReg(rslt.data)"></Button>
+                            <!-- <Button type="button" label="등록" class="p-button-primary" @click="qustReg(rslt.data)"></Button> -->
+                            <a class="report_view" v-on:click="qustReg(rslt.data)" >등록하기</a>
                         </template>
                     </template>
                 </Column>
                 <Column field="trgtCnt">
                     <template #body="rslt">
                         <template v-if="rslt.data.trgtCnt > 0">
-                            {{rslt.data.trgtCnt}}
+                            <a class="report_view" v-on:click="trgtReg(rslt.data)" >{{rslt.data.trgtCnt}}</a>
                         </template>
                         <template v-else>                    
                             <!-- <Button type="button" label="등록" class="p-button-primary" @click="trgtReg()"></Button> -->
-                            <Button type="button" label="등록" class="p-button-primary" v-on:click="srvyTrgtDetlPopup(rslt.data)"></Button>
+                            <!-- <Button type="button" label="등록" class="p-button-primary" v-on:click="srvyTrgtDetlPopup(rslt.data)"></Button> -->
+                            <a class="report_view" v-on:click="srvyTrgtDetlPopup(rslt.data)" >등록하기</a>
                         </template>
                     </template>
                 </Column>
                 <Column field="srchCnt">
                     <template #body="rslt">
                         <template v-if="rslt.data.srchCnt > 0">
-                            {{rslt.data.srchCnt}}
+                            <a class="report_view" v-on:click="srchReg(rslt.data)" >{{rslt.data.srchCnt}}</a>
                         </template>
                         <template v-else>                    
-                            <Button type="button" label="등록" class="p-button-primary" @click="rsltSrchAuthDetlPopup(rslt.data)"></Button>  
+                            <!-- <Button type="button" label="등록" class="p-button-primary" @click="rsltSrchAuthDetlPopup(rslt.data)"></Button> -->
+                            <a class="report_view" v-on:click="rsltSrchAuthDetlPopup(rslt.data)" >등록하기</a>
                         </template>
                     </template>
                 </Column>
@@ -384,16 +387,22 @@ export default {
             });
             WebUtil.setStorageData('srvyMngQust', row);
         },
-        trgtReg() {
+        trgtReg(row) {
             router.push({
                 name: 'stnd/srvyTrgtMng'
             });
-
+            WebUtil.setStorageData('srvyMngTrgt', row);
         },
-        scrollDisable (){
+        srchReg(row) {
+            router.push({
+                name: 'stnd/rsltSrchAuthMng'
+            });
+            WebUtil.setStorageData('srvyMngSrchAuth', row);
+        },
+        scrollDisable() {
             $('html, body').addClass('hidden');
         },
-        scrollAble (){
+        scrollAble() {
             $('html, body').removeClass('hidden');
         },
         //설문대상 팝업 
@@ -430,8 +439,7 @@ export default {
             $this.$refs.rsltSrchAuthDetl.openPopup(row.srvyNo, row.srvyDivCd);
         },
         //팝업 닫기
-        async closePopup ()
-        {
+        async closePopup () {
             let $this = this;
             $this.trgtShowYn = false;
             $this.srchShowYn = false;
