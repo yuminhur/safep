@@ -384,7 +384,13 @@ export default {
                 
                 $this.moveSrvyPage('next');
             }
-        }
+        },
+        scrollDisable (){
+            $('html, body').addClass('hidden');
+        },
+        scrollAble (){
+            $('html, body').removeClass('hidden');
+        },
     },
     watch: {
         'pageNo': function(){
@@ -400,6 +406,14 @@ export default {
                 WebUtil.setStorageData('timeOutInfo',{'timeOutYn':'Y'});                
                 router.replace({name:'srvy/srvyGuide'});
 
+            }
+        },
+        'timerInfo.pausActive': function(newVal){
+            let $this = this;
+            if(newVal==true){
+                $this.scrollDisable();
+            }else{
+                $this.scrollAble();
             }
         }
     },  
@@ -430,7 +444,7 @@ export default {
             }
             sec = sec < 10 ? "0" + sec : sec;
             return sec;
-        }
+        },
     },
     mounted: function () 
     {
@@ -450,8 +464,10 @@ export default {
         }else{
             $this.btnText ='다음';
         }
+    
     }
-};
+}
+
 </script>
 <style scoped>
 /* .stop-scrolling {
