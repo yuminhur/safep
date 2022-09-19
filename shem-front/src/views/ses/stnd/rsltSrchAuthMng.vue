@@ -5,17 +5,18 @@
         <div class="search_list_wrap">
             <div class="border_box_n">
                 <ul class="search_list">
-                    <li>
+                    <!-- 시행 연도 제거
+                        <li>
                         <span class="dot_text">시행연도</span><br>
-                        <Dropdown v-model="authBaseParams.srvyEnfcYy" :options="authBaseList.srvyEnfcYyList" optionLabel="cdNm" optionValue="cdVal" placeholder="시행연도"/>
+                        <Dropdown v-model="params.srvyEnfcYy" :options="codes.srvyEnfcYyList" optionLabel="cdNm" optionValue="cdVal" placeholder="시행연도"/>
+                    </li> -->
+                    <li>
+                        <span class="dot_text">설문 구분</span><br>
+                        <Dropdown v-model="params.srvyDivCd" :options="codes.srvyDivCdList" optionLabel="cdNm" optionValue="cdVal" v-on:change="changeSrvyDivCd"/>
                     </li>
                     <li>
-                        <span class="dot_text">설문구분</span><br>
-                        <Dropdown v-model="authBaseParams.srvyDivCd" :options="authBaseList.srvyDivCdList" optionLabel="cdNm" optionValue="cdVal" placeholder="설문구분" />
-                    </li>
-                    <li>
-                        <span class="dot_text">설문명</span><br>
-                        <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="authBaseParams.srvyNm" placeholder="설문 명" v-on:keyup.enter="searchRsltSrchAuthBaseList(true)" />
+                        <span class="dot_text">설문 명</span><br>
+                        <Dropdown v-model="params.srvyNo" :options="codes.srvyNmList" optionLabel="srvyNm"  optionValue="srvyNo"  v-on:change="changeSrvyNm"/>
                     </li>
                 </ul>
             </div>
@@ -25,16 +26,16 @@
                     <ul class="search_list authority_list">
                         <li>
                             <span class="dot_text">소속</span><br>
-                            <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="authBaseParams.srchUserOrgFullNm" placeholder="소속" v-on:keyup.enter="searchRsltSrchAuthBaseList(true)"/>
+                            <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.srchUserOrgFullNm" placeholder="소속" v-on:keyup.enter="searchRsltSrchAuthBaseList(true)"/>
                             <!-- <a class="tree_btn" v-on:click="showYn= true">검색</a> -->
                         </li>
                         <li>
                             <span class="dot_text">성명</span><br>
-                            <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="authBaseParams.srchUserNm" placeholder="성명" v-on:keyup.enter="searchRsltSrchAuthBaseList(true)"/>
+                            <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.srchUserNm" placeholder="성명" v-on:keyup.enter="searchRsltSrchAuthBaseList(true)"/>
                         </li>
                         <li>
                             <span class="dot_text">ID</span><br>
-                            <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="authBaseParams.srchUserId" placeholder="ID" v-on:keyup.enter="searchRsltSrchAuthBaseList(true)"/>
+                            <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.srchUserId" placeholder="ID" v-on:keyup.enter="searchRsltSrchAuthBaseList(true)"/>
                         </li>
                     </ul>
                 </div>
@@ -43,16 +44,16 @@
                     <ul class="search_list authority_list">
                         <li>
                             <span class="dot_text">소속</span><br>
-                            <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="authBaseParams.trgtUserOrgFullNm" placeholder="소속" v-on:keyup.enter="searchRsltSrchAuthBaseList(true)"/>
+                            <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.trgtUserOrgFullNm" placeholder="소속" v-on:keyup.enter="searchRsltSrchAuthBaseList(true)"/>
                             <!-- <a class="tree_btn" v-on:click="showYn= true">검색</a> -->
                         </li>
                         <li>
                             <span class="dot_text">성명</span><br>
-                            <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="authBaseParams.trgtUserNm" placeholder="성명" v-on:keyup.enter="searchRsltSrchAuthBaseList(true)"/>
+                            <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.trgtUserNm" placeholder="성명" v-on:keyup.enter="searchRsltSrchAuthBaseList(true)"/>
                         </li>
                         <li>
                             <span class="dot_text">ID</span><br>
-                            <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="authBaseParams.trgtUserId" placeholder="ID" v-on:keyup.enter="searchRsltSrchAuthBaseList(true)"/>
+                            <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.trgtUserId" placeholder="ID" v-on:keyup.enter="searchRsltSrchAuthBaseList(true)"/>
                         </li>
                     </ul>
                 </div>
@@ -66,21 +67,21 @@
             ref="dt"
             dataKey="id"
             :paginator="true"
-            v-model:rows="authBaseParams.rowCount"
-            :rowsPerPageOptions="[5,10,15]" 
+            v-model:rows="paging.rowCount"
+            :rowsPerPageOptions="paging.rowsPerPageOptions" 
             responsiveLayout="scroll"
-            v-model:first="authBaseParams.first"
+            v-model:first="params.first"
 
-            :value="authBaseList.rsltSrchAuthList"
+            :value="codes.rsltSrchAuthList"
             :lazy="true" 
-            :totalRecords="authBaseParams.totalCount"
-            :loading="authBaseParams.loading"
+            :totalRecords="params.totalCount"
+            :loading="params.loading"
             @page="onPageAuthBase($event)"
             :rowHover="true" 
             :resizableColumns="true" 
             >   <template #header>
                     <div style="float:left;">
-                        <Button label="권한등록" class="registration_btn p-button-sm" v-on:click="authDetlPopup"></Button>
+                        <Button label="권한등록" class="registration_btn p-button-sm" v-on:click="regAuth"></Button>
                     </div>
                     <!-- 행삭제 -->
                     <div style="text-align:right;">
@@ -90,16 +91,19 @@
                 <!-- 리스트 -->
                 <Column field="result" header="선택">
                     <template #body="{data}">
-                        <Checkbox :name="data" :value="data"  v-model="authBaseList.selectedData"></Checkbox>
+                        <Checkbox :name="data" :value="data"  v-model="codes.selectedData"></Checkbox>
                     </template>
                 </Column>  
-                <Column v-for="col of authBaseList.colModelsSrchBase" :key="col.field" :field="col.field" :header="col.header" :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
+                <Column v-for="col of codes.colModelsSrchBase" :key="col.field" :field="col.field" :header="col.header" :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
+                <template #empty> 
+                    {{paging.noData}}
+                </template>
             </DataTable>
             <a class="btn_next_m" v-on:click="saveRsltSrchAuthData()">저장</a>
         </div>  
     </div>
     <div v-if="showYn">
-        <RsltSrchAuthDetl></RsltSrchAuthDetl>
+        <RsltSrchAuthDetl ref="rsltSrchAuthDetl"></RsltSrchAuthDetl>
     </div>
 </template>
 
@@ -114,6 +118,7 @@ import baseMixins    from '@/views/mixins/baseMixins.vue' ;
 import {SessionUtil} from '@/utils/sessionUtil.js'        ;
 
 import RsltSrchAuthDetl   from '@/views/ses/stnd/rsltSrchAuthDetl.vue'
+import { WebUtil } from '@/utils/webUtil';
 
 export default {
     mixins : [baseMixins],
@@ -126,13 +131,12 @@ export default {
       , Checkbox
       , RsltSrchAuthDetl
     },
-    data: function() {
+    data() {
         return {   
             showYn: false
             //결과 조회 권한 기본 params
-          , authBaseParams : {
+          , params : {
                 paging            : 'Y'
-              , rowCount          : 5
               , currentIndex      : 0
               , totalCount        : 0
               , changeCount       : 0
@@ -141,6 +145,7 @@ export default {
               , srvyEnfcYy        : '' //설문_시행_년
               , srvyDivCd         : '' //설문_구문_코드
               , srvyNm            : '' //설문_명
+              , srvyNo            : '' //설문_번호
               , srchUserOrgFullNm : '' //조회_자_부서_전체_명
               , srchUserNm        : '' //조회_자_명
               , srchUserId        : '' //조회_자_ID
@@ -148,44 +153,89 @@ export default {
               , trgtUserNm        : '' //대상_자_명
               , trgtUserId        : '' //대상_자_ID
             },
-            authBaseList: {
+            codes: {
                 srvyEnfcYyList    : [] //설문_시행_년_리스트
               , srvyDivCdList     : [] //설문_구분_코드_리스트
               , rsltSrchAuthList  : [] //결과_조회_권한_리스트
               , selectedData      : null //선택된 행
               , delList           : []   //삭제 리스트
               , colModelsSrchBase : ''
+              , srvyNmList        : [] //설문_명_리스트
             },
         }
     },
     methods: {
-        init: function() 
+        init() 
         {
             let $this = this;
             $this.initGridSrchBase();               //그리드 생성(상단)
+            $this.initCdList();
             $this.initData(); 
-            $this.searchRsltSrchAuthBaseList(true); //결과조회권한 기본 리스트 조회
         },
-        initData: function()
+        initData()
         {
             let $this = this;
-            $this.initCdList();
             
             //사용자 id
             let userInfo = SessionUtil.getUserInfo();
-            $this.authBaseParams.userId = userInfo.userId;
-        },
-        initCdList: function()
+            $this.params.userId = userInfo.userId;
+        },initCdList()
         {
             let $this = this;
-            $this.getCurYrList(5,$this.authBaseList.srvyEnfcYyList);            //설문_시행_년_목록
-            $this.getCmonCdList("SRVY_DIV_CD",$this.authBaseList.srvyDivCdList); //설문_구분_코드_리스트
+            //$this.getCurYrList(5,$this.codes.srvyEnfcYyList);             //설문_시행_년_목록
+            $this.getCmonCdList("SRVY_DIV_CD",$this.codes.srvyDivCdList, null, 'Y'); //설문_구분_코드_리스트
+            $this.searchSrvyNm();
+        },
+        //설문_명 조회
+        async searchSrvyNm()
+        {
+            let $this  = this;
+            const params =  _.extend({}, $this.params);
+
+            $this.codes.srvyNmList = [];
+
+            await  $this.doPost("/ses/stnd/rsltSrchAuthMng/searchSrvyNm.ss", params).then(function(response)
+            {   
+                if ( response.data.rtnCd === '00' )
+                {
+                    $this.codes.srvyNmList.push({srvyNm: '전체', srvyNo: '', srvyDivCd: ''});
+                    response.data.rtnData.srvyNmList.forEach(item => $this.codes.srvyNmList.push({srvyNm:item.srvyNm, srvyNo:item.srvyNo, srvyDivCd:item.srvyDivCd}))
+                    
+                     
+                }
+                else
+                {
+                    //$this.alert(response.data.rtnMsg);    
+                }
+            });
+            //WebUtil값 없으면 가장 큰(최신?) 설문 번호 세팅
+            $this.maxSrvyNo();
+        },
+        //설문_구분_선택
+        changeSrvyDivCd()
+        {
+            let $this = this;
+            $this.params.srvyNo = '' ;
+            $this.searchSrvyNm();
+        },
+        //설문_명 선택
+        changeSrvyNm()
+        {
+            let $this = this;
+            //설문_구분_역선택
+            let _srvyDivCd = $this.codes.srvyNmList.filter(item=> item.srvyNo == $this.params.srvyNo);
+            $this.params.srvyDivCd = (_srvyDivCd[0].srvyDivCd);
+            
+            SessionUtil.setStorageData('rsltSrchAuthSrvyinfo'
+                ,{  srvyInfo  : $this.params.srvyNo
+                  , srvyDivCd : $this.params.srvyDivCd
+                });
         },
         //결과 조회 권한 기본 그리드 init
-        initGridSrchBase: function()
+        initGridSrchBase()
         {
             let $this = this;
-            $this.authBaseList.colModelsSrchBase  = 
+            $this.codes.colModelsSrchBase  = 
             ([          
                 {field: "srvyEnfcYy"         , header: "시행 연도"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "srvyDivCdNm"        , header: "설문 구분"      , hidden : false ,  sortable: true , bodyStyle: {}                           },
@@ -199,57 +249,45 @@ export default {
             ])
         },
         //결과 조회 권한 기본 리스트 조회
-        searchRsltSrchAuthBaseList: function(isSearch)
+        searchRsltSrchAuthBaseList(isSearch)
         {
             let $this = this;
             
-            $this.authBaseList.rsltSrchAuthList = [];
+            if($this.valid() == false)
+            {
+                return false;
+            }
+            $this.codes.rsltSrchAuthList = [];
 
             if ( isSearch ) 
             {
-                $this.authBaseParams.currentIndex = 0;
-                $this.authBaseParams.first        = 0;
+                $this.params.currentIndex = 0;
+                $this.params.first        = 0;
             }
-            let params = _.extend({}, $this.authBaseParams);
+            let params = _.extend({}, $this.params, $this.paging);
             $this.doPost("/ses/stnd/rsltSrchAuthMng/searchRsltSrchAuthBaseList.ss", params).then(function(response)
             {
                 if ( response.data.rtnCd === '00' )
                 {
-                    $this.authBaseList.rsltSrchAuthList = response.data.rtnData.rsltSrchAuthList;
-                    $this.authBaseParams.totalCount     = response.data.totalCount;
+                    $this.codes.rsltSrchAuthList = response.data.rtnData.rsltSrchAuthList;
+                    $this.params.totalCount     = response.data.totalCount;
                 }
                 else
                 {
-                    $this.authBaseParams.totalCount = 0;
-                    $this.alert(response.data.rtnMsg);    
+                    $this.params.totalCount = 0;
+                    //$this.alert(response.data.rtnMsg);    
                 }
             });
         },
         onPageAuthBase(event) {
-            this.authBaseParams.currentIndex = event.page;
+            this.params.currentIndex = event.page;
             this.searchRsltSrchAuthBaseList(false);
         },
-        valid: function()
-        {
-            let $this = this;
-            
-            if($this.authBaseList.selectedData == null)
-            {
-                alert("선택 된  데이터가 없습니다.");
-                return false;
-            }
-            if($this.authBaseList.selectedData.length == 0 )
-            {
-                alert("선택 된  데이터가 없습니다.");
-                return false;
-            }
-            return true;
-        },
         //결과조회권한 저장
-        saveRsltSrchAuthData: function()
+        saveRsltSrchAuthData()
         {
             let $this = this;
-            if($this.authBaseParams.changeCount == 0 )
+            if($this.params.changeCount == 0 )
             {
                 alert("변경 데이터가 없습니다.");
                 return false;
@@ -257,23 +295,33 @@ export default {
             let params =  
             {
                 'crud'    : 'D'
-              , 'userId'  : $this.authBaseParams.userId 
-              , 'delList' : $this.authBaseList.delList
+              , 'userId'  : $this.params.userId 
+              , 'delList' : $this.codes.delList
             };
             $this.doPost("/ses/stnd/rsltSrchAuthMng/saveRsltSrchAuthData.ss", params).then(function(response)
             {
                 if ( response.data.rtnCd === '00' )
                 {
-                    $this.authBaseList.selectedData  = []; //선택 리스트 초기화
-                    $this.authBaseList.delList       = []; //삭제 리스트 초기화
-                    $this.authBaseParams.changeCount = []; //변경 리스트 초기화
+                    $this.codes.selectedData  = []; //선택 리스트 초기화
+                    $this.codes.delList       = []; //삭제 리스트 초기화
+                    $this.params.changeCount = []; //변경 리스트 초기화
                     $this.alert('저장 완료되었습니다');    
                 }
                 else
                 {
-                    $this.alert(response.data.rtnMsg);    
+                    //$this.alert(response.data.rtnMsg);    
                 }
             });
+        },
+        valid()
+        {
+            let $this = this;
+            if(WebUtil.isNull($this.params.srvyNo))
+            {
+                $this.alert('설문을 선택해주세요');
+                return false;
+            }
+            return true;
         },
         //    
         //    
@@ -316,54 +364,70 @@ export default {
         {
             let $this = this;
 
-            $this.valid();
-
-            $this.authBaseParams.changeCount = $this.authBaseList.selectedData.length;
+            $this.params.changeCount = $this.codes.selectedData.length;
             
-            _.forEach($this.authBaseList.selectedData, function(selectData)
+            _.forEach($this.codes.selectedData, function(selectData)
             {
                 //삭제 리스트에 없는 값이면 삭제 리스트에 추가
-                if(_.findIndex($this.authBaseList.delList, selectData) == -1)
+                if(_.findIndex($this.codes.delList, selectData) == -1)
                 {
-                    $this.authBaseList.delList.push(selectData);
+                    $this.codes.delList.push(selectData);
                 }
                 //화면에 보여지는 리스트에서 제거
-                let idx = _.findIndex($this.authBaseList.rsltSrchAuthList, selectData);
-                $this.authBaseList.rsltSrchAuthList.splice(idx, 1);
+                let idx = _.findIndex($this.codes.rsltSrchAuthList, selectData);
+                $this.codes.rsltSrchAuthList.splice(idx, 1);
 
             });
                 //선택데이터 초기화
-                $this.authBaseList.selectedData = [];
-        },
-        closePopup: function()
+                $this.codes.selectedData = [];
+        }, closePopup(saveYn)
         {
             let $this = this;
-            $this.authDetlPopup();
-            $this.searchRsltSrchAuthBaseList(true);
+            $this.showYn = false;
+            if(saveYn=='Y'){
+                let srvyInfo = SessionUtil.getStorageData('rsltSrchAuthSrvyinfo');
+                console.log(srvyInfo);
+                $this.params.srvyDivCd = srvyInfo.srvyDivCd;
+                $this.params.srvyNo    = srvyInfo.srvyNo;
+            }
+            SessionUtil.removeStorageData('rsltSrchAuthSrvyinfo');
+            //$this.searchRsltSrchAuthBaseList(true);
         },
-        //권한상세 팝업
-        authDetlPopup: function()
+        async regAuth()
         {
-            let $this = this;       
-            $this.showYn = !$this.showYn;
+            let $this = this;
+            await $this.openPopup();
+            $this.authDetlPopup();
+
         },
+        openPopup()
+        {
+            let $this = this;
+            $this.showYn = true;
+        },
+        maxSrvyNo()
+        {
+            let $this = this;   
+            $this.codes.srvyNmList.forEach(function(item){
+                if(item.srvyNo > $this.params.srvyNo){
+                    $this.params.srvyNo    = item.srvyNo    ;
+                    $this.params.srvyDivCd = item.srvyDivCd ;
+                }
+            });
+        },
+        authDetlPopup(){
+            let $this = this
+            $this.$refs.rsltSrchAuthDetl.openPopup($this.params.srvyNo,  $this.params.srvyDivCd);
+            
+        }
         // {
         //     let $this = this;
         //     //$this.authReg.modalShow = true;
         //     $this.$refs.orgSelectTree.openPopup();
         // },
-        // onNodeSelect: function(node) {
-        //     console.log('onNodeSelect');
-        //     console.log(node);
-        //     console.log(this.selectedKeys3);
-        // },
-        // onNodeUnselect: function(node) {
-        //     console.log('onNodeUnselect');
-        //     console.log(node);
-        //     console.log(this.selectedKeys3);
-        // }
+
     },
-    updated: function () {
+    updated () {
     
     },
     computed: {
@@ -372,7 +436,7 @@ export default {
     watch: {
     
     },
-    mounted: function() {
+    mounted() {
         let $this = this;
         $this.init();
     }   

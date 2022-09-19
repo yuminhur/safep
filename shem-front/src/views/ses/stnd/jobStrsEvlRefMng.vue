@@ -66,6 +66,9 @@
                              <Dropdown v-model="data.qustTypeGrpNo" :options="codes.qustTypeGrpList" optionLabel="qustTypeGrpNm" optionValue="qustTypeGrpNo" placeholder="질문유형그룹" :disabled='data.delYnDiv=="N" ? true : false '/>
                         </template>
                     </Column>
+                    <template #empty>
+                            {{paging.noData}}
+                    </template>
                 </DataTable>
                 <a class="btn_next_m" v-on:click="saveRefBase">저장</a>
             </div>
@@ -114,6 +117,7 @@ export default {
                 refDivCdList   : [] //참고치_구분_리스트  
               , refBaseList    : [] //참고치_기본_리스트
               , selectList     : [] //참고치_기본_선택_리스트
+              , insertList     : [] //참고치_기본_저장_리스트
               , deleteList     : [] //참고치_기본_삭제_리스트
               , qustTypeGrpList: [] //질문_유형_그룹_리스트
               , editingRows    : []
@@ -152,7 +156,7 @@ export default {
                     $this.codes.qustTypeGrpList = response.data.rtnData.qustTypeGrpList;
                 }else
                 {
-                    $this.alert(response.data.rtnMsg);
+                    //$this.alert(response.data.rtnMsg);
                 }
             })
         },  
@@ -173,7 +177,7 @@ export default {
                 }
                 else
                 {
-                    $this.alert(response.data.rtnMsg);
+                    //$this.alert(response.data.rtnMsg);
                 }
             });
             
@@ -183,22 +187,26 @@ export default {
         {
             let $this = this;
 
-            $this.codes.selectList = $this.codes.refBaseList.filter(item => item != $this.codes.deleteList);
-            
-            let params = {'selectList':$this.codes.selectList
+            $this.codes.insertList = $this.codes.refBaseList.filter(item => item != $this.codes.deleteList);
+            if($this.valid() == false){
+                return false;
+
+            }
+
+            let params = {'selectList':$this.codes.insertList
                          ,'deleteList':$this.codes.deleteList};
             
             $this.doPost("/ses/stnd/jobStrsEvlRefMng/saveRefBaseList.ss", params).then(function(response){
-
             if(response.data.rtnCd === '00')
             {
-                $this.alert('저장 완료되었습니다');
-                $this.codes.selectList = [];
-                $this.searchRefBaseList();   
+                $this.codes.insertList = [];
+                $this.searchRefBaseList();  
+                $this.alert('저장 완료되었습니다'); 
             }
             else
             {
-                $this.alert(response.data.rtnMsg);
+                $this.codes.insertList = [];
+                //$this.alert(response.data.rtnMsg);
             }
             })
         },
@@ -223,10 +231,6 @@ export default {
         {
             let $this = this;     
 
-            if($this.codes.selectList == null || $this.codes.selectList.length == 0 ){
-                $this.alert("삭제 데이터가 없습니다");
-                return false;
-            }
             _.forEach($this.codes.selectList, function(selectData)
             {
                 //삭제 리스트에 없는 값이면 삭제 리스트에 추가
@@ -251,27 +255,19 @@ export default {
         {
             let $this = this;
 
-            if($this.codes.deleteList == 0 && $this.codes.selectList.length == 0){
-                $this.alert('저장 데이터를 선택해주세요')
 
-                return false;
-            }
-            if($this.codes.deleteList == 0 && $this.codes.selectList == null){
-                $this.alert('저장 데이터를 선택해주세요');
-                return false;
-            }
-            for(let i = 0; i<$this.codes.selectList.length; i++){
-                if($this.codes.selectList[i].refDivCd == '')
+            for(let i = 0; i<$this.codes.insertList.length; i++){
+                if($this.codes.insertList[i].refDivCd == '')
                 {
-                    $this.alert('참고치 구분은 필수 값입니다.');
+                    $this.alert('참고치 구분은 필수 입력 값입니다.');
                     return false;
                 }
-                else if($this.codes.selectList[i].refNm == '')
+                else if($this.codes.insertList[i].refNm == '')
                 {
                     $this.alert('참고치 명은 필수 값입니다.');
                     return false;
                 }
-                else if($this.codes.selectList[i].qustTypeGrpNo == '')
+                else if($this.codes.insertList[i].qustTypeGrpNo == '')
                 {
                     $this.alert('질문 유형은 필수 값입니다.');
                     return false;

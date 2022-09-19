@@ -15,6 +15,9 @@
                             <InputNumber v-model="row.data.valueList[idx].valTo" style="width:40%; text-align:right" :disabled="params.delYnDiv == 'N'? true : false" :minFractionDigits="2" :maxFractionDigits="2" :min="0" :max="100" maxlength="4"></InputNumber>
                         </template>
                     </Column>
+                    <template #empty>
+                        {{paging.noData}}
+                    </template>
                 </DataTable>    
             </TabPanel>
             <TabPanel header="여성">
@@ -31,6 +34,9 @@
                             <InputNumber v-model="row.data.valueList[idx].valTo" style="width:40%; text-align:right" :disabled="params.delYnDiv == 'N'? true : false" :minFractionDigits="2" :maxFractionDigits="2" :min="0" :max="100"></InputNumber>
                         </template>
                     </Column>
+                    <template #empty>
+                        {{paging.noData}}
+                    </template>
                 </DataTable>    
             </TabPanel>
         </TabView>
@@ -105,7 +111,6 @@ export default {
                 $this.params.delYnDiv      = data.delYnDiv;
                 $this.params.qustTypeGrpNo = data.qustTypeGrpNo;
             }
-            console.log(data);
             let params = {
                 'refNo' : $this.params.refNo
               , 'sexCd' : $this.params.sexCd 
@@ -175,6 +180,10 @@ export default {
             let refDetlList = $this.codes.maleRefDetlList;
             if($this.params.sexCd =='F')
             { refDetlList = $this.codes.femaleRefDetlList}
+            
+            if($this.valid(refDetlList)==false){
+                return false;
+            }
 
             let params = { 'refNo'       : $this.params.refNo
                          , 'refDetlList' : refDetlList 
@@ -191,10 +200,23 @@ export default {
             });
             
         },
-        valid: function()
+        valid: function(refDetlList)
         {
             let $this = this;
-        },
+            for(let i = 0; i < refDetlList.length; i++){
+
+                if((refDetlList[i].valueList.filter(item => item.valFr == null || item.valTo == null)).length != 0)
+                {
+                    $this.alert('참고치 값은 필수 입력입니다');
+                    return false;
+                }
+                if((refDetlList[i].valueList.filter(item => item.valFr > item.valTo)).length != 0)
+                {
+                    $this.alert('시작 값은 끝 값 보다 클 수 없습니다');
+                    return false;
+                }     
+            }
+        }
     },
     computed: {
     

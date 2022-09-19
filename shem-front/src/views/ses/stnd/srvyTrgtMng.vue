@@ -5,34 +5,35 @@
         <!-- 설문대상 조회 영역-->
         <div class="border_box_n">
              <ul class="search_list">
-                <li>
+                <!-- 시행연도 제거
+                    <li>
                     <span class="dot_text">시행연도</span><br>
-                    <Dropdown v-model="params.srvyEnfcYy" :options="codeList.srvyEnfcYyList" optionLabel="cdNm" optionValue="cdVal" placeholder="시행연도"  v-on:change="selectSrvyEnfcYy"/>
-                </li>
+                    <Dropdown v-model="params.srvyEnfcYy" :options="codes.srvyEnfcYyList" optionLabel="cdNm" optionValue="cdVal" placeholder="시행연도"  v-on:change="selectSrvyEnfcYy"/>
+                </li> -->
                 <li>
                     <span class="dot_text">설문구분</span><br>
-                    <Dropdown v-model="params.srvyDivCd" :options="codeList.srvyDivCdList" optionLabel="cdNm" optionValue="cdVal" placeholder="설문구분" v-on:change="changeSrvyDivCd"/>
+                    <Dropdown v-model="params.srvyDivCd" :options="codes.srvyDivCdList" optionLabel="cdNm" optionValue="cdVal" placeholder="설문구분" v-on:change="changeSrvyDivCd"/>
                 </li>
                 <li>
                     <span class="dot_text">설문명</span><br>
-                    <Dropdown v-model="params.srvyNo"         :options="codeList.srvyNmList"   optionLabel="srvyNm" optionValue="srvyNo" placeholder="평가명" v-on:change="changeSrvyNm" />
-                    <!-- <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.srvyNm" placeholder="설문 명" v-on:keyup.enter="searchSrvycodeList(true)" /> -->
+                    <Dropdown v-model="params.srvyNo"         :options="codes.srvyNmList"   optionLabel="srvyNm" optionValue="srvyNo" v-on:change="changeSrvyNm" />
+                    <!-- <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.srvyNm" placeholder="설문 명" v-on:keyup.enter="searchSrvycodes(true)" /> -->
                 </li>
                 <li>
                     <span class="dot_text">소속</span><br>
-                    <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.trgtUserOrgFullNm" placeholder="소속" v-on:keyup.enter="searchSrvycodeList(true)" />
+                    <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.trgtUserOrgFullNm" placeholder="소속" v-on:keyup.enter="searchSrvycodes(true)" />
                     <!-- <a class="tree_btn" v-on:click="showYn= true">검색</a> -->
                 </li>
                 <li>
                     <span class="dot_text">성명</span><br>
-                    <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.trgtUserNm" placeholder="성명" v-on:keyup.enter="searchSrvycodeList(true)" />
+                    <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.trgtUserNm" placeholder="성명" v-on:keyup.enter="searchSrvycodes(true)" />
                 </li>
                 <li>
                     <span class="dot_text">ID</span><br>
-                    <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.trgtUserId" placeholder="ID" v-on:keyup.enter="searchSrvycodeList(true)" />
+                    <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.trgtUserId" placeholder="ID" v-on:keyup.enter="searchSrvycodes(true)" />
                 </li>
             </ul>
-            <a class="btn_next_m" v-on:click="searchSrvycodeList(true)">검색</a>
+            <a class="btn_next_m" v-on:click="searchSrvycodes(true)">검색</a>
         </div>
         <!-- 리스트 영역 -->
         <div class="border_box">
@@ -45,7 +46,7 @@
             responsiveLayout="scroll"
             v-model:first="params.first"
 
-            :value="codeList.srvyTrgtList"
+            :value="codes.srvyTrgtList"
             :lazy="true" 
             :totalRecords="params.totalCount"
             :loading="params.loading"
@@ -59,7 +60,10 @@
                     </div>
                 </template>
                 <!-- 리스트 -->
-                <Column v-for="col of codeList.colModels" :key="col.field" :field="col.field" :header="col.header" :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
+                <Column v-for="col of codes.colModels" :key="col.field" :field="col.field" :header="col.header" :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
+                <template #empty>
+                    {{paging.noData}}
+                </template>
             </DataTable>
         </div>
     </div>
@@ -103,11 +107,12 @@ export default {
               , srvyEnfcYy        : '' //설문_시행_년
               , srvyDivCd         : '' //설문_구문_코드
               , srvyNm            : '' //설문_명
+              , srvyNo            : '' //설문_명
               , trgtUserOrgFullNm : '' //대상_자_부서_전체_명
               , trgtUserNm        : '' //대상_자_명
               , trgtUserId        : '' //대상_자_ID
             },
-            codeList: {
+            codes: {
                 srvyEnfcYyList    : [] //설문_시행_년_리스트
               , srvyDivCdList     : [] //설문_구분_코드_리스트
               , srvyTrgtList      : [] //설문_대상_리스트
@@ -131,14 +136,14 @@ export default {
             let userInfo = SessionUtil.getUserInfo();
             if (WebUtil.isNotNull(userInfo))
             {   
-                $this.codeList.userId     = userInfo.userId;
+                $this.codes.userId     = userInfo.userId;
             }
         },
         initCdList: function()
         {
             let $this = this;   
-            $this.getCurYrList(5,$this.codeList.srvyEnfcYyList);             //설문_시행_년_목록
-            $this.getCmonCdList("SRVY_DIV_CD",$this.codeList.srvyDivCdList, null, 'Y'); //설문_구분_코드_리스트
+            //$this.getCurYrList(5,$this.codes.srvyEnfcYyList);             //설문_시행_년_목록_제거
+            $this.getCmonCdList("SRVY_DIV_CD",$this.codes.srvyDivCdList, null, 'Y'); //설문_구분_코드_리스트
             $this.searchSrvyNm();
         },
         //설문_명 조회
@@ -147,45 +152,52 @@ export default {
             let $this  = this;
             const params = _.cloneDeep($this.params);
 
-            $this.codeList.srvyNmList = [];
+            $this.codes.srvyNmList = [];
 
             $this.doPost("/ses/stnd/rsltSrchAuthMng/searchSrvyNm.ss", params).then(function(response)
             {
                 if ( response.data.rtnCd === '00' )
                 {
-                    $this.codeList.srvyNmList = response.data.rtnData.srvyNmList;
+                    $this.codes.srvyNmList.push({srvyNm: '전체', srvyNo: '', srvyDivCd: ''});
+                    response.data.rtnData.srvyNmList.forEach(item=>$this.codes.srvyNmList.push({srvyNm:item.srvyNm, srvyNo:item.srvyNo, srvyDivCd:item.srvyDivCd}));
                 }
                 else
                 {
                     $this.params.totalCount = 0;
-                    $this.alert(response.data.rtnMsg);    
+                    //$this.alert(response.data.rtnMsg);    
                 }
             });
             
         },
-        //시행_연도-선택
-        selectSrvyEnfcYy: function()
-        {
-            let $this = this;
-            //$this.params.srvyDivCd      = '' ;
-            $this.params.srvyNo         = '' ;
-        },
+        //시행_연도-선택_제거
+        // selectSrvyEnfcYy: function()
+        // {
+        //     let $this = this;
+        //     $this.params.srvyNo         = '' ;
+        // },
+        //설문_구분_선택
         changeSrvyDivCd: function()
         {
             let $this = this;
+            $this.srvyInfo.srvyNo = '' ;
             $this.searchSrvyNm(); //설문_명 조회
         },
         //설문_명 선택
         changeSrvyNm: function()
         {
             let $this = this;
+            //설문_구분_역선택
+            let _srvyDivCd = $this.codes.srvyNmList.filter(item=> item.srvyNo == $this.params.srvyNo);
+            $this.params.srvyDivCd = (_srvyDivCd[0].srvyDivCd);
+
+            console.log(_srvyDivCd);
             //$this.searchWorkCharRprtList(true);
         },
         //설문대상 기본 그리드 init
         initGridSrchBase: function()
         {
             let $this = this;
-            $this.codeList.colModels  = 
+            $this.codes.colModels  = 
             ([          
                 {field: "srvyEnfcYy"         , header: "시행 연도"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "srvyDivCdNm"        , header: "설문 구분"      , hidden : false ,  sortable: true , bodyStyle: {}                           },
@@ -197,10 +209,10 @@ export default {
             ])
         },
         //설문대상 기본 조회
-        searchSrvycodeList: function(isSearch)
+        searchSrvycodes: function(isSearch)
         {
             let $this = this;
-            $this.codeList.srvyTrgtList = [];
+            $this.codes.srvyTrgtList = [];
 
             if ( isSearch ) 
             {
@@ -213,26 +225,26 @@ export default {
             {      
                 if ( response.data.rtnCd === '00' )
                 {
-                    $this.codeList.srvyTrgtList = response.data.rtnData.srvyTrgtList;
+                    $this.codes.srvyTrgtList = response.data.rtnData.srvyTrgtList;
                     $this.params.totalCount = response.data.totalCount;
                 }
                 else
                 {
                     $this.params.totalCount = 0;
-                    $this.alert(response.data.rtnMsg);    
+                    //$this.alert(response.data.rtnMsg);    
                 }
             });
         },
         onPageBase(event) {
             this.params.currentIndex = event.page;
-            this.searchSrvycodeList(false);
+            this.searchSrvycodes(false);
         },
         //설문대상 팝업 
         srvyTrgtDetlPopup: function()
         {
             let $this = this;
             $this.showYn = !$this.showYn;
-            this.searchSrvycodeList(true);
+            this.searchSrvycodes(true);
         },
         //팝업 닫기
         closePopup: function()
