@@ -101,7 +101,8 @@
                             {{rslt.data.qustCnt}}
                         </template>
                         <template v-else>                    
-                            <Button type="button" label="등록" class="p-button-primary" @click="qustReg()"></Button>  
+                            <!-- <Button type="button" label="등록" class="p-button-primary" @click="qustReg()"></Button> -->
+                            <Button type="button" label="등록" class="p-button-primary" @click="qustReg(rslt.data)"></Button>
                         </template>
                     </template>
                 </Column>
@@ -111,7 +112,8 @@
                             {{rslt.data.trgtCnt}}
                         </template>
                         <template v-else>                    
-                            <Button type="button" label="등록" class="p-button-primary" @click="trgtReg()"></Button>  
+                            <!-- <Button type="button" label="등록" class="p-button-primary" @click="trgtReg()"></Button> -->
+                            <Button type="button" label="등록" class="p-button-primary" v-on:click="srvyTrgtDetlPopup(rslt.data)"></Button>
                         </template>
                     </template>
                 </Column>
@@ -137,10 +139,16 @@
             </DataTable>
         </div>
     </div>
+    <SrvyTrgtDetl
+        ref="srvyTrgtDetl"
+        @onClose="searchSrvyMngList">
+    </SrvyTrgtDetl>
     <SrvyReg
         ref="srvyReg"
         @onClose="searchSrvyMngList">
     </SrvyReg>
+    
+    
 </template>
 
 <script>
@@ -149,7 +157,8 @@ import { WebUtil }      from '@/utils/webUtil.js'
 import { DateUtil }     from '@/utils/dateUtil.js'
 import router           from '@/router'
 
-import SrvyReg          from '@/views/ses/stnd/srvyReg.vue';
+import SrvyReg          from '@/views/ses/stnd/srvyReg.vue'
+import SrvyTrgtDetl     from '@/views/ses/stnd/srvyTrgtDetl.vue'
 import InputText        from 'primevue/inputtext' 
 import Dropdown         from 'primevue/dropdown'
 import DataTable        from 'primevue/datatable'
@@ -162,7 +171,7 @@ import Calendar         from 'primevue/calendar'
 
 export default {
     components: {
-        SrvyReg, InputText, Dropdown, DataTable, Row, ColumnGroup, Column, Button, Checkbox, Calendar
+        SrvyReg, SrvyTrgtDetl, InputText, Dropdown, DataTable, Row, ColumnGroup, Column, Button, Checkbox, Calendar
     },
     mixins: [baseMixins],
     data: function() {
@@ -192,7 +201,8 @@ export default {
             selectedSrvyPerFr:  '',
             selectedSrvyPerTo:  '',
             prntSearch:         false,
-            noData:             ''
+            noData:             '',
+            showYn:             true
         }
     },
     methods: {
@@ -204,6 +214,7 @@ export default {
         initData: function() {
             let $this = this;
 
+            $this.showYn = false;
             $this.searchCdList();
             $this.searchCmonCdList();
         },
@@ -357,20 +368,48 @@ export default {
 
             $this.$refs.srvyReg.openUdtPopup(srvyNo);
         },
-        qustReg() {
+        qustReg(row) {
             router.push({
                 name: 'stnd/qustMng'
             });
+            console.log('jcw qustReg row :: ', row);
+            WebUtil.setStorageData('srvyMngQust', row);
         },
         trgtReg() {
             router.push({
                 name: 'stnd/srvyTrgtMng'
             });
+
+        },
+        //설문대상 팝업 
+        srvyTrgtDetlPopup: function(row) {
+            let $this = this;
+
+            $this.showYn = true;
+            console.log("jcw srvyTrgtDetlPopup row :: ", row);
+            console.log("jcw params :: ", $this.params);
+            // $this.$refs.srvyTrgtDetl.openPopup(row.srvyNo, row.srvyDivCd);
+            $this.$refs.srvyTrgtDetl.openPopup(1, 'WORK_CHAR');
         },
         srchReg() {
             router.push({
                 name: 'stnd/rsltSrchAuthMng'
             });
+        },
+        //팝업 닫기
+        async closePopup (saveYn, srvyNo, srvyDivCd)
+        {
+            let $this = this;
+            $this.showYn = false;
+            // if(saveYn == 'Y'){
+            //     $this.params.srvyNo    = srvyNo    ;
+            //     $this.params.srvyDivCd = srvyDivCd ;
+            //     $this.searchSrvycodes(true);
+            // }else if($this.valStat =='N'){
+            //     $this.params.srvyNo    = '' ;
+            //     $this.params.srvyDivCd = '' ;
+            // }
+            // $this.scrollAble();
         }
     },
     updated: function () {
