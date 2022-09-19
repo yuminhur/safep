@@ -4,193 +4,311 @@
             <div class="group_tree_wrap left">
                 <div class="group_tree">
                     <OrgPersonTree
-                selection-mode="single"
-                @nodeSelect="onNodeSelect"
-                @nodeUnselect="onNodeUnselect"></OrgPersonTree>
+                        selection-mode="single"
+                        @onNodeSelect="onNodeSelect">
+                    </OrgPersonTree>
                 </div>
             </div>
             <div class="w1600 border_box left">
                 <div class="tit_d">직무스트레스 평가 리포트</div>
-                <div class="wrap_chart">
-                    <DataTable :value="customers" :paginator="true" :rows="10"
-                    paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown"
-                    :rowsPerPageOptions="[10,20,50]" responsiveLayout="scroll" currentPageReportTemplate="Showing {first} to {last} of {totalRecords}">
-                    <!-- 엑셀 다운로드 -->
-                    <template #header>
-                        <div style="overflow: hidden;">
-                            <div class="excel_btn">
-                                <span>정렬개수 : </span>
-                                <Button label="Excel download" icon="pi pi-file-excel" v-on:click="downExcel"></Button>
-                            </div>
-                            <div class="search_area">
-                                <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="시행년도" />
-                                <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="평가명" />
-                                <Dropdown v-model="selectedCity" :options="cities" optionLabel="name" placeholder="전체/실시/미실시" />
-                                <Button label="검색" class="p-button-sm" v-on:click="searchWorkCharRprtList(true)"></Button>
-                            </div>
-                        </div>
-                    </template>
-                    <ColumnGroup type="header">
-                        <Row>
-                            <Column header="인사정보" :colspan="5" :rowspan="2"/>
-                            <Column header="설문회차" :rowspan="2" style="width:5%"/>
-                            <Column header="점수" :colspan="8" />
-                            <Column header="분석표" :rowspan="2" style="width:5%"/>
-                        </Row>
-                        <Row>
-                            <Column header="물리환경" style="width:5.8%"/>
-                            <Column header="직무요구" style="width:5.8%"/>
-                            <Column header="직무자율" style="width:5.8%"/>
-                            <Column header="관계갈등" style="width:5.8%"/>
-                            <Column header="직무불안정" style="width:5.8%"/>
-                            <Column header="보상부적절" style="width:5.8%"/>
-                            <Column header="조직체계" style="width:5.8%"/>
-                            <Column header="직장문화" style="width:5.8%"/>
-                        </Row>
-                    </ColumnGroup>
-                    <Column field="grd2" style="width:9.5%" ></Column>
-                    <Column field="grd3" style="width:12%" ></Column>
-                    <Column field="grd31" style="width:11.5%" ></Column>
-                    <Column field="grd4" style="width:6%" ></Column>
-                    <Column field="grd5" style="width:4.6%" ></Column>
-                    <Column ></Column>
-                    <Column ></Column>
-                    <Column ></Column>
-                    <Column ></Column>
-                    <Column ></Column>
-                    <Column ></Column>
-                    <Column ></Column>
-                    <Column ></Column>
-                    <Column field="grd16"></Column>
-                    <Column>
-                        <template #body>
-                            <a class="report_view">보기</a>
+                <div class="wrap_chart" style="height: calc(100vh - 143px)">
+                    <DataTable
+                        ref="dt"
+                        dataKey="id"
+                        :paginator="true"
+                        v-model:rows="paging.rowCount"
+                        :rowsPerPageOptions="paging.rowsPerPageOptions" 
+                        responsiveLayout="scroll"
+                        v-model:first="params.first"
+            
+                        :value="rprtData.rprtList"
+                        :scrollable="true"
+                        scrollHeight="flex"
+                        :lazy="true" 
+                        :totalRecords="params.totalCount"
+                        :loading="params.loading"
+                        @page="onPage($event)"
+                        v-model:selection="rprtData.selectedCustomers" 
+                        :rowHover="true" 
+                        :resizableColumns="true">
+                        <!-- 엑셀 다운로드 -->
+                            <template #header>
+                                <div style="overflow: hidden;">
+                                    <div class="excel_btn">
+                                        <span>정렬개수 : </span>
+                                        <Button label="Excel download" icon="pi pi-file-excel" v-on:click="downExcel"></Button>
+                                    </div>
+                                    <div class="search_area">
+                                        <Dropdown v-model="params.srvyNo"         :options="codeList.srvyNmList"         optionLabel="srvyNm" optionValue="srvyNo" v-on:change="changeSrvyNm" />
+                                        <Dropdown v-model="params.srvyPrcsStatCd" :options="codeList.srvyPrcsStatCdList" optionLabel="cdNm"   optionValue="cdVal"  v-on:change="changeSrvyStatCd"/>
+                                        <Button label="검색" class="p-button-sm" v-on:click="btnSearch"></Button>
+                                    </div>
+                                </div>
+                            </template>
+                        <!--테이블 헤더-->
+                        <ColumnGroup type="header">
+                            <Row>
+                                <Column header="인사정보" :colspan="5" style="width:35%" :rowspan="2"/>
+                                <Column header="설문회차" :rowspan="2" style="width:5%"/>
+                                <Column header="점수"     :colspan="8" />
+                                <Column header="분석표"   :rowspan="2" style="width:5%"/>
+                            </Row>
+                            <Row>
+                                <Column header="물리환경"   style="width:5.8%"/>
+                                <Column header="직무요구"   style="width:5.8%"/>
+                                <Column header="직무자율"   style="width:5.8%"/>
+                                <Column header="관계갈등"   style="width:5.8%"/>
+                                <Column header="직무불안정" style="width:5.8%"/>
+                                <Column header="보상부적절" style="width:5.8%"/>
+                                <Column header="조직체계"   style="width:5.8%"/>
+                                <Column header="직장문화"   style="width:5.8%"/>
+                            </Row>
+                        </ColumnGroup>
+                        <!-- 리스트 -->
+                        <Column v-for="col of colModels" :key="col.field" :field="col.field"  :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
+                        <Column field="result" style="width:5%">
+                            <template #body="{data}" >
+                                <a v-if="data.cplYn=='Y' " class="report_view" v-on:click="openAnal(data)">보기</a>
+                                <span v-else class="report_view_disabled">보기</span>
+                            </template>
+                        </Column>
+                        <!--
+                        <template #empty>
+                            {{paging.noData}}
                         </template>
-                    </Column>
-                </DataTable>
-            </div>
+                     -->
+                    </DataTable>
+                </div>
             </div>
         </div>
     </div>
+    <div>
+        <JobStrsEvlAnal ref="jobAnal"></JobStrsEvlAnal>
+    </div>
 </template>
-
 <script>
-import InputText from 'primevue/inputtext' 
-import Dropdown from 'primevue/dropdown'
-
-import DataTable from 'primevue/datatable'
-import Row from 'primevue/row'
-import ColumnGroup from 'primevue/columngroup'
-import Column from 'primevue/column'
-import Button from 'primevue/button'
-import Tree from 'primevue/tree'
-import OrgPersonTree from '@/components/orgPersonTree.vue'
+ 
+import baseMixins                 from '@/views/mixins/baseMixins.vue'
+import {DateUtil,DATE_FORMAT_WITHOUT_DELIMETER,YEAR_FORMAT}      from '@/utils/dateUtil.js'          
+import Dropdown                   from 'primevue/dropdown'
+import DataTable                  from 'primevue/datatable'
+import Column                     from 'primevue/column'
+import ColumnGroup                from 'primevue/columngroup'
+import Row                        from 'primevue/row'
+import Button                     from 'primevue/button'
+import OrgPersonTree              from '@/components/orgPersonTree.vue'
+import JobStrsEvlAnal             from '@/views/ses/srvy/jobStrsEvlAnal.vue'
 
 export default {
+    mixins : [baseMixins],
     components: {
-        InputText, Dropdown, DataTable, Column, Button, Tree, ColumnGroup, Row, OrgPersonTree
+        Dropdown
+      , DataTable
+      , Column
+      , ColumnGroup
+      , Row
+      , Button
+      , OrgPersonTree
+      , JobStrsEvlAnal
     },
     data() {
-        return {
-            list: 'none',
-            value1: '',
-            selectedCity: null,
-            cities: [
-                {name: '직무스레스 평가', code: 'NY'},
-                {name: '안전특성 평가', code: 'PRS'}
-            ],
-            customers: null,
-            showYn: false,
-            nodes : [
-                {
-                    "key":"orgId",
-                    "label":"회장",
-                    "data":"orgId",
-                    "children": [{
-                        "key": "0-0",
-                        "label": "Work",
-                        "data": "Work Folder",
-                        "children": [{
-                            "key": "0-0-0",
-                            "label": "Expenses.doc",
-                            "data": "Expenses Document"
-                         }, {
-                            "key": "0-0-1",
-                            "label": "Resume.doc", 
-                            "data": "Resume Document" 
-                        }]
-                    }, {
-                        "key": "0-1",
-                        "label": "Home",
-                        "data": "Home Folder",
-                        "children": [{ 
-                            "key": "0-1-0", 
-                            "label": "Invoices.txt", 
-                            "data": "Invoices for this month" }]
-                    }]
-                },
-                {"key":"1","label":"부회장","data":"Events Folder","children": [{ "key": "1-0", "label": "Meeting", "data": "Meeting" },{ "key": "1-1", "label": "Product Launch", "data": "Product Launch" },{ "key": "1-2", "label": "Report Review", "data": "Report Review" }]},
-                {"key":"2","label":"동국제강","data":"Movies Folder","children": [{"key": "2-0","label": "Al Pacino","data": "Pacino Movies","children": [{ "key": "2-0-0", "label": "Scarface", "data": "Scarface Movie" }, { "key": "2-0-1", "label": "Serpico", "data": "Serpico Movie" }]},{"key": "2-1","label": "Robert De Niro", "data": "De Niro Movies","children": [{ "key": "2-1-0", "label": "Goodfellas", "data": "Goodfellas Movie" }, { "key": "2-1-1", "label": "Untouchables", "data": "Untouchables Movie" }]}]}
-            ],
-            selectedKeys3: null
-            
+        return {            
+            params : {
+                paging          : 'Y'
+              , currentIndex    : 0
+              , totalCount      : 0
+              , first           : 0
+              , userId          : '' //사용자 ID
+              , srvyEnfcYy      : '' //시행 연도  
+              , srvyEnfcYyPerFr : '' //시행 연도 기간 FR
+              , srvyEnfcYyPerTo : '' //시행 연도 기간 TO
+              , srvyNo          : '' //설문 번호
+              , srvyDivCd       : 'JOB_STRS' //설문 구분 코드
+              , srvyNm          : '' //설문 명
+              , orgId           : '' //부서 명
+              , empNm           : '' //사원 이름
+              , empNo           : '' //사원 번호
+              , srvyPrcsStatCd  : '' //설문진행상태코드
+            },
+            codeList: {
+                srvyEnfcYyList     : [] //설문 시행 년
+              , srvyNmList         : [] //설문명  
+              , srvyPrcsStatCdList : [] //설문진행상태코드
+            },
+            rprtData: {
+                rprtList : [], 
+            },
+            upprOrgId1: [],
+            selectedCustomers: null,
+            selectAll: false,
+            colModels :''
         }
-    },
-    customerService: null,
-    created() {
-        
-    },
-    mounted() {
-        this.customers = [
-            {
-                grd1: '부산공장(생)',
-                grd2: '중앙기술연구소(생)',
-                grd31: '안전환경기획팀',
-                grd3: 'Appsteel생산팀(생)',
-                grd4: '김현철',
-                grd5: '과장',
-                grd6: '관리직',
-                grd7: '20년 미만',
-                grd8: '54',
-                grd9: '54',
-                grd10: '54',
-                grd11: '54',
-                grd12: '54',
-                grd13: '54',
-                grd14: '54',
-                grd15: '54/A',
-                grd16: '54'
-            }
-        ]
     },
     methods: {
-    init: function() {
-            const $this = this;
-            $this.searchOrgTree();
+        init: function()
+        {
+            let $this = this;
+            $this.initGrid();
+            $this.initData();
+            $this.initCdList();
         },
-        searchOrgTree: function() {
-            const $this = this;
-            const params = {
+        initData: function()
+        {
+            let $this = this;
+            //시행 연도 제거
+            //$this.params.srvyEnfcYy = $this.codeList.srvyEnfcYyList[0].cdVal;
+        },
+        initCdList: function()
+        {
+            let $this = this;
 
-            }
-            $this.doPost("/ses/cmon/searchOrgTree.ss", params).then(function(response) {
-                console.log(response);
-            },
-            function(error){
-                console.log(error);
+            // 시행년도 제거
+            //$this.getCurYrList(5,$this.codeList.srvyEnfcYyList);    
+
+            // 설문명
+            $this.getSrvyNmList($this.params.srvyEnfcYy, 'JOB_STRS', function(dataList) {
+                $this.codeList.srvyNmList = dataList;
+                if ( !!$this.codeList.srvyNmList && $this.codeList.srvyNmList.length > 0 ) {
+                    $this.params.srvyNo = $this.codeList.srvyNmList[0].srvyNo;
+                }
             });
 
+            // 설문진행상태(전체/완료/미완료)
+            $this.getCmonCdList('SRVY_PRCS_STAT_CD', $this.codeList.srvyPrcsStatCdList, null, 'Y');
+        },
+        //시행_연도_선택_제거
+        // selectSrvyEnfcYy: function()
+        // {
+        //     let $this = this;
+        //     $this.params.srvyDivCd      = '' ;
+        //     $this.params.srvyNo         = '' ;
+        //     $this.params.srvyPrcsStatCd = '' ;
+        // }, 
+        //설문_명 선택
+        changeSrvyNm: function()
+        {
+            let $this = this;
+            //$this.searchJobStrsRprtList(true);
+        },
+        //설문_진행_상태 선택
+        changeSrvyStatCd: function()
+        {
+            let $this = this;
+            if($this.params.srvyNo =='')
+            {
+                $this.alert('설문 명을 선택해주세요')    
+                return false;
+            }
+            $this.searchJobStrsRprtList(true);
+        },
+        initGrid: function(){
+            let $this = this;
+            $this.colModels = 
+            ([
+                {field: "blngOrgNm1"    , header: "최상위"     , hidden : false ,  sortable: true , bodyStyle: {'width':'8.3%'}                          },
+                {field: "blngOrgNm2"    , header: "상위"       , hidden : false ,  sortable: true , bodyStyle: {'width':'8.3%'}                          },
+                {field: "blngOrgNm3"    , header: "소속"       , hidden : false ,  sortable: true , bodyStyle: {'width':'8.3%'}                          },
+                {field: "empNm"         , header: "이름"       , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'5.5%'} },
+                {field: "titleNm"       , header: "직급"       , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'4.6%'} },
+                {field: "srvyRd"        , header: "설문 회차"  , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'5%'} },                  
+                {field: "phclEvmtVal"   , header: "물리환경"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'5.8%'} },
+                {field: "jobRqstVal"    , header: "직무요구"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'5.8%'} },
+                {field: "jobUserperVal" , header: "직무자율"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'5.8%'} },
+                {field: "relConfVal"    , header: "관계갈등"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'5.8%'} },
+                {field: "jobUstbVal"    , header: "직무불안정" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'5.8%'} },
+                {field: "cmpsIaptVal"   , header: "보상부적절" , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'5.8%'} },
+                {field: "grpSysVal"     , header: "조직체계"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'5.8%'} },
+                {field: "jobCltrVal"    , header: "직장문화"   , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'5.8%'} },
+            ]);
+        },  
+        //리포트 리스트 조회  
+        searchJobStrsRprtList: function(isSearch)
+        {
+            let $this = this;     
+
+            if($this.valid()==false)
+            {
+                return false;
+            }            
+            $this.rprtData.rprtList = [];
+            if (isSearch)
+            {
+                $this.params.currentIndex = 0;
+                $this.params.first        = 0;
+            }
+
+            let params = _.extend({}, $this.paging,$this.params);
+            $this.doPost("/ses/rprt/jobStrsEvlRprt/searchJobStrsRprtList.ss", params).then(function(response)
+            { 
+                if ( response.data.rtnCd === '00' )
+                {
+                    $this.rprtData.rprtList = response.data.rtnData.jobStrsRprtList;
+                    $this.params.totalCount = response.data.totalCount;
+                }
+                else 
+                { 
+                    $this.params.totalCount = 0;
+                    //$this.alert(response.data.rtnMsg);
+                }
+            });
+        },
+        //검색 버튼
+        btnSearch: function()
+        {
+            let $this = this;
+            $this.searchJobStrsRprtList(false);
+        },  
+        //분석표 팝업
+        openAnal: function(data)
+        {
+            let $this = this;       
+            $this.$refs.jobAnal.openPopup(data.srvyNo, data.srvyRd, data.trgtUserId);
+        },
+        valid: function()
+        {
+          let $this = this;
+          if($this.params.orgId =='' && $this.params.userId =='')
+            {
+                $this.alert('조직도에서 대상을 선택해주세요')    
+                return false;
+            }
+            return true;  
+        },
+        //엑셀다운로드
+        downExcel: function() 
+        {
+            let $this  = this;
+
+            if($this.valid()==false)
+            {
+                return false;
+            }
+            let currDt = DateUtil.getCurrDate(DATE_FORMAT_WITHOUT_DELIMETER);
+            let excelFileNm = '직무스트레스평가리포트_'+currDt+'.xls';
+
+            let params = _.extend({}, $this.params);
+            this.doDownExcel('/ses/rprt/jobStrsEvlRprt/searchJobStrsRprtList/excel.ss', params, excelFileNm);
+        },
+        onPage(event) {
+            this.params.currentIndex = event.page;
+            this.searchJobStrsRprtList(false);
         },
         onNodeSelect: function(node) {
-            console.log('onNodeSelect');
-            console.log(node);
-            console.log(this.selectedKeys3);
-        },
-        onNodeUnselect: function(node) {
-            console.log('onNodeUnselect');
-            console.log(node);
-            console.log(this.selectedKeys3);
+            let $this = this;
+            $this.params.orgId  = '';
+            $this.params.userId = '';
+            if ( node.div === 'ORG' ) {
+                $this.params.orgId = node.key;
+            } else if ( node.div === 'EMP' ) {
+                $this.params.userId = node.key;
+            }
+
+            $this.searchJobStrsRprtList(true);
         }
+    },
+    mounted: function() {
+        let $this = this;
+        $this.init();
     },
 };
 </script>

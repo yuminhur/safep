@@ -312,7 +312,6 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .wrap .wrap_cont .group_tree_wrap .group_tree .p-tree .p-tree-container .p-treenode .p-treenode-content .p-treenode-icon {font-size:13px;margin-right:0.4rem;}
 .tree_search_wrap {background-color:fff;position: sticky;top:0;z-index: 100;}
 .tree_search {width:100%;background-color: #fff;}
-/*.wrap .wrap_cont .p-paginator .p-dropdown {position:fixed;top:282px;right:215px;height:2rem;z-index:300;}*/
 .wrap .wrap_cont .p-paginator .p-dropdown {position:absolute;top:11.5px;right:172px;height:2rem;z-index:300;}
 .wrap .wrap_cont .excel_btn {float:right;}
 .wrap .wrap_cont .excel_btn > span {font-size:14px;position:absolute;top:18px;right:268px;color:#585858;font-weight:400;}
@@ -326,13 +325,11 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .wrap .wrap_cont .table_pf div:last-child {float:left;margin-top:0.8rem;margin-left:10px;}
 .wrap .wrap_cont .table_pf div:last-child b {font-size:16px;padding-right:3px;}
 .wrap .wrap_cont .table_pf div:last-child span {font-size:16px;display:inline;font-weight:400 !important;}
-.wrap .wrap_cont .wrap_chart {height:93.5%;overflow-y:auto;}
+.wrap .wrap_cont .wrap_chart {height:93.5% !important;overflow-y:auto;}
 .wrap .wrap_cont .p-datatable .p-datatable-thead > tr > th {padding:8px 0px !important;}
-.wrap .wrap_cont .p-button {padding:0.4rem 1rem;}
+.wrap .wrap_cont .p-button {padding:0.45rem 1rem;}
 .report_view {font-weight:bold;text-decoration: underline;}
-.wrap .wrap_cont .p-datatable .p-datatable-header {/*position:sticky;top:0;*/z-index:200;padding:0.6rem 0;}
+.wrap .wrap_cont .p-datatable .p-datatable-header {z-index:200;padding:0.6rem 0;}
 .report_view_disabled {font-weight:bold;text-decoration:none; opacity:20%;}
-.wrap .wrap_cont .p-datatable .p-datatable-header {/*position:sticky;top:0;*/z-index:200;padding:0.6rem 0;}
+/*.wrap .wrap_cont .p-datatable .p-datatable-header {position:sticky;top:0;z-index:200;padding:0.6rem 0;}*/
 .wrap .wrap_cont .p-datatable .p-datatable-tbody > tr > td {padding:0.5rem 0rem !important;}
-/*.p-datatable .p-paginator-bottom {position:sticky;bottom:0;z-index:100;}*/
-.test {position:sticky;top:0;z-index:100;}
