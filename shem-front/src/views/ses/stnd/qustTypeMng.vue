@@ -540,8 +540,6 @@ export default {
         rowSelectDetl: function(row) {
             let $this = this;
 
-            console.log("jcw detl row select row:: ", row);
-            console.log("jcw detl row select gridDetl:: ", $this.gridDetl);
             $this.seltRow = row.data;
         },
         createQustTypeCd: function(levelCd, qustTypeCd) {
@@ -560,8 +558,6 @@ export default {
         },
         addRowDetl: function() {
             let $this = this;
-            
-            console.log("jcw 행추가 전 seltRow :: ", $this.seltRow);
 
             let seltQustTypeGrpNo = $this.seltQustTypeGrpNo;
             if(WebUtil.isNull(seltQustTypeGrpNo)) {
@@ -575,8 +571,6 @@ export default {
             }
             
             let seltRowObj = $this.seltRow;
-
-            console.log("jcw seltRowObj :: ", seltRowObj);
 
             if($this.seltSrvyDivCd == 'WORK_CHAR') {
                 if(WebUtil.isNotNull(seltRowObj.qustTypeCd) && seltRowObj.levelCd != 3) {
@@ -640,8 +634,6 @@ export default {
                     alert("중분류 행을 먼저 선택해 주세요.");
                 }
             }
-            
-            console.log("jcw 행추가 후 gridDetl :: ", $this.gridDetl);
         },
         delRowDetl: function() {
             let $this = this;
@@ -740,7 +732,6 @@ export default {
             // $this.seltQustTypeGrpNo     = null;            
             // $this.params.qustTypeGrpNo  = null;
             
-            console.log("jcw row !!!! :: ", row);
             if(!!row) {
                 $this.seltQustTypeGrpNm     = row.data.qustTypeGrpNm;
                 $this.seltQustTypeGrpNo     = row.data.qustTypeGrpNo;
@@ -809,34 +800,24 @@ export default {
         maxSeq: function(gridDetl) {
             let $this = this;
 
-            console.log("jcw detl 조회 후 gridDetl.qustTypeCd :: ", gridDetl);
             let midSeq = [];
             let smlSeq = [];
 
             $.each(gridDetl, function(index, item) {
                 if(item.levelCd == 2) {
-                    console.log('jcw levelCd 2', item);
                     midSeq.push(Number(item.qustTypeCd.substr(3)));
                 }
                 else if(item.levelCd == 3) {
-                    console.log('jcw levelCd 3', item);
                     smlSeq.push(Number(item.qustTypeCd.substr(3)));
                 }
             });
 
             if(!!midSeq.length) {
-                console.log('jcw midSeq not Null');
                 $this.maxMidSeq = String(Math.max.apply(null, midSeq)).padStart(3,'0');
             }
             if(!!smlSeq.length) {
-                console.log('jcw smlSeq not Null');
                 $this.maxSmlSeq = String(Math.max.apply(null, smlSeq)).padStart(2,'0');
             }
-            
-                        
-
-            console.log("jcw detl 조회 후 maxMidSeq :: ", $this.maxMidSeq);
-            console.log("jcw detl 조회 후 maxSmlSeq :: ", $this.maxSmlSeq);
 
         },
         saveQustBase: function() {
@@ -847,7 +828,6 @@ export default {
             }
             
             let params = $this.reqDataBase.concat($this.gridBase);
-            console.log("jcw saveBase :: ", params);
             $this.doPost('/ses/stnd/qustTypeMng/saveQustBaseList.ss', params).then(
                 function(response) {
                     if(response.data['rtnCd'] == '00') {
@@ -856,7 +836,6 @@ export default {
                     }
                 }, 
                 function(error) {
-                    console.log("jcw error callback :: ", error);
                     $this.alert(error.response.data['rtnMsg']);
                 }
             );
@@ -870,8 +849,6 @@ export default {
             
             let params = $this.reqDataDetl.concat($this.gridDetl);
 
-            console.log("jcw detl 저장 전 params :: ", params);
-
             $this.doPost('/ses/stnd/qustTypeMng/saveQustDetlList.ss', params).then(
                 function(response) {
                     if(response.data['rtnCd'] == '00') {
@@ -880,7 +857,6 @@ export default {
                     } else {
                         $this.alert(response.data['rtnMsg']);
                     }
-                    console.log("jcw detl 저장 후 response :: ", response);
                     $this.searchQustDetl();
                 }, 
                 function(error) {
@@ -932,8 +908,6 @@ export default {
                 WebUtil.isNull(item.pstgOrdr) || WebUtil.isNull(item.delYn) || WebUtil.isNull(item.crud))
             );
             
-            console.log('jcw filData :: ', filData);
-            console.log('jcw filData.levelCd :: ', filData.levelCd);
             if(!!filData.length) {
                 this.alert((filData[0].seq + 1) + "번째 행에 빈 값이 존재 합니다.");
                 return false;
