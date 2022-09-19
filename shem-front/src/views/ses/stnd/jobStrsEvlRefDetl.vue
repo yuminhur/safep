@@ -41,7 +41,8 @@
             </TabPanel>
         </TabView>
     </div>
-    <a v-if='params.delYnDiv=="A"' class="btn_next_m" v-on:click="saveRefDetlList">저장</a>
+    <!-- jcw 임시 v-if='true' 로 변경함 원래꺼는 v-if='params.delYnDiv=="A"'-->
+    <a v-if='true' class="btn_next_m" v-on:click="saveRefDetlList">저장</a>
     <a v-else class="btn_next_m_disabled">저장</a>
 </template>
 <script>
@@ -202,19 +203,76 @@ export default {
         },
         valid: function(refDetlList)
         {
+            console.log('jcw 참고치 상세 valid refDetlList ::', refDetlList);
             let $this = this;
+
+            let qustTypeCdTemp = '';
+            let qutyDivCdTemp = '';
+            let valFrTemp = '';
+            let valToTemp = '';
+
             for(let i = 0; i < refDetlList.length; i++){
 
                 if((refDetlList[i].valueList.filter(item => item.valFr == null || item.valTo == null)).length != 0)
                 {
+                    console.log('jcw 참고치 상세 valid refDetlList[i].valueList ::', refDetlList[i].valueList);
+                    // console.log('jcw 참고치 상세 valid item ::', item);
                     $this.alert('참고치 값은 필수 입력입니다');
                     return false;
                 }
                 if((refDetlList[i].valueList.filter(item => item.valFr > item.valTo)).length != 0)
                 {
+                    console.log('jcw 참고치 상세 valid refDetlList[i].valueList ::', refDetlList[i].valueList);
+                    // console.log('jcw 참고치 상세 valid item ::', item);
                     $this.alert('시작 값은 끝 값 보다 클 수 없습니다');
                     return false;
-                }     
+                }
+
+                refDetlList[i].valueList.filter(function(item) {
+                    
+                    // console.log('jcw refDetlList[i].valueList ::', refDetlList[i].valueList);
+                    // console.log('jcw item :: ', item);
+
+                    if(WebUtil.isNull(qustTypeCdTemp)) {
+                        qustTypeCdTemp  = item.qustTypeCd;
+                        qutyDivCdTemp   = item.qutyDivCd;
+                        valFrTemp       = item.valFr;
+                        valToTemp       = item.valTo;
+                    }
+                    else if(qustTypeCdTemp == item.qustTypeCd) {
+                        if(qutyDivCdTemp != item.qutyDivCd) {
+                            // jcw 2022.09.19
+                            // num.toFixed(x) 함수 등에서도 일부 케이스에서 버그 발생 등 등.. 
+                            // (가령 2.35는 한자리로 표현시 2.4가 되지만 2.55는 2.5가 되는 현상.. 물론 다른 함수 쓰면 될듯한데 아래 이유도 있으므로..)
+                            // 따라서 화면 표현 및 저장 시 소수점 첫째짜리까지만 처리 되게
+                            // 또 DB속성도 NUMBER(10,2)가 아닌 NUMBER(10,1)로 변경하는 것으로 건의 하기.
+                            if(valToTemp > 0) {
+                                if((item.valFr > valToTemp) && (item.valFr != valToTemp) && (item.valFr - valToTemp < 0.11)) {
+                                    console.log('jcw Fr ~ To 범위 정상임!! item.valFr :: ', item.valFr, ' // valToTemp :: ', valToTemp);                                    
+                                }
+                                else {
+                                    console.log('jcw Fr ~ To 범위 이건 머임!! item.valFr :: ', item.valFr, ' // valToTemp :: ', valToTemp);
+                                    alert(refDetlList[i].qustTypeNm + '의 From~To 수 범위 값이 잘못 입력되었습니다.');
+                                }
+                            }
+                            qutyDivCdTemp   = item.qutyDivCd;
+                            valFrTemp       = item.valFr;
+                            valToTemp       = item.valTo;
+                        }
+                        else {
+                            alert('jcw 이 케이스가 걸렸다는 건 애초 화면 데이터 구조(혹은 순서) 문제라는 뜻.');
+                        }
+                    }
+                    else if(qustTypeCdTemp != item.qustTypeCd) {
+                        qustTypeCdTemp  = item.qustTypeCd;
+                        qutyDivCdTemp   = item.qutyDivCd;
+                        valFrTemp       = item.valFr;
+                        valToTemp       = item.valTo;                       
+                    }
+                    else {
+                        alert('jcw 이건 머냥!');
+                    }
+                });
             }
         }
     },
