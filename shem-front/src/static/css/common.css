@@ -167,7 +167,7 @@ footer .w1200 {border-top:1px solid #e3e3e3;padding:25px 0px;}
 .popup_wrap .popup_box .trees_wrap > div:last-child {margin-left:20px;}
 .popup_wrap .popup_box .btn_next_sm {display:inline-block;}
 .popup_wrap .popup_box_s {width:600px;height:800px;background:#fff;border:1px solid #e3e3e3;border-radius:10px;position:absolute;padding:55px 0;top:50%;left:50%;transform:translate(-50%,-50%);}
-.popup_wrap .popup_box_lg {width:1400px;height:800px;background:#fff;border:1px solid #e3e3e3;border-radius:10px;position:absolute;padding:50px 50px;top:50%;left:50%;transform:translate(-50%,-50%);}
+.popup_wrap .popup_box_lg {width:1400px !important;height:800px !important;background:#fff;border:1px solid #e3e3e3;border-radius:10px;position:absolute;padding:50px 50px;top:50%;left:50%;transform:translate(-50%,-50%);}
 .popup_wrap .tree_wrap {width:380px;height:550px;border:1px solid #e3e3e3;border-radius:5px;margin:auto;margin-top:20px;padding:5px;}
 .popup_wrap .popup_box_s .tree_wrap {width:440px !important;}
 .popup_wrap .tree_wrap .p-tree {border:0px;padding:0.5rem;}
@@ -310,7 +310,7 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .wrap .wrap_cont > div:last-child {margin-left:10px;height:calc(100vh - 233px);}
 .wrap .wrap_cont .group_tree_wrap .group_tree {height:calc(100vh - 233px);background-color: #fff;padding:15px 10px;border:1px solid #e3e3e3;border-radius: 5px;position:relative;}
 .wrap .wrap_cont .group_tree_wrap .group_tree .p-tree .p-tree-container .p-treenode .p-treenode-content .p-treenode-icon {font-size:13px;margin-right:0.4rem;}
-.tree_search_wrap {background-color:fff;position: sticky;top:0;z-index: 100;}
+.tree_search_wrap {background-color:#fff;position: sticky;top:0;z-index: 100;}
 .tree_search {width:100%;background-color: #fff;}
 .wrap .wrap_cont .p-paginator .p-dropdown {position:absolute;top:11.5px;right:172px;height:2rem;z-index:300;}
 .wrap .wrap_cont .excel_btn {float:right;}

@@ -12,6 +12,7 @@
             @nodeSelect="onNodeSelect"
             @nodeUnselect="onNodeUnselect"
             v-model:selectionKeys="selectedKeys"
+            :loading="loading"
             >
         </Tree>
 </template>
@@ -22,6 +23,7 @@ import { SessionUtil } from '@/utils/sessionUtil.js'
 
 import baseMixins from '@/views/mixins/baseMixins.vue'
 import InputText from 'primevue/inputtext'
+
 
 import Tree from 'primevue/tree'
 
@@ -49,7 +51,8 @@ export default {
             searchKey: '',
             orgList: [],
             selectedKeys: {},
-            expandedKeys: {}
+            expandedKeys: {},
+            loading: false,
         }
     },
     methods: {
@@ -269,6 +272,12 @@ export default {
     mounted: function() {
         let $this = this;
         $this.init();
+        this.loading = true;
+
+        setTimeout(() => {
+            this.nodes = this.initateNodes();
+            this.loading = false;
+        }, 500);
     }   
 }
 </script>
