@@ -54,7 +54,7 @@
 	
 	WITH        SRVY_INFO AS
 	            (
-	            SELECT      QB.QUST_TYPE_GRP_NO, MIN(SB.SRVY_PER_FR) AS SRVY_PER_FR, TO_CHAR(SYSDATE, 'YYYYMMDD') AS CUR_DATE, SB.SRVY_DIV_CD
+	            SELECT      QB.QUST_TYPE_GRP_NO, MIN(SB.SRVY_PER_FR) AS SRVY_PER_FR, TO_CHAR(SYSDATE, 'YYYYMMDD') AS CUR_DATE
 	            FROM        SHEM_HEALTH.TB_SES_SRVY_BASE SB
 	                        INNER JOIN
 	                        SHEM_HEALTH.TB_SES_ANSR_HIST AH
@@ -65,7 +65,14 @@
 	            WHERE       1=1
 	            AND         SB.DEL_YN = 'N'
 	            AND         QB.DEL_YN = 'N'
-	            GROUP BY    QB.QUST_TYPE_GRP_NO, TO_CHAR(SYSDATE, 'YYYYMMDD'), SB.SRVY_DIV_CD
+	            GROUP BY    QB.QUST_TYPE_GRP_NO, TO_CHAR(SYSDATE, 'YYYYMMDD')
+	            ),
+	            QUST_TYPE_BASE AS
+	            (
+	            SELECT      QTB.QUST_TYPE_GRP_NO, QTB.SRVY_DIV_CD
+	            FROM        SHEM_HEALTH.TB_SES_QUST_TYPE_BASE QTB
+	            WHERE       1=1
+	            AND         QTB.QUST_TYPE_GRP_NO = ${qustTypeGrpNo}            
 	            ),
 	            QUST_DETL AS
 	            (
@@ -98,14 +105,18 @@
 	            QTD.PRNT_UPPR_TYPE_CD,
 	            QTD.LEVEL_CD,
 	            SI.SRVY_PER_FR,
+	            QTB.SRVY_DIV_CD,
 	            CASE
 	            	WHEN QTD.LEVEL_CD = 1 THEN 'N'
 	                WHEN QTD.UPPR_TYPE_CD IS NULL THEN 'N'
 	                WHEN SI.SRVY_PER_FR &lt;= SI.CUR_DATE THEN 'N'
-	                WHEN SI.SRVY_DIV_CD = 'JOB_STRS' AND (QTD.LEVEL_CD = 1 OR QTD.LEVEL_CD = 2) THEN 'N'
+	                WHEN QTB.SRVY_DIV_CD = 'JOB_STRS' AND (QTD.LEVEL_CD = 1 OR QTD.LEVEL_CD = 2) THEN 'N'
 	                ELSE 'Y'
 	            END AS DEL_ABLE_YN
 	FROM        QUST_DETL QTD
+				INNER JOIN
+	            QUST_TYPE_BASE QTB
+	            ON  QTD.QUST_TYPE_GRP_NO = QTB.QUST_TYPE_GRP_NO
 	            LEFT OUTER JOIN
 	            SRVY_INFO SI
 	            ON  QTD.QUST_TYPE_GRP_NO = SI.QUST_TYPE_GRP_NO
