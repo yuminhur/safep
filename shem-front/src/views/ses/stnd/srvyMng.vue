@@ -382,7 +382,6 @@ export default {
             router.push({
                 name: 'stnd/qustMng'
             });
-            console.log('jcw qustReg row :: ', row);
             WebUtil.setStorageData('srvyMngQust', row);
         },
         trgtReg() {
@@ -427,13 +426,9 @@ export default {
         openRsltSrchAuthPop(row) {
             let $this = this;
             $this.scrollDisable();
+
             $this.$refs.rsltSrchAuthDetl.openPopup(row.srvyNo, row.srvyDivCd);
         },
-        // srchReg() {
-        //     router.push({
-        //         name: 'stnd/rsltSrchAuthMng'
-        //     });
-        // },
         //팝업 닫기
         async closePopup ()
         {
