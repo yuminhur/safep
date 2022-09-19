@@ -188,7 +188,7 @@ export default {
             //$this.getCurYrList(5, $this.codes.srvyEnfcYyList);            // 시행년도 
             $this.getCmonCdList("SRVY_DIV_CD", $this.codes.srvyDivCdList); // 설문구분
             $this.searchSrvyNm();
-        },
+        }
         //시행_연도-선택 제거
         // selectSrvyEnfcYy: function()
         // {
@@ -196,8 +196,15 @@ export default {
         //     $this.srvyInfo.srvyDivCd = '' ;
         //     $this.srvyInfo.srvyNo    = '' ;
         // }, 
+       , openPopup(_srvyNo, _srvyDivCd)
+         {
+                let $this = this;
+                $this.srvyInfo.srvyNo    = _srvyNo;
+                $this.srvyInfo.srvyDivCd = _srvyDivCd;
+                $this.searchSrvyTrgt(true);
+        }
         //설문_명 조회
-        searchSrvyNm: function()
+      , searchSrvyNm: function()
         {
             let $this  = this;
             const params = _.cloneDeep($this.srvyInfo);
@@ -208,7 +215,6 @@ export default {
             {   
                 if ( response.data.rtnCd === '00' )
                 {
-                    $this.codes.srvyNmList.push({srvyNm: '전체', srvyNo: '', srvyDivCd: ''});
                     response.data.rtnData.srvyNmList.forEach(item=>$this.codes.srvyNmList.push({srvyNm:item.srvyNm, srvyNo:item.srvyNo, srvyDivCd:item.srvyDivCd}));
                 }
                 else
@@ -304,9 +310,6 @@ export default {
         {
             let $this  = this;
             const extractKeys = $this.$refs.orgTree.extractKeys();
-           
-            console.log($this.srvyInfo.srvyNo); 
-                    console.log($this.params.saveYn); 
             if($this.valid()===false)
             {
                 return false;
@@ -332,14 +335,11 @@ export default {
               , 'srvyNo'     : $this.srvyInfo.srvyNo  
             }
             $this.params.saveYn = 'Y'
-                    console.log($this.srvyInfo.srvyNo); 
-                    console.log($this.params.saveYn); 
-                    return false;
+
             $this.doPost("/ses/stnd/srvyTrgtMng/saveSrvyTrgtData.ss", params).then(function(response){
                 if(response.data.rtnCd == '00')
                 {
-                    
-                    
+                    $this.params.saveYn = 'Y'
                     $this.alert('저장 완료되었습니다');
                     $this.srvyTrgtInfo.insertList = [];
                     $this.$refs.orgTree.initData();
@@ -379,6 +379,9 @@ export default {
                     $this.alert("삭제 완료되었습니다");
                     $this.$refs.orgTree.initData();
                     $this.srvyTrgtInfo.selectedData = [];
+                    if($this.srvyTrgtInfo.selectAllYn == 'Y'){
+                        $this.srvyTrgtInfo.selectAllYn = 'N'
+                    }
 
                 }else{
                     //$this.alert(response.data.rtnMsg);
@@ -444,7 +447,7 @@ export default {
         closePopup: function()
         {
             let $this = this;
-            $this.$parent.closePopup($this.params.saveYn, $this.srvyInfo.srvyNo);
+            $this.$parent.closePopup($this.params.saveYn, $this.srvyInfo.srvyNo, $this.srvyInfo.srvyDivCd);
         },
     },
     mounted: function() {

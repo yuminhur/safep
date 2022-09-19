@@ -56,7 +56,7 @@
             >   
                 <template #header>
                     <div style="text-align:right;">
-                        <Button label="대상등록" class="registration_btn p-button-sm" v-on:click="srvyTrgtDetlPopup"></Button>
+                        <Button label="대상등록" class="registration_btn p-button-sm" v-on:click="regAuth"></Button>
                     </div>
                 </template>
                 <!-- 리스트 -->
@@ -68,7 +68,7 @@
         </div>
     </div>
     <div v-if="showYn">
-        <SrvyTrgtDetl></SrvyTrgtDetl>
+        <SrvyTrgtDetl ref="srvyTrgtDetl"></SrvyTrgtDetl>
     </div>
 </template>
 
@@ -94,7 +94,7 @@ export default {
       , SrvyTrgtDetl
       
     },
-    data: function() {
+    data() {
         return {            
             showYn : false
             //설문 대상 기본 
@@ -122,14 +122,14 @@ export default {
         }
     },
     methods: {
-        init: function() 
+        init() 
         {
             let $this = this;
             $this.initGridSrchBase();
             $this.initData();
             $this.initCdList();
         },
-        initData: function()
+        initData()
         {
             let $this = this;
 
@@ -139,7 +139,7 @@ export default {
                 $this.codes.userId     = userInfo.userId;
             }
         },
-        initCdList: function()
+        initCdList()
         {
             let $this = this;   
             //$this.getCurYrList(5,$this.codes.srvyEnfcYyList);             //설문_시행_년_목록_제거
@@ -147,14 +147,14 @@ export default {
             $this.searchSrvyNm();
         },
         //설문_명 조회
-        searchSrvyNm: function()
+        async searchSrvyNm()
         {
             let $this  = this;
             const params = _.cloneDeep($this.params);
 
             $this.codes.srvyNmList = [];
 
-            $this.doPost("/ses/stnd/rsltSrchAuthMng/searchSrvyNm.ss", params).then(function(response)
+            await $this.doPost("/ses/stnd/rsltSrchAuthMng/searchSrvyNm.ss", params).then(function(response)
             {
                 if ( response.data.rtnCd === '00' )
                 {
@@ -167,34 +167,33 @@ export default {
                     //$this.alert(response.data.rtnMsg);    
                 }
             });
+            $this.maxSrvyNo();
             
         },
         //시행_연도-선택_제거
-        // selectSrvyEnfcYy: function()
+        // selectSrvyEnfcYy()
         // {
         //     let $this = this;
         //     $this.params.srvyNo         = '' ;
         // },
         //설문_구분_선택
-        changeSrvyDivCd: function()
+        changeSrvyDivCd()
         {
             let $this = this;
             $this.srvyInfo.srvyNo = '' ;
             $this.searchSrvyNm(); //설문_명 조회
         },
         //설문_명 선택
-        changeSrvyNm: function()
+        changeSrvyNm()
         {
             let $this = this;
             //설문_구분_역선택
             let _srvyDivCd = $this.codes.srvyNmList.filter(item=> item.srvyNo == $this.params.srvyNo);
             $this.params.srvyDivCd = (_srvyDivCd[0].srvyDivCd);
-
-            console.log(_srvyDivCd);
             //$this.searchWorkCharRprtList(true);
         },
         //설문대상 기본 그리드 init
-        initGridSrchBase: function()
+        initGridSrchBase()
         {
             let $this = this;
             $this.codes.colModels  = 
@@ -209,7 +208,7 @@ export default {
             ])
         },
         //설문대상 기본 조회
-        searchSrvycodes: function(isSearch)
+        searchSrvycodes(isSearch)
         {
             let $this = this;
             $this.codes.srvyTrgtList = [];
@@ -239,21 +238,48 @@ export default {
             this.params.currentIndex = event.page;
             this.searchSrvycodes(false);
         },
-        //설문대상 팝업 
-        srvyTrgtDetlPopup: function()
+        maxSrvyNo()
+        {
+            let $this = this;   
+            $this.codes.srvyNmList.forEach(function(item){
+                if(item.srvyNo > $this.params.srvyNo){
+                    $this.params.srvyNo    = item.srvyNo    ;
+                    $this.params.srvyDivCd = item.srvyDivCd ;
+                }
+            });
+        },
+        async regAuth()
         {
             let $this = this;
-            $this.showYn = !$this.showYn;
-            this.searchSrvycodes(true);
+            await $this.openPopup();
+            $this.srvyTrgtDetlPopup();
+
+        },
+        openPopup()
+        {
+            let $this = this;
+            $this.showYn = true;
+        },
+        //설문대상 팝업 
+        srvyTrgtDetlPopup()
+        {
+            let $this = this;
+            $this.$refs.srvyTrgtDetl.openPopup($this.params.srvyNo, $this.params.srvyDivCd)
         },
         //팝업 닫기
-        closePopup: function()
+        async closePopup (saveYn, srvyNo, srvyDivCd)
         {
             let $this = this;
-            $this.srvyTrgtDetlPopup();
+            $this.showYn = false;
+            if(saveYn == 'Y'){
+                $this.params.srvyNo    = srvyNo    ;
+                $this.params.srvyDivCd = srvyDivCd ;
+            }
+            await $this.srvyTrgtDetlPopup();
+            $this.searchSrvycodes(true);
         }
     },
-    updated: function () {
+    updated () {
     
     },
     computed: {
@@ -262,7 +288,7 @@ export default {
     watch: {
     
     },
-    mounted: function() {
+    mounted() {
         let $this = this;
         $this.init();
     }   
