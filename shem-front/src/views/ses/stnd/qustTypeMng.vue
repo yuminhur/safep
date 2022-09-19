@@ -234,17 +234,18 @@
                         </Column>                        
                         <Column field="levelCd">
                             <template #body="row">
-                                <InputText :disabled="row.data.delAbleYn=='N'" class="p-inputtext-sm" type="text" v-model="row.data.levelDivNm" />
+                                <!-- <InputText :disabled="true" class="p-inputtext-sm" type="text" v-model="row.data.levelDivNm" /> -->
+                                {{row.data.levelDivNm}}
                             </template>
                         </Column>
                         <Column field="upprTypeCd">
                             <template #body="row">
-                                <InputText :disabled="row.data.delAbleYn=='N'" class="p-inputtext-sm" type="text" v-model="row.data.upprTypeCd" />
+                                <InputText :disabled="true" class="p-inputtext-sm" type="text" v-model="row.data.upprTypeCd" />
                             </template>
                         </Column>
                         <Column field="qustTypeCd">
                             <template #body="row">
-                                <InputText :disabled="row.data.delAbleYn=='N'" class="p-inputtext-sm" type="text" v-model="row.data.qustTypeCd" />
+                                <InputText :disabled="true" class="p-inputtext-sm" type="text" v-model="row.data.qustTypeCd" />
                             </template>
                         </Column>
                         <Column field="qustTypeNm">
@@ -672,36 +673,46 @@ export default {
                 }
             );
         },
-        searchQustDetl: function(row) {
+        clearDetl() {
             let $this = this;
 
-            $this.rsltDetl              = [];
-            $this.gridDetl              = [];            
-            $this.seltQustTypeGrpNm     = '';
-            $this.seltQustTypeGrpNo     = null;            
-            $this.params.qustTypeGrpNo  = null;
-            $this.seltRow               = {};
-            $this.maxMidSeq             = null;
-            $this.maxSmlSeq             = null;
-    
-            if(!row.data.qustTypeGrpNo) {
-                return false;
+            $this.rsltDetl          = [];
+            $this.gridDetl          = [];
+            $this.noDataDetl        = '';
+            $this.seltRow           = {};
+            $this.maxMidSeq         = null;
+            $this.maxSmlSeq         = null;
+
+        },
+        searchQustDetl: function(row) {
+            let $this = this;
+            
+            // if(!row.data.qustTypeGrpNo) {
+            //     return false;
+            // }
+
+            // $this.rsltDetl              = [];
+            // $this.gridDetl              = [];            
+            // $this.seltQustTypeGrpNm     = '';
+            // $this.seltQustTypeGrpNo     = null;            
+            // $this.params.qustTypeGrpNo  = null;
+            
+            if(!!row) {
+                $this.seltQustTypeGrpNm     = row.data.qustTypeGrpNm;
+                $this.seltQustTypeGrpNo     = row.data.qustTypeGrpNo;
+                $this.params.qustTypeGrpNo  = row.data.qustTypeGrpNo;
             }
 
-            $this.seltQustTypeGrpNm     = row.data.qustTypeGrpNm;
-            $this.seltQustTypeGrpNo     = row.data.qustTypeGrpNo;
-            $this.params.qustTypeGrpNo  = row.data.qustTypeGrpNo;
-            $this.noDataDetl            = '';
+            $this.clearDetl();
 
+            if(!$this.params.qustTypeGrpNo) {
+                return false;
+            }
+            
             $this.doPost('/ses/stnd/qustTypeMng/searchQustDetlList.ss', $this.params).then(
                 function(response) {
-
                     if(response.data['rtnCd'] == '00') {
                         if(response.data['rtnData']['qustDetlList'].length > 0) {
-                            
-                            $this.rsltDetl          = [];
-                            $this.gridDetl          = [];
-                            
                             $.each(response.data['rtnData']['qustDetlList'], function(index, item) {
                                 $this.gridDetl.push({
                                     crud:           'U',
@@ -818,6 +829,7 @@ export default {
                         $this.alert(response.data['rtnMsg']);
                     }
                     console.log("jcw detl 저장 후 response :: ", response);
+                    $this.searchQustDetl();
                 }, 
                 function(error) {
                     $this.alert(error.response.data['rtnMsg']);

@@ -109,7 +109,7 @@
                                 <Button label="Excel download" icon="pi pi-file-excel" v-on:click="downExcel"></Button>
                             </div>
                             <div class="search_area">
-                                <Dropdown v-model="selectedSrvyEnfcYy"   :options="srvyEnfcYyList"      optionLabel="val"  @keyup.enter="enterKey()"/>
+                                <!-- <Dropdown v-model="selectedSrvyEnfcYy"   :options="srvyEnfcYyList"      optionLabel="val"  @keyup.enter="enterKey()"/> -->
                                 <Dropdown v-model="selectedSrvyNm"       :options="srvyNmList"          optionLabel="val"  @keyup.enter="enterKey()"/>
                                 <Dropdown v-model="selectedSrvyPrcsStat" :options="srvyPrcsStatList"    optionValue="cdVal" optionLabel="cdNm" placeholder="완료/미완료" />
                                 <Button label="검색" class="p-button-sm" @click="searchJobStrsEvlRslt(true)"></Button>
@@ -347,6 +347,10 @@
 
                 $this.params.rowCount = $this.paging.rowCount;                
 
+                // 시행년도 조회 조건 사용 안하기로 하여 null처리
+                $this.params.srvyEnfcYy = null;
+                $this.selectedSrvyEnfcYy.key = null;
+
                 const params = $this.params;
                 params.trgtOrgNm        = $this.selectedOrgId;
                 params.trgtEmpNm        = $this.selectedEmpNm;
@@ -416,12 +420,12 @@
             },
             chkValid: function() {
                 let $this = this;
-                if(WebUtil.isNull($this.selectedSrvyEnfcYy.key) || WebUtil.isNull($this.selectedSrvyNm.key)) {
-                    this.alert("시행연도 및 설문명 조회 조건은 필수 입력입니다.");
-                    return false;
-                }
-                if(WebUtil.isNull($this.selectedSrvyEnfcYy.key) || WebUtil.isNull($this.selectedSrvyNm.key)) {
-                    this.alert("시행연도 및 설문명 조회 조건은 필수 입력입니다.");
+                // if(WebUtil.isNull($this.selectedSrvyEnfcYy.key) || WebUtil.isNull($this.selectedSrvyNm.key)) {
+                //     this.alert("시행연도 및 설문명 조회 조건은 필수 입력입니다.");
+                //     return false;
+                // }
+                if(WebUtil.isNull($this.selectedSrvyNm.key)) {
+                    this.alert("설문명 조회 조건은 필수 입력입니다.");
                     return false;
                 }
                 if(WebUtil.isNull($this.params.orgId) && WebUtil.isNull($this.params.userId)) {

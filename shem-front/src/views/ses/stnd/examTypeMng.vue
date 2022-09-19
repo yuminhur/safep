@@ -408,6 +408,16 @@ export default {
                 }
             );
         },
+        clearDetl() {
+            let $this = this;
+
+            $this.rsltDetl          = [];
+            $this.gridDetl          = [];
+            $this.noDataDetl        = '';
+            $this.reqDataDetl       = [];
+            $this.chkAllBase        = 'N';
+            $this.chkAllDetl        = 'N';
+        },
         searchExamDetl: function(row) {
             let $this = this;
 
@@ -424,18 +434,16 @@ export default {
                 $this.seltExamTypeNm    = row.data.examTypeNm;
                 $this.seltExamTypeNo    = row.data.examTypeNo;
                 $this.params.examTypeNo = row.data.examTypeNo;
-            }            
+            }
 
+            $this.clearDetl();
+
+            if(!$this.params.examTypeNo) {
+                return false;
+            }
+            
             $this.doPost('/ses/stnd/examTypeMng/searchExamDetlList.ss', $this.params).then(
                 function(response) {
-
-                    $this.rsltDetl          = [];
-                    $this.gridDetl          = [];
-                    $this.noDataDetl        = '';
-                    $this.reqDataDetl       = [];
-                    $this.chkAllBase        = 'N';
-                    $this.chkAllDetl        = 'N';
-
                     if(response.data['rtnCd'] == '00') {
                         if(response.data['rtnData']['examDetlList'].length > 0) {                        
                             $.each(response.data['rtnData']['examDetlList'], function(index, item) {
