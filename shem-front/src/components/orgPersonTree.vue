@@ -65,8 +65,8 @@ export default {
             let $this = this;
             $this.isOpen      = true;
 
-            console.log($this.selectionMode);
-            console.log($this.setInitData);
+            // console.log($this.selectionMode);
+            // console.log($this.setInitData);
 
             $this.selectedKeys = {};
             $this.expandedKeys = {};
@@ -259,7 +259,7 @@ export default {
                     extractKeys.push(key);
                 }
             });
-            console.log(extractKeys);
+            // console.log(extractKeys);
             return extractKeys;
         },
         keysLog() {
@@ -268,7 +268,7 @@ export default {
         }
     },
     watch() {
-        console.log(this.selectedKeys);
+        // console.log(this.selectedKeys);
     },
     mounted: function() {
         let $this = this;

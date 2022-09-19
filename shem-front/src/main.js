@@ -10,6 +10,7 @@ import mitt from 'mitt'
 import globalMethods from '@/utils/globalMethods.js'
 import { WebUtil } from '@/utils/webUtil.js'
 import PrimeVue from 'primevue/config';
+import locale from '@/utils/locales.js'
 
 /**
  * vue3-cookies
@@ -81,7 +82,7 @@ app.config.globalProperties.WebUtil = WebUtil;
 
 app.use(router);
 app.use(store);
-app.use(PrimeVue);
+app.use(PrimeVue, locale);
 // app.use(emitter);
 // app.use(VueCookies, {
 //     // expireTimes: 60 * 60 * 24 * 30, // 1달
