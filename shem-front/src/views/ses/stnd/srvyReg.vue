@@ -205,7 +205,7 @@ export default {
                 delYn:          'N'
             };
             $this.result                = {};
-            $this.selectedSrvyEnfcYy    = null;
+            $this.selectedSrvyEnfcYy    = DateUtil.getCurrDate('YYYY');
             $this.selectedSrvyDiv       = null;
             $this.selectedSrvyPerFr     = null;
             $this.selectedSrvyPerTo     = null;
