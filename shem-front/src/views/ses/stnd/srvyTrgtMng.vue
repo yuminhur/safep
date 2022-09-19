@@ -268,7 +268,6 @@ export default {
                 $this.maxSrvyNo();
                 $this.valStat = 'N'
             }
-            $this.scrollDisable();
         },
         //설문대상 팝업 
         srvyTrgtDetlPopup()
@@ -289,7 +288,6 @@ export default {
                 $this.params.srvyNo    = '' ;
                 $this.params.srvyDivCd = '' ;
             }
-            $this.scrollAble();
         }
     },
     updated () {
@@ -299,7 +297,14 @@ export default {
     
     },
     watch: {
-    
+        'showYn': function(newVal){
+            let $this = this;
+            if(newVal==true){
+                $this.scrollDisable();
+            }else{
+                $this.scrollAble();
+            }
+        }    
     },
     mounted() {
         let $this = this;

@@ -403,7 +403,6 @@ export default {
                 $this.valStat = 'N'
                 $this.maxSrvyNo();
             }
-            $this.scrollDisable();
         },
         authDetlPopup(){
             let $this = this
@@ -432,7 +431,6 @@ export default {
                 $this.searchRsltSrchAuthBaseList(true);
                 
                 SessionUtil.removeStorageData('rsltSrchAuthSrvyinfo');
-                $this.scrollAble();
             }
             //팝업창 미저장 시
             if(saveYn =='N' && $this.valStat =='N'){
@@ -456,7 +454,14 @@ export default {
     
     },
     watch: {
-    
+        'showYn': function(newVal){
+            let $this = this;
+            if(newVal==true){
+                $this.scrollDisable();
+            }else{
+                $this.scrollAble();
+            }
+        }    
     },
     mounted() {
         let $this = this;
