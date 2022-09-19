@@ -188,14 +188,23 @@ export default {
         },
         initData() {
             let $this = this;
-
+            let srvyInfo = $this.WebUtil.getStorageData("srvyMngQust");
+            if ( !!srvyInfo ) {
+                $this.WebUtil.removeStorageData("srvyMngQust")
+                $this.params.srvyEnfcYy = srvyInfo.srvyEnfcYy;
+                $this.params.srvyDivCd  = srvyInfo.srvyDivCd;
+                $this.params.srvyNo     = srvyInfo.srvyNo;
+                $this.searchSrvyNm();
+                $this.searchQustInfo();
+            }
         },
         initCodeList() {
 
             let $this = this;
 
             // 시행년도 
-            $this.getCurYrList(5, $this.codes.srvyEnfcYyList);   
+            $this.getCurYrList(5, $this.codes.srvyEnfcYyList);
+
             // 설문구분
             $this.getCmonCdList("SRVY_DIV_CD", $this.codes.srvyDivCdList);
         },
@@ -203,8 +212,8 @@ export default {
         //시행_연도-선택
         selectSrvyEnfcYy: function() {
             let $this = this;
-            $this.params.srvyDivCd = '' ;
-            $this.params.srvyNo    = '' ;
+            $this.params.srvyDivCd = '';
+            $this.params.srvyNo    = '';
             $this.qustTypeList     = [];
         }, 
         //설문_구분_선택
@@ -397,6 +406,14 @@ export default {
             });
         }
     },
+    // watch: {
+    //     'codes.srvyDivCdList': function(newVal, oldVal) {
+    //         console.log(newVal, oldVal);
+    //         if ( !!newVal && !oldVal) {
+    //             this.searchQustInfo();
+    //         }
+    //     }
+    // },
     mounted: function() {
         let $this = this;
         $this.init();
