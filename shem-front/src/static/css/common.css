@@ -1,6 +1,6 @@
 /*공통*/
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;600;700;900&display=swap');
-body {margin:0px;color:#383737;background:#fafafa;font-size:15px;font-family: 'Noto Sans KR', sans-serif;}
+body {margin:0px;color:#383737;background:#fafafa;font-size:15px;font-family: 'Noto Sans KR', sans-serif; overflow: hidden; }
 a {cursor:pointer;color:#383737;text-decoration:none;}
 ul, li {list-style:none;}
 ul {padding:0px;margin:0;}
