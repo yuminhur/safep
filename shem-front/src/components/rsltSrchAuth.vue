@@ -1,0 +1,269 @@
+<template>
+        <!-- 검색 영역 -->
+        <ul class="search_list">
+            <li>
+                <span class="dot_text">소속</span><br>
+                <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model.trim="params.unitFullName" placeholder="소속" v-on:keyup.enter="searchRsltSrchAuth(true)"/>
+                <!-- <a class="tree_btn" v-on:click="showYn= true">검색</a> -->
+            </li>
+            <li>
+                <span class="dot_text">성명</span><br>
+                <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model.trim="params.displayName" placeholder="성명" v-on:keyup.enter="searchRsltSrchAuth(true)"/>
+            </li>
+            <li>
+                <span class="dot_text">ID</span><br>
+                <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model.trim="params.socialPerId" placeholder="ID" v-on:keyup.enter="searchRsltSrchAuth(true)"/>
+            </li>
+            <li>
+                <Button label="검색" class="authority_btn p-button-sm" v-on:click="searchRsltSrchAuth(true)" />
+            </li>
+        </ul>
+        <div class="line"></div>
+
+        <!-- 조회목록 -->
+        <DataTable  
+            class="p-datatable-sm"  
+            dataKey="id"
+            :value="srch.rsltList"
+            v-model:first="params.first"
+            v-model:rows="paging.rowCount"
+            :lazy="true" 
+            :rowHover="true" 
+            :paginator="true"
+            :rowsPerPageOptions="paging.rowsPerPageOptions" 
+            @page="onPage($event)"
+            responsiveLayout="scroll">    
+            <template #header>
+                <span class="authority_list_tit">조회목록</span>
+                <div style="text-align:right">
+                    <Button icon="pi pi-plus" class="table_icons_s" v-on:click="plusSelect"></Button>
+                </div>
+            </template>
+            <ColumnGroup type="header">
+                <Row>
+                    <Column style="width:6%">
+                        <template #header>
+                            <Checkbox :binary="true" value="N" trueValue="Y" falseValue="N" v-model="srch.checkAll" v-on:change="checkAll('srch')" />
+                        </template>
+                    </Column>
+                    <Column header="소속" />
+                    <Column header="성명" style="width:16%" />
+                    <Column header="ID"   style="width:12%" />
+                    <Column header=""     style="width:6%"/>
+                </Row>
+            </ColumnGroup>
+            <Column>
+                <template #body={data}>
+                    <Checkbox :binary="true" value="N"  trueValue="Y" falseValue="N" v-model="data.checkYn" v-on:change="checkBoxSelect('srch')"/>
+                </template>
+            </Column>
+            <Column field="unitFullName" style="text-align:left;"></Column>
+            <Column field="displayName"  style="width:16%" ></Column>
+            <Column field="socialPerId"  style="width:12%" ></Column>
+            <Column style="width:6%">
+                <template #body={data}>
+                    <Button icon="pi pi-plus" class="table_icons_s" v-on:click="plusOne(data)"></Button>
+                </template>
+            </Column>
+        </DataTable>
+        <div class="line"></div>
+
+        <!-- 저장목록 -->
+        <DataTable  
+            class="p-datatable-sm"  
+            dataKey="id2"
+            responsiveLayout="scroll"
+            :value="insrt.rsltList"
+            :rowHover="true" 
+        >   
+            <template #header>
+                <span class="authority_list_tit"> 저장목록</span>
+                <div style="text-align:right;">
+                    <Button  icon="pi pi-minus" class="table_icons_s" style="background-color: #F5F5F5;" ></Button>
+                </div>
+            </template>
+            <ColumnGroup type="header">
+                <Row>
+                    <Column style="width:6%">
+                        <template #header>
+                            <Checkbox :binary="true" value="N" trueValue="Y" falseValue="N" v-model="insrt.checkAll" v-on:change="checkAll('insrt')" />
+                        </template>
+                    </Column>
+                    <Column header="소속" />
+                    <Column header="성명" style="width:16%"/>
+                    <Column header="ID"   style="width:12%"/>
+                    <Column header=""     style="width:6%"/>
+                </Row>
+            </ColumnGroup>
+            <Column field="result">
+                <template #body="{data}">
+                    <Checkbox :binary="true" value="N"  trueValue="Y" falseValue="N" v-model="data.checkYn" v-on:change="checkBoxSelect('insrt')"/>
+                </template>
+            </Column>  
+            <Column field="unitFullName" style="text-align:left;"></Column>
+            <Column field="displayName"  style="width:16%" ></Column>
+            <Column field="socialPerId"  style="width:12%" ></Column>
+            <Column style="width:6%">
+                <template #body={data}>
+                    <Button icon="pi pi-minus" class="table_icons_s" :value="data"></Button>
+                </template>
+            </Column>
+        </DataTable>
+</template>
+
+<script>
+import baseMixins from '@/views/mixins/baseMixins.vue'
+import { WebUtil} from '@/utils/webUtil.js'
+import InputText     from 'primevue/inputtext' 
+import Button        from 'primevue/button'
+import DataTable     from 'primevue/datatable'
+import ColumnGroup   from 'primevue/columngroup'
+import Column        from 'primevue/column'
+import Row           from 'primevue/row'
+import Checkbox      from 'primevue/checkbox'
+import { SessionUtil } from '@/utils/sessionUtil'
+
+
+export default 
+{
+    mixins : [baseMixins]
+  , props  : {
+        'trgtType': {
+            type     : String
+          , default  : 'srch'
+          , required : true
+        }
+    }    
+  , components: {
+        InputText
+      , Button 
+      , DataTable
+      , ColumnGroup
+      , Column
+      , Row
+      , Checkbox
+  }           
+  , data   (){
+        return{
+            params: {    
+                paging       : 'Y'
+              , currentIndex : 0
+              , totalCopunt  : 0
+              , first        : 0
+              , unitFullName : '' //소속
+              , displayName  : '' //성명
+              , socialPerId  : '' //ID
+            }
+          , codes : {
+           }  
+          , srch  : {
+                rsltList     : []  //조회_목록
+              , checkAll     : 'N' //조회목록_전체선택
+              , selectData   : []  //선택_데이터
+          }
+          , insrt  : {
+                rsltList     : []  //저장_목록
+              , checkAll     : 'N' //저장목록_전체선택
+          }
+        }
+    }
+  , methods: {
+        init(){
+            let $this = this;
+            $this.initData();
+        }
+      , initData(){
+            let $this = this;
+        
+      }
+      , initCodes(){
+
+      }
+      , searchRsltSrchAuth(isSearch){
+            let $this = this;    
+            
+            let srvyInfo = SessionUtil.getStorageData('rsltSrchAuthSrvyinfo');
+            $this.params.srvyDivCd = srvyInfo.srvyDivCd;
+            $this.params.srvyNo    = srvyInfo.srvyNo;
+            
+            $this.codes.srchRsltList = [];
+
+            if ( isSearch ) 
+            {
+                $this.params.currentIndex = 0;
+                $this.params.first        = 0;
+            }
+            let params = _.extend({}, $this.paging, $this.params);
+            $this.doPost("/ses/stnd/rsltSrchAuthMng/searchRsltSrchAuthDetlList.ss", params).then(function(response)
+            {
+                if ( response.data.rtnCd === '00' )
+                {
+                    $this.srch.rsltList      = response.data.rtnData.rsltSrchAuthList;
+                    $this.params.totalCount  = response.data.totalCount;
+
+                    $this.srch.rsltList.forEach(function(item){
+                        item['checkYn'] = 'N';
+                    })
+                }
+                else
+                {
+                    $this.params.totalCount = 0;
+                    //$this.alert(response.data.rtnMsg);    
+                }
+            });
+        }
+        //체크박스_개별선택
+      , checkBoxSelect(div)
+       {
+        let $this = this;
+        //전체선택 해지 기능
+        // let checkYnCnt = $this[div].rsltList.filter(item => item.checkYn == 'N');
+        
+        // if(checkYnCnt.length == 0){
+        //     $this[div].checkAll = 'Y'
+        // }else{
+        //     $this[div].checkAll = 'N'
+        //}
+       }
+        //체크박스_전체선택
+      , checkAll(div) 
+        {
+            let $this = this;
+            console.log(div);
+            console.log($this[div].rsltList);
+            if($this[div].checkAll == 'Y') {
+                $this[div].rsltList.forEach(item => item.checkYn = 'Y');
+            } else {
+                $this[div].rsltList.forEach(item => item.checkYn = 'N');
+            }
+            console.log( $this.insrt.rsltList);
+        }
+        //더하기_선택데이터
+      , plusSelect(){
+            let $this = this;
+            
+            $this.insrt.rsltList = [...new Set([...$this.insrt.rsltList, ...$this.srch.rsltList.filter(item => item.checkYn == 'Y')])];
+            $this.srch.checkAll = 'N'
+            $this.insrt.checkAll = 'N'
+            $this.srch.rsltList.forEach(item => item.checkYn = 'N');
+            $this.insrt.rsltList.forEach(item => item.checkYn = 'N');
+      } 
+        //더하기_개별
+      , plusOne(data){
+            let $this = this;
+            $this.srch.selectData = $this.srch.selectData.concat(data);
+            $this.insrt.rsltList = [...new Set([...$this.insrt.rsltList, ...$this.srch.selectData])];
+        }
+      , onPage(event) 
+        {
+            this.params.currentIndex = event.page;
+            this.searchRsltSrchAuth(false);
+        },
+    }
+  , mounted(){
+        let $this = this;
+        $this.init();
+  } 
+}
+
+</script>
