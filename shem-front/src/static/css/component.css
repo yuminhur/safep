@@ -26,6 +26,7 @@
  
 /*table*/
 .vue-html2pdf .layout-container[data-v-1bae9565] {background-color:none;}
+.p-datatable-scrollable .p-datatable-tbody > tr > td {flex:none !important;display:block !important;}
 .p-datatable .p-datatable-header {background-color:#fff;border:none;padding:0 0 0.6rem;}
 .p-datatable .p-paginator-bottom {margin-top:15px;border:0px;}
 .p-paginator .p-paginator-pages .p-paginator-page.p-highlight {border-radius:50%;}
@@ -151,4 +152,4 @@
 .p-tabview .p-tabview-nav li.p-highlight .p-tabview-nav-link {border-color: #002452;color: #002452;}
 
 /*loading*/
-.p-component-overlay {background-color:rgba(0, 0, 0, 0.1);}
+.p-component-overlay {background-color:rgba(0, 0, 0, 0.1) !important;}
