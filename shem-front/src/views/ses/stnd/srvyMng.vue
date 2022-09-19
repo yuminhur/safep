@@ -123,7 +123,7 @@
                             {{rslt.data.srchCnt}}
                         </template>
                         <template v-else>                    
-                            <Button type="button" label="등록" class="p-button-primary" @click="srchReg()"></Button>  
+                            <Button type="button" label="등록" class="p-button-primary" @click="rsltSrchAuthDetlPopup(rslt.data)"></Button>  
                         </template>
                     </template>
                 </Column>
@@ -139,10 +139,19 @@
             </DataTable>
         </div>
     </div>
-    <SrvyTrgtDetl
-        ref="srvyTrgtDetl"
-        @onClose="searchSrvyMngList">
-    </SrvyTrgtDetl>
+
+    <div v-if="trgtShowYn">
+        <SrvyTrgtDetl
+            ref="srvyTrgtDetl">
+        </SrvyTrgtDetl>
+    </div>
+
+    <div v-if="srchShowYn">
+        <RsltSrchAuthDetl
+            ref="rsltSrchAuthDetl">
+        </RsltSrchAuthDetl>
+    </div>
+    
     <SrvyReg
         ref="srvyReg"
         @onClose="searchSrvyMngList">
@@ -159,6 +168,7 @@ import router           from '@/router'
 
 import SrvyReg          from '@/views/ses/stnd/srvyReg.vue'
 import SrvyTrgtDetl     from '@/views/ses/stnd/srvyTrgtDetl.vue'
+import RsltSrchAuthDetl from '@/views/ses/stnd/rsltSrchAuthDetl.vue'
 import InputText        from 'primevue/inputtext' 
 import Dropdown         from 'primevue/dropdown'
 import DataTable        from 'primevue/datatable'
@@ -171,7 +181,7 @@ import Calendar         from 'primevue/calendar'
 
 export default {
     components: {
-        SrvyReg, SrvyTrgtDetl, InputText, Dropdown, DataTable, Row, ColumnGroup, Column, Button, Checkbox, Calendar
+        SrvyReg, SrvyTrgtDetl, RsltSrchAuthDetl, InputText, Dropdown, DataTable, Row, ColumnGroup, Column, Button, Checkbox, Calendar
     },
     mixins: [baseMixins],
     data: function() {
@@ -202,7 +212,8 @@ export default {
             selectedSrvyPerTo:  '',
             prntSearch:         false,
             noData:             '',
-            showYn:             true
+            trgtShowYn:         false,
+            srchShowYn:         false
         }
     },
     methods: {
@@ -214,7 +225,6 @@ export default {
         initData: function() {
             let $this = this;
 
-            $this.showYn = false;
             $this.searchCdList();
             $this.searchCmonCdList();
         },
@@ -381,35 +391,56 @@ export default {
             });
 
         },
+        scrollDisable (){
+            $('html, body').addClass('hidden');
+        },
+        scrollAble (){
+            $('html, body').removeClass('hidden');
+        },
         //설문대상 팝업 
-        srvyTrgtDetlPopup: function(row) {
+        async srvyTrgtDetlPopup(row) {
             let $this = this;
 
-            $this.showYn = true;
-            console.log("jcw srvyTrgtDetlPopup row :: ", row);
-            console.log("jcw params :: ", $this.params);
-            // $this.$refs.srvyTrgtDetl.openPopup(row.srvyNo, row.srvyDivCd);
-            $this.$refs.srvyTrgtDetl.openPopup(1, 'WORK_CHAR');
+            await $this.preTrgtShowSet();
+            $this.openTrgtDetlPop(row);
         },
-        srchReg() {
-            router.push({
-                name: 'stnd/rsltSrchAuthMng'
-            });
+        async preTrgtShowSet() {
+            let $this = this;
+            $this.trgtShowYn = true;
         },
+        openTrgtDetlPop(row) {
+            let $this = this;
+            $this.scrollDisable();
+            $this.$refs.srvyTrgtDetl.openPopup(row.srvyNo, row.srvyDivCd);
+        },
+        //조회권한 팝업 
+        async rsltSrchAuthDetlPopup(row) {
+            let $this = this;
+
+            await $this.preSrchAuthShowSet();
+            $this.openRsltSrchAuthPop(row);
+        },
+        async preSrchAuthShowSet() {
+            let $this = this;
+            $this.srchShowYn = true;
+        },
+        openRsltSrchAuthPop(row) {
+            let $this = this;
+            $this.scrollDisable();
+            $this.$refs.rsltSrchAuthDetl.openPopup(row.srvyNo, row.srvyDivCd);
+        },
+        // srchReg() {
+        //     router.push({
+        //         name: 'stnd/rsltSrchAuthMng'
+        //     });
+        // },
         //팝업 닫기
-        async closePopup (saveYn, srvyNo, srvyDivCd)
+        async closePopup ()
         {
             let $this = this;
-            $this.showYn = false;
-            // if(saveYn == 'Y'){
-            //     $this.params.srvyNo    = srvyNo    ;
-            //     $this.params.srvyDivCd = srvyDivCd ;
-            //     $this.searchSrvycodes(true);
-            // }else if($this.valStat =='N'){
-            //     $this.params.srvyNo    = '' ;
-            //     $this.params.srvyDivCd = '' ;
-            // }
-            // $this.scrollAble();
+            $this.trgtShowYn = false;
+            $this.srchShowYn = false;
+            $this.scrollAble();
         }
     },
     updated: function () {
@@ -419,7 +450,7 @@ export default {
     
     },
     watch: {
-    
+
     },
     mounted: function() {
         let $this = this;
