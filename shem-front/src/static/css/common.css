@@ -47,9 +47,11 @@ ul {padding:0px;margin:0;}
 header {width:100%;background:#fff;}
 header .top {padding:24px 0px;}
 header .top .right {text-align:right;color:#666666;}
-header .top .right .user_info {font-weight:700;overflow: hidden;}
+header .top .right .user_info {font-weight:700;}
+header .top .right .user_info:after {clear:both;content:'';display: block;}
 header .top .right .user_info > div {float:left;margin-top:7px;}
 header .top .right .user_info > div a {font-weight:400;font-size:14px;color:#909090 !important;}
+header .top .right .user_info > div a:hover {color:#666 !important;transition:0.3s;}
 header .top .right .user_info span:last-child {margin-left:5px;}
 header .top .right .user_info img {width:35px;height:35px;margin-right:8px;border-radius:50%;border:1px solid #e3e3e3;display:block;float:left;}
 header .top .logo {width:200px;margin-bottom:-5px;}
@@ -61,6 +63,8 @@ header nav .menu li:hover {font-weight:700;border-bottom:2px solid #002452;trans
 header nav .menu li .sub_menu {width:230px;background-color:#fff;box-shadow: 0 8px 16px rgb(14 42 71 / 10%);position:absolute;top:61px;display:none;z-index:1000;}
 header nav .menu li .sub_menu a {font-size:16px;display:block;height:50px;line-height:50px;transition:0.2s;color:#6A6A6A;font-weight:normal;background-color:#fff;}
 header nav .menu li .sub_menu a:hover {background-color:#F5FBFF;color:#002452;font-weight:500;}
+.navi_home {border:1px solid #002452;padding:4px 10px;border-radius:3px;background-color: #fff;}
+.navi_home:hover {transition:0.3s;filter: brightness(0.9);}
 
 /*footer*/
 footer {color:#BEBEBE;text-align:center;background:transparent;font-size:14px;width:100%;}
@@ -158,7 +162,7 @@ footer .w1200 {border-top:1px solid #e3e3e3;padding:25px 0px;}
 /*팝업 공통*/
 .popup_wrap {position:absolute;top:0;left:0;background:rgba(0, 0, 0, 0.85);width:100%;height:100%;position:fixed;z-index:1000;}
 .popup_wrap .popup_box {width:950px;background:#fff;border:1px solid #e3e3e3;border-radius:10px;position:absolute;padding:80px 0;top:50%;left:50%;transform:translate(-50%,-50%);overflow: hidden;}
-.popup_wrap .popup_box .trees_wrap {overflow: hidden;width:782.5px;}
+.popup_wrap .popup_box .trees_wrap {overflow: hidden;width:782.5px;height:}
 .popup_wrap .popup_box .trees_wrap > div {float:left;}
 .popup_wrap .popup_box .trees_wrap > div:last-child {margin-left:20px;}
 .popup_wrap .popup_box .btn_next_sm {display:inline-block;}
@@ -167,7 +171,7 @@ footer .w1200 {border-top:1px solid #e3e3e3;padding:25px 0px;}
 .popup_wrap .tree_wrap {width:380px;height:550px;border:1px solid #e3e3e3;border-radius:5px;margin:auto;margin-top:20px;padding:5px;}
 .popup_wrap .popup_box_s .tree_wrap {width:440px !important;}
 .popup_wrap .tree_wrap .p-tree {border:0px;padding:0.5rem;}
-.popup_wrap .popup_box .chart_wrap {width:800px;height:535px;overflow-y:scroll;box-sizing: border-box;}
+.popup_wrap .popup_box .chart_wrap {width:800px;height:610px;overflow-y:auto;box-sizing: border-box;}
 .popup_wrap .popup_close {position: absolute;top:20px;right:20px;color:#7E7E7E;}
 
 /*table 공통*/
