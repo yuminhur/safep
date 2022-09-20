@@ -19,6 +19,8 @@ public class JobStrsEvlRefMngServiceImpl implements JobStrsEvlRefMngService
    @Resource(name="sqlSessionTemplate")
    private SqlSessionTemplate dao;
    private final Logger log = LogManager.getLogger(this.getClass());  
+   
+   
    //참고치기본 조회	
    public List<Map<String, Object>> searchRefBaseList(Map<String, Object> params)
    {  
@@ -111,7 +113,6 @@ public class JobStrsEvlRefMngServiceImpl implements JobStrsEvlRefMngService
        int saveCnt = 0;
        
        List<Map<String, Object>> refDetlList = (List<Map<String, Object>>) params.get("refDetlList");
-       Object refNo = params.get("refNo");
        
        int cnt = 0;
        cnt = dao.selectOne("stnd.jobStrsEvlRefMng.searchDetlCnt", params);

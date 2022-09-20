@@ -60,6 +60,7 @@ public class RsltSrchAuthMngServiceImpl implements RsltSrchAuthMngService
    @Transactional
    public void saveRsltSrchAuthData(Map<String, Object> params) throws BizException
    {
+	  log.debug("params얌"+params); 
 	  int saveCnt = 0;
 	  if(params.get("crud").equals("D")) {
 		  saveCnt += this.deleteRsltSrchAuthData(params);

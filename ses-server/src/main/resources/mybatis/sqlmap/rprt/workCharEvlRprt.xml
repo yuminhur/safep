@@ -36,18 +36,18 @@
              , WCER.SAFE_KNOW_VAL                                  AS SAFE_KNOW_VAL            --안전_지식_값
              , WCER.SAFE_BHVR_AVG_VAL                              AS SAFE_BHVR_AVG_VAL        --안전_행동_평균_값	
              , WCER.SAFE_BHVR_AVG_GRAD                             AS SAFE_BHVR_AVG_GRAD       --안전_행동_평균_등급          
-             , WCER.SAFE_BHVR_AVG_VAL||'/'||SAFE_BHVR_AVG_GRAD     AS SAFE_BHVR_AVG_VAL_GRAD   --안전_행동_평균_값/등급	             
+             , WCER.SAFE_BHVR_AVG_VAL||' / '||SAFE_BHVR_AVG_GRAD     AS SAFE_BHVR_AVG_VAL_GRAD   --안전_행동_평균_값/등급	             
              , WCER.MSTK_VAL                                       AS MSTK_VAL                 --실수_값	                            
              , WCER.OFNS_VAL                                       AS OFNS_VAL                 --위반_값	                            
              , WCER.MTAL_CONF_VAL                                  AS MTAL_CONF_VAL            --심적_갈등_값                           
              , WCER.HLTH_PRBL_VAL                                  AS HLTH_PRBL_VAL            --건강_문제_값                           
              , WCER.ISCR_BHVR_AVG_VAL                              AS ISCR_BHVR_AVG_VAL        --불안전_행동_평균_값                       
              , WCER.ISCR_BHVR_AVG_GRAD                             AS ISCR_BHVR_AVG_GRAD       --불안전_행동_평균_등급                  
-             , WCER.ISCR_BHVR_AVG_VAL||'/'||ISCR_BHVR_AVG_GRAD     AS ISCR_BHVR_AVG_VAL_GRAD   --불안전_행동_평균_값/등급	                    
+             , WCER.ISCR_BHVR_AVG_VAL||' / '||ISCR_BHVR_AVG_GRAD     AS ISCR_BHVR_AVG_VAL_GRAD   --불안전_행동_평균_값/등급	                    
              , WCER.BRK_BHVR_VAL                                   AS BRK_BHVR_VAL             --이탈_행동_값	                        
              , WCER.SAFE_KNLG_VAL                                  AS SAFE_KNLG_VAL            --안전_소양_값	                        
              , WCER.SAFE_KNLG_GRAD                                 AS SAFE_KNLG_GRAD           --안전_소양_등급                        
-             , WCER.SAFE_KNLG_VAL||'/'||SAFE_KNLG_GRAD             AS SAFE_KNLG_VAL_GRAD       --안전_소양_값/등급	 	                        
+             , WCER.SAFE_KNLG_VAL||' / '||SAFE_KNLG_GRAD             AS SAFE_KNLG_VAL_GRAD       --안전_소양_값/등급	 	                        
              , WCER.ACDT_EXPR_DGR_VAL                              AS ACDT_EXPR_DGR_VAL        --사고_경험_정도_값	 
              , ST.TRGT_USER_ID                                As TRGT_USER_ID        --설문_대상_ID 
              , CASE WHEN ST.SRVY_PRCS_STAT_CD = 'INCPL' THEN 'N' ELSE 'Y'END CPL_YN            --설문_완료_여부	                    
