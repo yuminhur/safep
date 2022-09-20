@@ -2,8 +2,11 @@
     <div class="w1200 center cont_s">
         <div class="survey_end login_wrap">
             <div class="login_tit">
+                <img :src="require('@/static/img/custom/logo.png')">
+                <!--
                 <b>DK SHE</b><br>
                 <span>Safety, Health, Enviroment</span>
+                -->
             </div>
             <div class="id"><input type="text" class="textBox" v-model="params.userId" placeholder="아이디" @keyup.enter="login"/></div>
             <div class="pw"><input type="password" class="textBox" v-model="params.userPw" placeholder="비밀번호" @keyup.enter="login"/></div>

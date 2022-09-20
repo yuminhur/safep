@@ -10,7 +10,7 @@
                     </OrgPersonTree>
                 </div>
             </div>
-            <div class="w1600 border_box left">
+            <div class="w1600 border_box left srch">
                 <div class="tit_d">근로자 안전특성 평가 결과</div>
                 <div class="wrap_chart" style="height: calc(100vh - 143px)">
                     <DataTable
@@ -101,7 +101,7 @@
                         </Column>
                     </template>
                     <template #empty>
-                        <div class="nodata_alret">{{noData}}</div>
+                        <div class="nodata_alret">{{paging.noData}}</div>
                     </template>
                 </DataTable>
             </div>
@@ -184,10 +184,8 @@
                             <div class="table_pf">
                                 <div><img :src="IMAGE_URL + rlst.data.trgtUserId" /></div>
                                 <div>
-                                    <b>{{rlst.data.empNm}}&nbsp;{{rlst.data.titleNm}}</b>
-    -->
-                                    <!-- <br> <span>{{rlst.data.levelNm}}</span> --> <!-- 김민석 과장 요청으로 주석 -->
-    <!--
+                                    <b>{{rslt.data.empNm}}</b>
+                                    <span>{{rslt.data.titleNm}}</span>
                                 </div>
                             </div>
                     </template>

@@ -11,7 +11,7 @@
                     </OrgPersonTree>
                 </div>
             </div>
-            <div class="w1600 border_box left">
+            <div class="w1600 border_box left srch">
                 <div class="tit_d">직무스트레스 평가 결과</div>
                 <div class="wrap_chart" style="height: calc(100vh - 143px)">
                     <!-- <DataTable 
@@ -143,13 +143,14 @@
                     </Column>
                     <Column field="avgVal" style="width:7%"></Column>
                     <Column field="refVal" style="width:7%"></Column>
-                    <Column field="rsltCntn" style="width:43.95%">
+                    <Column field="rsltCntn" style="width:43.95%; padding:0.65rem !important;" class="strs_result">
                         <template #body="rslt">
-                            <template v-if="!!rslt.data.refVal">
+                            <template v-if="rslt.data.refVal">
+                                <div>
                                 귀하의 항목별 점수와 참고치는 <strong>{{rslt.data.refVal}}</strong>입니다.
-                                <br>점수가 <strong>{{rslt.data.str1}}</strong> 직무스트레스가 상대적으로 <strong>{{rslt.data.str2}}</strong> 것을 의미합니다.
+                                점수가 <strong>{{rslt.data.str1}}</strong> 직무스트레스가 상대적으로 <strong>{{rslt.data.str2}}</strong> 것을 의미합니다.
                                 <br>각 항목별 참고치의 점수가 낮은 방향으로 <strong>유지</strong>가 필요합니다.
-
+                                </div>
                             </template>
                         </template>                
                     </Column>
@@ -168,7 +169,7 @@
                     </Column>
                     </template>
                     <template #empty>
-                        <div class="nodata_alret">{{noData}}</div>
+                        <div class="nodata_alret">{{paging.noData}}</div>
                     </template>
                 </DataTable>
             </div>

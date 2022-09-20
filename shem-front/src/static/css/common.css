@@ -16,7 +16,7 @@ table tr {padding:0;}
 .tit_box {margin-bottom:80px;}
 .tit_a {font-size:28px;font-weight:700;color:#002452;}
 .tit_b {font-size:30px;font-weight:bold;color:#002452;}
-.tit_c {font-size:26px;font-weight:500;color:#002452;text-align:center;}
+.tit_c {font-size:26px;font-weight:500;color:#002452;text-align:center;margin-bottom:10px;}
 .tit_d {font-size:20px;font-weight:700;color:#002452;width:100%;text-align:left;border-bottom:1px solid #e3e3e3;padding-bottom:15px;}
 .sub_tit_a {font-size:16px;color:#737373;margin-top:10px;font-weight:500;}
 .sub_tit_b {font-size:16px;color:#737373;margin-top:10px;font-weight:500;}
@@ -77,7 +77,8 @@ footer .w1200 {border-top:1px solid #e3e3e3;padding:25px 0px;}
 .login_wrap {width:320px;}
 .login_btn {background-color:#002452;width:100%;height:48px;line-height:48px;color:#fff;font-weight:bold;cursor:pointer;border-radius:5px;margin-top:15px;}
 .login_btn:hover {filter: brightness(0.5);}
-.login_tit {margin-bottom:30px;}
+.login_tit {margin-bottom:20px;}
+.login_tit img {width:250px;}
 .login_tit b {color:#002452;font-size:26px;}
 .login_tit span {font-size:15px;color:#A0A0A0;font-weight:400;}
 .id input {width:100%;height:45px;border:1px solid #e3e3e3;border-radius:5px 5px 0px 0px;padding:10px 15px;margin-bottom:-1px;}
@@ -163,7 +164,7 @@ footer .w1200 {border-top:1px solid #e3e3e3;padding:25px 0px;}
 .tree_btn:hover {background:#E7E7E7;color:#666;border-radius:0px 3px 3px 0px;transition:0.5s;}
 
 /*팝업 공통*/
-.popup_wrap {top:0;left:0;background:rgba(0, 0, 0, 0.85);width:100%;height:100%;position:fixed;z-index:1000;}
+.popup_wrap {top:0;left:0;background:rgba(0, 0, 0, 0.85);width:100%;height:100%;position:fixed;z-index:1000;overflow:auto;}
 .popup_wrap .popup_box {width:950px;background:#fff;border:1px solid #e3e3e3;border-radius:10px;position:absolute;padding:60px 0;top:50%;left:50%;transform:translate(-50%,-50%);overflow: hidden;}
 .popup_wrap .popup_box .trees_wrap {overflow: hidden;width:782.5px;height:}
 .popup_wrap .popup_box .trees_wrap > div {float:left;}
@@ -211,12 +212,13 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 /*스트레스 평가 분석표 팝업*/
 .stress_chart {padding:30px;}
 .stress_chart .table_b:nth-child(2) tbody tr td:nth-child(2) {text-align:left;padding:10px 10px;}
-.stress_chart .table_align .table_a:first-child {float:left;width:20%;}
-.stress_chart .table_align .table_a:first-child tr td{padding:15px !important;}
-.stress_chart .table_align .table_a:last-child {float:right;width:76%;}
-.stress_chart .table_align .table_a:last-child tr td{padding:15px !important;text-align:center;}
+.stress_chart .table_align .table_a:first-child {float:left;width:28%;}
+.stress_chart .table_align .table_a:first-child tr td{padding:15px 50px !important;}
+.stress_chart .table_align .table_a:last-child {float:right;width:70%;}
+.stress_chart .table_align .table_a:last-child tr td{padding:15px 50px !important;text-align:center;}
 .excel_btn .p-button {background:#fff !important;color:#002452 !important;border:1px solid #002452 !important;}
 .excel_btn .p-button:enabled:hover {background-color:rgb(0,36,82,0.1) !important;}
+.strs_result {text-align:left !important;}
 
 /*primevue table
 .table_pf {overflow:hidden;margin:auto;display:inline-block;}
@@ -324,18 +326,20 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .wrap .wrap_cont .search_area .p-dropdown {width:160px;margin-right:8px;}
 .wrap .wrap_cont .search_area .p-button {background-color:#002452;border:0px;}
 .wrap .wrap_cont .search_area .p-button:hover {filter: brightness(0.5);transition: 0.3s;}
-.wrap .wrap_cont .table_pf {overflow:hidden;margin:auto;}
-.wrap .wrap_cont .table_pf div:first-child img {width:42px;height:42px;border-radius:50%;border:1px solid #e3e3e3;}
-.wrap .wrap_cont .table_pf div:first-child {height:42px;float:left;margin-left:26%;}
-.wrap .wrap_cont .table_pf div:last-child {float:left;margin-top:0.8rem;margin-left:10px;}
+.wrap .wrap_cont .table_pf {margin:auto;}
+.wrap .wrap_cont .table_pf:after {content:'';clear: both;display: block;}
+.wrap .wrap_cont .table_pf div:first-child {width:42px;height:42px;float:left;}
+.wrap .wrap_cont .table_pf div:first-child img {width:100%;height:42px;border-radius: 50%;border: 1px solid #e3e3e3;}
+.wrap .wrap_cont .table_pf div:first-child img {width:100%;height:4}
+.wrap .wrap_cont .table_pf div:last-child {margin-top:0.8rem;margin-left:10px;display:inline-block;}
 .wrap .wrap_cont .table_pf div:last-child b {font-size:16px;padding-right:3px;}
 .wrap .wrap_cont .table_pf div:last-child span {font-size:16px;display:inline;font-weight:400 !important;}
 .wrap .wrap_cont .wrap_chart {height:93.5% !important;overflow-y:auto;}
-.wrap .wrap_cont .p-datatable .p-datatable-thead > tr > th {padding:8px 0px !important;}
+.wrap .wrap_cont .p-datatable .p-datatable-thead > tr > th {padding:6px 0px !important;}
 .wrap .wrap_cont .p-button {padding:0.45rem 1rem;}
 .report_view {font-weight:bold;text-decoration: underline;}
 .wrap .wrap_cont .p-datatable .p-datatable-header {z-index:200;padding:0.6rem 0;}
 .report_view_disabled {font-weight:bold;text-decoration:none; opacity:20%;}
 .wrap .wrap_cont .p-datatable .p-datatable-tbody > tr > td {padding:0.5rem 0rem !important;}
-.wrap .wrap_cont .p-datatable .p-datatable-tbody > tr > td .p-button {margin-top:6px;}
 .nodata_alret {width:1548px;}
+.srch .p-datatable {font-size:14px !important;line-height:1.3rem;}
