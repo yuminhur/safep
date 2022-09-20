@@ -406,7 +406,7 @@
                 </table>
             </div>
         </div>
-        <a class="btn_next_lg" style="margin-top:0px !important;" @click="downloadPdf">인쇄하기</a>
+        <a class="btn_next_lg" @click="downloadPdf">인쇄하기</a>
         <Vue3Html2pdf
             :show-layout="options.showLayout"
             :float-layout="options.floatLayout"
