@@ -254,7 +254,7 @@ export default {
                                 else {
                                     console.log('jcw Fr ~ To 범위 이건 머임!! item.valFr :: ', item.valFr, ' // valToTemp :: ', valToTemp);
                                     alert(refDetlList[i].qustTypeNm + '의 From~To 수 범위 값이 잘못 입력되었습니다.');
-                                    ret = false;
+                                    rtn = false;
                                 }
                             }
                             qutyDivCdTemp   = item.qutyDivCd;
