@@ -200,7 +200,7 @@ public class JobMain
 		final String SYS_DIV = System.getProperty("spring.profiles.active");
 		
 		log.info("SYSTEM:{}", SYS_DIV);
-		if ( "dev".equals(SYS_DIV) )
+//		if ( "dev".equals(SYS_DIV) )
 		{
 			startTime = System.currentTimeMillis();
 			jobNm     = "saveTbShemUserRoleJob";
