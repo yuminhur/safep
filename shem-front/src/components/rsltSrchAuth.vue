@@ -248,8 +248,6 @@ export default
                 $this.srch.selectData =  _.cloneDeep(selectData);
                 //$this.srch.checkAll   = 'N'
             }
-            console.log($this.srch.selectData);
-
             $this.srch.selectData.forEach(function(item){
                 item.checkYn ='N';    
                 if(_.findIndex($this.insrt.rsltList, item) == -1){
