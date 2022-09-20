@@ -339,9 +339,11 @@ export default {
                 'insertList' : $this.srvyTrgtInfo.insertList
               , 'srvyNo'     : $this.srvyInfo.srvyNo  
             }
+            console.log('어디');
             $this.doPost("/ses/stnd/srvyTrgtMng/saveSrvyTrgtData.ss", params).then(function(response){
                 if(response.data.rtnCd == '00')
                 {
+            console.log('어디:저장완료');
                     $this.params.saveYn = 'Y'
                     $this.alert('저장 완료되었습니다');
                     $this.$refs.orgTree.initData();
@@ -407,7 +409,7 @@ export default {
             let $this = this;
             if(WebUtil.isNull($this.srvyInfo.srvyNo))
             {
-                alert("설문을 선택해주세요");
+                $this.alert("설문을 선택해주세요");
                 return false;
             }
             return true;
