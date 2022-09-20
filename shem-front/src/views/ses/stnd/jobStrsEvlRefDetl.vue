@@ -203,12 +203,11 @@ export default {
         },
         valid: function(refDetlList)
         {
-            console.log('jcw 참고치 상세 valid refDetlList ::', refDetlList);
             let $this = this;
 
             let qustTypeCdTemp = '';
             let qutyDivCdTemp = '';
-            let valFrTemp = null;
+            // let valFrTemp = null;
             let valToTemp = null;
             let rtn = true;
 
@@ -217,28 +216,24 @@ export default {
                 if((refDetlList[i].valueList.filter(item => item.valFr == null || item.valTo == null)).length != 0)
                 {
                     console.log('jcw 참고치 상세 valid refDetlList[i].valueList ::', refDetlList[i].valueList);
-                    // console.log('jcw 참고치 상세 valid item ::', item);
                     $this.alert('참고치 값은 필수 입력입니다');
                     return false;
                 }
                 if((refDetlList[i].valueList.filter(item => item.valFr > item.valTo)).length != 0)
                 {
                     console.log('jcw 참고치 상세 valid refDetlList[i].valueList ::', refDetlList[i].valueList);
-                    // console.log('jcw 참고치 상세 valid item ::', item);
                     $this.alert('시작 값은 끝 값 보다 클 수 없습니다');
                     return false;
                 }
 
                 refDetlList[i].valueList.filter(function(item) {
-                    
-                    // console.log('jcw refDetlList[i].valueList ::', refDetlList[i].valueList);
-                    // console.log('jcw item :: ', item);
+                    let itemValFr = Math.round(item.valFr * 100);
 
                     if(WebUtil.isNull(qustTypeCdTemp)) {
                         qustTypeCdTemp  = item.qustTypeCd;
                         qutyDivCdTemp   = item.qutyDivCd;
-                        valFrTemp       = item.valFr;
-                        valToTemp       = item.valTo;
+                        // valFrTemp       = Math.floor(item.valFr * 100);
+                        valToTemp       = Math.round(item.valTo * 100);
                     }
                     else if(qustTypeCdTemp == item.qustTypeCd) {
                         if(qutyDivCdTemp != item.qutyDivCd) {
@@ -248,42 +243,33 @@ export default {
                             // 따라서 화면 표현 및 저장 시 소수점 첫째짜리까지만 처리 되게
                             // 또 DB속성도 NUMBER(10,2)가 아닌 NUMBER(10,1)로 변경하는 것으로 건의 하기.
                             if(valToTemp > 0) {
-                                if((item.valFr > valToTemp) && (item.valFr != valToTemp) && (item.valFr - valToTemp < 0.11)) {
-                                    console.log('jcw Fr ~ To 범위 정상임!! item.valFr :: ', item.valFr, ' // valToTemp :: ', valToTemp);                                    
+                                if((itemValFr > valToTemp) && (itemValFr != valToTemp) && (itemValFr - valToTemp < 11)) {
+                                    console.log('jcw Fr ~ To 범위 정상임!! item.valFr :: ', itemValFr, ' // valToTemp :: ', valToTemp);
                                 }
                                 else {
-                                    console.log('jcw Fr ~ To 범위 이건 머임!! item.valFr :: ', item.valFr, ' // valToTemp :: ', valToTemp);
+                                    console.log('jcw Fr ~ To 범위 이건 머임!! item.valFr :: ', itemValFr, ' // valToTemp :: ', valToTemp);
                                     alert(refDetlList[i].qustTypeNm + '의 From~To 수 범위 값이 잘못 입력되었습니다.');
                                     rtn = false;
                                 }
                             }
                             qutyDivCdTemp   = item.qutyDivCd;
-                            valFrTemp       = item.valFr;
-                            valToTemp       = item.valTo;
+                            // valFrTemp       = item.valFr;
+                            valToTemp       = Math.round(item.valTo * 100);
 
-                            // if(!rtn) {
-                            //     return rtn;
-                            // }
                         }
                         else {
                             alert('jcw 이 케이스가 걸렸다는 건 애초 화면 데이터 구조(혹은 순서) 문제라는 뜻.');
                         }
-                        // if(!rtn) {
-                        //     return rtn;
-                        // }
                     }
                     else if(qustTypeCdTemp != item.qustTypeCd) {
                         qustTypeCdTemp  = item.qustTypeCd;
                         qutyDivCdTemp   = item.qutyDivCd;
-                        valFrTemp       = item.valFr;
-                        valToTemp       = item.valTo;                       
+                        // valFrTemp       = item.valFr;
+                        valToTemp       = Math.round(item.valTo * 100);        
                     }
                     else {
                         alert('jcw 이건 머냥!');
                     }
-                    // if(!rtn) {
-                    //     return rtn;
-                    // }
                 });
             }
             return rtn;
