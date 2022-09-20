@@ -79,7 +79,7 @@
             <template #header>
                 <span class="authority_list_tit"> 저장목록</span>
                 <div style="text-align:right;">
-                    <Button  icon="pi pi-minus" class="table_icons_s" style="background-color: #F5F5F5;" ></Button>
+                    <Button  icon="pi pi-minus" class="table_icons_s" style="background-color: #F5F5F5;" v-on:click="miusBtn('List', null)"></Button>
                 </div>
             </template>
             <ColumnGroup type="header">
@@ -105,7 +105,7 @@
             <Column field="socialPerId"  style="width:12%" ></Column>
             <Column style="width:6%">
                 <template #body={data}>
-                    <Button icon="pi pi-minus" class="table_icons_s" :value="data"></Button>
+                    <Button icon="pi pi-minus" class="table_icons_s" :value="data" v-on:click="miusBtn('one', data)"></Button>
                 </template>
             </Column>
         </DataTable>
@@ -165,6 +165,7 @@ export default
           , insrt  : {
                 rsltList     : []  //저장_목록
               , checkAll     : 'N' //저장목록_전체선택
+              , selectData   : []  //선택_데이터
           }
         }
     }
@@ -242,26 +243,52 @@ export default
             if(div=='one'){
                 $this.srch.selectData = [];
                 $this.srch.selectData.push(_.cloneDeep(data));
-                $this.srch.selectData[0].checkYn = 'N'
             }else{
                 let selectData        = [...new Set([...$this.insrt.rsltList, ...$this.srch.rsltList.filter(item => item.checkYn == 'Y')])];
                 $this.srch.selectData =  _.cloneDeep(selectData);
-                $this.srch.selectData.forEach(item => item.checkYn = 'N');
+                //$this.srch.checkAll   = 'N'
             }
+            console.log($this.srch.selectData);
 
             $this.srch.selectData.forEach(function(item){
-                
+                item.checkYn ='N';    
                 if(_.findIndex($this.insrt.rsltList, item) == -1){
                     $this.insrt.rsltList.push(item);
                 }
-                // const fidx = $this.insrt.rsltList.findIndex(item);
-                // if(fidx == -1){
-                //     $this.insrt.rsltList.push(item)
-                // }
             });
-            console.log('$this.insrt.rsltList얌');
-            console.log($this.insrt.rsltList);
-      } 
+
+            //체크해지
+            if(div != 'one'){
+                $this.srch.checkAll   = 'N'
+            }
+            $this.insrt.rsltList.forEach(function(insrtItem){
+                $this.srch.rsltList.forEach(function(srchItem){ 
+                    if(srchItem.socialPerId == insrtItem.socialPerId)
+                    { srchItem.checkYn = 'N'}
+                });
+            });
+        } 
+      , miusBtn(div,data){
+            let $this = this;
+
+            if(div=='one'){
+                $this.insrt.selectData = [];
+                $this.insrt.selectData.push(_.cloneDeep(data));
+                $this.insrt.rsltList[0].checkYn = 'N';
+            }else{
+                let selectData         = $this.insrt.rsltList.filter(item => item.checkYn == 'Y');
+                $this.insrt.selectData =  _.cloneDeep(selectData);
+                $this.insrt.checkAll   = 'N'
+            }
+            $this.insrt.selectData.forEach(function(item){
+                
+                let idx = _.findIndex($this.insrt.rsltList, item)
+                $this.insrt.rsltList.splice(idx, 1);
+            });
+            if($this.insrt.rsltList.length==0){
+                $this.insrt.checkAll   = 'N'
+            }
+        } 
         //insrt.rsltList 추가
       , rsltListAdd(){
             let $this = this;
@@ -273,7 +300,7 @@ export default
             $this.insrt.checkAll = 'N' ;
             $this.srch.rsltList.forEach(item => item.checkYn = 'N');
             $this.insrt.rsltList.forEach(item => item.checkYn = 'N');
-      } 
+        } 
         //더하기_개별
       , plusOne(data){
             let $this = this;

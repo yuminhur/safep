@@ -195,10 +195,11 @@ export default {
 
             let params = {'selectList':$this.codes.insertList
                          ,'deleteList':$this.codes.deleteList};
-            
+            console.log('어디');            
             $this.doPost("/ses/stnd/jobStrsEvlRefMng/saveRefBaseList.ss", params).then(function(response){
             if(response.data.rtnCd === '00')
             {
+                console.log('저장완료?');
                 $this.codes.insertList = [];
                 $this.searchRefBaseList();  
                 $this.alert('저장 완료되었습니다'); 
@@ -243,12 +244,12 @@ export default {
                 
                 $this.codes.refBaseList.splice(idx, 1);
             }); 
-                //선택데이터 초기화
-                $this.codes.selectList = [];
+            //선택데이터 초기화
+            $this.codes.selectList = [];
 
-                _.forEach($this.codes.deleteList, function(delList){
-                    delList.crud = 'D';
-                });
+            _.forEach($this.codes.deleteList, function(delList){
+                delList.crud = 'D';
+            });
 
         },
         valid: function()
