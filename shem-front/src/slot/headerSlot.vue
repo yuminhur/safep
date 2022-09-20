@@ -84,7 +84,6 @@ export default {
     },
     computed: {
         getUserId() {
-            console.log(this.$store.getters.userId);
             return this.$store.getters.userId;
         },
         getUserNm() {
