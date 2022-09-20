@@ -96,7 +96,7 @@
                     <template v-if="params.roleCd=='SYS' || params.roleCd=='OPER' || params.cheifYn=='Y'">
                         <Column style="width:10%">
                             <template #body="rlst">
-                                <Button :disabled="rlst.data.retryAbleYn!='Y'" type="button" label="재평가" class="p-button-secondary" @click="saveSrvyRetry(rlst)"></Button>
+                                <Button v-if="rlst.data.trgtUserId != params.loginUserId" :disabled="rlst.data.retryAbleYn!='Y'" type="button" label="재평가" class="p-button-secondary" @click="saveSrvyRetry(rlst)"></Button>
                             </template>
                         </Column>
                     </template>
@@ -412,7 +412,9 @@ export default {
                             $this.params.totalCount = response.data.totalCount;
 
                         } else {
-                            $this.noData = '조회된 데이터가 없습니다.  ' + DateUtil.getCurrDateTime('YYYY-MM-DD  HH시mm분ss초');
+                            //$this.noData = '조회된 데이터가 없습니다.  ' + DateUtil.getCurrDateTime('YYYY-MM-DD  HH시mm분ss초');
+                            $this.noData = '조회 권한이 없습니다.'
+                            $this.alert($this.noData);
                         }
 
                     } else {

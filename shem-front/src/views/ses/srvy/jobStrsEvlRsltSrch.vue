@@ -149,6 +149,7 @@
                                 귀하의 항목별 점수와 참고치는 <strong>{{rslt.data.refVal}}</strong>입니다.
                                 <br>점수가 <strong>{{rslt.data.str1}}</strong> 직무스트레스가 상대적으로 <strong>{{rslt.data.str2}}</strong> 것을 의미합니다.
                                 <br>각 항목별 참고치의 점수가 낮은 방향으로 <strong>유지</strong>가 필요합니다.
+
                             </template>
                         </template>                
                     </Column>
@@ -161,8 +162,8 @@
                     </Column>
                     <template v-if="params.roleCd=='SYS' || params.roleCd=='OPER' || params.cheifYn=='Y'">
                     <Column style="width:10%">
-                        <template #body="rslt">
-                            <Button :disabled="rslt.data.retryAbleYn!='Y'" type="button" label="재평가" class="p-button-secondary" @click="saveSrvyRetry(rslt)"></Button>
+                        <template  #body="rslt">
+                            <Button  v-if="rslt.data.trgtUserId != params.loginUserId" :disabled="rslt.data.retryAbleYn!='Y'" type="button" label="재평가" class="p-button-secondary" @click="saveSrvyRetry(rslt)"></Button>
                         </template>
                     </Column>
                     </template>
@@ -376,7 +377,9 @@
                                 $this.params.totalCount = response.data.totalCount;
                                 
                             } else {
-                                $this.noData = '조회된 데이터가 없습니다.  ' + DateUtil.getCurrDateTime('YYYY-MM-DD  HH시mm분ss초');
+                                //$this.noData = '조회된 데이터가 없습니다.  ' + DateUtil.getCurrDateTime('YYYY-MM-DD  HH시mm분ss초');
+                                $this.noData = '조회 권한이 없습니다.'
+                                $this.alert($this.noData);
                             }
                         } else {
                             $this.alert("설문 결과 조회 실패 :: ",response.data["rtnCd"]);
