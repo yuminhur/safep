@@ -161,8 +161,12 @@ export default {
         {
             let $this = this;
             //페이지 이동
-            WebUtil.setStorageData('srvyInfo',$this.srvyInfo);
-            router.push({name: 'srvy/srvyPrcs'});
+            if($this.srvyInfo.qustTotCnt === 0){
+                $this.alert('평가 질문이 등록되지 않았습니다');
+            }else{
+                WebUtil.setStorageData('srvyInfo',$this.srvyInfo);
+                router.push({name: 'srvy/srvyPrcs'});
+            }
         },
         resetDate: function()
         {    
