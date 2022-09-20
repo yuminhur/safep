@@ -318,10 +318,9 @@ export default
             this.params.currentIndex = event.page;
             this.searchRsltSrchAuth(false);
         }
-      , onEmit(){
+      , insrtListExtr(){
             let $this = this;
-            this.$parent.rsltList($this.srvyInfo.saveYn);
-            //$this.$emit("rsltList",$this.insrt.rsltList);
+            return $this.insrt.rsltList;
       }
     }
   , mounted(){
