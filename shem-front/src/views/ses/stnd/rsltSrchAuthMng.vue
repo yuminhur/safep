@@ -227,10 +227,7 @@ export default {
             let _srvyDivCd = $this.codes.srvyNmList.filter(item=> item.srvyNo == $this.params.srvyNo);
             $this.params.srvyDivCd = (_srvyDivCd[0].srvyDivCd);
             
-            // SessionUtil.setStorageData('rsltSrchAuthSrvyinfo'
-            //     ,{  srvyInfo  : $this.params.srvyNo
-            //       , srvyDivCd : $this.params.srvyDivCd
-            //     });
+            $this.searchRsltSrchAuthBaseList(true);
         },
         //결과 조회 권한 기본 그리드 init
         initGridSrchBase()
