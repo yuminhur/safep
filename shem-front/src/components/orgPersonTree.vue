@@ -207,7 +207,10 @@ export default {
             
             let findItemList = [];
             let levelOrg = [[],[],[],[],[]];
-            findItemList = _.filter($this.rawDataList, function(org) { return org.orgNm.indexOf(searchKey) > -1; })
+            findItemList = _.filter($this.rawDataList, function(org) { 
+                return org.orgNm.indexOf(searchKey) > -1 || (!!org.displayName && org.displayName.indexOf(searchKey) > -1);
+            });
+
             _.forEach(findItemList, function(item) {
                 levelOrg[item.level -1].push(item);
                 $this.expandedKeys[item.orgId] = true;
