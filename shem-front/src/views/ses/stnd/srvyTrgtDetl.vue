@@ -139,7 +139,7 @@ export default {
             srvyInfo:{            
                 srvyEnfcYy: ''             //설문_시행_년             
               , srvyDivCd : ''             //설문_구분_코드
-              , srvyNo    : ''             //설문_번호
+              , srvyNo    : null             //설문_번호
               , divCd     : 'srvyTrgt' //설문명_조회_시_구분_코드
             },
             //설문대상정보
@@ -229,7 +229,6 @@ export default {
         selectSrvyDivCd()
         {
             let $this = this;
-            $this.console.log('타는거야');
             $this.srvyInfo.srvyNo = '' ;
             $this.searchSrvyNm();
         },

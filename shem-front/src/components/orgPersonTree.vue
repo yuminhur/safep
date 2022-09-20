@@ -12,7 +12,6 @@
             @nodeSelect="onNodeSelect"
             @nodeUnselect="onNodeUnselect"
             v-model:selectionKeys="selectedKeys"
-            :loading="loading"
             >
         </Tree>
 </template>
