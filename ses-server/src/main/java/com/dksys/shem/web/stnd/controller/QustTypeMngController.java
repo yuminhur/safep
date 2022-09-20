@@ -72,6 +72,8 @@ public class QustTypeMngController
 	public RtnMsg<Map<String, Object>> saveQustBaseList(@RequestBody List<Map<String, Object>> params) throws BizException
 	{
 		
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+		
 		for(int i = 0; i < params.size(); i++) {
 			
 			switch(String.valueOf(params.get(i).get("crud"))) {
@@ -85,9 +87,7 @@ public class QustTypeMngController
 					qustTypeMngService.deleteQustBaseList(params.get(i));
 				break;
 			}
-		}		
-		
-		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+		}
 		
 		return rtnMsg;
 	}
