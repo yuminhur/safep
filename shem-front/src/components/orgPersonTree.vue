@@ -94,8 +94,13 @@ export default {
             let $this = this;
 
             if ( $this.setInitData ) {
-                $this.setExpandKeys(SessionUtil.getUserInfo().orgNm);
-                $this.setSelectKeys($this.orgList, SessionUtil.getUserInfo().userId);
+                if ( SessionUtil.getUserInfo().cheifYn === 'Y' ) {
+                    $this.setExpandKeys(SessionUtil.getUserInfo().orgNm);
+                    $this.setSelectKeys($this.orgList, SessionUtil.getUserInfo().orgId);
+                } else {
+                    $this.setExpandKeys(SessionUtil.getUserInfo().orgNm);
+                    $this.setSelectKeys($this.orgList, SessionUtil.getUserInfo().userId);
+                }
             }
         },
         setOrgList: function() {
