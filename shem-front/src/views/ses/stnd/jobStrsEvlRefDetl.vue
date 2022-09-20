@@ -244,10 +244,10 @@ export default {
                             // 또 DB속성도 NUMBER(10,2)가 아닌 NUMBER(10,1)로 변경하는 것으로 건의 하기.
                             if(valToTemp > 0) {
                                 if((itemValFr > valToTemp) && (itemValFr != valToTemp) && (itemValFr - valToTemp < 11)) {
-                                    console.log('jcw Fr ~ To 범위 정상임!! item.valFr :: ', itemValFr, ' // valToTemp :: ', valToTemp);
+                                    // console.log('jcw Fr ~ To 범위 정상임!! item.valFr :: ', itemValFr, ' // valToTemp :: ', valToTemp);
                                 }
                                 else {
-                                    console.log('jcw Fr ~ To 범위 이건 머임!! item.valFr :: ', itemValFr, ' // valToTemp :: ', valToTemp);
+                                    // console.log('jcw Fr ~ To 범위 이건 머임!! item.valFr :: ', itemValFr, ' // valToTemp :: ', valToTemp);
                                     alert(refDetlList[i].qustTypeNm + '의 From~To 수 범위 값이 잘못 입력되었습니다.');
                                     rtn = false;
                                 }
