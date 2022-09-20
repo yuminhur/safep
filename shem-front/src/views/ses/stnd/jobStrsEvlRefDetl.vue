@@ -254,23 +254,23 @@ export default {
                                 else {
                                     console.log('jcw Fr ~ To 범위 이건 머임!! item.valFr :: ', item.valFr, ' // valToTemp :: ', valToTemp);
                                     alert(refDetlList[i].qustTypeNm + '의 From~To 수 범위 값이 잘못 입력되었습니다.');
-                                    rtn = false;
+                                    ret = false;
                                 }
                             }
                             qutyDivCdTemp   = item.qutyDivCd;
                             valFrTemp       = item.valFr;
                             valToTemp       = item.valTo;
 
-                            if(!rtn) {
-                                return rtn;
-                            }
+                            // if(!rtn) {
+                            //     return rtn;
+                            // }
                         }
                         else {
                             alert('jcw 이 케이스가 걸렸다는 건 애초 화면 데이터 구조(혹은 순서) 문제라는 뜻.');
                         }
-                        if(!rtn) {
-                            return rtn;
-                        }
+                        // if(!rtn) {
+                        //     return rtn;
+                        // }
                     }
                     else if(qustTypeCdTemp != item.qustTypeCd) {
                         qustTypeCdTemp  = item.qustTypeCd;
@@ -281,9 +281,9 @@ export default {
                     else {
                         alert('jcw 이건 머냥!');
                     }
-                    if(!rtn) {
-                        return rtn;
-                    }
+                    // if(!rtn) {
+                    //     return rtn;
+                    // }
                 });
             }
             return rtn;
