@@ -175,10 +175,10 @@ export const SessionUtil = {
         let srvyItem = _.find(list, function(item) {
             return item.srvyDivCd === srvyDivCd;
         });
-        console.log(srvyItem);
+        // console.log(srvyItem);
         srvyItem.srvyPrcsStatCd = 'CPL';
 
         this.setSrvyTrgtList(list);
-        console.log(this.getSrvyTrgtList());
+        // console.log(this.getSrvyTrgtList());
     }
 }

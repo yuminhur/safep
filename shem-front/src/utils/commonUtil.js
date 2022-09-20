@@ -774,9 +774,9 @@ export const ComUtil = {
                 store.commit(types.ROLE_CD, response.data.rtnData.userInfo.roleCd);
                 store.commit(types.USER_ID, response.data.rtnData.userInfo.userId);
                 store.commit(types.USER_NM, response.data.rtnData.userInfo.empNm);
-                console.log(SessionUtil.getUserInfo());
-                console.log(SessionUtil.getMenuAuthList());
-                console.log(SessionUtil.getSrvyTrgtList());
+                // console.log(SessionUtil.getUserInfo());
+                // console.log(SessionUtil.getMenuAuthList());
+                // console.log(SessionUtil.getSrvyTrgtList());
                 router.replace({name: 'home'});
             } else {
                 WebUtil.alert(response.data.rtnMsg);
