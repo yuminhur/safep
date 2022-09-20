@@ -13,6 +13,7 @@
 				WCER.EMP_NM, 
 				CASE
 	                WHEN WCER.BLNG_ORG_NM_2 IS NULL THEN WCER.BLNG_ORG_NM_3
+	                WHEN WCER.BLNG_ORG_NM_3 IS NULL THEN WCER.BLNG_ORG_NM_2
 	                ELSE WCER.BLNG_ORG_NM_2 || ' > ' || WCER.BLNG_ORG_NM_3
 	            END AS BLNG_ORG,
 				WCER.TITLE_NM, 

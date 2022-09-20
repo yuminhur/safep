@@ -30,6 +30,7 @@
 	                        ER.TITLE_NM,
 	                        CASE
 	                            WHEN ER.BLNG_ORG_NM_2 IS NULL THEN ER.BLNG_ORG_NM_3
+	                            WHEN ER.BLNG_ORG_NM_3 IS NULL THEN ER.BLNG_ORG_NM_2
 	                            ELSE ER.BLNG_ORG_NM_2 || ' > ' || ER.BLNG_ORG_NM_3
 	                        END AS BLNG_ORG,
 	                        ER.CNSV_PER,
