@@ -1,6 +1,6 @@
 <template>
     <div v-if="isVisible" class="popup_wrap">
-        <div class="popup_box center" style="overflow: scroll;">
+        <div class="popup_box center" style="overflow: auto;">
             <a class="popup_close" @click="invisible">
                 <i class="pi pi-times" style="font-size:24px;"></i>
             </a>

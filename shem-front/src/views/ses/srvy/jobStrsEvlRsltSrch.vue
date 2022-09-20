@@ -120,17 +120,17 @@
                     </template>
                     <ColumnGroup type="header">
                         <Row>
-                            <Column header="인사정보"   field="empNm"    style="width:19%"/>
+                            <Column header="인사정보"   field="empNm"    style="width:24%"/>
                             <Column header="점수"       field="avgVal"   style="width:7%"/>
                             <Column header="참고치"     field="refVal"   style="width:7%"/>
-                            <Column header="결과"       field="rsltCntn" style="width:46%"/>
+                            <Column header="결과"       field="rsltCntn" style="width:41%"/>
                             <Column header="분석표"     :style="{wdith : (params.roleCd=='SYS' || params.roleCd=='OPER' || params.cheifYn=='Y'? '10%': '20%')}"/>
                                 <template v-if="params.roleCd=='SYS' || params.roleCd=='OPER' || params.cheifYn=='Y'">
                             <Column header="재평가"     style="width:10%"/>
                             </template>
                         </Row>
                     </ColumnGroup>
-                    <Column field="empNm" style="width:19.04%">
+                    <Column field="empNm" style="width:24.04%">
                         <template #body="rslt">
                             <div class="table_pf">
                                 <div><img :src="IMAGE_URL + rslt.data.trgtUserId" /></div>
@@ -143,11 +143,11 @@
                     </Column>
                     <Column field="avgVal" style="width:7%"></Column>
                     <Column field="refVal" style="width:7%"></Column>
-                    <Column field="rsltCntn" style="width:45.95%; padding:0.65rem !important;" class="strs_result">
+                    <Column field="rsltCntn" style="width:40.95%; padding:0.65rem !important;" class="strs_result">
                         <template #body="rslt">
                             <template v-if="rslt.data.refVal">
                                 <div>
-                                귀하의 항목별 점수와 참고치는 <strong>{{rslt.data.refVal}}</strong>입니다.
+                                귀하의 항목별 점수와 참고치는 <strong>{{rslt.data.refVal}}</strong>입니다.<br>
                                 점수가 <strong>{{rslt.data.str1}}</strong> 직무스트레스가 상대적으로 <strong>{{rslt.data.str2}}</strong> 것을 의미합니다.
                                 <br>각 항목별 참고치의 점수가 낮은 방향으로 <strong>유지</strong>가 필요합니다.
                                 </div>
