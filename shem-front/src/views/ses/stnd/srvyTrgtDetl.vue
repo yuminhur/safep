@@ -229,6 +229,7 @@ export default {
         selectSrvyDivCd()
         {
             let $this = this;
+            $this.console.log('타는거야');
             $this.srvyInfo.srvyNo = '' ;
             $this.searchSrvyNm();
         },
@@ -236,9 +237,6 @@ export default {
         async changeSrvyNm()
         {
             let $this = this;
-            //설문_구분_역선택
-            let _srvyDivCd = $this.codes.srvyNmList.filter(item=> item.srvyNo == $this.srvyInfo.srvyNo);
-            $this.srvyInfo.srvyDivCd = (_srvyDivCd[0].srvyDivCd);
 
             // $this.$refs.orgTree.initData();
             await $this.searchSrvyTrgt(true);
@@ -339,11 +337,9 @@ export default {
                 'insertList' : $this.srvyTrgtInfo.insertList
               , 'srvyNo'     : $this.srvyInfo.srvyNo  
             }
-            console.log('어디');
             $this.doPost("/ses/stnd/srvyTrgtMng/saveSrvyTrgtData.ss", params).then(function(response){
                 if(response.data.rtnCd == '00')
                 {
-            console.log('어디:저장완료');
                     $this.params.saveYn = 'Y'
                     $this.alert('저장 완료되었습니다');
                     $this.$refs.orgTree.initData();
