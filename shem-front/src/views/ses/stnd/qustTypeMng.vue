@@ -261,10 +261,14 @@
                                 <InputText class="p-inputtext-sm" type="Number" v-model="row.data.pstgOrdr" />
                             </template>
                         </Column>
+                        <template #empty >
+                            <div>{{paging.noData}}</div>
+                        </template>
+                        <!-- 
                         <template #empty>
                             {{noDataDetl}}
                         </template>
-                        <!-- <Column field="delYn">
+                        <Column field="delYn">
                             <template #body="row">
                                 <Dropdown :disabled="row.data.delAbleYn=='N'" v-model="row.data.delYn" :options="ynCdList" optionValue="key" optionLabel="val" placeholder="설문구분" />
                             </template>

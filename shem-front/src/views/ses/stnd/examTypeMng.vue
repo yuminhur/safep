@@ -106,10 +106,14 @@
                                 <InputText :disabled="row.data.delAbleYn=='N'" class="p-inputtext-sm" type="Number" v-model="row.data.indc" />
                             </template>
                         </Column>
-                        
+                        <template #empty >
+                            <div>{{paging.noData}}</div>
+                        </template>
+                        <!--
                         <template #empty>
                             {{noDataDetl}}
                         </template>
+                        -->
                     </DataTable>
                 </div>
                 <div class="center">
