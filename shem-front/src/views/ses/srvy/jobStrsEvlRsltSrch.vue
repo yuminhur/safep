@@ -124,13 +124,13 @@
                             <Column header="점수"       field="avgVal"   style="width:7%"/>
                             <Column header="참고치"     field="refVal"   style="width:7%"/>
                             <Column header="결과"       field="rsltCntn" style="width:44%"/>
-                            <Column header="분석표"     style="width:10%"/>
-                            <template v-if="params.roleCd=='SYS' || params.roleCd=='OPER' || params.cheifYn=='Y'">
+                            <Column header="분석표"     :style="{wdith : (params.roleCd=='SYS' || params.roleCd=='OPER' || params.cheifYn=='Y'? '1%': '20%')}"/>
+                                <template v-if="params.roleCd=='SYS' || params.roleCd=='OPER' || params.cheifYn=='Y'">
                             <Column header="재평가"     style="width:10%"/>
                             </template>
                         </Row>
                     </ColumnGroup>
-                    <Column field="empNm" style="width:21.25%">
+                    <Column field="empNm" style="width:21.04%">
                         <template #body="rslt">
                             <div class="table_pf">
                                 <div><img :src="IMAGE_URL + rslt.data.trgtUserId" /></div>
@@ -141,9 +141,9 @@
                             </div>
                         </template>
                     </Column>
-                    <Column field="avgVal" style="width:7.09%"></Column>
-                    <Column field="refVal" style="width:7.05%"></Column>
-                    <Column field="rsltCntn" style="width:44.45%">
+                    <Column field="avgVal" style="width:7%"></Column>
+                    <Column field="refVal" style="width:7%"></Column>
+                    <Column field="rsltCntn" style="width:43.95%">
                         <template #body="rslt">
                             <template v-if="!!rslt.data.refVal">
                                 귀하의 항목별 점수와 참고치는 <strong>{{rslt.data.refVal}}</strong>입니다.
@@ -155,7 +155,7 @@
                     </Column>
 
 
-                    <Column style="width:10.07%">
+                    <Column :style="{ width :( params.roleCd =='SYS' || params.roleCd =='OPER' || params.cheifYn =='Y' ? '11.08%' : '20.7%')}" >
                         <template #body="rslt">
                             <Button :disabled="rslt.data.avgVal==null" type="button" label="보기" class="p-button-primary" @click="openAnal(rslt.data.srvyNo, rslt.data.srvyRd, rslt.data.trgtUserId)"></Button>
                         </template>
