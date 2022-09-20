@@ -318,7 +318,9 @@ export default {
                 $this.params.roleCd     = userInfo.roleCd;
                 $this.params.cheifYn    = userInfo.cheifYn;
                 
-                $this.params.userId     = $this.params.loginUserId;
+                if ( userInfo.cheifYn === 'N' ) {
+                    $this.params.userId     = $this.params.loginUserId;
+                }
                 $this.params.orgId      = $this.params.loginOrgId;
             }
             await $this.searchCdList();
@@ -507,6 +509,7 @@ export default {
             this.doDownExcel('/ses/srvy/workCharEvlRsltSrch/excel.ss', params, subject);
         },
         onNodeSelect: function(node) {
+            console.log(node);
             let $this = this;
 
             $this.params.orgId  = '';

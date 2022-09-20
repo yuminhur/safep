@@ -287,7 +287,9 @@
                     $this.params.roleCd     = userInfo.roleCd;
                     $this.params.cheifYn    = userInfo.cheifYn;
 
-                    $this.params.userId= $this.params.loginUserId;
+                    if ( userInfo.cheifYn === 'N' ) {
+                        $this.params.userId = $this.params.loginUserId;
+                    }
                     $this.params.orgId = $this.params.loginOrgId;
                 }
                 else {
