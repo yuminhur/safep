@@ -50,7 +50,7 @@
                             <Column header="안전행동"   :colspan="2" style="width:20%"/>
                             <Column header="불안전행동" :colspan="2" style="width:20%"/>
                             <Column header="안전소양"   :colspan="2" style="width:20%"/>
-                            <Column header="분석표"     :rowspan="2" style="width:10%"/>
+                            <Column header="분석표"   :style="{wdith : (params.roleCd=='SYS' || params.roleCd=='OPER' || params.cheifYn=='Y'? '10%': '20%')}"  :rowspan="2"/>
                             <template v-if="params.roleCd=='SYS' || params.roleCd=='OPER' || params.cheifYn=='Y'">
                             <Column header="재평가"     :rowspan="2" style="width:10%"/>
                             </template>
@@ -87,7 +87,7 @@
                     </Column>
                     <Column style="width:10%" field="safeKnlgGrad">
                     </Column>                            
-                    <Column style="width:10%">
+                    <Column :style="{ width :( params.roleCd =='SYS' || params.roleCd =='OPER' || params.cheifYn =='Y' ? '10%' : '20%')}" >
                         <template #body="rlst">
                             <Button :disabled="rlst.data.safeBhvrAvgVal==null" type="button" label="보기" class="p-button-primary" @click="openAnal(rlst.data.srvyNo, rlst.data.srvyRd, rlst.data.trgtUserId)"></Button>
                         </template>
