@@ -6,7 +6,7 @@ ul, li {list-style:none;}
 ul {padding:0px;margin:0;}
 table tr {padding:0;}
 .w1200 {width:1200px;margin:auto;}
-.w1800 {width:1800px;margin:auto;}
+.w1800 {width:98%;margin:auto;}
 .w1600 {width:83%;margin:auto;}
 .w800 {width:800px;margin:auto;}
 .cont {padding:80px 0px 120px 0px;}
@@ -315,11 +315,11 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .wrap .wrap_cont {overflow:hidden;}
 .wrap .wrap_cont .p-datatable .p-datatable-tbody > tr > td {border:0px;border-right:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;}
 .wrap .wrap_cont .p-datatable .p-datatable-tbody > tr > td:last-child {border-right:0px;}
-.wrap .wrap_cont .group_tree_wrap .p-tree {/*width:250px;*/height:94%;overflow:auto;margin-top:10px;border:none;padding:0;}
+.wrap .wrap_cont .group_tree_wrap .p-tree {height:94%;overflow:auto;margin-top:10px;border:none;padding:0;}
 .wrap .wrap_cont .p-tree .p-tree-container .p-treenode .p-treenode-content {overflow-x:auto;}
 .wrap .wrap_cont > div:last-child {margin-left:1%;height:calc(100vh - 233px);}
 .wrap .wrap_cont .group_tree_wrap {width:16%;}
-.wrap .wrap_cont .group_tree_wrap .group_tree {min-width:265px;height:calc(100vh - 233px);background-color: #fff;padding:15px 10px;border:1px solid #e3e3e3;border-radius: 5px;position:relative;}
+.wrap .wrap_cont .group_tree_wrap .group_tree {height:calc(100vh - 233px);background-color: #fff;padding:15px 10px;border:1px solid #e3e3e3;border-radius: 5px;position:relative;}
 .wrap .wrap_cont .group_tree_wrap .group_tree .p-tree .p-tree-container .p-treenode .p-treenode-content .p-treenode-icon {font-size:13px;margin-right:0.4rem;}
 .tree_search_wrap {background-color:#fff;position: sticky;top:0;z-index: 100;}
 .tree_search {width:100%;background-color: #fff;}
