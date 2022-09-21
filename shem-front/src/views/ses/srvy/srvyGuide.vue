@@ -23,13 +23,13 @@
                     </li>
                     <li>
                         <span class="dot_text">
-                            <strong>문항 및 소요시간</strong>&nbsp;:&nbsp;{{srvyInfo.qustTotCnt}}문항 / 약 30분 소요 예상
+                            <strong>문항 및 소요시간</strong>&nbsp;:&nbsp;{{srvyInfo.qustTotCnt}}문항 / 약 10분 소요 예상
                             <span class="limit_caution">※ 제한시간내 평가 미완료시 평가가 처음부터 재진행 됩니다.</span>
                         </span>
                     </li>
                     <li>
                         <span class="dot_text">
-                            <strong>문의처</strong>&nbsp;:&nbsp;각 사업장 {{srvyInfo.cntcTeam}} <span class="contact_num">(&nbsp;<i class="pi pi-phone" style="font-size:14px;"></i>&nbsp;{{WebUtil.getFormatTelNo(srvyInfo.cntcTelNo)}})</span>
+                            <strong>문의처</strong>&nbsp;:&nbsp;<span class="contact_num"> 각 사업장 안전환경팀 및 안전환경기획팀(본사)</span>
                         </span>
                     </li>
                 </ul>

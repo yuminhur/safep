@@ -21,19 +21,19 @@
                         <a href="#">안전신문고</a>
                     </li> -->
                     <li @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
+                        <a href="#">근로자 안전특성 평가</a>
+                        <div class="sub_menu">
+                            <router-link to="/ses/srvy/srvyGuide/WORK_CHAR">평가하기</router-link>
+                            <router-link to="/ses/srvy/workCharEvlRsltSrch">결과보기</router-link>
+                            <router-link v-if="isOper" to="/ses/rprt/workCharEvlRprt">리포트</router-link>
+                        </div>
+                    </li>
+                    <li @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
                         <a href="#">직무스트레스 평가</a>
                         <div class="sub_menu">
                             <router-link to="/ses/srvy/srvyGuide/JOB_STRS">평가하기</router-link>
                             <router-link to="/ses/srvy/jobStrsEvlRsltSrch">결과보기</router-link>
                             <router-link v-if="isOper" to="/ses/rprt/jobStrsEvlRprt">리포트</router-link>
-                        </div>
-                    </li>
-                    <li @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
-                        <a href="#">안전특성 평가</a>
-                        <div class="sub_menu">
-                            <router-link to="/ses/srvy/srvyGuide/WORK_CHAR">평가하기</router-link>
-                            <router-link to="/ses/srvy/workCharEvlRsltSrch">결과보기</router-link>
-                            <router-link v-if="isOper" to="/ses/rprt/workCharEvlRprt">리포트</router-link>
                         </div>
                     </li>
                     <li v-if="isOper" @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
