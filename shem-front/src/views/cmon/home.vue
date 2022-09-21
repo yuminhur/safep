@@ -94,7 +94,7 @@ export default {
             } else if ( ComUtil.getSrvyInfo(srvyDivCd, 'CPL') ) {
                 return '결과보기';
             } else {
-                return '준비중';
+                return '결과보기';
             }
         }
     },
