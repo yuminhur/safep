@@ -46,6 +46,7 @@
                             <router-link to="/ses/stnd/srvyTrgtMng">설문 대상 관리</router-link>
                             <router-link to="/ses/stnd/rsltSrchAuthMng">결과 조회 권한 관리</router-link>
                             <router-link to="/ses/stnd/jobStrsEvlRefMng">직무스트레스 참고치 관리</router-link>
+                            <router-link to="/ses/stnd/evlExecStat">평가 실시 현황</router-link>
                         </div>
                     </li>
                 </ul>

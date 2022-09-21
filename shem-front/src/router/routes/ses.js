@@ -158,5 +158,17 @@ export default [
             menuNo       : 'E100070'
         }
     },
+    
+    // 평가실시현황
+    {
+        path     : '/ses/stnd/evlExecStat',
+        name     : 'stnd/evlExecStat',
+        component: () => import('@/views/ses/stnd/evlExecStat.vue'),
+        props    : true,
+        meta     : {
+            requiresAuth : true,
+            menuNo       : 'E100080'
+        }
+    },
 
 ]
