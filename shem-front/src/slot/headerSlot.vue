@@ -37,7 +37,7 @@
                         </div>
                     </li>
                     <li v-if="isOper" @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
-                        <a href="#">기준관리</a>
+                        <a href="#">관리자</a>
                         <div class="sub_menu">
                             <router-link to="/ses/stnd/srvyMng">설문 관리</router-link>
                             <router-link to="/ses/stnd/qustTypeMng">질문 유형 관리</router-link>
