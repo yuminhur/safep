@@ -52,6 +52,7 @@
                     </div>
                     <a class="pause_btn"  v-on:click="timerShow">
                         <i class="pi pi-pause" style="font-size:12px;"></i>
+                        <div class="count_caution"><i class="pi pi-info-circle" style="font-size:12px;"></i> 설문을 일시정지 합니다</div>
                     </a>
                 </div>
                 <!--일시정지_화면-->
