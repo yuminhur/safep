@@ -6,7 +6,7 @@
                 <p class="sub_tit_c">
                     본 조사는 전 근로자를 대상으로 실시하는 동국제강의 안전보건 특성 및 수준에 관한 조사입니다.<br>
                     근로자의 소중한 설문조사를 통해 동국제강의 안전보건 수준 향상에 활용하고자 하오니 적극적인 협조바랍니다.<br>
-                    <sapn v-if="srvyInfo.srvyDivCd=='JOB_STRS'">본 평가는 한국산업안전보건공단의 직무스트레스 평가에 의거하여 진행됩니다.</sapn>
+                    <sapn v-if="srvyInfo.srvyDivCd=='JOB_STRS'" style="text-decoration: underline;color:#383737">본 평가는 한국산업안전보건공단의 직무스트레스 평가에 의거하여 진행됩니다.</sapn>
                 </p>
             </div>
             <br>
