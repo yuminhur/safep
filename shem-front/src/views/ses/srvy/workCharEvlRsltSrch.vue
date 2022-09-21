@@ -96,7 +96,7 @@
                     <template v-if="params.roleCd=='SYS' || params.roleCd=='OPER' || params.cheifYn=='Y'">
                         <Column style="width:10%">
                             <template #body="rlst">
-                                <Button v-if="rlst.data.trgtUserId != params.loginUserId" :disabled="rlst.data.retryAbleYn!='Y'" type="button" label="재평가" class="p-button-secondary" @click="saveSrvyRetry(rlst)"></Button>
+                                <Button :disabled="rlst.data.retryAbleYn!='Y'" type="button" label="재평가" class="p-button-secondary" @click="saveSrvyRetry(rlst)"></Button>
                             </template>
                         </Column>
                     </template>
