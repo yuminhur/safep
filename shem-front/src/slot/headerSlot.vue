@@ -1,6 +1,6 @@
 <template>
     <slot name="header">
-        <div class="top w1200">
+        <div class="top t1200">
             <router-link to="/home"><img :src="require('@/static/img/custom/logo.png')" class="logo"></router-link>
             <div class="right">
                 <div class="user_info">
@@ -15,7 +15,7 @@
             </div>
         </div>
         <nav>
-            <div class="w1200">
+            <div class="t1200">
                 <ul class="menu">
                     <!-- <li>
                         <a href="#">안전신문고</a>
