@@ -365,8 +365,85 @@
         ,#{localEmpYn}
 	 )
     </insert>
+    
+    <delete id="deleteTbShemUserRole">
+    DELETE
+    FROM   SHEM_MAIN.TB_SHEM_USER_ROLE
+    WHERE  1 = 1
+    AND    ROLE_CD != 'SYS' 
+    </delete>
 
-	<insert id="saveTbShemUserRole">
+	<insert id="saveOperTbShemUserRole">
+	INSERT INTO SHEM_MAIN.TB_SHEM_USER_ROLE
+	(
+         USER_ID
+        ,ROLE_CD
+        ,CREAT_DT
+        ,CREAT_USER_ID
+        ,UPDATE_DT
+        ,UPDATE_USER_ID
+    )
+	SELECT  SOCIAL_PER_ID AS USER_ID
+	       ,'OPER'        AS ROLE_CD
+	       ,SYSDATE       AS CREAT_DT
+           ,'SYSTEM'      AS CREAT_USER_ID
+           ,SYSDATE       AS UPDATE_DT
+           ,'SYSTEM'      AS UPDATE_USER_ID
+	FROM    SHEM_MAIN.ORG_PERSON
+	WHERE   1 = 1
+	AND     ORG_ID      = 'DKS50143379' -- 안전환경기획팀
+	AND     USAGE_STATE = 'A'
+	AND     COM_ORG_ID  = 'DKS'
+    AND     MEM_TYPE_CD = 'EMP'
+	</insert>
+	
+	<insert id="saveSoperTbShemUserRole">
+	INSERT INTO SHEM_MAIN.TB_SHEM_USER_ROLE
+	(
+         USER_ID
+        ,ROLE_CD
+        ,CREAT_DT
+        ,CREAT_USER_ID
+        ,UPDATE_DT
+        ,UPDATE_USER_ID
+    )
+    WITH TMP AS
+    (
+    	SELECT B.SOCIAL_PER_ID AS USER_ID
+		FROM   SHEM_MAIN.TB_SHEM_CD_DETL A
+		       INNER JOIN SHEM_MAIN.ORG_PERSON B
+		       ON  B.ORG_ID     = A.CD_VAL
+		WHERE  1 = 1
+		AND    A.CD_GRP      = 'SOPER'
+		AND    A.FILT_VAL_1  = 'ORG'
+		AND    B.USAGE_STATE = 'A'
+		AND    B.COM_ORG_ID  = 'DKS'
+		AND    B.SHARE_YN    = 'N'
+		AND    B.MEM_TYPE_CD = 'EMP'
+		UNION
+		SELECT B.SOCIAL_PER_ID AS USER_ID
+		FROM   SHEM_MAIN.TB_SHEM_CD_DETL A
+		       INNER JOIN SHEM_MAIN.ORG_PERSON B
+		       ON  B.SOCIAL_PER_ID = A.CD_VAL
+		WHERE  1 = 1
+		AND    A.CD_GRP      = 'SOPER'
+		AND    A.FILT_VAL_1  = 'USER'
+		AND    B.USAGE_STATE = 'A'
+		AND    B.COM_ORG_ID  = 'DKS'
+		AND    B.SHARE_YN    = 'N'
+		AND    B.MEM_TYPE_CD = 'EMP'
+    )
+	SELECT  USER_ID  AS USER_ID
+	       ,'OPER'   AS ROLE_CD
+	       ,SYSDATE  AS CREAT_DT
+           ,'SYSTEM' AS CREAT_USER_ID
+           ,SYSDATE  AS UPDATE_DT
+           ,'SYSTEM' AS UPDATE_USER_ID
+	FROM    TMP
+	WHERE   1 = 1
+	</insert>
+
+	<insert id="saveUserTbShemUserRole">
     INSERT INTO SHEM_MAIN.TB_SHEM_USER_ROLE
     (
          USER_ID
@@ -389,12 +466,12 @@
     AND    A.MEM_TYPE_CD = 'EMP'
     AND    NOT EXISTS(SELECT 1
                       FROM   SHEM_MAIN.TB_SHEM_USER_ROLE
-                      WHERE  USER_ID = SOCIAL_PER_ID)
+                      WHERE  USER_ID = A.SOCIAL_PER_ID)
 	</insert>
 
 	<update id="updatePswd">
 	UPDATE ORG_PERSON
-	SET    LOGIN_PWD   = '03AC674216F3E15C761EE1A5E255F067953623C8B388B4459E13F978D7C846F4'
+	SET    LOGIN_PWD   = '03AC674216F3E15C761EE1A5E255F067953623C8B388B4459E13F978D7C846F4' -- 1234 
 	WHERE  USAGE_STATE = 'A'
 	</update>
 

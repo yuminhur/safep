@@ -1,0 +1,232 @@
+package com.dksys.shem.modules;
+
+import java.io.UnsupportedEncodingException;
+import java.util.Date;
+import java.util.Properties;
+
+import javax.mail.Authenticator;
+import javax.mail.Message;
+import javax.mail.MessagingException;
+import javax.mail.PasswordAuthentication;
+import javax.mail.Session;
+import javax.mail.Transport;
+import javax.mail.internet.AddressException;
+import javax.mail.internet.InternetAddress;
+import javax.mail.internet.MimeMessage;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+
+@Service("mailService")
+public class MailServiceImpl implements MailService
+{
+	private final Logger log = LogManager.getLogger(this.getClass());
+	
+	@Value("${mail.smtp.host}")
+	private String HOST;
+	
+	@Value("${mail.smtp.port}")
+	private String PORT;
+	
+	@Value("${mail.smtp.auth}")
+	private String AUTH;
+	
+	@Value("${mail.smtp.ssl.enable}")
+	private String SSL_ENABLE;
+	
+	@Value("${mail.smtp.ssl.trust}")
+	private String SSL_TRUST;
+	
+	@Value("${mail.smtp.starttls}")
+	private String STARTTLS;
+	
+	@Value("${mail.smtp.sender.id}")
+	private String SENDER_ID;
+	
+	@Value("${mail.smtp.sender.addr}")
+	private String SENDER_ADDR;
+	
+	@Value("${mail.smtp.sender.pswd}")
+	private String SENDER_PSWD;
+	
+	private String AUTH_TYPE = "TLS";
+	private String DEBUG = "true";
+	
+	
+	public void sendMail(TransVO vo)
+	{
+		this.valid(vo);
+		
+		Message msg = this.setEnviromentValue();
+		
+		if ( "00".equals(vo.getRsltCd()) ) {
+			this.setMessage(msg, vo);
+		}
+		
+		if ( "00".equals(vo.getRsltCd()) )
+		{
+			this.send(msg, vo);
+		}
+	}
+	
+	private void valid(TransVO vo)
+	{
+		log.info("mailInfo: {} ", vo);
+		
+		if ( "00".equals(vo.getRsltCd()) && (vo.getNotiNo() == null || "".equals(vo.getNotiNo())) ) {
+			vo.setRsltCd("99");
+			vo.setRsltMsg("알림번호가 없습니다.");
+		}
+		
+		if ( "00".equals(vo.getRsltCd()) && (vo.getRecvUserId() == null || "".equals(vo.getRecvUserId())) ) {
+			vo.setRsltCd("99");
+			vo.setRsltMsg("수신자 없습니다.");
+		}
+		
+		if ( "00".equals(vo.getRsltCd()) && (vo.getRecvCntc() == null || "".equals(vo.getRecvCntc())) ) {
+			vo.setRsltCd("99");
+			vo.setRsltMsg("수신자연락처가 없습니다.");
+		}
+		
+		if ( "00".equals(vo.getRsltCd()) && (vo.getTitle() == null || "".equals(vo.getTitle())) ) {
+			vo.setRsltCd("99");
+			vo.setRsltMsg("타이틀이 없습니다.");
+		}
+		
+		if ( "00".equals(vo.getRsltCd()) && (vo.getContent() == null || "".equals(vo.getContent()))) {
+			vo.setRsltCd("99");
+			vo.setRsltMsg("알림내용이 없습니다.");
+		}
+	}
+	
+	private Message setEnviromentValue()
+	{
+		log.info("{}/{}/{}/{}/{}/{}/{}/{}/{}", SSL_TRUST, SSL_ENABLE, SENDER_PSWD, SENDER_ID, SENDER_ADDR, PORT, HOST, DEBUG, AUTH);
+		
+		Properties props = new Properties();
+		props.put("mail.smtp.host"           , HOST);
+        props.put("mail.smtp.port"           , PORT);
+        props.put("mail.smtp.auth"           , AUTH);
+//      props.put("mail.smtp.debug"          , DEBUG); //디버깅용
+        
+		if ( "TLS".equals(AUTH_TYPE) ) {
+			props.put("mail.smtp.port"           , PORT);
+			props.put("mail.smtp.starttls.enable", STARTTLS);
+		} else {
+			props.put("mail.smtp.port"           , "465");
+	        props.put("mail.smtp.ssl.enable"     , SSL_ENABLE);
+	        props.put("mail.smtp.ssl.trust"      , SSL_TRUST);
+		}
+                
+        Session session = this.getSession(props);
+        return new MimeMessage(session);        
+	}
+	
+	private void setMessage(Message msg, TransVO vo)
+	{
+		String rsltCd  = "00";
+		String rsltMsg = "SUCCESS";
+		
+		try {
+			
+			if ( "TLS".equals(AUTH_TYPE) ) {
+				msg.setFrom(new InternetAddress(SENDER_ADDR, "관리자", "utf-8")); // 발신자 임의 text 셋팅
+			} else {
+				msg.setFrom(new InternetAddress(SENDER_ADDR));
+			}
+			
+			msg.setRecipient(Message.RecipientType.TO, new InternetAddress(vo.getRecvCntc()));
+			msg.setSentDate(new Date());
+			msg.setSubject(vo.getTitle());
+			msg.setContent(vo.getContent(), "text/html;charset=utf-8");
+			
+		} catch ( AddressException e) {
+			log.error("AddressException e : {}", e);
+			e.printStackTrace();
+			rsltCd  = "99";
+			rsltMsg = "AddressException";
+		} catch ( MessagingException e ) {
+			log.error("MessagingException e : {}", e);
+			e.printStackTrace();
+			rsltCd  = "99";
+			rsltMsg = "MessagingException";
+		} catch (UnsupportedEncodingException e) {
+			log.error("UnsupportedEncodingException e : {}", e);
+			e.printStackTrace();
+			rsltCd  = "99";
+			rsltMsg = "지원되지 않는 인코딩 오류";
+		} catch (Exception e) {
+			log.error("Exception", e);
+			e.printStackTrace();
+			rsltCd  = "99";
+			rsltMsg = "알 수 없는 오류";
+		} finally {
+			vo.setRsltCd(rsltCd);
+			vo.setRsltMsg(rsltMsg);
+		}
+	}
+	
+	private void send(Message msg, TransVO vo)
+	{
+		String rsltCd  = "00";
+		String rsltMsg = "SUCCESS";
+		
+		try {
+			
+			Transport.send(msg);
+			
+		} catch ( AddressException e) {
+			log.error("AddressException e : {}", e);
+			e.printStackTrace();
+			rsltCd  = "99";
+			rsltMsg = "AddressException";
+		} catch ( MessagingException e ) {
+			log.error("MessagingException e : {}", e);
+			e.printStackTrace();
+			rsltCd  = "99";
+			rsltMsg = "MessagingException";
+		} catch (Exception e) {
+			log.error("Exception", e);
+			e.printStackTrace();
+			rsltCd  = "99";
+			rsltMsg = "알 수 없는 오류";
+		} finally {
+			vo.setRsltCd(rsltCd);
+			vo.setRsltMsg(rsltMsg);
+		}
+	}
+	
+	//네이버웍스 SMTP 인증
+	private Session getSession(Properties props)
+	{
+		return  Session.getDefaultInstance(props, new Authenticator() {
+			@Override
+			protected PasswordAuthentication getPasswordAuthentication()
+			{
+				try {
+//					String id  = "iris.admin@dongkuksystems.com"; 	//발신주소와 일치 해야함
+//					String pwd = "initpw1!";						// 고정
+					return new PasswordAuthentication(SENDER_ADDR, SENDER_PSWD);
+				} catch(Exception e) {
+					return null;
+				}
+			}
+		});
+	}
+	
+
+//	private void multiMail()
+//	{
+//		Transport trns =session.getTransport("smtp");  //smtp 접속정보를 가져와서
+//		trns.connect();  //커넥션을 1번 연다.
+//		try {
+//			trns.sendMessage(msg, InternetAddress.parse(to_client));  //해당 커넥션에 대상자와 내용을 한번에 전달한다.
+//		} catch (Exception e) {
+//			e.printStackTrace();
+//		} finally{
+//			trns.close();
+//		}
+//	}
+}

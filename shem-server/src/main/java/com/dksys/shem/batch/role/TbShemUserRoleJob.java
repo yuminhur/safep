@@ -1,4 +1,4 @@
-package com.dksys.shem.batch.org;
+package com.dksys.shem.batch.role;
 
 import javax.annotation.Resource;
 
@@ -19,7 +19,13 @@ public class TbShemUserRoleJob
 	{
 		log.info("process start [{}]", this.getClass().getName(), stndDt);
 		
-		shemDao.insert("shem.main.saveTbShemUserRole");
+		shemDao.insert("shem.main.deleteTbShemUserRole");
+		
+		shemDao.insert("shem.main.saveOperTbShemUserRole");
+		
+		shemDao.insert("shem.main.saveSoperTbShemUserRole");
+		
+		shemDao.insert("shem.main.saveUserTbShemUserRole");
 		
 		log.info("prcess end");
 	}

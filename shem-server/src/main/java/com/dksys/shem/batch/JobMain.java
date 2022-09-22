@@ -5,11 +5,10 @@ import java.text.SimpleDateFormat;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.context.annotation.Profile;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
+import com.dksys.shem.batch.mail.MailJob;
 import com.dksys.shem.batch.org.OrgAdditionaljobJob;
 import com.dksys.shem.batch.org.OrgJoblevelSortMappingJob;
 import com.dksys.shem.batch.org.OrgJobpositionJob;
@@ -17,7 +16,7 @@ import com.dksys.shem.batch.org.OrgJobtitleJob;
 import com.dksys.shem.batch.org.OrgJobtitleSortMappingJob;
 import com.dksys.shem.batch.org.OrgPersonJob;
 import com.dksys.shem.batch.org.OrgUnitJob;
-import com.dksys.shem.batch.org.TbShemUserRoleJob;
+import com.dksys.shem.batch.role.TbShemUserRoleJob;
 import com.dksys.shem.util.XUtil;
 
 @Component
@@ -34,6 +33,7 @@ public class JobMain
 	@Autowired private OrgPersonJob              orgPersonJob;					// 사원
 	
 	@Autowired private TbShemUserRoleJob         tbShemUserRoleJob;				// 사원이 추가 된 경우는 UserGrp에 넣어주어야 함
+	@Autowired private MailJob                   mailJob;						// 메일
 	
 	private long startTime = 0l;
 	
@@ -186,6 +186,22 @@ public class JobMain
 		
 		stndDt = XUtil.getCurrDate();
 		tbShemUserRoleJob.process(stndDt);
+		
+		processTime();
+    }
+	
+    /**
+     * 메일 전송 배치
+     * 2분에 50건식 전송 
+     * */
+	@Scheduled(cron="0 0/2 * * * ?")
+    public void sendMailJob() throws Exception
+    {
+		startTime = System.currentTimeMillis();
+		jobNm     = "sendMailJob";
+		
+		stndDt = XUtil.getCurrDate();
+		mailJob.process(stndDt);
 		
 		processTime();
     }
