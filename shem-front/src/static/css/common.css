@@ -174,13 +174,13 @@ footer .w1200 {border-top:1px solid #e3e3e3;padding:25px 0px;}
 .popup_wrap .popup_box .trees_wrap {overflow: hidden;width:782.5px;}
 .popup_wrap .popup_box .trees_wrap > div {float:left;}
 .popup_wrap .popup_box .trees_wrap > div:last-child {margin-left:20px;}
-.popup_wrap .popup_box .btn_next_sm {display:inline-block;}
+.popup_wrap .popup_box .btn_next_sm {display:inline-block;margin-top:20px !important;}
 .popup_wrap .popup_box_s {width:600px;height:800px;background:#fff;border:1px solid #e3e3e3;border-radius:10px;position:absolute;padding:55px 0;top:50%;left:50%;transform:translate(-50%,-50%);}
 .popup_wrap .popup_box_lg {width:1400px !important;max-height:810px;height:90vh !important;background:#fff;border:1px solid #e3e3e3;border-radius:10px;position:absolute;padding:50px 50px;top:50%;left:50%;transform:translate(-50%,-50%);overflow-y:auto;}
 .popup_wrap .tree_wrap {width:380px;height:550px;border:1px solid #e3e3e3;border-radius:5px;margin:auto;margin-top:20px;padding:5px;}
 .popup_wrap .popup_box_s .tree_wrap {width:440px !important;}
 .popup_wrap .tree_wrap .p-tree {border:0px;padding:0.5rem;}
-.popup_wrap .popup_box .chart_wrap {width:800px;height:85%;overflow-y:auto;box-sizing: border-box;}
+.popup_wrap .popup_box .chart_wrap {width:800px;height:86%;overflow-y:auto;box-sizing: border-box;}
 .popup_wrap .popup_close {position: absolute;top:20px;right:20px;color:#7E7E7E;}
 
 /*table 공통*/
@@ -215,7 +215,7 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .chart_a {width:88%;height:140px;float:right;margin-bottom:10px;}
 
 /*스트레스 평가 분석표 팝업*/
-.stress_chart {padding:30px;background-color:red;height:70% !important;}
+.stress_chart {padding:30px;height:87% !important;}
 .stress_chart .table_b:nth-child(2) tbody tr td:nth-child(2) {text-align:left;padding:10px 10px;}
 .stress_chart .table_align .table_a:first-child {float:left;width:28%;margin-bottom:0px !important;}
 .stress_chart .table_align .table_a:first-child tr td{padding:15px 50px !important;}
@@ -240,7 +240,7 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .period {margin-top:29px;}
 
 /*설문등록*/
-.registration_wrap {width:800px;}
+.registration_wrap {width:800px;height:55vh;max-height:810px;overflow:auto;}
 .registration_wrap table {width:100%;}
 .registration_wrap table tr td:last-child {border-right:none;}
 .registration_wrap table tr td .p-dropdown {width:55%;}
