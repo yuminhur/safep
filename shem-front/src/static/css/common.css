@@ -240,7 +240,7 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .period {margin-top:29px;}
 
 /*설문등록*/
-.registration_wrap {width:800px;height:55vh;max-height:810px;overflow:auto;}
+.registration_wrap {width:800px;height:63vh;max-height:810px;overflow:auto;}
 .registration_wrap table {width:100%;}
 .registration_wrap table tr td:last-child {border-right:none;}
 .registration_wrap table tr td .p-dropdown {width:55%;}
