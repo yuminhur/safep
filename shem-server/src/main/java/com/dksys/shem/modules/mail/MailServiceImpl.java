@@ -1,4 +1,4 @@
-package com.dksys.shem.modules;
+package com.dksys.shem.modules.mail;
 
 import java.io.UnsupportedEncodingException;
 import java.util.Date;

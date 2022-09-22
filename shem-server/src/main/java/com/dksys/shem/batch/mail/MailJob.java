@@ -11,8 +11,8 @@ import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import com.dksys.shem.modules.MailService;
-import com.dksys.shem.modules.TransVO;
+import com.dksys.shem.modules.mail.MailService;
+import com.dksys.shem.modules.mail.TransVO;
 
 @Component
 public class MailJob

@@ -1,4 +1,4 @@
-package com.dksys.shem.modules;
+package com.dksys.shem.modules.mail;
 
 public interface MailService
 {
