@@ -158,6 +158,13 @@
 		    <version>4.0.4</version>
 		</dependency>
 		
+		<!-- Mail 전송 -->
+		<dependency>
+		    <groupId>com.sun.mail</groupId>
+    		<artifactId>javax.mail</artifactId>
+    		<version>1.6.2</version>
+		</dependency>
+		
 		<!-- Excel -->
 		<dependency>
 			<groupId>org.apache.poi</groupId>
