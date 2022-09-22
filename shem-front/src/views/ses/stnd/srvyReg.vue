@@ -2,7 +2,6 @@
     <CustomModal ref="baseModal" :is-open="isOpen" @close="closePopup">
         <!--설문 등록-->
         <div class="tit_c">설문 등록</div>
-        <br>
         <div class="registration_wrap center">
             <table>
                 <colgroup>
