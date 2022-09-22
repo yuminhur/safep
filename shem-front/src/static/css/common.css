@@ -131,7 +131,7 @@ footer .w1200 {border-top:1px solid #e3e3e3;padding:25px 0px;}
 .pause_active div a img:hover {filter: brightness(65%);transition:0.1s;}
 
 /*설문 end 페이지*/
-.cont_s {height:calc(100vh - 173px);position:relative;}
+.cont_s {height:calc(100vh - 147px);position:relative;}
 .survey_end {position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);}
 
 /*설문 guide 페이지*/
@@ -312,15 +312,15 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .suvy_target_wrap > div {overflow-y:hidden !important;overflow-x:hidden !important;}
 
 /*리포트, 결과조회*/
-.wrap {height:calc(100vh - 173px);position:relative;padding:30px 20px;text-align: center;margin:auto;}
+.wrap {position:relative;padding:20px;text-align: center;margin:auto;}
 .wrap .wrap_cont {overflow:hidden;}
 .wrap .wrap_cont .p-datatable .p-datatable-tbody > tr > td {border:0px;border-right:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;}
 .wrap .wrap_cont .p-datatable .p-datatable-tbody > tr > td:last-child {border-right:0px;}
 .wrap .wrap_cont .group_tree_wrap .p-tree {height:94%;overflow:auto;margin-top:10px;border:none;padding:0;}
 .wrap .wrap_cont .p-tree .p-tree-container .p-treenode .p-treenode-content {overflow-x:auto;}
-.wrap .wrap_cont > div:last-child {margin-left:1%;height:calc(100vh - 233px);}
+.wrap .wrap_cont > div:last-child {margin-left:1%;height:calc(100vh - 187px);}
 .wrap .wrap_cont .group_tree_wrap {width:16%;}
-.wrap .wrap_cont .group_tree_wrap .group_tree {height:calc(100vh - 233px);background-color: #fff;padding:15px 10px;border:1px solid #e3e3e3;border-radius: 5px;position:relative;}
+.wrap .wrap_cont .group_tree_wrap .group_tree {height:calc(100vh - 187px);background-color: #fff;padding:15px 10px;border:1px solid #e3e3e3;border-radius: 5px;position:relative;}
 .wrap .wrap_cont .group_tree_wrap .group_tree .p-tree .p-tree-container .p-treenode .p-treenode-content .p-treenode-icon {font-size:13px;margin-right:0.4rem;}
 .tree_search_wrap {background-color:#fff;position: sticky;top:0;z-index: 100;}
 .tree_search {width:100%;background-color: #fff;}
