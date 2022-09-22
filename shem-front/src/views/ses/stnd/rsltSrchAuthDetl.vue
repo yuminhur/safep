@@ -76,7 +76,6 @@ export default {
             let $this = this;
             await $this.getCmonCdList("SRVY_DIV_CD", $this.codes.srvyDivCdList);
             await $this.searchSrvyNm();
-            console.log('아')
         }
       , async openPopup(_srvyNo, _srvyDivCd){
             let $this = this;
