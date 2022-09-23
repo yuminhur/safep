@@ -49,7 +49,7 @@ table tr {padding:0;}
 /*header*/
 header {width:100%;background:#fff;}
 header .top {padding:24px 0px;}
-header .t1200 {max-width:1200px;margin:auto;}
+header .t1200 {width:95%;margin:auto;}
 header .top .right {text-align:right;color:#666666;}
 header .top .right .user_info {font-weight:700;}
 header .top .right .user_info:after {clear:both;content:'';display: block;}
