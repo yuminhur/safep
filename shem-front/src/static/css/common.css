@@ -244,7 +244,7 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .registration_wrap table tr td:last-child {border-right:none;}
 .registration_wrap table tr td .p-dropdown {width:55%;}
 .registration_wrap table tr td .p-inputtext {width:55%;}
-.registration_wrap table tr td .p-calendar .p-inputtext {min-width:245px !important;}
+.registration_wrap table tr td .p-calendar .p-inputtext {min-width:215px !important;}
 
 /*질문유형관리, 보기유형관리*/
 .box_wrap {overflow: hidden;}
