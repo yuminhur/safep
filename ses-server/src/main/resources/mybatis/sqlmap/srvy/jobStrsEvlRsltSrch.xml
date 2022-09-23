@@ -160,14 +160,63 @@
                             WHERE       1=1
                             AND         RSA.DEL_YN          = 'N'
                             AND         RSA.SRCH_USER_ID    = #{loginUserId} /* 로그인한 본인의 조회 권한 범위 */
+                            UNION ALL
+                            SELECT      B.SOCIAL_PER_ID AS TRGT_USER_ID
+							FROM        SHEM_MAIN.ORG_UNIT A
+							            LEFT OUTER JOIN
+							            SHEM_MAIN.ORG_PERSON B
+							            ON  B.ORG_ID = A.ORG_ID
+							WHERE       1 = 1
+							AND         A.COM_ORG_ID    = 'DKS'
+							AND         A.UNIT_TYPE_CD  = 'EMP'
+							AND         B.SHARE_YN      = 'N'
+							START WITH  A.ORG_ID        =   (
+							                                SELECT      CASE WHEN Y.FILT_VAL_2 IS NOT NULL THEN Y.FILT_VAL_2 ELSE Z.FILT_VAL_2 END 
+							                                FROM        SHEM_MAIN.ORG_PERSON X
+							                                            LEFT OUTER JOIN SHEM_MAIN.TB_SHEM_CD_DETL Y
+							                                            ON  Y.CD_VAL        = X.ORG_ID
+							                                            AND Y.CD_GRP        = 'SOPER'
+							                                            AND Y.FILT_VAL_1    = 'ORG'
+							                                            LEFT OUTER JOIN SHEM_MAIN.TB_SHEM_CD_DETL Z
+							                                            ON  Z.CD_VAL        = X.SOCIAL_PER_ID
+							                                            AND Z.CD_GRP        = 'SOPER'
+							                                            AND Z.FILT_VAL_1    = 'USER'
+							                                WHERE       1 = 1
+							                                AND         X.SOCIAL_PER_ID     = #{loginUserId}
+							                                )
+							CONNECT BY PRIOR A.ORG_ID = A.UP_ORG_ID
+							UNION ALL
+							SELECT      B.SOCIAL_PER_ID AS TRGT_USER_ID
+							FROM        SHEM_MAIN.ORG_UNIT A
+							            LEFT OUTER JOIN
+							            SHEM_MAIN.ORG_PERSON B
+							            ON  A.ORG_ID = B.ORG_ID
+							WHERE       1 = 1
+							AND         A.COM_ORG_ID    = 'DKS'
+							AND         A.UNIT_TYPE_CD  = 'EMP'
+							AND         B.SHARE_YN      = 'N'
+							START WITH  A.ORG_ID        =   (
+							                                SELECT      CASE WHEN Y.FILT_VAL_3 IS NOT NULL THEN Y.FILT_VAL_3 ELSE Z.FILT_VAL_3 END
+							                                FROM        SHEM_MAIN.ORG_PERSON X
+							                                            LEFT OUTER JOIN SHEM_MAIN.TB_SHEM_CD_DETL Y
+							                                            ON  Y.CD_VAL        = X.ORG_ID
+							                                            AND Y.CD_GRP        = 'SOPER'
+							                                            AND Y.FILT_VAL_1    = 'ORG'
+							                                            LEFT OUTER JOIN SHEM_MAIN.TB_SHEM_CD_DETL Z
+							                                            ON  X.SOCIAL_PER_ID        = Z.CD_VAL
+							                                            AND Z.CD_GRP        = 'SOPER'
+							                                            AND Z.FILT_VAL_1    = 'USER'
+							                                WHERE       1 = 1
+							                                AND         X.SOCIAL_PER_ID     = #{loginUserId}
+							                                )
+							CONNECT BY PRIOR A.ORG_ID = A.UP_ORG_ID
                             <if test ='cheifYn != null and cheifYn != "" and cheifYn == "Y" and loginOrgId != null and loginOrgId != ""'>
                             UNION ALL
                             SELECT      OP.SOCIAL_PER_ID
                             FROM        SHEM_MAIN.ORG_UNIT A
                                         INNER JOIN SHEM_MAIN.ORG_UNIT B
                                         ON  B.ORG_ID = A.UP_ORG_ID
-                                        INNER JOIN
-                                        SHEM_MAIN.ORG_PERSON OP
+                                        LEFT OUTER JOIN SHEM_MAIN.ORG_PERSON OP
                                         ON  A.ORG_ID = OP.ORG_ID
                             WHERE       1 = 1
                             <!-- AND         OP.USAGE_STATE  = 'A' -->
@@ -510,14 +559,63 @@
 	                        WHERE       1=1
 	                        AND         RSA.DEL_YN          = 'N'
 	                        AND         RSA.SRCH_USER_ID    = #{loginUserId} /* 로그인한 본인의 조회 권한 범위 */
+                            UNION ALL
+                            SELECT      B.SOCIAL_PER_ID AS TRGT_USER_ID
+							FROM        SHEM_MAIN.ORG_UNIT A
+							            LEFT OUTER JOIN
+							            SHEM_MAIN.ORG_PERSON B
+							            ON  B.ORG_ID = A.ORG_ID
+							WHERE       1 = 1
+							AND         A.COM_ORG_ID    = 'DKS'
+							AND         A.UNIT_TYPE_CD  = 'EMP'
+							AND         B.SHARE_YN      = 'N'
+							START WITH  A.ORG_ID        =   (
+							                                SELECT      CASE WHEN Y.FILT_VAL_2 IS NOT NULL THEN Y.FILT_VAL_2 ELSE Z.FILT_VAL_2 END 
+							                                FROM        SHEM_MAIN.ORG_PERSON X
+							                                            LEFT OUTER JOIN SHEM_MAIN.TB_SHEM_CD_DETL Y
+							                                            ON  Y.CD_VAL        = X.ORG_ID
+							                                            AND Y.CD_GRP        = 'SOPER'
+							                                            AND Y.FILT_VAL_1    = 'ORG'
+							                                            LEFT OUTER JOIN SHEM_MAIN.TB_SHEM_CD_DETL Z
+							                                            ON  Z.CD_VAL        = X.SOCIAL_PER_ID
+							                                            AND Z.CD_GRP        = 'SOPER'
+							                                            AND Z.FILT_VAL_1    = 'USER'
+							                                WHERE       1 = 1
+							                                AND         X.SOCIAL_PER_ID     = #{loginUserId}
+							                                )
+							CONNECT BY PRIOR A.ORG_ID = A.UP_ORG_ID
+							UNION ALL
+							SELECT      B.SOCIAL_PER_ID AS TRGT_USER_ID
+							FROM        SHEM_MAIN.ORG_UNIT A
+							            LEFT OUTER JOIN
+							            SHEM_MAIN.ORG_PERSON B
+							            ON  A.ORG_ID = B.ORG_ID
+							WHERE       1 = 1
+							AND         A.COM_ORG_ID    = 'DKS'
+							AND         A.UNIT_TYPE_CD  = 'EMP'
+							AND         B.SHARE_YN      = 'N'
+							START WITH  A.ORG_ID        =   (
+							                                SELECT      CASE WHEN Y.FILT_VAL_3 IS NOT NULL THEN Y.FILT_VAL_3 ELSE Z.FILT_VAL_3 END
+							                                FROM        SHEM_MAIN.ORG_PERSON X
+							                                            LEFT OUTER JOIN SHEM_MAIN.TB_SHEM_CD_DETL Y
+							                                            ON  Y.CD_VAL        = X.ORG_ID
+							                                            AND Y.CD_GRP        = 'SOPER'
+							                                            AND Y.FILT_VAL_1    = 'ORG'
+							                                            LEFT OUTER JOIN SHEM_MAIN.TB_SHEM_CD_DETL Z
+							                                            ON  X.SOCIAL_PER_ID        = Z.CD_VAL
+							                                            AND Z.CD_GRP        = 'SOPER'
+							                                            AND Z.FILT_VAL_1    = 'USER'
+							                                WHERE       1 = 1
+							                                AND         X.SOCIAL_PER_ID     = #{loginUserId}
+							                                )
+							CONNECT BY PRIOR A.ORG_ID = A.UP_ORG_ID
 	                        <if test ='cheifYn != null and cheifYn != "" and cheifYn == "Y" and loginOrgId != null and loginOrgId != ""'>
 	                        UNION ALL
 	                        SELECT      OP.SOCIAL_PER_ID
 	                        FROM        SHEM_MAIN.ORG_UNIT A
 	                                    INNER JOIN SHEM_MAIN.ORG_UNIT B
 	                                    ON  B.ORG_ID = A.UP_ORG_ID
-	                                    INNER JOIN
-	                                    SHEM_MAIN.ORG_PERSON OP
+	                                    LEFT OUTER JOIN SHEM_MAIN.ORG_PERSON OP
 	                                    ON  A.ORG_ID = OP.ORG_ID
 	                        WHERE       1 = 1
 	                        <!-- AND         OP.USAGE_STATE  = 'A' -->
