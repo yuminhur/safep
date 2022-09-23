@@ -1,5 +1,5 @@
 <template>
-    <div class="w1200 cont_s center">
+    <div class="t1200 cont_s center">
         <ul class="main_menu">
             <li>
                 <div>근로자 안전특성 평가</div>
