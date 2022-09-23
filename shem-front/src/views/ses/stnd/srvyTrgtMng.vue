@@ -135,10 +135,17 @@ export default {
             let $this = this;
 
             let userInfo = SessionUtil.getUserInfo();
-            if (WebUtil.isNotNull(userInfo))
-            {   
-                $this.codes.userId     = userInfo.userId;
+            if (WebUtil.isNotNull(userInfo)){   
+                $this.params.userId     = userInfo.userId;
             }
+            
+            let srvyMngTrgt = SessionUtil.getStorageData('srvyMngTrgt');
+            if (WebUtil.isNotNull(srvyMngTrgt)){   
+                $this.params.srvyNo    = srvyMngTrgt.srvyNo;
+                $this.params.srvyDivCd = srvyMngTrgt.srvyDivCd;
+                $this.searchSrvycodes(true);
+            }
+            
         },
         initCdList()
         {

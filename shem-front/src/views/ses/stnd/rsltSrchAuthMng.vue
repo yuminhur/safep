@@ -172,23 +172,32 @@ export default {
             $this.initGridSrchBase();               //그리드 생성(상단)
             $this.initCdList();
             $this.initData(); 
-        },
-        initData()
+        }
+      , initData()
         {
             let $this = this;
             
             //사용자 id
             let userInfo = SessionUtil.getUserInfo();
-            $this.params.userId = userInfo.userId;
-        },initCdList()
+            if (WebUtil.isNotNull(userInfo)){   
+                $this.params.userId     = userInfo.userId;
+            }
+            let srvyMngSrchAuth = SessionUtil.getStorageData('srvyMngSrchAuth');
+            if (WebUtil.isNotNull(srvyMngSrchAuth)){   
+                $this.params.srvyNo    = srvyMngSrchAuth.srvyNo;
+                $this.params.srvyDivCd = srvyMngSrchAuth.srvyDivCd;
+                $this.searchRsltSrchAuthBaseList(true);
+            }
+        }
+      , initCdList()
         {
             let $this = this;
             //$this.getCurYrList(5,$this.codes.srvyEnfcYyList);             //설문_시행_년_목록
             $this.getCmonCdList("SRVY_DIV_CD",$this.codes.srvyDivCdList, null, 'Y'); //설문_구분_코드_리스트
             $this.searchSrvyNm();
-        },
+        }
         //설문_명 조회
-        async searchSrvyNm()
+      , async searchSrvyNm()
         {
             let $this  = this;
             const params =  _.extend({}, $this.params);
@@ -211,16 +220,16 @@ export default {
             });
             //WebUtil값 없으면 가장 큰(최신?) 설문 번호 세팅
             //$this.maxSrvyNo();
-        },
+        }
         //설문_구분_선택
-        changeSrvyDivCd()
+      , changeSrvyDivCd()
         {
             let $this = this;
             $this.params.srvyNo = '' ;
             $this.searchSrvyNm();
-        },
+        }
         //설문_명 선택
-        changeSrvyNm()
+     ,  changeSrvyNm()
         {
             let $this = this;
             //설문_구분_역선택
@@ -228,9 +237,9 @@ export default {
             $this.params.srvyDivCd = (_srvyDivCd[0].srvyDivCd);
             
             $this.searchRsltSrchAuthBaseList(true);
-        },
+        }
         //결과 조회 권한 기본 그리드 init
-        initGridSrchBase()
+      , initGridSrchBase()
         {
             let $this = this;
             $this.codes.colModelsSrchBase  = 
@@ -245,9 +254,9 @@ export default {
                 {field: "trgtUserNm"         , header: "대상자 성명"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
                 {field: "trgtUserId"         , header: "대상자 ID"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  }     }
             ])
-        },
+        }
         //결과 조회 권한 기본 리스트 조회
-        searchRsltSrchAuthBaseList(isSearch)
+      , searchRsltSrchAuthBaseList(isSearch)
         {
             let $this = this;
             
