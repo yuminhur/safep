@@ -266,6 +266,8 @@ export default {
         },
         searchSrvyMngList: function(clickYn) {
             let $this = this;
+
+            $this.scrollAble();
             
             // 조회 조건 '진행상태' 체크 여부에 따른 데이터 셋팅
             $this.setPrgsStatCd();
@@ -372,7 +374,7 @@ export default {
         },
         openSrvyReg: function() {
             let $this = this;
-
+            $this.scrollDisable();
             $this.$refs.srvyReg.openRegPopup();
         },
         openSrvyUdt: function(srvyNo) {
