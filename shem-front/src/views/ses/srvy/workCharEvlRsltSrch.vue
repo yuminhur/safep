@@ -412,7 +412,8 @@ export default {
                             $this.params.totalCount = response.data.totalCount;
 
                         } else {
-                            $this.noData = '조회된 데이터가 없습니다.  ' + DateUtil.getCurrDateTime('YYYY-MM-DD  HH시mm분ss초');
+                            // $this.noData = '조회된 데이터가 없습니다.' + DateUtil.getCurrDateTime('YYYY-MM-DD  HH시mm분ss초');
+                            $this.noData = '조회된 데이터가 없습니다.';
                         }
 
                     } else {
