@@ -40,7 +40,7 @@
 	        ON  B.ORG_ID = A.ORG_ID
 	WHERE   1 = 1
 	AND     A.USAGE_STATE   = 'A'
-	AND     A.SHARE_YN      = 'N'
+--	AND     A.SHARE_YN      = 'N'
 	AND     A.SOCIAL_PER_ID = #{userId}
 <if test="encUserPw != null and encUserPw != '' ">
 	AND     A.LOGIN_PWD     = #{encUserPw}	</if>

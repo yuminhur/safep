@@ -3,7 +3,7 @@
 
 <mapper namespace="mail">
 	
-	<select id="selectNotiSendTrgt">
+	<select id="selectNotiSendTrgt" resultType="mybatisMap">
     SELECT  NOTI_NO
            ,NOTI_TYPE_CD
            ,TRGT_USER_ID

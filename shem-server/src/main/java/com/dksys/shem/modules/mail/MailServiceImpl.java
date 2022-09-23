@@ -73,7 +73,7 @@ public class MailServiceImpl implements MailService
 	
 	private void valid(TransVO vo)
 	{
-		log.info("mailInfo: {} ", vo);
+		log.info("mailInfo: {} ", vo.toString());
 		
 		if ( "00".equals(vo.getRsltCd()) && (vo.getNotiNo() == null || "".equals(vo.getNotiNo())) ) {
 			vo.setRsltCd("99");
@@ -137,7 +137,10 @@ public class MailServiceImpl implements MailService
 				msg.setFrom(new InternetAddress(SENDER_ADDR));
 			}
 			
-			msg.setRecipient(Message.RecipientType.TO, new InternetAddress(vo.getRecvCntc()));
+			vo.setRecvCntc("jaehyun.kim.ptn@dongkuk.com");
+			vo.setContent("테스트 메일 <a href=\"https://she.dongkuk.com/home/58fc500d1df431f841ff02196c1fc62a\">바로가기</a>");
+			
+//			msg.setRecipient(Message.RecipientType.TO, new InternetAddress(vo.getRecvCntc()));
 			msg.setSentDate(new Date());
 			msg.setSubject(vo.getTitle());
 			msg.setContent(vo.getContent(), "text/html;charset=utf-8");
