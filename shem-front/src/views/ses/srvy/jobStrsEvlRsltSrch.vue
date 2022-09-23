@@ -156,12 +156,12 @@
                     </Column>
 
 
-                    <Column :style="{ width :( params.roleCd =='SYS' || params.roleCd =='OPER' || params.cheifYn =='Y' ? '11.08%' : '20.7%')}" >
+                    <Column :style="{ width :( params.roleCd =='SYS' || params.roleCd =='OPER' || params.roleCd=='SOPER' || params.cheifYn =='Y' ? '11.08%' : '20.7%')}" >
                         <template #body="rslt">
                             <Button :disabled="rslt.data.avgVal==null" type="button" label="보기" class="p-button-primary" @click="openAnal(rslt.data.srvyNo, rslt.data.srvyRd, rslt.data.trgtUserId)"></Button>
                         </template>
                     </Column>
-                    <template v-if="params.roleCd=='SYS' || params.roleCd=='OPER' || params.cheifYn=='Y'">
+                    <template v-if="params.roleCd=='SYS' || params.roleCd=='OPER' || params.roleCd=='SOPER' || params.cheifYn=='Y'">
                     <Column style="width:10%">
                         <template  #body="rslt">
                             <Button :disabled="rslt.data.retryAbleYn!='Y'" type="button" label="재평가" class="p-button-secondary" @click="saveSrvyRetry(rslt)"></Button>
@@ -276,8 +276,6 @@
             async initData() {
                 let $this = this;
 
-                await $this.searchCdList();
-                await $this.searchCmonCdList();
                 // $this.params.orgId      = $this.getSessionOrgId();
                 let userInfo = SessionUtil.getUserInfo();
                 if (WebUtil.isNotNull(userInfo))
@@ -296,6 +294,9 @@
                 else {
                     alert("사용자 정보 조회 실패");
                 }
+                
+                await $this.searchCdList();
+                await $this.searchCmonCdList();
                 
             },
             async searchCmonCdList() {

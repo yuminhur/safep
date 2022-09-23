@@ -10,7 +10,7 @@
                     </OrgPersonTree>
                 </div>
             </div>
-            <div class="w1600 border_box left srch">
+            <div class="w1600 border_box left">
                 <div class="tit_d">근로자 안전특성 평가 결과</div>
                 <div class="wrap_chart" style="height: calc(100vh - 143px)">
                     <DataTable
@@ -87,13 +87,13 @@
                     </Column>
                     <Column style="width:10%" field="safeKnlgGrad">
                     </Column>                            
-                    <Column :style="{ width :( params.roleCd =='SYS' || params.roleCd =='OPER' || params.cheifYn =='Y' ? '10%' : '20%')}" >
+                    <Column :style="{ width :( params.roleCd =='SYS' || params.roleCd =='OPER' || params.roleCd=='SOPER' || params.cheifYn =='Y' ? '10%' : '20%')}" >
                         <template #body="rlst">
                             <Button :disabled="rlst.data.safeBhvrAvgVal==null" type="button" label="보기" class="p-button-primary" @click="openAnal(rlst.data.srvyNo, rlst.data.srvyRd, rlst.data.trgtUserId)"></Button>
                         </template>
                     </Column>
                     
-                    <template v-if="params.roleCd=='SYS' || params.roleCd=='OPER' || params.cheifYn=='Y'">
+                    <template v-if="params.roleCd=='SYS' || params.roleCd=='OPER' || params.roleCd=='SOPER' || params.cheifYn=='Y'">
                         <Column style="width:10%">
                             <template #body="rlst">
                                 <Button :disabled="rlst.data.retryAbleYn!='Y'" type="button" label="재평가" class="p-button-secondary" @click="saveSrvyRetry(rlst)"></Button>
@@ -101,7 +101,7 @@
                         </Column>
                     </template>
                     <template #empty>
-                        <div class="nodata_alret">{{paging.noData}}</div>
+                        <div class="nodata_alret">{{noData}}</div>
                     </template>
                 </DataTable>
             </div>
@@ -184,8 +184,10 @@
                             <div class="table_pf">
                                 <div><img :src="IMAGE_URL + rlst.data.trgtUserId" /></div>
                                 <div>
-                                    <b>{{rslt.data.empNm}}</b>
-                                    <span>{{rslt.data.titleNm}}</span>
+                                    <b>{{rlst.data.empNm}}&nbsp;{{rlst.data.titleNm}}</b>
+    -->
+                                    <!-- <br> <span>{{rlst.data.levelNm}}</span> --> <!-- 김민석 과장 요청으로 주석 -->
+    <!--
                                 </div>
                             </div>
                     </template>
@@ -410,9 +412,7 @@ export default {
                             $this.params.totalCount = response.data.totalCount;
 
                         } else {
-                            //$this.noData = '조회된 데이터가 없습니다.  ' + DateUtil.getCurrDateTime('YYYY-MM-DD  HH시mm분ss초');
-                            $this.noData = '조회 권한이 없습니다.'
-                            $this.alert($this.noData);
+                            $this.noData = '조회된 데이터가 없습니다.  ' + DateUtil.getCurrDateTime('YYYY-MM-DD  HH시mm분ss초');
                         }
 
                     } else {
