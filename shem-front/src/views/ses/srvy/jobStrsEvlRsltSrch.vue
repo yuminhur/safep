@@ -169,7 +169,7 @@
                     </Column>
                     </template>
                     <template #empty>
-                        <div class="nodata_alret">{{paging.noData}}</div>
+                        <div class="nodata_alret">{{noData}}</div>
                     </template>
                 </DataTable>
             </div>
