@@ -21,3 +21,17 @@ sap:
     client: 100
     user: NRPGWUSR
     passwd: 123456
+
+mail: 
+  smtp: 
+    host: smtp.worksmobile.com
+    port: 587
+    auth: true
+    ssl: 
+      enable: true 
+      trust: smtp.workmobile.com
+    starttls: enable
+    sender: 
+      id: she.cmn
+      addr: she.cmn@dongkuk.com
+      pswd: initpw1!

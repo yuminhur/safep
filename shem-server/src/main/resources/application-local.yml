@@ -31,16 +31,16 @@ sap:
     user: NRPGWUSR
     passwd: 123456
   
-mail:
+mail: 
   smtp: 
     host: smtp.worksmobile.com
-    port: 465
+    port: 587
     auth: true
-    ssl-enable: true 
-    ssl-trust: smtp.workmobile.com
+    ssl: 
+      enable: true 
+      trust: smtp.workmobile.com
     starttls: enable
-    debug: true
-    sender-id: she.cmn
-    sender-addr: she.cmn@dongkuk.com
-    sender-pw: initpw1!
-  
+    sender: 
+      id: she.cmn
+      addr: she.cmn@dongkuk.com
+      pswd: initpw1!
