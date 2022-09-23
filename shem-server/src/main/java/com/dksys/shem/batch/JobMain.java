@@ -194,7 +194,7 @@ public class JobMain
      * 메일 전송 배치
      * 2분에 50건식 전송 
      * */
-	@Scheduled(cron="0 0/2 * * * ?")
+//	@Scheduled(cron="0 0/2 * * * ?")
     public void sendMailJob() throws Exception
     {
 		startTime = System.currentTimeMillis();
