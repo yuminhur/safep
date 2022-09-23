@@ -1331,8 +1331,11 @@ export default {
             });
 
             str = '최근 3년간 사고 경험의 정도는 '
-                + str1.substr(0, str1.length-2)
-                + '임.';
+            if ( WebUtil.isNull(str1) ) {
+                str = str + '없음.';
+            } else {
+                str = str + str1.substr(0, str1.length-2) + '임.';
+            }
 
             return str;
         },
