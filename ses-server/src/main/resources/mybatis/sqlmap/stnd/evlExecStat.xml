@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="stnd.evlExecStat">
+
+
+	<!--평가실시현황 조회 -->
+	<sql id="search">
+    WITH SRVY_RD_TEMP
+    AS 
+    (
+    	SELECT    ST.SRVY_NO                                                AS SRVY_NO   --설문_번호
+    	        , COUNT(*)                                                  AS TRGT_USER --대상자
+    	        , COUNT(CASE WHEN ST.SRVY_PRCS_STAT_CD  = 'CPL' THEN 1 END) AS CPL_USER  --실시자
+    	        , COUNT(CASE WHEN ST.SRVY_PRCS_STAT_CD != 'CPL' THEN 1 END) AS ICPL_USER --미실시자
+    	FROM      SHEM_HEALTH.TB_SES_SRVY_TRGT ST
+    	WHERE     1=1
+    	AND       ST.DEL_YN  = 'N'
+    	AND       ST.SRVY_RD = (SELECT MAX(SRVY_RD)
+    	                        FROM   SHEM_HEALTH.TB_SES_SRVY_TRGT X
+    	                        WHERE  X.SRVY_NO           = ST.SRVY_NO
+    	                        AND    X.TRGT_USER_ID      = ST.TRGT_USER_ID)
+    	GROUP BY ST.SRVY_NO
+    ),
+    _TMP AS
+    (
+           SELECT SB.SRVY_NM                                                             AS  SRVY_NM          --설문_명
+         , SB.SRVY_PER_TO                                                                AS  SRVY_PER_TO      --설문_기간_TO
+         , CASE WHEN ROUND((TO_DATE(SB.SRVY_PER_TO) - SYSDATE)) +2 > 0 THEN ROUND((TO_DATE(SB.SRVY_PER_TO) - SYSDATE)) +2 ELSE 0 END REMD_PROD        --남은_기간
+         , CASE WHEN SB.SRVY_PER_TO &gt;= TO_CHAR(SYSDATE, 'YYYYMMDD') THEN 'N' ELSE 'Y' END SRVY_END_YN      --설문_종료_여부
+         , SRT.TRGT_USER                                                                 AS  TRGT_USER_CNT    --대상자 수
+         , SRT.CPL_USER  ||' / '||SRT.TRGT_USER                                          AS  CPL_USER_CNT     --실시자 수
+         , SRT.ICPL_USER ||' / '||SRT.TRGT_USER                                          AS  ICPL_USER_CNT    --미실시자 수
+         , ROUND(SRT.CPL_USER / SRT.TRGT_USER * 100,1)                                   AS  CPL_PER          --참여율
+         , (SELECT CD.CD_NM FROM  SHEM_MAIN.TB_SHEM_CD_GRP CG
+         	                INNER JOIN SHEM_MAIN.TB_SHEM_CD_DETL CD 
+    		                        ON CG.CD_GRP = CD.CD_GRP
+    		                       AND CD.USE_YN = 'Y'
+                            WHERE 1=1
+                            AND   CG.USE_YN = 'Y' 
+                            AND   CD.CD_GRP = 'NOTI_TYPE_CD'
+                            AND   CD.CD_VAL = NH.NOTI_TYPE_CD)                           AS NOTI_TYPE_CD       --전송_구분_코드
+         , NH.SEND_DT                                                                    AS SEND_DT            --전송_일시         
+         , NH.SEND_USER_ID                                                               AS SEND_USER_ID       --전송자_ID
+    FROM   SHEM_HEALTH.TB_SES_SRVY_BASE SB                                                                     --TB_SES_설문_기본
+           LEFT OUTER JOIN SRVY_RD_TEMP SRT                                                                   
+                        ON SB.SRVY_NO = SRT.SRVY_NO                                                            --설문_번호
+           LEFT OUTER JOIN SHEM_HEALTH.TB_SES_NOTI_HIST NH                                                     --TB_SES_알림_이력
+                        ON SB.SRVY_NO = NH.SRVY_NO                                                             --설문_번호
+    WHERE  1=1
+    AND    SB.DEL_YN  = 'N'
+    ORDER  BY SB.SRVY_NO DESC
+    )
+	</sql>
+	
+	
+	<!--평가실시현황 조회 -->
+	<select id="searchEvlExecStat" resultType="MybatisMap">
+		<include refid="search" />
+		<if test='paging.equals("Y")'>
+			<include refid="SYS.PAGE" />
+		</if>
+		<if test='paging.equals("N")'>
+			SELECT *
+			FROM _TMP
+		</if>
+	</select>
+	
+	<!--평가실시현황 cnt 조회 -->
+	<select id="searchEvlExecStatTotalCount" resultType="int">
+		<include refid="search" />
+		SELECT COUNT(1)
+		FROM _TMP
+	</select>
+	
+</mapper>
