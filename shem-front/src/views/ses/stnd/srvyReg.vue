@@ -5,8 +5,8 @@
         <div class="registration_wrap center">
             <table>
                 <colgroup>
-                    <col width="25%">
-                    <col width="75%">
+                    <col width="23%">
+                    <col width="77%">
                 </colgroup>
                 <tbody>
                     <tr>
