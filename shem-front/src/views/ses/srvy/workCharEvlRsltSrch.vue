@@ -413,7 +413,8 @@ export default {
 
                         } else {
                             // $this.noData = '조회된 데이터가 없습니다.' + DateUtil.getCurrDateTime('YYYY-MM-DD  HH시mm분ss초');
-                            $this.noData = '조회된 데이터가 없습니다.';
+                            $this.noData = '조회 권한이 없습니다.';
+                            $this.alert($this.noData);
                         }
 
                     } else {
