@@ -144,6 +144,8 @@ export default {
                 $this.params.srvyNo    = srvyMngTrgt.srvyNo;
                 $this.params.srvyDivCd = srvyMngTrgt.srvyDivCd;
                 $this.searchSrvycodes(true);
+                
+                SessionUtil.removeStorageData('srvyMngTrgt');
             }
             
         },

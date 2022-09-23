@@ -187,6 +187,8 @@ export default {
                 $this.params.srvyNo    = srvyMngSrchAuth.srvyNo;
                 $this.params.srvyDivCd = srvyMngSrchAuth.srvyDivCd;
                 $this.searchRsltSrchAuthBaseList(true);
+
+                SessionUtil.removeStorageData('srvyMngSrchAuth');
             }
         }
       , initCdList()
