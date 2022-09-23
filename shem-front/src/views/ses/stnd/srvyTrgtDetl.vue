@@ -218,6 +218,9 @@ export default {
                 if ( response.data.rtnCd === '00' )
                 {
                     response.data.rtnData.srvyNmList.forEach(item=>$this.codes.srvyNmList.push({srvyNm:item.srvyNm, srvyNo:item.srvyNo, srvyDivCd:item.srvyDivCd}));
+                    if($this.codes.srvyNmList.length != 0){
+                        $this.srvyInfo.srvyNo = $this.codes.srvyNmList[0].srvyNo;
+                    }
                 }
                 else
                 {
@@ -229,7 +232,6 @@ export default {
         selectSrvyDivCd()
         {
             let $this = this;
-            $this.srvyInfo.srvyNo = '' ;
             $this.searchSrvyNm();
         },
         //설문_명 선택
@@ -289,8 +291,6 @@ export default {
                     {
                         rslt['checkedYn'] = 'N';
                     });
-                    
-                    console.log($this.srvyTrgtInfo.srchRsltList);
                 }
                 else
                 {
@@ -308,7 +308,6 @@ export default {
         saveSrvyTrgt()
         {
             let $this  = this;
-            console.log('jcw')
             
             $this.srvyTrgtInfo.insertList = [];
             const extractKeys = $this.$refs.orgTree.extractKeys();
@@ -336,16 +335,19 @@ export default {
                 'insertList' : $this.srvyTrgtInfo.insertList
               , 'srvyNo'     : $this.srvyInfo.srvyNo  
             }
+            
             $this.doPost("/ses/stnd/srvyTrgtMng/saveSrvyTrgtData.ss", params).then(function(response){
                 if(response.data.rtnCd == '00')
                 {
+                    
+
                     $this.params.saveYn = 'Y'
                     $this.alert('저장 완료되었습니다');
                     $this.$refs.orgTree.initData();
                     $this.searchSrvyTrgt(true);
                 }else
                 {
-                    //$this.alert(response.data.rtnMsg);    
+                    console.log(response.data);    
                 }
             })
         },
@@ -449,7 +451,14 @@ export default {
             $this.$parent.closePopup($this.params.saveYn, $this.srvyInfo.srvyNo, $this.srvyInfo.srvyDivCd);
         },
     },
-    mounted() {
+    watch:{
+        'srvyInfo.srvyNo': function(newVal, oldVal){
+            console.log(newVal, oldVal);
+            let $this = this;
+            $this.searchSrvyTrgt();
+        }
+    }
+  , mounted() {
         let $this = this;
         $this.init();
         //openPopup(_srvyNo, _srvyDivCd) 실행 시 넘겨받은 값 $this.srvyInfo.srvyNo에 들어가지 않음
