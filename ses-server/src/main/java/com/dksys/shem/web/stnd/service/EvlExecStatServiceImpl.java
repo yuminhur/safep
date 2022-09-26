@@ -53,32 +53,40 @@ public class EvlExecStatServiceImpl implements EvlExecStatService
    public void saveNoti(Map<String, Object> params) throws BizException {
 	   
 	   int saveCnt = 0;
-	   saveCnt += dao.insert("stnd.evlExecStat.insertNotiHist", params);
+
+	   //TB_SES_알림_이력 INSERT
+	   //saveCnt += dao.insert("stnd.evlExecStat.insertNotiHist", params);
 	   
-	   Map<String, String> test = new HashMap<>();
-	   test.put("USER_NM", "테스트님");
-	   test.put("SRVY_TERM_FR", "테스트님");
-	   test.put("SRVY_TERM_TO", "테스트님");
-	   test.put("SRVY_NM", "테스트님");
-	   		
-	   NotiVO notiVO = new NotiVO();
-	   notiVO.setNotiDivCd(NotiService.EVL_INCPL);
-	   notiVO.setNotiTypeCd("MAIL");
-	   notiVO.setTrgtUserId("jaehyun.kim.ptn");
-	   notiVO.setCreatUserId(GEUtil.getSessionUserId());
-	   notiVO.setUpdateUserId(GEUtil.getSessionUserId());
-	   notiVO.setParams(test);
-		
-	   notiService.sendMail(notiVO);
-		
-	   if ( saveCnt == 0 ) {
-		   throw new BizException("ECOM999", new String[]{"설문 저장이 실패하였습니다."});
-	   }
-   }
-   
-   private void insertNotiHist(Map<String, Object> params) throws BizException{
-	   int saveCnt = 0;
+	   List<Map<String, String>> trgtInfoList = dao.selectList("stnd.evlExecStat.searchTrgtInfo", params);
 	   
+	   
+       for(Map<String, String> map : trgtInfoList) {
+    	   
+    	   //서비스 호출
+    	   Map<String, String> trgtInfo = new HashMap<>();
+    	   trgtInfo.put("USER_NM"     , map.get("displayName"));
+    	   trgtInfo.put("SRVY_TERM_FR", map.get("srvyPerFr"));
+    	   trgtInfo.put("SRVY_TERM_TO", map.get("srvyPerTo"));
+    	   trgtInfo.put("SRVY_NM"     , map.get("srvyNm"));
+    	   		
+    	   NotiVO notiVO = new NotiVO();
+    	   notiVO.setNotiDivCd(NotiService.EVL_INCPL);
+    	   notiVO.setNotiTypeCd("MAIL");
+    	   notiVO.setTrgtUserId("hyesu.jung.ptn");
+    	   notiVO.setCreatUserId(GEUtil.getSessionUserId());
+    	   notiVO.setUpdateUserId(GEUtil.getSessionUserId());
+    	   notiVO.setParams(trgtInfo);
+    		
+    	   notiService.sendMail(notiVO);
+    		    	   
+       }
+	   
+	  
+	   //TB_SES_알림_대상 INSERT
+	   
+//	   if ( saveCnt == 0 ) {
+//		   throw new BizException("ECOM999", new String[]{"설문 저장이 실패하였습니다."});
+//	   }
 	   
    }
 }

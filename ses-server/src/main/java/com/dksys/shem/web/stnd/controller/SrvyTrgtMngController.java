@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.dksys.shem.api.domain.RtnMsg;
 import com.dksys.shem.exception.BizException;
 import com.dksys.shem.web.stnd.service.SrvyTrgtMngService;
+import com.tmax.tibero.Debug;
 
 @RestController
 @RequestMapping("/ses")
@@ -56,9 +57,9 @@ public class SrvyTrgtMngController {
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
         Map<String, Object> rtnMap = new HashMap<>();
 		
-        List<Map<String, Object>> srchRsltList = srvyTrgtMngService.searchSrvyTrgtDetlList(params);
+        List<Map<String, Object>> evlExecStatList = srvyTrgtMngService.searchSrvyTrgtDetlList(params);
         
-        if(srchRsltList.size()==0) 
+        if(evlExecStatList.size()==0) 
         {
         	throw new BizException("ECOM028");
         }else 
@@ -68,7 +69,7 @@ public class SrvyTrgtMngController {
 	        	rtnMsg.setTotalCount(srvyTrgtMngService.searchSrvyTrgtDetlTotalCount(params));
 	        }		
         }
-		rtnMap.put("srchRsltList", srchRsltList);
+		rtnMap.put("evlExecStatList", evlExecStatList);
         rtnMsg.setRtnData(rtnMap);
                 
 		return rtnMsg;
@@ -76,8 +77,8 @@ public class SrvyTrgtMngController {
 	//설문대상 저장
 	@RequestMapping("/stnd/srvyTrgtMng/saveSrvyTrgtData.ss")
 	public RtnMsg<Map<String, Object>> saveSrvyTrgtData(@RequestBody Map<String, Object> params) throws BizException{
-				
-		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();		
+		
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
 		srvyTrgtMngService.saveSrvyTrgtData(params);
         
 		return rtnMsg;

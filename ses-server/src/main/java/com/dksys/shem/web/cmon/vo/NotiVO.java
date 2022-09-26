@@ -7,6 +7,7 @@ import lombok.Data;
 @Data
 public class NotiVO 
 {
+	private int notiNo;
 	private String tmplNo;
 	private String sysDivCd;	//SES/SPS
 	private String notiTypeCd;	//메일,봇,알림톡
