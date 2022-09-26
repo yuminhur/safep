@@ -49,6 +49,16 @@
                             <router-link to="/ses/stnd/jobStrsEvlRefMng">직무스트레스 참고치 관리</router-link>
                         </div>
                     </li>
+                    <li v-if="isSys" @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
+                        <a href="#">시스템</a>
+                        <div class="sub_menu">
+                            <router-link to="/sys/stnd/menuMng">메뉴 관리</router-link>
+                            <router-link to="/sys/stnd/roleMng">역할 관리</router-link>
+                            <router-link to="/sys/stnd/menuRoleMng">메뉴 역할 관리</router-link>
+                            <router-link to="/sys/stnd/userRoleMng">사용자 역할 관리</router-link>
+                            <router-link to="/sys/stnd/cmonCdMng">공통 코드 관리</router-link>
+                        </div>
+                    </li>
                 </ul>
             </div>
         </nav>
@@ -92,6 +102,13 @@ export default {
         },
         isOper() {
             if ( this.$store.getters.roleCd === 'SYS' || this.$store.getters.roleCd === 'OPER' ) {
+                return true;
+            } else {
+                return false;
+            }
+        },
+        isSys() {
+            if ( this.$store.getters.roleCd === 'SYS') {
                 return true;
             } else {
                 return false;
