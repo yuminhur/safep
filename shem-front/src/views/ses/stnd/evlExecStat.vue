@@ -37,7 +37,7 @@
                         <Column field= "remdProd"     header="남은 일자"  />
                         <Column field= "workAreaNm"   header="대상"   />
                         <Column field= "cplUserCnt"   header="실시자"     />
-                        <Column field= "icplUserCnt"  header="미실시자 "  />
+                        <Column field= "incplUserCnt"  header="미실시자 "  />
                         <Column field= "cplPer"       header="참여율(%)"  />
                         <Column header="알림유형">
                             <template #body="data">
@@ -51,7 +51,7 @@
                         </Column>
                         <Column header ="알림 전송">
                             <template #body="data">
-                                <Button type="button" label="보내기" class="p-button-primary" v-on:click="sendAlim(data.node)"></Button>  
+                                <Button type="button" label="보내기" class="p-button-primary" :disabled="sendDtCheck(data.node)" v-on:click="sendAlim(data.node)"></Button>  
                             </template>  
                         </Column>
                         <Column field= "sendDt"      header="전송 일자"  />
@@ -70,17 +70,15 @@
 import baseMixins      from '@/views/mixins/baseMixins.vue'
 import Dropdown        from 'primevue/dropdown'
 import Column          from 'primevue/column'
-import ColumnGroup     from 'primevue/columngroup'
-import Row             from 'primevue/row'
 import Button          from 'primevue/button'
-import TreeTable from 'primevue/treetable'
+import TreeTable       from 'primevue/treetable'
+import { DateUtil, DATE_FORMAT_WITHOUT_DELIMETER} from '@/utils/dateUtil.js'
 
 export default {
     mixins : [baseMixins],
     components: {
     Dropdown
   , Column
-  , Row
   , Button
   , TreeTable
 },
@@ -94,8 +92,7 @@ export default {
               , srvyDivCd       : '' //설문_구분_코드
               , srvyNo          : '' //설문_번호
               , srvyNm          : '' //설문_명
-              , todayDt         : '' //오늘_날짜
-              , selectSrvyNo    : ''
+              , todayDt         : '' 
             },
             codes: {
                 evlExecStatList   : [] //평가_실시_현황_리스트
@@ -118,6 +115,9 @@ export default {
         initData: function()
         {
             let $this = this;
+            $this.params.todayDt = DateUtil.getCurrDate(DATE_FORMAT_WITHOUT_DELIMETER);
+            console.log($this.params.todayDt);
+
         },
         initCodeList: function()
         {
@@ -140,7 +140,7 @@ export default {
                           , data :{
                                 cplPer        : item.cplPer            
                               , cplUserCnt    : item.cplUserCnt      
-                              , icplUserCnt   : item.icplUserCnt      
+                              , incplUserCnt  : item.incplUserCnt      
                               , notiTypeCd    : item.notiTypeCd    ?? 'MAIL'  
                               , notiTypeCdNm  : item.notiTypeCdNm
                               , remdProd      : item.remdProd      
@@ -155,12 +155,11 @@ export default {
                               , workArea      : item.workArea
 
                             }
-                          , children: [
-                            {
+                          , children: [{
                                 key : item.srvyNo               
                               , data: { workAreaNm   : ''  
                                       , cplUserCnt   : ''               
-                                      , icplUserCnt  : ''
+                                      , incplUserCnt  : ''
                                       , cplPer       : ''                                    
                                       , notiTypeCdNm : ''              
                                       , notiTypeCd   : ''              
@@ -170,11 +169,9 @@ export default {
                                       , workArea     : ''                
 
                                 }
-                            }
-                          ]
+                            }]
                         }
                         $this.codes.evlExecStatList.push(node);
-                        console.log($this.codes.evlExecStatList)
                     });
                     $this.params.totalCount = response.data.totalCount;
                 }
@@ -197,13 +194,15 @@ export default {
                 if ( response.data.rtnCd === '00' ){
 
                     let idx = $this.codes.evlExecStatList.findIndex(item => item.key == key);
+                    $this.codes.evlExecStatList[idx].children = [];
+
                     _.forEach(response.data.rtnData.evlExecDetlList, function(item){
                         let childNode ={
                             key : item.srvyNo               
                           , data: {             
                                       workAreaNm   : item.workAreaNm 
                                     , cplUserCnt   : item.cplUserCnt                 
-                                    , icplUserCnt  : item.icplUserCnt 
+                                    , incplUserCnt : item.incplUserCnt 
                                     , cplPer       : item.cplPer       
                                     , notiTypeCd   : $this.codes.evlExecStatList[idx].data.notiTypeCd                                    
                                     , notiTypeCdNm : item.notiTypeCdNm ??  $this.codes.evlExecStatList[idx].data.notiTypeCdNm            
@@ -213,11 +212,7 @@ export default {
                                     , workArea     : item.workArea      
                             }
                         }
-                        if($this.codes.evlExecStatList[idx].children[0].data.workAreaNm == ''){
-                            $this.codes.evlExecStatList[idx].children[0] = childNode;
-                        }else{
-                            $this.codes.evlExecStatList[idx].children.push(childNode);
-                        }
+                        $this.codes.evlExecStatList[idx].children.push(childNode);
                     });
                 }
             });   
@@ -237,9 +232,42 @@ export default {
         //알림 전송 
       , sendAlim (node){
             let $this = this;
+            console.log(node.data.sendDt);
             console.log(node.key);
             console.log(node.data.workArea);
             console.log(node.data.notiTypeCd);
+
+            
+            let params = {
+                  srvyNo     : node.key 
+                , trgtDivCd  : node.data.workArea
+                , notiTypeCd : node.data.notiTypeCd
+            }
+            $this.doPost("/ses/stnd/evlExecStat/saveNoti.ss", params).then(function(response)
+            {   
+                if ( response.data.rtnCd === '00' ){
+
+                 console.log('완료');
+                 console.log(response.data.rtnMsg)
+                }
+                else{
+                    //$this.alert(response.data.rtnMsg);    
+                }
+            });
+      }
+        //알림전송일자 체크
+      , sendDtCheck(node){
+
+            let $this = this;
+            let returnVal = false;
+            let strSendDt = '';
+            if(node.data.sendDt){
+               strSendDt = node.data.sendDt.substr(1,8);
+            }
+            if(strSendDt == $this.params.todayDt){
+                returnVal =  true;
+            }
+            return returnVal;
       }
         //설문명 검색
       , async searchSrvyNm(){
@@ -266,13 +294,6 @@ export default {
             $this.codes.filterSrvyNmList = $this.codes.srvyNmList.filter(item => item.srvyDivCd == $this.params.srvyDivCd || item.srvyNo == '');
             $this.params.srvyNo = $this.codes.filterSrvyNmList[0].srvyNo;
         }
-        //행 선택 시
-      , async onRowSelect(row){
-            let $this = this;
-            $this.params.selectSrvyNo = row.data.srvyNo;
-            await $this.searchEvlExecDetl();
-        }
-
       , downExcel: function() 
         {
             let $this  = this;
@@ -286,32 +307,6 @@ export default {
   , mounted: function() {
         let $this = this;
         $this.init();
-        let files = [];
-        for(let i = 0; i < 50; i++) {
-            let node = {
-                key: i,
-                data: {
-                    name: 'Item ' + i,
-                    size: Math.floor(Math.random() * 1000) + 1 + 'kb',
-                    type: 'Type ' + i
-                },
-                children: [
-                    {
-                        key: i + ' - 0',
-                        data: {
-                            name: 'Item ' + i + ' - 0',
-                            size: Math.floor(Math.random() * 1000) + 1 + 'kb',
-                            type: 'Type ' + i
-                        }
-                    }
-                ]
-            };
-
-            files.push(node);
-        }
-
-        this.nodes = files;
-  
     },
 };
 </script>
