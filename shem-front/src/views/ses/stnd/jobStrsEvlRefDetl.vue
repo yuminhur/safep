@@ -40,9 +40,8 @@
                 </DataTable>    
             </TabPanel>
         </TabView>
-    </div>
-    <!-- jcw 임시 v-if='true' 로 변경함 원래꺼는 v-if='params.delYnDiv=="A"'-->
-    <a v-if='true' class="btn_next_m" v-on:click="saveRefDetlList">저장</a>
+    </div>    
+    <a v-if='params.delYnDiv=="A"' class="btn_next_m" v-on:click="saveRefDetlList">저장</a>
     <a v-else class="btn_next_m_disabled">저장</a>
 </template>
 <script>
@@ -207,7 +206,6 @@ export default {
 
             let qustTypeCdTemp = '';
             let qutyDivCdTemp = '';
-            // let valFrTemp = null;
             let valToTemp = null;
             let rtn = true;
 
@@ -215,13 +213,11 @@ export default {
 
                 if((refDetlList[i].valueList.filter(item => item.valFr == null || item.valTo == null)).length != 0)
                 {
-                    console.log('jcw 참고치 상세 valid refDetlList[i].valueList ::', refDetlList[i].valueList);
                     $this.alert('참고치 값은 필수 입력입니다');
                     return false;
                 }
                 if((refDetlList[i].valueList.filter(item => item.valFr > item.valTo)).length != 0)
                 {
-                    console.log('jcw 참고치 상세 valid refDetlList[i].valueList ::', refDetlList[i].valueList);
                     $this.alert('시작 값은 끝 값 보다 클 수 없습니다');
                     return false;
                 }
@@ -232,7 +228,6 @@ export default {
                     if(WebUtil.isNull(qustTypeCdTemp)) {
                         qustTypeCdTemp  = item.qustTypeCd;
                         qutyDivCdTemp   = item.qutyDivCd;
-                        // valFrTemp       = Math.floor(item.valFr * 100);
                         valToTemp       = Math.round(item.valTo * 100);
                     }
                     else if(qustTypeCdTemp == item.qustTypeCd) {
@@ -244,16 +239,13 @@ export default {
                             // 또 DB속성도 NUMBER(10,2)가 아닌 NUMBER(10,1)로 변경하는 것으로 건의 하기.
                             if(valToTemp > 0) {
                                 if((itemValFr > valToTemp) && (itemValFr != valToTemp) && (itemValFr - valToTemp < 11)) {
-                                    // console.log('jcw Fr ~ To 범위 정상임!! item.valFr :: ', itemValFr, ' // valToTemp :: ', valToTemp);
                                 }
                                 else {
-                                    // console.log('jcw Fr ~ To 범위 이건 머임!! item.valFr :: ', itemValFr, ' // valToTemp :: ', valToTemp);
                                     alert(refDetlList[i].qustTypeNm + '의 From~To 수 범위 값이 잘못 입력되었습니다.');
                                     rtn = false;
                                 }
                             }
                             qutyDivCdTemp   = item.qutyDivCd;
-                            // valFrTemp       = item.valFr;
                             valToTemp       = Math.round(item.valTo * 100);
 
                         }
@@ -264,7 +256,6 @@ export default {
                     else if(qustTypeCdTemp != item.qustTypeCd) {
                         qustTypeCdTemp  = item.qustTypeCd;
                         qutyDivCdTemp   = item.qutyDivCd;
-                        // valFrTemp       = item.valFr;
                         valToTemp       = Math.round(item.valTo * 100);        
                     }
                     else {
