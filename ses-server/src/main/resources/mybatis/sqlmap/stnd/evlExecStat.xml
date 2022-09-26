@@ -53,13 +53,26 @@
 	         , NH.SEND_DT                                                                    AS SEND_DT            --전송_일시         
 	         , NH.SEND_USER_ID                                                               AS SEND_USER_ID       --전송자_ID
 	         , NH.NOTI_HIST_NO                                                               AS NOTI_HIST_NO       --알림_이력_번호
+	         , CASE WHEN (SELECT COUNT(1)
+						  FROM   SHEM_HEALTH.TB_SES_NOTI_HIST
+						  WHERE  SRVY_NO = SB.SRVY_NO
+								  AND    NOTI_TYPE_CD = 'MAIL'
+		                          AND    TO_CHAR(SEND_DT,'YYYYMMDD') = TO_CHAR(SYSDATE, 'YYYYMMDD')
+                         ) > 0 THEN 'N' ELSE 'Y' END                                        AS MAIL_SEND_AVAIL_YN
 	    FROM   SHEM_HEALTH.TB_SES_SRVY_BASE SB                                                                     --TB_SES_설문_기본
 	           LEFT OUTER JOIN SRVY_RD_TEMP SRT                                                                   
 	                        ON SB.SRVY_NO = SRT.SRVY_NO                                                            --설문_번호
 	           LEFT OUTER JOIN SHEM_HEALTH.TB_SES_NOTI_HIST NH                                                     --TB_SES_알림_이력
 	                        ON SB.SRVY_NO = NH.SRVY_NO                                                             --설문_번호
+	                       AND (NH.TRGT_DIV_CD ='00' OR NH.TRGT_DIV_CD IS NULL)
 	    WHERE  1=1
 	    AND    SB.DEL_YN  = 'N'
+	<if test="srvyDivCd != null and srvyDivCd != '' ">
+		AND    SB.SRVY_DIV_CD = #{srvyDivCd}
+	</if>
+	<if test="srvyNm != null and srvyNm != '' ">
+		AND    SB.SRVY_NM LIKE '%'||#{srvyNm}||'%'
+	</if>
 	    ORDER  BY SB.SRVY_NO DESC
     )
 	</sql>
@@ -147,7 +160,12 @@
 		     , NH.NOTI_HIST_NO                                                               AS NOTI_HIST_NO       --알림_이력_번호
 		FROM   SRVY_TRGT_CNT STC
 		       LEFT OUTER JOIN SHEM_HEALTH.TB_SES_NOTI_HIST NH
-		                    ON STC.SRVY_NO = NH.SRVY_NO
+		                    ON STC.SRVY_NO   = NH.SRVY_NO
+                           AND STC.WORK_AREA = NH.TRGT_DIV_CD 
+                           AND NOTI_HIST_NO  = (SELECT MAX(NOTI_HIST_NO) FROM SHEM_HEALTH.TB_SES_NOTI_HIST X
+                                                WHERE  1=1
+	                                            AND    X.SRVY_NO     = NH.SRVY_NO
+	                                            AND    X.TRGT_DIV_CD = NH.TRGT_DIV_CD)
 		WHERE  1=1
 	</select>
 	
@@ -179,8 +197,11 @@
 		                    WHERE  X.SRVY_NO           = ST.SRVY_NO
 		                    AND    X.TRGT_USER_ID      = ST.TRGT_USER_ID)
 		AND    ST.SRVY_NO   = #{srvyNo}
-	<if test ="trgtDivCd != '00' ">
+	<if test ="trgtDivCd != '00' and trgtDivCd != '9900' ">
 		AND    OP.WORK_AREA = #{trgtDivCd}
+	</if>
+	<if test ="trgtDivCd == '9900' ">
+		AND    (OP.WORK_AREA NOT IN('01','1100','1200','1300','1400','1500','1600') OR OP.WORK_AREA IS NULL)
 	</if>
 	</select>
 	<!--알림이력 insert-->	

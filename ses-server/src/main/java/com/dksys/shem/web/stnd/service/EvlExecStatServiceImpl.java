@@ -55,10 +55,9 @@ public class EvlExecStatServiceImpl implements EvlExecStatService
 	   int saveCnt = 0;
 
 	   //TB_SES_알림_이력 INSERT
-	   //saveCnt += dao.insert("stnd.evlExecStat.insertNotiHist", params);
-	   
+	   saveCnt += dao.insert("stnd.evlExecStat.insertNotiHist", params);
+	  
 	   List<Map<String, String>> trgtInfoList = dao.selectList("stnd.evlExecStat.searchTrgtInfo", params);
-	   
 	   
        for(Map<String, String> map : trgtInfoList) {
     	   
@@ -78,11 +77,15 @@ public class EvlExecStatServiceImpl implements EvlExecStatService
     	   notiVO.setParams(trgtInfo);
     		
     	   notiService.sendMail(notiVO);
+    	   
+    	   params.put("notiNo", notiVO.getNotiNo());
+
+    	   //TB_SES_알림_대상 INSERT
+    	   saveCnt += dao.insert("stnd.evlExecStat.insertNotiTrgt", params);
     		    	   
        }
 	   
 	  
-	   //TB_SES_알림_대상 INSERT
 	   
 //	   if ( saveCnt == 0 ) {
 //		   throw new BizException("ECOM999", new String[]{"설문 저장이 실패하였습니다."});
