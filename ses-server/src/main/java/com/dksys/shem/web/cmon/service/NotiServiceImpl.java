@@ -9,9 +9,13 @@ import javax.annotation.Resource;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.mybatis.spring.SqlSessionTemplate;
+import org.springframework.stereotype.Service;
 
+import com.dksys.shem.exception.BizException;
+import com.dksys.shem.util.XUtil;
 import com.dksys.shem.web.cmon.vo.NotiVO;
 
+@Service("notiService")
 public class NotiServiceImpl implements NotiService
 {
 	@Resource(name="sqlSessionTemplate")
@@ -19,27 +23,105 @@ public class NotiServiceImpl implements NotiService
 	
 	private final Logger log = LogManager.getLogger(this.getClass());
 	
-	public NotiVO makeMailContent(String tmplCd, Map<String, String> param)
+	public void sendMail(NotiVO notiVO) throws BizException
 	{
-		Map<String, String> mailTmpl = dao.selectOne("noti.selectTmplInfo", tmplCd);
+		this.validation(notiVO);
 		
-		String content = mailTmpl.get("tmplCntn");
-		log.info("content: {}", content);
-		int pos = -1;
-		List<Integer> paramsIndexList = new ArrayList<>();
+		this.selectTmplInfo(notiVO);
+		
+		this.setContent(notiVO);
+		
+		this.saveTbShemNoti(notiVO);
+	}
+		
+	private void validation(NotiVO notiVO) throws BizException
+	{
+		if ( XUtil.isEmpty(notiVO.getTrgtUserId()) ) {
+			throw new BizException("ECOM999", new String[] {"알림대상자ID가 없습니다."});
+		}
+		
+		if ( XUtil.isEmpty(notiVO.getNotiTypeCd()) ) {
+			throw new BizException("ECOM999", new String[] {"알림유형코드가 없습니다."});	// 메일,봇,알림톡
+		}
+		
+		if ( XUtil.isEmpty(notiVO.getNotiDivCd()) ) {
+			throw new BizException("ECOM999", new String[] {"알림구분코드가 없습니다."});	// 알림템플릿 종류
+		}
+		
+		if ( notiVO.getParams() == null || notiVO.getParams().isEmpty() ) {
+			throw new BizException("ECOM999", new String[] {"파라미터가 없습니다."});
+		}
+		
+		notiVO.setSysDivCd("SES");
+	}
+	
+	private Map<String, String> selectTmplInfo(NotiVO notiVO) throws BizException
+	{	
+		List<Map<String, String>> mailTmplList = dao.selectList("noti.selectTmplInfo", notiVO);
+		Map<String, String> mailTmpl = mailTmplList.get(0);
+		log.info("noti : {}", mailTmpl);
+		if ( mailTmpl == null || mailTmpl.isEmpty() )
+		{
+			throw new BizException("ECOM999", new String[] {"알림구분코드[" + notiVO.getNotiDivCd() + "]에 대한 메일 형식이 없습니다."});
+		}
+		else
+		{
+			if ( XUtil.isEmpty(mailTmpl.get("tmplCntn")) ) {
+				throw new BizException("ECOM999", new String[] {"알림유형코드가 없습니다."});
+			} else {
+				notiVO.setTmplTitl(mailTmpl.get("tmplTitl"));
+				notiVO.setTmplCntn(mailTmpl.get("tmplCntn"));
+				
+				if ( "MAIL".equals(notiVO.getNotiTypeCd()) ) {
+					notiVO.setTrgtCntc(mailTmpl.get("email"));
+				} else if ( "SMS" .equals(notiVO.getNotiTypeCd()) ||
+						    "TALK".equals(notiVO.getNotiTypeCd()) ||
+						    "BOT" .equals(notiVO.getNotiTypeCd())  ) {
+					notiVO.setTrgtCntc(mailTmpl.get("mobileTel").replaceAll("-", ""));
+				} else {
+					throw new BizException("ECOM999", new String[] {"알림유형코드[" + notiVO.getNotiTypeCd() + "]은 알수 없습니다."});
+				}
+			}
+		}
+		
+		return mailTmpl;
+	}
+	
+	private void setContent(NotiVO notiVO) throws BizException
+	{
+		int strtPos = -1;
+		int endPos  = -1;
+		String skey  = "";
+		
+		List<String> keyList = new ArrayList<>();
 		
 		do {
-			pos = content.indexOf(":", pos);
-			log.info("pos: {}", pos);
-			if ( pos > -1 ) {
-				paramsIndexList.add(pos);
-				
+			
+			strtPos = notiVO.getTmplCntn().indexOf("\\:{", strtPos);
+			endPos  = notiVO.getTmplCntn().indexOf("\\}", strtPos);
+			skey    = notiVO.getTmplCntn().substring(strtPos + 2, endPos);
+			log.info("pos: {}/{}/{}", strtPos, endPos, skey  );
+			if ( strtPos > -1 ) {
+				keyList.add(skey);
 			}
-		} while ( pos > -1 );
+			
+		} while ( strtPos > -1 );
 		
+		log.info("key count : {}", keyList.size() + "**");
 		
-		NotiVO notiVo = new NotiVO();
-				
-		return notiVo;		
+		for ( String key : keyList )
+		{
+			if ( !notiVO.getParams().containsKey(key) ) {
+				throw new BizException("ECOM999", new String[] {"파라미터에 [" + key + "]가 없습니다."});
+			} else {
+				String val = notiVO.getParams().get(key);
+				notiVO.setTmplCntn(notiVO.getTmplCntn().replaceAll(":{" + key + "}", val));
+			}
+		}
+	}
+	
+	private void saveTbShemNoti(NotiVO notiVO) throws BizException
+	{
+		dao.insert("noti.insertTbShemNoti", notiVO);
 	}
 }

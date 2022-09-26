@@ -5,9 +5,15 @@
 
     <select id="selectTmplInfo" resultType="MybatisMap">
 	SELECT  TMPL_NO
-	       ,TMPL_TITLE
+	       ,TMPL_TITL
 	       ,TMPL_CNTN
 	       ,TMPL_DESC
+	       ,(SELECT MOBILE_TEL
+	         FROM   SHEM_MAIN.ORG_PERSON
+	         WHERE  SOCIAL_PER_ID = #{trgtUserId}) AS MOBILE_TEL
+	       ,(SELECT EMAIL
+	         FROM   SHEM_MAIN.ORG_PERSON
+	         WHERE  SOCIAL_PER_ID = #{trgtUserId}) AS EMAIL
 	FROM    SHEM_MAIN.TB_SHEM_NOTI_TMPL
 	WHERE   1 = 1
 	AND     DEL_YN      = 'N'
@@ -16,5 +22,44 @@
 	<if test="notiTypeCd != null and notiTypeCd != '' ">
 	AND     NOTI_TYPE_CD = #{notiTypeCd}		</if>
     </select>
+    
+    <insert id="insertTbShemNoti">
+	<selectKey keyProperty="notiNo" resultType="int" order="BEFORE">
+    SELECT CASE WHEN MAX(NOTI_NO) IS NULL THEN 1
+                ELSE MAX(NOTI_NO) + 1
+           END 
+    FROM   SHEM_MAIN.TB_SHEM_NOTI
+    </selectKey>    
+	INSERT INTO SHEM_MAIN.TB_SHEM_NOTI
+	(
+		 NOTI_NO
+		,SYS_DIV_CD
+		,NOTI_TYPE_CD
+		,TRGT_USER_ID
+		,TRGT_CNTC
+		,NOTI_TITL
+		,NOTI_CNTN
+		,SEND_YN
+		,CREAT_DT
+		,CREAT_USER_ID
+		,UPDATE_DT
+		,UPDATE_USER_ID
+	)
+	VALUES
+	(
+		 #{notiNo}
+		,#{sysDivCd}
+		,#{notiTypeCd}
+		,#{trgtUserId}
+		,#{trgtCntc}
+		,#{tmplTitl}
+		,#{tmplCntn}
+		,'N'
+		,SYSDATE
+		,#{creatUserId}
+		,SYSDATE
+		,#{updateUserId}
+	)    
+    </insert>
     
 </mapper>
