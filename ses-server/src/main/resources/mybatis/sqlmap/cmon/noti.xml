@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="noti">
+
+    <select id="selectTmplInfo" resultType="MybatisMap">
+	SELECT  TMPL_NO
+	       ,TMPL_TITLE
+	       ,TMPL_CNTN
+	       ,TMPL_DESC
+	FROM    SHEM_MAIN.TB_SHEM_NOTI_TMPL
+	WHERE   1 = 1
+	AND     DEL_YN      = 'N'
+	<if test="notiDivCd != null and notiDivCd != '' ">
+	AND     NOTI_DIV_CD = #{notiDivCd}			</if>
+	<if test="notiTypeCd != null and notiTypeCd != '' ">
+	AND     NOTI_TYPE_CD = #{notiTypeCd}		</if>
+    </select>
+    
+</mapper>
