@@ -39,7 +39,7 @@
                     <li v-if="isOper" @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
                         <a href="#">관리자</a>
                         <div class="sub_menu">
-                            <router-link to="/ses/stnd/evlExecStat">평가 실시 현황</router-link>
+                            <router-link to="/ses/stnd/evlExecStat">평가 실시 현황 및 이력</router-link>
                             <router-link to="/ses/stnd/srvyMng">설문 관리</router-link>
                             <router-link to="/ses/stnd/qustTypeMng">질문 유형 관리</router-link>
                             <router-link to="/ses/stnd/examTypeMng">보기 유형 관리</router-link>

@@ -2,7 +2,7 @@
     <div class="wrap">
         <div class="wrap_cont" >
             <div class="border_box" style="width:98%">
-                <div class="tit_d">평가 실시 이력 및 현황</div>
+                <div class="tit_d">평가 실시 현황 및 이력</div>
                 <div class="wrap_chart" style="height: calc(100vh - 143px)">
                     <TreeTable
                     :paginator="true"
