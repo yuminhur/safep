@@ -140,7 +140,7 @@ public class MailServiceImpl implements MailService
 			vo.setRecvCntc("jaehyun.kim.ptn@dongkuk.com");
 			vo.setContent("테스트 메일 <a href=\"https://she.dongkuk.com/home/58fc500d1df431f841ff02196c1fc62a\">바로가기</a>");
 			
-//			msg.setRecipient(Message.RecipientType.TO, new InternetAddress(vo.getRecvCntc()));
+			msg.setRecipient(Message.RecipientType.TO, new InternetAddress(vo.getRecvCntc()));
 			msg.setSentDate(new Date());
 			msg.setSubject(vo.getTitle());
 			msg.setContent(vo.getContent(), "text/html;charset=utf-8");
@@ -154,7 +154,7 @@ public class MailServiceImpl implements MailService
 			log.error("MessagingException e : {}", e);
 			e.printStackTrace();
 			rsltCd  = "99";
-			rsltMsg = "MessagingException";
+			rsltMsg = "수신자가 없음";
 		} catch (UnsupportedEncodingException e) {
 			log.error("UnsupportedEncodingException e : {}", e);
 			e.printStackTrace();

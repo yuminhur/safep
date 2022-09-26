@@ -434,7 +434,7 @@
 		AND    B.MEM_TYPE_CD = 'EMP'
     )
 	SELECT  USER_ID  AS USER_ID
-	       ,'OPER'   AS ROLE_CD
+	       ,'SOPER'   AS ROLE_CD
 	       ,SYSDATE  AS CREAT_DT
            ,'SYSTEM' AS CREAT_USER_ID
            ,SYSDATE  AS UPDATE_DT
