@@ -241,7 +241,7 @@ export default {
                         
                         let curYy = Number(DateUtil.getCurrDate('YYYY'));
                         curYy += 1; // 예를들어 연말에 익년에 대한 설문 등록 시 필요할듯하여..
-                        for(let i = 0; i < 7; i++) {
+                        for(let i = 0; i < 3; i++) {
                             $this.srvyEnfcYyList.push({'key': String(curYy - i), 'val': curYy - i + '년'});
                         }
 
