@@ -26,7 +26,7 @@ const router = createRouter({
 })
 
 router.beforeEach(function(to, from, next) {
-    // console.log(from.path + '->' + to.path);
+    console.log(from.path + '->' + to.path);
     
     if ( !to.matched.some(data => data.meta) )
     {
