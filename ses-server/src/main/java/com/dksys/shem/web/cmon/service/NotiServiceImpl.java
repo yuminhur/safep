@@ -10,6 +10,8 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.mybatis.spring.SqlSessionTemplate;
 
+import com.dksys.shem.web.cmon.vo.NotiVO;
+
 public class NotiServiceImpl implements NotiService
 {
 	@Resource(name="sqlSessionTemplate")
@@ -17,7 +19,7 @@ public class NotiServiceImpl implements NotiService
 	
 	private final Logger log = LogManager.getLogger(this.getClass());
 	
-	public void makeMailContent(String tmplCd, Map<String, String> param)
+	public NotiVO makeMailContent(String tmplCd, Map<String, String> param)
 	{
 		Map<String, String> mailTmpl = dao.selectOne("noti.selectTmplInfo", tmplCd);
 		
@@ -36,5 +38,8 @@ public class NotiServiceImpl implements NotiService
 		} while ( pos > -1 );
 		
 		
+		NotiVO notiVo = new NotiVO();
+				
+		return notiVo;		
 	}
 }
