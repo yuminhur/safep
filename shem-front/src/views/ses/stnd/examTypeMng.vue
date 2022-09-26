@@ -326,10 +326,10 @@ export default {
             
             let seltExamTypeNo = $this.seltExamTypeNo;
             if(WebUtil.isNull(seltExamTypeNo)) {
-                this.alert("좌측 조회된 보기 유형을 먼저 선택 후 행추가 해주세요.");
+                alert("좌측 조회된 보기 유형을 먼저 선택 후 행추가 해주세요.");
                 return false;
             } else if($this.chkAddAble() == 'N') {
-                this.alert("이미 설문에 사용된 보기이므로 행추가 할 수 없습니다.");
+                alert("이미 설문에 사용된 보기이므로 행추가 할 수 없습니다.");
                 return false;
             } else {
                 $this.gridDetl.push({
@@ -410,7 +410,7 @@ export default {
                     }
                 }, 
                 function(error) {
-                    this.alert(error.response.data['rtnMsg']);
+                    alert(error.response.data['rtnMsg']);
                 }
             );
         },
@@ -473,7 +473,7 @@ export default {
                     }
                 },
                 function(error) {
-                    this.alert(error.response.data['rtnMsg']);
+                    alert(error.response.data['rtnMsg']);
                 }
             );
         },
@@ -539,12 +539,12 @@ export default {
             );
 
             if(!!filData.length) {
-                this.alert((filData[0].seq + 1) + "번째 행에 빈 값이 존재 합니다.");
+                alert((filData[0].seq + 1) + "번째 행에 빈 값이 존재 합니다.");
                 return false;
             }
 
             if(!$this.gridBase.length && !$this.reqDataDetl.length) {
-                this.alert("저장할 데이터가 없습니다.");
+                alert("저장할 데이터가 없습니다.");
                 return false;
             }
 
@@ -566,12 +566,12 @@ export default {
             );
             
             if(!!filData.length) {
-                this.alert((filData[0].seq + 1) + "번째 행에 빈 값이 존재 합니다.");
+                alert((filData[0].seq + 1) + "번째 행에 빈 값이 존재 합니다.");
                 return false;
             }
 
             if(!$this.gridDetl.length) {
-                this.alert("저장할 데이터가 없습니다.");
+                alert("저장할 데이터가 없습니다.");
                 return false;
             }
 
