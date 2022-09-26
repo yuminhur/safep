@@ -231,12 +231,7 @@ export default {
                         valToTemp       = Math.round(item.valTo * 100);
                     }
                     else if(qustTypeCdTemp == item.qustTypeCd) {
-                        if(qutyDivCdTemp != item.qutyDivCd) {
-                            // jcw 2022.09.19
-                            // num.toFixed(x) 함수 등에서도 일부 케이스에서 버그 발생 등 등.. 
-                            // (가령 2.35는 한자리로 표현시 2.4가 되지만 2.55는 2.5가 되는 현상.. 물론 다른 함수 쓰면 될듯한데 아래 이유도 있으므로..)
-                            // 따라서 화면 표현 및 저장 시 소수점 첫째짜리까지만 처리 되게
-                            // 또 DB속성도 NUMBER(10,2)가 아닌 NUMBER(10,1)로 변경하는 것으로 건의 하기.
+                        if(qutyDivCdTemp != item.qutyDivCd) {                            
                             if(valToTemp > 0) {
                                 if((itemValFr > valToTemp) && (itemValFr != valToTemp) && (itemValFr - valToTemp < 11)) {
                                 }
@@ -247,7 +242,6 @@ export default {
                             }
                             qutyDivCdTemp   = item.qutyDivCd;
                             valToTemp       = Math.round(item.valTo * 100);
-
                         }
                         else {
                             alert('jcw 이 케이스가 걸렸다는 건 애초 화면 데이터 구조(혹은 순서) 문제라는 뜻.');
