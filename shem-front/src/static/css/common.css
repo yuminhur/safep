@@ -331,6 +331,7 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .wrap .wrap_cont .excel_btn > span {font-size:14px;position:absolute;top:18px;right:268px;color:#585858;font-weight:400;}
 .wrap .wrap_cont .search_area {float:left;}
 .wrap .wrap_cont .search_area .p-dropdown {width:160px;margin-right:8px;}
+.wrap .wrap_cont .search_area .p-inputtext {width:220px;margin-right:8px;}
 .wrap .wrap_cont .search_area .p-button {background-color:#002452;border:0px;}
 .wrap .wrap_cont .search_area .p-button:hover {filter: brightness(0.5);transition: 0.3s;}
 .wrap .wrap_cont .table_pf {margin:auto;}

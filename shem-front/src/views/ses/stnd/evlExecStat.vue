@@ -113,8 +113,7 @@ export default {
             let $this = this;
             $this.initData();
             $this.initCodeList();
-            await $this.searchEvlExecStat();
-            $this.onExpand('init');
+            await $this.searchEvlExecStat(true);
         },
         initData: function()
         {
@@ -131,9 +130,14 @@ export default {
             $this.searchSrvyNm();
         }
         //평가실시현황 조회
-      , async searchEvlExecStat(){
+      , async searchEvlExecStat(isSearch){
             let $this = this;
 
+            if (isSearch)
+            {
+                $this.params.currentIndex = 0;
+                $this.params.first        = 0;
+            }
             let params = _.extend({}, $this.params, $this.paging);
             $this.codes.evlExecStatList = [];
             await $this.doPost("/ses/stnd/evlExecStat/searchEvlExecStat.ss", params).then(function(response)
@@ -192,11 +196,7 @@ export default {
         }
       , async onExpand(data){
             let $this = this;
-            if(data == 'init'){
-                $this.searchEvlExecDetl($this.params.srvyNo, $this.params.srvyNo) ;
-            }else{
-            $this.searchEvlExecDetl(data.data.srvyNo, data.key)
-        }
+            $this.searchEvlExecDetl(data.data.srvyNo, data.key)        
       }  
         //평가실시현황상세 조회
       , async searchEvlExecDetl(srvyNo, key){
@@ -260,6 +260,7 @@ export default {
             {   
                 if ( response.data.rtnCd === '00' ){
                     $this.alert('전송 완료되었습니다');
+                    $this.searchEvlExecDetl(node.key, node.key);
                 }
                 else{
                     //$this.alert(response.data.rtnMsg);    
@@ -308,6 +309,10 @@ export default {
             let $this = this;
             $this.codes.filterSrvyNmList = $this.codes.srvyNmList.filter(item => item.srvyDivCd == $this.params.srvyDivCd || item.srvyNo == '');
             $this.params.srvyNo = $this.codes.filterSrvyNmList[0].srvyNo;
+        }
+      , onPage(event) {
+            this.params.currentIndex = event.page;
+            this.searchEvlExecStat(false);
         }
       , downExcel: function() 
         {
