@@ -9,10 +9,10 @@
     WITH SRVY_RD_TEMP
     AS 
     (
-    	SELECT    ST.SRVY_NO                                                AS SRVY_NO   --설문_번호
-    	        , COUNT(*)                                                  AS TRGT_USER --대상자
-    	        , COUNT(CASE WHEN ST.SRVY_PRCS_STAT_CD  = 'CPL' THEN 1 END) AS CPL_USER  --실시자
-    	        , COUNT(CASE WHEN ST.SRVY_PRCS_STAT_CD != 'CPL' THEN 1 END) AS ICPL_USER --미실시자
+    	SELECT    ST.SRVY_NO                                                  AS SRVY_NO   --설문_번호
+    	        , COUNT(*)                                                    AS TRGT_USER --대상자
+    	        , COUNT(CASE WHEN ST.SRVY_PRCS_STAT_CD = 'CPL'  THEN 1 END)   AS CPL_USER  --실시자
+    	        , COUNT(CASE WHEN ST.SRVY_PRCS_STAT_CD = 'INCPL' THEN 1 END)  AS INCPL_USER --미실시자
     	FROM      SHEM_HEALTH.TB_SES_SRVY_TRGT ST
     	WHERE     1=1
     	AND       ST.DEL_YN  = 'N'
@@ -24,32 +24,43 @@
     ),
     _TMP AS
     (
-           SELECT SB.SRVY_NM                                                             AS  SRVY_NM          --설문_명
-         , SB.SRVY_PER_TO                                                                AS  SRVY_PER_TO      --설문_기간_TO
-         , CASE WHEN ROUND((TO_DATE(SB.SRVY_PER_TO) - SYSDATE)) +2 > 0 THEN ROUND((TO_DATE(SB.SRVY_PER_TO) - SYSDATE)) +2 ELSE 0 END REMD_PROD        --남은_기간
-         , CASE WHEN SB.SRVY_PER_TO &gt;= TO_CHAR(SYSDATE, 'YYYYMMDD') THEN 'N' ELSE 'Y' END SRVY_END_YN      --설문_종료_여부
-         , SRT.TRGT_USER                                                                 AS  TRGT_USER_CNT    --대상자 수
-         , SRT.CPL_USER  ||' / '||SRT.TRGT_USER                                          AS  CPL_USER_CNT     --실시자 수
-         , SRT.ICPL_USER ||' / '||SRT.TRGT_USER                                          AS  ICPL_USER_CNT    --미실시자 수
-         , ROUND(SRT.CPL_USER / SRT.TRGT_USER * 100,1)                                   AS  CPL_PER          --참여율
-         , (SELECT CD.CD_NM FROM  SHEM_MAIN.TB_SHEM_CD_GRP CG
-         	                INNER JOIN SHEM_MAIN.TB_SHEM_CD_DETL CD 
-    		                        ON CG.CD_GRP = CD.CD_GRP
-    		                       AND CD.USE_YN = 'Y'
-                            WHERE 1=1
-                            AND   CG.USE_YN = 'Y' 
-                            AND   CD.CD_GRP = 'NOTI_TYPE_CD'
-                            AND   CD.CD_VAL = NH.NOTI_TYPE_CD)                           AS NOTI_TYPE_CD       --전송_구분_코드
-         , NH.SEND_DT                                                                    AS SEND_DT            --전송_일시         
-         , NH.SEND_USER_ID                                                               AS SEND_USER_ID       --전송자_ID
-    FROM   SHEM_HEALTH.TB_SES_SRVY_BASE SB                                                                     --TB_SES_설문_기본
-           LEFT OUTER JOIN SRVY_RD_TEMP SRT                                                                   
-                        ON SB.SRVY_NO = SRT.SRVY_NO                                                            --설문_번호
-           LEFT OUTER JOIN SHEM_HEALTH.TB_SES_NOTI_HIST NH                                                     --TB_SES_알림_이력
-                        ON SB.SRVY_NO = NH.SRVY_NO                                                             --설문_번호
-    WHERE  1=1
-    AND    SB.DEL_YN  = 'N'
-    ORDER  BY SB.SRVY_NO DESC
+        SELECT SB.SRVY_NO                                                                    AS  SRVY_NO          --설문_번호  
+             , SB.SRVY_NM                                                                    AS  SRVY_NM          --설문_명
+	         , SB.SRVY_PER_TO                                                                AS  SRVY_PER_TO      --설문_기간_TO
+	         , CASE WHEN ROUND((TO_DATE(SB.SRVY_PER_TO) - SYSDATE)) +2 > 0 THEN ROUND((TO_DATE(SB.SRVY_PER_TO) - SYSDATE)) +2 ELSE 0 END REMD_PROD        --남은_기간
+             , CASE WHEN NH.TRGT_DIV_CD IS NULL THEN '00' END                                AS WORK_AREA        --대상_구분_코드
+             , (SELECT CD.CD_NM  FROM SHEM_MAIN.TB_SHEM_CD_GRP CG
+                INNER JOIN SHEM_MAIN.TB_SHEM_CD_DETL CD 
+                        ON CG.CD_GRP = CD.CD_GRP
+			 	       AND CD.USE_YN = 'Y'
+			    WHERE 1=1
+			   AND   CG.USE_YN = 'Y' 
+			   AND   CD.CD_GRP = 'WORK_AREA_CD'
+			   AND   CD.CD_VAL = '00')                                                       AS WORK_AREA_NM       --대상_구분_코드
+	         , CASE WHEN SB.SRVY_PER_TO &gt;= TO_CHAR(SYSDATE, 'YYYYMMDD') THEN 'N' ELSE 'Y' END SRVY_END_YN      --설문_종료_여부
+	         , SRT.TRGT_USER                                                                 AS  TRGT_USER_CNT    --대상자 수
+	         , SRT.CPL_USER  ||' / '||SRT.TRGT_USER                                          AS  CPL_USER_CNT     --실시자 수
+	         , SRT.INCPL_USER ||' / '||SRT.TRGT_USER                                         AS  INCPL_USER_CNT   --미실시자 수
+	         , ROUND(SRT.CPL_USER / SRT.TRGT_USER * 100,1)                                   AS  CPL_PER          --참여율
+	         , (SELECT CD.CD_NM FROM  SHEM_MAIN.TB_SHEM_CD_GRP CG
+	         	                INNER JOIN SHEM_MAIN.TB_SHEM_CD_DETL CD 
+	    		                        ON CG.CD_GRP = CD.CD_GRP
+	    		                       AND CD.USE_YN = 'Y'
+	                            WHERE 1=1
+	                            AND   CG.USE_YN = 'Y' 
+	                            AND   CD.CD_GRP = 'NOTI_TYPE_CD'
+	                            AND   CD.CD_VAL = NH.NOTI_TYPE_CD)                           AS NOTI_TYPE_CD       --전송_구분_코드
+	         , NH.SEND_DT                                                                    AS SEND_DT            --전송_일시         
+	         , NH.SEND_USER_ID                                                               AS SEND_USER_ID       --전송자_ID
+	         , NH.NOTI_HIST_NO                                                               AS NOTI_HIST_NO       --알림_이력_번호
+	    FROM   SHEM_HEALTH.TB_SES_SRVY_BASE SB                                                                     --TB_SES_설문_기본
+	           LEFT OUTER JOIN SRVY_RD_TEMP SRT                                                                   
+	                        ON SB.SRVY_NO = SRT.SRVY_NO                                                            --설문_번호
+	           LEFT OUTER JOIN SHEM_HEALTH.TB_SES_NOTI_HIST NH                                                     --TB_SES_알림_이력
+	                        ON SB.SRVY_NO = NH.SRVY_NO                                                             --설문_번호
+	    WHERE  1=1
+	    AND    SB.DEL_YN  = 'N'
+	    ORDER  BY SB.SRVY_NO DESC
     )
 	</sql>
 	
@@ -72,5 +83,127 @@
 		SELECT COUNT(1)
 		FROM _TMP
 	</select>
+	
+	<!--평가실시현황상세 조회 -->
+	<select id ="searchEvlExecDetl" resultType="MybatisMap">
+		WITH TMP AS
+		(
+		SELECT ST.SRVY_NO
+		      ,ST.TRGT_USER_ID
+		      ,ST.SRVY_PRCS_STAT_CD
+		      ,CASE OP.WORK_AREA WHEN '01'   THEN '01'
+		                         WHEN '1100' THEN '01'
+		                         WHEN '1200' THEN '1200'
+		                         WHEN '1300' THEN '1300'
+		                         WHEN '1400' THEN '1400'
+		                         WHEN '1500' THEN '1500'
+		                         WHEN '1600' THEN '1600'
+		                         ELSE '9900' 
+		       END AS WORK_AREA
+		FROM   SHEM_HEALTH.TB_SES_SRVY_TRGT ST
+		       INNER JOIN SHEM_MAIN.ORG_PERSON OP
+		               ON  OP.SOCIAL_PER_ID = ST.TRGT_USER_ID 
+		WHERE  1=1
+		AND    ST.DEL_YN  = 'N'
+		AND    ST.SRVY_RD = (SELECT MAX(SRVY_RD)
+		                    FROM   SHEM_HEALTH.TB_SES_SRVY_TRGT X
+		                    WHERE  X.SRVY_NO           = ST.SRVY_NO
+		                    AND    X.TRGT_USER_ID      = ST.TRGT_USER_ID)
+		AND    ST.SRVY_NO = #{srvyNo}
+		), SRVY_TRGT_CNT AS
+		(
+		SELECT   SRVY_NO
+		       , WORK_AREA                                                                 --근무지_구분_코드      
+		       , COUNT(1)                                                     AS TRGT_USER --대상자 
+		       , SUM(CASE WHEN SRVY_PRCS_STAT_CD = 'CPL'   THEN 1 ELSE 0 END) AS CPL_USER  --실시자    
+		       , SUM(CASE WHEN SRVY_PRCS_STAT_CD = 'INCPL' THEN 1 ELSE 0 END) AS INCPL_USER --미실시자  
+		FROM     TMP
+		GROUP BY SRVY_NO, WORK_AREA
+		)
+		SELECT STC.SRVY_NO
+		     , STC.WORK_AREA
+		     , (SELECT CD.CD_NM  FROM SHEM_MAIN.TB_SHEM_CD_GRP CG
+		                         INNER JOIN SHEM_MAIN.TB_SHEM_CD_DETL CD 
+				                           ON CG.CD_GRP = CD.CD_GRP
+				                           AND CD.USE_YN = 'Y'
+		        WHERE 1=1
+		        AND   CG.USE_YN = 'Y' 
+		        AND   CD.CD_GRP = 'WORK_AREA_CD'
+		        AND   CD.CD_VAL = STC.WORK_AREA)                                             AS WORK_AREA_NM       --대상_구분_코드_명
+		     , STC.TRGT_USER                                                                 AS  TRGT_USER_CNT    --대상자 수
+		     , STC.CPL_USER  ||' / '||STC.TRGT_USER                                          AS  CPL_USER_CNT     --실시자 수
+		     , STC.INCPL_USER ||' / '||STC.TRGT_USER                                         AS  INCPL_USER_CNT    --미실시자 수
+		     , ROUND(STC.CPL_USER / STC.TRGT_USER * 100,1)                                   AS  CPL_PER          --참여율   
+		     , (SELECT CD.CD_NM FROM  SHEM_MAIN.TB_SHEM_CD_GRP CG
+		   	                  INNER JOIN SHEM_MAIN.TB_SHEM_CD_DETL CD 
+			                             ON CG.CD_GRP = CD.CD_GRP
+			                            AND CD.USE_YN = 'Y'
+		                        WHERE 1=1
+		                        AND   CG.USE_YN = 'Y' 
+		                        AND   CD.CD_GRP = 'NOTI_TYPE_CD'
+		                        AND   CD.CD_VAL = NH.NOTI_TYPE_CD)                           AS NOTI_TYPE_CD       --전송_구분_코드
+		     , NH.SEND_DT                                                                    AS SEND_DT            --전송_일시         
+		     , NH.SEND_USER_ID     			                                                 AS SEND_USER_ID       --전송자_ID
+		     , NH.NOTI_HIST_NO                                                               AS NOTI_HIST_NO       --알림_이력_번호
+		FROM   SRVY_TRGT_CNT STC
+		       LEFT OUTER JOIN SHEM_HEALTH.TB_SES_NOTI_HIST NH
+		                    ON STC.SRVY_NO = NH.SRVY_NO
+		WHERE  1=1
+	</select>
+	
+	
+	<!--알림이력 insert-->	
+	<insert id="insertNotiHist">		
+		<selectKey keyProperty="notiHistNo" resultType="int" order="BEFORE">
+		    SELECT CASE WHEN MAX(NOTI_HIST_NO) IS NULL THEN 1
+		                ELSE MAX(NOTI_HIST_NO) + 1
+		           END 
+		    FROM   SHEM_HEALTH.TB_SES_NOTI_HIST
+	    </selectKey> 
+		INSERT INTO SHEM_HEALTH.TB_SES_NOTI_HIST
+		(
+				NOTI_HIST_NO                                --알림_이력_번호  
+			 ,	SRVY_NO                                     --설문_번호     
+			 ,	TRGT_DIV_CD                                 --대상_구분_코드  
+			 ,	NOTI_TYPE_CD                                --알림_유형_코드  
+			 ,	TMPL_NO                                     --형식_번호     
+			 ,	SEND_DT                                     --전송_일시     
+			 ,	SEND_USER_ID                                --전송자_ID       
+			 ,	CREAT_DT                                    --생성_일자     
+			 ,	CREAT_USER_ID                               --생성자       
+			 ,	UPDATE_DT                                   --수정_일자     
+			 ,	UPDATE_USER_ID                              --수정자       
+		)
+		VALUES
+		(
+			   #{notiHistNo}                                --알림_이력_번호
+			 , #{srvyNo}                                    --설문_번호
+			 , #{trgtDivCd}                                 --대상_구분_코드
+			 , #{notiTypeCd}                                --알림_유형_코드
+			 , 1                                            --형식_번호
+			 , SYSTIMESTAMP                                 --전송_일시
+			 , #{updateUserId}                              --전송자_ID
+			 , SYSDATE                                      --생성_일자
+			 , #{creatUserId}                               --생성자
+			 , SYSDATE	                                    --수정_일자
+			 , #{updateUserId}                              --수정자
+		)
+	</insert>
+	
+	<!--알림대상 insert-->
+	<insert id ="insertNotiTrgt">
+		INSERT INTO SHEM_HEALTH.TB_SES_NOTI_TRGT 
+		VALUES
+		(
+		   #{notiHistNo}            --알림_이력_번호
+		 , #{notiNo}                --알림_번호
+		 , SYSTIMESTAMP             --생성_일자
+		 , #{creatUserId}           --생성자
+		 , SYSDATE	                --수정_일자
+		 , #{updateUserId}          --수정자
+			
+		)
+	</insert>
+	
 	
 </mapper>

@@ -37,9 +37,9 @@ public class evlExecStatController {
        RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
          Map<String, Object> rtnMap = new HashMap<>();
        
-         List<Map<String, Object>> evlExecStatLsit = evlExecStatService.searchEvlExecStat(params);
+         List<Map<String, Object>> evlExecStatList = evlExecStatService.searchEvlExecStat(params);
          
-         if(evlExecStatLsit.size()==0) 
+         if(evlExecStatList.size()==0) 
          {
             throw new BizException("ECOM025");
          }else 
@@ -49,9 +49,40 @@ public class evlExecStatController {
                rtnMsg.setTotalCount(evlExecStatService.searchEvlExecStatTotalCount(params));
             }      
          }
-       rtnMap.put("evlExecStatLsit", evlExecStatLsit);
+       rtnMap.put("evlExecStatList", evlExecStatList);
          rtnMsg.setRtnData(rtnMap);
                  
+       return rtnMsg;
+    }
+    
+    //평가실시현황상세 조회
+    @RequestMapping("/stnd/evlExecStat/searchEvlExecDetl.ss")
+    public RtnMsg<Map<String, Object>> searchEvlExecDetl(@RequestBody Map<String, Object> params) throws BizException{
+       
+       RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+         Map<String, Object> rtnMap = new HashMap<>();
+       
+         List<Map<String, Object>> evlExecDetlList = evlExecStatService.searchEvlExecDetl(params);
+         
+         if(evlExecDetlList.size()==0) 
+         {
+            throw new BizException("ECOM025");
+         }
+         
+         rtnMap.put("evlExecDetlList", evlExecDetlList);
+         rtnMsg.setRtnData(rtnMap);
+                 
+       return rtnMsg;
+    }
+
+    //평가실시이력 알림 전송
+    @RequestMapping("/stnd/evlExecStat/saveNoti.ss")
+    public RtnMsg saveNoti(@RequestBody Map<String, Object> params) throws BizException{
+       
+       RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+       
+       evlExecStatService.saveNoti(params);
+         
        return rtnMsg;
     }
 }

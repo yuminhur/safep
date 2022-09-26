@@ -12,6 +12,9 @@ public interface EvlExecStatService
 	
 	//평가실시현황 cnt 조회
 	int searchEvlExecStatTotalCount(Map<String, Object> params) throws BizException;
+	
+	//평가실시현황상세 조회	
+	List<Map<String, Object>> searchEvlExecDetl(Map<String, Object> params) throws BizException;
 
-
+	public void saveNoti(Map<String, Object> params) throws BizException;
 }

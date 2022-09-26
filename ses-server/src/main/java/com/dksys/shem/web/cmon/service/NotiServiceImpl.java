@@ -97,27 +97,33 @@ public class NotiServiceImpl implements NotiService
 		
 		do {
 			
-			strtPos = notiVO.getTmplCntn().indexOf("\\:{", strtPos);
-			endPos  = notiVO.getTmplCntn().indexOf("\\}", strtPos);
+			strtPos = notiVO.getTmplCntn().indexOf(":{", strtPos);
+			endPos  = notiVO.getTmplCntn().indexOf("}", strtPos);
 			skey    = notiVO.getTmplCntn().substring(strtPos + 2, endPos);
 			log.info("pos: {}/{}/{}", strtPos, endPos, skey  );
 			if ( strtPos > -1 ) {
 				keyList.add(skey);
+				strtPos = endPos;
+			} else {
+				break;
 			}
 			
 		} while ( strtPos > -1 );
 		
 		log.info("key count : {}", keyList.size() + "**");
 		
+		String tmplCntn = notiVO.getTmplCntn();
 		for ( String key : keyList )
 		{
 			if ( !notiVO.getParams().containsKey(key) ) {
 				throw new BizException("ECOM999", new String[] {"파라미터에 [" + key + "]가 없습니다."});
 			} else {
+				String strKey = ":\\{" + key + "\\}";
 				String val = notiVO.getParams().get(key);
-				notiVO.setTmplCntn(notiVO.getTmplCntn().replaceAll(":{" + key + "}", val));
+				tmplCntn = tmplCntn.replaceAll(strKey, val);
 			}
 		}
+		notiVO.setTmplCntn(tmplCntn);
 	}
 	
 	private void saveTbShemNoti(NotiVO notiVO) throws BizException
