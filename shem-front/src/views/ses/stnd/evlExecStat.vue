@@ -4,28 +4,23 @@
             <div class="border_box" style="width:98%">
                 <div class="tit_d">평가 실시 이력 및 현황</div>
                 <div class="wrap_chart" style="height: calc(100vh - 143px)">
-                    <DataTable 
-                    ref="dt"
-                    dataKey="id"
+                    <TreeTable
                     :paginator="true"
+                    :value="codes.evlExecStatList"
                     v-model:rows="paging.rowCount"
                     :rowsPerPageOptions="paging.rowsPerPageOptions" 
-                    responsiveLayout="scroll"
                     v-model:first="params.first"
-                    
-                    :value="codes.evlExecStatList"
                     :scrollable="true"
                     scrollHeight="flex"
                     :lazy="true" 
                     :totalRecords="params.totalCount"
                     :loading="params.loading"
                     @page="onPage($event)"
-                    v-model:expandedRows="expandedRows"
-                    @rowExpand="onRowExpand"
-                    @rowCollapse="onRowCollapse"
                     :rowHover="true" 
-                    :resizableColumns="true" 
-                    >     <template #header>
+                    @nodeExpand="onExpand"
+                    columnResizeMode="expand"
+                    >
+                    <template #header>
                             <div style="overflow: hidden;">
                                 <div class="excel_btn">
                                     <Button label="Excel download" icon="pi pi-file-excel" v-on:click="downExcel"></Button>
@@ -37,68 +32,34 @@
                                 </div>
                             </div>
                         </template>
-                        <!-- 헤더 -->
-                        <ColumnGroup type="header">
-                            <Row>
-                                <Column header="설문정보" colspan="2"/>
-                                <Column header="참여정보" colspan="3"/>
-                                <Column header="알림정보" colspan="4"/>
-                            </Row>
-                            <Row>
-                                <Column header="설문 명"   style="width:15%"/>
-                                <Column header="남은 일자" style="width:12%"/>
-                                <Column header="실시자"    style="width:12%"/>
-                                <Column header="미실시자 " style="width:12%"/>
-                                <Column header="참여율(%)" style="width:11%"/>
-                                <Column header="알림 유형" style="width:12%"/>
-                                <Column header="전송 일자" style="width:12%"/>
-                                <Column header="전송자"    colspan ="2" style="width:14%"/>
-                            </Row>
-                        </ColumnGroup> 
                         <!-- 리스트 -->
-                        <Column v-for="col of colModels" :key="col.field" :field="col.field" :bodyStyle="col.bodyStyle"></Column>
-                        <Column  field="result"  bodyStyle="width:2%" :expander="true">
-                            <template  #body="{data}">
-                                <a>펼치기</a>
+                        <Column field= "srvyNm"       header="설문 명" style="color:red; text-align:center;" headerStyle="width:40%"  bodyStyle="'width':'4%''" :expander="true"/>
+                        <Column field= "remdProd"     header="남은 일자"  />
+                        <Column field= "workAreaNm"   header="대상"   />
+                        <Column field= "cplUserCnt"   header="실시자"     />
+                        <Column field= "icplUserCnt"  header="미실시자 "  />
+                        <Column field= "cplPer"       header="참여율(%)"  />
+                        <Column header="알림유형">
+                            <template #body="data">
+                                <Dropdown disabled
+                                    v-model="data.node.data.notiTypeCd"
+                                    :options="codes.notiDivCdList"
+                                    optionLabel="cdNm"
+                                    optionValue="cdVal">
+                                </Dropdown>
                             </template>
                         </Column>
-
-                        <template #expansion="data" >
-                            <div class="orders-subtable">
-                                <DataTable :value="data" responsiveLayout="scroll">
-                                    <ColumnGroup type="header">
-                                        <Row>
-                                            <Column header="설문정보" colspan="2"/>
-                                            <Column header="참여정보" colspan="3"/>
-                                            <Column header="알림정보" colspan="4"/>
-                                        </Row>
-                                        <Row>
-                                            <Column header="설문 명"   style="width:15%"/>
-                                            <Column header="남은 일자" style="width:12%"/>
-                                            <Column header="실시자"    style="width:12%"/>
-                                            <Column header="미실시자 " style="width:12%"/>
-                                            <Column header="참여율(%)" style="width:11%"/>
-                                            <Column header="알림 유형" style="width:12%"/>
-                                            <Column header="전송 일자" style="width:12%"/>
-                                            <Column header="전송자"    colspan ="2" style="width:14%"/>
-                                        </Row>
-                                    </ColumnGroup> 
-                                    <!-- 리스트 -->
-                                    <Column v-for="col of colModels" :key="col.field" :field="col.field" :bodyStyle="col.bodyStyle"></Column>
-                                    <Column :expander="true" field="result"  bodyStyle="width:2%" >
-                                        <template  #body="{data}">
-                                            <a>펼치기</a>
-                                        </template>
-                                    </Column>
-                                </DataTable>
-                            </div>
-                        </template>
-
+                        <Column header ="알림 전송">
+                            <template #body="data">
+                                <Button type="button" label="보내기" class="p-button-primary" v-on:click="sendAlim(data.node)"></Button>  
+                            </template>  
+                        </Column>
+                        <Column field= "sendDt"      header="전송 일자"  />
+                        <Column field= "sendUserId"  header="전송자"     />
                         <template #empty>
                             <div class="nodata_alret">{{paging.noData}}</div>
                         </template>
-
-                    </DataTable>
+                    </TreeTable>
                 </div>  
             </div>
         </div>
@@ -108,23 +69,20 @@
 
 import baseMixins      from '@/views/mixins/baseMixins.vue'
 import Dropdown        from 'primevue/dropdown'
-import DataTable       from 'primevue/datatable'
 import Column          from 'primevue/column'
 import ColumnGroup     from 'primevue/columngroup'
 import Row             from 'primevue/row'
 import Button          from 'primevue/button'
-import { DateUtil }     from '@/utils/dateUtil.js';
-
+import TreeTable from 'primevue/treetable'
 
 export default {
     mixins : [baseMixins],
     components: {
     Dropdown
-  , DataTable
   , Column
-  , ColumnGroup
   , Row
   , Button
+  , TreeTable
 },
     data() {
         return {            
@@ -137,16 +95,16 @@ export default {
               , srvyNo          : '' //설문_번호
               , srvyNm          : '' //설문_명
               , todayDt         : '' //오늘_날짜
+              , selectSrvyNo    : ''
             },
             codes: {
                 evlExecStatList   : [] //평가_실시_현황_리스트
+              , evlExecDetlList   : [] //평가_실시_현황_상세_리스트
               , srvyDivCdList     : [] //설문_구분_코드_리스트
               , srvyNmList        : [] //설문_명_리스트
               , filterSrvyNmList  : [] //설문_명_필터_리스트
-              , expandedRows      : []
-
+              , notiDivCdList     : []
             }
-          , colModels :''
         }
     },
     methods: {
@@ -154,26 +112,18 @@ export default {
         {
             let $this = this;
             $this.initData();
-            $this.initGrid()
             $this.initCodeList();
             $this.searchEvlExecStat();
-        }
-      , initData: function()
+        },
+        initData: function()
         {
             let $this = this;
-        }
-      , onRowExpand(){
-            let $this = this;
-            $this.codes.expandedRows = $this.codes.evlExecStatList;
-        }
-      , onRowCollapse(){
-            let $this = this;
-            console.log($this.codes.expandedRows)
-        }
-      , initCodeList: function()
+        },
+        initCodeList: function()
         {
             let $this = this;
             $this.getCmonCdList("SRVY_DIV_CD", $this.codes.srvyDivCdList, null, 'Y');
+            $this.getCmonCdList("NOTI_TYPE_CD", $this.codes.notiDivCdList);
             $this.searchSrvyNm();
         }
         //평가실시현황 조회
@@ -184,28 +134,94 @@ export default {
             $this.doPost("/ses/stnd/evlExecStat/searchEvlExecStat.ss", params).then(function(response)
             {
                 if ( response.data.rtnCd === '00' ){
-                    $this.codes.evlExecStatList = response.data.rtnData.evlExecStatLsit;
-                    $this.params.totalCount     = response.data.totalCount;
+                    _.forEach(response.data.rtnData.evlExecStatList, function(item){
+                        let node = {
+                            key : item.srvyNo
+                          , data :{
+                                cplPer        : item.cplPer            
+                              , cplUserCnt    : item.cplUserCnt      
+                              , icplUserCnt   : item.icplUserCnt      
+                              , notiTypeCd    : item.notiTypeCd    ?? 'MAIL'  
+                              , notiTypeCdNm  : item.notiTypeCdNm
+                              , remdProd      : item.remdProd      
+                              , sendDt        : item.sendDt      
+                              , sendUserId    : item.sendUserId      
+                              , srvyEndYn     : item.srvyEndYn      
+                              , srvyNm        : item.srvyNm      
+                              , srvyNo        : item.srvyNo      
+                              , srvyPerTo     : item.srvyPerTo      
+                              , trgtUserCnt   : item.trgtUserCnt 
+                              , workAreaNm    : item.workAreaNm
+                              , workArea      : item.workArea
+
+                            }
+                          , children: [
+                            {
+                                key : item.srvyNo               
+                              , data: { workAreaNm   : ''  
+                                      , cplUserCnt   : ''               
+                                      , icplUserCnt  : ''
+                                      , cplPer       : ''                                    
+                                      , notiTypeCdNm : ''              
+                                      , notiTypeCd   : ''              
+                                      , sendDt       : ''          
+                                      , sendUserId   : ''             
+                                      , trgtUserCnt  : ''               
+                                      , workArea     : ''                
+
+                                }
+                            }
+                          ]
+                        }
+                        $this.codes.evlExecStatList.push(node);
+                        console.log($this.codes.evlExecStatList)
+                    });
+                    $this.params.totalCount = response.data.totalCount;
                 }
                 else{
                     $this.params.totalCount = 0;
                 }
             });
         }
-      , initGrid: function(){
+      , onExpand(data){
             let $this = this;
-            $this.colModels  = 
-            ([
-                {field: "srvyNm"      , header: "설문명"    , hidden : false ,  sortable: true , bodyStyle: {'width':'15%'} },
-                {field: "remdProd"    , header: "남은 일자" , hidden : false ,  sortable: true , bodyStyle: {'width':'12%'} },
-                {field: "cplUserCnt"  , header: "실시자"    , hidden : false ,  sortable: true , bodyStyle: {'width':'12%'} },
-                {field: "icplUserCnt" , header: "미실시자"  , hidden : false ,  sortable: true , bodyStyle: {'width':'12%'} },
-                {field: "cplPer"      , header: "참여율"    , hidden : false ,  sortable: true , bodyStyle: {'width':'11%'} }, 
-                {field: "notiTypeCd"  , header: "알림 유형" , hidden : false ,  sortable: true , bodyStyle: {'width':'12%'} },   
-                {field: "sendDt"      , header: "전송 일자"	, hidden : false ,  sortable: true , bodyStyle: {'width':'12%'} }, 
-                {field: "sendUserId"  , header: "전송자ID"	, hidden : false ,  sortable: true , bodyStyle: {'width':'12%'} }, 
-            ]);
-        }    
+            $this.searchEvlExecDetl(data.data.srvyNo, data.key)
+      }  
+        //평가실시현황상세 조회
+      , async searchEvlExecDetl(srvyNo, key){
+            let $this = this;
+
+            let params = {srvyNo : srvyNo};
+            $this.doPost("/ses/stnd/evlExecStat/searchEvlExecDetl.ss", params).then(function(response)
+            {
+                if ( response.data.rtnCd === '00' ){
+
+                    let idx = $this.codes.evlExecStatList.findIndex(item => item.key == key);
+                    _.forEach(response.data.rtnData.evlExecDetlList, function(item){
+                        let childNode ={
+                            key : item.srvyNo               
+                          , data: {             
+                                      workAreaNm   : item.workAreaNm 
+                                    , cplUserCnt   : item.cplUserCnt                 
+                                    , icplUserCnt  : item.icplUserCnt 
+                                    , cplPer       : item.cplPer       
+                                    , notiTypeCd   : $this.codes.evlExecStatList[idx].data.notiTypeCd                                    
+                                    , notiTypeCdNm : item.notiTypeCdNm ??  $this.codes.evlExecStatList[idx].data.notiTypeCdNm            
+                                    , sendDt       : item.sendDt                
+                                    , sendUserId   : item.sendUserId               
+                                    , trgtUserCnt  : item.trgtUserCnt                
+                                    , workArea     : item.workArea      
+                            }
+                        }
+                        if($this.codes.evlExecStatList[idx].children[0].data.workAreaNm == ''){
+                            $this.codes.evlExecStatList[idx].children[0] = childNode;
+                        }else{
+                            $this.codes.evlExecStatList[idx].children.push(childNode);
+                        }
+                    });
+                }
+            });   
+        }
         //설문구분코드 선택
       , selectSrvyDivCd(){
             let $this = this;
@@ -217,7 +233,14 @@ export default {
             //설문_구분_역선택
             let _srvyDivCd = $this.codes.srvyNmList.filter(item=> item.srvyNo == $this.params.srvyNo);
             $this.params.srvyDivCd = _srvyDivCd[0].srvyDivCd
-        } 
+        }
+        //알림 전송 
+      , sendAlim (node){
+            let $this = this;
+            console.log(node.key);
+            console.log(node.data.workArea);
+            console.log(node.data.notiTypeCd);
+      }
         //설문명 검색
       , async searchSrvyNm(){
             let $this  = this;
@@ -243,6 +266,13 @@ export default {
             $this.codes.filterSrvyNmList = $this.codes.srvyNmList.filter(item => item.srvyDivCd == $this.params.srvyDivCd || item.srvyNo == '');
             $this.params.srvyNo = $this.codes.filterSrvyNmList[0].srvyNo;
         }
+        //행 선택 시
+      , async onRowSelect(row){
+            let $this = this;
+            $this.params.selectSrvyNo = row.data.srvyNo;
+            await $this.searchEvlExecDetl();
+        }
+
       , downExcel: function() 
         {
             let $this  = this;
@@ -256,6 +286,32 @@ export default {
   , mounted: function() {
         let $this = this;
         $this.init();
+        let files = [];
+        for(let i = 0; i < 50; i++) {
+            let node = {
+                key: i,
+                data: {
+                    name: 'Item ' + i,
+                    size: Math.floor(Math.random() * 1000) + 1 + 'kb',
+                    type: 'Type ' + i
+                },
+                children: [
+                    {
+                        key: i + ' - 0',
+                        data: {
+                            name: 'Item ' + i + ' - 0',
+                            size: Math.floor(Math.random() * 1000) + 1 + 'kb',
+                            type: 'Type ' + i
+                        }
+                    }
+                ]
+            };
+
+            files.push(node);
+        }
+
+        this.nodes = files;
+  
     },
 };
 </script>

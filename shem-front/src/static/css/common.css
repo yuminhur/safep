@@ -350,3 +350,12 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .wrap .wrap_cont .p-datatable .p-datatable-tbody > tr > td {padding:0.5rem 0rem !important;}
 .nodata_alret {width:100% !important;position: absolute;left:0;border-bottom:1px solid #e3e3e3;margin-top:1.5rem;padding:10px 0px;}
 .srch .p-datatable {font-size:14px !important;line-height:1.3rem;}
+
+
+.wrap .wrap_cont .p-treetable .p-treetable-tbody > tr > td {border:0px;border-right:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;}
+.wrap .wrap_cont .p-treetable .p-treetable-tbody > tr > td:last-child {border-right:0px;}
+.wrap .wrap_cont .p-treetable .p-treetable-header {z-index:200;padding:0.6rem 0;}
+.wrap .wrap_cont .p-treetable .p-treetable-tbody > tr > td {padding:0.5rem 0rem !important;}
+.srch .p-treetable {font-size:14px !important;line-height:1.3rem;}
+.wrap .wrap_cont .p-treetable .p-treetable-thead > tr > th {padding:6px 0px !important;}
+.p-treetable .p-treetable-thead > tr > th {text-align: center }
