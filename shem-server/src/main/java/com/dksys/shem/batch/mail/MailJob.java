@@ -37,8 +37,8 @@ public class MailJob
 			
 			mailService.sendMail(vo);
 			
-			recv.put("rsltStatCd", vo.getRsltCd());
-			recv.put("rsltMsg"   , vo.getRsltMsg());
+			recv.put("RSLT_STAT_CD", vo.getRsltCd());
+			recv.put("RSLT_MSG"    , vo.getRsltMsg());
 			
 			shemDao.update("mail.updateNotiSendTrgt", recv);
 		}

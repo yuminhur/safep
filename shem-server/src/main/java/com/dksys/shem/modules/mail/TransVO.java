@@ -19,7 +19,7 @@ public class TransVO
 	
 	public TransVO(Map<String, String> vo)
 	{
-		this.setNotiNo    (vo.get("notiNo"));
+		this.setNotiNo    (String.valueOf(vo.get("notiNo")));
 		this.setRecvUserId(vo.get("trgtUserId"));
 		this.setRecvCntc  (vo.get("trgtCntc"));
 		this.setTitle     (vo.get("notiTitl"));
