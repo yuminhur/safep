@@ -550,8 +550,6 @@ export default {
             let $this = this;
 
             $this.seltRow = row.data;
-
-            console.log('jcw :: ', $this.seltRow);
         },
         createQustTypeCd: function(levelCd, qustTypeCd) {
             let $this = this;
@@ -948,13 +946,6 @@ export default {
     mounted: function() {
         let $this = this;
         $this.init();
-
-        // jcw :: 2022.09.18
-        // 1. 질문유형 상세 조회 시 삭제 가능 여부 쿼리 수정하기. (SRVY_INFO 잘못 됨. 직무스트레스일 경우 중분류도 삭제 불가능 처리)
-        // 2. 질문유형 상세 저장 후 해당 저장 내역 재조회 처리.
-        // 3. 직무스트레스일 경우 코드 자동 생성 로직 분리 구현 (대분류와 마찬가지로 중분류도 생성 못하도록 등).
-        // 4. 기타 직무스트레스일 경우에 해당하는 disable 및 delAble, create코드 등 로직 체크하기
-
     }   
 }
 </script>
