@@ -27,13 +27,13 @@
                                 </div>
                                 <div class="search_area">
                                     <Dropdown v-model="params.srvyDivCd" :options="codes.srvyDivCdList" optionLabel="cdNm" optionValue="cdVal"  v-on:change="selectSrvyDivCd"/>
-                                    <Dropdown v-model="params.srvyNo" :options="codes.filterSrvyNmList" optionLabel="srvyNm"  optionValue="srvyNo"  v-on:change="selectSrvyNo"/>
-                                    <Button label="검색" class="p-button-sm" v-on:click="btnSearch(true)"></Button>
+                                    <InputText v-model="params.srvyNm" v-on:keyup.enter="searchEvlExecStat(true)" />
+                                    <Button label="검색" class="p-button-sm" v-on:click="searchEvlExecStat(true)"></Button>
                                 </div>
                             </div>
                         </template>
                         <!-- 리스트 -->
-                        <Column field= "srvyNm"       header="설문 명" style="color:red; text-align:center;" headerStyle="width:40%"  bodyStyle="'width':'4%''" :expander="true"/>
+                        <Column field= "srvyNm"       header="설문 명" :expander="true"/>
                         <Column field= "remdProd"     header="남은 일자"  />
                         <Column field= "workAreaNm"   header="대상"   />
                         <Column field= "cplUserCnt"   header="실시자"     />
@@ -54,7 +54,7 @@
                                 <Button type="button" label="보내기" class="p-button-primary" :disabled="sendDtCheck(data.node)" v-on:click="sendAlim(data.node)"></Button>  
                             </template>  
                         </Column>
-                        <Column field= "sendDt"      header="전송 일자"  />
+                        <Column field= "sendDt"      header="전송 일시"  />
                         <Column field= "sendUserId"  header="전송자"     />
                         <template #empty>
                             <div class="nodata_alret">{{paging.noData}}</div>
@@ -69,10 +69,12 @@
 
 import baseMixins      from '@/views/mixins/baseMixins.vue'
 import Dropdown        from 'primevue/dropdown'
+import InputText       from 'primevue/inputtext'
 import Column          from 'primevue/column'
 import Button          from 'primevue/button'
 import TreeTable       from 'primevue/treetable'
 import { DateUtil, DATE_FORMAT_WITHOUT_DELIMETER} from '@/utils/dateUtil.js'
+import moment from 'moment'
 
 export default {
     mixins : [baseMixins],
@@ -81,6 +83,7 @@ export default {
   , Column
   , Button
   , TreeTable
+  , InputText
 },
     data() {
         return {            
@@ -105,12 +108,13 @@ export default {
         }
     },
     methods: {
-        init: function()
+        async init()
         {
             let $this = this;
             $this.initData();
             $this.initCodeList();
-            $this.searchEvlExecStat();
+            await $this.searchEvlExecStat();
+            $this.onExpand('init');
         },
         initData: function()
         {
@@ -127,14 +131,19 @@ export default {
             $this.searchSrvyNm();
         }
         //평가실시현황 조회
-      , searchEvlExecStat(){
+      , async searchEvlExecStat(){
             let $this = this;
 
             let params = _.extend({}, $this.params, $this.paging);
-            $this.doPost("/ses/stnd/evlExecStat/searchEvlExecStat.ss", params).then(function(response)
+            $this.codes.evlExecStatList = [];
+            await $this.doPost("/ses/stnd/evlExecStat/searchEvlExecStat.ss", params).then(function(response)
             {
                 if ( response.data.rtnCd === '00' ){
+                    $this.params.srvyNo = response.data.rtnData.evlExecStatList[0].srvyNo;
                     _.forEach(response.data.rtnData.evlExecStatList, function(item){
+                        if(item.sendDt){
+                            item.sendDt = moment(String(item.sendDt)).format('YYYY-MM-DD HH:MM:ss')      
+                        }
                         let node = {
                             key : item.srvyNo
                           , data :{
@@ -142,9 +151,10 @@ export default {
                               , cplUserCnt    : item.cplUserCnt      
                               , incplUserCnt  : item.incplUserCnt      
                               , notiTypeCd    : item.notiTypeCd    ?? 'MAIL'  
-                              , notiTypeCdNm  : item.notiTypeCdNm
+                              , notiTypeCdNm  : item.notiTypeCdNm  ?? '메일'
                               , remdProd      : item.remdProd      
                               , sendDt        : item.sendDt      
+                              , mailSendAvailYn : item.mailSendAvailYn
                               , sendUserId    : item.sendUserId      
                               , srvyEndYn     : item.srvyEndYn      
                               , srvyNm        : item.srvyNm      
@@ -180,9 +190,13 @@ export default {
                 }
             });
         }
-      , onExpand(data){
+      , async onExpand(data){
             let $this = this;
+            if(data == 'init'){
+                $this.searchEvlExecDetl($this.params.srvyNo, $this.params.srvyNo) ;
+            }else{
             $this.searchEvlExecDetl(data.data.srvyNo, data.key)
+        }
       }  
         //평가실시현황상세 조회
       , async searchEvlExecDetl(srvyNo, key){
@@ -191,12 +205,13 @@ export default {
             let params = {srvyNo : srvyNo};
             $this.doPost("/ses/stnd/evlExecStat/searchEvlExecDetl.ss", params).then(function(response)
             {
-                if ( response.data.rtnCd === '00' ){
-
-                    let idx = $this.codes.evlExecStatList.findIndex(item => item.key == key);
-                    $this.codes.evlExecStatList[idx].children = [];
-
+                let idx = $this.codes.evlExecStatList.findIndex(item => item.key == key);
+                $this.codes.evlExecStatList[idx].children = [];        
+                if ( response.data.rtnCd === '00' ){  
                     _.forEach(response.data.rtnData.evlExecDetlList, function(item){
+                        if(item.sendDt){
+                            item.sendDt = moment(String(item.sendDt)).format('YYYY-MM-DD HH:MM:ss')      
+                        }
                         let childNode ={
                             key : item.srvyNo               
                           , data: {             
@@ -206,7 +221,7 @@ export default {
                                     , cplPer       : item.cplPer       
                                     , notiTypeCd   : $this.codes.evlExecStatList[idx].data.notiTypeCd                                    
                                     , notiTypeCdNm : item.notiTypeCdNm ??  $this.codes.evlExecStatList[idx].data.notiTypeCdNm            
-                                    , sendDt       : item.sendDt                
+                                    , sendDt       : item.sendDt    
                                     , sendUserId   : item.sendUserId               
                                     , trgtUserCnt  : item.trgtUserCnt                
                                     , workArea     : item.workArea      
@@ -232,23 +247,19 @@ export default {
         //알림 전송 
       , sendAlim (node){
             let $this = this;
-            console.log(node.data.sendDt);
-            console.log(node.key);
-            console.log(node.data.workArea);
-            console.log(node.data.notiTypeCd);
-
-            
             let params = {
                   srvyNo     : node.key 
                 , trgtDivCd  : node.data.workArea
                 , notiTypeCd : node.data.notiTypeCd
             }
+            if(!confirm([node.data.workAreaNm + " 평가 대상자에게 "+ node.data.notiTypeCdNm+"을 전송 하시겠습니까?"])) {
+                    return false;
+            }	
+
             $this.doPost("/ses/stnd/evlExecStat/saveNoti.ss", params).then(function(response)
             {   
                 if ( response.data.rtnCd === '00' ){
-
-                 console.log('완료');
-                 console.log(response.data.rtnMsg)
+                    $this.alert('전송 완료되었습니다');
                 }
                 else{
                     //$this.alert(response.data.rtnMsg);    
@@ -257,17 +268,21 @@ export default {
       }
         //알림전송일자 체크
       , sendDtCheck(node){
-
             let $this = this;
-            let returnVal = false;
-            let strSendDt = '';
-            if(node.data.sendDt){
-               strSendDt = node.data.sendDt.substr(1,8);
+        //console.log(node.data)
+            if ( node.data.workArea === '00') {
+                if(node.data.mailSendAvailYn == 'N' || node.data.sendDt != null){
+                    return true;
+                } else {
+                    return false;
+                }
+            } else {
+                if(node.data.notiTypeCd=='MAIL' && node.data.sendDt != null && $this.params.todayDt == node.data.sendDt.substr(0,10).replaceAll('-','')){  
+                    return true;
+                }else{
+                    return false;
+                }
             }
-            if(strSendDt == $this.params.todayDt){
-                returnVal =  true;
-            }
-            return returnVal;
       }
         //설문명 검색
       , async searchSrvyNm(){
