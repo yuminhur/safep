@@ -84,12 +84,5 @@ public class EvlExecStatServiceImpl implements EvlExecStatService
     	   saveCnt += dao.insert("stnd.evlExecStat.insertNotiTrgt", params);
     		    	   
        }
-	   
-	  
-	   
-//	   if ( saveCnt == 0 ) {
-//		   throw new BizException("ECOM999", new String[]{"설문 저장이 실패하였습니다."});
-//	   }
-	   
    }
 }
