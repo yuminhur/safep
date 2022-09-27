@@ -100,7 +100,6 @@ public class NotiServiceImpl implements NotiService
 			strtPos = notiVO.getTmplCntn().indexOf(":{", strtPos);
 			endPos  = notiVO.getTmplCntn().indexOf("}", strtPos);
 			skey    = notiVO.getTmplCntn().substring(strtPos + 2, endPos);
-			log.info("pos: {}/{}/{}", strtPos, endPos, skey  );
 			if ( strtPos > -1 ) {
 				keyList.add(skey);
 				strtPos = endPos;
@@ -109,8 +108,6 @@ public class NotiServiceImpl implements NotiService
 			}
 			
 		} while ( strtPos > -1 );
-		
-		log.info("key count : {}", keyList.size() + "**");
 		
 		String tmplCntn = notiVO.getTmplCntn();
 		for ( String key : keyList )
@@ -123,6 +120,7 @@ public class NotiServiceImpl implements NotiService
 				tmplCntn = tmplCntn.replaceAll(strKey, val);
 			}
 		}
+		
 		notiVO.setTmplCntn(tmplCntn);
 	}
 	
