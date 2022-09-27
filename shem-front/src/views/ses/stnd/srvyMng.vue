@@ -1,9 +1,8 @@
 <template>
-    <div class="w1800 cont center">
-        <div class="tit_a">설문 관리</div>
-        <br><br>
+    <div class="w1800 center">
         <div class="border_box_n">
-            <ul class="search_list">
+            <div class="tit_d">설문관리</div>
+            <ul class="search_list srvymug">
                 <li>
                     <span class="dot_text">시행연도</span><br>
                     <Dropdown v-model="selectedSrvyEnfcYy" :options="srvyEnfcYyList" optionLabel="val" placeholder="시행년도" />
@@ -40,8 +39,8 @@
                         </div>
                     </div>
                 </li>
+                <li><Button label="검색" class="p-button-sm search_btn" v-on:click="btnSearch"></Button></li>
             </ul>
-            <a class="btn_next_m" @click="searchSrvyMngList()">검색</a>
         </div>
         <div class="border_box">
             <DataTable

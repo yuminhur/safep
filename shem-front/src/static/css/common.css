@@ -6,8 +6,9 @@ ul, li {list-style:none;}
 ul {padding:0px;margin:0;}
 table tr {padding:0;}
 .w1200 {width:1200px;margin:auto;}
-.w1800 {width:98%;margin:auto;}
-.w1600 {width:83%;margin:auto;}
+.w1800 {width:100%;margin:auto;padding:20px;}
+.w1800 .tit_d {margin-bottom:15px;}
+.w1600 {width:83.3%;margin:auto;}
 .w800 {width:800px;margin:auto;}
 .cont {padding:80px 0px 120px 0px;}
 .left {float:left;}
@@ -22,7 +23,7 @@ table tr {padding:0;}
 .sub_tit_b {font-size:16px;color:#737373;margin-top:10px;font-weight:500;}
 .sub_tit_c {font-size:14px;color:#737373;font-weight:500;line-height:24px;}
 .border_box {border:1px solid #e3e3e3;border-radius:5px;padding:25px;background:#fff;}
-.border_box_n {border:1px solid #e3e3e3;border-radius:5px;padding:25px 40px;background:#fff;margin-bottom:12px;}
+.border_box_n {border:1px solid #e3e3e3;border-radius:5px;padding:25px;background:#fff;margin-bottom:12px;}
 .btn_next_lg {padding:12px 42px;background:#002452;border-radius:50px;color:#fff;font-weight:500;margin:25px 5px 0px 5px;display:inline-block;}
 .btn_next_m {width:100px;height:38px;line-height:38px;background:#002452;border-radius:50px;color:#fff;font-weight:500;margin:auto;margin-top:25px;display:block;}
 .btn_next_m_disabled {width:100px;height:38px;line-height:38px;background:#002452;border-radius:50px;color:#fff;font-weight:500;margin:auto;margin-top:25px;display:block;opacity:60%}
@@ -149,7 +150,6 @@ footer .w1200 {border-top:1px solid #e3e3e3;padding:25px 0px;}
 .search_list_wrap > div {float:left;}
 .search_list_wrap > div:first-child {width:49.6%;height:200px;margin-right:0.8%;padding:65px 0px !important;}
 .search_list_wrap > div:last-child {width:49.6%;} 
-
 .authority_list_wrap .search_list {float:left;}
 .authority_list_wrap .search_list li {min-width:220px !important;} 
 .authority_list_wrap .authority_tit {border:1px solid #e3e3e3;width:12%;height:99px;line-height:98px;display:inline-block;background-color: #F3F5FA;margin-right:-1px;color:#002452;float:left;font-weight:bold;font-size:14px;}
@@ -158,13 +158,26 @@ footer .w1200 {border-top:1px solid #e3e3e3;padding:25px 0px;}
 .authority_list_wrap ul {background-color:#fff;padding:20px;border:1px solid #e3e3e3;width:88.1%;}
 .authority_list_wrap > div:first-child ul {border-radius:0px 5px 0px 0px;}
 .authority_list_wrap > div:last-child ul {border-radius:0px 0px 5px 0px;margin-top:-6px;}
-
-.search_list {overflow:hidden;margin:auto;display:inline-block;margin:auto;}
-.search_list li {text-align:left;float:left;min-width:270px;display:inline-block;margin-right:12px;position:relative;}
+.search_list {overflow:hidden;margin:auto;/*display:inline-block;*/margin:auto;}
+.search_list li {text-align:left;float:left;min-width:160px;/*display:inline-block;*/margin-right:12px;position:relative;}
+.search_list .p-calendar .p-inputtext {width:100% !important;min-width:0 !important;}
 .search_list li:last-child {margin-right:0px;}
-.search_list li > span {padding-bottom:7px;display:inline-block;font-weight:600;}
+.search_list li > span {padding-bottom:7px;display:inline-block;font-weight:600;width:100%;}
 .tree_btn {position:absolute;right:0;font-size:13px;border-left:1px solid #e3e3e3;padding:6.9px 10px;color:#ccc;bottom:0;font-weight:500;}
 .tree_btn:hover {background:#E7E7E7;color:#666;border-radius:0px 3px 3px 0px;transition:0.5s;}
+.search_btn {background-color: #002452 !important;border: 0px;}
+.search_btn:hover {filter: brightness(0.5);transition:0.3s;}
+
+/*설문관리-검색영역 ul*/
+.srvymug li {width:15.8%;}
+.srvymug li:nth-child(6) {width:14%;min-width:250px;}
+.srvymug li:last-child{margin-top:29px;min-width:52.5px;width:3%;}
+
+/*설문조회 화면*/
+.checkbox_wrap {overflow: hidden;padding:4px 0px;}
+.checkbox_wrap > div {float:left;}
+.checkbox_wrap > div:nth-child(2) {margin:0 10%;}
+.period {margin-top:29px;}
 
 /*팝업 공통*/
 .popup_wrap {top:0;left:0;background:rgba(0, 0, 0, 0.85);width:100%;height:100%;position:fixed;z-index:1000;overflow:auto;}
@@ -186,7 +199,6 @@ footer .w1200 {border-top:1px solid #e3e3e3;padding:25px 0px;}
 table, tr, td {border-collapse:collapse;padding:7px;box-sizing: border-box;}
 table tr th {padding:10px 12px;background:#EAEDF4;border-top:1px solid #CDD2DD;border-bottom:1px solid #CDD2DD;color:#002452;font-weight:bold;text-align:center !important;}
 table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
-.table_part {}
 
 .table_a {width:100%;font-size:12px;margin-bottom:20px;}
 .table_a tr td {border-right:0px;border-left:0;padding:8px;}
@@ -224,20 +236,6 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .excel_btn .p-button:enabled:hover {background-color:rgb(0,36,82,0.1) !important;}
 .strs_result {text-align:left !important;}
 
-/*primevue table
-.table_pf {overflow:hidden;margin:auto;display:inline-block;}
-.table_pf div:first-child img {width:45px;height:45px;margin-bottom:2px;border-radius:50%;}
-.table_pf div:first-child b {font-weight:400 !important;}
-.table_pf div:last-child span {display:none;}
-*/
-/*.table_pf div:last-child span {font-size:12px;color:#737373;margin-left:-6px;}*/
-
-/*설문조회 화면*/
-.checkbox_wrap {overflow: hidden;padding:4px 0px;}
-.checkbox_wrap > div {float:left;}
-.checkbox_wrap > div:nth-child(2) {margin:0px 20px;}
-.period {margin-top:29px;}
-
 /*설문등록*/
 .registration_wrap {width:800px;height:63vh;max-height:675px;overflow:auto;}
 .registration_wrap table {width:100%;}
@@ -250,25 +248,31 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 
 /*질문유형관리, 보기유형관리*/
 .box_wrap {overflow: hidden;}
-.box_wrap .left {width:35%;height:750px;}
-.box_wrap .right {width:64%;height:750px;}
+.box_wrap .left {width:35.15%;height:calc(100vh - 187px);}
+.box_wrap .left >div:last-child {height:calc(100vh - 349px);}/*수정 필요*/
+.box_wrap .right {width:64.15%;height:calc(100vh - 187px);}
 .table_icons {border:1px solid #e3e3e3;display:inline-block;border-radius:5px;padding:7px 8px;margin-left:5px;background-color: #fff;}
 .table_icons:hover {background-color: #F5F5F5;color:#fff;transition:0.3s;}
 .table_icons i {font-size:14px;color:#6C757D;}
 .header_btns .table_icons {padding:4px 8px !important;margin-bottom:10px;}
-/*
-.table_icons_s {border:1px solid #e3e3e3;display:inline-block;border-radius:5px;padding:4px 6px;margin-left:5px;background-color: #fff;}
-.table_icons_s:hover {background-color: #F5F5F5;color:#fff;transition:0.3s;}
-.table_icons_s i {font-size:12px;color:#6C757D;}
-*/
 .table_icons_s {border:1px solid #e3e3e3;background-color: #fff;color:#6C757D}
 .table_icons_s:hover {background-color: #F5F5F5 !important;transition:0.3s;border:1px solid #e3e3e3 !important;color:#6C757D !important;}
 .p-button.p-button-icon-only {width:25px !important;padding:0px 0px 4px 0px!important;}
 .table_icons_s .pi::before {font-size:10px !important;color:#6C757D;font-weight:bold;}
 
+.qusttypemng {display:block !important;}
+.qusttypemng li {width:44%;float:left;box-sizing:border-box;}
+.qusttypemng li:last-child {width:11%;}
+.qusttypemng .p-dropdown {width:66% !important;}
+.qusttypemng .p-inputtext {width:66% !important;}
+
+.examtypemng {display:block !important;}
+.examtypemng a {width:10%;}
+.examtypemng span {width:15%;}
+.examtypemng .p-inputtext.p-inputtext-sm {width:70% !important;}
+
 .list_area {max-height:510px;overflow-y:auto;overflow-x:hidden;}
 .list_area_r {max-height:500px;overflow-y:auto;overflow-x:hidden;}
-/*.input_lg .p-inputtext.p-inputtext-sm {padding:1.2rem 1rem !important;}*/
 .input_lg:after {clear:both;content:'';display:block;}
 .input_lg {display:inline-block;}
 .input_lg a {color:#fff;background: #002452;border-radius:3px;padding:6px 15px;font-size:14px;display:inline-block;float:left;margin-left:8px;}
@@ -320,7 +324,7 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .wrap .wrap_cont .p-datatable .p-datatable-tbody > tr > td:last-child {border-right:0px;}
 .wrap .wrap_cont .group_tree_wrap .p-tree {height:94%;overflow:auto;margin-top:10px;border:none;padding:0;}
 .wrap .wrap_cont .p-tree .p-tree-container .p-treenode .p-treenode-content {overflow-x:auto;}
-.wrap .wrap_cont > div:last-child {margin-left:1%;height:calc(100vh - 187px);}
+.wrap .wrap_cont > div:last-child {margin-left:0.7%;height:calc(100vh - 187px);}
 .wrap .wrap_cont .group_tree_wrap {width:16%;}
 .wrap .wrap_cont .group_tree_wrap .group_tree {height:calc(100vh - 187px);background-color: #fff;padding:15px 10px;border:1px solid #e3e3e3;border-radius: 5px;position:relative;}
 .wrap .wrap_cont .group_tree_wrap .group_tree .p-tree .p-tree-container .p-treenode .p-treenode-content .p-treenode-icon {font-size:13px;margin-right:0.4rem;}

@@ -1,5 +1,5 @@
 <template>
-    <div class="w1800 cont center">
+    <div class="w1800 center">
         <div class="tit_a">질문 관리</div>
         <br><br>
         <div class="border_box_n">

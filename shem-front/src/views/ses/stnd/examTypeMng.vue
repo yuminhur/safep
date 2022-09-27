@@ -1,57 +1,59 @@
 <template>
-    <div class="w1800 center cont">
-        <div class="tit_a">보기 유형 관리</div>
-        <br><br>
+    <div class="w1800 center">
         <div class="box_wrap">
-            <div class="left border_box">
-                <div class="input_lg">
-                    <span class="dot_text">보기유형명</span>
-                    <InputText class="p-inputtext-sm" type="text" v-model="srchExamTypeNm" placeholder="보기유형" @keyup.enter="enterKey()"/>
-                    <a @click="searchExamBase()">검색</a>
+            <div class="left">
+                <div class="border_box" style="margin-bottom:13px;">
+                    <div class="tit_d">설문 유형 관리</div>
+                    <div class="input_lg examtypemng">
+                        <span class="dot_text">보기유형명</span>
+                        <InputText class="p-inputtext-sm" type="text" v-model="srchExamTypeNm" placeholder="보기유형" @keyup.enter="enterKey()"/>
+                        <a @click="searchExamBase()">검색</a>
+                    </div>
                 </div>
-                <div class="line"></div>
-                <div class="header_btns" style="text-align:right">
-                    <a class="table_icons" @click="addRowBase()"><i class="pi pi-plus"></i></a>
-                    <a class="table_icons" @click="delRowBase()"><i class="pi pi-minus"></i></a>
+                <div class="border_box">
+                    <div class="header_btns" style="text-align:right">
+                        <a class="table_icons" @click="addRowBase()"><i class="pi pi-plus"></i></a>
+                        <a class="table_icons" @click="delRowBase()"><i class="pi pi-minus"></i></a>
+                    </div>
+                    <div class="list_area">
+                        <DataTable 
+                            :value="gridBase"
+                            selectionMode="single"
+                            @rowSelect="searchExamDetl"
+                        >
+                            <ColumnGroup type="header">
+                                <Row>
+                                    <Column style="width:7%">
+                                        <template #header>
+                                            <Checkbox :binary="true" trueValue="Y" falseValue="N" v-model="chkAllBase" @change="chkAllHdBase()"/>
+                                        </template>
+                                    </Column>
+                                    <Column header="보기유형" style="width:40%;" />
+                                    <Column header="비고" />
+                                </Row>
+                            </ColumnGroup>
+                            <Column>
+                                <template #body="row">
+                                    <Checkbox :disabled="row.data.delAbleYn=='N'" :binary="true" trueValue="Y" falseValue="N" v-model="row.data.chkYn" />
+                                </template>
+                            </Column>
+                            <Column field="examTypeNm">
+                                <template #body="row">
+                                <InputText class="p-inputtext-sm" type="text" v-model="row.data.examTypeNm"/>
+                                </template>
+                            </Column>
+                            <Column field="note">
+                                <template #body="row">
+                                    <InputText class="p-inputtext-sm" type="text" v-model="row.data.note"/>
+                                </template>
+                            </Column>
+                            <template #empty>
+                                {{noDataBase}}
+                            </template>
+                        </DataTable>
+                    </div>
+                    <a class="btn_next_m center" @click="saveExamBase()">저장</a>
                 </div>
-                <div class="list_area">
-                    <DataTable 
-                        :value="gridBase"
-                        selectionMode="single"
-                        @rowSelect="searchExamDetl"
-                    >
-                        <ColumnGroup type="header">
-                            <Row>
-                                <Column style="width:7%">
-                                    <template #header>
-                                        <Checkbox :binary="true" trueValue="Y" falseValue="N" v-model="chkAllBase" @change="chkAllHdBase()"/>
-                                    </template>
-                                </Column>
-                                <Column header="보기유형" style="width:40%;" />
-                                <Column header="비고" />
-                            </Row>
-                        </ColumnGroup>
-                        <Column>
-                            <template #body="row">
-                                <Checkbox :disabled="row.data.delAbleYn=='N'" :binary="true" trueValue="Y" falseValue="N" v-model="row.data.chkYn" />
-                            </template>
-                        </Column>
-                        <Column field="examTypeNm">
-                            <template #body="row">
-                               <InputText class="p-inputtext-sm" type="text" v-model="row.data.examTypeNm"/>
-                            </template>
-                        </Column>
-                        <Column field="note">
-                            <template #body="row">
-                                <InputText class="p-inputtext-sm" type="text" v-model="row.data.note"/>
-                            </template>
-                        </Column>
-                        <template #empty>
-                            {{noDataBase}}
-                        </template>
-                    </DataTable>
-                </div>
-                <a class="btn_next_m center" @click="saveExamBase()">저장</a>
             </div>
             <div>
             </div>

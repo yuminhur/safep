@@ -114,78 +114,69 @@
         </div>
     </div> -->
 
-    <div class="w1800 center cont">
-        <div class="tit_a">질문 유형 관리</div>
-        <br><br>
+    <div class="w1800 center">
         <div class="box_wrap">
-            <div class="left border_box">
-                <!--
-                <div class="search_area">
-                    <ul class="search_list">
-                        <li>
-                            <span class="dot_text">설문구분</span><br>
-                            <Dropdown v-model="srchSrvyDivCd" :options="srchSrvyDivCdList" optionValue="key" optionLabel="val" placeholder="설문구분" />
-                        </li>
-                        <li>
-                            <span class="dot_text">질문유형명</span><br>
-                            <InputText class="p-inputtext-sm" type="text" v-model="srchQustTypeGrpNm" placeholder="질문유형" @keyup.enter="enterKey()"/>
-                        </li>
-                    </ul>
-                    <a hef="#" class="btn_next_m center" @click="searchQustBase()">검색</a>
+            <div class="left">
+                <div class="border_box" style="margin-bottom:13px;">
+                    <div class="tit_d">질문 유형 관리</div>
+                        <ul class="input_lg qusttypemng">
+                            <li>
+                                <span class="dot_text">설문구분</span>
+                                <Dropdown v-model="srchSrvyDivCd" :options="srchSrvyDivCdList" optionValue="key" optionLabel="val" placeholder="설문구분" />
+                            </li>
+                            <li>
+                                <span class="dot_text">질문유형명</span>
+                                <InputText class="p-inputtext-sm" style="width:155px" type="text" v-model="srchQustTypeGrpNm" placeholder="질문유형" @keyup.enter="enterKey()"/>
+                            </li>
+                            <li>
+                                <a @click="searchQustBase()">검색</a>
+                            </li>
+                        </ul>
                 </div>
-                -->
-
-                <div class="input_lg">
-                    <span class="dot_text">설문구분</span>
-                    <Dropdown v-model="srchSrvyDivCd" :options="srchSrvyDivCdList" optionValue="key" optionLabel="val" placeholder="설문구분" />
-                    <span class="dot_text" style="margin-left:15px">질문유형명</span>
-                    <InputText class="p-inputtext-sm" style="width:155px" type="text" v-model="srchQustTypeGrpNm" placeholder="질문유형" @keyup.enter="enterKey()"/>
-                    <a @click="searchQustBase()">검색</a>
-                </div>
-
-                <div class="line"></div>
-                <div class="header_btns" style="text-align:right">
-                    <a href="#none" class="table_icons" @click="addRowBase()"><i class="pi pi-plus"></i></a>
-                    <a href="#none" class="table_icons" @click="delRowBase()"><i class="pi pi-minus"></i></a>
-                </div>
-                <div class="list_area">
-                    <DataTable 
-                        :value="gridBase"
-                        selectionMode="single"
-                        @rowSelect="searchQustDetl"
-                    >
-                        <ColumnGroup type="header">
-                            <Row>
-                                <Column style="width:7%;">
-                                    <template #header>
-                                        <Checkbox :binary="true" trueValue="Y" falseValue="N" v-model="chkAllBase" @change="chkAllHdBase()"/>
-                                    </template>
-                                </Column>
-                                <Column header="설문구분" style="width:40%;"/>
-                                <Column header="비고" />
-                            </Row>
-                        </ColumnGroup>
-                        <Column>
-                            <template #body="row">
-                                <Checkbox :disabled="row.data.delAbleYn=='N'" :binary="true" trueValue="Y" falseValue="N" v-model="row.data.chkYn" />
+                <div class="border_box">
+                    <div class="header_btns" style="text-align:right">
+                        <a href="#none" class="table_icons" @click="addRowBase()"><i class="pi pi-plus"></i></a>
+                        <a href="#none" class="table_icons" @click="delRowBase()"><i class="pi pi-minus"></i></a>
+                    </div>
+                    <div class="list_area">
+                        <DataTable 
+                            :value="gridBase"
+                            selectionMode="single"
+                            @rowSelect="searchQustDetl"
+                        >
+                            <ColumnGroup type="header">
+                                <Row>
+                                    <Column style="width:7%;">
+                                        <template #header>
+                                            <Checkbox :binary="true" trueValue="Y" falseValue="N" v-model="chkAllBase" @change="chkAllHdBase()"/>
+                                        </template>
+                                    </Column>
+                                    <Column header="설문구분" style="width:40%;"/>
+                                    <Column header="비고" />
+                                </Row>
+                            </ColumnGroup>
+                            <Column>
+                                <template #body="row">
+                                    <Checkbox :disabled="row.data.delAbleYn=='N'" :binary="true" trueValue="Y" falseValue="N" v-model="row.data.chkYn" />
+                                </template>
+                            </Column>
+                            <Column field="srvyDivCd">
+                                <template #body="row">
+                                    <Dropdown :disabled="row.data.delAbleYn=='N' || row.data.disable=='Y'" v-model="row.data.srvyDivCd" :options="srvyDivCdList" optionValue="key" optionLabel="val" placeholder="설문구분 선택" />
+                                </template>
+                            </Column>
+                            <Column field="qustTypeGrpNm">
+                                <template #body="row">
+                                <InputText class="p-inputtext-sm" type="text" v-model="row.data.qustTypeGrpNm"/>
+                                </template>
+                            </Column>
+                            <template #empty>
+                                {{noDataBase}}
                             </template>
-                        </Column>
-                        <Column field="srvyDivCd">
-                            <template #body="row">
-                                <Dropdown :disabled="row.data.delAbleYn=='N' || row.data.disable=='Y'" v-model="row.data.srvyDivCd" :options="srvyDivCdList" optionValue="key" optionLabel="val" placeholder="설문구분 선택" />
-                            </template>
-                        </Column>
-                        <Column field="qustTypeGrpNm">
-                            <template #body="row">
-                               <InputText class="p-inputtext-sm" type="text" v-model="row.data.qustTypeGrpNm"/>
-                            </template>
-                        </Column>
-                        <template #empty>
-                            {{noDataBase}}
-                        </template>
-                    </DataTable>
+                        </DataTable>
+                    </div>
+                    <a class="btn_next_m center" @click="saveQustBase()">저장</a>   
                 </div>
-                <a class="btn_next_m center" @click="saveQustBase()">저장</a>
             </div>
 
             <div class="right border_box">
