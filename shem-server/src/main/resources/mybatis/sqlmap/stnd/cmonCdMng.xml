@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="stnd.cmonCdMng">
+	
+	<!-- 공통_코드_관리 조회 : cmonCdGrp -->
+	<select id="searchCmonCdGrpList" resultType="MybatisMap">
+	SELECT      CD_GRP,
+	            CD_GRP_NM,
+	            USE_YN,
+	            CREAT_USER_ID,
+	            UPDATE_USER_ID
+	FROM        SHEM_MAIN.TB_SHEM_CD_GRP
+	WHERE       1=1
+	<if test=" cdGrp != '' and cdGrp != null ">
+	AND         (CD_GRP LIKE UPPER('%'||#{cdGrp}||'%') OR CD_GRP LIKE LOWER('%'||#{cdGrp}||'%')
+	OR          CD_GRP_NM LIKE UPPER('%'||#{cdGrp}||'%') OR CD_GRP_NM LIKE LOWER('%'||#{cdGrp}||'%'))
+	</if>
+	ORDER BY	CREAT_DT
+	</select>
+	
+	<!-- 공통_코드_관리 중복 체크 : cmonCdGrp -->
+	<select id="chkDupSaveBase" resultType="int">
+	SELECT      COUNT(1)
+	FROM        SHEM_MAIN.TB_SHEM_CD_GRP
+	WHERE       1=1
+	AND         CD_GRP = #{cdGrp}
+	</select>
+	
+	<insert id="insertCmonCdGrpList" parameterType="MybatisMap">
+	INSERT INTO SHEM_MAIN.TB_SHEM_CD_GRP
+	            (
+	            CD_GRP,
+	            CD_GRP_NM,
+	            USE_YN,
+	            CREAT_USER_ID,
+	            UPDATE_USER_ID
+	            )
+	VALUES      (
+	            UPPER(TRIM(#{cdGrp})),
+	            TRIM(#{cdGrpNm}),
+	            #{useYn},
+	            #{creatUserId},
+	            #{updateUserId}
+	            )
+	</insert>
+	
+	<update id="updateCmonCdGrpList" parameterType="MybatisMap">
+	UPDATE      SHEM_MAIN.TB_SHEM_CD_GRP
+	SET         CD_GRP_NM		= TRIM(#{cdGrpNm}),
+	            USE_YN			= #{useYn},
+	            UPDATE_DT       = SYSDATE,
+	            UPDATE_USER_ID  = #{updateUserId}
+	WHERE       1=1
+	AND         CD_GRP			= #{cdGrp}
+	</update>
+	
+	<update id="deleteCmonCdGrpList" parameterType="MybatisMap">
+	</update>
+	
+	<!-- 공통_코드_관리 조회 : cmonCdSpec -->
+	<select id="searchCmonCdSpecList" resultType="MybatisMap">
+	SELECT      CD_GRP,
+	            CD_VAL,
+	            CD_NM,
+	            CD_DESC,
+	            FILT_VAL_1,
+	            FILT_VAL_2,
+	            FILT_VAL_3,
+	            SORT_ORDR,
+	            USE_YN,
+	            CREAT_USER_ID,
+	            UPDATE_USER_ID
+	FROM        SHEM_MAIN.TB_SHEM_CD_DETL
+	WHERE       1=1
+	AND         CD_GRP = #{cdGrp}
+	ORDER BY	SORT_ORDR, CREAT_DT
+	</select>
+	
+	<!-- 공통_코드_관리 중복 체크 : cmonCdSpec -->
+	<select id="chkDupSaveDetl" resultType="int">
+	SELECT      COUNT(1)
+	FROM        SHEM_MAIN.TB_SHEM_CD_DETL
+	WHERE       1=1
+	AND         CD_GRP = #{cdGrp}
+	AND         CD_VAL = #{cdVal}
+	</select>
+	
+	<insert id="insertCmonCdSpecList" parameterType="MybatisMap">	
+	INSERT INTO SHEM_MAIN.TB_SHEM_CD_DETL
+	            (
+	            CD_GRP,
+	            CD_VAL,
+	            CD_NM,
+	            CD_DESC,
+	            FILT_VAL_1,
+	            FILT_VAL_2,
+	            FILT_VAL_3,
+	            SORT_ORDR,
+	            USE_YN,
+	            CREAT_USER_ID,
+	            UPDATE_USER_ID
+	            )
+	VALUES      (
+	            UPPER(TRIM(#{cdGrp})),
+	            TRIM(#{cdVal}),
+	            TRIM(#{cdNm}),
+	            #{cdDesc},
+	            TRIM(#{filtVal1}),
+	            TRIM(#{filtVal2}),
+	            TRIM(#{filtVal3}),
+	            ${sortOrdr},
+	            #{useYn},
+	            #{creatUserId},
+	            #{updateUserId}
+	            )
+	</insert>
+	
+	<update id="updateCmonCdSpecList" parameterType="MybatisMap">
+	UPDATE      SHEM_MAIN.TB_SHEM_CD_DETL
+	SET         CD_VAL			= TRIM(#{cdVal}),
+				CD_NM			= TRIM(#{cdNm}),
+				CD_DESC			= #{cdDesc},
+				FILT_VAL_1		= TRIM(#{filtVal1}),
+				FILT_VAL_2		= TRIM(#{filtVal2}),
+				FILT_VAL_3		= TRIM(#{filtVal3}),
+				SORT_ORDR		= ${sortOrdr},
+	            USE_YN			= #{useYn},
+	            UPDATE_DT       = SYSDATE,
+	            UPDATE_USER_ID  = #{updateUserId}
+	WHERE       1=1
+	AND         CD_GRP			= #{cdGrp}
+	AND         CD_VAL			= #{cdVal}
+	</update>
+	
+	<delete id="deleteCmonCdSpecList" parameterType="MybatisMap">
+	</delete>
+	
+</mapper>
