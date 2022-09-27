@@ -17,23 +17,23 @@
                 <li>
                     <span class="dot_text">설문명</span><br>
                     <Dropdown v-model="params.srvyNo"         :options="codes.srvyNmList"   optionLabel="srvyNm" optionValue="srvyNo" v-on:change="changeSrvyNm" />
-                    <!-- <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.srvyNm" placeholder="설문 명" v-on:keyup.enter="searchSrvycodes(true)" /> -->
+                    <!-- <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.srvyNm" placeholder="설문 명" v-on:keyup.enter="searchSrvyTrgtBase(true)" /> -->
                 </li>
                 <li>
                     <span class="dot_text">소속</span><br>
-                    <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.trgtUserOrgFullNm" placeholder="소속" v-on:keyup.enter="searchSrvycodes(true)" />
+                    <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.trgtUserOrgFullNm" placeholder="소속" v-on:keyup.enter="searchSrvyTrgtBase(true)" />
                     <!-- <a class="tree_btn" v-on:click="showYn= true">검색</a> -->
                 </li>
                 <li>
                     <span class="dot_text">성명</span><br>
-                    <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.trgtUserNm" placeholder="성명" v-on:keyup.enter="searchSrvycodes(true)" />
+                    <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.trgtUserNm" placeholder="성명" v-on:keyup.enter="searchSrvyTrgtBase(true)" />
                 </li>
                 <li>
                     <span class="dot_text">ID</span><br>
-                    <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.trgtUserId" placeholder="ID" v-on:keyup.enter="searchSrvycodes(true)" />
+                    <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.trgtUserId" placeholder="ID" v-on:keyup.enter="searchSrvyTrgtBase(true)" />
                 </li>
             </ul>
-            <a class="btn_next_m" v-on:click="searchSrvycodes(true)">검색</a>
+            <a class="btn_next_m" v-on:click="searchSrvyTrgtBase(true)">검색</a>
         </div>
         <!-- 리스트 영역 -->
         <div class="border_box">
@@ -143,7 +143,7 @@ export default {
             if (WebUtil.isNotNull(srvyMngTrgt)){   
                 $this.params.srvyNo    = srvyMngTrgt.srvyNo;
                 $this.params.srvyDivCd = srvyMngTrgt.srvyDivCd;
-                $this.searchSrvycodes(true);
+                $this.searchSrvyTrgtBase(true);
                 
                 SessionUtil.removeStorageData('srvyMngTrgt');
             }
@@ -190,6 +190,7 @@ export default {
             let $this = this;
             $this.params.srvyNo = '' ;
             $this.searchSrvyNm(); //설문_명 조회
+            $this.searchSrvyTrgtBase(true);
         },
         //설문_명 선택
         changeSrvyNm()
@@ -198,7 +199,7 @@ export default {
             //설문_구분_역선택
             let _srvyDivCd = $this.codes.srvyNmList.filter(item=> item.srvyNo == $this.params.srvyNo);
             $this.params.srvyDivCd = (_srvyDivCd[0].srvyDivCd);
-            //$this.searchWorkCharRprtList(true);
+            $this.searchSrvyTrgtBase(true);
         },
         //설문대상 기본 그리드 init
         initGridSrchBase()
@@ -216,7 +217,7 @@ export default {
             ])
         },
         //설문대상 기본 조회
-        searchSrvycodes(isSearch)
+        searchSrvyTrgtBase(isSearch)
         {
             let $this = this;
             $this.codes.srvyTrgtList = [];
@@ -244,7 +245,7 @@ export default {
         },
         onPageBase(event) {
             this.params.currentIndex = event.page;
-            this.searchSrvycodes(false);
+            this.searchSrvyTrgtBase(false);
         },
         maxSrvyNo()
         {
@@ -292,7 +293,7 @@ export default {
             if(saveYn == 'Y'){
                 $this.params.srvyNo    = srvyNo    ;
                 $this.params.srvyDivCd = srvyDivCd ;
-                $this.searchSrvycodes(true);
+                $this.searchSrvyTrgtBase(true);
             }else if($this.valStat =='N'){
                 $this.params.srvyNo    = '' ;
                 $this.params.srvyDivCd = '' ;
