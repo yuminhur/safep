@@ -42,7 +42,7 @@
                 <li><Button label="검색" class="p-button-sm search_btn" v-on:click="btnSearch"></Button></li>
             </ul>
         </div>
-        <div class="border_box">
+        <div class="border_box" style="height:calc(100vh - 380px)">
             <DataTable
                 ref="dt"
                 dataKey="id"

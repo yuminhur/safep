@@ -3,7 +3,7 @@
         <div class="box_wrap">
             <div class="left">
                 <div class="border_box" style="margin-bottom:13px;">
-                    <div class="tit_d">설문 유형 관리</div>
+                    <div class="tit_d">보기 유형 관리</div>
                     <div class="input_lg examtypemng">
                         <span class="dot_text">보기유형명</span>
                         <InputText class="p-inputtext-sm" type="text" v-model="srchExamTypeNm" placeholder="보기유형" @keyup.enter="enterKey()"/>

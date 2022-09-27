@@ -1,9 +1,9 @@
 <template>
-    <div class="wrap">
-        <div class="wrap_cont" >
-            <div class="border_box" >
+    <div class="wrap treetable_wrap">
+        <div class="wrap_cont">
+            <div class="border_box" style="margin-left:0 !important">
                 <div class="tit_d">평가 실시 현황 및 이력</div>
-                <div class="wrap_chart" style="height: calc(100vh - 143px)">
+                <div class="wrap_chart">
                     <TreeTable
                     :paginator="true"
                     :value="codes.evlExecStatList"
@@ -23,6 +23,7 @@
                         <template #header>
                             <div style="overflow: hidden;">
                                 <div class="excel_btn">
+                                    <span>정렬개수 : </span>
                                     <Button label="Excel download" icon="pi pi-file-excel" v-on:click="downExcel"></Button>
                                 </div>
                                 <div class="search_area">
@@ -33,7 +34,7 @@
                             </div>
                         </template>
                         <!-- 리스트 -->
-                        <Column field= "srvyNm"       header="설문 명"    :expander="true"/>
+                        <Column field= "srvyNm"       header="설문 명"    :expander="true" />
                         <Column field= "remdProd"     header="남은 일자"  bodyStyle="text-align: center"/>
                         <Column field= "workAreaNm"   header="대상"       bodyStyle="text-align: center"/>
                         <Column field= "cplUserCnt"   header="실시자"     bodyStyle="text-align: center"/>
@@ -55,7 +56,7 @@
                             </template>  
                         </Column>
                         <Column field= "sendDt"      header="전송 일시"  />
-                        <Column field= "sendUserId"  header="전송자"     />
+                        <Column field= "sendUserId"  header="전송자"    />
                         <template #empty>
                             <div class="nodata_alret">{{paging.noData}}</div>
                         </template>
