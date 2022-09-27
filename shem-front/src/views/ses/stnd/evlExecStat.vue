@@ -17,7 +17,6 @@
                     :loading="params.loading"
                     @page="onPage($event)"
                     :rowHover="true" 
-                    @nodeExpand="onExpand"
                     :expandedKeys="params.expandedKeys"
                     >
                         <template #header>
@@ -73,7 +72,6 @@ import InputText       from 'primevue/inputtext'
 import Column          from 'primevue/column'
 import Button          from 'primevue/button'
 import TreeTable       from 'primevue/treetable'
-import Row             from 'primevue/row'
 import { DateUtil, DATE_FORMAT_WITHOUT_DELIMETER} from '@/utils/dateUtil.js'
 import moment from 'moment'
 
@@ -82,7 +80,6 @@ export default {
     components: {
     Dropdown
   , Column
-  , Row
   , Button
   , TreeTable
   , InputText
@@ -112,10 +109,6 @@ export default {
         }
     },
     methods: {
-        onRowSelect(){
-            let $this = this;
-            console.log($this.codes.selectedData);
-        },  
         init()
         {
             let $this = this;
