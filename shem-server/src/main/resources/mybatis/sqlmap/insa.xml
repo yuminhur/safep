@@ -8,7 +8,7 @@
            ,MAPPING_CODE
            ,USE_YN
            ,REMARK
-    FROM    NIRIS_ADMIN.ORG_JOBTITLE_SORT_MAPPING
+    FROM    COVI_SMART4J.V_IF_SHE_IRIS_ORG_JOBTITLE_SORT_MAPPING
     </select>
     
     <select id="searchOrgJoblevelSortMapping" resultType="MybatisMap">
@@ -16,7 +16,7 @@
            ,MAPPING_CODE
            ,USE_YN
            ,REMARK
-    FROM    NIRIS_ADMIN.ORG_JOBLEVEL_SORT_MAPPING
+    FROM    COVI_SMART4J.V_IF_SHE_IRIS_ORG_JOBLEVEL_SORT_MAPPING
     </select>
     
     <select id="searchOrgJobtitle" resultType="MybatisMap">
@@ -29,7 +29,7 @@
            ,NAME_ENG
            ,EXEC_YN
            ,TEAM_MGR_YN
-    FROM    NIRIS_ADMIN.ORG_JOBTITLE
+    FROM    COVI_SMART4J.V_IF_SHE_IRIS_ORG_JOBTITLE
     </select>
     
     <select id="searchOrgJobposition" resultType="MybatisMap">
@@ -42,7 +42,7 @@
            ,NAME_ENG
            ,EXEC_YN
            ,SORT_KEY
-    FROM    NIRIS_ADMIN.ORG_JOBPOSITION
+    FROM    COVI_SMART4J.V_IF_SHE_IRIS_ORG_JOBPOSITION
     </select>
     
     <select id="searchOrgAdditionaljob" resultType="MybatisMap">
@@ -62,98 +62,42 @@
     <select id="searchOrgUnit" resultType="MybatisMap">
     SELECT  ORG_ID
            ,ORG_NM
-           ,SHORT_NAME
            ,COM_ORG_ID
-           ,REGION_CODE
            ,UP_ORG_ID
            ,MANAGER_PER_ID
-           ,EMAIL
            ,SORT_KEY
-           ,INSERT_DATE
            ,USAGE_STATE
            ,UNIT_FULL_ID
            ,UNIT_FULL_NAME
            ,UNIT_FULL_SORT_KEY
-           ,SITE_ID
-           ,RESERVED1
-           ,RESERVED2
-           ,RESERVED3
-           ,RESERVED4
-           ,RESERVED5
-           ,ORG_NM_ENG
            ,UNIT_TYPE_CD
-           ,OVERSEA_WORK
-           ,SORT_NO
-           ,ORG_TYPE
-           ,BAND_YN
-    FROM    NIRIS_ADMIN.ORG_UNIT
+    FROM    COVI_SMART4J.V_IF_SHE_IRIS_ORG_UNIT
     </select>
 
     <select id="searchOrgPerson" resultType="MybatisMap">
     SELECT  SOCIAL_PER_ID      
            ,DISPLAY_NAME       
            ,USAGE_STATE        
-           ,INSERT_DATE        
            ,SABUN              
            ,COM_ORG_ID         
            ,ORG_ID             
            ,ORG_NM             
-           ,REGION_CODE        
            ,PSTN_CODE          
            ,LEVEL_CODE         
            ,TITLE_CODE         
-           ,DEPUTY_USAGE       
-           ,DEPUTY             
-           ,DEPUTY_NAME        
            ,LOGIN_PWD          
-           ,APPROVAL_PWD       
-           ,OFFICE_TEL         
-           ,OFFICE_FAX         
-           ,MOBILE_TEL         
            ,EMAIL              
-           ,RECEIVEMAIL_USAGE  
-           ,AUTOSIGNON_USAGE   
-           ,CHEIF_FLAG         
-           ,INLINE_NO          
-           ,GMT_USE            
-           ,SITE_ID            
-           ,INOUT_TYPE         
-           ,INPUT_PER_ID       
-           ,LANG_CD            
-           ,ATCH_FILE_ID       
-           ,SORT_KEY           
-           ,RESERVED1          
-           ,RESERVED2          
-           ,RESERVED3          
-           ,RESERVED4          
-           ,RESERVED5          
-           ,DISPLAY_NAME_ENG   
+           ,REPLACE(MOBILE_TEL, '-', '')      AS MOBILE_TEL         
            ,MEM_TYPE_CD        
-           ,EXTEMAIL           
-           ,INVITED_ID         
-           ,INVITED_ORG_ID     
-           ,PW_UPDATE_DT       
            ,WORK_AREA          
            ,WORK_AREA_NM       
-           ,UPDATE_DT          
-           ,EMP_TYPE           
-           ,PROMOTION_DT       
-           ,EMAIL_DISPLAY_NAME 
-           ,FIRST_PAGE         
-           ,ID_STATUS          
-           ,LOGIN_PWD_3DES     
-           ,NEW_WIN_POP_YN     
-           ,UPDATE_DT_BAK      
-           ,ENTER_DT           
-           ,BIRTH_DT           
-           ,ETC                
-           ,EXIT_DATE          
-           ,INSERT_RESERVE_DATE
-           ,EXIT_RESERVE_DATE  
+           ,TO_CHAR(PROMOTION_DT, 'YYYYMMDD') AS PROMOTION_DT
+           ,REPLACE(ENTER_DT, '/', '')        AS ENTER_DT           
+           ,CASE WHEN BIRTH_DT = '00000000' THEN NULL ELSE BIRTH_DT END AS BIRTH_DT           
+           ,BIRTH_GBN           
            ,SHARE_YN           
-           ,FMC_TEL            
-           ,LOCAL_EMP_YN       
-    FROM    NIRIS_ADMIN.ORG_PERSON
+           ,UP_ORG_ID       
+    FROM    COVI_SMART4J.V_IF_SHE_IRIS_ORG_PERSON
     </select>
 
 </mapper>

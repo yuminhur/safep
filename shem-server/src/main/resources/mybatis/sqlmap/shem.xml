@@ -161,30 +161,15 @@
     (
          ORG_ID
         ,ORG_NM
-        ,SHORT_NAME
         ,COM_ORG_ID
-        ,REGION_CODE
         ,UP_ORG_ID
         ,MANAGER_PER_ID
-        ,EMAIL
         ,SORT_KEY
-        ,INSERT_DATE
         ,USAGE_STATE
         ,UNIT_FULL_ID
         ,UNIT_FULL_NAME
         ,UNIT_FULL_SORT_KEY
-        ,SITE_ID
-        ,RESERVED1
-        ,RESERVED2
-        ,RESERVED3
-        ,RESERVED4
-        ,RESERVED5
-        ,ORG_NM_ENG
         ,UNIT_TYPE_CD
-        ,OVERSEA_WORK
-        ,SORT_NO
-        ,ORG_TYPE
-        ,BAND_YN
         ,BLNG_ORG_NM_1
         ,BLNG_ORG_NM_2
         ,BLNG_ORG_NM_3
@@ -194,30 +179,15 @@
 	 (
          #{orgId}
         ,#{orgNm}
-        ,#{shortName}
         ,#{comOrgId}
-        ,#{regionCode}
         ,#{upOrgId}
         ,#{managerPerId}
-        ,#{email}
         ,#{sortKey}
-        ,#{insertDate}
         ,#{usageState}
         ,#{unitFullId}
         ,#{unitFullName}
         ,#{unitFullSortKey}
-        ,#{siteId}
-        ,#{reserved1}
-        ,#{reserved2}
-        ,#{reserved3}
-        ,#{reserved4}
-        ,#{reserved5}
-        ,#{orgNmEng}
         ,#{unitTypeCd}
-        ,#{overseaWork}
-        ,#{sortNo}
-        ,#{orgType}
-        ,#{bandYn}
         ,#{blngOrgNm1}
         ,#{blngOrgNm2}
         ,#{blngOrgNm3}
@@ -237,132 +207,50 @@
          SOCIAL_PER_ID      
         ,DISPLAY_NAME       
         ,USAGE_STATE        
-        ,INSERT_DATE        
         ,SABUN              
         ,COM_ORG_ID         
         ,ORG_ID             
         ,ORG_NM             
-        ,REGION_CODE        
         ,PSTN_CODE          
         ,LEVEL_CODE         
         ,TITLE_CODE         
-        ,DEPUTY_USAGE       
-        ,DEPUTY             
-        ,DEPUTY_NAME        
         ,LOGIN_PWD          
-        ,APPROVAL_PWD       
-        ,OFFICE_TEL         
-        ,OFFICE_FAX         
-        ,MOBILE_TEL         
         ,EMAIL              
-        ,RECEIVEMAIL_USAGE  
-        ,AUTOSIGNON_USAGE   
-        ,CHEIF_FLAG         
-        ,INLINE_NO          
-        ,GMT_USE            
-        ,SITE_ID            
-        ,INOUT_TYPE         
-        ,INPUT_PER_ID       
-        ,LANG_CD            
-        ,ATCH_FILE_ID       
-        ,SORT_KEY           
-        ,RESERVED1          
-        ,RESERVED2          
-        ,RESERVED3          
-        ,RESERVED4          
-        ,RESERVED5          
-        ,DISPLAY_NAME_ENG   
+        ,MOBILE_TEL         
         ,MEM_TYPE_CD        
-        ,EXTEMAIL           
-        ,INVITED_ID         
-        ,INVITED_ORG_ID     
-        ,PW_UPDATE_DT       
         ,WORK_AREA          
         ,WORK_AREA_NM       
-        ,UPDATE_DT          
-        ,EMP_TYPE           
         ,PROMOTION_DT       
-        ,EMAIL_DISPLAY_NAME 
-        ,FIRST_PAGE         
-        ,ID_STATUS          
-        ,LOGIN_PWD_3DES     
-        ,NEW_WIN_POP_YN     
-        ,UPDATE_DT_BAK      
         ,ENTER_DT           
         ,BIRTH_DT           
-        ,ETC                
-        ,EXIT_DATE          
-        ,INSERT_RESERVE_DATE
-        ,EXIT_RESERVE_DATE  
+        ,BIRTH_GBN           
         ,SHARE_YN           
-        ,FMC_TEL            
-        ,LOCAL_EMP_YN    
+        ,UP_ORG_ID    
 	 )
 	 VALUES
 	 (
          #{socialPerId}
         ,#{displayName}
         ,#{usageState}
-        ,#{insertDate}
         ,#{sabun}
         ,#{comOrgId}
         ,#{orgId}
         ,#{orgNm}
-        ,#{regionCode}
         ,#{pstnCode}
         ,#{levelCode}
         ,#{titleCode}
-        ,#{deputyUsage}
-        ,#{deputy}
-        ,#{deputyName}
         ,#{loginPwd}
-        ,#{approvalPwd}
-        ,#{officeTel}
-        ,#{officeFax}
-        ,#{mobileTel}
         ,#{email}
-        ,#{receivemailUsage}
-        ,#{autosignonUsage}
-        ,#{cheifFlag}
-        ,#{inlineNo}
-        ,#{gmtUse}
-        ,#{siteId}
-        ,#{inoutType}
-        ,#{inputPerId}
-        ,#{langCd}
-        ,#{atchFileId}
-        ,#{sortKey}
-        ,#{reserved1}
-        ,#{reserved2}
-        ,#{reserved3}
-        ,#{reserved4}
-        ,#{reserved5}
-        ,#{displayNameEng}
+        ,#{mobileTel}
         ,#{memTypeCd}
-        ,#{extemail}
-        ,#{invitedId}
-        ,#{invitedOrgId}
-        ,#{pwUpdateDt}
         ,#{workArea}
         ,#{workAreaNm}
-        ,#{updateDt}
-        ,#{empYype}
         ,#{promotionDt}
-        ,#{emailDisplayName}
-        ,#{firstPage}
-        ,#{idStatus}
-        ,#{loginPwd3des}
-        ,#{newWinPopYn}
-        ,#{updateDtBak}
         ,#{enterDt}
         ,#{birthDt}
-        ,#{etc}
-        ,#{exitDate}
-        ,#{insertReserveDate}
-        ,#{exitReserveDate}
+        ,#{birthGbn}
         ,#{shareYn}
-        ,#{fmcTel}
-        ,#{localEmpYn}
+        ,#{upOrgId}
 	 )
     </insert>
     
