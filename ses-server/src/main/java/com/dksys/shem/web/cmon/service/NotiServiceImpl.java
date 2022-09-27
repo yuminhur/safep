@@ -12,6 +12,7 @@ import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.stereotype.Service;
 
 import com.dksys.shem.exception.BizException;
+import com.dksys.shem.util.EncryptUtil;
 import com.dksys.shem.util.XUtil;
 import com.dksys.shem.web.cmon.vo.NotiVO;
 
@@ -112,11 +113,23 @@ public class NotiServiceImpl implements NotiService
 		String tmplCntn = notiVO.getTmplCntn();
 		for ( String key : keyList )
 		{
-			if ( !notiVO.getParams().containsKey(key) ) {
+			if ( !notiVO.getParams().containsKey(key) && !"LINK".equals(key) ) {
 				throw new BizException("ECOM999", new String[] {"파라미터에 [" + key + "]가 없습니다."});
 			} else {
 				String strKey = ":\\{" + key + "\\}";
-				String val = notiVO.getParams().get(key);
+				String val = "";
+				if ( "LINK".equals(key) ) {
+					String encUserId = "";
+					try {
+						encUserId = EncryptUtil.get3DESEncrypt(notiVO.getTrgtUserId());
+					} catch ( Exception e ) {
+						e.printStackTrace();
+					}
+					val = "https://she.dongkuk.com/home/" + encUserId;
+				} else {
+					val = notiVO.getParams().get(key);
+				}
+				
 				tmplCntn = tmplCntn.replaceAll(strKey, val);
 			}
 		}
