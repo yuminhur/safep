@@ -28,7 +28,7 @@
                                 <div class="search_area">
                                     <Dropdown v-model="params.srvyDivCd" :options="codes.srvyDivCdList" optionLabel="cdNm" optionValue="cdVal" v-on:change="selectSrvyDivCd" />
                                     <InputText v-model="params.srvyNm" v-on:keyup.enter="searchEvlExecStat(true)" />
-                                    <Button label="검색" class="p-button-sm" v-on:click="searchEvlExecStat(true)"></Button>
+                                    <Button label="검색" class="p-button-sm" v-on:click="searchEvlExecStat(true)" ></Button>
                                 </div>
                             </div>
                         </template>
@@ -193,7 +193,6 @@ export default {
                     $this.params.totalCount = 0;
                 }
             });
-            
         }
       , onExpand(data){
             let $this = this;                
