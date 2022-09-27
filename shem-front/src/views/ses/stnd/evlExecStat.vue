@@ -17,6 +17,7 @@
                     :loading="params.loading"
                     @page="onPage($event)"
                     :rowHover="true" 
+                    @nodeExpand="onExpand"
                     :expandedKeys="params.expandedKeys"
                     >
                         <template #header>
