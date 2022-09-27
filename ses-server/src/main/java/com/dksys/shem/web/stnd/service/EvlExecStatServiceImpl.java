@@ -55,17 +55,17 @@ public class EvlExecStatServiceImpl implements EvlExecStatService
 	   int saveCnt = 0;
 
 	   //TB_SES_알림_이력 INSERT
-	   saveCnt += dao.insert("stnd.evlExecStat.insertNotiHist", params);
+	  // saveCnt += dao.insert("stnd.evlExecStat.insertNotiHist", params);
 	  
 	   List<Map<String, String>> trgtInfoList = dao.selectList("stnd.evlExecStat.searchTrgtInfo", params);
 	   
+	   
        for(Map<String, String> map : trgtInfoList) {
-    	   
     	   //서비스 호출
     	   Map<String, String> trgtInfo = new HashMap<>();
     	   trgtInfo.put("USER_NM"     , map.get("displayName"));
-    	   trgtInfo.put("SRVY_TERM_FR", map.get("srvyPerFr"));
-    	   trgtInfo.put("SRVY_TERM_TO", map.get("srvyPerTo"));
+    	   trgtInfo.put("SRVY_TERM_FR", this.dtFormat(map.get("srvyPerFr")));
+    	   trgtInfo.put("SRVY_TERM_TO", this.dtFormat(map.get("srvyPerTo")));
     	   trgtInfo.put("SRVY_NM"     , map.get("srvyNm"));
     	   		
     	   NotiVO notiVO = new NotiVO();
@@ -84,5 +84,10 @@ public class EvlExecStatServiceImpl implements EvlExecStatService
     	   saveCnt += dao.insert("stnd.evlExecStat.insertNotiTrgt", params);
     		    	   
        }
+   }   
+   private String dtFormat(String sDate) throws BizException{   
+	   String sOutput = "";
+	   sOutput = sDate.substring(2,4)+"년"+sDate.substring(4,6)+"월"+sDate.substring(6,8)+"일";
+	   return sOutput;
    }
 }
