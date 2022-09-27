@@ -27,7 +27,6 @@ public class CmonCdMngController
 	@RequestMapping("/sys/stnd/cmonCdMng/searchCmonCdGrpList.sm")
 	public RtnMsg<Map<String, Object>> searchCmonCdGrpList(@RequestBody Map<String, Object> params) throws BizException
 	{	
-		log.info("jcw 공통코드 조회 테스트 params :: {} ", params);
 		List<Map<String, Object>> cmonCdGrpList = cmonCdMngService.searchCmonCdGrpList(params);
 		
 		Map<String, Object> rtnMap = new HashMap<>();

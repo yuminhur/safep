@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="stnd.roleMng">
+	
+	<!-- 역할_관리 조회 : roleBase -->
+	<select id="searchRoleBaseList" resultType="MybatisMap">
+	SELECT      ROLE_CD,
+	            ROLE_NM,
+	            ROLE_DESC,
+	            CREAT_USER_ID,
+	            UPDATE_USER_ID
+	FROM        SHEM_MAIN.TB_SHEM_ROLE_BASE
+	WHERE       1=1
+	<if test=" roleCd != '' and roleCd != null ">
+	AND         (ROLE_CD LIKE UPPER('%'||#{roleCd}||'%') OR ROLE_CD LIKE LOWER('%'||#{roleCd}||'%')
+	OR          ROLE_NM LIKE UPPER('%'||#{roleCd}||'%') OR ROLE_NM LIKE LOWER('%'||#{roleCd}||'%'))
+	</if>
+	ORDER BY    CREAT_DT
+	</select>
+	
+	<!-- 역할_관리 중복 체크 : roleBase -->
+	<select id="chkDupSaveBase" resultType="int">
+	SELECT      COUNT(1)
+	FROM        SHEM_MAIN.TB_SHEM_ROLE_BASE
+	WHERE       1=1
+	AND         ROLE_CD = #{roleCd}
+	</select>
+	
+	<insert id="insertRoleBaseList" parameterType="MybatisMap">
+	INSERT INTO SHEM_MAIN.TB_SHEM_ROLE_BASE
+	            (
+	            ROLE_CD,
+	            ROLE_NM,
+	            ROLE_DESC,
+	            CREAT_USER_ID,
+	            UPDATE_USER_ID
+	            )
+	VALUES      (
+	            UPPER(TRIM(#{roleCd})),
+	            #{roleNm},
+	            #{roleDesc},
+	            #{creatUserId},
+	            #{updateUserId}
+	            )
+	</insert>
+	
+	<update id="updateRoleBaseList" parameterType="MybatisMap">
+	UPDATE      SHEM_MAIN.TB_SHEM_ROLE_BASE
+	SET         ROLE_NM     = #{roleNm},
+	            ROLE_DESC   = #{roleDesc}
+	WHERE       1=1
+	AND         ROLE_CD 	= #{roleCd}
+	</update>
+	
+	<update id="deleteRoleBaseList" parameterType="MybatisMap">
+	</update>
+	
+</mapper>
