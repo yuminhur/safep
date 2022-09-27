@@ -125,7 +125,7 @@ public class NotiServiceImpl implements NotiService
 					} catch ( Exception e ) {
 						e.printStackTrace();
 					}
-					val = "https://she.dongkuk.com/home/" + encUserId;
+					val = "<a href=\"https://she.dongkuk.com/home/" + encUserId + "\">(설문하기)</a>";
 				} else {
 					val = notiVO.getParams().get(key);
 				}
