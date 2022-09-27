@@ -15,7 +15,6 @@ import org.springframework.web.bind.annotation.RestController;
 import com.dksys.shem.api.domain.RtnMsg;
 import com.dksys.shem.exception.BizException;
 import com.dksys.shem.web.stnd.service.SrvyTrgtMngService;
-import com.tmax.tibero.Debug;
 
 @RestController
 @RequestMapping("/ses")
