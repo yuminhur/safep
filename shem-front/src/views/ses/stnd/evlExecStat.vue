@@ -1,7 +1,7 @@
 <template>
     <div class="wrap">
         <div class="wrap_cont" >
-            <div class="border_box" style="width:98%">
+            <div class="border_box" >
                 <div class="tit_d">평가 실시 현황 및 이력</div>
                 <div class="wrap_chart" style="height: calc(100vh - 143px)">
                     <TreeTable
@@ -18,27 +18,27 @@
                     @page="onPage($event)"
                     :rowHover="true" 
                     @nodeExpand="onExpand"
-                    columnResizeMode="expand"
+                    :expandedKeys="params.expandedKeys"
                     >
-                    <template #header>
+                        <template #header>
                             <div style="overflow: hidden;">
                                 <div class="excel_btn">
                                     <Button label="Excel download" icon="pi pi-file-excel" v-on:click="downExcel"></Button>
                                 </div>
                                 <div class="search_area">
-                                    <Dropdown v-model="params.srvyDivCd" :options="codes.srvyDivCdList" optionLabel="cdNm" optionValue="cdVal"  v-on:change="selectSrvyDivCd"/>
+                                    <Dropdown v-model="params.srvyDivCd" :options="codes.srvyDivCdList" optionLabel="cdNm" optionValue="cdVal" v-on:change="selectSrvyDivCd" />
                                     <InputText v-model="params.srvyNm" v-on:keyup.enter="searchEvlExecStat(true)" />
                                     <Button label="검색" class="p-button-sm" v-on:click="searchEvlExecStat(true)"></Button>
                                 </div>
                             </div>
                         </template>
                         <!-- 리스트 -->
-                        <Column field= "srvyNm"       header="설문 명" :expander="true"/>
-                        <Column field= "remdProd"     header="남은 일자"  />
-                        <Column field= "workAreaNm"   header="대상"   />
-                        <Column field= "cplUserCnt"   header="실시자"     />
-                        <Column field= "incplUserCnt"  header="미실시자 "  />
-                        <Column field= "cplPer"       header="참여율(%)"  />
+                        <Column field= "srvyNm"       header="설문 명"    :expander="true"/>
+                        <Column field= "remdProd"     header="남은 일자"  bodyStyle="text-align: center"/>
+                        <Column field= "workAreaNm"   header="대상"       bodyStyle="text-align: center"/>
+                        <Column field= "cplUserCnt"   header="실시자"     bodyStyle="text-align: center"/>
+                        <Column field= "incplUserCnt" header="미실시자 "  bodyStyle="text-align: center"/>
+                        <Column field= "cplPer"       header="참여율(%)"  bodyStyle="text-align: center"/>
                         <Column header="알림유형">
                             <template #body="data">
                                 <Dropdown disabled
@@ -73,6 +73,7 @@ import InputText       from 'primevue/inputtext'
 import Column          from 'primevue/column'
 import Button          from 'primevue/button'
 import TreeTable       from 'primevue/treetable'
+import Row             from 'primevue/row'
 import { DateUtil, DATE_FORMAT_WITHOUT_DELIMETER} from '@/utils/dateUtil.js'
 import moment from 'moment'
 
@@ -81,12 +82,14 @@ export default {
     components: {
     Dropdown
   , Column
+  , Row
   , Button
   , TreeTable
   , InputText
 },
     data() {
         return {            
+            process: false,
             params : {
                 paging          : 'Y'
               , currentIndex    : 0
@@ -96,6 +99,7 @@ export default {
               , srvyNo          : '' //설문_번호
               , srvyNm          : '' //설문_명
               , todayDt         : '' 
+              , expandedKeys    : {}
             },
             codes: {
                 evlExecStatList   : [] //평가_실시_현황_리스트
@@ -108,19 +112,22 @@ export default {
         }
     },
     methods: {
-        async init()
+        onRowSelect(){
+            let $this = this;
+            console.log($this.codes.selectedData);
+        },  
+        init()
         {
             let $this = this;
             $this.initData();
             $this.initCodeList();
-            await $this.searchEvlExecStat(true);
+            $this.searchEvlExecStat(true);
+
         },
-        initData: function()
+        async initData()
         {
             let $this = this;
             $this.params.todayDt = DateUtil.getCurrDate(DATE_FORMAT_WITHOUT_DELIMETER);
-            console.log($this.params.todayDt);
-
         },
         initCodeList: function()
         {
@@ -143,7 +150,6 @@ export default {
             await $this.doPost("/ses/stnd/evlExecStat/searchEvlExecStat.ss", params).then(function(response)
             {
                 if ( response.data.rtnCd === '00' ){
-                    $this.params.srvyNo = response.data.rtnData.evlExecStatList[0].srvyNo;
                     _.forEach(response.data.rtnData.evlExecStatList, function(item){
                         if(item.sendDt){
                             item.sendDt = moment(String(item.sendDt)).format('YYYY-MM-DD HH:MM:ss')      
@@ -193,19 +199,20 @@ export default {
                     $this.params.totalCount = 0;
                 }
             });
+            
         }
-      , async onExpand(data){
-            let $this = this;
-            $this.searchEvlExecDetl(data.data.srvyNo, data.key)        
+      , onExpand(data){
+            let $this = this;                
+            $this.searchEvlExecDetl(data.key)        
       }  
         //평가실시현황상세 조회
-      , async searchEvlExecDetl(srvyNo, key){
+      , searchEvlExecDetl(srvyNo){
             let $this = this;
 
             let params = {srvyNo : srvyNo};
             $this.doPost("/ses/stnd/evlExecStat/searchEvlExecDetl.ss", params).then(function(response)
             {
-                let idx = $this.codes.evlExecStatList.findIndex(item => item.key == key);
+                let idx = $this.codes.evlExecStatList.findIndex(item => item.key == srvyNo);
                 $this.codes.evlExecStatList[idx].children = [];        
                 if ( response.data.rtnCd === '00' ){  
                     _.forEach(response.data.rtnData.evlExecDetlList, function(item){
@@ -245,8 +252,15 @@ export default {
             $this.params.srvyDivCd = _srvyDivCd[0].srvyDivCd
         }
         //알림 전송 
-      , sendAlim (node){
+      , async sendAlim (node){
+
             let $this = this;
+
+            if ( $this.process ) {
+                $this.alert('전송 중입니다. 잠시후 다시 시도해 주시기 바랍니다.');
+                return false;
+            }
+
             let params = {
                   srvyNo     : node.key 
                 , trgtDivCd  : node.data.workArea
@@ -255,16 +269,24 @@ export default {
             if(!confirm([node.data.workAreaNm + " 평가 대상자에게 "+ node.data.notiTypeCdNm+"을 전송 하시겠습니까?"])) {
                     return false;
             }	
+            
+            $this.process = true;
 
             $this.doPost("/ses/stnd/evlExecStat/saveNoti.ss", params).then(function(response)
             {   
+                $this.process = false;
+
                 if ( response.data.rtnCd === '00' ){
                     $this.alert('전송 완료되었습니다');
-                    $this.searchEvlExecDetl(node.key, node.key);
+                    
+                    $this.searchEvlExecStat(true);
+                    $this.params.expandedKeys = {};                    
                 }
                 else{
                     //$this.alert(response.data.rtnMsg);    
                 }
+            }, function() {
+                $this.process = false;
             });
       }
         //알림전송일자 체크
@@ -272,7 +294,7 @@ export default {
             let $this = this;
         //console.log(node.data)
             if ( node.data.workArea === '00') {
-                if(node.data.mailSendAvailYn == 'N' || node.data.sendDt != null){
+                if(node.data.mailSendAvailYn == 'N' || node.data.sendDt != null || node.data.srvyEndYn == 'Y'){
                     return true;
                 } else {
                     return false;
@@ -314,14 +336,15 @@ export default {
             this.params.currentIndex = event.page;
             this.searchEvlExecStat(false);
         }
+        //엑셀다운로드
       , downExcel: function() 
         {
             let $this  = this;
-
-            if($this.valid()==false)
-            {
-                return false;
-            }
+            
+            let excelFileNm = '평가실시현황및이력_'+$this.params.todayDt+'.xls';
+            
+            let params = {srvyNo : $this.params.srvyNo};
+            this.doDownExcel('/ses/stnd/evlExecStat/evlExecStatExcelDownload/excel.ss', params, excelFileNm);
         },
     } 
   , mounted: function() {

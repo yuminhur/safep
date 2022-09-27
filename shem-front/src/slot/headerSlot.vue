@@ -50,14 +50,14 @@
                         </div>
                     </li>
                     <li v-if="isSys" @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
-                        <a href="#">시스템</a>
+                        <!-- <a href="#">시스템</a>
                         <div class="sub_menu">
                             <router-link to="/sys/stnd/menuMng">메뉴 관리</router-link>
                             <router-link to="/sys/stnd/roleMng">역할 관리</router-link>
                             <router-link to="/sys/stnd/menuRoleMng">메뉴 역할 관리</router-link>
                             <router-link to="/sys/stnd/userRoleMng">사용자 역할 관리</router-link>
                             <router-link to="/sys/stnd/cmonCdMng">공통 코드 관리</router-link>
-                        </div>
+                        </div> -->
                     </li>
                 </ul>
             </div>
