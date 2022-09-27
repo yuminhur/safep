@@ -212,7 +212,6 @@ export default {
             gridBase: [{
                 crud:           '',
                 chkYn:          '',
-                chkYn:          '',
                 cdGrp:          '',
                 cdGrpNm:        '',
                 useYn:          '',
