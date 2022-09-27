@@ -1,12 +1,15 @@
 package com.dksys.shem.modules.mail;
 
 import java.io.UnsupportedEncodingException;
+import java.util.Collection;
 import java.util.Date;
+import java.util.List;
 import java.util.Properties;
 
 import javax.mail.Authenticator;
 import javax.mail.Message;
 import javax.mail.MessagingException;
+import javax.mail.NoSuchProviderException;
 import javax.mail.PasswordAuthentication;
 import javax.mail.Session;
 import javax.mail.Transport;
@@ -18,6 +21,8 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+
+import com.dksys.shem.util.XUtil;
 
 @Service("mailService")
 public class MailServiceImpl implements MailService
@@ -54,20 +59,64 @@ public class MailServiceImpl implements MailService
 	private String AUTH_TYPE = "TLS";
 	private String DEBUG = "true";
 	
-	
 	public void sendMail(TransVO vo)
 	{
+		Message msg = null;
+		
 		this.valid(vo);
-		
-		Message msg = this.setEnviromentValue();
-		
-		if ( "00".equals(vo.getRsltCd()) ) {
-			this.setMessage(msg, vo);
+				
+		if ( "00".equals(vo.getRsltCd()) )
+		{
+			Session session = this.getSession(this.setEnviromentValue());
+			
+			msg = this.setMessage(session, vo);
 		}
 		
 		if ( "00".equals(vo.getRsltCd()) )
 		{
 			this.send(msg, vo);
+		}
+	}
+	
+	public void sendMultiMail(List<TransVO> voList)
+	{
+		InternetAddress[] addArray = new InternetAddress[voList.size()];
+		for ( int i = 0 ; i < voList.size() ; i++ )
+		{
+			TransVO vo = voList.get(i);
+			
+			this.valid(vo);
+			
+			try { 
+				
+				if ( "00".equals(vo.getRsltCd()) ) {
+					addArray[i] = new InternetAddress(vo.getRecvCntc());
+				}
+				
+			} catch ( AddressException e ) {
+				e.printStackTrace();
+			}
+		}
+				
+		Session session = this.getSession(this.setEnviromentValue());
+		
+		try {
+			
+			Transport trns = session.getTransport("smtps");
+		
+			trns.connect();
+			
+			Message msg = this.setMessage(session, voList.get(0));
+			msg.addRecipients(Message.RecipientType.TO, addArray);
+			
+			trns.sendMessage(msg, addArray);
+			
+			trns.close();
+			
+		} catch ( NoSuchProviderException e ) {
+			e.printStackTrace();
+		} catch ( MessagingException e ) {
+			e.printStackTrace();
 		}
 	}
 	
@@ -101,7 +150,7 @@ public class MailServiceImpl implements MailService
 		}
 	}
 	
-	private Message setEnviromentValue()
+	private Properties setEnviromentValue()
 	{
 		log.info("{}/{}/{}/{}/{}/{}/{}/{}/{}", SSL_TRUST, SSL_ENABLE, SENDER_PSWD, SENDER_ID, SENDER_ADDR, PORT, HOST, DEBUG, AUTH);
 		
@@ -119,26 +168,34 @@ public class MailServiceImpl implements MailService
 	        props.put("mail.smtp.ssl.enable"     , SSL_ENABLE);
 	        props.put("mail.smtp.ssl.trust"      , SSL_TRUST);
 		}
-                
-        Session session = this.getSession(props);
-        return new MimeMessage(session);        
+        
+		return props;
 	}
 	
-	private void setMessage(Message msg, TransVO vo)
+	private Message setMessage(Session session, TransVO vo)
 	{
+		final String SYS_DIV = System.getProperty("spring.profiles.active");
+		int stndDt = XUtil.getInteger(XUtil.getCurrDate());
+		
 		String rsltCd  = "00";
 		String rsltMsg = "SUCCESS";
+		
+		Message msg = new MimeMessage(session);
 		
 		try {
 			
 			if ( "TLS".equals(AUTH_TYPE) ) {
-				msg.setFrom(new InternetAddress(SENDER_ADDR, "관리자", "utf-8")); // 발신자 임의 text 셋팅
+				msg.setFrom(new InternetAddress(SENDER_ADDR, "안전환경기획팀 관리자", "utf-8")); // 발신자 임의 text 셋팅
 			} else {
 				msg.setFrom(new InternetAddress(SENDER_ADDR));
 			}
 			
-			vo.setRecvCntc("jaehyun.kim.ptn@dongkuk.com");
-			vo.setContent("테스트 메일 <a href=\"https://she.dongkuk.com/home/58fc500d1df431f841ff02196c1fc62a\">바로가기</a>");
+			log.info("SYSTEM/STND_DT:{}", SYS_DIV, stndDt);
+			if ( "dev".equals(SYS_DIV) || stndDt < 20221005 )
+			{
+				vo.setRecvCntc("jaehyun.kim.ptn@dongkuk.com");
+			}
+//			vo.setContent("테스트 메일 <a href=\"https://she.dongkuk.com/home/58fc500d1df431f841ff02196c1fc62a\">바로가기</a>");
 			
 			msg.setRecipient(Message.RecipientType.TO, new InternetAddress(vo.getRecvCntc()));
 			msg.setSentDate(new Date());
@@ -169,6 +226,8 @@ public class MailServiceImpl implements MailService
 			vo.setRsltCd(rsltCd);
 			vo.setRsltMsg(rsltMsg);
 		}
+		
+		return msg;
 	}
 	
 	private void send(Message msg, TransVO vo)
@@ -222,7 +281,7 @@ public class MailServiceImpl implements MailService
 
 //	private void multiMail()
 //	{
-//		Transport trns =session.getTransport("smtp");  //smtp 접속정보를 가져와서
+//		Transport trns = session.getTransport("smtp");  //smtp 접속정보를 가져와서
 //		trns.connect();  //커넥션을 1번 연다.
 //		try {
 //			trns.sendMessage(msg, InternetAddress.parse(to_client));  //해당 커넥션에 대상자와 내용을 한번에 전달한다.

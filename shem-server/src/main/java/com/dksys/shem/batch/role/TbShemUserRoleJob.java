@@ -19,12 +19,16 @@ public class TbShemUserRoleJob
 	{
 		log.info("process start [{}]", this.getClass().getName(), stndDt);
 		
+		// SYS 제외하고 모두 삭제
 		shemDao.insert("shem.main.deleteTbShemUserRole");
 		
+		// 운영관리자 등록(안전환경기획팀)
 		shemDao.insert("shem.main.saveOperTbShemUserRole");
 		
+		// 사업장 운영관리자 등록(사업장의 안전환경팀) 
 		shemDao.insert("shem.main.saveSoperTbShemUserRole");
 		
+		// 일반 사용자 등록
 		shemDao.insert("shem.main.saveUserTbShemUserRole");
 		
 		log.info("prcess end");

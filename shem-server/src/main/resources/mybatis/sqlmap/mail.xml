@@ -13,7 +13,7 @@
     FROM    SHEM_MAIN.TB_SHEM_NOTI
     WHERE   NOTI_TYPE_CD = #{notiTypeCd}
     AND     SEND_YN      = 'N'
-    AND     ROWNUM &lt; 50
+    AND     ROWNUM &lt; 51
 	</select>
 
 	<update id="updateNotiSendTrgt">

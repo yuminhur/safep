@@ -192,9 +192,11 @@ public class JobMain
 	
     /**
      * 메일 전송 배치
-     * 2분에 50건식 전송 
+     * 2분에 50건식 전송
+     * 3초에 1건씩 발송 -> 1분 20건 -> 2분 40건 -> 3분 ->60건
+     * 5분 -> 50건  
      * */
-//	@Scheduled(cron="0 0/2 * * * ?")
+	@Scheduled(cron="0 0/5 * * * ?")
     public void sendMailJob() throws Exception
     {
 		startTime = System.currentTimeMillis();
@@ -215,14 +217,14 @@ public class JobMain
     {
 		final String SYS_DIV = System.getProperty("spring.profiles.active");
 		
-		log.info("SYSTEM:{}", SYS_DIV);
-//		if ( "dev".equals(SYS_DIV) )
+		stndDt = XUtil.getCurrDate();
+		
+		log.info("SYSTEM/STND_DT:{}", SYS_DIV, stndDt);
+		if ( "dev".equals(SYS_DIV) || ( "prd".equals(SYS_DIV) && Integer.parseInt(stndDt) < 20221005 ) )
 		{
 			startTime = System.currentTimeMillis();
 			jobNm     = "saveTbShemUserRoleJob";
-			
-			stndDt = XUtil.getCurrDate();
-			
+						
 			tbShemUserRoleJob.updatePswd();
 			
 			processTime();

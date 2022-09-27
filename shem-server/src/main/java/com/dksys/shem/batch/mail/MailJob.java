@@ -45,9 +45,5 @@ public class MailJob
 		
 		log.info("prcess end");
 	}
-	
-	public void updatePswd() throws Exception
-	{
-		shemDao.update("shem.main.updatePswd");
-	}
+
 }
