@@ -336,12 +336,17 @@ export default {
                     alert((i+1) + " 번째 행 메뉴URL이 빈 값입니다.");
                     return false;
                 }
-                else if(WebUtil.isNotNull($this.gridBase[i].menuNo) && WebUtil.isNotNull($this.gridBase[i].menuNm) 
+                else if(WebUtil.isNotNull($this.gridBase[i].menuNo) 
+                    && WebUtil.isNotNull($this.gridBase[i].menuNm) 
+                    && ((WebUtil.isNotNull($this.gridBase[i].menuUrl) && $this.gridBase[i].menuNo != 0) 
+                    || (WebUtil.isNull($this.gridBase[i].menuUrl) && $this.gridBase[i].menuNo == 0)) 
                     && WebUtil.isNotNull($this.gridBase[i].menuUrl)) {
 
                     menuNoTemp      = $this.gridBase[i].menuNo.trim().toUpperCase();
                     upprMenuNoTemp  = $this.gridBase[i].upprMenuNo.trim().toUpperCase();
-                    menuUrlTemp     = $this.gridBase[i].menuUrl.trim();
+                    if(WebUtil.isNotNull($this.gridBase[i].menuUrl)) {
+                        menuUrlTemp     = $this.gridBase[i].menuUrl.trim();
+                    }                    
                     menuNmTemp      = $this.gridBase[i].menuNm.trim();
 
                     if ($this.gridBase[i].crud == 'I') {                        
