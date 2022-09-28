@@ -100,8 +100,9 @@ public class evlExecStatController {
   		return new ModelAndView("excelXlsView", getExcelMap(result));
   	}
   	private Map<String, Object> getExcelMap(List<Map<String, String>> list) {
-  		String[] arrHeader = {   "설문 명"      
-  							   , "남은 일자"         
+  		String[] arrHeader = {   "설문 명"            
+				   			   , "설문 기한"   
+  							   //, "남은 일자"         
   							   , "대상"   
   							   , "실시자"       
   							   , "미실시자"       
@@ -119,7 +120,8 @@ public class evlExecStatController {
   		{
   			data = new ArrayList<String>();
   			data.add(info.get("srvyNm"));                          //설문 명       
-  			data.add(String.valueOf(info.get("remdProd")));        //설문 회차       
+  			data.add(XUtil.changeDate(String.valueOf(info.get("srvyPerTo")),10));       //설문 기한      
+  			//data.add(String.valueOf(info.get("remdProd")));        //남은 일자      
   			data.add(info.get("workAreaNm"));                      //대상
   			data.add(String.valueOf(info.get("cplUserCnt")));      //실시자        
   			data.add(String.valueOf(info.get("incplUserCnt")));    //미실시자        

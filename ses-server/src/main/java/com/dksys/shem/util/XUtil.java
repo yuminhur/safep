@@ -2738,6 +2738,8 @@ public class XUtil {
             sTime = sTime.substring( 0, 2 ) + ":" + sTime.substring( 2, 4 ) + ":" + sTime.substring( 4, 6 );
         } else if ( sTime.length() == 8 && len == 6 ) {
             sTime = sTime.replaceAll( ":", "" );
+        }else if ( sTime.length() == 8 && len == 10 ) {
+            sTime = sTime.substring( 0, 4 ) + "-" + sTime.substring( 4, 6 ) + "-" + sTime.substring( 6, 8 );
         }
         return sTime;
     }

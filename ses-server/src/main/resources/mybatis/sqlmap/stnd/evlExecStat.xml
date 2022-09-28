@@ -259,6 +259,7 @@
 		)
 	</insert>
 	
+	<!--엑셀다운로드-->
 	<select id ="excelDownLoadWorkEvlExecStatList" resultType="MybatisMap">
 		WITH SRVY_RD_TEMP
 	    AS 
@@ -279,8 +280,9 @@
 	    PARENT_TMP AS 
 	    (
 	        SELECT SB.SRVY_NO
-	             , SB.SRVY_NM                                                                    AS  SRVY_NM          --설문_명
-		          , CASE WHEN ROUND((TO_DATE(SB.SRVY_PER_TO) - SYSDATE)) +2 > 0 THEN ROUND((TO_DATE(SB.SRVY_PER_TO) - SYSDATE)) +2 ELSE 0 END REMD_PROD        --남은_기간
+	             , SB.SRVY_NM                                                                    AS SRVY_NM          --설문_명
+	             , SB.SRVY_PER_TO                                                                AS SRVY_PER_TO      --남은_기한
+		         , CASE WHEN ROUND((TO_DATE(SB.SRVY_PER_TO) - SYSDATE)) +2 > 0 THEN ROUND((TO_DATE(SB.SRVY_PER_TO) - SYSDATE)) +2 ELSE 0 END REMD_PROD        --남은_기간
 	             , CASE WHEN NH.TRGT_DIV_CD IS NULL THEN '00' ELSE NH.TRGT_DIV_CD END            AS WORK_AREA        --대상_구분_코드
 	             , (SELECT CD.CD_NM  FROM SHEM_MAIN.TB_SHEM_CD_GRP CG
 	                INNER JOIN SHEM_MAIN.TB_SHEM_CD_DETL CD 
@@ -349,8 +351,9 @@
 			(
 			SELECT SB.SRVY_NO
 			     , SB.SRVY_NM
-		        , CASE WHEN ROUND((TO_DATE(SB.SRVY_PER_TO) - SYSDATE)) +2 > 0 THEN ROUND((TO_DATE(SB.SRVY_PER_TO) - SYSDATE)) +2 ELSE 0 END REMD_PROD        --남은_기간
-	           , STC.WORK_AREA                                                                 AS WORK_AREA        --대상_구분_코드
+	             , SB.SRVY_PER_TO                                                                AS SRVY_PER_TO      --설문_기한
+		         , CASE WHEN ROUND((TO_DATE(SB.SRVY_PER_TO) - SYSDATE)) +2 > 0 THEN ROUND((TO_DATE(SB.SRVY_PER_TO) - SYSDATE)) +2 ELSE 0 END REMD_PROD        --남은_기간
+	             , STC.WORK_AREA                                                                 AS WORK_AREA        --대상_구분_코드
 			     , (SELECT CD.CD_NM  FROM SHEM_MAIN.TB_SHEM_CD_GRP CG
 			                         INNER JOIN SHEM_MAIN.TB_SHEM_CD_DETL CD 
 					                           ON CG.CD_GRP = CD.CD_GRP
