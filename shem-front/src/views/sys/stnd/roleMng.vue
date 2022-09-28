@@ -227,8 +227,13 @@ export default {
                 return true;
             }
 
-            let set = new Set(paramBase.map(JSON.stringify));
-            if(paramBase.length != set.size) {
+            let roleCdArr    = [];
+            $.each(paramBase, function(index, item) {
+                roleCdArr.push(item.roleCd);
+            });
+
+            let roleCdSet    = new Set(roleCdArr);
+            if(roleCdSet.size != roleCdArr.length) {
                 alert('신규 입력 데이터 중 중복된 역할코드가 존재합니다.');
                 return false;
             }
@@ -290,11 +295,6 @@ export default {
                             return false;
                         }
                     }
-                    // jcw :: 크리티컬한 validation 체크가 아니라서 주석 처리 함..
-                    // if(await $this.getByteB(roleNmTemp) > 50) {
-                    //     alert((i+1) + " 번째 행 역할명 데이터 길이 50 byte를 초과하였습니다.");
-                    //     return false;
-                    // }
                     
                     gridBaseTemp.push({
                         crud:           $this.gridBase[i].crud,
@@ -307,7 +307,19 @@ export default {
                     });            
                 }
             }
-            $this.gridBase = gridBaseTemp;
+            // $this.gridBase = gridBaseTemp;
+            $this.gridBase = [];
+            for(let i = gridBaseTemp.length -1; i >= 0; i--) {
+                $this.gridBase.push({
+                    crud:           gridBaseTemp[i].crud,
+                    chkYn:          gridBaseTemp[i].chkYn,
+                    roleCd:         gridBaseTemp[i].roleCd,
+                    roleNm:         gridBaseTemp[i].roleNm,
+                    roleDesc:       gridBaseTemp[i].roleDesc,
+                    creatUserId:    gridBaseTemp[i].creatUserId,
+                    updateUserId:   gridBaseTemp[i].updateUserId
+                })
+            }
             return true;
         },
         chkAllHdBase: function() {

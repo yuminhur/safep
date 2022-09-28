@@ -475,9 +475,14 @@ export default {
                 return true;
             }
 
-            let set = new Set(paramBase.map(JSON.stringify));
-            if(paramBase.length != set.size) {
-                alert('신규 입력 데이터 중 중복된 그룹코드가 존재합니다.');
+            let cdGrpArr    = [];
+            $.each(paramBase, function(index, item) {
+                cdGrpArr.push(item.cdGrp);
+            });
+
+            let cdGrpSet    = new Set(cdGrpArr);
+            if(cdGrpSet.size != cdGrpArr.length) {
+                alert('신규 입력 데이터 중 중복된 코드그룹이 존재합니다.');
                 return false;
             }
 
@@ -514,8 +519,13 @@ export default {
                 return true;
             }
 
-            let set = new Set(paramDetl.map(JSON.stringify));
-            if(paramDetl.length != set.size) {
+            let cdValArr    = [];
+            $.each(paramDetl, function(index, item) {
+                cdValArr.push(item.cdVal);
+            });
+
+            let cdValSet    = new Set(cdValArr);
+            if(cdValSet.size != cdValArr.length) {
                 alert('신규 입력 데이터 중 중복된 코드가 존재합니다.');
                 return false;
             }
@@ -594,7 +604,19 @@ export default {
                     });            
                 }
             }
-            $this.gridBase = gridBaseTemp;
+            // $this.gridBase = gridBaseTemp;
+            $this.gridBase = [];
+            for(let i = gridBaseTemp.length -1; i >= 0; i--) {
+                $this.gridBase.push({
+                    crud:           gridBaseTemp[i].crud,
+                    chkYn:          gridBaseTemp[i].chkYn,
+                    cdGrp:          gridBaseTemp[i].cdGrp,
+                    cdGrpNm:        gridBaseTemp[i].cdGrpNm,
+                    useYn:          gridBaseTemp[i].useYn,
+                    creatUserId:    gridBaseTemp[i].creatUserId,
+                    updateUserId:   gridBaseTemp[i].updateUserId
+                })
+            }
             return true;
         },
         async chkValidDetl() {
@@ -644,7 +666,25 @@ export default {
                     });           
                 }
             }
-            $this.gridDetl = gridDetlTemp;
+            // $this.gridDetl = gridDetlTemp;
+            $this.gridDetl = [];
+            for(let i = gridDetlTemp.length -1; i >= 0; i--) {
+                $this.gridBase.push({
+                    crud:           gridDetlTemp[i].crud,
+                    chkYn:          gridDetlTemp[i].chkYn,
+                    cdGrp:          gridDetlTemp[i].cdGrp,
+                    cdVal:          gridDetlTemp[i].cdVal,
+                    cdNm:           gridDetlTemp[i].cdNm,
+                    cdDesc:         gridDetlTemp[i].cdDesc,
+                    filtVal1:       gridDetlTemp[i].filtVal1,
+                    filtVal2:       gridDetlTemp[i].filtVal2,
+                    filtVal3:       gridDetlTemp[i].filtVal3,
+                    sortOrdr:       gridDetlTemp[i].sortOrdr,
+                    useYn:          gridDetlTemp[i].useYn,
+                    creatUserId:    gridDetlTemp[i].creatUserId,
+                    updateUserId:   gridDetlTemp[i].updateUserId
+                })
+            }
             return true;
         },
         chkAllHdBase: function() {
