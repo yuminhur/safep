@@ -99,19 +99,18 @@ export default {
     mixins: [baseMixins],
     data: function() {
 		return {
-            params: {        
-                chkAll     : '' //전체_선택
-              , menuNm     : '' //메뉴_명
-              , roleCd     : '' //역할_코드
-
-            }   
-          , codes : {
-                menuBaseList   : [] //메뉴_기본_목록
-              , menuRoleList   : [] //메뉴_역할_목록
-              , roleCdList     : [] //역할_코드_목록
-              , selectMenuData : [] //선택_메뉴_데이터
-              , selectRoleData : [] //선택_역할_데이터
-              , deleteList     : [] //삭제_목록
+            params: { 
+                menuNm          : '' //메뉴_명
+              , roleCd          : '' //역할_코드
+            }    
+          , codes : { 
+                menuBaseList    : [] //메뉴_기본_목록
+              , menuRoleList    : [] //메뉴_역할_목록
+              , _menuRoleList   : [] //메뉴_역할_목록_TMP
+              , roleCdList      : [] //역할_코드_목록
+              , selectMenuData  : [] //선택_메뉴_데이터
+              , selectRoleData  : [] //선택_역할_데이터
+              , deleteList      : [] //삭제_목록
           }      
         }
             
@@ -173,11 +172,10 @@ export default {
                 }
                 $this.codes.menuRoleList.splice(fidx, 1);
             });
-            $this.selectRoleData = [];
+            $this.codes.selectRoleData = [];
         } 
         //저장
       , saveMenuRoleList(){ 
-            
             let $this = this;
             
             if($this.valid('menuRoleList') == false && $this.valid('deleteList') ==false){
@@ -188,10 +186,13 @@ export default {
             let insertList = $this.codes.menuRoleList.filter(item => item.crud =='C');
             insertList = insertList.concat($this.codes.deleteList);
 
+            if(!insertList.some(item => item.crud == 'C' || item.crud == 'D')){
+                $this.alert('변경 데이터가 없습니다');
+                return false
+            }
+
             let params = {  'roleCd'     : $this.params.roleCd
                           , 'insertList' : insertList  }
-
-            console.log(params);
             $this.doPost("/sys/stnd/menuRoleMng/saveMenuRoleList.sm", params).then(function(response){
                 if(response.data.rtnCd == '00'){
                     $this.alert('저장 완료되었습니다');
@@ -217,17 +218,19 @@ export default {
             });
         }  
         //메뉴역할목록 조회
-      , searchMenuRoleList(){
+      , async searchMenuRoleList(){
             let $this = this;
             $this.codes.selectRoleData= [];
-            $this.doPost("/sys/stnd/menuRoleMng/searchMenuRoleList.sm", $this.params).then(function(response){
+            await $this.doPost("/sys/stnd/menuRoleMng/searchMenuRoleList.sm", $this.params).then(function(response){
                 if(response.data.rtnCd == '00'){
                     $this.codes.menuRoleList = response.data.rtnData.resultList;
                     $this.codes.menuRoleList.forEach(function(item){
                         item['crud'] = 'R'
-                    });
+                    });                       
                 }
             });
+
+            $this.codes._menuRoleList = _.cloneDeep($this.codes.menuRoleList);
         }
         //역할코드목록 조회
       , searchRoleCdList(){
