@@ -148,7 +148,7 @@ footer .w1200 {border-top:1px solid #e3e3e3;padding:25px 0px;}
 /*검색 영역*/
 .search_list_wrap {overflow: hidden;}
 .search_list_wrap > div {float:left;}
-.search_list_wrap > div:first-child {width:49.6%;height:200px;margin-right:0.8%;padding:65px 0px !important;}
+.search_list_wrap > div:first-child {width:49.6%;margin-right:0.8%;}
 .search_list_wrap > div:last-child {width:49.6%;} 
 .authority_list_wrap .search_list {float:left;}
 .authority_list_wrap .search_list li {min-width:220px !important;} 
@@ -318,6 +318,12 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .authority_popup > div:last-child {position:relative;}
 .suvy_target {height:310px;overflow-y:scroll;}
 .suvy_target_wrap > div {overflow-y:hidden !important;overflow-x:hidden !important;}
+.srvytrgtmg .search_area_a li {margin-right:15px;}
+.srvytrgtmg .search_area_a li:nth-child(5) {margin-right:0px;}
+.srvytrgtmg .search_area_a li:last-child {margin-right:0px;}
+.srvytrgtmg .search_area_a li .p-dropdown {width:12vh;}
+.srvytrgtmg .search_area_a li .p-inputtext {width:20vh;}
+/* .srvytrgtmg .p-datatable {height:calc(100vh - 400px);overflow: auto;}*/
 
 /*스트레스 참고치 관리*/
 .strseevlref .box_wrap .left {height:calc(100vh - 345px)}
