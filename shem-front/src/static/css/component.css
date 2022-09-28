@@ -92,7 +92,7 @@
 }
 
 .p-treetable .p-treetable-tbody > tr > td .p-treetable-toggler {width:1rem;height:1rem;}
-.p-treetable-scrollable .p-treetable-tbody > tr > td:first-child {justify-content: flex-start;}
+.p-treetable-scrollable .p-treetable-tbody > tr > td:first-child {justify-content:flex-start;}
 
 /*Button*/
 .p-button:enabled:hover {background:#002452;border:none;}

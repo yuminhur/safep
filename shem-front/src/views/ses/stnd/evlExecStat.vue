@@ -5,6 +5,8 @@
                 <div class="tit_d">평가 실시 현황 및 이력</div>
                 <div class="wrap_chart">
                     <TreeTable
+                    :resizableColumns="true"
+                    columnResizeMode="fit"
                     :paginator="true"
                     :value="codes.evlExecStatList"
                     v-model:rows="paging.rowCount"
@@ -34,7 +36,7 @@
                             </div>
                         </template>
                         <!-- 리스트 -->
-                        <Column field= "srvyNm"       header="설문 명"    :expander="true" />
+                        <Column field= "srvyNm"       header="설문 명"    :expander="true" style="min-width:200px"/>
                         <Column field= "srvyPerTo"    header="설문 기한"  bodyStyle="text-align: center"/>
                         <!-- <Column field= "remdProd"     header="남은 일자"  bodyStyle="text-align: center"/> -->
                         <Column field= "workAreaNm"   header="대상"       bodyStyle="text-align: center"/>
