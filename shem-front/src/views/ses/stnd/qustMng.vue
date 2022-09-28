@@ -16,7 +16,7 @@
         </div>
 
         <div class="border_box" style="min-height:calc(100vh - 345px)">
-            <Panel v-for="(qustType, idx) in qustTypeList" :key="idx"
+            <Panel v-show="qustTypeList.length>0" v-for="(qustType, idx) in qustTypeList" :key="idx"
                 :header="qustType.questTypeNm" :toggleable="true" v-model:collapsed="qustType.isCollapsed"> 
                 <DataTable 
                     :paginator="false"
@@ -131,6 +131,9 @@
                         </div>
                     </template>                    
                 </DataTable>
+            </Panel>
+            <Panel v-show="qustTypeList.length===0">
+                설문명을 선택해주세요
             </Panel>
         <a v-if="qustTypeList.length>0" class="btn_next_m" @click="saveData">저장</a>
         </div>
