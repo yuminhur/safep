@@ -204,7 +204,7 @@ public class JobMain
 		stndDt = XUtil.getCurrDate();
 		
 		log.info("SYSTEM/STND_DT:{}", SYS_DIV, stndDt);
-		if ( !XUtil.isEmpty(SYS_DIV) && ( "dev".equals(SYS_DIV) || ( "prd".equals(SYS_DIV) && Integer.parseInt(stndDt) < 20221005 )) )
+		if ( !XUtil.isEmpty(SYS_DIV) && ( "dev".equals(SYS_DIV) || "prd".equals(SYS_DIV) ) )
 		{
 			startTime = System.currentTimeMillis();
 			jobNm     = "sendMailJob";

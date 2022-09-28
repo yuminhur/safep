@@ -356,6 +356,27 @@
                       FROM   SHEM_MAIN.TB_SHEM_USER_ROLE
                       WHERE  USER_ID = A.SOCIAL_PER_ID)
 	</insert>
+	
+	<insert id="saveVipTbShemUserRole">
+    INSERT INTO SHEM_MAIN.TB_SHEM_USER_ROLE
+    (
+         USER_ID
+        ,ROLE_CD
+        ,CREAT_DT
+        ,CREAT_USER_ID
+        ,UPDATE_DT
+        ,UPDATE_USER_ID
+    )
+    SELECT SOCIAL_PER_ID AS USER_ID
+          ,'USER'        AS ROLE_CD
+          ,SYSDATE       AS CREAT_DT
+          ,'SYSTEM'      AS CREAT_USER_ID
+          ,SYSDATE       AS UPDATE_DT
+          ,'SYSTEM'      AS UPDATE_USER_ID
+    FROM   SHEM_MAIN.ORG_PERSON A
+    WHERE  1 = 1
+    AND    A.SOCIAL_PER_ID IN ('saejoo.chang', 'saewook.chang')
+	</insert>
 
 	<update id="updatePswd">
 	UPDATE ORG_PERSON
