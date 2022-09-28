@@ -32,6 +32,25 @@ public class RoleMngServiceImpl implements RoleMngService
 		return dao.selectOne("stnd.roleMng.chkDupSaveBase", params);
 	}
 	
+	// 역할_관리 저장 : roleBase
+	public void saveRoleBaseList(List<Map<String, Object>> params) throws BizException
+	{
+		for(int i = 0; i < params.size(); i++) {
+			
+			switch(String.valueOf(params.get(i).get("crud"))) {
+				case "I":
+					this.insertRoleBaseList(params.get(i));
+				break;
+				case "U":
+					this.updateRoleBaseList(params.get(i));
+				break;
+	//				case "D":
+	//					roleMngService.deleteRoleBaseList(params.get(i));
+	//				break;
+			}
+		}	
+	}
+	
 	// 역할_관리 저장 : roleBase insert
 	public void insertRoleBaseList(Map<String, Object> params) throws BizException
 	{

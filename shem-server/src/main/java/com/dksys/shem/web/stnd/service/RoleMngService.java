@@ -13,13 +13,7 @@ public interface RoleMngService
 	// 역할_관리 중복 체크 : roleBase
 	int chkDupSaveBase(Map<String, Object> params) throws BizException;
 
-	// 역할_관리 저장 : roleBase insert
-	void insertRoleBaseList(Map<String, Object> params) throws BizException;
-	
-	// 역할_관리 저장 : roleBase update
-	void updateRoleBaseList(Map<String, Object> params) throws BizException;
-	
-	// 역할_관리 저장 : roleBase delete
-	void deleteRoleBaseList(Map<String, Object> params) throws BizException;
+	// 역할_관리 저장 : roleBase
+	void saveRoleBaseList(List<Map<String, Object>> params) throws BizException;
 	
 }

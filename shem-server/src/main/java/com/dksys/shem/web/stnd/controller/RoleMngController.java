@@ -62,20 +62,7 @@ public class RoleMngController
 	public RtnMsg<Map<String, Object>> saveRoleBaseList(@RequestBody List<Map<String, Object>> params) throws BizException
 	{
 		
-		for(int i = 0; i < params.size(); i++) {
-			
-			switch(String.valueOf(params.get(i).get("crud"))) {
-				case "I":
-					roleMngService.insertRoleBaseList(params.get(i));
-				break;
-				case "U":
-					roleMngService.updateRoleBaseList(params.get(i));
-				break;
-//				case "D":
-//					roleMngService.deleteRoleBaseList(params.get(i));
-//				break;
-			}
-		}		
+		roleMngService.saveRoleBaseList(params);	
 		
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
 		

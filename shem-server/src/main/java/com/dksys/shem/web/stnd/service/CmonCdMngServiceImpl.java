@@ -32,6 +32,25 @@ public class CmonCdMngServiceImpl implements CmonCdMngService
 		return dao.selectOne("stnd.cmonCdMng.chkDupSaveBase", params);
 	}
 	
+	// 공통_코드_관리 저장 : cmonCdGrp
+	public void saveCmonCdGrpList(List<Map<String, Object>> params) throws BizException
+	{
+		for(int i = 0; i < params.size(); i++) {
+		
+			switch(String.valueOf(params.get(i).get("crud"))) {
+				case "I":
+					this.insertCmonCdGrpList(params.get(i));
+				break;
+				case "U":
+					this.updateCmonCdGrpList(params.get(i));
+				break;
+	//			case "D":
+	//				cmonCdMngService.deleteCmonCdGrpList(params.get(i));
+	//			break;
+			}
+		}
+	}
+	
 	// 공통_코드_관리 저장 : cmonCdGrp insert
 	public void insertCmonCdGrpList(Map<String, Object> params) throws BizException
 	{
@@ -75,6 +94,25 @@ public class CmonCdMngServiceImpl implements CmonCdMngService
 	public int chkDupSaveDetl(Map<String, Object> params) 	throws BizException
 	{
 		return dao.selectOne("stnd.cmonCdMng.chkDupSaveDetl", params);
+	}
+	
+	// 공통_코드_관리 저장 : cmonCdSpec
+	public void saveCmonCdSpecList(List<Map<String, Object>> params) throws BizException
+	{
+		for(int i = 0; i < params.size(); i++) {
+		
+			switch(String.valueOf(params.get(i).get("crud"))) {
+				case "I":
+					this.insertCmonCdSpecList(params.get(i));
+				break;
+				case "U":
+					this.updateCmonCdSpecList(params.get(i));
+				break;
+	//			case "D":
+	//				cmonCdMngService.deleteCmonCdSpecList(params.get(i));
+	//			break;
+			}
+		}
 	}
 	
 	// 공통_코드_관리 저장 : cmonCdSpec insert

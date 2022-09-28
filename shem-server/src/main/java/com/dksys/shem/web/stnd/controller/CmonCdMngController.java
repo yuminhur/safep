@@ -60,26 +60,10 @@ public class CmonCdMngController
 	// 공통_코드_관리 저장 : cmonCdGrp
 	@RequestMapping("/sys/stnd/cmonCdMng/saveCmonCdGrpList.sm")
 	public RtnMsg<Map<String, Object>> saveCmonCdGrpList(@RequestBody List<Map<String, Object>> params) throws BizException
-	{
+	{	
+		cmonCdMngService.saveCmonCdGrpList(params);		
 		
-		for(int i = 0; i < params.size(); i++) {
-			
-			switch(String.valueOf(params.get(i).get("crud"))) {
-				case "I":
-					cmonCdMngService.insertCmonCdGrpList(params.get(i));
-				break;
-				case "U":
-					cmonCdMngService.updateCmonCdGrpList(params.get(i));
-				break;
-//				case "D":
-//					cmonCdMngService.deleteCmonCdGrpList(params.get(i));
-//				break;
-			}
-		}		
-		
-		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
-		
-		return rtnMsg;
+		return new RtnMsg<>();
 	}
 	
 	// 공통_코드_관리 조회 : cmonCdSpec
@@ -119,21 +103,8 @@ public class CmonCdMngController
 	// 공통_코드_관리 저장 : cmonCdSpec
 	@RequestMapping("/sys/stnd/cmonCdMng/saveCmonCdSpecList.sm")
 	public RtnMsg<Map<String, Object>> saveCmonCdSpecList(@RequestBody List<Map<String, Object>> params) throws BizException
-	{
-		for(int i = 0; i < params.size(); i++) {
-			
-			switch(String.valueOf(params.get(i).get("crud"))) {
-				case "I":
-					cmonCdMngService.insertCmonCdSpecList(params.get(i));
-				break;
-				case "U":
-					cmonCdMngService.updateCmonCdSpecList(params.get(i));
-				break;
-//				case "D":
-//					cmonCdMngService.deleteCmonCdSpecList(params.get(i));
-//				break;
-			}
-		}		
+	{	
+		cmonCdMngService.saveCmonCdSpecList(params);
 		
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
 		
