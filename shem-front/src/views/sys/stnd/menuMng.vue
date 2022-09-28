@@ -27,8 +27,8 @@
                                         <Checkbox :binary="true" trueValue="Y" falseValue="N" v-model="chkAllBase" @change="chkAllHdBase()"/>
                                     </template>
                                 </Column>
-                                <Column header="상위메뉴번호"/>
                                 <Column header="메뉴번호"   />
+                                <Column header="상위메뉴번호"/>
                                 <Column header="메뉴URL"    />
                                 <Column header="메뉴명"     />
                                 <Column header="비고"       />
@@ -43,16 +43,16 @@
                                 <Checkbox :disabled="row.data.crud=='U'" :binary="true" trueValue="Y" falseValue="N" v-model="row.data.chkYn" />
                             </template>
                         </Column>
-                        <Column field="upprMenuNo">
-                            <template #body="row">
-                               <InputText v-if="row.data.crud == 'I'" class="p-inputtext-sm" type="text" v-model="row.data.upprMenuNo" maxlength="20" />
-                               <template v-else>{{row.data.upprMenuNo}}</template>
-                            </template>
-                        </Column>
                         <Column field="menuNo">
                             <template #body="row">
                                <InputText v-if="row.data.crud == 'I'" class="p-inputtext-sm" type="text" v-model="row.data.menuNo" maxlength="20" />
                                <template v-else>{{row.data.menuNo}}</template>
+                            </template>
+                        </Column>
+                        <Column field="upprMenuNo">
+                            <template #body="row">
+                               <InputText v-if="row.data.crud == 'I'" class="p-inputtext-sm" type="text" v-model="row.data.upprMenuNo" maxlength="20" />
+                               <template v-else>{{row.data.upprMenuNo}}</template>
                             </template>
                         </Column>
                         <Column field="menuUrl">
@@ -255,10 +255,6 @@ export default {
 
             let paramBase = $this.gridBase.filter(item => item.crud == 'I');
 
-            paramBase.filter(function(item) {
-
-            });
-
             if(paramBase.length < 1) {
                 return true;
             }
@@ -341,7 +337,7 @@ export default {
                     return false;
                 }
                 else if(WebUtil.isNotNull($this.gridBase[i].menuNo) && WebUtil.isNotNull($this.gridBase[i].menuNm) 
-                    && WebUtil.isNotNull($this.gridBase[i].upprMenuNo) && WebUtil.isNotNull($this.gridBase[i].menuUrl)) {
+                    && WebUtil.isNotNull($this.gridBase[i].menuUrl)) {
 
                     menuNoTemp      = $this.gridBase[i].menuNo.trim().toUpperCase();
                     upprMenuNoTemp  = $this.gridBase[i].upprMenuNo.trim().toUpperCase();
