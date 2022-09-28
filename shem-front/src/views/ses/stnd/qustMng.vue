@@ -15,7 +15,7 @@
             </ul>
         </div>
 
-        <div class="border_box" style="min-height:calc(100vh - 345px)">
+        <div class="border_box qustmng_table" style="min-height:calc(100vh - 345px)">
             <Panel v-show="qustTypeList.length>0" v-for="(qustType, idx) in qustTypeList" :key="idx"
                 :header="qustType.questTypeNm" :toggleable="true" v-model:collapsed="qustType.isCollapsed"> 
                 <DataTable 
@@ -80,7 +80,6 @@
                             <Column style="width:7% !important;" header="게시"     />
                             <Column style="width:7% !important;" header="게시순서" />
                         </Row>
-
                     </ColumnGroup>
 
 
@@ -132,9 +131,9 @@
                     </template>                    
                 </DataTable>
             </Panel>
-            <Panel v-show="qustTypeList.length===0">
+            <div v-show="qustTypeList.length===0" style="margin-top:31vh;">
                 설문명을 선택해주세요
-            </Panel>
+            </div>
         <a v-if="qustTypeList.length>0" class="btn_next_m" @click="saveData">저장</a>
         </div>
     </div>

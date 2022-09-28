@@ -288,6 +288,7 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .table_header_wrap > div > div:first-child {width:275px;}
 .table_header_wrap > div > div:nth-child(2) {width:108px;}
 .table_header_wrap > div > div:last-child {width:108px;}
+.qustmng_table .p-datatable .p-datatable-thead tr:first-child th {background-color: #fff !important;border:none;}
 .qustmug {display: block;}
 .qustmug li {float:left;}
 .qustmug li:first-child {margin-right:20px;}

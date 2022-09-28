@@ -1,15 +1,9 @@
 <template> 
     <div class="w1800 center">
-        <div class="tit_a">설문 대상 관리</div>
-        <br><br>
         <!-- 설문대상 조회 영역-->
         <div class="border_box_n">
+            <div class="tit_d">설문 대상 관리</div>
              <ul class="search_list">
-                <!-- 시행연도 제거
-                    <li>
-                    <span class="dot_text">시행연도</span><br>
-                    <Dropdown v-model="params.srvyEnfcYy" :options="codes.srvyEnfcYyList" optionLabel="cdNm" optionValue="cdVal" placeholder="시행연도"  v-on:change="selectSrvyEnfcYy"/>
-                </li> -->
                 <li>
                     <span class="dot_text">설문구분</span><br>
                     <Dropdown v-model="params.srvyDivCd" :options="codes.srvyDivCdList" optionLabel="cdNm" optionValue="cdVal" placeholder="설문구분" v-on:change="changeSrvyDivCd"/>
@@ -32,8 +26,8 @@
                     <span class="dot_text">ID</span><br>
                     <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.trgtUserId" placeholder="ID" v-on:keyup.enter="searchSrvyTrgtBase(true)" />
                 </li>
+                <li><a class="btn_next_m search_btn" v-on:click="searchSrvyTrgtBase(true)">검색</a></li>
             </ul>
-            <a class="btn_next_m" v-on:click="searchSrvyTrgtBase(true)">검색</a>
         </div>
         <!-- 리스트 영역 -->
         <div class="border_box">
