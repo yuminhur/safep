@@ -1,36 +1,36 @@
 <template> 
-    <div class="w1800 center">
+    <div class="w1800 center srvytrgtmg">
         <!-- 설문대상 조회 영역-->
         <div class="border_box_n">
             <div class="tit_d">설문 대상 관리</div>
-             <ul class="search_list">
+             <ul class="input_lg search_area_a">
                 <li>
-                    <span class="dot_text">설문구분</span><br>
+                    <span class="dot_text">설문구분</span>
                     <Dropdown v-model="params.srvyDivCd" :options="codes.srvyDivCdList" optionLabel="cdNm" optionValue="cdVal" placeholder="설문구분" v-on:change="changeSrvyDivCd"/>
                 </li>
                 <li>
-                    <span class="dot_text">설문명</span><br>
+                    <span class="dot_text">설문명</span>
                     <Dropdown v-model="params.srvyNo"         :options="codes.srvyNmList"   optionLabel="srvyNm" optionValue="srvyNo" v-on:change="changeSrvyNm" />
                     <!-- <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.srvyNm" placeholder="설문 명" v-on:keyup.enter="searchSrvyTrgtBase(true)" /> -->
                 </li>
                 <li>
-                    <span class="dot_text">소속</span><br>
+                    <span class="dot_text">소속</span>
                     <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.trgtUserOrgFullNm" placeholder="소속" v-on:keyup.enter="searchSrvyTrgtBase(true)" />
                     <!-- <a class="tree_btn" v-on:click="showYn= true">검색</a> -->
                 </li>
                 <li>
-                    <span class="dot_text">성명</span><br>
+                    <span class="dot_text">성명</span>
                     <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.trgtUserNm" placeholder="성명" v-on:keyup.enter="searchSrvyTrgtBase(true)" />
                 </li>
                 <li>
-                    <span class="dot_text">ID</span><br>
+                    <span class="dot_text">ID</span>
                     <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.trgtUserId" placeholder="ID" v-on:keyup.enter="searchSrvyTrgtBase(true)" />
                 </li>
-                <li><a class="btn_next_m search_btn" v-on:click="searchSrvyTrgtBase(true)">검색</a></li>
+                <li><a class="search_btn" v-on:click="searchSrvyTrgtBase(true)">검색</a></li>
             </ul>
         </div>
         <!-- 리스트 영역 -->
-        <div class="border_box">
+        <div class="border_box" style="min-height:calc(100vh - 345px)">
             <DataTable 
             ref="dt"
             dataKey="id"
