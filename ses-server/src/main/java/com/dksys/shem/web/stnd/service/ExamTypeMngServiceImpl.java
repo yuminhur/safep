@@ -32,7 +32,7 @@ public class ExamTypeMngServiceImpl implements ExamTypeMngService
 		return dao.selectList("stnd.examTypeMng.searchExamDetlList", params);
 	}
 	
-	// 보기_유형_관리 저장 : examBase insert
+	// 보기_유형_관리 저장 : examBase
 	public void saveExamBaseList(List<Map<String, Object>> params) throws BizException
 	{
 		for(int i = 0; i < params.size(); i++) {
