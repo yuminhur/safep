@@ -139,19 +139,6 @@ export default {
                 return false;
             }
         },
-        addRowBase: function() {
-            let $this = this;
-            
-            $this.gridBase.push({
-                crud:           'I',
-                chkYn:          'N',
-                roleCd:         '',
-                roleNm:         '',
-                roleDesc:       '',
-                creatUserId:    $this.params.userId,
-                updateUserId:   $this.params.userId
-            });
-        },
         async searchRoleBase() {
             let $this = this;
             
@@ -340,6 +327,28 @@ export default {
             }
 
         },
+        chkDelAble: function(gridData) {
+            let rtn = true;
+            $.each(gridData, function(index, item) {
+                if(item.crud != 'I' && item.chkYn == 'Y') {                    
+                    return rtn = false;
+                }
+            });
+            return rtn;
+        },
+        addRowBase: function() {
+            let $this = this;
+            
+            $this.gridBase.push({
+                crud:           'I',
+                chkYn:          'N',
+                roleCd:         '',
+                roleNm:         '',
+                roleDesc:       '',
+                creatUserId:    $this.params.userId,
+                updateUserId:   $this.params.userId
+            });
+        },
         delRowBase: function() {
             let $this = this;
             let gridBaseTemp = $this.gridBase;
@@ -351,15 +360,6 @@ export default {
                 alert("이미 등록된 역할코드는 삭제할 수 없습니다.");
                 return false;
             }
-        },
-        chkDelAble: function(gridData) {
-            let rtn = true;
-            $.each(gridData, function(index, item) {
-                if(item.crud != 'I' && item.chkYn == 'Y') {                    
-                    return rtn = false;
-                }
-            });
-            return rtn;
         },
         enterKey: function() {
             let $this = this;

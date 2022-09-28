@@ -279,45 +279,6 @@ export default {
                 return false;
             }
         },
-        addRowBase: function() {
-            let $this = this;
-            
-            $this.gridBase.push({
-                crud:           'I',
-                chkYn:          'N',
-                cdGrp:          '',
-                cdGrpNm:        '',
-                useYn:          'Y',
-                creatUserId:    $this.params.userId,
-                updateUserId:   $this.params.userId
-            });
-        },
-        addRowDetl: function() {
-            let $this = this;
-            
-            let seltCdGrp = $this.seltCdGrp;
-            if(WebUtil.isNull(seltCdGrp)) {
-                alert("좌측 그리드의 조회된 코드 그룹 행 선택 후 행추가 해주세요.");
-                return false;
-            }
-            else {
-                $this.gridDetl.push({
-                    crud:           'I',
-                    chkYn:          'N',
-                    cdGrp:          $this.seltCdGrp,
-                    cdVal:          '',
-                    cdNm:           '',
-                    filtVal1:       '',
-                    filtVal2:       '',
-                    filtVal3:       '',
-                    sortOrdr:       0,
-                    useYn:          'Y',
-                    creatUserId:    $this.params.userId,
-                    updateUserId:   $this.params.userId
-                });
-            }
-
-        },
         searchCmonCdGrp: function() {
             let $this = this;
             
@@ -721,6 +682,45 @@ export default {
                     item.chkYn = 'N';
                 });
             }
+        },
+        addRowBase: function() {
+            let $this = this;
+            
+            $this.gridBase.push({
+                crud:           'I',
+                chkYn:          'N',
+                cdGrp:          '',
+                cdGrpNm:        '',
+                useYn:          'Y',
+                creatUserId:    $this.params.userId,
+                updateUserId:   $this.params.userId
+            });
+        },
+        addRowDetl: function() {
+            let $this = this;
+            
+            let seltCdGrp = $this.seltCdGrp;
+            if(WebUtil.isNull(seltCdGrp)) {
+                alert("좌측 그리드의 조회된 코드 그룹 행 선택 후 행추가 해주세요.");
+                return false;
+            }
+            else {
+                $this.gridDetl.push({
+                    crud:           'I',
+                    chkYn:          'N',
+                    cdGrp:          $this.seltCdGrp,
+                    cdVal:          '',
+                    cdNm:           '',
+                    filtVal1:       '',
+                    filtVal2:       '',
+                    filtVal3:       '',
+                    sortOrdr:       0,
+                    useYn:          'Y',
+                    creatUserId:    $this.params.userId,
+                    updateUserId:   $this.params.userId
+                });
+            }
+
         },
         delRowBase: function() {
             let $this = this;

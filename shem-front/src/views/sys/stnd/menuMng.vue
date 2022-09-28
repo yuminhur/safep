@@ -18,6 +18,7 @@
                     <DataTable 
                         :value="gridBase"
                         selectionMode="single"
+                        @rowSelect="rowSelected"
                     >
                         <ColumnGroup type="header">
                             <Row>
@@ -137,8 +138,8 @@ export default {
                 creatUserId:    '',
                 updateUserId:   ''
             }],
-            seltMenuUrl:        '',
             seltMenuNo:         '',
+            seltMenuUrl:        '',
             noDataBase:         '',
             srchMenuNo:         '',            
             chkAllBase:         'N',
@@ -178,23 +179,6 @@ export default {
                 alert("로그인 사용자 정보 입수 실패");
                 return false;
             }
-        },
-        addRowBase: function() {
-            let $this = this;
-            
-            $this.gridBase.push({
-                crud:           'I',
-                chkYn:          'N',
-                menuNo:         '',
-                upprMenuNo:     $this.seltMenuNo,
-                menuUrl:        $this.seltMenuUrl,
-                menuNm:         '',
-                menuDesc:       '',
-                sortOrdr:       0,
-                useYn:          'Y',
-                creatUserId:    $this.params.userId,
-                updateUserId:   $this.params.userId
-            });
         },
         async searchMenuBase() {
             let $this = this;
@@ -431,6 +415,38 @@ export default {
             }
 
         },
+        chkDelAble: function(gridData) {
+            let rtn = true;
+            $.each(gridData, function(index, item) {
+                if(item.crud != 'I' && item.chkYn == 'Y') {                    
+                    return rtn = false;
+                }
+            });
+            return rtn;
+        },
+        rowSelected(row) {
+            let $this = this;
+
+            $this.seltMenuNo    = row.data.menuNo;
+            $this.seltMenuUrl   = row.data.menuUrl;
+        },
+        addRowBase: function() {
+            let $this = this;
+            
+            $this.gridBase.push({
+                crud:           'I',
+                chkYn:          'N',
+                menuNo:         '',
+                upprMenuNo:     $this.seltMenuNo,
+                menuUrl:        $this.seltMenuUrl,
+                menuNm:         '',
+                menuDesc:       '',
+                sortOrdr:       0,
+                useYn:          'Y',
+                creatUserId:    $this.params.userId,
+                updateUserId:   $this.params.userId
+            });
+        },
         delRowBase: function() {
             let $this = this;
             let gridBaseTemp = $this.gridBase;
@@ -442,15 +458,6 @@ export default {
                 alert("이미 등록된 메뉴번호는 삭제할 수 없습니다.");
                 return false;
             }
-        },
-        chkDelAble: function(gridData) {
-            let rtn = true;
-            $.each(gridData, function(index, item) {
-                if(item.crud != 'I' && item.chkYn == 'Y') {                    
-                    return rtn = false;
-                }
-            });
-            return rtn;
         },
         enterKey: function() {
             let $this = this;
