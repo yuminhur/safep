@@ -165,7 +165,7 @@ footer .w1200 {border-top:1px solid #e3e3e3;padding:25px 0px;}
 .search_list li > span {padding-bottom:7px;display:inline-block;font-weight:600;width:100%;}
 .tree_btn {position:absolute;right:0;font-size:13px;border-left:1px solid #e3e3e3;padding:6.9px 10px;color:#ccc;bottom:0;font-weight:500;}
 .tree_btn:hover {background:#E7E7E7;color:#666;border-radius:0px 3px 3px 0px;transition:0.5s;}
-.search_btn {background-color: #002452 !important;border: 0px;}
+.search_btn {background-color: #002452 !important;border: 0px;color:#fff;}
 .search_btn:hover {filter: brightness(0.5);transition:0.3s;}
 
 /*설문관리-검색영역 ul*/
@@ -288,6 +288,10 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .table_header_wrap > div > div:first-child {width:275px;}
 .table_header_wrap > div > div:nth-child(2) {width:108px;}
 .table_header_wrap > div > div:last-child {width:108px;}
+.qustmug {display: block;}
+.qustmug li {float:left;}
+.qustmug li:first-child {margin-right:20px;}
+.qustmug li .p-dropdown {min-width:200px !important;width:25vh;}
 
 /*권한관리*/
 .table_header_wrap_l {float:left;width:600px;}

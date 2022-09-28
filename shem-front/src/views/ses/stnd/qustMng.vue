@@ -1,32 +1,21 @@
 <template>
     <div class="w1800 center">
-        <div class="tit_a">질문 관리</div>
-        <br><br>
         <div class="border_box_n">
-            <ul class="search_list">
-                <!--
+            <div class="tit_d">질문 관리</div>
+            <ul class="input_lg qustmug">
                 <li>
-                    <span class="dot_text">시행연도</span><br>
-                    <Dropdown 
-                        v-model="params.srvyEnfcYy"
-                        :options="codes.srvyEnfcYyList"
-                        optionLabel="cdNm"
-                        optionValue="cdVal" placeholder="시행연도" @change="selectSrvyEnfcYy"/>
-                </li>
-                -->
-                <li>
-                    <span class="dot_text">설문구분</span><br>
+                    <span class="dot_text">설문구분</span>
                     <Dropdown v-model="params.srvyDivCd" :options="codes.srvyDivCdList" optionLabel="cdNm" optionValue="cdVal" placeholder="설문구분" @change="selectSrvyDivCd"/>
                 </li>
                 <li>
-                    <span class="dot_text">설문명</span><br>
+                    <span class="dot_text">설문명</span>
                     <Dropdown v-model="params.srvyNo" :options="codes.srvyNmList" optionLabel="srvyNm" optionValue="srvyNo" placeholder="설문명" :disabled="params.srvyDivCd == '' || codes.srvyNmList == '' " v-on:change="searchQustInfo"/>
                 </li>
+                <li><a class="search_btn" @click="searchQustInfo">검색</a></li>
             </ul>
-            <a class="btn_next_m" @click="searchQustInfo">검색</a>
         </div>
 
-        <div class="border_box">
+        <div class="border_box" style="min-height:calc(100vh - 345px)">
             <Panel v-for="(qustType, idx) in qustTypeList" :key="idx"
                 :header="qustType.questTypeNm" :toggleable="true" v-model:collapsed="qustType.isCollapsed"> 
                 <DataTable 
@@ -73,6 +62,7 @@
                             </div>
                         </div>
                     </template>
+
                     <ColumnGroup type="header">
                         <Row>
                             <Column style="width:7%">
