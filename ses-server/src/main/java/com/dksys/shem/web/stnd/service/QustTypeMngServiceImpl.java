@@ -38,6 +38,25 @@ public class QustTypeMngServiceImpl implements QustTypeMngService
 		return dao.selectList("stnd.qustTypeMng.searchQustDetlList", params);
 	}
 	
+	// 질문_유형_관리 저장 : qustBase
+	public void saveQustBaseList(List<Map<String, Object>> params) throws BizException
+	{
+		for(int i = 0; i < params.size(); i++) {
+			
+			switch(String.valueOf(params.get(i).get("crud"))) {
+				case "I":
+					this.insertQustBaseList(params.get(i));
+				break;
+				case "U":
+					this.updateQustBaseList(params.get(i));
+				break;
+				case "D":
+					this.deleteQustBaseList(params.get(i));
+				break;
+			}
+		}		
+	}
+	
 	// 질문_유형_관리 저장 : qustBase insert
 	public void insertQustBaseList(Map<String, Object> params) throws BizException
 	{
@@ -78,6 +97,25 @@ public class QustTypeMngServiceImpl implements QustTypeMngService
 		}
 		
 		dao.update("stnd.qustTypeMng.deleteQustDetlFix", params);
+	}
+	
+	// 질문_유형_관리 저장 : qustDetl
+	public void saveQustDetlList(List<Map<String, Object>> params) throws BizException
+	{
+		for(int i = 0; i < params.size(); i++) {
+			
+			switch(String.valueOf(params.get(i).get("crud"))) {
+				case "I":
+					this.insertQustDetlList(params.get(i));
+				break;
+				case "U":
+					this.updateQustDetlList(params.get(i));
+				break;
+				case "D":
+					this.deleteQustDetlList(params.get(i));
+				break;
+			}
+		}		
 	}
 	
 	// 질문_유형_관리 저장 : qustDetl insert

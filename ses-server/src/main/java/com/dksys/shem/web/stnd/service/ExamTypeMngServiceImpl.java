@@ -33,6 +33,25 @@ public class ExamTypeMngServiceImpl implements ExamTypeMngService
 	}
 	
 	// 보기_유형_관리 저장 : examBase insert
+	public void saveExamBaseList(List<Map<String, Object>> params) throws BizException
+	{
+		for(int i = 0; i < params.size(); i++) {
+			
+			switch(String.valueOf(params.get(i).get("crud"))) {
+				case "I":
+					this.insertExamBaseList(params.get(i));
+				break;
+				case "U":
+					this.updateExamBaseList(params.get(i));
+				break;
+				case "D":
+					this.deleteExamBaseList(params.get(i));
+				break;
+			}
+		}
+	}
+	
+	// 보기_유형_관리 저장 : examBase insert
 	public void insertExamBaseList(Map<String, Object> params) throws BizException
 	{
 		int cnt = 0;		
@@ -62,6 +81,25 @@ public class ExamTypeMngServiceImpl implements ExamTypeMngService
 		
 		if(cnt == 0) {
 			throw new BizException("ECOM999", new String[]{"보기 유형 삭제가 실패하였습니다."});
+		}
+	}
+	
+	// 보기_유형_관리 저장 : examDetl
+	public void saveExamDetlList(List<Map<String, Object>> params) throws BizException
+	{
+		for(int i = 0; i < params.size(); i++) {
+			
+			switch(String.valueOf(params.get(i).get("crud"))) {
+				case "I":
+					this.insertExamDetlList(params.get(i));
+				break;
+				case "U":
+					this.updateExamDetlList(params.get(i));
+				break;
+				case "D":
+					this.deleteExamDetlList(params.get(i));
+				break;
+			}
 		}
 	}
 	

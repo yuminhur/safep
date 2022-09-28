@@ -56,22 +56,8 @@ public class ExamTypeMngController
 	// 보기_유형_관리 저장 : examBase
 	@RequestMapping("/ses/stnd/examTypeMng/saveExamBaseList.ss")
 	public RtnMsg<Map<String, Object>> saveExamBaseList(@RequestBody List<Map<String, Object>> params) throws BizException
-	{
-		
-		for(int i = 0; i < params.size(); i++) {
-			
-			switch(String.valueOf(params.get(i).get("crud"))) {
-				case "I":
-					examTypeMngService.insertExamBaseList(params.get(i));
-				break;
-				case "U":
-					examTypeMngService.updateExamBaseList(params.get(i));
-				break;
-				case "D":
-					examTypeMngService.deleteExamBaseList(params.get(i));
-				break;
-			}
-		}		
+	{		
+		examTypeMngService.saveExamBaseList(params);				
 		
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
 		
@@ -81,21 +67,8 @@ public class ExamTypeMngController
 	// 보기_유형_관리 저장 : examDetl
 	@RequestMapping("/ses/stnd/examTypeMng/saveExamDetlList.ss")
 	public RtnMsg<Map<String, Object>> saveExamDetlList(@RequestBody List<Map<String, Object>> params) throws BizException
-	{
-		for(int i = 0; i < params.size(); i++) {
-			
-			switch(String.valueOf(params.get(i).get("crud"))) {
-				case "I":
-					examTypeMngService.insertExamDetlList(params.get(i));
-				break;
-				case "U":
-					examTypeMngService.updateExamDetlList(params.get(i));
-				break;
-				case "D":
-					examTypeMngService.deleteExamDetlList(params.get(i));
-				break;
-			}
-		}		
+	{	
+		examTypeMngService.saveExamDetlList(params);		
 		
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
 		

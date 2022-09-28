@@ -71,24 +71,9 @@ public class QustTypeMngController
 	@RequestMapping("/ses/stnd/qustTypeMng/saveQustBaseList.ss")
 	public RtnMsg<Map<String, Object>> saveQustBaseList(@RequestBody List<Map<String, Object>> params) throws BizException
 	{
-		
+		qustTypeMngService.saveQustBaseList(params);		
+
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
-		
-		for(int i = 0; i < params.size(); i++) {
-			
-			switch(String.valueOf(params.get(i).get("crud"))) {
-				case "I":
-					qustTypeMngService.insertQustBaseList(params.get(i));
-				break;
-				case "U":
-					qustTypeMngService.updateQustBaseList(params.get(i));
-				break;
-				case "D":
-					qustTypeMngService.deleteQustBaseList(params.get(i));
-				break;
-			}
-		}
-		
 		return rtnMsg;
 	}
 	
@@ -96,20 +81,7 @@ public class QustTypeMngController
 	@RequestMapping("/ses/stnd/qustTypeMng/saveQustDetlList.ss")
 	public RtnMsg<Map<String, Object>> saveQustDetlList(@RequestBody List<Map<String, Object>> params) throws BizException
 	{
-		for(int i = 0; i < params.size(); i++) {
-			
-			switch(String.valueOf(params.get(i).get("crud"))) {
-				case "I":
-					qustTypeMngService.insertQustDetlList(params.get(i));
-				break;
-				case "U":
-					qustTypeMngService.updateQustDetlList(params.get(i));
-				break;
-				case "D":
-					qustTypeMngService.deleteQustDetlList(params.get(i));
-				break;
-			}
-		}		
+		qustTypeMngService.saveQustDetlList(params);
 		
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
 		
