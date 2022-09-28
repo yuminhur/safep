@@ -195,7 +195,6 @@ public class MailServiceImpl implements MailService
 			{
 				vo.setRecvCntc("jaehyun.kim.ptn@dongkuk.com");
 			}
-//			vo.setContent("테스트 메일 <a href=\"https://she.dongkuk.com/home/58fc500d1df431f841ff02196c1fc62a\">바로가기</a>");
 			
 			msg.setRecipient(Message.RecipientType.TO, new InternetAddress(vo.getRecvCntc()));
 			msg.setSentDate(new Date());

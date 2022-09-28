@@ -38,7 +38,7 @@ public class JobMain
 	private long startTime = 0l;
 	
 	SimpleDateFormat simpleDateFormat = new SimpleDateFormat("YYYY-MM-DD HH:mm:ss.SSS");
-		
+
 	private String jobNm   = "";
 	private String stndDt  = "";
 	
@@ -51,8 +51,7 @@ public class JobMain
      * 데이터 건수 2건
      * 처리시간   0초
 	 * */
-//	@Scheduled(cron="0 0 4 * * ?")
-	@Scheduled(cron="0 5 9 * * ?")
+	@Scheduled(cron="0 0 4 * * ?")
 //	@Scheduled(cron="0 0/1 * * * ?")
     public void saveOrgJobtitleSortMappingJob() throws Exception
     {
@@ -71,8 +70,7 @@ public class JobMain
      * 처리시간   0초
      * */
 	//  
-//	@Scheduled(cron="0 5 4 * * ?")
-	@Scheduled(cron="0 10 9 * * ?")
+	@Scheduled(cron="0 5 4 * * ?")
 //	@Scheduled(cron="0 0/1 * * * ?")
     public void saveOrgJoblevelSortMappingJob() throws Exception
     {
@@ -90,8 +88,7 @@ public class JobMain
      * 데이터 건수 1316건
      * 처리시간   14초
      * */
-//	@Scheduled(cron="0 10 4 * * ?")
-	@Scheduled(cron="0 15 9 * * ?")
+	@Scheduled(cron="0 10 4 * * ?")
 //	@Scheduled(cron="0 0/1 * * * ?")
     public void saveOrgJobtitleJob() throws Exception
     {
@@ -109,8 +106,7 @@ public class JobMain
      * 데이터 건수 1196건
      * 처리시간   0초
      * */
-//	@Scheduled(cron="0 15 4 * * ?")
-	@Scheduled(cron="0 20 9 * * ?")
+	@Scheduled(cron="0 15 4 * * ?")
 //	@Scheduled(cron="0 0/1 * * * ?")
     public void saveOrgJobpsitionJob() throws Exception
     {
@@ -146,8 +142,7 @@ public class JobMain
      * 데이터 건수 3757건
      * 처리시간   4초
      * */
-//	@Scheduled(cron="0 25 4 * * ?")
-	@Scheduled(cron="0 25 9 * * ?")
+	@Scheduled(cron="0 25 4 * * ?")
 //	@Scheduled(cron="0 0/1 * * * ?")
     public void saveOrgUnitJob() throws Exception
     {
@@ -165,8 +160,7 @@ public class JobMain
      * 데이터 건수 13007건
      * 처리시간   39초
      * */
-//	@Scheduled(cron="0 35 4 * * ?")
-	@Scheduled(cron="0 30 9 * * ?")
+	@Scheduled(cron="0 35 4 * * ?")
 //	@Scheduled(cron="0 0/1 * * * ?")
     public void saveOrgPersonJob() throws Exception
     {
@@ -183,8 +177,7 @@ public class JobMain
      * 사용자 권한 추가
      * 사원테이블 동기화 작업이 종료된 후에 실행이 되어야 함 
      * */
-//	@Scheduled(cron="0 50 4 * * ?")
-	@Scheduled(cron="0 35 9 * * ?")
+	@Scheduled(cron="0 50 4 * * ?")
 //	@Scheduled(cron="0 0/1 * * * ?")
     public void saveTbShemUserRoleJob() throws Exception
     {
@@ -206,20 +199,26 @@ public class JobMain
 	@Scheduled(cron="0 0/5 * * * ?")
     public void sendMailJob() throws Exception
     {
-		startTime = System.currentTimeMillis();
-		jobNm     = "sendMailJob";
+		final String SYS_DIV = System.getProperty("spring.profiles.active");
 		
 		stndDt = XUtil.getCurrDate();
-		mailJob.process(stndDt);
 		
-		processTime();
+		log.info("SYSTEM/STND_DT:{}", SYS_DIV, stndDt);
+		if ( !XUtil.isEmpty(SYS_DIV) && ( "dev".equals(SYS_DIV) || ( "prd".equals(SYS_DIV) && Integer.parseInt(stndDt) < 20221005 )) )
+		{
+			startTime = System.currentTimeMillis();
+			jobNm     = "sendMailJob";
+			
+			mailJob.process(stndDt);
+			
+			processTime();
+		}
     }
 	
 	/**
 	 * 비밀번호 초기화 1234로 변경
 	 * */
-//	@Scheduled(cron="0 55 4 * * ?")
-	@Scheduled(cron="0 40 9 * * ?")
+	@Scheduled(cron="0 55 4 * * ?")
 //	@Scheduled(cron="0 0/1 * * * ?")
     public void updatePswd() throws Exception
     {
