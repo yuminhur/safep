@@ -26,10 +26,12 @@
                     :rowHover="true" 
                     :resizableColumns="true">
 
-                    <template #header>
-                        <div class="table_header_wrap">
-                            <div style="text-align:right">
-                                <div>
+                    <ColumnGroup type="header">
+                        <Row>
+                            <Column style="width:7%"></Column>
+                            <Column />
+                            <Column style="width:17% !important;">
+                                <template #header>
                                     <Dropdown
                                         v-model="qustType.examTypeNo"
                                         :options="codes.examList"
@@ -38,8 +40,10 @@
                                         optionValue="examTypeNo"
                                         @change="onChangeAllValue(idx, 'examTypeNo')">
                                     </Dropdown>
-                                </div>
-                                <div>
+                                </template>
+                            </Column>
+                            <Column style="width:7% !important;">
+                                <template #header>
                                     <Dropdown
                                         v-model="qustType.safeKnlgYn"
                                         :options="codes.ynList"
@@ -48,8 +52,10 @@
                                         optionValue="cdVal"
                                         @change="onChangeAllValue(idx, 'safeKnlgYn')">
                                     </Dropdown>
-                                </div>
-                                <div>
+                                </template>
+                            </Column>
+                            <Column style="width:7% !important;">
+                                <template #header>
                                     <Dropdown
                                         v-model="qustType.pstgYn"
                                         :options="codes.ynList"
@@ -58,12 +64,10 @@
                                         optionValue="cdVal"
                                         @change="onChangeAllValue(idx, 'pstgYn')">
                                     </Dropdown>
-                                </div>
-                            </div>
-                        </div>
-                    </template>
-
-                    <ColumnGroup type="header">
+                                </template>
+                            </Column>
+                            <Column style="width:7% !important;" />
+                        </Row>
                         <Row>
                             <Column style="width:7%">
                                 <template #header>
@@ -76,7 +80,9 @@
                             <Column style="width:7% !important;" header="게시"     />
                             <Column style="width:7% !important;" header="게시순서" />
                         </Row>
+
                     </ColumnGroup>
+
 
                     <Column>
                         <template #body="{data}">
