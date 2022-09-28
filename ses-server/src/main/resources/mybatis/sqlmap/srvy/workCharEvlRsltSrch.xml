@@ -53,7 +53,7 @@
 	                        OP.PROMOTION_DT,
 	                        OP.ENTER_DT,
 	                        OP.DISPLAY_NAME,
-	                        OP.SORT_KEY,
+--	                        OP.SORT_KEY,
 	                        OP.DISPLAY_NAME     AS EMP_NM, 
 	                        JT.NAME             AS TITLE_NM, 
 	                        JP.NAME             AS PSTN_NM, 
@@ -324,7 +324,7 @@
 	            <if test = "srvyPrcsStatCd != '' and srvyPrcsStatCd != null">
 	            AND         TI.SRVY_PRCS_STAT_CD = #{srvyPrcsStatCd}
 	            </if>
-	            ORDER BY    UI.SORT_KEY,
+	            ORDER BY    --UI.SORT_KEY,
 	                        CASE 
 	                            WHEN    (SELECT COUNT(*)
 	                                    FROM   SHEM_MAIN.ORG_JOBTITLE_SORT_MAPPING A
@@ -431,7 +431,7 @@
 	                        OP.PROMOTION_DT,
 	                        OP.ENTER_DT,
 	                        OP.DISPLAY_NAME,
-	                        OP.SORT_KEY,
+--	                        OP.SORT_KEY,
 	                        OP.DISPLAY_NAME     AS EMP_NM, 
 	                        JT.NAME             AS TITLE_NM, 
 	                        JP.NAME             AS PSTN_NM, 
@@ -713,7 +713,7 @@
 				TO_NUMBER(NVL(SUBSTR(UI.UNIT_FULL_SORT_KEY||'\', INSTR( UI.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)+1, (INSTR( UI.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)-INSTR( UI.UNIT_FULL_SORT_KEY||'\', '\', 1, 5))-1), 0)),
 				TO_NUMBER(NVL(SUBSTR(UI.UNIT_FULL_SORT_KEY||'\', INSTR( UI.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)+1, (INSTR( UI.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)-INSTR( UI.UNIT_FULL_SORT_KEY||'\', '\', 1, 6))-1), 0)),
 				TO_NUMBER(NVL(SUBSTR(UI.UNIT_FULL_SORT_KEY||'\', INSTR( UI.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)+1, (INSTR( UI.UNIT_FULL_SORT_KEY||'\', '\', 1, 8)-INSTR( UI.UNIT_FULL_SORT_KEY||'\', '\', 1, 7))-1), 0)),
-				UI.SORT_KEY,
+--				UI.SORT_KEY,
 				UI.ORG_ID,
 	            CASE 
 	                WHEN    (SELECT COUNT(*)
