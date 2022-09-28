@@ -411,7 +411,7 @@ export default {
             }
 
             let paramDetl = $this.gridDetl;
-
+            console.log('jcw gridDetl saveCmonCdSpec paramDetl :: ', paramDetl);
             await $this.doPost('/sys/stnd/cmonCdMng/saveCmonCdSpecList.sm', paramDetl).then(
                 function(response) {
                     if(response.data['rtnCd'] == '00') {
@@ -630,7 +630,8 @@ export default {
             // $this.gridDetl = gridDetlTemp;
             $this.gridDetl = [];
             for(let i = gridDetlTemp.length -1; i >= 0; i--) {
-                $this.gridBase.push({
+                console.log('jcw gridDetl for i :: ', i);
+                $this.gridDetl.push({
                     crud:           gridDetlTemp[i].crud,
                     chkYn:          gridDetlTemp[i].chkYn,
                     cdGrp:          gridDetlTemp[i].cdGrp,
