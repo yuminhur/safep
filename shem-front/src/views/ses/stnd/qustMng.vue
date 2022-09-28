@@ -2,7 +2,7 @@
     <div class="w1800 center">
         <div class="border_box_n">
             <div class="tit_d">질문 관리</div>
-            <ul class="input_lg qustmug">
+            <ul class="input_lg search_area_a">
                 <li>
                     <span class="dot_text">설문구분</span>
                     <Dropdown v-model="params.srvyDivCd" :options="codes.srvyDivCdList" optionLabel="cdNm" optionValue="cdVal" placeholder="설문구분" @change="selectSrvyDivCd"/>

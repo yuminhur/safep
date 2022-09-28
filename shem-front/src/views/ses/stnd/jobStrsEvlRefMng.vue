@@ -1,21 +1,20 @@
 <template>
-    <div class="w1800 center">
-        <div class="tit_a">직무스트레스 참고치 관리</div>
-        <br><br>
-        <div class="border_box_n" style="margin-bottom:20px">
-            <ul class="search_list">
+    <div class="w1800 center strseevlref">
+        <div class="border_box_n" style="margin-bottom:12px">
+            <div class="tit_d">직무스트레스 참고치 관리</div>
+            <ul class="input_lg search_area_a">
                 <li>
-                    <span class="dot_text">참고치 구분</span><br>
+                    <span class="dot_text">참고치 구분</span>
                     <Dropdown v-model="params.refDivCd" :options="codes.refDivCdList" optionLabel="cdNm" optionValue="cdVal" placeholder="내부/공단" />
                 </li>
                 <li>
-                    <span class="dot_text">참고치 명</span><br>
+                    <span class="dot_text">참고치 명</span>
                     <InputText class="p-inputtext-sm" type="text" v-model.trim="params.refNm" placeholder="2022 공단 참고치" />
                 </li>
+                <li><a class="search_btn" v-on:click="searchRefBaseList()" v-on:keyup.enter="searchRefBaseList()">검색</a></li>
             </ul>
-            <a class="btn_next_m" v-on:click="searchRefBaseList()" v-on:keyup.enter="searchRefBaseList()">검색</a>
         </div>
-        <div class="box_wrap">
+        <div class="box_wrap" style="min-height:calc(100vh - 345px)">
             <div class="border_box left">
                 <div style="text-align:right" class="header_btns">
                     <a href="#none" class="table_icons" @click="addRow">

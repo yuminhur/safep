@@ -259,18 +259,15 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .table_icons_s:hover {background-color: #F5F5F5 !important;transition:0.3s;border:1px solid #e3e3e3 !important;color:#6C757D !important;}
 .p-button.p-button-icon-only {width:25px !important;padding:0px 0px 4px 0px!important;}
 .table_icons_s .pi::before {font-size:10px !important;color:#6C757D;font-weight:bold;}
-
 .qusttypemng {display:block !important;}
 .qusttypemng li {width:44%;float:left;box-sizing:border-box;}
 .qusttypemng li:last-child {width:11%;}
 .qusttypemng .p-dropdown {width:66% !important;}
 .qusttypemng .p-inputtext {width:66% !important;}
-
 .examtypemng {display:block !important;}
 .examtypemng a {width:10%;}
 .examtypemng span {width:15%;}
 .examtypemng .p-inputtext.p-inputtext-sm {width:70% !important;}
-
 .list_area {max-height:510px;overflow-y:auto;overflow-x:hidden;}
 .list_area_r {max-height:500px;overflow-y:auto;overflow-x:hidden;}
 .input_lg:after {clear:both;content:'';display:block;}
@@ -289,10 +286,10 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .table_header_wrap > div > div:nth-child(2) {width:108px;}
 .table_header_wrap > div > div:last-child {width:108px;}
 .qustmng_table .p-datatable .p-datatable-thead tr:first-child th {background-color: #fff !important;border:none;}
-.qustmug {display: block;}
-.qustmug li {float:left;}
-.qustmug li:first-child {margin-right:20px;}
-.qustmug li .p-dropdown {min-width:200px !important;width:25vh;}
+.search_area_a {display: block;}
+.search_area_a li {float:left;}
+.search_area_a li:first-child {margin-right:20px;}
+.search_area_a li .p-dropdown {min-width:200px !important;width:25vh;}
 
 /*권한관리*/
 .table_header_wrap_l {float:left;width:600px;}
@@ -321,6 +318,10 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .authority_popup > div:last-child {position:relative;}
 .suvy_target {height:310px;overflow-y:scroll;}
 .suvy_target_wrap > div {overflow-y:hidden !important;overflow-x:hidden !important;}
+
+/*스트레스 참고치 관리*/
+.strseevlref .box_wrap .left {height:calc(100vh - 345px)}
+.strseevlref .box_wrap .right {height:calc(100vh - 345px)}
 
 /*리포트, 결과조회*/
 .wrap {position:relative;padding:20px;text-align: center;margin:auto;}
