@@ -36,6 +36,7 @@
                         <!-- 리스트 -->
                         <Column field= "srvyNm"       header="설문 명"    :expander="true" />
                         <Column field= "srvyPerTo"    header="설문 기한"  bodyStyle="text-align: center"/>
+                        <!-- <Column field= "remdProd"     header="남은 일자"  bodyStyle="text-align: center"/> -->
                         <Column field= "workAreaNm"   header="대상"       bodyStyle="text-align: center"/>
                         <Column field= "cplUserCnt"   header="실시자"     bodyStyle="text-align: center"/>
                         <Column field= "incplUserCnt" header="미실시자 "  bodyStyle="text-align: center"/>
