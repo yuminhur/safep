@@ -6,7 +6,7 @@
             <div class="left border_box">
                 <div class="input_lg">
                     <span class="dot_text">코드그룹</span>
-                    <InputText class="p-inputtext-sm" type="text" v-model="srchCdGrp" placeholder="코드그룹" @keyup.enter="enterKey()"/>
+                    <InputText class="p-inputtext-sm" type="text" v-model="srchCdGrp" placeholder="코드그룹 또는 코드그룹명 검색" @keyup.enter="enterKey()"/>
                     <a @click="searchCmonCdGrp()">검색</a>
                 </div>
                 <div class="line"></div>

@@ -6,7 +6,7 @@
             <div class="border_box">
                 <div class="input_lg">
                     <span class="dot_text">메뉴번호</span>
-                    <InputText class="p-inputtext-sm" type="text" v-model="srchMenuNo" placeholder="메뉴번호" @keyup.enter="enterKey()"/>
+                    <InputText class="p-inputtext-sm" type="text" v-model="srchMenuNo" placeholder="메뉴번호 또는 메뉴명 검색" @keyup.enter="enterKey()"/>
                     <a @click="searchMenuBase()">검색</a>
                 </div>
                 <div class="line"></div>

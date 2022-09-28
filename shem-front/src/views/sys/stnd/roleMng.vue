@@ -6,7 +6,7 @@
             <div class="border_box">
                 <div class="input_lg">
                     <span class="dot_text">역할코드</span>
-                    <InputText class="p-inputtext-sm" type="text" v-model="srchRoleCd" placeholder="역할코드" @keyup.enter="enterKey()"/>
+                    <InputText class="p-inputtext-sm" type="text" v-model="srchRoleCd" placeholder="역할코드 또는 역할코드명 검색" @keyup.enter="enterKey()"/>
                     <a @click="searchRoleBase()">검색</a>
                 </div>
                 <div class="line"></div>
