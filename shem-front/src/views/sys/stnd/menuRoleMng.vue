@@ -178,11 +178,14 @@ export default {
       , saveMenuRoleList(){ 
             let $this = this;
             
+            if($this.params.roleCd == ''){
+                $this.alert('역할을 선택해주세요');
+                return false;
+            }
             if($this.valid('menuRoleList') == false && $this.valid('deleteList') ==false){
                 $this.alert('저장 데이터가 없습니다')
                 return false;
             }
-
             let insertList = $this.codes.menuRoleList.filter(item => item.crud =='C');
             insertList = insertList.concat($this.codes.deleteList);
 
