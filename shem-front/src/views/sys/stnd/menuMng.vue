@@ -328,7 +328,7 @@ export default {
                     alert((i+1) + " 번째 행 메뉴명이 빈 값입니다.");
                     return false;
                 }
-                else if(WebUtil.isNull($this.gridBase[i].upprMenuNo) && WebUtil.isNotNull($this.gridBase[i].menuNo) && $this.gridBase[i].menuNo != 0) {
+                else if(WebUtil.isNull($this.gridBase[i].upprMenuNo) && WebUtil.isNotNull($this.gridBase[i].menuNo) && $this.gridBase[i].menuNo != '0') {
                     alert((i+1) + " 번째 행 상위메뉴번호가 빈 값입니다.");
                     return false;
                 }
@@ -338,16 +338,21 @@ export default {
                 }
                 else if(WebUtil.isNotNull($this.gridBase[i].menuNo) 
                     && WebUtil.isNotNull($this.gridBase[i].menuNm) 
-                    && ((WebUtil.isNotNull($this.gridBase[i].menuUrl) && $this.gridBase[i].menuNo != 0) 
-                    || (WebUtil.isNull($this.gridBase[i].menuUrl) && $this.gridBase[i].menuNo == 0)) 
+                    && ((WebUtil.isNotNull($this.gridBase[i].upprMenuNo) && $this.gridBase[i].menuNo != '0') 
+                    || (WebUtil.isNull($this.gridBase[i].upprMenuNo) && $this.gridBase[i].menuNo == '0')) 
                     && WebUtil.isNotNull($this.gridBase[i].menuUrl)) {
 
+                    if(WebUtil.isNotNull($this.gridBase[i].upprMenuNo)) {
+                        upprMenuNoTemp  = $this.gridBase[i].upprMenuNo.trim().toUpperCase();
+                    }
+                    else {
+                        upprMenuNoTemp  = $this.gridBase[i].upprMenuNo;
+                    }
+
                     menuNoTemp      = $this.gridBase[i].menuNo.trim().toUpperCase();
-                    upprMenuNoTemp  = $this.gridBase[i].upprMenuNo.trim().toUpperCase();
-                    if(WebUtil.isNotNull($this.gridBase[i].menuUrl)) {
-                        menuUrlTemp     = $this.gridBase[i].menuUrl.trim();
-                    }                    
+                    menuUrlTemp = $this.gridBase[i].menuUrl.trim();
                     menuNmTemp      = $this.gridBase[i].menuNm.trim();
+
 
                     if ($this.gridBase[i].crud == 'I') {                        
                         if(await $this.getByteB(menuNoTemp) > 20) {
