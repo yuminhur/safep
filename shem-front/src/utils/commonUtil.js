@@ -869,5 +869,61 @@ export const ComUtil = {
                 }
             }
         }
+    },
+
+    isAvailSrvyPrcsByJobDivCd: function(srvyInfo) {
+        
+        let currDt = moment().format('YYYYMMDD');
+        // let currDt = moment('20221001', 'YYYYMMDD');
+        let strtDt = moment(srvyInfo.srvyPerFr, 'YYYYMMDD');
+        let endDt  = moment(srvyInfo.srvyPerTo, 'YYYYMMDD');
+
+        let term   = endDt.diff(strtDt, 'days');
+
+        let halfTerm = Math.floor(term / 2);
+        let lmitDt   = moment(srvyInfo.srvyPerFr, 'YYYYMMDD').add(halfTerm, 'd')
+        let diff     = lmitDt.diff(currDt, 'days');
+        // console.log(diff);
+
+        // console.log(strtDt.format("YYYY-MM-DD"));
+        // console.log(lmitDt.format("YYYY-MM-DD"));
+        // console.log(lmitDt.add(1, 'd').format("YYYY-MM-DD"));
+        // console.log(endDt.format("YYYY-MM-DD"));
+
+        if ( SessionUtil.getUserInfo().jobDivCd === 'DKSM' ) {
+            if ( diff < 0 ) {
+                return {
+                    fr: strtDt.format("YYYY-MM-DD"),
+                    to: lmitDt.format("YYYY-MM-DD"),
+                    rslt: false
+                }
+            } else {
+                return {
+                    fr: strtDt.format("YYYY-MM-DD"),
+                    to: lmitDt.format("YYYY-MM-DD"),
+                    rslt: true
+                }
+            }
+        } else if ( SessionUtil.getUserInfo().jobDivCd === 'DKSC' ) {
+            if ( diff < 0 ) {
+                return {
+                    fr: lmitDt.add(1, 'd').format("YYYY-MM-DD"),
+                    to: endDt.format("YYYY-MM-DD"),
+                    rslt: true
+                };
+            } else {
+                return {
+                    fr: lmitDt.add(1, 'd').format("YYYY-MM-DD"),
+                    to: endDt.format("YYYY-MM-DD"),
+                    rslt: false
+                };
+            }
+        } else {
+            return {
+                fr: strtDt.format("YYYY-MM-DD"),
+                to: endDt.format("YYYY-MM-DD"),
+                rslt: true
+            };
+        }
     }
 }

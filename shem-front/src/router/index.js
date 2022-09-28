@@ -63,16 +63,21 @@ router.beforeEach(function(to, from, next) {
                 if ( to.path.indexOf('/ses/srvy/srvyGuide') > -1 ||
                      to.path.indexOf('/ses/srvy/srvyPrcs')  > -1 )
                 {
-                    const srvyInfo = ComUtil.validSrvyPrcs(to.params.srvyDivCds)
-
+                    const srvyInfo = ComUtil.validSrvyPrcs(to.params.srvyDivCds);
                     if ( !!srvyInfo )
                     {
-                        if ( srvyInfo.srvyPrcsStatCd === 'INCPL' ) {
-                            next();
-                        } else {
-                            alert('이미 완료하신 설문입니다.');
+                        const availInfo = ComUtil.isAvailSrvyPrcsByJobDivCd(srvyInfo);
+                        if ( !availInfo.rslt ) {
+                            alert('설문기간은 ' + availInfo.fr + ' ~ ' + availInfo.to + '입니다.');
                             next(false);
-                        }                        
+                        } else {
+                            if ( srvyInfo.srvyPrcsStatCd === 'INCPL' ) {
+                                next();
+                            } else {
+                                alert('이미 완료하신 설문입니다.');
+                                next(false);
+                            }                        
+                        }
                     }
                     else
                     {

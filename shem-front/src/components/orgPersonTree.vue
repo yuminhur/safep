@@ -65,9 +65,6 @@ export default {
             $this.isOpen  = true;
             $this.loading = true;
 
-            // console.log($this.selectionMode);
-            // console.log($this.setInitData);
-
             $this.selectedKeys = {};
             $this.expandedKeys = {};
         },
