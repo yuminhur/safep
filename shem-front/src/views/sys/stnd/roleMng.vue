@@ -3,7 +3,7 @@
         <div class="tit_a">역할 관리</div>
         <br><br>
         <div class="box_wrap">
-            <div class="left border_box">
+            <div class="border_box">
                 <div class="input_lg">
                     <span class="dot_text">역할코드</span>
                     <InputText class="p-inputtext-sm" type="text" v-model="srchRoleCd" placeholder="역할코드" @keyup.enter="enterKey()"/>
