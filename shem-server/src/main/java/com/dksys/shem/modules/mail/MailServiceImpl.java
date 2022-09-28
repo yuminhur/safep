@@ -191,7 +191,7 @@ public class MailServiceImpl implements MailService
 			}
 			
 			log.info("SYSTEM/STND_DT:{}", SYS_DIV, stndDt);
-			if ( "dev".equals(SYS_DIV) || stndDt < 20221005 )
+			if ( XUtil.isEmpty(SYS_DIV) || "local".equals(SYS_DIV) || "dev".equals(SYS_DIV) )
 			{
 				vo.setRecvCntc("jaehyun.kim.ptn@dongkuk.com");
 			}
