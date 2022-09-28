@@ -51,7 +51,7 @@
                             <Column header="불안전행동" :colspan="2" style="width:20%"/>
                             <Column header="안전소양"   :colspan="2" style="width:20%"/>
                             <Column header="분석표"   :style="{wdith : (params.roleCd=='SYS' || params.roleCd=='OPER' || params.cheifYn=='Y'? '10%': '20%')}"  :rowspan="2"/>
-                            <template v-if="params.roleCd=='SYS' || params.roleCd=='OPER' || params.cheifYn=='Y'">
+                            <template v-if="params.roleCd=='SYS' || params.roleCd=='OPER' || params.roleCd=='SOPER' || params.cheifYn=='Y'">
                             <Column header="재평가"     :rowspan="2" style="width:10%"/>
                             </template>
                         </Row>

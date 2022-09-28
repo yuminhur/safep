@@ -125,7 +125,7 @@
                             <Column header="참고치"     field="refVal"   style="width:7%"/>
                             <Column header="결과"       field="rsltCntn" style="width:41%"/>
                             <Column header="분석표"     :style="{wdith : (params.roleCd=='SYS' || params.roleCd=='OPER' || params.cheifYn=='Y'? '10%': '20%')}"/>
-                                <template v-if="params.roleCd=='SYS' || params.roleCd=='OPER' || params.cheifYn=='Y'">
+                            <template v-if="params.roleCd=='SYS' || params.roleCd=='OPER' || params.roleCd=='SOPER' || params.cheifYn=='Y'">
                             <Column header="재평가"     style="width:10%"/>
                             </template>
                         </Row>
