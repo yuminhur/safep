@@ -48,7 +48,8 @@
 	<update id="updateRoleBaseList" parameterType="MybatisMap">
 	UPDATE      SHEM_MAIN.TB_SHEM_ROLE_BASE
 	SET         ROLE_NM     = #{roleNm},
-	            ROLE_DESC   = #{roleDesc}
+	            ROLE_DESC   = #{roleDesc},
+	            UPDATE_USER_ID = #{updateUserId}
 	WHERE       1=1
 	AND         ROLE_CD 	= #{roleCd}
 	</update>

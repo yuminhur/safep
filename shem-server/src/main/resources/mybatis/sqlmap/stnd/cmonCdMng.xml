@@ -16,7 +16,7 @@
 	AND         (CD_GRP LIKE UPPER('%'||#{cdGrp}||'%') OR CD_GRP LIKE LOWER('%'||#{cdGrp}||'%')
 	OR          CD_GRP_NM LIKE UPPER('%'||#{cdGrp}||'%') OR CD_GRP_NM LIKE LOWER('%'||#{cdGrp}||'%'))
 	</if>
-	ORDER BY	CREAT_DT
+	ORDER BY	CD_GRP, CREAT_DT
 	</select>
 	
 	<!-- 공통_코드_관리 중복 체크 : cmonCdGrp -->
@@ -74,7 +74,7 @@
 	FROM        SHEM_MAIN.TB_SHEM_CD_DETL
 	WHERE       1=1
 	AND         CD_GRP = #{cdGrp}
-	ORDER BY	SORT_ORDR, CREAT_DT
+	ORDER BY	CD_VAL, SORT_ORDR, CREAT_DT
 	</select>
 	
 	<!-- 공통_코드_관리 중복 체크 : cmonCdSpec -->

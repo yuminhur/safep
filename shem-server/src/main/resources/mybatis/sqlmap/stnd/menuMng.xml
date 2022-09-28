@@ -63,7 +63,8 @@
 	            MENU_NM     = TRIM(#{menuNm}),
 	            MENU_DESC   = #{menuDesc},
 	            SORT_ORDR   = ${sortOrdr},
-	            USE_YN      = #{useYn}
+	            USE_YN      = #{useYn},
+	            UPDATE_USER_ID = #{updateUserId}
 	WHERE       1=1
 	AND         MENU_NO     = #{menuNo}
 	</update>
