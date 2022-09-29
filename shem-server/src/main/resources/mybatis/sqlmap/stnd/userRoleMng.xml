@@ -121,9 +121,8 @@
                        AND OU.USAGE_STATE = 'A'
                        AND OU.COM_ORG_ID    IN( 'DKS', 'UNC')
        WHERE    1=1
-       AND      OP.USAGE_STATE      = 'A'
        AND      OP.USAGE_STATE   = 'A'                           --계정의 활성(A : 정상, T : 등록, I : 승인불가 )
-	   AND      OP.MEM_TYPE_CD   = 'EMP'                         --임직원 여부(임직원/협력사/외부사용자 여부(EMP/PTN/EXT))
+--	   AND      OP.MEM_TYPE_CD   = 'EMP'                         --임직원 여부(임직원/협력사/외부사용자 여부(EMP/PTN/EXT))
        AND	    OP.COM_ORG_ID    IN( 'DKS', 'UNC')               --회사_코드
     <if test="roleCd != null and roleCd != ''">
        AND      UR.ROLE_CD = #{roleCd}</if>
