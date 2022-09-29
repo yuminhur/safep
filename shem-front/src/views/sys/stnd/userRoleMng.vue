@@ -1,600 +1,323 @@
 <template>
-    <div class="w1800 center cont">
-        <div class="tit_a">사용자 역할 관리</div>
-        <br><br>
+    <div class="w1800 center">
         <div class="box_wrap">
-            <div class="left border_box">
-                <div class="input_lg">
-                    <span class="dot_text">코드그룹</span>
-                    <InputText class="p-inputtext-sm" type="text" v-model="srchExamTypeNm" placeholder="보기유형" @keyup.enter="enterKey()"/>
-                    <a @click="searchCmonCdGrp()">검색</a>
+            <div class="left">
+                <div class="border_box" style="margin-bottom:13px;">
+                    <div class="tit_d">사용자 역할 관리</div>
+                    <ul class="input_lg qusttypemng">
+                        <li>
+                            <span class="dot_text">소속</span>
+                            <InputText class="p-inputtext" type="text" v-model="params.orgNm"  placeholder="소속 명" v-on:keyup.enter="searchUserBaseList()"  />
+                        </li>
+                        <li>
+                            <span class="dot_text">사용자 명</span>
+                            <InputText class="p-inputtext-sm" type="text" v-model="params.userNm" placeholder="사용자 명" v-on:keyup.enter="searchUserBaseList()"  />
+                        </li>  
+                        <li>
+                            <a v-on:click="searchUserBaseList()">검색</a>
+                        </li>
+                    </ul>
                 </div>
-                <div class="line"></div>
-                <div class="header_btns" style="text-align:right">
-                    <a class="table_icons" @click="addRowBase()"><i class="pi pi-plus"></i></a>
-                    <a class="table_icons" @click="delRowBase()"><i class="pi pi-minus"></i></a>
-                </div>
-                <div class="list_area">
-                    <DataTable 
-                        :value="gridBase"
-                        selectionMode="single"
-                        @rowSelect="searchCmonCdSpec"
-                    >
-                        <ColumnGroup type="header">
-                            <Row>
-                                <Column style="width:7%">
-                                    <template #header>
-                                        <Checkbox :binary="true" trueValue="Y" falseValue="N" v-model="chkAllBase" @change="chkAllHdBase()"/>
-                                    </template>
-                                </Column>
-                                <Column header="보기유형" style="width:40%;" />
-                                <Column header="비고" />
-                            </Row>
-                        </ColumnGroup>
-                        <Column>
-                            <template #body="row">
-                                <Checkbox :disabled="row.data.delAbleYn=='N'" :binary="true" trueValue="Y" falseValue="N" v-model="row.data.chkYn" />
-                            </template>
-                        </Column>
-                        <Column field="examTypeNm">
-                            <template #body="row">
-                               <InputText class="p-inputtext-sm" type="text" v-model="row.data.examTypeNm"/>
-                            </template>
-                        </Column>
-                        <Column field="note">
-                            <template #body="row">
-                                <InputText class="p-inputtext-sm" type="text" v-model="row.data.note"/>
-                            </template>
-                        </Column>
-                        <template #empty>
-                            {{noDataBase}}
-                        </template>
-                    </DataTable>
-                </div>
-                <a class="btn_next_m center" @click="saveCmonCdGrp()">저장</a>
-            </div>
-            <div>
-            </div>
-            <div class="right border_box">
-                <div class="input_lg">
-                    <span class="dot_text">보기유형명</span>
-                    <InputText :disabled="true" class="p-inputtext-sm" type="text" v-model="seltExamTypeNm" placeholder="보기유형 명" />
-                </div>                
-                <div class="line"></div>
-                <div class="header_btns" style="text-align:right">
-                    <a class="table_icons" @click="addRowDetl()"><i class="pi pi-plus" ></i></a>
-                    <a class="table_icons" @click="delRowDetl()"><i class="pi pi-minus"></i></a>
-                </div>                
-                <div class="list_area_r">
-                    <DataTable :value="gridDetl">
-                        <ColumnGroup type="header">
-                            <Row>
-                                <Column style="width:7%">
-                                    <template #header>
-                                        <Checkbox :binary="true" trueValue="Y" falseValue="N" v-model="chkAllDetl" @change="chkAllHdDetl()" />
-                                    </template>
-                                </Column>
-                                <!-- <Column header="보기번호" /> -->
-                                <Column header="보기내용" />
-                                <Column header="보기순서" />
-                                <Column header="배점" />
-                            </Row>
-                        </ColumnGroup>
+                <div class="border_box">
+                    <div class="header_btns" style="text-align:right">
+                        <a class="table_icons" v-on:click="addRow()"><i class="pi pi-plus"></i></a>
+                    </div>
+                    <div class="list_area">
+                        <DataTable 
+                        :paginator="true"
+                        v-model:rows="paging.rowCount"
+                        :rowsPerPageOptions="paging.rowsPerPageOptions" 
+                        v-model:first="params.firstBase"
+                        :totalRecords="params.totalCountBase"
+                        @page="onPageBase($event)"
+                        :lazy="true" 
 
-                        <Column>
-                            <template #body="row">
-                                <Checkbox :disabled="row.data.delAbleYn=='N'" :binary="true" trueValue="Y" falseValue="N" v-model="row.data.chkYn" />
+                        :value="codes.userBaseList"
+                        responsiveLayout="scroll"
+                        scrollHeight="flex"
+                        :rowHover="true" 
+                        :resizableColumns="true" 
+                        v-model:selection="codes.selectUserData"
+                        >   
+                            <Column selectionMode="multiple" headerStyle="width: 3em" />
+                            <Column field="orgNm"   header="소속"  style="width:60%; text-align:left"/>
+                            <Column field="userNm"  header="성명"  style="width:20%; text-align:center" />
+                            <Column field="title"   header="직급"  style="width:10%; text-align:center"  />
+                            <Column field="userId"  header="ID"    style="width:10%; text-align:left"  />
+                            <template #empty> 
+                                <div>{{paging.noData}}</div>
                             </template>
-                        </Column>
-                        <!-- <Column field="examNo">
-                            <template #body="row">
-                                <InputText :disabled="row.data.delAbleYn=='N'" class="p-inputtext-sm" type="text" v-model="row.data.examNo" />
-                            </template>
-                        </Column> -->
-                        <Column field="examCntn">
-                            <template #body="row">
-                                <InputText class="p-inputtext-sm" type="text" v-model="row.data.examCntn" />
-                            </template>
-                        </Column>
-                        <Column field="examOrdr">
-                            <template #body="row">
-                                <InputText :disabled="row.data.delAbleYn=='N'" class="p-inputtext-sm" type="Number" v-model="row.data.examOrdr" />
-                            </template>
-                        </Column>
-                        <Column field="indc">
-                            <template #body="row">
-                                <InputText :disabled="row.data.delAbleYn=='N'" class="p-inputtext-sm" type="Number" v-model="row.data.indc" />
-                            </template>
-                        </Column>
-                        <template #empty >
+                        </DataTable>
+                    </div>
+                </div>
+            </div>
+            <div  class="right border_box">
+                <div class="input_lg">
+                        <span class="dot_text">역할</span>
+                        <Dropdown v-model="params.roleCd" :options="codes.roleCdList" optionLabel="cdNm" optionValue="cdVal" v-on:change="searchUserRoleList(true)"/>
+                </div>
+                <div class="line"></div>
+                <div class="header_btns" style="text-align:right">
+                    <a class="table_icons" v-on:click="delRow()"><i class="pi pi-minus"></i></a>
+                </div>
+                <div class="list_area_r">
+                    <DataTable
+                    :paginator="true"
+                    v-model:rows="paging.rowCount"
+                    :rowsPerPageOptions="paging.rowsPerPageOptions" 
+                    v-model:first="params.firstRole"
+                    :totalRecords="params.totalCountRole"
+                    @page="onPageRole($event)"
+                    :lazy="true" 
+
+                    :value="codes.userRoleList"
+                    responsiveLayout="scroll"
+                    scrollHeight="flex"
+                    :rowHover="true" 
+                    :resizableColumns="true" 
+                    v-model:selection="codes.selectRoleData"
+                    >   
+                        <Column selectionMode="multiple" headerStyle="width: 3em" />
+                        <Column field="orgNm"   header="소속"  style="width:60%; text-align:left"/>
+                        <Column field="userNm"  header="성명"  style="width:20%; text-align:center" />
+                        <Column field="title"   header="직급"  style="width:10%; text-align:center"  />
+                        <Column field="userId"  header="ID"    style="width:10%; text-align:left"  />
+                        <template #empty> 
                             <div>{{paging.noData}}</div>
                         </template>
-                        <!--
-                        <template #empty>
-                            {{noDataDetl}}
-                        </template>
-                        -->
                     </DataTable>
                 </div>
                 <div class="center">
-                    <router-link to="/sys/stnd/srvyMng" class="btn_pre_m center"> 돌아가기 </router-link>
-                    <a class="btn_next center" @click="saveCmonCdSpec()">저장</a>
+                    <a hef="#" class="btn_next center" @click="saveUserRoleList()">저장</a>
                 </div>
-            </div>
+            </div>  
         </div>
     </div>
 </template>
 
 <script>
 import baseMixins       from '@/views/mixins/baseMixins.vue'
-import { WebUtil }      from '@/utils/webUtil.js'
-
 import InputText        from 'primevue/inputtext' 
+import Dropdown         from 'primevue/dropdown' 
 import DataTable        from 'primevue/datatable'
-import Row              from 'primevue/row'
-import ColumnGroup      from 'primevue/columngroup'
 import Column           from 'primevue/column'
-import Checkbox         from 'primevue/checkbox'
+import Row              from 'primevue/row'
 
 export default {
     components: {
-        InputText, DataTable, Row, ColumnGroup, Column, Checkbox
+        InputText
+      , Dropdown
+      , DataTable
+      , Column
+      , Row
     },
     mixins: [baseMixins],
     data: function() {
 		return {
-            params: {                
-                examTypeNo: null,
-                examTypeNm: ''
-            },
-            rsltBase: [{
-                crud:       '',
-                chkYn:      '',
-                delAbleYn:  'Y',
-                seq:        '',
-                examTypeNo: null,
-                examTypeNm: '',
-                note:       ''
-            }],
-            rsltDetl: [{
-                crud:       '',
-                chkYn:      '',
-                delAbleYn:  '',
-                seq:        '',
-                examTypeNo: null,
-                examNo:     '',
-                examCntn:   '',
-                examOrdr:   '',
-                indc:       ''
-            }],
-            gridBase: [{
-                crud:       '',
-                chkYn:      '',
-                delAbleYn:  'Y',
-                seq:        '',
-                examTypeNo: null,
-                examTypeNm: '',
-                note:       ''
-            }],
-            gridDetl: [{
-                crud:       '',
-                chkYn:      '',
-                delAbleYn:  'Y',
-                seq:        '',
-                examTypeNo: null,
-                examNo:     '',
-                examCntn:   '',
-                examOrdr:   '',
-                indc:       ''
-            }],
-            reqDataBase:    [],
-            reqDataDetl:    [],
-            seltExamTypeNm: '',
-            seltExamTypeNo: null,
-            chkAllBase:     'N',
-            chkAllDetl:     'N',
-            noDataBase:     '',
-            noDataDetl:     '',
-            srchExamTypeNm: ''
-        }
+            params: { 
+                paging          : 'Y'
+              , currentIndexBase: 0
+              , totalCountBase  : 0
+              , firstBase       : 0
+              , currentIndexRole: 0
+              , totalCountRole  : 0
+              , firstRole       : 0
+              , userNm          : '' //사용자_명
+              , orgNm           : '' //소속_명  
+              , roleCd          : '' //역할_코드
+            }    
+          , codes : { 
+                userBaseList    : [] //사용자_기본_목록
+              , userRoleList    : [] //사용자_역할_목록
+              , roleCdList      : [] //역할_코드_목록
+              , selectUserData  : [] //선택_사용자_데이터
+              , selectRoleData  : [] //선택_역할_데이터
+              , deleteList      : [] //삭제_목록
+          }      
+        }            
     },
     methods: {
-        init: function() {
+        init(){
             let $this = this;
-            
-            $this.initData();
-            $this.searchCmonCdGrp();
-        },
-        initData: function() {
+            $this.initCodesList();
+        }
+      , initCodesList(){
             let $this = this;
-
-            // $this.params            = {};
-            $this.rsltBase          = [];
-            $this.rsltDetl          = [];
-            $this.gridBase          = [];
-            $this.gridDetl          = [];
-            $this.reqDataBase       = [];
-            $this.reqDataDetl       = [];
-            $this.seltExamTypeNm    = '';
-            $this.seltExamTypeNo    = null;
-            $this.chkAllBase        = 'N';
-            $this.chkAllDetl        = 'N';
-        },
-        chkAllHdBase: function() {
+            $this.searchUserBaseList(); //사용자_기본_목록
+            $this.searchRoleCdList();   //역할_코드_목록            
+        }
+        //사용자기본목록 조회
+      , searchUserBaseList(isSearch){
             let $this = this;
-
-            let chkAllBase = $this.chkAllBase;
-
-            if(chkAllBase == 'Y') {
-                $.each($this.gridBase, function(index, item) {
-                    if(item.delAbleYn == 'Y') {
-                        item.chkYn = 'Y';
-                    }
-                });
-            } else if(chkAllBase == 'N') {
-                $.each($this.gridBase, function(index, item) {
-                    item.chkYn = 'N';
-                });
+            $this.codes.userBaseList = [];
+            $this.codes.selectBaseData= [];
+            if (isSearch)
+            {
+                $this.params.currentIndexBase = 0;
+                $this.params.firstBase        = 0;
             }
-
-        },
-        chkAllHdDetl: function() {
-            let $this = this;
-
-            let chkAllDetl = $this.chkAllDetl;
-
-            if(chkAllDetl == 'Y') {
-                $.each($this.gridDetl, function(index, item) {
-                    if(item.delAbleYn == 'Y') {
-                        item.chkYn = 'Y';
-                    }
-                });
-            } else if(chkAllDetl == 'N') {
-                $.each($this.gridDetl, function(index, item) {
-                    item.chkYn = 'N';
-                });
+            let params = {  paging            : $this.params.paging          
+                          , currentIndex      : $this.params.currentIndexBase
+                          , rowCount          : this.paging.rowCount
+                          , totalCount        : $this.params.totalCountBase  
+                          , firstBase         : $this.params.firstBase       
+                          , userNm            : $this.params.userNm          
+                          , orgNm             : $this.params.orgNm           
+                          , roleCd            : $this.params.roleCd       
             }
-
-        },
-        chkAddAble: function() {
-            let $this = this;
-
-            let examTypeNo = $this.seltExamTypeNo;
-            let filData = $this.gridBase.filter(item => item.examTypeNo == examTypeNo);
-            
-            return filData[0].delAbleYn;
-        },
-        chkDelAble: function(gridData) {
-            let $this = this;
-
-            let rtn = true; 
-            let msg = '';
-            $.each(gridData, function(index, item) {
-                if(item.delAbleYn != 'Y' && item.chkYn == 'Y') {
-                    if(item.examTypeNm === undefined && WebUtil.isNotNull($this.seltExamTypeNm)) {
-                        msg = $this.seltExamTypeNm;
-                    } else if (!!item.examTypeNm) {
-                        msg = item.examTypeNm;
-                    } else {
-                        msg = '해당';
-                    }
-                    alert(msg + " 보기는 이미 설문에 사용된 보기이므로 삭제 및 수정할 수 없습니다.");
-                    return rtn = false;
-                }
-            });
-            return rtn;            
-        },
-        addRowBase: function(row) {
-            let $this = this;
-            
-            $this.gridBase.push({
-                crud:       'I',
-                chkYn:      'N',
-                delAbleYn:  'Y',
-                seq:        $this.gridBase.length,
-                examTypeNo: null,
-                examTypeNm: '',
-                note:       ''
-            });
-        },
-        delRowBase: function() {
-            let $this = this;
-            let gridBase = $this.gridBase;
-
-            if($this.chkDelAble(gridBase)) {
-
-                let filData = gridBase.filter(item => item.chkYn == 'Y' && item.crud == 'U')
-                $.each(filData, function(index, item) { 
-
-                    $this.reqDataBase.push({
-                        crud :      'D',
-                        chkYn:      '',
-                        delAbleYn:  '',
-                        seq:        '',
-                        examTypeNo: item.examTypeNo,
-                        examTypeNm: item.examTypeNm,
-                        note:       item.note
+            $this.doPost("/sys/stnd/userRoleMng/searchUserBaseList.sm",params).then(function(response){
+                if(response.data.rtnCd == '00'){
+                    console.log(response);
+                    $this.codes.userBaseList = response.data.rtnData.resultList;
+                    $this.codes.userBaseList.forEach(function(item){
+                        item['crud'] = 'C';
                     });
-
-                });
-                $this.gridBase      = gridBase.filter(item => item.chkYn == 'N');
-
-            }
-        },
-        addRowDetl: function() {
-            let $this = this;
-            
-            let seltExamTypeNo = $this.seltExamTypeNo;
-            if(WebUtil.isNull(seltExamTypeNo)) {
-                this.alert("좌측 조회된 보기 유형을 먼저 선택 후 행추가 해주세요.");
-                return false;
-            } else if($this.chkAddAble() == 'N') {
-                this.alert("이미 설문에 사용된 보기이므로 행추가 할 수 없습니다.");
-                return false;
-            } else {
-                $this.gridDetl.push({
-                    crud:       'I',
-                    chkYn:      'N',
-                    delAbleYn:  'Y',
-                    seq:        $this.gridDetl.length,                
-                    examTypeNo: $this.seltExamTypeNo,
-                    examNo:     null,
-                    examCntn:   '',
-                    examOrdr:   null,
-                    indc:       null
-                });
-            }
-
-        },
-        delRowDetl: function() {
-            let $this = this;
-
-            let gridDetl = $this.gridDetl;
-
-            if($this.chkDelAble(gridDetl)) {
-
-                let filData = gridDetl.filter(item => item.chkYn == 'Y' && item.crud == 'U')
-                $.each(filData, function(index, item) { 
-
-                    $this.reqDataDetl.push({
-                        crud :      'D',
-                        chkYn:      '',
-                        delAbleYn:  '',
-                        seq:        '',
-                        examTypeNo: item.examTypeNo,
-                        examNo:     item.examNo,
-                        examCntn:   '',
-                        examOrdr:   '',
-                        indc:       ''
-                    });
-
-                });
-                $this.gridDetl      = gridDetl.filter(item => item.chkYn == 'N');
-
-            }
-            
-        },
-        searchCmonCdGrp: function() {
-            let $this = this;
-            
-            $this.params.examTypeNm = $this.srchExamTypeNm;
-
-            $this.doPost('/sys/stnd/cmonCdMng/searchCmonCdGrpList.ss', $this.params).then(
-                function(response) {
-                    
-                    $this.initData();                    
-                    $this.noDataBase = '';
-
-                    if(response.data['rtnCd'] == '00') {
-
-                        if(response.data['rtnData']['examBaseList'].length > 0) {
-
-                            $.each(response.data['rtnData']['examBaseList'], function(index, item) {
-                                $this.rsltBase.push({
-                                    crud:       'U',
-                                    chkYn:      'N',
-                                    delAbleYn:  item.delAbleYn,
-                                    seq:        index,
-                                    examTypeNo: item.examTypeNo,
-                                    examTypeNm: item.examTypeNm,
-                                    note:       item.note
-                                });
-                            });
-                            $this.gridBase = $this.rsltBase;
-                        } else {
-                            $this.noDataBase = '조회된 데이터가 없습니다.';
-                        }
-
-                    } else {
-                        $this.alert(response.data['rtnMsg']);
-                    }
-                }, 
-                function(error) {
-                    this.alert(error.response.data['rtnMsg']);
+                    $this.params.totalCountBase     = response.data.totalCount;
+                    console.log($this.params.totalCountBase);
                 }
-            );
-        },
-        clearDetl() {
-            let $this = this;
-
-            $this.rsltDetl          = [];
-            $this.gridDetl          = [];
-            $this.noDataDetl        = '';
-            $this.reqDataDetl       = [];
-            $this.chkAllBase        = 'N';
-            $this.chkAllDetl        = 'N';
-        },
-        searchCmonCdSpec: function(row) {
-            let $this = this;
-
-            // $this.rsltDetl          = [];
-            // $this.gridDetl          = [];            
-            // $this.seltExamTypeNm    = '';
-            // $this.seltExamTypeNo    = null;            
-            // $this.params.examTypeNo = null;
-    
-            // if(!row.data.examTypeNo) {
-            //     return false;
-            // }
-            if(!!row) {
-                $this.seltExamTypeNm    = row.data.examTypeNm;
-                $this.seltExamTypeNo    = row.data.examTypeNo;
-                $this.params.examTypeNo = row.data.examTypeNo;
-            }
-
-            $this.clearDetl();
-
-            if(!$this.params.examTypeNo) {
-                return false;
-            }
-
-            $this.doPost('/sys/stnd/cmonCdMng/searchCmonCdSpecList.ss', $this.params).then(
-                function(response) {
-                    if(response.data['rtnCd'] == '00') {
-                        if(response.data['rtnData']['examDetlList'].length > 0) {                        
-                            $.each(response.data['rtnData']['examDetlList'], function(index, item) {
-                                $this.gridDetl.push({
-                                    crud:       'U',
-                                    chkYn:      'N',
-                                    delAbleYn:  item.delAbleYn,
-                                    seq:        index,
-                                    examTypeNo: item.examTypeNo,
-                                    examNo:     item.examNo,
-                                    examCntn:   item.examCntn,
-                                    examOrdr:   item.examOrdr,
-                                    indc:       item.indc
-                                })
-                            });
-                        } else {
-                            $this.noDataDetl = '선택한 보기 유형에 해당하는 상세 데이터가 없습니다.'
-                        }
-                    } else {
-                        $this.alert(response.data['rtnMsg']);
-                    }
-                },
-                function(error) {
-                    this.alert(error.response.data['rtnMsg']);
-                }
-            );
-        },
-        saveCmonCdGrp: function() {
-            let $this = this;
-
-            if(!$this.chkValidBase()) {      
-                return false;
-            }
-            
-            let params = $this.reqDataBase.concat($this.gridBase);
-
-            $this.doPost('/sys/stnd/cmonCdMng/saveCmonCdGrpList.ss', params).then(
-                function(response) {
-                    if(response.data['rtnCd'] == '00') {
-                        $this.alert("저장되었습니다.");
-                        $this.searchCmonCdGrp();
-                    } else {
-                        $this.alert(response.data['rtnMsg']);
-                    }
-                }, 
-                function(error) {
-                    $this.alert(error.response.data['rtnMsg']);
-                }
-            );
-        },        
-        saveCmonCdSpec: function() {
-            let $this = this;
-
-            if(!$this.chkValidDetl()) {      
-                return false;
-            }
-            
-            let params = $this.reqDataDetl.concat($this.gridDetl);
-
-            $this.doPost('/sys/stnd/cmonCdMng/saveCmonCdSpecList.ss', params).then(
-                function(response) {
-                    if(response.data['rtnCd'] == '00') {
-                        $this.alert("저장되었습니다.");
-                        $this.searchCmonCdSpec();
-                    } else {
-                        $this.alert(response.data['rtnMsg']);
-                    }
-                }, 
-                function(error) {
-                    $this.alert(error.response.data['rtnMsg']);
-                }
-            );
-        },
-        chkValidBase: function() {
-            let $this = this;
-
-            let gridBaseObj = [];
-            $.each($this.gridBase, function(index, item) {
-                if(WebUtil.isNotNull(item.examTypeNm) || WebUtil.isNotNull(item.note)) {
-                    gridBaseObj.push(item);
+                else {
+                    $this.params.totalCountBase     = 0;
                 }
             });
-            $this.gridBase = gridBaseObj;
-            
-            let filData = $this.gridBase.filter(item =>
-                WebUtil.isNull(item.examTypeNm) || WebUtil.isNull(item.note) || WebUtil.isNull(item.crud)
-            );
-
-            if(!!filData.length) {
-                this.alert((filData[0].seq + 1) + "번째 행에 빈 값이 존재 합니다.");
+        }  
+        //사용자역할목록 조회
+      , async searchUserRoleList(isSearch){
+            let $this = this;
+            $this.codes.userRoleList = [];
+            $this.codes.selectRoleData= [];
+            if ( isSearch ) 
+            {
+                $this.params.currentIndexRole = 0;
+                $this.params.firstRole        = 0;
+            }
+            let params = {  paging            : $this.params.paging          
+                          , currentIndex      : $this.params.currentIndexRole
+                          , rowCount          : this.paging.rowCount
+                          , totalCount        : $this.params.totalCountRole  
+                          , firstBase         : $this.params.firstRole       
+                          , userNm            : $this.params.userNm          
+                          , orgNm             : $this.params.orgNm           
+                          , roleCd            : $this.params.roleCd       
+            }
+            await $this.doPost("/sys/stnd/userRoleMng/searchUserRoleList.sm", params).then(function(response){
+                if(response.data.rtnCd == '00'){
+                    $this.codes.userRoleList = response.data.rtnData.resultList;
+                    $this.codes.userRoleList.forEach(function(item){
+                        item['crud'] = 'R'
+                    });
+                    $this.params.totalCountRole     = response.data.totalCount;                       
+                }
+                else {
+                    $this.params.totalCountRole     = 0;
+                }
+            });
+        }
+        //역할코드목록 조회
+      , searchRoleCdList(){
+            let $this = this;
+            $this.doPost("/sys/stnd/userRoleMng/searchRoleCdList.sm", $this.params).then(function(response){
+                if(response.data.rtnCd == '00'){
+                    $this.codes.roleCdList = response.data.rtnData.resultList;
+                }
+            });
+        }  
+        //사용자 추가
+      , addRow(){
+            let $this = this;
+            if(!$this.valid('selectUserData')){
                 return false;
             }
+            if($this.params.roleCd == ''){
+                $this.alert('역할을 선택해주세요');
+                return false;
+            }
+            $this.codes.selectUserData.forEach(function(item){
+                if($this.codes.userRoleList.length == null || $this.codes.userRoleList.length == 0){
 
-            if(!$this.gridBase.length && !$this.reqDataDetl.length) {
-                this.alert("저장할 데이터가 없습니다.");
+                    $this.codes.userRoleList.push(item);   
+                }else{
+                    if($this.codes.userRoleList.findIndex(roleList => item.userId == roleList.userId) == -1){
+                        $this.codes.userRoleList.push(item);     
+                    }
+                }
+            });
+            $this.codes.selectUserData = [];
+        }
+        //사용자 제거
+      , delRow(){
+            let $this = this;
+
+            if(!$this.valid('selectRoleData')){
+                return false;
+            }
+            let reverseList = [...$this.codes.selectRoleData].reverse()
+            reverseList.forEach(function(item){
+                let fidx = $this.codes.userRoleList.findIndex(idxItem => item.userId == idxItem.userId)
+                if(fidx !== -1){
+
+                    let fidxDelete = $this.codes.deleteList.findIndex(deleteItem => deleteItem.userId == item.userId)
+                    if(fidxDelete == -1 && item.crud !== 'C'){
+                        item.crud = 'D';
+                        $this.codes.deleteList.push(item);
+                    }
+                }
+                $this.codes.userRoleList.splice(fidx, 1);
+            });
+            $this.codes.selectRoleData = [];
+        } 
+        //저장
+      , saveUserRoleList(){ 
+            let $this = this;
+            
+            if($this.params.roleCd == ''){
+                $this.alert('역할을 선택해주세요');
+                return false;
+            }
+            if($this.valid('userRoleList') == false && $this.valid('deleteList') ==false){
+                $this.alert('저장 데이터가 없습니다')
+                return false;
+            }
+            let insertList = $this.codes.userRoleList.filter(item => item.crud =='C');
+            insertList = insertList.concat($this.codes.deleteList);
+
+            if(!insertList.some(item => item.crud == 'C' || item.crud == 'D')){
+                $this.alert('변경 데이터가 없습니다');
+                return false
+            }
+
+            let params = {  'roleCd'     : $this.params.roleCd
+                          , 'insertList' : insertList  }
+            $this.doPost("/sys/stnd/userRoleMng/saveUserRoleList.sm", params).then(function(response){
+                if(response.data.rtnCd == '00'){
+                    $this.alert('저장 완료되었습니다');
+                    $this.codes.deleteList = [];
+                    $this.searchUserRoleList(true);
+                }else{
+                    $this.alert(response.data.rtnMsg);
+                }
+            });
+        }
+        //유효성 
+      , valid(div){
+            let $this = this;
+            if($this.codes[div]  == null || $this.codes[div].length == 0){
                 return false;
             }
 
             return true;
-        },        
-        chkValidDetl: function() {
-            let $this = this;
-
-            let gridDetlObj = [];
-            $.each($this.gridDetl, function(index, item) {
-                if(WebUtil.isNotNull(item.examCntn) || WebUtil.isNotNull(item.examOrdr) || WebUtil.isNotNull(item.indc)) {
-                    gridDetlObj.push(item);
-                }
-            });
-            $this.gridDetl = gridDetlObj;
-
-            let filData = $this.gridDetl.filter(item =>                
-                WebUtil.isNull(item.examCntn) || WebUtil.isNull(item.examOrdr) || WebUtil.isNull(item.indc) || WebUtil.isNull(item.crud)
-            );
-            
-            if(!!filData.length) {
-                this.alert((filData[0].seq + 1) + "번째 행에 빈 값이 존재 합니다.");
-                return false;
-            }
-
-            if(!$this.gridDetl.length) {
-                this.alert("저장할 데이터가 없습니다.");
-                return false;
-            }
-
-            return true;
-        },
-        enterKey: function() {
-            let $this = this;
-            $this.searchCmonCdGrp();
+        }  
+      , onPageBase(event) {
+            this.params.currentIndexBase = event.page;
+            this.searchUserBaseList(false);
+        }
+      , onPageRole(event) {
+            this.params.currentIndexRole = event.page;
+            this.searchUserRoleList(false);
         }
     },
-    updated: function () {
-    
-    },
-    computed: {
-    
-    },
-    watch: {
-    
-    },
-    mounted: function() {
+    mounted() {
         let $this = this;
         $this.init();
-
     }   
 }
 </script>
