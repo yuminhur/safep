@@ -279,9 +279,7 @@ export default {
                 if ( response.data.rtnCd === '00' )
                 {
                     $this.codes.rsltSrchAuthList = response.data.rtnData.rsltSrchAuthList;
-                    $this.params.totalCountBase  = response.data.totalCount;
-                    console.log("$this.params.totalCountBase");
-                    console.log($this.params.totalCountBase);
+                    $this.params.totalCount     = response.data.totalCount;
                 }
                 else
                 {
