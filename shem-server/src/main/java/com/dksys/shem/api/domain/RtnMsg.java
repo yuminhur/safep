@@ -1,9 +1,9 @@
 package com.dksys.shem.api.domain;
 
+import java.util.Map;
+
 import lombok.Getter;
 import lombok.Setter;
-
-import java.util.Map;
 
 @Setter
 @Getter
@@ -13,9 +13,11 @@ public class RtnMsg<T> {
 	private String rtnMsg = "";
 	private T rtnData;
 	
-	private String paging         = "N";
-	private Integer pageCount     = 10;
-	private Integer currentPageNo = 0;
+	private String paging    = "N";
+	private int totalCount   = 0;
+	private int rowCount     = 30;
+	private int currentPage  = 0;
+	private int currentIndex = 0;
 
 	public void setRtnData(T rtnData, Object params)
 	{
@@ -27,17 +29,9 @@ public class RtnMsg<T> {
 				Map paramMap = (Map) params;
 				if ( paramMap.get("paging") != null )
 				{
-					pageCount     = paramMap.get("pageCount")     == null ? pageCount     : Integer.parseInt(String.valueOf(paramMap.get("pageCount")));
-					currentPageNo = paramMap.get("currentPageNo") == null ? currentPageNo : Integer.parseInt(String.valueOf(paramMap.get("currentPageNo")));
-				}
-			}
-			else if ( params instanceof BaseVO )
-			{
-				BaseVO vo = (BaseVO) params;
-				if ( "Y".equals(vo.getPaging()) )
-				{
-					pageCount     = vo.getPageCount()     == null ? pageCount     : vo.getPageCount();
-					currentPageNo = vo.getCurrentPageNo() == null ? currentPageNo : vo.getCurrentPageNo();
+					rowCount     = paramMap.get("rowCount")     == null ? 30 : Integer.parseInt(String.valueOf(paramMap.get("rowCount")));
+					currentPage  = paramMap.get("currentPage")  == null ? 0  : Integer.parseInt(String.valueOf(paramMap.get("currentPage")));
+					currentIndex = paramMap.get("currentIndex") == null ? 0  : Integer.parseInt(String.valueOf(paramMap.get("currentIndex")));
 				}
 			}
 		}
