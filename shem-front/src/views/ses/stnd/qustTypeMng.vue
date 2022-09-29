@@ -77,7 +77,7 @@
                     <InputText :disabled="true" class="p-inputtext-sm" type="text" v-model="seltRow.qustTypeNm" placeholder="상위코드명" />
                 </div>
                 -->
-                <div class="line"></div>
+                <div class="line" style="margin-bottom:15px;"></div>
                 <div class="header_btns" style="text-align:right">
                     <a href="#none" class="table_icons" @click="addRowDetl()"><i class="pi pi-plus"></i></a>
                     <a href="#none" class="table_icons" @click="delRowDetl()"><i class="pi pi-minus"></i></a>

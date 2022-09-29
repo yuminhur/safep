@@ -3,27 +3,20 @@
         <div class="popup_box_lg center">
             <a class="popup_close" v-on:click="closePopup"><i class="pi pi-times" style="font-size:24px;"></i></a>
             <!-- 설문 선택 영역 -->
-            <div class="authority_search">
-                <ul class="search_list">
-                    <!--시행 연도제거
-                         <li>
-                            <span class="dot_text">시행 연도</span><br>
-                        <Dropdown 
-                        v-model="srvyInfo.srvyEnfcYy" :options="codes.srvyEnfcYyList"  optionLabel="cdNm"   optionValue="cdVal" placeholder="시행연도" @change="selectSrvyEnfcYy"/> 
-                    </li>-->
+            <div class="authority_search" style="margin-bottom:12px;">
+                <ul class="input_lg">
                     <li>
-                        <span class="dot_text">설문 구분</span><br>
+                        <span class="dot_text">설문 구분</span>
                         <Dropdown v-model="srvyInfo.srvyDivCd" :options="codes.srvyDivCdList" optionLabel="cdNm" optionValue="cdVal" v-on:change="selectSrvyDivCd"/>
                     </li>
                     <li>
-                        <span class="dot_text">설문 명</span><br>
+                        <span class="dot_text">설문 명</span>
                         <Dropdown v-model="srvyInfo.srvyNo" :options="codes.srvyNmList" optionLabel="srvyNm"  optionValue="srvyNo" v-on:change="changeSrvyNm"/>
                     </li>
                     <li>
                     </li>
                 </ul>
             </div>
-            <br>
             <div class="authority_popup suvy_target_wrap">
                 <!-- OrgPersonTree-->
                 <div class="tree_wrap left">
@@ -33,15 +26,15 @@
                     <a class="btn_next_m" v-on:click="saveSrvyTrgt">저장</a>
                 </div>
                 <!-- DataTable -->
-                <div class="border_box right" style="width:70%; height:520px;">
+                <div class="border_box right" style="width:70%;height:628px;">
                      <ul class="search_list">
                         <li>
-                            <span class="dot_text">소속</span><br>
+                            <span class="dot_text">소속</span>
                             <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model.trim="params.trgtUserOrgFullNm" placeholder="소속" v-on:keyup.enter="searchSrvyTrgt(true)"/>
                             <!-- <a class="tree_btn" v-on:click="showYn= true">검색</a> -->
                         </li>
                         <li>
-                            <span class="dot_text">성명</span><br>
+                            <span class="dot_text">성명</span>
                             <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model.trim="params.trgtUserNm" placeholder="성명" v-on:keyup.enter="searchSrvyTrgt(true)"/>
                         </li>
                         <!-- <li>
@@ -49,10 +42,10 @@
                             <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model.trim="params.trgtUserId" placeholder="ID" v-on:keyup.enter="searchSrvyTrgt(true)"/>
                         </li> -->
                         <li>
-                            <Button label="검색" class="authority_btn p-button-sm" v-on:click="searchSrvyTrgt(true)" />
+                            <Button label="검색" class="search_btn p-button-sm" v-on:click="searchSrvyTrgt(true)" />
                         </li>
                     </ul>
-                    <br><br>
+                    <br>
                     <div class="suvy_target">
                         <!-- 설문대상 조회목록 -->
                         <DataTable  
@@ -95,7 +88,7 @@
                     <a class="btn_next_m" v-on:click="delData">삭제</a>
                 </div>
             </div>
-            <a class="btn_next_m" v-on:click="closePopup">닫기</a>
+            <!--<a class="btn_next_m" v-on:click="closePopup">닫기</a>-->
         </div>
     </div>
 </template>

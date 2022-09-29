@@ -2,20 +2,20 @@
         <!-- 검색 영역 -->
         <ul class="search_list">
             <li>
-                <span class="dot_text">소속</span><br>
+                <span class="dot_text">소속</span>
                 <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model.trim="params.unitFullName" placeholder="소속" v-on:keyup.enter="searchRsltSrchAuth(true)"/>
                 <!-- <a class="tree_btn" v-on:click="showYn= true">검색</a> -->
             </li>
             <li>
-                <span class="dot_text">성명</span><br>
+                <span class="dot_text">성명</span>
                 <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model.trim="params.displayName" placeholder="성명" v-on:keyup.enter="searchRsltSrchAuth(true)"/>
             </li>
             <li>
-                <span class="dot_text">ID</span><br>
+                <span class="dot_text">ID</span>
                 <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model.trim="params.socialPerId" placeholder="ID" v-on:keyup.enter="searchRsltSrchAuth(true)"/>
             </li>
             <li>
-                <Button label="검색" class="authority_btn p-button-sm" v-on:click="searchRsltSrchAuth(true)" />
+                <Button label="검색" class="search_btn p-button-sm" v-on:click="searchRsltSrchAuth(true)" />
             </li>
         </ul>
         <div class="line"></div>

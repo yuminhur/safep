@@ -62,7 +62,7 @@
                     <span class="dot_text">보기유형명</span>
                     <InputText :disabled="true" class="p-inputtext-sm" type="text" v-model="seltExamTypeNm" placeholder="보기유형 명" />
                 </div>                
-                <div class="line"></div>
+                <div class="line" style="margin-bottom:15px;"></div>
                 <div class="header_btns" style="text-align:right">
                     <a class="table_icons" @click="addRowDetl()"><i class="pi pi-plus" ></i></a>
                     <a class="table_icons" @click="delRowDetl()"><i class="pi pi-minus"></i></a>
