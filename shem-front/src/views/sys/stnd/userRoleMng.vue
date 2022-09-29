@@ -149,12 +149,12 @@ export default {
         //사용자기본목록 조회
       , searchUserBaseList(isSearch){
             let $this = this;
-            $this.codes.userBaseList = [];
-            $this.codes.selectBaseData= [];
             if (isSearch)
             {
                 $this.params.currentIndexBase = 0;
                 $this.params.firstBase        = 0;
+                $this.codes.userBaseList = [];
+                $this.codes.selectBaseData= [];
             }
             let params = {  paging            : $this.params.paging          
                           , currentIndex      : $this.params.currentIndexBase
@@ -181,12 +181,12 @@ export default {
         //사용자역할목록 조회
       , async searchUserRoleList(isSearch){
             let $this = this;
-            $this.codes.userRoleList = [];
-            $this.codes.selectRoleData= [];
             if ( isSearch ) 
             {
                 $this.params.currentIndexRole = 0;
                 $this.params.firstRole        = 0;
+                $this.codes.userRoleList = [];
+                $this.codes.selectRoleData= [];
             }
             let params = {  paging            : $this.params.paging          
                           , currentIndex      : $this.params.currentIndexRole
@@ -235,6 +235,10 @@ export default {
                     $this.codes.userRoleList.push(item);   
                 }else{
                     if($this.codes.userRoleList.findIndex(roleList => item.userId == roleList.userId) == -1){
+                        if($this.codes.userRoleList.length == $this.paging.rowCount)
+                        {
+                            $this.paging.rowCount = $this.paging.rowCount+1
+                        }
                         $this.codes.userRoleList.push(item);     
                     }
                 }

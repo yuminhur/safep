@@ -248,10 +248,6 @@ export default {
         {
             let $this = this;
             
-            if($this.valid() == false)
-            {
-                return false;
-            }
             $this.codes.rsltSrchAuthList = [];
 
             if ( isSearch ) 
@@ -307,16 +303,6 @@ export default {
                     //$this.alert(response.data.rtnMsg);    
                 }
             });
-        },
-        valid()
-        {
-            let $this = this;
-            if(WebUtil.isNull($this.params.srvyNo))
-            {
-                $this.alert('설문을 선택해주세요');
-                return false;
-            }
-            return true;
         },
         //    
         //    
