@@ -223,9 +223,9 @@
         ,PROMOTION_DT       
         ,ENTER_DT           
         ,BIRTH_DT           
---        ,BIRTH_GBN           
+        ,BIRTH_GBN           
         ,SHARE_YN           
---        ,UP_ORG_ID    
+        ,UP_ORG_ID    
 	 )
 	 VALUES
 	 (
@@ -248,9 +248,9 @@
         ,#{promotionDt}
         ,#{enterDt}
         ,#{birthDt}
---        ,#{birthGbn}
+        ,#{birthGbn}
         ,#{shareYn}
---        ,#{upOrgId}
+        ,#{upOrgId}
 	 )
     </insert>
     
