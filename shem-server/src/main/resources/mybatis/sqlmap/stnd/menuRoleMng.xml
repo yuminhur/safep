@@ -12,7 +12,10 @@
         FROM     SHEM_MAIN.TB_SHEM_MENU_BASE MB        --TB_SHEM_메뉴_기본
         WHERE    1=1
         AND      MB.USE_YN = 'Y'
-        AND      MB.MENU_NM LIKE '%'||#{menuNm}||'%'
+     <if test="menuNo != null and menuNo != '' ">
+        AND      MB.MENU_NO LIKE '%'||#{menuNo}||'%' </if>
+     <if test="menuNm != null and menuNm != '' ">   
+        AND      MB.MENU_NM LIKE '%'||#{menuNm}||'%' </if>
         START WITH MB.UPPR_MENU_NO IS NULL CONNECT BY PRIOR MB.MENU_NO = MB.UPPR_MENU_NO
         ORDER SIBLINGS BY MB.MENU_NO, MB.SORT_ORDR 
         
