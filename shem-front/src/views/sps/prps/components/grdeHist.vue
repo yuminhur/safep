@@ -1,6 +1,11 @@
 <template>
-    <div>
-    
+    <div class="popup_wrap">
+        <div class="popup_box_lg center">
+            <a class="popup_close" v-on:click="closePopup"><i class="pi pi-times" style="font-size:24px;"></i></a>
+            <div>
+                <h1>안전등급변경이력</h1>
+            </div>
+        </div>
     </div>
 </template>
 
@@ -18,6 +23,12 @@ export default {
     methods: {
         init: function() {
 
+        },
+        setParam(prpsNo) {
+            console.log(prpsNo);
+        },
+        closePopup() {
+            this.$parent.closePopup('grdeHist');
         }
     },
     updated: function () {

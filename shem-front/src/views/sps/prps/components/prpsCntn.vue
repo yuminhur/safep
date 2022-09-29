@@ -12,7 +12,9 @@ export default {
     mixins: [baseMixins],
     data: function() {
 		return {
-            
+            params: {
+                prpsNo: ''
+            }
         }
     },
     methods: {
@@ -20,18 +22,11 @@ export default {
 
         }
     },
-    updated: function () {
-    
-    },
-    computed: {
-    
-    },
     watch: {
     
     },
     mounted: function() {
-        let $this = this;
-        $this.init();
+
     }   
 }
 </script>
