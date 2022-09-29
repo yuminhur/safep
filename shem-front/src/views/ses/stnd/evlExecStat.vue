@@ -289,7 +289,6 @@ export default {
         //알림전송일자 체크
       , sendDtCheck(node){
             let $this = this;
-        //console.log(node.data)
             if ( node.data.workArea === '00') {
                 if(node.data.mailSendAvailYn == 'N' || node.data.sendDt != null || node.data.srvyEndYn == 'Y'){
                     return true;

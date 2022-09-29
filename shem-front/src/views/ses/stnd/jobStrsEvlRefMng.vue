@@ -194,11 +194,9 @@ export default {
 
             let params = {'selectList':$this.codes.insertList
                          ,'deleteList':$this.codes.deleteList};
-            console.log('어디');            
             $this.doPost("/ses/stnd/jobStrsEvlRefMng/saveRefBaseList.ss", params).then(function(response){
             if(response.data.rtnCd === '00')
             {
-                console.log('저장완료?');
                 $this.codes.insertList = [];
                 $this.searchRefBaseList();  
                 $this.alert('저장 완료되었습니다'); 

@@ -184,8 +184,7 @@ export default
       , searchRsltSrchAuth(isSearch){
             let $this = this;    
             
-            let srvyInfo = SessionUtil.getStorageData('rsltSrchAuthSrvyinfo');
-            $this.params.srvyDivCd = srvyInfo.srvyDivCd;
+            let srvyInfo = SessionUtil.getStorageData('rsltSrchAuthparams');
             $this.params.srvyNo    = srvyInfo.srvyNo;
             
             $this.codes.srchRsltList = [];

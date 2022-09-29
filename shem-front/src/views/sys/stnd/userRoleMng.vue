@@ -167,13 +167,11 @@ export default {
             }
             $this.doPost("/sys/stnd/userRoleMng/searchUserBaseList.sm",params).then(function(response){
                 if(response.data.rtnCd == '00'){
-                    console.log(response);
                     $this.codes.userBaseList = response.data.rtnData.resultList;
                     $this.codes.userBaseList.forEach(function(item){
                         item['crud'] = 'C';
                     });
                     $this.params.totalCountBase     = response.data.totalCount;
-                    console.log($this.params.totalCountBase);
                 }
                 else {
                     $this.params.totalCountBase     = 0;

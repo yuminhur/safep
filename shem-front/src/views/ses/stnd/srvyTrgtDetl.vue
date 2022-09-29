@@ -335,19 +335,15 @@ export default {
                 'insertList' : $this.srvyTrgtInfo.insertList
               , 'srvyNo'     : $this.srvyInfo.srvyNo  
             }
-            
             $this.doPost("/ses/stnd/srvyTrgtMng/saveSrvyTrgtData.ss", params).then(function(response){
                 if(response.data.rtnCd == '00')
                 {
-                    
-
                     $this.params.saveYn = 'Y'
                     $this.alert('저장 완료되었습니다');
                     $this.$refs.orgTree.initData();
                     $this.searchSrvyTrgt(true);
                 }else
                 {
-                    console.log(response.data);    
                 }
             })
         },

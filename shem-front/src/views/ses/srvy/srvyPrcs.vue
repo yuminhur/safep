@@ -371,8 +371,6 @@ export default {
             {
                 array.sort(() => Math.random() - 0.5);
             }
-            console.log($this.qust.qustInfo.length)
-            console.log($this.cheatKeyCnt);
             if($this.cheatKeyCnt <= $this.qust.qustInfo.length)
             {   
                 _.forEach($this.qust.qustList, function(qust)
