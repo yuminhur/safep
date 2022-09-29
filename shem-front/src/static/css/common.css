@@ -17,7 +17,7 @@ table tr {padding:0;}
 .tit_box {margin-bottom:80px;}
 .tit_a {font-size:28px;font-weight:700;color:#002452;}
 .tit_b {font-size:30px;font-weight:bold;color:#002452;}
-.tit_c {font-size:26px;font-weight:500;color:#002452;text-align:center;margin-bottom:10px;}
+.tit_c {font-size:24px;font-weight:500;color:#002452;text-align:center;margin-bottom:15px;}
 .tit_d {font-size:20px;font-weight:700;color:#002452;width:100%;text-align:left;border-bottom:1px solid #e3e3e3;padding-bottom:15px;}
 .sub_tit_a {font-size:16px;color:#737373;margin-top:10px;font-weight:500;}
 .sub_tit_b {font-size:16px;color:#737373;margin-top:10px;font-weight:500;}
@@ -255,7 +255,7 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .p-button.p-button-icon-only {width:25px !important;padding:0px 0px 4px 0px!important;}
 .table_icons_s .pi::before {font-size:10px !important;color:#6C757D;font-weight:bold;}
 .qusttypemng {display:block !important;}
-.qusttypemng li {/*width:44%;*/float:left;box-sizing:border-box;}
+.qusttypemng li {float:left;box-sizing:border-box;}
 .examtypemng {display:block !important;}
 .examtypemng span {width:15%;}
 .list_area {max-height:510px;overflow-y:auto;overflow-x:hidden;}
@@ -286,11 +286,16 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .authority_btn {background-color: #002452;border:none;margin-left:-18px;}
 .authority_btn:hover {transition:0.3s;filter: brightness(65%);}
 .authority_popup {overflow:hidden;}
-.authority_popup .border_box {padding:20px 15px;}
+.authority_popup .border_box {padding:15px 15px;}
 .authority_popup > div {width:49.5%;height:475px;overflow-y:scroll;}
+
+.authority_search .input_lg li {display: inline-block;}
+.authority_search .input_lg li:first-child {margin-right:15px;}
+.authority_search .input_lg .p-dropdown {float:none;width:250px;}
+
 .authority_search .search_list li:last-child {min-width:50px !important;margin-top:28px;}
 .authority_search .search_list li:last-child .authority_btn {margin-left:0px;}
-.authority_popup .search_list .authority_btn {width:69px;margin:30px 0px 0px 0px;}
+.authority_popup .search_list .authority_btn {width:55px;margin:30px 0px 0px 0px;}
 .authority_popup .search_list li {display:block;float:left;min-width:150px;}
 .authority_popup .search_list li:last-child {min-width:69px;}
 .authority_popup .search_list li .p-inputtext-sm {width:150px;}

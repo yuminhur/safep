@@ -4,13 +4,13 @@
             <a class="popup_close" v-on:click="closePopup"><i class="pi pi-times" style="font-size:24px;"></i></a>
             <!-- 설문 선택 영역(상단) -->
             <div class="authority_search">
-                <ul class="search_list">
+                <ul class="input_lg">
                     <li>
-                        <span class="dot_text">설문 구분</span><br>
+                        <span class="dot_text">설문 구분</span>
                         <Dropdown v-model="params.srvyDivCd" :options="codes.srvyDivCdList" optionLabel="cdNm" optionValue="cdVal"  v-on:change="selectSrvyDivCd"/>
                     </li>
                     <li>
-                        <span class="dot_text">설문 명</span><br>
+                        <span class="dot_text">설문 명</span>
                         <Dropdown v-model="params.srvyNo" :options="codes.filterSrvyNmList" optionLabel="srvyNm"  optionValue="srvyNo"  v-on:change="selectSrvyNo"/>
                     </li>
                     <li>
