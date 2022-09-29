@@ -1,19 +1,10 @@
 <template>
     <header>
-        <template v-if="getSafetyYn">
-            <HeaderSlot>
-                <template v-slot:header>
+        <HeaderSlot>
+            <template v-slot:header>
 
-                </template>
-            </HeaderSlot>
-        </template>
-        <template v-else>
-            <EsgHeaderSlot>
-                <template v-slot:esgHeader>
-
-                </template>
-            </EsgHeaderSlot>
-        </template>
+            </template>
+        </HeaderSlot>
     </header>
 
     <MainSlot>
@@ -44,7 +35,6 @@ import '@/static/css/component.css'
 
 // @ is an alias to /src
 import HeaderSlot    from '@/slot/headerSlot.vue'
-import EsgHeaderSlot from '@/slot/esgHeaderSlot.vue'
 import MainSlot      from '@/slot/mainSlot.vue'
 // import FooterSlot from '@/slot/footerSlot.vue'
 
@@ -55,7 +45,8 @@ import router from '@/router'
 
 export default {
     components: {
-        HeaderSlot, EsgHeaderSlot, MainSlot
+        HeaderSlot,
+        MainSlot,
         // FooterSlot
     },
     data: function() {
@@ -74,13 +65,7 @@ export default {
         },
     },
     computed: {
-        getSafetyYn() {
-            if ( !!router.currentRoute.value.path && router.currentRoute.value.path.indexOf('esg') > 0 ) {
-                return false;
-            } else {
-                return true;
-            }
-        }
+
     },
     mounted() {
         this.init();
