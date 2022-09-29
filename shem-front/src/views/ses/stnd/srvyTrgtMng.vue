@@ -222,13 +222,11 @@ export default {
                 $this.params.first        = 0;
             }
             let params = _.extend({}, $this.paging, $this.params);
-                    console.log(params)
 
             $this.doPost("/ses/stnd/srvyTrgtMng/searchSrvyTrgtBaseList.ss", params).then(function(response)
             {      
                 if ( response.data.rtnCd === '00' )
                 {
-                    console.log(response)
                     $this.codes.srvyTrgtList = response.data.rtnData.srvyTrgtList;
                     $this.params.totalCount = response.data.totalCount;
                 }
