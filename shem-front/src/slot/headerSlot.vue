@@ -17,9 +17,20 @@
         <nav>
             <div class="t1200">
                 <ul class="menu">
-                    <!-- <li>
-                        <a href="#">안전신문고</a>
-                    </li> -->
+                    <li v-if="isDevlop" @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
+                        <a href="#">안전신호등</a>
+                        <div class="sub_menu">
+                            <router-link to="/sps/prps/prpsReg">제안등록</router-link>
+                            <router-link to="/sps/stat/prpsStat">제안현황</router-link>
+                            <router-link to="/sps/stat/factRprt">사업장리포트</router-link>
+                            <router-link to="/sps/stat/teamRprt">팀리포트</router-link>
+                            <router-link to="/sps/stat/evlStat">평가현황</router-link>
+                            <router-link to="/sps/stnd/evlStndMng">평가기준관리</router-link>
+                            <router-link to="/sps/stnd/safeGrdeMng">안전등급관리</router-link>
+                            <router-link to="/sps/stnd/evlRwrdMng">평가점수및보상금관리</router-link>
+                            <router-link to="/sps/stnd/evlChrgMng">담당자관리</router-link>
+                        </div>
+                    </li>
                     <li @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
                         <a href="#">근로자 안전특성 평가</a>
                         <div class="sub_menu">
@@ -114,6 +125,18 @@ export default {
                 return false;
             }
         },
+        isDevlop() {
+            if ( this.$store.getters.userId === 'jaehyun.kim.ptn' || 
+                 this.$store.getters.userId === 'chiwon.jang.ptn' || 
+                 this.$store.getters.userId === 'hyesu.jung.ptn' )
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
     },
     mounted: function() {
         let $this = this;

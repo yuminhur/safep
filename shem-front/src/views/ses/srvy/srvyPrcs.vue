@@ -267,7 +267,7 @@ export default {
                          , rsltSrchPerTo : $this.srvyInfo.rsltSrchPerTo
                          , srvyDivCd     : $this.srvyInfo.srvyDivCd
                         });
-                        router.push({name:'srvy/srvyEnd'});
+                        router.push({name:'ses/srvy/srvyEnd'});
                 }
             });
         },
@@ -405,7 +405,7 @@ export default {
             if(this.timerInfo.timeOut===true){
                 clearInterval(this.timerInfo.timer);
                 WebUtil.setStorageData('timeOutInfo',{'timeOutYn':'Y'});                
-                router.replace({name:'srvy/srvyGuide'});
+                router.replace({name:'ses/srvy/srvyGuide'});
 
             }
         },

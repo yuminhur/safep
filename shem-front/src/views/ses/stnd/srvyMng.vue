@@ -383,19 +383,19 @@ export default {
         },
         qustReg(row) {
             router.push({
-                name: 'stnd/qustMng'
+                name: 'ses/stnd/qustMng'
             });
             WebUtil.setStorageData('srvyMngQust', row);
         },
         trgtReg(row) {
             router.push({
-                name: 'stnd/srvyTrgtMng'
+                name: 'ses/stnd/srvyTrgtMng'
             });
             WebUtil.setStorageData('srvyMngTrgt', row);
         },
         srchReg(row) {
             router.push({
-                name: 'stnd/rsltSrchAuthMng'
+                name: 'ses/stnd/rsltSrchAuthMng'
             });
             WebUtil.setStorageData('srvyMngSrchAuth', row);
         },

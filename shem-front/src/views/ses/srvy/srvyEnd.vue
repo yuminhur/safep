@@ -72,10 +72,10 @@ export default {
             if(moment(currDt).isBetween($this.params.rsltSrchPerFr, $this.params.rsltSrchPerTo)){
                 if($this.params.srvyDivCd =='WORK_CHAR')
                 {
-                    router.push({name:'srvy/workCharEvlRsltSrch'});
+                    router.push({name:'ses/srvy/workCharEvlRsltSrch'});
                 }else
                 {
-                    router.push({name:'srvy/jobStrsEvlRsltSrch'});
+                    router.push({name:'ses/srvy/jobStrsEvlRsltSrch'});
                 }
             }else{
                 $this.alert('평가 결과 조회기간이 아닙니다');

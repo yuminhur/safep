@@ -66,16 +66,16 @@ export default {
             const srvyInfo = ComUtil.getSrvyInfo(srvyDivCd);
             if ( !!srvyInfo ) {
                 router.push({
-                    name: 'srvy/srvyGuide',
+                    name: 'ses/srvy/srvyGuide',
                     params: {
                         srvyDivCds: srvyDivCd
                     }
                 });
             } else {
                 if ( srvyDivCd === 'WORK_CHAR' ) {
-                    router.push({name: 'srvy/workCharEvlRsltSrch'});
+                    router.push({name: 'ses/srvy/workCharEvlRsltSrch'});
                 } else {
-                    router.push({name: 'srvy/jobStrsEvlRsltSrch'});
+                    router.push({name: 'ses/srvy/jobStrsEvlRsltSrch'});
                 }
             }
         },

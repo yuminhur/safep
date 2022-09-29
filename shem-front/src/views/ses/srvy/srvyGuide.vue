@@ -166,7 +166,7 @@ export default {
                 $this.alert('평가 질문이 등록되지 않았습니다');
             }else{
                 WebUtil.setStorageData('srvyInfo',$this.srvyInfo);
-                router.push({name: 'srvy/srvyPrcs'});
+                router.push({name: 'ses/srvy/srvyPrcs'});
             }
         },
         resetDate: function()

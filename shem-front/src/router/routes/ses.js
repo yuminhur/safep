@@ -2,7 +2,7 @@ export default [
     // 설문 가이드
     {
         path     : '/ses/srvy/srvyGuide/:srvyDivCds',
-        name     : 'srvy/srvyGuide',
+        name     : 'ses/srvy/srvyGuide',
         component: () => import('@/views/ses/srvy/srvyGuide.vue'),
         props    : true,
         meta     : {
@@ -13,7 +13,7 @@ export default [
     // 설문 실행 
     {
         path     : '/ses/srvy/srvyPrcs/:srvyDivCds',
-        name     : 'srvy/srvyPrcs',
+        name     : 'ses/srvy/srvyPrcs',
         component: () => import('@/views/ses/srvy/srvyPrcs.vue'),
         props    : true,
         meta     : {
@@ -24,7 +24,7 @@ export default [
     // 설문 종료 
     {
         path     : '/ses/srvy/srvyEnd/:srvyDivCds',
-        name     : 'srvy/srvyEnd',
+        name     : 'ses/srvy/srvyEnd',
         component: () => import('@/views/ses/srvy/srvyEnd.vue'),
         props    : true,
         meta     : {
@@ -35,7 +35,7 @@ export default [
     // 근로자 특성 평가 결과 조회
     {
         path     : '/ses/srvy/workCharEvlRsltSrch',
-        name     : 'srvy/workCharEvlRsltSrch',
+        name     : 'ses/srvy/workCharEvlRsltSrch',
         component: () => import('@/views/ses/srvy/workCharEvlRsltSrch.vue'),
         meta     : {
             requiresAuth : true,
@@ -45,7 +45,7 @@ export default [
     // 직무 스트레스 평가 결과 조회
     {
         path     : '/ses/srvy/jobStrsEvlRsltSrch',
-        name     : 'srvy/jobStrsEvlRsltSrch',
+        name     : 'ses/srvy/jobStrsEvlRsltSrch',
         component: () => import('@/views/ses/srvy/jobStrsEvlRsltSrch.vue'),
         meta     : {
             requiresAuth : true,
@@ -55,7 +55,7 @@ export default [
     // 근로자 특성 평가 리포트
     {
         path     : '/ses/rprt/workCharEvlRprt',
-        name     : 'rprt/workCharEvlRprt',
+        name     : 'ses/rprt/workCharEvlRprt',
         component: () => import('@/views/ses/rprt/workCharEvlRprt.vue'),
         props    : true,
         meta     : {
@@ -66,7 +66,7 @@ export default [
     // 직무 스트레스 평가 리포트
     {
         path     : '/ses/rprt/jobStrsEvlRprt',
-        name     : 'rprt/jobStrsEvlRprt',
+        name     : 'ses/rprt/jobStrsEvlRprt',
         component: () => import('@/views/ses/rprt/jobStrsEvlRprt.vue'),
         props    : true,
         meta     : {
@@ -78,7 +78,7 @@ export default [
     // 설문관리
     {
         path     : '/ses/stnd/srvyMng',
-        name     : 'stnd/srvyMng',
+        name     : 'ses/stnd/srvyMng',
         component: () => import('@/views/ses/stnd/srvyMng.vue'),
         props    : true,
         meta     : {
@@ -90,7 +90,7 @@ export default [
     // 질문유형관리
     {
         path     : '/ses/stnd/qustTypeMng',
-        name     : 'stnd/qustTypeMng',
+        name     : 'ses/stnd/qustTypeMng',
         component: () => import('@/views/ses/stnd/qustTypeMng.vue'),
         props    : true,
         meta     : {
@@ -102,7 +102,7 @@ export default [
     // 보기유형관리
     {
         path     : '/ses/stnd/examTypeMng',
-        name     : 'stnd/examTypeMng',
+        name     : 'ses/stnd/examTypeMng',
         component: () => import('@/views/ses/stnd/examTypeMng.vue'),
         props    : true,
         meta     : {
@@ -114,7 +114,7 @@ export default [
     // 질문관리
     {
         path     : '/ses/stnd/qustMng',
-        name     : 'stnd/qustMng',
+        name     : 'ses/stnd/qustMng',
         component: () => import('@/views/ses/stnd/qustMng.vue'),
         props    : true,
         meta     : {
@@ -126,7 +126,7 @@ export default [
     // 결과조회 권한관리
     {
         path     : '/ses/stnd/rsltSrchAuthMng',
-        name     : 'stnd/rsltSrchAuthMng',
+        name     : 'ses/stnd/rsltSrchAuthMng',
         component: () => import('@/views/ses/stnd/rsltSrchAuthMng.vue'),
         props    : true,
         meta     : {
@@ -138,7 +138,7 @@ export default [
     // 설문대상관리
     {
         path     : '/ses/stnd/srvyTrgtMng',
-        name     : 'stnd/srvyTrgtMng',
+        name     : 'ses/stnd/srvyTrgtMng',
         component: () => import('@/views/ses/stnd/srvyTrgtMng.vue'),
         props    : true,
         meta     : {
@@ -150,7 +150,7 @@ export default [
     // 직무스트레스평가 참고치관리
     {
         path     : '/ses/stnd/jobStrsEvlRefMng',
-        name     : 'stnd/jobStrsEvlRefMng',
+        name     : 'ses/stnd/jobStrsEvlRefMng',
         component: () => import('@/views/ses/stnd/jobStrsEvlRefMng.vue'),
         props    : true,
         meta     : {
@@ -162,7 +162,7 @@ export default [
     // 평가실시현황
     {
         path     : '/ses/stnd/evlExecStat',
-        name     : 'stnd/evlExecStat',
+        name     : 'ses/stnd/evlExecStat',
         component: () => import('@/views/ses/stnd/evlExecStat.vue'),
         props    : true,
         meta     : {
