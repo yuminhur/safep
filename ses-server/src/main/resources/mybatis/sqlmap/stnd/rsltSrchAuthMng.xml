@@ -193,8 +193,7 @@
 					        AND OP.USAGE_STATE  = 'A'                                                        --계정_상태 
 					        AND	OP.COM_ORG_ID   = 'DKS'                                                      --회사_코드                        
 					        AND OP.MEM_TYPE_CD  = 'EMP'                                                      --멤버_구분_코드
-					        AND OP.SHARE_YN     = 'N'                                                        --공용_여부
-					        AND	OP.LOCAL_EMP_YN = 'N'                                                        --지역_구분
+					        AND OP.SHARE_YN     = 'N'                                            --지역_구분
 			WHERE    1 = 1
 	    <if test="unitFullName  != null and unitFullName != '' ">
 			AND      OT.UNIT_FULL_NAME LIKE '%'||#{unitFullName}||'%'         </if>          --조회자_부서_전체_명
