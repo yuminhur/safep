@@ -3,7 +3,7 @@
         <div class="border_box_n" style="margin-bottom:12px">
             <div class="tit_d">직무스트레스 참고치 관리</div>
             <ul class="input_lg search_area_a">
-                <li>
+                <li style="margin-right:15px;">
                     <span class="dot_text">참고치 구분</span>
                     <Dropdown v-model="params.refDivCd" :options="codes.refDivCdList" optionLabel="cdNm" optionValue="cdVal" placeholder="내부/공단" />
                 </li>

@@ -1,68 +1,54 @@
 <template>
     <div class="w1800 center">
-        <div class="tit_a">결과 조회 권한 관리</div>
-        <br><br>
-        <div class="search_list_wrap">
             <div class="border_box_n">
-                <ul class="search_list">
+                <div class="tit_d">결과 조회 권한 관리</div>
+                <ul class="input_lg search_area_a rsltsrchauth">
                     <!-- 시행 연도 제거
                         <li>
                         <span class="dot_text">시행연도</span><br>
                         <Dropdown v-model="params.srvyEnfcYy" :options="codes.srvyEnfcYyList" optionLabel="cdNm" optionValue="cdVal" placeholder="시행연도"/>
                     </li> -->
                     <li>
-                        <span class="dot_text">설문 구분</span><br>
+                        <span class="dot_text">설문구분</span><br>
                         <Dropdown v-model="params.srvyDivCd" :options="codes.srvyDivCdList" optionLabel="cdNm" optionValue="cdVal" v-on:change="changeSrvyDivCd"/>
                     </li>
                     <li>
-                        <span class="dot_text">설문 명</span><br>
+                        <span class="dot_text">설문명</span><br>
                         <Dropdown v-model="params.srvyNo" :options="codes.srvyNmList" optionLabel="srvyNm"  optionValue="srvyNo"  v-on:change="changeSrvyNm"/>
                     </li>
+                    <!--조회자-->
+                    <li class="rsltsrchauth_tit">조회자</li>
+                    <li>
+                        <span class="dot_text">소속</span><br>
+                        <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.srchUserOrgFullNm" placeholder="소속" v-on:keyup.enter="searchRsltSrchAuthBaseList(true)"/>
+                    </li>
+                    <li>
+                        <span class="dot_text">성명</span><br>
+                        <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.srchUserNm" placeholder="성명" v-on:keyup.enter="searchRsltSrchAuthBaseList(true)"/>
+                    </li>
+                    <li>
+                        <span class="dot_text">ID</span><br>
+                        <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.srchUserId" placeholder="ID" v-on:keyup.enter="searchRsltSrchAuthBaseList(true)"/>
+                    </li>
+                    <!--대상자-->
+                    <li class="rsltsrchauth_tit">대상자</li>
+                    <li>
+                        <span class="dot_text">소속</span><br>
+                        <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.trgtUserOrgFullNm" placeholder="소속" v-on:keyup.enter="searchRsltSrchAuthBaseList(true)"/>
+                    </li>
+                    <li>
+                        <span class="dot_text">성명</span><br>
+                        <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.trgtUserNm" placeholder="성명" v-on:keyup.enter="searchRsltSrchAuthBaseList(true)"/>
+                    </li>
+                    <li>
+                        <span class="dot_text">ID</span><br>
+                        <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.trgtUserId" placeholder="ID" v-on:keyup.enter="searchRsltSrchAuthBaseList(true)"/>
+                    </li>
+                    <li><a class="search_btn" v-on:click="searchRsltSrchAuthBaseList(true)">검색</a></li>
                 </ul>
             </div>
-            <div class="authority_list_wrap">
-                <div>
-                    <span class="authority_tit">조회자</span>
-                    <ul class="search_list authority_list">
-                        <li>
-                            <span class="dot_text">소속</span><br>
-                            <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.srchUserOrgFullNm" placeholder="소속" v-on:keyup.enter="searchRsltSrchAuthBaseList(true)"/>
-                            <!-- <a class="tree_btn" v-on:click="showYn= true">검색</a> -->
-                        </li>
-                        <li>
-                            <span class="dot_text">성명</span><br>
-                            <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.srchUserNm" placeholder="성명" v-on:keyup.enter="searchRsltSrchAuthBaseList(true)"/>
-                        </li>
-                        <li>
-                            <span class="dot_text">ID</span><br>
-                            <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.srchUserId" placeholder="ID" v-on:keyup.enter="searchRsltSrchAuthBaseList(true)"/>
-                        </li>
-                    </ul>
-                </div>
-                <div>
-                    <span class="authority_tit">대상자</span>
-                    <ul class="search_list authority_list">
-                        <li>
-                            <span class="dot_text">소속</span><br>
-                            <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.trgtUserOrgFullNm" placeholder="소속" v-on:keyup.enter="searchRsltSrchAuthBaseList(true)"/>
-                            <!-- <a class="tree_btn" v-on:click="showYn= true">검색</a> -->
-                        </li>
-                        <li>
-                            <span class="dot_text">성명</span><br>
-                            <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.trgtUserNm" placeholder="성명" v-on:keyup.enter="searchRsltSrchAuthBaseList(true)"/>
-                        </li>
-                        <li>
-                            <span class="dot_text">ID</span><br>
-                            <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.trgtUserId" placeholder="ID" v-on:keyup.enter="searchRsltSrchAuthBaseList(true)"/>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-        <div><a class="btn_next_m" v-on:click="searchRsltSrchAuthBaseList(true)">검색</a></div>
-        <br><br>
         <!-- 권한 기본 리스트 영역 -->
-        <div class="border_box">
+        <div class="border_box" style="height:calc(100vh - 378px);">
             <DataTable
             ref="dt"
             dataKey="id"

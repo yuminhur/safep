@@ -3,7 +3,7 @@
         <div class="border_box_n">
             <div class="tit_d">질문 관리</div>
             <ul class="input_lg search_area_a">
-                <li>
+                <li style="margin-right:15px;">
                     <span class="dot_text">설문구분</span>
                     <Dropdown v-model="params.srvyDivCd" :options="codes.srvyDivCdList" optionLabel="cdNm" optionValue="cdVal" placeholder="설문구분" @change="selectSrvyDivCd"/>
                 </li>

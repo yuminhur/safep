@@ -17,12 +17,12 @@
                 </li>
                 <li>
                     <span class="dot_text">설문기간</span><br>
-                    <Calendar v-model="selectedSrvyPerFr" dateFormat="yy-mm-dd" selectionMode="single" placeholder="설문시작일" />
+                    <Calendar class="period" v-model="selectedSrvyPerFr" dateFormat="yy-mm-dd" selectionMode="single" placeholder="설문시작일" />
                 </li>
                 <li>
-                    <Calendar class="period" v-model="selectedSrvyPerTo" dateFormat="yy-mm-dd" selectionMode="single" placeholder="설문종료일" />
+                    <Calendar class="period" v-model="selectedSrvyPerTo" dateFormat="yy-mm-dd" selectionMode="single" placeholder="설문종료일" style="margin-top:29px"/>
                 </li>
-                <li>
+                <li> 
                     <span class="dot_text">진행상태</span><br>
                     <div class="checkbox_wrap">
                         <div class="p-field-checkbox">                            
