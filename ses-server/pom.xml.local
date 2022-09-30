@@ -33,10 +33,19 @@
 		</dependency>
 		
 		<!-- tibero 6 -->
+		<!-- <dependency>
+			<groupId>com.tmax.tibero</groupId>
+			<artifactId>tibero-jdbc</artifactId>
+			<version>6</version>
+		</dependency> -->
+		
+		<!-- tibero 6 -->
 		<dependency>
 			<groupId>com.tmax.tibero</groupId>
 			<artifactId>tibero-jdbc</artifactId>
 			<version>6</version>
+			<scope>system</scope>
+			<systemPath>${project.lib.path}/tibero6-jdbc.jar</systemPath>
 		</dependency>
 		
 		<!-- Log4j -->
