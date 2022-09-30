@@ -25,7 +25,6 @@
                     </div>
                     <div class="list_area">
                         <DataTable 
-                            :value="gridBase"
                             selectionMode="single"
                             @rowSelect="searchQustDetl"
                         >
