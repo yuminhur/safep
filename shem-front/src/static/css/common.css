@@ -60,12 +60,12 @@ header .top .right .user_info > div a:hover {color:#666 !important;transition:0.
 header .top .right .user_info span:last-child {margin-left:5px;}
 header .top .right .user_info img {width:35px;height:35px;margin-right:8px;border-radius:50%;border:1px solid #e3e3e3;display:block;float:left;}
 header .top .logo {width:280px;margin-bottom:-5px;}
-header nav {border-top:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;position:relative;}
-header nav .menu {text-align:center;overflow:hidden;margin:auto;}
-header nav .menu li {display:inline-block;font-size:18px;padding:16px 0px;width:230px;border-bottom:2px solid #ffffff;}
-header nav .menu li a {color:#002452;font-weight:bold;}
-header nav .menu li:hover {font-weight:700;border-bottom:2px solid #002452;transition:0.2s;}
-header nav .menu li .sub_menu {width:230px;background-color:#fff;box-shadow: 0 8px 16px rgb(14 42 71 / 10%);position:absolute;top:61px;display:none;z-index:1000;}
+header nav {border-top:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;}
+header nav .menu {text-align:center;margin:auto;}
+header nav .menu li {display:inline-block;font-size:18px;padding:16px 0px;border-bottom:2px solid #ffffff;position: relative !important;}
+header nav .menu li > a {color:#002452;font-weight:bold;padding:0px 50px;display:block;}
+header nav .menu li:hover {font-weight:700;transition:0.2s;}
+header nav .menu li .sub_menu {width:230px;background-color:#fff;box-shadow: 0 8px 16px rgb(14 42 71 / 10%);left:50%;top:61px;transform:translate(-50%);position:absolute;left:50%;display:none;z-index:1000;border-top:2px solid #002452;}
 header nav .menu li .sub_menu a {font-size:16px;display:block;height:50px;line-height:50px;transition:0.2s;color:#6A6A6A;font-weight:normal;background-color:#fff;}
 header nav .menu li .sub_menu a:hover {background-color:#F5FBFF;color:#002452;font-weight:500;}
 .navi_home {border:1px solid #002452;padding:4px 10px;border-radius:3px;background-color: #fff;}

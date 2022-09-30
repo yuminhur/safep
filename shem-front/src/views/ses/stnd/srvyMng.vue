@@ -66,35 +66,35 @@
                 <ColumnGroup type="header">
                     <Row>
                         <!-- <Column header="순번"               field="srvyNo" /> -->
-                        <Column header="시행년도"           field="srvyEnfcYy" />
-                        <Column header="설문구분"           field="srvyDivNm" />
-                        <Column header="설문명"             field="srvyNm" />
-                        <Column header="설문기간(Fr)"       field="srvyPerFr" />
-                        <Column header="설문기간(To)"       field="srvyPerTo" />
-                        <Column header="버튼활성화기간(Fr)" field="btnActvPerFr" />
-                        <Column header="버튼활성화기간(To)" field="btnActvPerTo" />
-                        <Column header="결과조회기간(Fr)"   field="rsltSrchPerFr" />
-                        <Column header="결과조회기간(To)"   field="rsltSrchPerTo" />
-                        <Column header="진행상태"           field="prgsStatNm" />
-                        <Column header="질문"               field="qustCnt" />
-                        <Column header="설문대상"           field="trgtCnt" />
-                        <Column header="조회권한"           field="srchCnt" />
-                        <Column header="수정자ID"           field="updateUserId" />
-                        <Column header="수정/삭제"          field="detlSrch" />
+                        <Column header="시행년도"           field="srvyEnfcYy" style="width:7%"/>
+                        <Column header="설문구분"           field="srvyDivNm" style="width:8%"/>
+                        <Column header="설문명"             field="srvyNm" style="width:12%"/>
+                        <Column header="설문기간(Fr)"       field="srvyPerFr" style="width:8%"/>
+                        <Column header="설문기간(To)"       field="srvyPerTo" style="width:8%"/>
+                        <Column header="버튼활성화기간(Fr)" field="btnActvPerFr" style="width:6%"/>
+                        <Column header="버튼활성화기간(To)" field="btnActvPerTo" style="width:6%"/>
+                        <Column header="결과조회기간(Fr)"   field="rsltSrchPerFr" style="width:6%"/>
+                        <Column header="결과조회기간(To)"   field="rsltSrchPerTo" style="width:6%"/>
+                        <Column header="진행상태"           field="prgsStatNm" style="width:4%"/>
+                        <Column header="질문"               field="qustCnt" style="width:4%"/>
+                        <Column header="설문대상"           field="trgtCnt" style="width:4%"/>
+                        <Column header="조회권한"           field="srchCnt" style="width:4%"/>
+                        <Column header="수정자ID"           field="updateUserId" style="width:7%"/>
+                        <Column header="수정/삭제"          field="detlSrch" style="width:8%"/>
                     </Row>
                 </ColumnGroup>
                 <!-- <Column field="srvyNo"></Column> -->
-                <Column field="srvyEnfcYy"></Column>
-                <Column field="srvyDivNm"></Column>
-                <Column field="srvyNm"></Column>
-                <Column field="srvyPerFr"></Column>
-                <Column field="srvyPerTo"></Column>
-                <Column field="btnActvPerFr"></Column>
-                <Column field="btnActvPerTo"></Column>
-                <Column field="rsltSrchPerFr"></Column>
-                <Column field="rsltSrchPerTo"></Column>
-                <Column field="prgsStatNm"></Column>
-                <Column field="qustCnt">
+                <Column field="srvyEnfcYy" style="width:7%"></Column>
+                <Column field="srvyDivNm" style="width:8%"></Column>
+                <Column field="srvyNm" style="width:12%"></Column>
+                <Column field="srvyPerFr" style="width:8%"></Column>
+                <Column field="srvyPerTo" style="width:8%"></Column>
+                <Column field="btnActvPerFr" style="width:6%"></Column>
+                <Column field="btnActvPerTo" style="width:6%"></Column>
+                <Column field="rsltSrchPerFr" style="width:6%"></Column>
+                <Column field="rsltSrchPerTo" style="width:6%"></Column>
+                <Column field="prgsStatNm" style="width:4%"></Column>
+                <Column field="qustCnt" style="width:4%">
                     <template #body="rslt">
                         <template v-if="rslt.data.qustCnt > 0">
                             <a class="report_view" v-on:click="qustReg(rslt.data)" >{{rslt.data.qustCnt}}</a>                            
@@ -105,7 +105,7 @@
                         </template>
                     </template>
                 </Column>
-                <Column field="trgtCnt">
+                <Column field="trgtCnt" style="width:4%">
                     <template #body="rslt">
                         <template v-if="rslt.data.trgtCnt > 0">
                             <a class="report_view" v-on:click="trgtReg(rslt.data)" >{{rslt.data.trgtCnt}}</a>
@@ -117,7 +117,7 @@
                         </template>
                     </template>
                 </Column>
-                <Column field="srchCnt">
+                <Column field="srchCnt" style="width:4%">
                     <template #body="rslt">
                         <template v-if="rslt.data.srchCnt > 0">
                             <a class="report_view" v-on:click="srchReg(rslt.data)" >{{rslt.data.srchCnt}}</a>
@@ -128,8 +128,8 @@
                         </template>
                     </template>
                 </Column>
-                <Column field="updateUserId"></Column>
-                <Column field="detlSrch">
+                <Column field="updateUserId" style="width:7%"></Column>
+                <Column field="detlSrch" style="width:8%">
                     <template #body="rslt">
                         <Button type="button" label="상세보기" class="p-button-primary" @click="openSrvyUdt(rslt.data.srvyNo)"></Button>  
                     </template>                    

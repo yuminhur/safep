@@ -98,7 +98,7 @@ export default {
             $($(e.target).children('.sub_menu')[0]).stop().slideDown();
         },
         onMouseLeave: function(e) {
-            $($(e.target).children('.sub_menu')[0]).stop().slideUp();
+            $($(e.target).children('.sub_menu')[0]).stop().slideUp(3);
         },
         logout: function() {
             ComUtil.logout();
