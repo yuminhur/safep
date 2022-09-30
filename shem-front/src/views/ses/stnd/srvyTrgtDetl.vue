@@ -180,7 +180,6 @@ export default {
             //시행 연도 제거 
             //$this.getCurYrList(5, $this.codes.srvyEnfcYyList);            // 시행년도 
             $this.getCmonCdList("SRVY_DIV_CD", $this.codes.srvyDivCdList); // 설문구분
-            $this.searchSrvyNm();
         }
         //시행_연도-선택 제거
         // selectSrvyEnfcYy()
@@ -197,6 +196,7 @@ export default {
                 $this.srvyInfo.srvyNo    = _srvyNo;
 
                 $this.searchSrvyTrgt(true);
+                $this.searchSrvyNm()
         }
         //설문_명 조회
       , searchSrvyNm()
