@@ -172,7 +172,7 @@
 							      AND OP.COM_ORG_ID  = 'DKS'                    --회사_코드       
 							      AND OP.MEM_TYPE_CD = 'EMP'                    --멤버_구분_코드(데이터 NULL)    
 							      AND OP.SHARE_YN    = 'N'                      --공용_여부       
-							      AND OP.LOCAL_EMP_YN = 'N'                     --지역_구분       
+							      --AND OP.LOCAL_EMP_YN = 'N'                     --지역_구분       
 				     RIGHT OUTER JOIN SHEM_HEALTH.TB_SES_SRVY_TRGT ST
 					               ON OP.SOCIAL_PER_ID = ST.TRGT_USER_ID
 				     LEFT OUTER JOIN SHEM_MAIN.ORG_JOBTITLE OJ
