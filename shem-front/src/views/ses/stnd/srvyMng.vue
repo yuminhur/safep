@@ -86,16 +86,16 @@
                     </Row>
                 </ColumnGroup>
                 <!-- <Column field="srvyNo"></Column> -->
-                <Column field="srvyEnfcYy" style="width:7%"></Column>
-                <Column field="srvyDivNm" style="width:8%"></Column>
-                <Column field="srvyNm" style="width:12%"></Column>
-                <Column field="srvyPerFr" style="width:8%"></Column>
-                <Column field="srvyPerTo" style="width:8%"></Column>
-                <Column field="btnActvPerFr" style="width:6%"></Column>
-                <Column field="btnActvPerTo" style="width:6%"></Column>
-                <Column field="rsltSrchPerFr" style="width:6%"></Column>
-                <Column field="rsltSrchPerTo" style="width:6%"></Column>
-                <Column field="prgsStatNm" style="width:4%"></Column>
+                <Column field="srvyEnfcYy" style="width:7.08%"></Column>
+                <Column field="srvyDivNm" style="width:8.1%"></Column>
+                <Column field="srvyNm" style="width:12.13%"></Column>
+                <Column field="srvyPerFr" style="width:8.1%"></Column>
+                <Column field="srvyPerTo" style="width:8.068%"></Column>
+                <Column field="btnActvPerFr" style="width:6.06%"></Column>
+                <Column field="btnActvPerTo" style="width:6.025%"></Column>
+                <Column field="rsltSrchPerFr" style="width:6.05%"></Column>
+                <Column field="rsltSrchPerTo" style="width:6.01%"></Column>
+                <Column field="prgsStatNm" style="width:4.02%"></Column>
                 <Column field="qustCnt" style="width:4%">
                     <template #body="rslt">
                         <template v-if="rslt.data.qustCnt > 0">
@@ -119,7 +119,7 @@
                         </template>
                     </template>
                 </Column>
-                <Column field="srchCnt" style="width:4%">
+                <Column field="srchCnt" style="width:3.998%">
                     <template #body="rslt">
                         <template v-if="rslt.data.srchCnt > 0">
                             <a class="report_view" v-on:click="srchReg(rslt.data)" >{{rslt.data.srchCnt}}</a>
@@ -130,8 +130,8 @@
                         </template>
                     </template>
                 </Column>
-                <Column field="updateUserId" style="width:7%"></Column>
-                <Column field="detlSrch" style="width:8%">
+                <Column field="updateUserId" style="width:7.05%"></Column>
+                <Column field="detlSrch" style="width:8.06%">
                     <template #body="rslt">
                         <Button type="button" label="상세보기" class="p-button-primary" @click="openSrvyUdt(rslt.data.srvyNo)"></Button>  
                     </template>                    
