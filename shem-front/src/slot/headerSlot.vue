@@ -11,7 +11,6 @@
                         <a><span v-show="getUserNm" @click="logout">로그아웃</span></a>
                     </div>
                 </div>
-                <!--<span>DK SHE에 오신걸 환영합니다!</span>-->
             </div>
         </div>
         <nav>
