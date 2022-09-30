@@ -31,18 +31,8 @@ export default {
             this.$parent.closePopup('altnHist');
         }
     },
-    updated: function () {
-    
-    },
-    computed: {
-    
-    },
-    watch: {
-    
-    },
     mounted: function() {
-        let $this = this;
-        $this.init();
+        
     }   
 }
 </script>

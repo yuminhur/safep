@@ -1,6 +1,6 @@
 <template>
     <div>
-        <h1>제안장소 및 안전등급</h1>
+        <h1>제목 및 내용</h1>
     </div>
 </template>
 
@@ -26,7 +26,7 @@ export default {
     
     },
     mounted: function() {
-
+        
     }   
 }
 </script>

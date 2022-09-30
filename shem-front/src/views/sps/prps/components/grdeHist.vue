@@ -31,18 +31,8 @@ export default {
             this.$parent.closePopup('grdeHist');
         }
     },
-    updated: function () {
-    
-    },
-    computed: {
-    
-    },
-    watch: {
-    
-    },
     mounted: function() {
-        let $this = this;
-        $this.init();
+        
     }   
 }
 </script>

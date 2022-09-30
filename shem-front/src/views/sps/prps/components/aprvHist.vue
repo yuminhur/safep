@@ -31,18 +31,8 @@ export default {
             this.$parent.closePopup('aprvHist');
         }
     },
-    updated: function () {
-    
-    },
-    computed: {
-    
-    },
-    watch: {
-    
-    },
     mounted: function() {
-        let $this = this;
-        $this.init();
+        
     }   
 }
 </script>

@@ -1,6 +1,6 @@
 <template>
     <div>
-        <h1>변경후</h1>
+        <h1>변경전</h1>
     </div>
 </template>
 
