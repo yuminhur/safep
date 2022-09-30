@@ -60,6 +60,9 @@
     FROM   TB_SES_QUST_BASE A
     WHERE  A.DEL_YN  = 'N'
     AND    A.SRVY_NO = #{srvyNo}
+    AND    A.QUST_TYPE_GRP_NO = (SELECT QUST_TYPE_GRP_NO
+                                 FROM   TB_SES_SRVY_BASE
+                                 WHERE  SRVY_NO = #{srvyNo})
     ORDER BY A.QUST_NO
     </select>
     
