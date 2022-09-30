@@ -20,7 +20,7 @@
             <div class="authority_popup suvy_target_wrap">
                 <!-- OrgPersonTree-->
                 <div class="tree_wrap left">
-                    <div class="tree_h" style="height:430px;" >
+                    <div class="tree_h" style="height:525px;" >
                         <OrgPersonTree ref="orgTree" selection-mode="checkbox" @onNodeSelect="onNodeSelect" @onNodeUnselect="onNodeUnselect"></OrgPersonTree>
                     </div>
                     <a class="btn_next_m" v-on:click="saveSrvyTrgt">저장</a>
