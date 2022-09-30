@@ -54,8 +54,7 @@
 	                      ON TT.TRGT_USER_ID  = OP.SOCIAL_PER_ID 
 				  INNER JOIN SHEM_MAIN.ORG_JOBTITLE OJ
 				   		  ON OP.TITLE_CODE     = OJ.TITLE_CODE                              
-					     AND OJ.USAGE_STATE   = 'A'        
-	     AND      SB.SRVY_ENFC_YY BETWEEN TO_CHAR(add_months(sysdate,-48),'yyyy') AND TO_CHAR(sysdate,'yyyy-mm-dd')         
+					     AND OJ.USAGE_STATE   = 'A'          
 	     AND      SB.DEL_YN = 'N'
 	      <if test="srvyNo != null and srvyNo != '' ">
 	     AND      SB.SRVY_NO = #{srvyNo}                                       </if>   --설문_번호

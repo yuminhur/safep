@@ -56,9 +56,9 @@ public class SrvyTrgtMngController {
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
         Map<String, Object> rtnMap = new HashMap<>();
 		
-        List<Map<String, Object>> evlExecStatList = srvyTrgtMngService.searchSrvyTrgtDetlList(params);
+        List<Map<String, Object>> srchRsltList = srvyTrgtMngService.searchSrvyTrgtDetlList(params);
         
-        if(evlExecStatList.size()==0) 
+        if(srchRsltList.size()==0) 
         {
         	throw new BizException("ECOM028");
         }else 
@@ -68,7 +68,7 @@ public class SrvyTrgtMngController {
 	        	rtnMsg.setTotalCount(srvyTrgtMngService.searchSrvyTrgtDetlTotalCount(params));
 	        }		
         }
-		rtnMap.put("evlExecStatList", evlExecStatList);
+		rtnMap.put("srchRsltList", srchRsltList);
         rtnMsg.setRtnData(rtnMap);
                 
 		return rtnMsg;
