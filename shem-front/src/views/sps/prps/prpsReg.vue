@@ -200,11 +200,8 @@ export default {
                     $this.atchFileList     = response.data.atchFileList;
                 }
                 else {
-                    $this.alert(response.data.rtnMsg);   
+                    $this.alert(response.data.rtnMsg);
                 }
-            },
-            function(error) {
-                $this.alert(error.response.data.rtnMsg);
             });
         },
         savePrpsInfo(prpsPrcsStatCd) {
@@ -227,11 +224,9 @@ export default {
                 if ( response.data.rtnCd === '00' ) {
                     $this.alert("저장되었습니다.");
                 } else {
+                    console.log(response);
                     $this.alert(response.data.rtnMsg);   
                 }
-            },
-            function(error) {
-                $this.alert(error.response.data.rtnMsg);
             });
         },
         deletePrpsInfo() {
@@ -251,9 +246,6 @@ export default {
                 } else {
                     $this.alert(response.data.rtnMsg);   
                 }
-            },
-            function(error) {
-                $this.alert(error.response.data.rtnMsg);
             });
         },
         controlVisiblePanel() {
