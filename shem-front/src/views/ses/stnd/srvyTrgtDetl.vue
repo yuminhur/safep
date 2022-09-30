@@ -335,8 +335,6 @@ export default {
                     $this.alert('저장 완료되었습니다');
                     $this.$refs.orgTree.initData();
                     $this.searchSrvyTrgt(true);
-                }else
-                {
                 }
             })
         },

@@ -88,4 +88,12 @@ export default [
              requiresAuth: false
         }
     },
+    {
+        path: '/sample/upload',
+        name: 'sample/upload',
+        component: () => import('@/views/sample/upload/fileUpload.vue'),
+        meta: {
+             requiresAuth: false
+        }
+    },
 ]
