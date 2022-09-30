@@ -135,6 +135,7 @@ export default {
             
             let srvyMngTrgt = SessionUtil.getStorageData('srvyMngTrgt');
             if (WebUtil.isNotNull(srvyMngTrgt)){   
+                console.log(srvyMngTrgt);
                 $this.params.srvyNo    = srvyMngTrgt.srvyNo;
                 $this.params.srvyDivCd = srvyMngTrgt.srvyDivCd;
                 $this.searchSrvyTrgtBase(true);

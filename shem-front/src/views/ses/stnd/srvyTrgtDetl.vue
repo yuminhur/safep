@@ -277,6 +277,7 @@ export default {
             {
                 if ( response.data.rtnCd === '00' )
                 { 
+                    console.log(response);
                     $this.srvyTrgtInfo.srchRsltList = response.data.rtnData.srchRsltList;
                     $this.srvyTrgtInfo.totalCount   = response.data.totalCount;
 
@@ -440,7 +441,6 @@ export default {
     },
     watch:{
         'srvyInfo.srvyNo': function(newVal, oldVal){
-            console.log(newVal, oldVal);
             let $this = this;
             $this.searchSrvyTrgt();
         }
