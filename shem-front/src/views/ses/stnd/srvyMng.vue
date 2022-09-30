@@ -42,13 +42,15 @@
                 <li><Button label="검색" class="p-button-sm search_btn" v-on:click="btnSearch"></Button></li>
             </ul>
         </div>
-        <div class="border_box" style="height:calc(100vh - 380px)">
+        <div class="border_box test" style="height:calc(100vh - 380px)">
             <DataTable
                 ref="dt"
                 dataKey="id"
                 :value="srvyMngList"
                 :lazy="true" 
                 :paginator="true" 
+                :scrollable="true"
+                 scrollHeight="flex"
                 v-model:rows="paging.rowCount"
                 :totalRecords="params.totalCount"
                 :rowsPerPageOptions="paging.rowsPerPageOptions"

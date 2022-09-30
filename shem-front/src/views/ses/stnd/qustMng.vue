@@ -15,7 +15,7 @@
             </ul>
         </div>
 
-        <div class="border_box qustmng_table" style="min-height:calc(100vh - 345px)">
+        <div class="border_box qustmng_table tests" style="min-height:calc(100vh - 345px)">
             <Panel v-show="qustTypeList.length>0" v-for="(qustType, idx) in qustTypeList" :key="idx"
                 :header="qustType.questTypeNm" :toggleable="true" v-model:collapsed="qustType.isCollapsed"> 
                 <DataTable 
