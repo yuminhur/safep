@@ -25,11 +25,12 @@ public class AccountVO
 	private String joinDt;		// 입사일
 	private String prmtDt;		// 승진일
 	private String pstnDt;		// 보직일
+	private String email;       // 이메일
+	private String mobileTel;   // 휴대전화번호
 	private String withTerm;	// 근속기간
 	private String age;			// 나이
 	private String sexCd;       // 성별
 	private String sexNm;       // 성별
-//	private String juminNo;		// 주민번호
 	private String cheifYn;     // 팀장여부
 	private String jobDivCd;	// 업무구분코드
 	private String jobDivNm;	// 업무구분명

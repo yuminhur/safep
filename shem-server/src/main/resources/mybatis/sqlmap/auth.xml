@@ -26,6 +26,8 @@
 	       ,TO_CHAR(A.ENTER_DT    , 'YYYYMMDD') AS JOIN_DT   -- 입사일자
 	       ,TO_CHAR(A.PROMOTION_DT, 'YYYYMMDD') AS PRMT_DT   -- 승진일자
 	       ,''                                  AS PSTN_DT   -- 보직일자
+	       ,A.EMAIL
+	       ,A.MOBILE_TEL
 --	       ,FLOOR((SYSDATE - A.ENTER_DT) / 365) AS WITH_TERM
 	       ,TRUNC(MONTHS_BETWEEN(SYSTIMESTAMP, A.ENTER_DT)/12) AS WITH_TERM
 	       ,FLOOR((SYSDATE - A.BIRTH_DT) / 365) AS AGE
