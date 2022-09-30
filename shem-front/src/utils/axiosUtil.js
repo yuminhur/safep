@@ -12,7 +12,9 @@ const instance = axios.create({
 instance.interceptors.request.use(
     function (config) {
         // console.log(config);
-        config.headers["Content-Type" ] = "application/json; charset=utf-8";
+        if ( !!!config.headers["Content-Type"] ) {
+            config.headers["Content-Type"] = "application/json; charset=utf-8";
+        }
 
         if ( config.url !== "/shem/login.sm" )
         {

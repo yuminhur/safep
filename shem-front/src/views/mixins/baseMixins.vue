@@ -111,6 +111,12 @@ const baseMixins = {
             return axios.get(url, data);
         },
 
+        doPostForm: function(url, data) {
+            return axios.postForm(url, data, {
+                headers: {
+                    'Content-Type': 'multipart/form-data'
+                }});
+        },
         doDownExcel: function(url, data, fileNm) {
             
             if ( WebUtil.isNull(fileNm) ) {
