@@ -17,11 +17,8 @@
 	            SELECT      QB.QUST_TYPE_GRP_NO, MIN(SB.SRVY_PER_FR) AS SRVY_PER_FR, TO_CHAR(SYSDATE, 'YYYYMMDD') AS CUR_DATE
 	            FROM        SHEM_HEALTH.TB_SES_SRVY_BASE SB
 	                        INNER JOIN
-	                        SHEM_HEALTH.TB_SES_ANSR_HIST AH
-	                        ON  SB.SRVY_NO = AH.SRVY_NO
-	                        INNER JOIN
 	                        SHEM_HEALTH.TB_SES_QUST_BASE QB
-	                        ON  SB.SRVY_NO = QB.SRVY_NO            
+	                        ON  SB.QUST_TYPE_GRP_NO = QB.QUST_TYPE_GRP_NO            
 	            WHERE       1=1
 	            AND         SB.DEL_YN = 'N'
 	            AND         QB.DEL_YN = 'N'
@@ -57,11 +54,8 @@
 	            SELECT      QB.QUST_TYPE_GRP_NO, MIN(SB.SRVY_PER_FR) AS SRVY_PER_FR, TO_CHAR(SYSDATE, 'YYYYMMDD') AS CUR_DATE
 	            FROM        SHEM_HEALTH.TB_SES_SRVY_BASE SB
 	                        INNER JOIN
-	                        SHEM_HEALTH.TB_SES_ANSR_HIST AH
-	                        ON  SB.SRVY_NO = AH.SRVY_NO
-	                        INNER JOIN
 	                        SHEM_HEALTH.TB_SES_QUST_BASE QB
-	                        ON  SB.SRVY_NO = QB.SRVY_NO            
+	                        ON  SB.QUST_TYPE_GRP_NO = QB.QUST_TYPE_GRP_NO            
 	            WHERE       1=1
 	            AND         SB.DEL_YN = 'N'
 	            AND         QB.DEL_YN = 'N'

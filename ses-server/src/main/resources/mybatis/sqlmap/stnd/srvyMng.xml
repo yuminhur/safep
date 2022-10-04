@@ -51,12 +51,12 @@
 	<sql id="srvyMngList">
 	WITH        QUST_BASE AS
 	            (
-	            SELECT      SRVY_NO, COUNT(1) AS QUST_CNT
+	            SELECT      QUST_TYPE_GRP_NO, COUNT(1) AS QUST_CNT
 	            FROM        TB_SES_QUST_BASE QB
 	            WHERE       1=1
 	            AND         DEL_YN = 'N'
 	            AND         PSTG_YN = 'Y'
-	            GROUP BY    SRVY_NO
+	            GROUP BY    QUST_TYPE_GRP_NO
 	            ),
 	            SRVY_TRGT AS
 	            (
@@ -122,7 +122,7 @@
 	            FROM        SHEM_HEALTH.TB_SES_SRVY_BASE SB
 	                        LEFT OUTER JOIN
 	                        QUST_BASE QB
-	                        ON  SB.SRVY_NO = QB.SRVY_NO
+	                        ON  SB.QUST_TYPE_GRP_NO = QB.QUST_TYPE_GRP_NO
 	                        LEFT OUTER JOIN
 	                        SRVY_TRGT ST
 	                        ON  SB.SRVY_NO = ST.SRVY_NO

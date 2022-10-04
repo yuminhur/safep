@@ -46,8 +46,7 @@
 				FROM		SHEM_HEALTH.TB_SES_ANSR_HIST	H_SAH
 							INNER JOIN
 							SHEM_HEALTH.TB_SES_QUST_BASE	H_SQB
-							ON	H_SAH.SRVY_NO 	= H_SQB.SRVY_NO
-							AND	H_SAH.QUST_NO		= H_SQB.QUST_NO
+							ON	H_SAH.QUST_NO		= H_SQB.QUST_NO
 				WHERE		1=1
 				AND			H_SQB.PSTG_YN 		= 'Y'
 				AND			H_SQB.DEL_YN 		= 'N'
@@ -213,8 +212,7 @@
 										FROM		SHEM_HEALTH.TB_SES_ANSR_HIST	H_SAH
 													INNER JOIN
 													SHEM_HEALTH.TB_SES_QUST_BASE	H_SQB
-													ON	H_SAH.SRVY_NO 	= H_SQB.SRVY_NO
-													AND	H_SAH.QUST_NO		= H_SQB.QUST_NO
+													ON	H_SAH.QUST_NO	= H_SQB.QUST_NO
 													INNER JOIN
 													SHEM_HEALTH.TB_SES_SRVY_BASE	H_SSB
 													ON	H_SAH.SRVY_NO 	= H_SSB.SRVY_NO
@@ -389,8 +387,7 @@
 	            FROM        SHEM_HEALTH.TB_SES_ANSR_HIST    SAH
 	                        INNER JOIN
 	                        SHEM_HEALTH.TB_SES_QUST_BASE    SQB
-	                        ON  SAH.SRVY_NO   = SQB.SRVY_NO
-	                        AND SAH.QUST_NO   = SQB.QUST_NO
+	                        ON  SAH.QUST_NO   = SQB.QUST_NO
 	            WHERE       1=1
 	            AND         SQB.PSTG_YN       = 'Y'
 	            AND         SQB.DEL_YN        = 'N'
@@ -557,8 +554,7 @@
 	                                    FROM        SHEM_HEALTH.TB_SES_ANSR_HIST    SAH
 	                                                INNER JOIN
 	                                                SHEM_HEALTH.TB_SES_QUST_BASE    SQB
-	                                                ON  SAH.SRVY_NO       = SQB.SRVY_NO
-	                                                AND SAH.QUST_NO       = SQB.QUST_NO
+	                                                ON  SAH.QUST_NO       = SQB.QUST_NO
 	                                                INNER JOIN
 	                                                SHEM_HEALTH.TB_SES_SRVY_BASE    SSB
 	                                                ON  SAH.SRVY_NO       = SSB.SRVY_NO
@@ -647,7 +643,7 @@
 							ON	QB.EXAM_TYPE_NO = ED.EXAM_TYPE_NO
 							INNER JOIN
 							SHEM_HEALTH.TB_SES_SRVY_BASE SB
-							ON	QB.SRVY_NO = SB.SRVY_NO
+							ON	QB.QUST_TYPE_GRP_NO = SB.QUST_TYPE_GRP_NO
 							AND	SB.SRVY_DIV_CD = 'JOB_STRS'
 				WHERE		1=1
 				GROUP BY	QB.QUST_TYPE_CD_SML
@@ -695,8 +691,7 @@
 										FROM		SHEM_HEALTH.TB_SES_ANSR_HIST AH
 													INNER JOIN
 													SHEM_HEALTH.TB_SES_QUST_BASE QB
-													ON	AH.SRVY_NO 	= QB.SRVY_NO
-													AND	AH.QUST_NO 	= QB.QUST_NO
+													ON	AH.QUST_NO 	= QB.QUST_NO
 													INNER JOIN
 													SHEM_HEALTH.TB_SES_SRVY_BASE SB
 													ON	AH.SRVY_NO	= SB.SRVY_NO
@@ -840,7 +835,7 @@
 	                        ON  QB.EXAM_TYPE_NO = ED.EXAM_TYPE_NO
 	                        INNER JOIN
 	                        SHEM_HEALTH.TB_SES_SRVY_BASE SB
-	                        ON  QB.SRVY_NO = SB.SRVY_NO
+	                        ON  QB.QUST_TYPE_GRP_NO = SB.QUST_TYPE_GRP_NO
 	                        AND SB.SRVY_DIV_CD = 'JOB_STRS'
 	            WHERE       1=1
 	            AND         QB.PSTG_YN      = 'Y'
@@ -890,8 +885,7 @@
 	                                    FROM        SHEM_HEALTH.TB_SES_ANSR_HIST AH
 	                                                INNER JOIN
 	                                                SHEM_HEALTH.TB_SES_QUST_BASE QB
-	                                                ON  AH.SRVY_NO  = QB.SRVY_NO
-	                                                AND AH.QUST_NO  = QB.QUST_NO
+	                                                ON  AH.QUST_NO  = QB.QUST_NO
 	                                                INNER JOIN
 	                                                SHEM_HEALTH.TB_SES_SRVY_BASE SB
 	                                                ON  AH.SRVY_NO  = SB.SRVY_NO
