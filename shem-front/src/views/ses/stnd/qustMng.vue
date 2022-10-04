@@ -131,7 +131,7 @@
                     </template>                    
                 </DataTable>
             </Panel>
-            <div v-show="qustTypeList.length===0" style="margin-top:31vh;">
+            <div v-show="qustTypeList.length===0" style="display:flex;justify-content: center; align-items: center;height:calc(100vh - 400px)">
                 질문유형을 선택해주세요
             </div>
         <a v-if="qustTypeList.length>0" class="btn_next_m" @click="saveData">저장</a>

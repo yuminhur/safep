@@ -34,7 +34,7 @@
                     v-model:selection="codes.selectedRefBase"
                     selectionMode="single"
                     @rowSelect="onRowSelect"
-                    style="max-height:83.5%;overflow-y:auto;"
+                    style="max-height:80%;overflow-y:auto;"
                 >
                     <ColumnGroup type="header">
                         <Row>
@@ -71,7 +71,7 @@
                 </DataTable>
                 <a class="btn_next_m" v-on:click="saveRefBase">저장</a>
             </div>
-            <div v-show="codes.selectedRefBase == null || codes.selectedRefBase == ''" class="border_box right" style="padding-top:350px">
+            <div v-show="codes.selectedRefBase == null || codes.selectedRefBase == ''" class="border_box right" style="display:flex;justify-content: center;align-items: center;">
                 참고치를 선택해주세요
             </div>
             <div v-show="codes.selectedRefBase != null && codes.selectedRefBase != ''" class="border_box right" >
