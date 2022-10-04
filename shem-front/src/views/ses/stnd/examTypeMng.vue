@@ -338,7 +338,7 @@ export default {
                     crud:       'I',
                     chkYn:      'N',
                     delAbleYn:  'Y',
-                    seq:        $this.gridDetl.length,                
+                    seq:        $this.gridDetl.length,
                     examTypeNo: $this.seltExamTypeNo,
                     examNo:     null,
                     examCntn:   '',

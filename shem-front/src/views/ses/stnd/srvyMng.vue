@@ -157,7 +157,7 @@
     
     <SrvyReg
         ref="srvyReg"
-        @onClose="searchSrvyMngList">
+        @onClose="btnSearch">
     </SrvyReg>
     
     
@@ -234,13 +234,13 @@ export default {
         enterKey: function()
         {
             let $this = this;
-            $this.searchSrvyMngList(true);
+            $this.btnSearch(true);
         },
         searchCmonCdList: function() {
             let $this = this;
 
             this.getCmonCdList("SRVY_DIV_CD", $this.srvyDivList, function(data) {   
-                $this.searchSrvyMngList(true);
+                $this.btnSearch(true);
             }, 'Y');
         },
         searchCdList: function() {
@@ -265,7 +265,7 @@ export default {
                 $this.alert(error.response.data["rtnMsg"]);
             });
         },
-        searchSrvyMngList: function(clickYn) {
+        btnSearch: function(clickYn) {
             let $this = this;
 
             $this.scrollAble();
@@ -330,7 +330,7 @@ export default {
             let $this = this;
 
             $this.params.currentIndex = event.page;
-            $this.searchSrvyMngList(false);
+            $this.btnSearch(false);
         },
         setPrgsStatCd: function() {
             let $this = this;
