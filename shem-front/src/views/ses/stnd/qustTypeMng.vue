@@ -24,7 +24,8 @@
                         <a href="#none" class="table_icons" @click="delRowBase()"><i class="pi pi-minus"></i></a>
                     </div>
                     <div class="list_area">
-                        <DataTable 
+                        <DataTable
+                            :value="gridBase"
                             selectionMode="single"
                             @rowSelect="searchQustDetl"
                         >
