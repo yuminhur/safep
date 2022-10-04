@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="safetyTest">
+
+    <select id ="safetyTest" resultType="MybatisMap">
+	
+	SELECT      SOCIAL_PER_ID, DISPLAY_NAME
+	FROM        SHEM_HEALTH.ORG_PERSON
+	WHERE       1=1
+	AND         SOCIAL_PER_ID = #{userId}
+	
+	</select>
+	
+	<select id ="safetyTest1" resultType="MybatisMap">
+	
+	SELECT      SRVY_NO, TRGT_USER_ID, #{userId} AS USER_ID
+	FROM        SHEM_HEALTH.TB_SES_JOB_STRS_EVL_RSLT
+	WHERE       1=1
+	AND         TRGT_USER_ID = 'kyongwon.jung'
+	
+	</select>
+
+</mapper>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="test">
+
+    <select id="select" resultType="MybatisMap">
+	SELECT 1 AS COL 
+	FROM   DUAL
+	UNION ALL
+	SELECT 2 AS COL 
+	FROM   DUAL
+	UNION ALL
+	SELECT 3 AS COL 
+	FROM   DUAL
+    </select>
+    
+    <select id="downloadExcel" resultType="MybatisMap">
+	SELECT  TITLE_CODE
+           ,ENT_CODE
+           ,NAME
+           ,PARENT_TITLE_CODE
+           ,DEPTH
+           ,USAGE_STATE
+           ,NAME_ENG
+           ,EXEC_YN
+           ,TEAM_MGR_YN
+	FROM   SHEM_MAIN.ORG_JOBTITLE
+	WHERE  ROWNUM &lt; 100
+	ORDER BY TITLE_CODE
+    </select>
+
+</mapper>
