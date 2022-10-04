@@ -31,6 +31,8 @@ export default {
         return{
             params:{
                 orgId : ''
+              , userId: ''
+
             }
         }
     },
@@ -44,7 +46,8 @@ export default {
             let userInfo = SessionUtil.getUserInfo();
             if (WebUtil.isNotNull(userInfo))
             {    
-                $this.params.orgId = userInfo.orgId;
+                $this.params.orgId  = userInfo.orgId;
+                $this.params.userId = userInfo.userId;
             }
         }
       , myUploader(event){
@@ -54,7 +57,7 @@ export default {
             for(let i = 0; i < event.files.length; i++){
             formData.append("files", event.files[i]);
         }
-            formData.append("orgId", $this.params.orgId);
+            formData.append("params", new Blob([JSON.stringify($this.params)] , {type: "application/json"}));
             this.doPostForm("/sys/cmon/sample/saveData.sm", formData).then(function(response){
                 if(response.data.rtnCd == "00"){
                     $this.alert("저장 완료");

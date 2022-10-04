@@ -30,7 +30,7 @@
             </ul>
         </div>
         <!-- 리스트 영역 -->
-        <div class="border_box" style="height:calc(100vh - 345px);overflow-y: auto;">
+        <div class="border_box" style="min-height:calc(100vh - 345px)">
             <DataTable 
             ref="dt"
             dataKey="id"
@@ -39,8 +39,6 @@
             :rowsPerPageOptions=paging.rowsPerPageOptions
             responsiveLayout="scroll"
             v-model:first="params.first"
-            :scrollable="true"
-            scrollHeight="flex"
 
             :value="codes.srvyTrgtList"
             :lazy="true" 
@@ -137,7 +135,6 @@ export default {
             
             let srvyMngTrgt = SessionUtil.getStorageData('srvyMngTrgt');
             if (WebUtil.isNotNull(srvyMngTrgt)){   
-                console.log(srvyMngTrgt);
                 $this.params.srvyNo    = srvyMngTrgt.srvyNo;
                 $this.params.srvyDivCd = srvyMngTrgt.srvyDivCd;
                 $this.searchSrvyTrgtBase(true);
