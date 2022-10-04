@@ -39,7 +39,7 @@
                         </div>
                     </div>
                 </li>
-                <li><Button label="검색" class="p-button-sm search_btn" v-on:click="searchSrvyMngList()"></Button></li>
+                <li><Button label="검색" class="p-button-sm search_btn" v-on:click="btnSearch"></Button></li>
             </ul>
         </div>
         <div class="border_box test" style="height:calc(100vh - 380px)">
