@@ -30,7 +30,7 @@
             </ul>
         </div>
         <!-- 리스트 영역 -->
-        <div class="border_box" style="min-height:calc(100vh - 345px)">
+        <div class="border_box" style="height:calc(100vh - 345px);overflow-y:auto;">
             <DataTable 
             ref="dt"
             dataKey="id"
