@@ -46,7 +46,7 @@
                         </li>
                     </ul>
                     <br>
-                    <div class="suvy_target">
+                    <div class="suvy_target" style=";height:460px">
                         <!-- 설문대상 조회목록 -->
                         <DataTable  
                             class="p-datatable-sm"  
