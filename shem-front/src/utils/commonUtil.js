@@ -873,6 +873,10 @@ export const ComUtil = {
 
     isAvailSrvyPrcsByJobDivCd: function(srvyInfo) {
         
+        return {
+            rslt: true
+        }
+
         let currDt = moment().format('YYYYMMDD');
         // let currDt = moment('20221001', 'YYYYMMDD');
         let strtDt = moment(srvyInfo.srvyPerFr, 'YYYYMMDD');
