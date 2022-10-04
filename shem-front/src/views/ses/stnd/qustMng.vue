@@ -194,7 +194,6 @@ export default {
                 $this.params.srvyEnfcYy    = srvyInfo.srvyEnfcYy;
                 $this.params.srvyDivCd     = srvyInfo.srvyDivCd;
                 $this.params.qustTypeGrpNo = srvyInfo.qustTypeGrpNo;
-                // $this.searchSrvyNm();
                 $this.searchQustInfo();
             }
         },
@@ -227,25 +226,6 @@ export default {
             $this.filteredQustTypeGrp();
             // $this.searchSrvyNm();
         },
-        //설문_명 조회
-        // searchSrvyNm: function() {
-        //     let $this  = this;
-        //     const params = _.cloneDeep($this.params);
-
-        //     $this.codes.srvyNmList = [];
-
-        //     $this.doPost("/ses/stnd/rsltSrchAuthMng/searchSrvyNm.ss", params).then(function(response)
-        //     {
-        //         if ( response.data.rtnCd === '00' )
-        //         {
-        //             $this.codes.srvyNmList = response.data.rtnData.srvyNmList;
-        //         }
-        //         else
-        //         {
-        //             $this.alert(response.data.rtnMsg);    
-        //         }
-        //     });
-        // },
         getQustTypeGrpList() {
 
             let $this  = this;
@@ -438,23 +418,6 @@ export default {
             });
         }
     },
-    // watch: {
-    //     'params.srvyDivCd': function(newVal, oldVal) {
-    //         let $this = this;
-    //         console.log(newVal);
-    //         let list = _.filter($this.qustTypeGrpList, function(qustTypeGrp) { return qustTypeGrp.srvyDivCd === newVal; });
-    //         console.log(list);
-    //         $this.codes.qustTypeGrpList = list;
-    //     }
-    // },
-    // watch: {
-    //     'codes.srvyDivCdList': function(newVal, oldVal) {
-    //         console.log(newVal, oldVal);
-    //         if ( !!newVal && !oldVal) {
-    //             this.searchQustInfo();
-    //         }
-    //     }
-    // },
     mounted: function() {
         let $this = this;
         $this.init();
