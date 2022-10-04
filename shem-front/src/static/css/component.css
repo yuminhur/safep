@@ -40,6 +40,7 @@
     background-color:#F3F5FA;
     border:1px solid #CDD2DD;
     padding:8px 3px;
+    justify-content: center;
 }
 .p-datatable {font-size:12px;}
 .p-datatable .p-datatable-thead > tr > th:first-child {border-left:0px;}
@@ -90,7 +91,7 @@
     border-left: 0px;
     justify-content: center;
 }
-
+.p-treetable-flex-scrollable .p-treetable-wrapper {font-size:12px;}
 .p-treetable .p-treetable-tbody > tr > td .p-treetable-toggler {width:1rem;height:1rem;}
 .p-treetable-scrollable .p-treetable-tbody > tr > td:first-child {justify-content:flex-start;}
 
@@ -129,6 +130,7 @@
     box-sizing: border-box;
 }
 .registration_btn:hover {background-color:rgb(0,36,82,0.1) !important;border:1px solid #002452 !important;color:#002452 !important;transition:0.3s;}
+.p-datatable-resizable .p-datatable-thead > tr > th {border:1px solid #CDD2DD;border-right:0px !important;}
 
 /*Tree*/
 .p-treenode {font-size:13px;background-color: #fff;}

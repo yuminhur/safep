@@ -69,7 +69,7 @@
                 <!-- 리스트 -->
                 <Column v-for="col of codes.colModels" :key="col.field" :field="col.field"  :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
                 <template #empty>
-                    {{paging.noData}}
+                    <div class="nodata_alret" style="background-color:#fff;z-index:10">{{paging.noData}}</div>
                 </template>
             </DataTable>
         </div>
