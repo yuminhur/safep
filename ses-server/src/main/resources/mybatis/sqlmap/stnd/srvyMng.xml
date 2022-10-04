@@ -112,6 +112,7 @@
 	                            WHEN CD.C_DATE BETWEEN SB.SRVY_PER_FR AND SB.SRVY_PER_TO THEN '진행중'
 	                            WHEN CD.C_DATE &gt; SB.SRVY_PER_TO THEN '완료'
 	                        END AS PRGS_STAT_NM,
+	                        SB.QUST_TYPE_GRP_NO,
 	                        QB.QUST_CNT,
 	                        ST.TRGT_CNT,
 	                        SA.SRCH_CNT,
@@ -169,6 +170,7 @@
 				            RETRY_PER_TO,
 				            PRGS_STAT_CD,
 				            PRGS_STAT_NM,
+				            QUST_TYPE_GRP_NO,
 				            QUST_CNT,
 				            TRGT_CNT,
 				            SRCH_CNT,
