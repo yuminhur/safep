@@ -36,12 +36,12 @@
 			  , (SELECT COUNT(TSQB.QUST_NO)	
 				  FROM   TB_SES_QUST_BASE TSQB
 				  WHERE  1=1
-				  AND    TSQB.SRVY_NO = SB.SRVY_NO
+				 -- AND    TSQB.SRVY_NO = SB.SRVY_NO
 				  AND    TSQB.QUST_TYPE_GRP_NO = SB.QUST_TYPE_GRP_NO ) AS QUST_TOT_CNT     --총_문항_수
 			  , (SELECT COUNT(TSQB.QUST_NO)	                           
 			     FROM   TB_SES_QUST_BASE TSQB                          
 				  WHERE  1=1                                           
-			 	  AND    TSQB.SRVY_NO = SB.SRVY_NO                     
+			 --	  AND    TSQB.SRVY_NO = SB.SRVY_NO                     
 			 	  AND    TSQB.QUST_TYPE_GRP_NO = SB.QUST_TYPE_GRP_NO   
 			 	  AND    (   TSQB.QUST_TYPE_CD_LRG='AAA09'             
 			 	          OR TSQB.QUST_TYPE_CD_MID='AAA09'             
