@@ -39,7 +39,7 @@
                         </div>
                     </div>
                 </li>
-                <li><Button label="검색" class="p-button-sm search_btn" v-on:click="btnSearch"></Button></li>
+                <li><Button label="검색" class="p-button-sm search_btn" v-on:click="searchSrvyMngList()"></Button></li>
             </ul>
         </div>
         <div class="border_box test" style="height:calc(100vh - 380px)">
@@ -384,6 +384,9 @@ export default {
             $this.$refs.srvyReg.openUdtPopup(srvyNo);
         },
         qustReg(row) {
+            
+            console.log('jcw qustReg row ::  ', row);
+
             router.push({
                 name: 'ses/stnd/qustMng'
             });
