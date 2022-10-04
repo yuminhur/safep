@@ -18,6 +18,9 @@
 <script>
 import FileUpload from 'primevue/fileupload';
 import baseMixins from '@/views/mixins/baseMixins.vue'
+import {SessionUtil}  from '@/utils/sessionUtil.js'
+import {WebUtil}  from '@/utils/webUtil.js'
+
 
 export default {
     mixins : [baseMixins],
@@ -26,21 +29,32 @@ export default {
     },
     data(){
         return{
+            params:{
+                orgId : ''
+            }
         }
     },
     methods: {
         init(){
-
+            let $this = this;
+            $this.initData();
         },
-        myUploader(event){
+        initData(){
+            let $this = this;
+            let userInfo = SessionUtil.getUserInfo();
+            if (WebUtil.isNotNull(userInfo))
+            {    
+                $this.params.orgId = userInfo.orgId;
+            }
+        }
+      , myUploader(event){
             let $this = this;
             const formData = new FormData();
 
             for(let i = 0; i < event.files.length; i++){
             formData.append("files", event.files[i]);
-            
-            console.log(formData);
         }
+            formData.append("orgId", $this.params.orgId);
             this.doPostForm("/sys/cmon/sample/saveData.sm", formData).then(function(response){
                 if(response.data.rtnCd == "00"){
                     $this.alert("저장 완료");

@@ -85,7 +85,8 @@ export default {
         //설문구분코드 선택
       , selectSrvyDivCd(){
             let $this = this;
-            $this.filterSrvyNm();
+            $this.searchSrvyNm();
+            $this.params.srvyNo = '';
         }
         //설문명 선택
       , selectSrvyNo(){
@@ -129,7 +130,7 @@ export default {
       , async searchSrvyNm(){
             let $this  = this;
             const params =  {  srvyDivCd  : $this.params.srvyDivCd //설문_구분_코드
-                             , divCd      : 'rsltSrchAuth'         //설문_기간_구분_코드(설문 종료 일 이하)
+                             //, divCd      : 'rsltSrchAuth'         //설문_기간_구분_코드(설문 종료 일 이하)
             };
             $this.doPost("/ses/stnd/rsltSrchAuthMng/searchSrvyNm.ss", params).then(function(response)
             {   
@@ -157,12 +158,12 @@ export default {
         } 
       , valid(){
             let $this = this;
-            if ( !$this.params.srvyNo  ) {
-                $this.alert('설문 구분이 없습니다')
+            if ( !$this.params.srvyDivCd  ) {
+                $this.alert('설문 구분을 선택해주세요')
                 return false;
             }
-            if ( !$this.params.srvyDivCd ) {
-                $this.alert('설문 명이 없습니다')
+            if ( !$this.params.srvyNo) {
+                $this.alert('설문 명을 선택해주세요')
                 return false;
             }
             if ( !$this.params.srchInsertList || $this.params.srchInsertList.length == 0 ) {
