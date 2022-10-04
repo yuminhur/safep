@@ -60,16 +60,16 @@
                         <Column header="시행 연도" style="width:6%" />
                         <Column header="설문 구분" style="width:10%" />
                         <Column header="설문 명"   style="width:14%" />
-                        <Column header="소속"      style="width:28%" />
-                        <Column header="성명"      style="width:14%"/>
-                        <Column header="직급"      style="width:14%"/>
-                        <Column header="ID"        style="width:14%"/>
+                        <Column header="소속"      style="width:40%" />
+                        <Column header="성명"      style="width:10%"/>
+                        <Column header="직급"      style="width:10%"/>
+                        <Column header="ID"        style="width:10%"/>
                     </Row>
                 </ColumnGroup>
                 <!-- 리스트 -->
                 <Column v-for="col of codes.colModels" :key="col.field" :field="col.field"  :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
                 <template #empty>
-                    <div class="nodata_alret" style="background-color:#fff;z-index:10">{{paging.noData}}</div>
+                    <div class="nodata_alret" style="background-color:#fff;margin-top:20px">{{paging.noData}}</div>
                 </template>
             </DataTable>
         </div>
@@ -218,13 +218,13 @@ export default {
             let $this = this;
             $this.codes.colModels  = 
             ([          
-                {field: "srvyEnfcYy"         , header: "시행 연도"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'6%'}  ,headerStyle: {'max-width':'6%'}   },
-                {field: "srvyDivCdNm"        , header: "설문 구분"      , hidden : false ,  sortable: true , bodyStyle: {'width':'10%'}                         ,headerStyle: {'max-width':'10%'}     },
-                {field: "srvyNm"             , header: "설문 명"        , hidden : false ,  sortable: true , bodyStyle: {'width':'14%'}                         ,headerStyle: {'max-width':'14%'}     },
-                {field: "trgtUserOrgFullNm"  , header: "소속"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left' , 'width':'28%'}     },
-                {field: "trgtUserNm"         , header: "성명"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center', 'width':'14%'}     },
-                {field: "titleNm"            , header: "직급"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center', 'width':'14%'}     },
-                {field: "trgtUserId"         , header: "ID"             , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left', 'width':'14%'}     },
+                {field: "srvyEnfcYy"         , header: "시행 연도"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'6.04%'}  ,headerStyle: {'max-width':'6%'}   },
+                {field: "srvyDivCdNm"        , header: "설문 구분"      , hidden : false ,  sortable: true , bodyStyle: {'width':'10.01%'}                         ,headerStyle: {'max-width':'10%'}     },
+                {field: "srvyNm"             , header: "설문 명"        , hidden : false ,  sortable: true , bodyStyle: {'width':'13.99%'}                         ,headerStyle: {'max-width':'14%'}     },
+                {field: "trgtUserOrgFullNm"  , header: "소속"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left' , 'width':'39.99%' , 'align-items' : 'flex-start' , 'display':'flex'}     },
+                {field: "trgtUserNm"         , header: "성명"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center', 'width':'10.01%'}     },
+                {field: "titleNm"            , header: "직급"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center', 'width':'9.99%'}     },
+                {field: "trgtUserId"         , header: "ID"             , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left', 'width':'10.01%'}     },
             ])
         },
         //설문대상 기본 조회

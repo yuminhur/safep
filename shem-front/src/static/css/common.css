@@ -373,6 +373,7 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .report_view {font-weight:bold;text-decoration: underline;}
 .report_view_disabled {font-weight:bold;text-decoration:none; opacity:20%;}
 .nodata_alret {width:100% !important;position: absolute;left:0;border-bottom:1px solid #e3e3e3;margin-top:1.5rem;padding:10px 0px;}
+.p-datatable-emptymessage {background-color: #fff;}
 .srch .p-datatable {font-size:14px !important;line-height:1.3rem;}
 
 /*평가 실시 현황 및 이력*/
