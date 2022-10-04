@@ -2,13 +2,20 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <mapper namespace = "stnd.qustMng">
-  
+
+	<select id="searchQustTypeGrp" resultType="MybatisMap">
+    SELECT  QUST_TYPE_GRP_NO
+           ,QUST_TYPE_GRP_NM
+           ,SRVY_DIV_CD
+    FROM    TB_SES_QUST_TYPE_BASE
+    WHERE   DEL_YN = 'N'
+	</select>
+	
     <!-- 질문유형 분류조회 -->
 	<select id="searchQustType" resultType="MybatisMap">
 	WITH QUST_TYPE_TMP AS
 	(
-		SELECT  #{srvyNo}                          AS SRVY_NO
-		       ,A.QUST_TYPE_GRP_NO
+		SELECT  A.QUST_TYPE_GRP_NO
 		       ,(SELECT FILT_VAL_1
 	             FROM   SHEM_MAIN.TB_SHEM_CD_DETL
 	             WHERE  CD_GRP = 'SRVY_DIV_CD'
@@ -25,10 +32,7 @@
 		WHERE  1 = 1
 		AND    A.DEL_YN           = 'N'
 		AND    B.DEL_YN           = 'N'
-		AND    EXISTS (SELECT 1
-		               FROM   TB_SES_SRVY_BASE
-		               WHERE  QUST_TYPE_GRP_NO = A.QUST_TYPE_GRP_NO
-		               AND    SRVY_NO          = #{srvyNo})
+		AND    A.QUST_TYPE_GRP_NO = #{qustTypeGrpNo}
 		START WITH A.UPPR_TYPE_CD = (SELECT FILT_VAL_1
 	                                 FROM   SHEM_MAIN.TB_SHEM_CD_DETL
 	                                 WHERE  CD_GRP = 'SRVY_DIV_CD'
@@ -46,8 +50,7 @@
     </select>
 
     <select id="searchQust" resultType="MybatisMap">
-	SELECT  A.SRVY_NO
-           ,A.QUST_NO
+	SELECT  A.QUST_NO
            ,A.QUST_TYPE_GRP_NO
            ,A.QUST_ORDR
            ,A.QUST_CNTN
@@ -59,10 +62,7 @@
            ,A.PSTG_YN
     FROM   TB_SES_QUST_BASE A
     WHERE  A.DEL_YN  = 'N'
-    AND    A.SRVY_NO = #{srvyNo}
-    AND    A.QUST_TYPE_GRP_NO = (SELECT QUST_TYPE_GRP_NO
-                                 FROM   TB_SES_SRVY_BASE
-                                 WHERE  SRVY_NO = #{srvyNo})
+    AND    A.QUST_TYPE_GRP_NO = #{qustTypeGrpNo}
     ORDER BY A.QUST_NO
     </select>
     
@@ -80,12 +80,10 @@
                 ELSE MAX(QUST_NO) + 1
            END 
     FROM   TB_SES_QUST_BASE
-    WHERE  SRVY_NO = #{srvyNo}
     </selectKey>    
     INSERT INTO TB_SES_QUST_BASE
 	(
-		 SRVY_NO
-		,QUST_NO
+		 QUST_NO
 		,QUST_TYPE_GRP_NO
 		,QUST_ORDR
 		,QUST_CNTN
@@ -103,8 +101,7 @@
 	)
 	VALUES
 	(
-		 #{srvyNo}
-	    ,#{qustNo}
+		 #{qustNo}
 		,#{qustTypeGrpNo}
 		,#{qustOrdr}
 		,#{qustCntn}
@@ -132,7 +129,6 @@
 		  ,SAFE_KNLG_YN   = #{safeKnlgYn}
 		  ,PSTG_YN        = #{pstgYn}
     WHERE  1 = 1
-    AND    SRVY_NO = #{srvyNo}
     AND    QUST_NO = #{qustNo}
     </update>
     
@@ -140,9 +136,8 @@
 	UPDATE TB_SES_QUST_BASE
 	SET    DEL_YN         = 'Y'
 	      ,UPDATE_DT      = SYSDATE
-		  ,UPDATE_USER_ID = 'updateUserId'
-	WHERE  SRVY_NO = #{srvyNo}
-	AND    QUST_NO = #{qustNo}
+		  ,UPDATE_USER_ID = '#{updateUserId}'
+	WHERE  QUST_NO = #{qustNo}
     </update>
     
 </mapper>

@@ -37,6 +37,20 @@ public class QustMngController
 		return rtnMsg;
 	}
 	
+	@RequestMapping("/stnd/qustMng/searchQustTypeGrp.ss")
+	public RtnMsg<Map<String, Object>> searchQustTypeGrp(@RequestBody Map<String, String> params)
+	{
+		List<Map<String, String>> qustTypeGrpList = qustMngService.searchQustTypeGrp(params);
+		
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+		Map<String, Object> rtnMap = new HashMap<>();
+		
+		rtnMap.put("qustTypeGrpList", qustTypeGrpList);
+		rtnMsg.setRtnData(rtnMap);
+		
+		return rtnMsg;
+	}
+	
 	@RequestMapping("/stnd/qustMng/searchQustType.ss")
 	public RtnMsg<Map<String, Object>> searchQustType(@RequestBody Map<String, String> params)
 	{

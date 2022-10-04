@@ -22,6 +22,11 @@ public class QustMngServiceImpl implements QustMngService
 	@Resource(name="sqlSessionTemplate")
 	private SqlSessionTemplate dao;
 	
+	public List<Map<String, String>> searchQustTypeGrp(Map<String, String> params)
+	{
+		return dao.selectList("stnd.qustMng.searchQustTypeGrp", params);
+	}
+	
 	public List<Map<String, String>> searchQustType(Map<String, String> params)
 	{
 		return dao.selectList("stnd.qustMng.searchQustType", params);

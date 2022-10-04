@@ -5,6 +5,8 @@ import java.util.Map;
 
 public interface QustMngService
 {
+	public List<Map<String, String>> searchQustTypeGrp(Map<String, String> params);
+	
 	public List<Map<String, String>> searchQustType(Map<String, String> params);
 	
 	public List<Map<String, String>> searchQust(Map<String, String> params);
