@@ -8,8 +8,8 @@
                     <Dropdown v-model="params.srvyDivCd" :options="codes.srvyDivCdList" optionLabel="cdNm" optionValue="cdVal" placeholder="설문구분" @change="selectSrvyDivCd"/>
                 </li>
                 <li>
-                    <span class="dot_text">설문명</span>
-                    <Dropdown v-model="params.srvyNo" :options="codes.srvyNmList" optionLabel="srvyNm" optionValue="srvyNo" placeholder="설문명" :disabled="params.srvyDivCd == '' || codes.srvyNmList == '' " v-on:change="searchQustInfo"/>
+                    <span class="dot_text">질문유형</span>
+                    <Dropdown v-model="params.qustTypeGrpNo" :options="codes.qustTypeGrpList" optionLabel="qustTypeGrpNm" optionValue="qustTypeGrpNo" placeholder="질문유형" v-on:change="searchQustInfo"/>
                 </li>
                 <li><a class="search_btn" @click="searchQustInfo">검색</a></li>
             </ul>
@@ -132,7 +132,7 @@
                 </DataTable>
             </Panel>
             <div v-show="qustTypeList.length===0" style="margin-top:31vh;">
-                설문명을 선택해주세요
+                질문유형을 선택해주세요
             </div>
         <a v-if="qustTypeList.length>0" class="btn_next_m" @click="saveData">저장</a>
         </div>
@@ -159,20 +159,22 @@ export default {
     data: function() {
 		return {
             params: {
-                srvyEnfcYy: '',
-                srvyDivCd : '',
-                srvyNo    : '',
+                srvyEnfcYy   : '',
+                srvyDivCd    : '',
+                qustTypeGrpNo: '',
             },
             codes: {
-                srvyEnfcYyList: [],
-                srvyDivCdList : [],
-                srvyNmList    : [],
-                examList      : [],
-                ynList        : [
+                srvyEnfcYyList : [],
+                srvyDivCdList  : [],
+                qustTypeGrpList: [],
+                srvyNmList     : [],
+                examList       : [],
+                ynList         : [
                     {cdVal: 'Y', cdNm: 'Y'},
                     {cdVal: 'N', cdNm: 'N'}
                 ]
             },
+            qustTypeGrpList: [],
             qustTypeList: [],
             noData      : ''
         }
@@ -189,10 +191,10 @@ export default {
             let srvyInfo = $this.WebUtil.getStorageData("srvyMngQust");
             if ( !!srvyInfo ) {
                 $this.WebUtil.removeStorageData("srvyMngQust")
-                $this.params.srvyEnfcYy = srvyInfo.srvyEnfcYy;
-                $this.params.srvyDivCd  = srvyInfo.srvyDivCd;
-                $this.params.srvyNo     = srvyInfo.srvyNo;
-                $this.searchSrvyNm();
+                $this.params.srvyEnfcYy    = srvyInfo.srvyEnfcYy;
+                $this.params.srvyDivCd     = srvyInfo.srvyDivCd;
+                $this.params.qustTypeGrpNo = srvyInfo.qustTypeGrpNo;
+                // $this.searchSrvyNm();
                 $this.searchQustInfo();
             }
         },
@@ -205,40 +207,72 @@ export default {
 
             // 설문구분
             $this.getCmonCdList("SRVY_DIV_CD", $this.codes.srvyDivCdList);
+
+            // 설문유형그룹
+            $this.getQustTypeGrpList();
         },
 
         //시행_연도-선택
         selectSrvyEnfcYy: function() {
             let $this = this;
-            $this.params.srvyDivCd = '';
-            $this.params.srvyNo    = '';
-            $this.qustTypeList     = [];
+            $this.params.srvyDivCd     = '';
+            $this.params.qustTypeGrpNo = '';
+            $this.qustTypeList         = [];
         }, 
         //설문_구분_선택
         selectSrvyDivCd: function() {
             let $this = this;
-            $this.params.srvyNo = '' ;
-            $this.qustTypeList  = [];
-            $this.searchSrvyNm();
+            $this.params.qustTypeGrpNo = '';
+            $this.qustTypeList         = [];
+            $this.filteredQustTypeGrp();
+            // $this.searchSrvyNm();
         },
         //설문_명 조회
-        searchSrvyNm: function() {
+        // searchSrvyNm: function() {
+        //     let $this  = this;
+        //     const params = _.cloneDeep($this.params);
+
+        //     $this.codes.srvyNmList = [];
+
+        //     $this.doPost("/ses/stnd/rsltSrchAuthMng/searchSrvyNm.ss", params).then(function(response)
+        //     {
+        //         if ( response.data.rtnCd === '00' )
+        //         {
+        //             $this.codes.srvyNmList = response.data.rtnData.srvyNmList;
+        //         }
+        //         else
+        //         {
+        //             $this.alert(response.data.rtnMsg);    
+        //         }
+        //     });
+        // },
+        getQustTypeGrpList() {
+
             let $this  = this;
             const params = _.cloneDeep($this.params);
 
-            $this.codes.srvyNmList = [];
+            $this.qustTypeGrpList = [];
+            $this.codes.qustTypeGrpList = [];
 
-            $this.doPost("/ses/stnd/rsltSrchAuthMng/searchSrvyNm.ss", params).then(function(response)
+            $this.doPost("/ses/stnd/qustMng/searchQustTypeGrp.ss", params).then(function(response)
             {
                 if ( response.data.rtnCd === '00' )
                 {
-                    $this.codes.srvyNmList = response.data.rtnData.srvyNmList;
+                    $this.qustTypeGrpList = response.data.rtnData.qustTypeGrpList;
+                    $this.codes.qustTypeGrpList = response.data.rtnData.qustTypeGrpList;
                 }
                 else
                 {
                     $this.alert(response.data.rtnMsg);    
                 }
             });
+        },
+        filteredQustTypeGrp() {
+            let $this = this;
+            console.log($this.params.srvyDivCd);
+            let list = _.filter($this.qustTypeGrpList, function(qustTypeGrp) { return qustTypeGrp.srvyDivCd === $this.params.srvyDivCd; });
+            console.log(list);
+            $this.codes.qustTypeGrpList = list;
         },
         searchQustInfo: function() {
             let $this  = this;
@@ -249,8 +283,8 @@ export default {
                 return false;
             }
 
-            if ( WebUtil.isNull(params.srvyNo) ) {
-                $this.alert("설문명을 선택하세요");
+            if ( WebUtil.isNull(params.qustTypeGrpNo) ) {
+                $this.alert("질문유형을 선택하세요");
                 return false;
             }
 
@@ -404,6 +438,15 @@ export default {
             });
         }
     },
+    // watch: {
+    //     'params.srvyDivCd': function(newVal, oldVal) {
+    //         let $this = this;
+    //         console.log(newVal);
+    //         let list = _.filter($this.qustTypeGrpList, function(qustTypeGrp) { return qustTypeGrp.srvyDivCd === newVal; });
+    //         console.log(list);
+    //         $this.codes.qustTypeGrpList = list;
+    //     }
+    // },
     // watch: {
     //     'codes.srvyDivCdList': function(newVal, oldVal) {
     //         console.log(newVal, oldVal);
