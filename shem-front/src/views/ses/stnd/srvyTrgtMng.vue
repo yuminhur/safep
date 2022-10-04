@@ -55,8 +55,19 @@
                         <Button label="대상등록" class="registration_btn p-button-sm" v-on:click="regAuth"></Button>
                     </div>
                 </template>
+                <ColumnGroup type="header">
+                    <Row>
+                        <Column header="시행 연도" style="width:6%" />
+                        <Column header="설문 구분" style="width:10%" />
+                        <Column header="설문 명"   style="width:14%" />
+                        <Column header="소속"      style="width:28%" />
+                        <Column header="성명"      style="width:14%"/>
+                        <Column header="직급"      style="width:14%"/>
+                        <Column header="ID"        style="width:14%"/>
+                    </Row>
+                </ColumnGroup>
                 <!-- 리스트 -->
-                <Column v-for="col of codes.colModels" :key="col.field" :field="col.field" :header="col.header" :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
+                <Column v-for="col of codes.colModels" :key="col.field" :field="col.field"  :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
                 <template #empty>
                     {{paging.noData}}
                 </template>
@@ -74,6 +85,8 @@ import Dropdown    from 'primevue/dropdown'             ;
 import DataTable   from 'primevue/datatable'            ;
 import Button      from 'primevue/button'               ; 
 import Column      from 'primevue/column'               ; 
+import ColumnGroup   from 'primevue/columngroup'
+import Row           from 'primevue/row'
 import baseMixins  from '@/views/mixins/baseMixins.vue' ;
 import {WebUtil  } from '@/utils/webUtil.js'            ;
 import { SessionUtil} from '@/utils/sessionUtil.js'     ; 
@@ -88,6 +101,8 @@ export default {
       , Column
       , Button
       , SrvyTrgtDetl
+      , ColumnGroup
+      , Row
       
     },
     data() {
@@ -203,9 +218,9 @@ export default {
             let $this = this;
             $this.codes.colModels  = 
             ([          
-                {field: "srvyEnfcYy"         , header: "시행 연도"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'6%'}     },
-                {field: "srvyDivCdNm"        , header: "설문 구분"      , hidden : false ,  sortable: true , bodyStyle: {'width':'10%'}                           },
-                {field: "srvyNm"             , header: "설문 명"        , hidden : false ,  sortable: true , bodyStyle: {'width':'14%'}                           },
+                {field: "srvyEnfcYy"         , header: "시행 연도"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'6%'}  ,headerStyle: {'max-width':'6%'}   },
+                {field: "srvyDivCdNm"        , header: "설문 구분"      , hidden : false ,  sortable: true , bodyStyle: {'width':'10%'}                         ,headerStyle: {'max-width':'10%'}     },
+                {field: "srvyNm"             , header: "설문 명"        , hidden : false ,  sortable: true , bodyStyle: {'width':'14%'}                         ,headerStyle: {'max-width':'14%'}     },
                 {field: "trgtUserOrgFullNm"  , header: "소속"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left' , 'width':'28%'}     },
                 {field: "trgtUserNm"         , header: "성명"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center', 'width':'14%'}     },
                 {field: "titleNm"            , header: "직급"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center', 'width':'14%'}     },
