@@ -384,9 +384,6 @@ export default {
             $this.$refs.srvyReg.openUdtPopup(srvyNo);
         },
         qustReg(row) {
-            
-            console.log('jcw qustReg row ::  ', row);
-
             router.push({
                 name: 'ses/stnd/qustMng'
             });
