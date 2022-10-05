@@ -210,7 +210,7 @@ export default {
             //설문_구분_역선택
             let _srvyDivCd = $this.codes.srvyNmList.filter(item=> item.srvyNo == $this.params.srvyNo);
             $this.params.srvyDivCd = (_srvyDivCd[0].srvyDivCd);
-            $this.searchSrvyTrgtBase(true);
+            //$this.searchSrvyTrgtBase(true);
         },
         //설문대상 기본 그리드 init
         initGridSrchBase()
