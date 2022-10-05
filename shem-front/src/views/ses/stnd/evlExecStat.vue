@@ -30,7 +30,7 @@
                                 </div>
                                 <div class="search_area">
                                     <Dropdown v-model="params.srvyDivCd" :options="codes.srvyDivCdList" optionLabel="cdNm" optionValue="cdVal" v-on:change="selectSrvyDivCd" />
-                                    <InputText v-model="params.srvyNm" v-on:keyup.enter="searchEvlExecStat(true)" />
+                                    <InputText v-model="params.srvyNm" v-on:keyup.enter="searchEvlExecStat(true)" placeholder="설문명"/>
                                     <Button label="검색" class="p-button-sm" v-on:click="searchEvlExecStat(true)" ></Button>
                                 </div>
                             </div>

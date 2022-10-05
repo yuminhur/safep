@@ -140,7 +140,7 @@ export default {
         initCodeList: function()
         {
             let $this = this;
-            $this.getCmonCdList("REF_DIV_CD", $this.codes.refDivCdList); //참고치_구분_코드_리스트
+            $this.getCmonCdList("REF_DIV_CD", $this.codes.refDivCdList, null,'Y'); //참고치_구분_코드_리스트
             $this.searchQustTypeGrpList();
         },
         //질문유형그룹 조회
