@@ -36,12 +36,12 @@
 			    WHERE 1=1
 			   AND   CG.USE_YN = 'Y' 
 			   AND   CD.CD_GRP = 'WORK_AREA_CD'
-			   AND   CD.CD_VAL = '00')                                                       AS WORK_AREA_NM       --대상_구분_코드
+			   AND   CD.CD_VAL = '00')                                                       AS WORK_AREA_NM      --대상_구분_코드
 	         , CASE WHEN SB.SRVY_PER_TO &gt;= TO_CHAR(SYSDATE, 'YYYYMMDD') THEN 'N' ELSE 'Y' END SRVY_END_YN      --설문_종료_여부
-	         , SRT.TRGT_USER                                                                 AS TRGT_USER_CNT    --대상자 수
-	         , SRT.CPL_USER  ||' / '||SRT.TRGT_USER                                          AS CPL_USER_CNT     --실시자 수
-	         , SRT.INCPL_USER ||' / '||SRT.TRGT_USER                                         AS INCPL_USER_CNT   --미실시자 수
-	         , ROUND(SRT.CPL_USER / SRT.TRGT_USER * 100,1)                                   AS CPL_PER          --참여율
+	         , SRT.TRGT_USER                                                                 AS TRGT_USER_CNT     --대상자 수
+	         , SRT.CPL_USER                                                                  AS CPL_USER_CNT      --실시자 수
+	         , SRT.INCPL_USER                                                                AS INCPL_USER_CNT    --미실시자 수
+	         , ROUND(SRT.CPL_USER / SRT.TRGT_USER * 100,1)                                   AS CPL_PER           --참여율
 	         , NH.NOTI_TYPE_CD                                                               AS NOTI_TYPE_CD
 	         , (SELECT CD.CD_NM FROM  SHEM_MAIN.TB_SHEM_CD_GRP CG
 	         	                INNER JOIN SHEM_MAIN.TB_SHEM_CD_DETL CD 
@@ -145,8 +145,8 @@
 		        AND   CD.CD_GRP = 'WORK_AREA_CD'
 		        AND   CD.CD_VAL = STC.WORK_AREA)                                             AS WORK_AREA_NM       --대상_구분_코드_명
 		     , STC.TRGT_USER                                                                 AS  TRGT_USER_CNT    --대상자 수
-		     , STC.CPL_USER  ||' / '||STC.TRGT_USER                                          AS  CPL_USER_CNT     --실시자 수
-		     , STC.INCPL_USER ||' / '||STC.TRGT_USER                                         AS  INCPL_USER_CNT    --미실시자 수
+		     , STC.CPL_USER                                                                  AS  CPL_USER_CNT     --실시자 수
+		     , STC.INCPL_USER                                                                AS  INCPL_USER_CNT    --미실시자 수
 		     , ROUND(STC.CPL_USER / STC.TRGT_USER * 100,1)                                   AS  CPL_PER          --참여율   
 	         , NH.NOTI_TYPE_CD                                                               AS NOTI_TYPE_CD
 		     , (SELECT CD.CD_NM FROM  SHEM_MAIN.TB_SHEM_CD_GRP CG
@@ -292,8 +292,8 @@
 				   AND   CG.USE_YN = 'Y' 
 				   AND   CD.CD_GRP = 'WORK_AREA_CD'
 				   AND   CD.CD_VAL = '00')                                                       AS WORK_AREA_NM       --대상_구분_코드
-		         , SRT.CPL_USER  ||' / '||SRT.TRGT_USER                                          AS CPL_USER_CNT     --실시자 수
-		         , SRT.INCPL_USER ||' / '||SRT.TRGT_USER                                         AS INCPL_USER_CNT   --미실시자 수
+		         , SRT.CPL_USER                                                                  AS CPL_USER_CNT     --실시자 수
+		         , SRT.INCPL_USER                                                                AS INCPL_USER_CNT   --미실시자 수
 		         , ROUND(SRT.CPL_USER / SRT.TRGT_USER * 100,1)                                   AS CPL_PER          --참여율
 		         , (SELECT CD.CD_NM FROM  SHEM_MAIN.TB_SHEM_CD_GRP CG
 		         	                INNER JOIN SHEM_MAIN.TB_SHEM_CD_DETL CD 
@@ -361,10 +361,11 @@
 			        WHERE 1=1
 			        AND   CG.USE_YN = 'Y' 
 			        AND   CD.CD_GRP = 'WORK_AREA_CD'
-			        AND   CD.CD_VAL = STC.WORK_AREA)                                             AS WORK_AREA_NM       --대상_구분_코드_명
-			     , STC.CPL_USER  ||' / '||STC.TRGT_USER                                          AS  CPL_USER_CNT     --실시자 수
-			     , STC.INCPL_USER ||' / '||STC.TRGT_USER                                         AS  INCPL_USER_CNT    --미실시자 수
-			     , ROUND(STC.CPL_USER / STC.TRGT_USER * 100,1)                                   AS  CPL_PER          --참여율   
+			        AND   CD.CD_VAL = STC.WORK_AREA)                                             AS WORK_AREA_NM      --대상_구분_코드_명
+			     , STC.TRGT_USER_CNT                                                             AS TRGT_USER_CNT     --대상자 수
+			     , STC.CPL_USER                                                                  AS CPL_USER_CNT      --실시자 수
+			     , STC.INCPL_USER                                                                AS INCPL_USER_CNT    --미실시자 수
+			     , ROUND(STC.CPL_USER / STC.TRGT_USER * 100,1)                                   AS CPL_PER           --참여율   
 			     , (SELECT CD.CD_NM FROM  SHEM_MAIN.TB_SHEM_CD_GRP CG
 			   	                  INNER JOIN SHEM_MAIN.TB_SHEM_CD_DETL CD 
 				                             ON CG.CD_GRP = CD.CD_GRP
