@@ -1,15 +1,15 @@
 <template>
     <div class="w1800 center">
         <div class="border_box_n">
-            <div class="tit_d">설문관리</div>
+            <div class="tit_d">설문 관리</div>
             <ul class="search_list srvymug">
                 <li>
-                    <span class="dot_text">시행연도</span><br>
-                    <Dropdown v-model="selectedSrvyEnfcYy" :options="srvyEnfcYyList" optionLabel="val" placeholder="시행년도" />
+                    <span class="dot_text">시행년도</span><br>
+                    <Dropdown v-model="selectedSrvyEnfcYy" :options="srvyEnfcYyList" optionLabel="val" />
                 </li>
                 <li>
                     <span class="dot_text">설문구분</span><br>
-                    <Dropdown v-model="selectedSrvyDiv" :options="srvyDivList" optionLabel="cdNm" placeholder="설문구분" />
+                    <Dropdown v-model="selectedSrvyDiv" :options="srvyDivList" optionLabel="cdNm" />
                 </li>
                 <li>
                     <span class="dot_text">설문명</span><br>
@@ -210,7 +210,7 @@ export default {
             srvyEnfcYyList:     [],
             srvyDivList:        [],
             selectedSrvyEnfcYy: {key: '', val:''},
-            selectedSrvyDiv:    [],
+            selectedSrvyDiv:    {cdVal: '', cdNm:''},
             selectedSrvyPerFr:  '',
             selectedSrvyPerTo:  '',
             prntSearch:         false,
@@ -225,36 +225,38 @@ export default {
 
             $this.initData();
         },
-        initData: function() {
+        async initData() {
             let $this = this;
 
-            $this.searchCdList();
-            $this.searchCmonCdList();
+            await $this.searchCdList();
+            await $this.searchCmonCdList();
+            $this.selectedSrvyDiv.cdNm = '전체';
+            $this.selectedSrvyEnfcYy.val = '전체';
         },
         enterKey: function()
         {
             let $this = this;
             $this.btnSearch(true);
         },
-        searchCmonCdList: function() {
+        async searchCmonCdList() {
             let $this = this;
 
-            this.getCmonCdList("SRVY_DIV_CD", $this.srvyDivList, function(data) {   
+            await this.getCmonCdList("SRVY_DIV_CD", $this.srvyDivList, function(data) {                   
                 $this.btnSearch(true);
             }, 'Y');
         },
-        searchCdList: function() {
+        async searchCdList() {
             let $this = this;
 
             $this.srvyEnfcYyList = [];
             
-            $this.doPost('/ses/stnd/srvyMng/srvyEnfcYyList.ss').then(function(response) {
+            await $this.doPost('/ses/stnd/srvyMng/srvyEnfcYyList.ss').then(function(response) {
                 if(response.data["rtnCd"] == '00') {
                     if (!!response.data["rtnData"]) {
                         $this.srvyEnfcYyList.push({'key': "", 'val': "전체"});
                         $.each(response.data["rtnData"]["srvyEnfcYyList"], function(index, item){
                             $this.srvyEnfcYyList.push({'key': item.srvyEnfcYy, 'val': item.srvyEnfcYy + '년'});
-                        });
+                        });                        
                     }
                     
                 } else {
@@ -275,7 +277,7 @@ export default {
             // 조회 조건 '설문기간' 유효성 검사 및 날짜 포매팅.            
             if(!$this.chkValid()) {
                 return false;
-            }               
+            }
             
             if(clickYn) {
                 $this.params.currentIndex = 0;
