@@ -103,7 +103,8 @@ public class evlExecStatController {
   		String[] arrHeader = {   "설문 명"            
 				   			   , "설문 기한"   
   							   //, "남은 일자"         
-  							   , "대상"   
+  							   , "대상"    
+  							   , "전체"   
   							   , "실시자"       
   							   , "미실시자"       
   							   , "참여율(%)"       
@@ -123,6 +124,7 @@ public class evlExecStatController {
   			data.add(XUtil.changeDate(String.valueOf(info.get("srvyPerTo")),10));       //설문 기한      
   			//data.add(String.valueOf(info.get("remdProd")));        //남은 일자      
   			data.add(info.get("workAreaNm"));                      //대상
+  			data.add(String.valueOf(info.get("trgtUserCnt")));      //전체      
   			data.add(String.valueOf(info.get("cplUserCnt")));      //실시자        
   			data.add(String.valueOf(info.get("incplUserCnt")));    //미실시자        
   			data.add(XUtil.nvl(String.valueOf(info.get("cplPer"))));          //참여율        
