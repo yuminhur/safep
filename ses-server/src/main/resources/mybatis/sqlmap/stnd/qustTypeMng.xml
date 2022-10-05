@@ -4,10 +4,12 @@
 <mapper namespace="stnd.qustTypeMng">
 	
 	<select id="searchSrvyDivCdList" resultType="MybatisMap">
-	SELECT      DISTINCT SRVY_DIV_CD, (SELECT CD_NM FROM SHEM_MAIN.TB_SHEM_CD_DETL X WHERE CD_GRP = 'SRVY_DIV_CD' AND A.SRVY_DIV_CD = X.CD_VAL) AS SRVY_DIV_NM
-	FROM        SHEM_HEALTH.TB_SES_QUST_TYPE_BASE A
+	SELECT      CD_VAL AS SRVY_DIV_CD, CD_NM AS SRVY_DIV_NM
+	FROM        SHEM_MAIN.TB_SHEM_CD_DETL
 	WHERE       1=1
-	AND         DEL_YN = 'N'
+	AND         CD_GRP = 'SRVY_DIV_CD'
+	AND			USE_YN = 'Y'
+	ORDER BY    SORT_ORDR
 	</select>
 	
 	<!-- 질문_유형_관리 조회 : qustBase -->
