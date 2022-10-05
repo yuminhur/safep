@@ -96,7 +96,8 @@
            ,CASE WHEN BIRTH_DT = '00000000' THEN NULL ELSE BIRTH_DT END AS BIRTH_DT           
            ,BIRTH_GBN           
            ,SHARE_YN           
-           ,UP_ORG_ID       
+           ,UP_ORG_ID
+           ,EMP_TYPE       
     FROM    COVI_SMART4J.V_IF_SHE_IRIS_ORG_PERSON
     </select>
 

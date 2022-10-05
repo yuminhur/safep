@@ -226,6 +226,7 @@
         ,BIRTH_GBN           
         ,SHARE_YN           
         ,UP_ORG_ID    
+        ,EMP_TYPE
 	 )
 	 VALUES
 	 (
@@ -251,6 +252,7 @@
         ,#{birthGbn}
         ,#{shareYn}
         ,#{upOrgId}
+        ,#{empType}
 	 )
     </insert>
     

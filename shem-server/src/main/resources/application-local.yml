@@ -14,9 +14,9 @@ spring:
         connection-test-query: SELECT 1 FROM DUAL
       secondary: 
         driver-class-name: com.tmax.tibero.jdbc.TbDriver
-        jdbc-url: jdbc:tibero:thin:@172.31.1.122:8629:NIRIS
-        username: INSA_USER
-        password: insaU$er
+        jdbc-url: jdbc:tibero:thin:@10.92.28.6:8010:NIRIS
+        username: EAI_USER
+        password: eai_user2022
         connection-test-query: SELECT 1 FROM DUAL
         
 logging:
