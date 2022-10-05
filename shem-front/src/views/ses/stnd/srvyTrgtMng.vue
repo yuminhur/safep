@@ -22,10 +22,10 @@
                     <span class="dot_text">성명</span>
                     <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.trgtUserNm" placeholder="성명" v-on:keyup.enter="searchSrvyTrgtBase(true)" />
                 </li>
-                <li>
+                <!-- <li>
                     <span class="dot_text">ID</span>
                     <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.trgtUserId" placeholder="ID" v-on:keyup.enter="searchSrvyTrgtBase(true)" />
-                </li>
+                </li> -->
                 <li><a class="search_btn" v-on:click="searchSrvyTrgtBase(true)">검색</a></li>
             </ul>
         </div>
