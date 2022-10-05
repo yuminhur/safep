@@ -40,6 +40,7 @@
                         <Column field= "srvyPerTo"    header="설문 기한"  bodyStyle="text-align: center"/>
                         <!-- <Column field= "remdProd"     header="남은 일자"  bodyStyle="text-align: center"/> -->
                         <Column field= "workAreaNm"   header="대상"       bodyStyle="text-align: center"/>
+                        <Column field= "trgtUserCnt"  header="전체"     bodyStyle="text-align: center"/>
                         <Column field= "cplUserCnt"   header="실시자"     bodyStyle="text-align: center"/>
                         <Column field= "incplUserCnt" header="미실시자 "  bodyStyle="text-align: center"/>
                         <Column field= "cplPer"       header="참여율(%)"  bodyStyle="text-align: center"/>
