@@ -10,10 +10,10 @@
                 <span class="dot_text">성명</span>
                 <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model.trim="params.displayName" placeholder="성명" v-on:keyup.enter="searchRsltSrchAuth(true)"/>
             </li>
-            <li>
+            <!-- <li>
                 <span class="dot_text">ID</span>
                 <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model.trim="params.socialPerId" placeholder="ID" v-on:keyup.enter="searchRsltSrchAuth(true)"/>
-            </li>
+            </li> -->
             <li>
                 <Button label="검색" class="search_btn p-button-sm" v-on:click="searchRsltSrchAuth(true)" />
             </li>
