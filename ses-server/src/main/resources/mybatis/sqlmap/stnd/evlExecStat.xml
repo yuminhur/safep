@@ -292,6 +292,7 @@
 				   AND   CG.USE_YN = 'Y' 
 				   AND   CD.CD_GRP = 'WORK_AREA_CD'
 				   AND   CD.CD_VAL = '00')                                                       AS WORK_AREA_NM       --대상_구분_코드
+   			     , SRT.TRGT_USER                                                             AS TRGT_USER_CNT     --대상자 수
 		         , SRT.CPL_USER                                                                  AS CPL_USER_CNT     --실시자 수
 		         , SRT.INCPL_USER                                                                AS INCPL_USER_CNT   --미실시자 수
 		         , ROUND(SRT.CPL_USER / SRT.TRGT_USER * 100,1)                                   AS CPL_PER          --참여율
@@ -362,7 +363,7 @@
 			        AND   CG.USE_YN = 'Y' 
 			        AND   CD.CD_GRP = 'WORK_AREA_CD'
 			        AND   CD.CD_VAL = STC.WORK_AREA)                                             AS WORK_AREA_NM      --대상_구분_코드_명
-			     , STC.TRGT_USER_CNT                                                             AS TRGT_USER_CNT     --대상자 수
+			     , STC.TRGT_USER                                                                 AS TRGT_USER_CNT     --대상자 수
 			     , STC.CPL_USER                                                                  AS CPL_USER_CNT      --실시자 수
 			     , STC.INCPL_USER                                                                AS INCPL_USER_CNT    --미실시자 수
 			     , ROUND(STC.CPL_USER / STC.TRGT_USER * 100,1)                                   AS CPL_PER           --참여율   
