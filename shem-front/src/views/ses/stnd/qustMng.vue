@@ -224,7 +224,6 @@ export default {
             $this.params.qustTypeGrpNo = '';
             $this.qustTypeList         = [];
             $this.filteredQustTypeGrp();
-            // $this.searchSrvyNm();
         },
         getQustTypeGrpList() {
 
@@ -249,10 +248,7 @@ export default {
         },
         filteredQustTypeGrp() {
             let $this = this;
-            console.log($this.params.srvyDivCd);
-            let list = _.filter($this.qustTypeGrpList, function(qustTypeGrp) { return qustTypeGrp.srvyDivCd === $this.params.srvyDivCd; });
-            console.log(list);
-            $this.codes.qustTypeGrpList = list;
+            $this.codes.qustTypeGrpList = _.filter($this.qustTypeGrpList, function(qustTypeGrp) { return qustTypeGrp.srvyDivCd === $this.params.srvyDivCd; });
         },
         searchQustInfo: function() {
             let $this  = this;
@@ -310,7 +306,7 @@ export default {
         saveData: function() {
 
             let $this = this;
-            const srvyInfo = _.find($this.codes.srvyNmList, function(srvy) { return srvy.srvyNo === $this.params.srvyNo; });
+            // const srvyInfo = _.find($this.codes.srvyNmList, function(srvy) { return srvy.srvyNo === $this.params.srvyNo; });
             // if ( moment().diff(srvyInfo.srvyPerFr, 'minutes') > 0 )
             // {
             //     $this.alert("설문시작일자가 지난 질문은 변경할 수 없습니다.");
@@ -376,7 +372,6 @@ export default {
 
             $this.qustTypeList[idx].qustList.push({
                 'id'           : id,
-                'srvyNo'       : $this.qustTypeList[idx].srvyNo,
                 'qustNo'       : '',
                 'qustTypeGrpNo': $this.qustTypeList[idx].qustTypeGrpNo,
                 'qustOrdr'     : 0,

@@ -511,7 +511,7 @@ export default {
             this.doDownExcel('/ses/srvy/workCharEvlRsltSrch/excel.ss', params, subject);
         },
         onNodeSelect: function(node) {
-            console.log(node);
+            // console.log(node);
             let $this = this;
 
             $this.params.orgId  = '';

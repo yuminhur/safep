@@ -489,15 +489,15 @@ export default {
             this.$refs.html2Pdf.generatePdf();
         },
         onProgress: function($event) {
-            console.log('onProgress');
-            console.log($event);
+            // console.log('onProgress');
+            // console.log($event);
         },
         hasStartedGeneration: function() {
-            console.log('hasStartedGeneration');
+            // console.log('hasStartedGeneration');
         },
         hasGenerated: function($event) {
-            console.log('hasGenerated');
-            console.log($event);
+            // console.log('hasGenerated');
+            // console.log($event);
         },
         async beforeDownload ({ html2pdf, options, pdfContent }) {
             // console.log(html2pdf);
@@ -514,7 +514,7 @@ export default {
             }).save()
         },
         hasDownloaded: function($event) {
-            console.log($event);
+            // console.log($event);
         }
     },
     mounted: function() {
