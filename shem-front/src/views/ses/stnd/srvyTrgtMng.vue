@@ -201,7 +201,7 @@ export default {
             let $this = this;
             $this.params.srvyNo = '' ;
             $this.searchSrvyNm(); //설문_명 조회
-            $this.searchSrvyTrgtBase(true);
+            //$this.searchSrvyTrgtBase(true);
         },
         //설문_명 선택
         changeSrvyNm()
