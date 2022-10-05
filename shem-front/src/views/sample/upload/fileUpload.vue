@@ -1,7 +1,5 @@
 <template>
     <FileUpload
-     name="demo[]" 
-     url="./upload" 
      accept="image/*"
      :multiple="true"  
      :fileLimit="10"  
