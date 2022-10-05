@@ -219,7 +219,7 @@ export default {
                 $this.alert('설문 명을 선택해주세요')    
                 return false;
             }
-            $this.searchWorkCharRprtList(true);
+            //$this.searchWorkCharRprtList(true);
         },
         initGrid: function(){
             let $this = this;
