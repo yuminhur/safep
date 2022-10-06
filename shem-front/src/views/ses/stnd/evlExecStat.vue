@@ -293,7 +293,7 @@ export default {
       , sendDtCheck(node){
             let $this = this;
             if ( node.data.workArea === '00') {
-                if(node.data.mailSendAvailYn == 'N' || node.data.sendDt != null || node.data.srvyEndYn == 'Y'){
+                if(node.data.mailSendAvailYn == 'N' && node.data.sendDt != null || node.data.srvyEndYn == 'Y'){
                     return true;
                 } else {
                     return false;
