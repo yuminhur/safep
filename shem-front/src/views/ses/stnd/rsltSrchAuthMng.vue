@@ -93,7 +93,7 @@
                         <Column header="대상자 ID"   style="width:10%"/>
                     </Row>
                 </ColumnGroup>
-                <Column field="result" header="선택" style="width:5%">
+                <Column field="result" header="선택" style="width:5.05%">
                     <template #body="{data}">
                         <Checkbox :name="data" :value="data"  v-model="codes.selectedData"></Checkbox>
                     </template>
@@ -256,10 +256,10 @@ export default {
                 {field: "srvyEnfcYy"         , header: "시행 연도"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center', 'width' : '5%'}  ,headerStyle:{ 'width' : '10%'}   },
                 {field: "srvyDivCdNm"        , header: "설문 구분"      , hidden : false ,  sortable: true , bodyStyle: {'width' : '10%'}                          ,headerStyle:{ 'width' : '10%'}     },
                 {field: "srvyNm"             , header: "설문 명"        , hidden : false ,  sortable: true , bodyStyle: {'width' : '10%'}                          ,headerStyle:{ 'width' : '10%'}     },
-                {field: "srchUserOrgFullNm"  , header: "조회자 소속"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  , 'width' : '20%'}  ,headerStyle:{ 'width' : '20%'}      },
+                {field: "srchUserOrgFullNm"  , header: "조회자 소속"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  , 'width' : '19.99%', 'align-items': 'flex-start'}  ,headerStyle:{ 'width' : '20%'}      },
                 {field: "srchUserNm"         , header: "조회자 성명"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center', 'width' : '5%'}  ,headerStyle:{ 'width' : '10%'}      },
-                {field: "srchUserId"         , header: "조회자 ID"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  , 'width' : '10%'}  ,headerStyle:{ 'width' : '10%'}      },
-                {field: "trgtUserOrgFullNm"  , header: "대상자 소속"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  , 'width' : '20%'}  ,headerStyle:{ 'width' : '20%'}      },
+                {field: "srchUserId"         , header: "조회자 ID"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  , 'width' : '9.99%'}  ,headerStyle:{ 'width' : '10%'}      },
+                {field: "trgtUserOrgFullNm"  , header: "대상자 소속"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  , 'width' : '20%', 'align-items': 'flex-start'}  ,headerStyle:{ 'width' : '20%'}      },
                 {field: "trgtUserNm"         , header: "대상자 성명"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center', 'width' : '5%'}  ,headerStyle:{ 'width' : '10%'}      },
                 {field: "trgtUserId"         , header: "대상자 ID"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  , 'width' : '10%'}  ,headerStyle:{ 'width' : '10%'}      }
             ])
