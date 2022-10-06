@@ -47,7 +47,8 @@
 			               AND OUT.USAGE_STATE  = 'A'
 		    WHERE   1=1
 			AND     RSA.DEL_YN = 'N'
-	        AND     TSB.SRVY_NO      = #{srvyNo}                                               --설문_번호         
+		<if test="srvyNo        != null and srvyNo        != '' ">	
+	        AND     TSB.SRVY_NO      = #{srvyNo}                                 </if>         --설문_번호         
 	    <if test="srvyEnfcYy        != null and srvyEnfcYy        != '' ">
 	        AND     TSB.SRVY_ENFC_YY = #{srvyEnfcYy}                               </if>       --설문_시행_연도 
 	    <if test="srvyDivCd         != null and srvyDivCd         != '' ">                                 
