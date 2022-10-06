@@ -329,12 +329,12 @@
 		)                                                     
 		SELECT #{srvyNo}                                       AS SRVY_NO
 		     , (   SELECT CASE WHEN MAX(SRCH_AUTH_NO) IS NULL 
-		                       THEN 1 
-		                       ELSE MAX(SRCH_AUTH_NO) + SEQ 
+		                       THEN 0 
+		                       ELSE MAX(SRCH_AUTH_NO)  
 		                  END
 		           FROM   SHEM_HEALTH.TB_SES_RSLT_SRCH_AUTH
 		           WHERE  SRVY_NO = #{srvyNo}
-	           )                                               AS SRCH_AUTH_NO
+	           ) + SEQ                                         AS SRCH_AUTH_NO
 		     , SRCH_USER_ID                                    AS SRCH_USER_ID          
 		     , SRCH_USER_ORG_FULL_ID                           AS SRCH_USER_ORG_FULL_ID 
 		     , SRCH_USER_ORG_FULL_NM                           AS SRCH_USER_ORG_FULL_NM 

@@ -59,8 +59,7 @@ public class RsltSrchAuthMngServiceImpl implements RsltSrchAuthMngService
    //결과조회권한 저장
    @Transactional
    public void saveRsltSrchAuthData(Map<String, Object> params) throws BizException
-   {
-	  log.debug("params얌"+params); 
+   { 
 	  int saveCnt = 0;
 	  if(params.get("crud").equals("D")) {
 		  saveCnt += this.deleteRsltSrchAuthData(params);
