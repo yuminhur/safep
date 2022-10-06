@@ -81,7 +81,7 @@
                 <!-- 리스트 -->
                 <ColumnGroup type="header">
                     <Row>
-                        <Column header="선택"  style="width:5%" />
+                        <Column header="선택"        style="width:5%" />
                         <Column header="시행 년도"   style="width:5%" />
                         <Column header="설문 구분"   style="width:10%" />
                         <Column header="설문 명"     style="width:10%" />
