@@ -1,16 +1,15 @@
 <template>
-    <div class="w1800 center cont">
-        <div class="tit_a">메뉴 관리</div>
-        <br><br>
-        <div class="box_wrap">
-            <div class="border_box">
+    <div class="w1800 center">
+        <div class="border_box_n">
+            <div class="tit_d">메뉴 관리</div>
                 <div class="input_lg">
                     <span class="dot_text">메뉴번호</span>
                     <InputText class="p-inputtext-sm" type="text" v-model="srchMenuNo" placeholder="메뉴번호 또는 메뉴명 검색" @keyup.enter="enterKey()"/>
                     <a @click="searchMenuBase()">검색</a>
                 </div>
-                <div class="line"></div>
-                <div class="header_btns" style="text-align:right">
+        </div>
+                <div class="border_box" style="height:calc(100vh - 345px)">
+                    <div class="header_btns" style="text-align:right">
                     <a class="table_icons" @click="addRowBase()"><i class="pi pi-plus"></i></a>
                     <a class="table_icons" @click="delRowBase()"><i class="pi pi-minus"></i></a>
                 </div>
@@ -95,10 +94,9 @@
                         </template>
                     </DataTable>
                 </div>
-                <a class="btn_next_m center" @click="saveMenuBase()">저장</a>
+                <a class="btn_save" @click="saveMenuBase()">저장</a>
             </div>
         </div>
-    </div>
 </template>
 
 <script>

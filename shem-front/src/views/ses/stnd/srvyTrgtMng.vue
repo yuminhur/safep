@@ -57,7 +57,7 @@
                 </template>
                 <ColumnGroup type="header">
                     <Row>
-                        <Column header="시행 연도" style="width:6%" />
+                        <Column header="시행 연도" style="width:6%;border-left:0;" />
                         <Column header="설문 구분" style="width:10%" />
                         <Column header="설문 명"   style="width:14%" />
                         <Column header="소속"      style="width:40%" />
@@ -218,11 +218,11 @@ export default {
             let $this = this;
             $this.codes.colModels  = 
             ([          
-                {field: "srvyEnfcYy"         , header: "시행 연도"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'6.04%'}  ,headerStyle: {'max-width':'6%'}   },
+                {field: "srvyEnfcYy"         , header: "시행 연도"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center','width':'6.01%'}  ,headerStyle: {'max-width':'6%'}   },
                 {field: "srvyDivCdNm"        , header: "설문 구분"      , hidden : false ,  sortable: true , bodyStyle: {'width':'10.01%'}                         ,headerStyle: {'max-width':'10%'}     },
-                {field: "srvyNm"             , header: "설문 명"        , hidden : false ,  sortable: true , bodyStyle: {'width':'13.99%'}                         ,headerStyle: {'max-width':'14%'}     },
+                {field: "srvyNm"             , header: "설문 명"        , hidden : false ,  sortable: true , bodyStyle: {'width':'14%'}                         ,headerStyle: {'max-width':'14%'}     },
                 {field: "trgtUserOrgFullNm"  , header: "소속"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left' , 'width':'39.99%' , 'align-items' : 'flex-start' , 'display':'flex'}     },
-                {field: "trgtUserNm"         , header: "성명"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center', 'width':'10.01%'}     },
+                {field: "trgtUserNm"         , header: "성명"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center', 'width':'10.02%'}     },
                 {field: "titleNm"            , header: "직급"           , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center', 'width':'9.99%'}     },
                 {field: "trgtUserId"         , header: "ID"             , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left', 'width':'10.01%'}     },
             ])

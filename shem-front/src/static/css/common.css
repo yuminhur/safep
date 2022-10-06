@@ -324,8 +324,8 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .suvy_target {height:460px;overflow-y:scroll;}
 .suvy_target_wrap > div {overflow-y:hidden !important;overflow-x:hidden !important;}
 .srvytrgtmg .search_area_a li {margin-right:15px;}
-.srvytrgtmg .search_area_a li:nth-child(5) {margin-right:0px;}
-.srvytrgtmg .search_area_a li:last-child {margin-right:0px;}
+.srvytrgtmg .search_area_a li:nth-child(4) {margin-right:0px;}
+.srvytrgtmg .search_area_a li:last-child {margin-right:0px ;}
 .srvytrgtmg .search_area_a li .p-dropdown {width:12vh;}
 .srvytrgtmg .search_area_a li .p-inputtext {width:20vh;}
 

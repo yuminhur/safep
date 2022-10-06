@@ -2,16 +2,16 @@
     <div class="w1800 center">
         <div class="box_wrap">
             <div class="left">
-                <div class="border_box" style="margin-bottom:13px;">
+                <div class="border_box" style="margin-bottom:12px;">
                     <div class="tit_d">메뉴 역할 관리</div>
                     <ul class="input_lg qusttypemng">
                         <li>
                             <span class="dot_text">메뉴번호</span>
-                            <InputText class="p-inputtext-sm" type="text" v-model="params.menuNo" placeholder="메뉴번호" v-on:keyup.enter="searchMenuBaseList()"  />
+                            <InputText style="width:165px;margin-right:10px;" class="p-inputtext-sm" type="text" v-model="params.menuNo" placeholder="메뉴번호" v-on:keyup.enter="searchMenuBaseList()"  />
                         </li>
                         <li>
                             <span class="dot_text">메뉴명</span>
-                            <InputText class="p-inputtext-sm" type="text" v-model="params.menuNm" placeholder="메뉴명" v-on:keyup.enter="searchMenuBaseList()"  />
+                            <InputText style="width:165px" class="p-inputtext-sm" type="text" v-model="params.menuNm" placeholder="메뉴명" v-on:keyup.enter="searchMenuBaseList()"  />
                         </li>
                         <li>
                             <a v-on:click="searchMenuBaseList()">검색</a>
@@ -19,7 +19,7 @@
                     </ul>
                 </div>
                 <div class="border_box">
-                    <div class="header_btns" style="text-align:right">
+                    <div class="header_btns" style="text-align:right;">
                         <a class="table_icons" v-on:click="addRow()"><i class="pi pi-plus"></i></a>
                     </div>
                     <div class="list_area">
@@ -49,7 +49,7 @@
                         <Dropdown v-model="params.roleCd" :options="codes.roleCdList" optionLabel="cdNm" optionValue="cdVal" v-on:change="searchMenuRoleList()"/>
                 </div>
                 <div class="line"></div>
-                <div class="header_btns" style="text-align:right">
+                <div class="header_btns" style="text-align:right;margin-top:10px;">
                     <a class="table_icons" v-on:click="delRow()"><i class="pi pi-minus"></i></a>
                 </div>
                 <div class="list_area_r">
@@ -72,7 +72,7 @@
                     </DataTable>
                 </div>
                 <div class="center">
-                    <a hef="#" class="btn_next center" @click="saveMenuRoleList()">저장</a>
+                    <a hef="#" class="btn_save" @click="saveMenuRoleList()">저장</a>
                 </div>
             </div>  
         </div>

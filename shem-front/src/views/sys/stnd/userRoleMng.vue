@@ -7,11 +7,11 @@
                     <ul class="input_lg qusttypemng">
                         <li>
                             <span class="dot_text">소속</span>
-                            <InputText class="p-inputtext" type="text" v-model="params.orgNm"  placeholder="소속 명" v-on:keyup.enter="searchUserBaseList()"  />
+                            <InputText style="width:165px;margin-right:10px;" class="p-inputtext-sm" type="text" v-model="params.orgNm"  placeholder="소속 명" v-on:keyup.enter="searchUserBaseList()"  />
                         </li>
                         <li>
                             <span class="dot_text">사용자 명</span>
-                            <InputText class="p-inputtext-sm" type="text" v-model="params.userNm" placeholder="사용자 명" v-on:keyup.enter="searchUserBaseList()"  />
+                            <InputText style="width:165px" class="p-inputtext-sm" type="text" v-model="params.userNm" placeholder="사용자 명" v-on:keyup.enter="searchUserBaseList()"  />
                         </li>  
                         <li>
                             <a v-on:click="searchUserBaseList()">검색</a>
@@ -88,7 +88,7 @@
                     </DataTable>
                 </div>
                 <div class="center">
-                    <a hef="#" class="btn_next center" @click="saveUserRoleList()">저장</a>
+                    <a hef="#" class="btn_save" @click="saveUserRoleList()">저장</a>
                 </div>
             </div>  
         </div>

@@ -1,16 +1,18 @@
 <template>
-    <div class="w1800 center cont">
-        <div class="tit_a">공통 코드 관리</div>
-        <br><br>
+    <div class="w1800 center">
         <div class="box_wrap">
-            <div class="left border_box">
-                <div class="input_lg">
-                    <span class="dot_text">코드그룹</span>
-                    <InputText class="p-inputtext-sm" type="text" v-model="srchCdGrp" placeholder="코드그룹 또는 코드그룹명 검색" @keyup.enter="enterKey()"/>
-                    <a @click="searchCmonCdGrp()">검색</a>
+            <div class="left">
+                <div class="border_box_n">
+                    <div class="tit_d">공통 코드 관리</div>
+                    <div class="input_lg">
+                        <span class="dot_text">코드그룹</span>
+                        <InputText class="p-inputtext-sm" type="text" v-model="srchCdGrp" placeholder="코드그룹 또는 코드그룹명 검색" @keyup.enter="enterKey()"/>
+                        <a @click="searchCmonCdGrp()">검색</a>
+                    </div>
                 </div>
-                <div class="line"></div>
-                <div class="header_btns" style="text-align:right">
+
+                <div class="border_box">
+                    <div class="header_btns" style="text-align:right">
                     <a class="table_icons" @click="addRowBase()"><i class="pi pi-plus"></i></a>
                     <a class="table_icons" @click="delRowBase()"><i class="pi pi-minus"></i></a>
                 </div>
@@ -70,9 +72,8 @@
                         </template>
                     </DataTable>
                 </div>
-                <a class="btn_next_m center" @click="saveCmonCdGrp()">저장</a>
-            </div>
-            <div>
+                <a class="btn_save" @click="saveCmonCdGrp()">저장</a>
+                </div>
             </div>
             <div class="right border_box">
                 <div class="input_lg">
@@ -80,7 +81,7 @@
                     <InputText :disabled="true" class="p-inputtext-sm" type="text" v-model="seltCdGrpNm" placeholder="코드그룹 명" />
                 </div>                
                 <div class="line"></div>
-                <div class="header_btns" style="text-align:right">
+                <div class="header_btns" style="text-align:right;margin-top:10px">
                     <a class="table_icons" @click="addRowDetl()"><i class="pi pi-plus" ></i></a>
                     <a class="table_icons" @click="delRowDetl()"><i class="pi pi-minus"></i></a>
                 </div>                
@@ -178,7 +179,7 @@
                     </DataTable>
                 </div>
                 <div class="center">
-                    <a class="btn_next center" @click="saveCmonCdSpec()">저장</a>
+                    <a class="btn_save" @click="saveCmonCdSpec()">저장</a>
                 </div>
             </div>
         </div>
