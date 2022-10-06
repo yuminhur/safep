@@ -143,7 +143,7 @@
                     </Column>
                     <Column field="avgVal" style="width:7%"></Column>
                     <Column field="refVal" style="width:7%"></Column>
-                    <Column field="rsltCntn" style="width:40.95%; padding:0.65rem !important;" class="strs_result">
+                    <Column field="rsltCntn" style="width:41%; padding:0.65rem !important;" class="strs_result">
                         <template #body="rslt">
                             <template v-if="rslt.data.refVal">
                                 <div>
@@ -156,7 +156,7 @@
                     </Column>
 
 
-                    <Column :style="{ width :( params.roleCd =='SYS' || params.roleCd =='OPER' || params.roleCd=='SOPER' || params.cheifYn =='Y' ? '11.08%' : '20.7%')}" >
+                    <Column :style="{ width :( params.roleCd =='SYS' || params.roleCd =='OPER' || params.roleCd=='SOPER' || params.cheifYn =='Y' ? '11%' : '21%')}" >
                         <template #body="rslt">
                             <Button :disabled="rslt.data.avgVal==null" type="button" label="보기" class="p-button-primary" @click="openAnal(rslt.data.srvyNo, rslt.data.srvyRd, rslt.data.trgtUserId)"></Button>
                         </template>

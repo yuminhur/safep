@@ -7,11 +7,11 @@
                         <ul class="input_lg qusttypemng">
                             <li style="margin-right:15px;">
                                 <span class="dot_text">설문구분</span>
-                                <Dropdown v-model="srchSrvyDivCd" :options="srchSrvyDivCdList" optionValue="key" optionLabel="val" placeholder="설문구분" />
+                                <Dropdown style="width:150px" v-model="srchSrvyDivCd" :options="srchSrvyDivCdList" optionValue="key" optionLabel="val" placeholder="설문구분" />
                             </li>
                             <li>
                                 <span class="dot_text">질문유형명</span>
-                                <InputText class="p-inputtext-sm" style="width:155px" type="text" v-model="srchQustTypeGrpNm" placeholder="질문유형" @keyup.enter="enterKey()"/>
+                                <InputText class="p-inputtext-sm" style="width:150px" type="text" v-model="srchQustTypeGrpNm" placeholder="질문유형" @keyup.enter="enterKey()"/>
                             </li>
                             <li>
                                 <a @click="searchQustBase()">검색</a>

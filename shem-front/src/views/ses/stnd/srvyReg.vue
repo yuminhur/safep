@@ -99,8 +99,8 @@
             </table>
         </div>        
         <div class="center">
-            <a hef="#" class="btn_pre_sm center" @click="saveSrvyBase('Y')">삭제</a>
-            <a hef="#" class="btn_next_sm center" @click="saveSrvyBase()">저장</a>
+            <a hef="#" class="btn_back" @click="saveSrvyBase('Y')">삭제</a>
+            <a hef="#" class="btn_save" @click="saveSrvyBase()">저장</a>
         </div>
     </CustomModal>
 </template>

@@ -20,10 +20,10 @@
             <div class="authority_popup suvy_target_wrap">
                 <!-- OrgPersonTree-->
                 <div class="tree_wrap left">
-                    <div class="tree_h" style="height:525px;" >
+                    <div class="tree_h" style="height:540px;" >
                         <OrgPersonTree ref="orgTree" selection-mode="checkbox" @onNodeSelect="onNodeSelect" @onNodeUnselect="onNodeUnselect"></OrgPersonTree>
                     </div>
-                    <a class="btn_next_m" v-on:click="saveSrvyTrgt">저장</a>
+                    <a class="btn_save" v-on:click="saveSrvyTrgt">저장</a>
                 </div>
                 <!-- DataTable -->
                 <div class="border_box right" style="width:70%;height:628px;">
@@ -46,7 +46,7 @@
                         </li>
                     </ul>
                     <br>
-                    <div class="suvy_target" style=";height:460px">
+                    <div class="suvy_target" style=";height:480px">
                         <!-- 설문대상 조회목록 -->
                         <DataTable  
                             class="p-datatable-sm"  
@@ -85,7 +85,7 @@
                             </template>
                         </DataTable>
                     </div>
-                    <a class="btn_next_m" v-on:click="delData">삭제</a>
+                    <a class="btn_save" v-on:click="delData">삭제</a>
                 </div>
             </div>
             <!--<a class="btn_next_m" v-on:click="closePopup">닫기</a>-->
