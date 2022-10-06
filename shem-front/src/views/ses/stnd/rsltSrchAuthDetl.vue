@@ -32,7 +32,7 @@
                     <RsltSrchAuth trgt-type="trgt" ref="trgt"></RsltSrchAuth>
                 </div>
             </div>
-            <a class="btn_next_m" v-on:click="saveBtn">저장</a>
+            <a class="btn_save" v-on:click="saveBtn">저장</a>
         </div>
     </div>
 </template>

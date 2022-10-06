@@ -15,7 +15,7 @@
             </ul>
         </div>
 
-        <div class="border_box qustmng_table tests" style="min-height:calc(100vh - 345px)">
+        <div class="border_box qustmng_table" style="min-height:calc(100vh - 345px)">
             <Panel v-show="qustTypeList.length>0" v-for="(qustType, idx) in qustTypeList" :key="idx"
                 :header="qustType.questTypeNm" :toggleable="true" v-model:collapsed="qustType.isCollapsed"> 
                 <DataTable 
@@ -134,7 +134,7 @@
             <div v-show="qustTypeList.length===0" style="display:flex;justify-content: center; align-items: center;height:calc(100vh - 400px)">
                 질문유형을 선택해주세요
             </div>
-        <a v-if="qustTypeList.length>0" class="btn_next_m" @click="saveData">저장</a>
+        <a v-if="qustTypeList.length>0" class="btn_save" @click="saveData">저장</a>
         </div>
     </div>
 </template>

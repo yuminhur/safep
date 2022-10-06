@@ -13,6 +13,7 @@
 .p-inputtext {border-color:#e3e3e3 !important;width:100%;box-shadow:none;font-size:12px;height:32.5px;text-align:left;}
 .p-inputtext:enabled:hover {box-shadow:none !important;border:1px solid #e3e3e3;}
 .p-inputtext::placeholder {color:#6C757D;opacity:0.45;}
+.p-inputtext.p-inputtext-sm {font-size:12px;}
 
 .p-dropdown:not(.p-disabled).p-focus {box-shadow:none !important;}
 .p-dropdown-items {font-size:14px;}
