@@ -87,11 +87,11 @@
                 </ColumnGroup>
                 <!-- <Column field="srvyNo"></Column> -->
                 <Column field="srvyEnfcYy" style="width:7.08%"></Column>
-                <Column field="srvyDivNm" style="width:8.1%"></Column>
-                <Column field="srvyNm" style="width:12.13%"></Column>
-                <Column field="srvyPerFr" style="width:8.1%"></Column>
-                <Column field="srvyPerTo" style="width:8.068%"></Column>
-                <Column field="btnActvPerFr" style="width:6.06%"></Column>
+                <Column field="srvyDivNm" style="width:8.05%"></Column>
+                <Column field="srvyNm" style="width:12.2%"></Column>
+                <Column field="srvyPerFr" style="width:8.05%"></Column>
+                <Column field="srvyPerTo" style="width:8.12%"></Column>
+                <Column field="btnActvPerFr" style="width:6.02%"></Column>
                 <Column field="btnActvPerTo" style="width:6.025%"></Column>
                 <Column field="rsltSrchPerFr" style="width:6.05%"></Column>
                 <Column field="rsltSrchPerTo" style="width:6.01%"></Column>

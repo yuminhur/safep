@@ -311,7 +311,7 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .rsltsrchauth li  {margin-right:10px;}
 .rsltsrchauth .search_btn {margin-top:32px;}
 .rsltsrchauth li > span {padding-bottom:7px;}
-.rsltsrchauth li:nth-child(10) {margin-right:0px !important;}
+.rsltsrchauth li:nth-child(8) {margin-right:0px !important;}
 .rsltsrchauth li:last-child {margin-right:0px !important;}
 .rsltsrchauth li .p-dropdown {min-width:150px !important;width:200px !important;}
 .rsltsrchauth li .p-inputtext {width:150px !important;}
