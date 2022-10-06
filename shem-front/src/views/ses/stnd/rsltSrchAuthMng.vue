@@ -57,6 +57,8 @@
             :rowsPerPageOptions="paging.rowsPerPageOptions" 
             responsiveLayout="scroll"
             v-model:first="params.first"
+            :scrollable="true"
+            scrollHeight="flex"
 
             :value="codes.rsltSrchAuthList"
             :lazy="true" 
@@ -65,13 +67,15 @@
             @page="onPageAuthBase($event)"
             :rowHover="true" 
             :resizableColumns="true" 
-            >   <template #header>
+            >
+            <template #header>
                     <div style="float:left;">
                         <Button label="권한등록" class="registration_btn p-button-sm" v-on:click="regAuth"></Button>
                     </div>
                     <!-- 행삭제 -->
                     <div style="text-align:right;">
                         <a href="#none" class="table_icons" v-on:click="delRow"><i class="pi pi-minus"></i></a>
+                        <a class="btn_save" style="margin:0 0 0 5px !important" v-on:click="saveRsltSrchAuthData()">저장</a>
                     </div>
                 </template>
                 <!-- 리스트 -->
@@ -82,10 +86,9 @@
                 </Column>  
                 <Column v-for="col of codes.colModelsSrchBase" :key="col.field" :field="col.field" :header="col.header" :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
                 <template #empty> 
-                    {{paging.noData}}
+                    <div class="nodata_alret" style="background-color:#fff;margin-top:20px">{{paging.noData}}</div>
                 </template>
             </DataTable>
-            <a class="btn_next_m" v-on:click="saveRsltSrchAuthData()">저장</a>
         </div>  
     </div>
     <div v-if="showYn">
