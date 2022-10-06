@@ -79,12 +79,26 @@
                     </div>
                 </template>
                 <!-- 리스트 -->
-                <Column field="result" header="선택">
+                <ColumnGroup type="header">
+                    <Row>
+                        <Column header="선택"  style="width:5%" />
+                        <Column header="시행 년도"   style="width:5%" />
+                        <Column header="설문 구분"   style="width:10%" />
+                        <Column header="설문 명"     style="width:10%" />
+                        <Column header="조회자 소속" style="width:20%" />
+                        <Column header="조회자 성명" style="width:5%" />
+                        <Column header="조회자 ID"   style="width:10%"/>
+                        <Column header="대상자 소속" style="width:20%" />
+                        <Column header="대상자 성명" style="width:5%" />
+                        <Column header="대상자 ID"   style="width:10%"/>
+                    </Row>
+                </ColumnGroup>
+                <Column field="result" header="선택" style="width:5%">
                     <template #body="{data}">
                         <Checkbox :name="data" :value="data"  v-model="codes.selectedData"></Checkbox>
                     </template>
                 </Column>  
-                <Column v-for="col of codes.colModelsSrchBase" :key="col.field" :field="col.field" :header="col.header" :hidden="col.hidden" :bodyStyle="col.bodyStyle" ></Column>
+                <Column v-for="col of codes.colModelsSrchBase" :key="col.field" :field="col.field"  :hidden="col.hidden" :bodyStyle="col.bodyStyle"  ></Column>
                 <template #empty> 
                     <div class="nodata_alret" style="background-color:#fff;margin-top:20px">{{paging.noData}}</div>
                 </template>
@@ -100,7 +114,9 @@
 import InputText     from 'primevue/inputtext'            ;
 import Dropdown      from 'primevue/dropdown'             ;
 import DataTable     from 'primevue/datatable'            ;
-import Column        from 'primevue/column'               ;
+import Column      from 'primevue/column'               ; 
+import ColumnGroup   from 'primevue/columngroup'
+import Row           from 'primevue/row'
 import Button        from 'primevue/button'               ;
 import Checkbox      from 'primevue/checkbox'             ;
 import baseMixins    from '@/views/mixins/baseMixins.vue' ;
@@ -119,6 +135,8 @@ export default {
       , Button
       , Checkbox
       , RsltSrchAuthDetl
+      , ColumnGroup
+      , Row
     },
     data() {
         return {   
@@ -235,15 +253,15 @@ export default {
             let $this = this;
             $this.codes.colModelsSrchBase  = 
             ([          
-                {field: "srvyEnfcYy"         , header: "시행 연도"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "srvyDivCdNm"        , header: "설문 구분"      , hidden : false ,  sortable: true , bodyStyle: {}                           },
-                {field: "srvyNm"             , header: "설문 명"        , hidden : false ,  sortable: true , bodyStyle: {}                           },
-                {field: "srchUserOrgFullNm"  , header: "조회자 소속"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  }     },
-                {field: "srchUserNm"         , header: "조회자 성명"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "srchUserId"         , header: "조회자 ID"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  }     },
-                {field: "trgtUserOrgFullNm"  , header: "대상자 소속"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  }     },
-                {field: "trgtUserNm"         , header: "대상자 성명"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center'}     },
-                {field: "trgtUserId"         , header: "대상자 ID"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  }     }
+                {field: "srvyEnfcYy"         , header: "시행 연도"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center', 'width' : '5%'}  ,headerStyle:{ 'width' : '10%'}   },
+                {field: "srvyDivCdNm"        , header: "설문 구분"      , hidden : false ,  sortable: true , bodyStyle: {'width' : '10%'}                          ,headerStyle:{ 'width' : '10%'}     },
+                {field: "srvyNm"             , header: "설문 명"        , hidden : false ,  sortable: true , bodyStyle: {'width' : '10%'}                          ,headerStyle:{ 'width' : '10%'}     },
+                {field: "srchUserOrgFullNm"  , header: "조회자 소속"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  , 'width' : '20%'}  ,headerStyle:{ 'width' : '20%'}      },
+                {field: "srchUserNm"         , header: "조회자 성명"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center', 'width' : '5%'}  ,headerStyle:{ 'width' : '10%'}      },
+                {field: "srchUserId"         , header: "조회자 ID"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  , 'width' : '10%'}  ,headerStyle:{ 'width' : '10%'}      },
+                {field: "trgtUserOrgFullNm"  , header: "대상자 소속"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  , 'width' : '20%'}  ,headerStyle:{ 'width' : '20%'}      },
+                {field: "trgtUserNm"         , header: "대상자 성명"    , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'center', 'width' : '5%'}  ,headerStyle:{ 'width' : '10%'}      },
+                {field: "trgtUserId"         , header: "대상자 ID"      , hidden : false ,  sortable: true , bodyStyle: {'text-align': 'left'  , 'width' : '10%'}  ,headerStyle:{ 'width' : '10%'}      }
             ])
         }
         //결과 조회 권한 기본 리스트 조회
