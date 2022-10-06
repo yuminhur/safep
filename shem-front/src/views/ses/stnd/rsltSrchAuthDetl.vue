@@ -113,6 +113,7 @@ export default {
                 return false;
             }
             let params = _.cloneDeep($this.params);
+            console.log(params);
             $this.doPost("/ses/stnd/rsltSrchAuthMng/saveRsltSrchAuthData.ss", params).then(function(response)
             {
                 if(response.data.rtnCd==='00'){
