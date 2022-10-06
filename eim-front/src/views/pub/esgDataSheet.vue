@@ -5,7 +5,7 @@
         </div>
         <div style="width: 600px; height: 500px; margin:0 auto">
             <ul style="display:inline-block">
-                <li><router-link to="/pub/srvyMng">설문관리</router-link></li>
+                <li><router-link to="/pub/srvyMng">설문관리2222</router-link></li>
                 <li><router-link to="/pub/qustTypeMng">질문유형관리</router-link></li>
                 <li><router-link to="/pub/examTypeMng">보기유형관리</router-link></li>
                 <li><router-link to="/pub/qustMng">질문관리</router-link></li>
