@@ -1,5 +1,13 @@
 export default [
 	{
+		path: '/pub/eimGuide',
+		name: 'pub/eimGuide',
+		component: () => import('@/views/pub/eimGuide.vue'),
+		meta: {
+			requiresAuth: false
+		}
+	},
+	{
 		path: '/pub/esgDataSheet',
 		name: 'pub/esgDataSheet',
 		component: () => import('@/views/pub/esgDataSheet.vue'),
