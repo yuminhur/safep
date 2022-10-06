@@ -60,7 +60,7 @@
                             </template>
                         </DataTable>
                     </div>
-                    <a class="btn_next_m center" @click="saveQustBase()">저장</a>   
+                    <a class="btn_save center" @click="saveQustBase()">저장</a>   
                 </div>
             </div>
 
@@ -157,8 +157,8 @@
                     </DataTable>
                 </div>
                 <div class="center">
-                    <router-link to="/ses/stnd/srvyMng" class="btn_pre_m center"> 돌아가기 </router-link>
-                    <a hef="#" class="btn_next center" @click="saveQustDetl()">저장</a>
+                    <router-link to="/ses/stnd/srvyMng" class="btn_back"> 돌아가기 </router-link>
+                    <a hef="#" class="btn_save" @click="saveQustDetl()">저장</a>
                 </div>
             </div>
         </div>

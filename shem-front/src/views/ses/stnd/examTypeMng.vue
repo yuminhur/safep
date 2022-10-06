@@ -52,7 +52,7 @@
                             </template>
                         </DataTable>
                     </div>
-                    <a class="btn_next_m center" @click="saveExamBase()">저장</a>
+                    <a class="btn_save" @click="saveExamBase()">저장</a>
                 </div>
             </div>
             <div>
@@ -119,8 +119,8 @@
                     </DataTable>
                 </div>
                 <div class="center">
-                    <router-link to="/ses/stnd/srvyMng" class="btn_pre_m center"> 돌아가기 </router-link>
-                    <a class="btn_next center" @click="saveExamDetl()">저장</a>
+                    <router-link to="/ses/stnd/srvyMng" class="btn_back"> 돌아가기 </router-link>
+                    <a class="btn_save" @click="saveExamDetl()">저장</a>
                 </div>
             </div>
         </div>

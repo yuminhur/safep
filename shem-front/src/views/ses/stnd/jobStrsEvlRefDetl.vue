@@ -41,8 +41,8 @@
             </TabPanel>
         </TabView>
     </div>    
-    <a v-if='params.delYnDiv=="A"' class="btn_next_m" v-on:click="saveRefDetlList">저장</a>
-    <a v-else class="btn_next_m_disabled">저장</a>
+    <a v-if='params.delYnDiv=="A"' class="btn_save" v-on:click="saveRefDetlList">저장</a>
+    <a v-else class="btn_save_disabled">저장</a>
 </template>
 <script>
 import baseMixins  from '@/views/mixins/baseMixins.vue'   ;

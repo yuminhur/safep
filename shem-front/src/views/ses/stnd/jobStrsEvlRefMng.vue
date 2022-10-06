@@ -69,7 +69,7 @@
                             {{paging.noData}}
                     </template>
                 </DataTable>
-                <a class="btn_next_m" v-on:click="saveRefBase">저장</a>
+                <a class="btn_save" v-on:click="saveRefBase">저장</a>
             </div>
             <div v-show="codes.selectedRefBase == null || codes.selectedRefBase == ''" class="border_box right" style="display:flex;justify-content: center;align-items: center;">
                 참고치를 선택해주세요

@@ -61,9 +61,11 @@
                         </Column>
                         <Column field= "sendDt"      header="전송 일시"  />
                         <Column field= "sendUserId"  header="전송자"    />
+                        <!--
                         <template #empty>
                             <div class="nodata_alret">{{paging.noData}}</div>
                         </template>
+                        -->
                     </TreeTable>
                 </div>  
             </div>
