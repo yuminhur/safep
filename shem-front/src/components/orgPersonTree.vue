@@ -76,7 +76,7 @@ export default {
             const params = {
 
             }
-            await $this.doPost("/ses/cmon/searchOrgPersonTree.ss", params).then(function(response) {
+            await $this.doPost("/ses/cmon/searchOrgPersonTree.sm", params).then(function(response) {
                 $this.rawDataList = response.data.rtnData;
                 $this.setOrgList();
             },

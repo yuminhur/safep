@@ -5,20 +5,24 @@
             <div class="tit_d">제안 현황</div>
             <ul class="search_list srvymug">
                 <li>
-                    <span class="dot_text">진행상태</span><br>
-                    <Dropdown  placeholder="진행상태" />
+                    <span class="dot_text">장소</span><br>
+                    <Dropdown placeholder="장소" v-model="params.workAreaCd" :options="codes.workAreaList"/>
                 </li>
                 <li>
                     <span class="dot_text">안전등급</span><br>
                     <Dropdown placeholder="안전등급" />
                 </li>
                 <li>
+                    <span class="dot_text">진행상태</span><br>
+                    <Dropdown  placeholder="진행상태" />
+                </li>
+                <li>
                     <span class="dot_text">신고유형</span><br>
                     <Dropdown placeholder="신고유형" />
                 </li>
                 <li>
-                    <span class="dot_text">장소</span><br>
-                    <Dropdown placeholder="장소" />
+                    <span class="dot_text">담당 부서</span><br>
+                    <InputText placeholder="담당 부서" />
                 </li>
                 <li>
                     <span class="dot_text">등록일자</span><br>
@@ -26,18 +30,6 @@
                 </li>
                 <li>
                     <Calendar class="period" dateFormat="yy-mm-dd" selectionMode="single" style="margin-top:29px"/>
-                </li>
-                <li>
-                    <span class="dot_text">담당 부서</span><br>
-                    <InputText placeholder="담당 부서" />
-                </li>
-                <li>
-                    <span class="dot_text">담당자</span><br>
-                    <InputText placeholder="담당자" />
-                </li>
-                <li>
-                    <span class="dot_text">작성자</span><br>
-                    <InputText placeholder="작성자" />
                 </li>
                 <li> 
                     <div class="checkbox_wrap">
@@ -76,11 +68,11 @@
                 <ColumnGroup type="header">
                     <Row>
                         <!-- <Column header="순번"               field="srvyNo" /> -->
-                        <Column header="시행년도"           field="srvyEnfcYy" style="width:7%"/>
-                        <Column header="설문구분"           field="srvyDivNm" style="width:8%"/>
-                        <Column header="설문명"             field="srvyNm" style="width:12%"/>
-                        <Column header="설문기간(Fr)"       field="srvyPerFr" style="width:8%"/>
-                        <Column header="설문기간(To)"       field="srvyPerTo" style="width:8%"/>
+                        <Column header="순번"           field="srvyEnfcYy" style="width:7%"/>
+                        <Column header="장소"           field="srvyDivNm" style="width:8%"/>
+                        <Column header="상세장소"             field="srvyNm" style="width:12%"/>
+                        <Column header="진행상태"       field="srvyPerFr" style="width:8%"/>
+                        <Column header="안전등급"       field="srvyPerTo" style="width:8%"/>
                         <Column header="버튼활성화기간(Fr)" field="btnActvPerFr" style="width:6%"/>
                         <Column header="버튼활성화기간(To)" field="btnActvPerTo" style="width:6%"/>
                         <Column header="결과조회기간(Fr)"   field="rsltSrchPerFr" style="width:6%"/>
@@ -179,17 +171,43 @@ export default {
       , Checkbox    
       , Calendar    
     },
-    data: function() {
+    data() {
 		return {
-            
+            params:{
+                userId          : '' //사용자_ID
+              , prpsNo          : '' //제안_번호
+              , workAreaCd      : '' //장소_코드
+              , safeGradCd      : '' //안전_등급_코드    
+              , prpsPrcsStatCd  : '' //제안_진행_상태_코드
+              , prpsRegDtFr     : '' //제안_등록_일자_FR
+              , prpsRegDtTo     : '' //제안_등록_일자_TO
+              , myRegChkYn      : '' //나의_등록_체크_여부
+              , myChkYn         : '' //나의_담당_체크_여부
+
+            }
+          , codes :{
+                prpsStatList    : [] //제안_현황_리스트
+              , workAreaList    : [] //장소_리스트
+              , safeGradList    : [] //안전_등급_리스트
+              , prpsPrcsStatList: [] //제안_진행_상태_리스트
+          }
         }
     },
     methods: {
-        init: function() {
+        init(){
 
         }
+      , initData(){
+
+      }
+      , initCodeList(){
+            let $this = this;
+            $this.getCmonCdList("WORK_AREA_CD"     , $this.codes.workAreaList    , null, 'Y'); //장소_리스트
+            $this.getCmonCdList("SAFE_GRAD_CD"     , $this.codes.safeGradList    , null, 'Y'); //안전_등급_리스트
+            $this.getCmonCdList("PRPS_PRCS_STAT_CD", $this.codes.prpsPrcsStatList, null, 'Y'); //제안_진행_상태_리스트
+      }
     },
-    updated: function () {
+    updated (){
     
     },
     computed: {
@@ -198,7 +216,7 @@ export default {
     watch: {
     
     },
-    mounted: function() {
+    mounted(){
         let $this = this;
         $this.init();
     }   

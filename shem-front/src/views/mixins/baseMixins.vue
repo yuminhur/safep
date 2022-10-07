@@ -66,7 +66,7 @@ const baseMixins = {
             let params = {
                 'cdGrp' : cdGrp
             }
-            await this.doPost("/cmon/code/searchCmonCdList.ss", params).then(function(response)
+            await this.doPost("/cmon/code/searchCmonCdList.sm", params).then(function(response)
             {
                 if ( response.data.rtnCd === '00' )
                 {   
