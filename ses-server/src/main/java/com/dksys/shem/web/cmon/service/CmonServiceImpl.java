@@ -17,15 +17,5 @@ public class CmonServiceImpl implements CmonService
 	public List<Map<String, String>> searchOrgTree(Map<String, String> params)
 	{
 		return dao.selectList("cmon.searchOrgTree", params);
-	}
-	
-	public List<Map<String, String>> searchOrgPersonTree(Map<String, String> params)
-	{
-		return dao.selectList("cmon.searchOrgPersonTree", params);
-	}
-	
-	public List<Map<String, String>> searchCmonCdList(Map<String, String> params)
-	{
-		return dao.selectList("cmon.searchCmonCdList", params);
-	}
+	}	
 }
