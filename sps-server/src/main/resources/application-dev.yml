@@ -3,7 +3,7 @@ spring:
     activate:
       on-profile: dev
   datasource:
-    jndi-name: SHEM_HEALTH
+    jndi-name: SHEM_SAFETY
 
 logging:
   config: classpath:log4j2-dev.xml

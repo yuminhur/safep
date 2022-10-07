@@ -4,11 +4,11 @@ spring:
       on-profile: default
   datasource:
     primary:
-      jndi-name: SHEM_HEALTH
+      jndi-name: SHEM_SAFETY
       expected-type: javax.sql.DataSource 
 
-#logging:
-#  config: classpath:log4j2-default.xml
+logging:
+  config: classpath:log4j2-default.xml
 
 sap:
   dks:

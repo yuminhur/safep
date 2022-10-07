@@ -8,9 +8,15 @@ spring:
       jdbc-url: jdbc:tibero:thin:@172.31.1.25:5858:DASSET
 #      driver-class-name: net.sf.log4jdbc.sql.jdbcapi.DriverSpy
 #      jdbc-url: jdbc:log4jdbc:tibero:thin:@172.31.1.25:5858:DASSET
-      username: SHEM_HEALTH
-      password: shem_hdev
+      username: SHEM_SAFETY
+      password: shem_sdev
       connection-test-query: SELECT 1 FROM DUAL
+  servlet:
+    multipart:
+      file-size-threshold: 1MB
+#      location: C:/Temp
+      max-file-size: 20MB
+      max-request-size: 20MB
 
 logging:
   config: classpath:log4j2-local.xml
@@ -23,3 +29,15 @@ sap:
     client: 100
     user: NRPGWUSR
     passwd: 123456
+
+
+ 
+feign:
+  name: shem-server
+  url: http://10.90.9.44:8300
+  client:
+    config: 
+      feignName: # @FeignClient에서 name 값, 전역으로 설정하려면 default
+        connectTimeout: 10000
+        readTimeout: 10000
+        loggerLevel: full
