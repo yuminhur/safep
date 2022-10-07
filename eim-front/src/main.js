@@ -1,5 +1,5 @@
 import { createApp } from 'vue'
-import App from '@/App.vue'
+import App from '@/app.vue'
 import axios from "axios"
 import _ from "lodash";
 import store from '@/store'
