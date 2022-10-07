@@ -26,5 +26,5 @@ export default {
       list: 'none'
     }
   }
-};
+}
 </script>

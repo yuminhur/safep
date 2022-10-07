@@ -5,7 +5,7 @@ export default [
 	{
 		path: '/eim/public/eimGuide',
 		name: 'public/eimGuide',
-		component: () => import('@/views/pubic/eim-guide.vue'),
+		component: () => import('@/views/public/eim-guide.vue'),
 		meta: {
 			requiresAuth: false
 		}
@@ -13,7 +13,7 @@ export default [
 	{
 		path: '/eim/public/esgDataSheet',
 		name: 'public/esgDataSheet',
-		component: () => import('@/views/pubic/esg-data-sheet.vue'),
+		component: () => import('@/views/public/esg-data-sheet.vue'),
 		meta: {
 			requiresAuth: false
 		}

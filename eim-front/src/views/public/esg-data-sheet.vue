@@ -1,3 +1,15 @@
+<script>
+export default {
+  components: {
+  },
+  data() {
+    return {
+      list: 'none'
+    }
+  }
+}
+</script>
+
 <template>
      <div v-cloak>
     </div>
@@ -9,16 +21,3 @@ li {
     margin-bottom: 15px;
 }
 </style>
-
-<script>
-
-    export default {
-        components: {
-        },
-        data() {
-            return {
-                list: 'none'
-            }
-        }
-    };
-</script>
