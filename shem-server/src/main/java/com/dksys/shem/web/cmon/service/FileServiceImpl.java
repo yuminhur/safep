@@ -14,11 +14,11 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.dksys.shem.exception.BizException;
 import com.dksys.shem.util.XUtil;
+import com.dksys.shem.web.cmon.vo.F‎ileVO;
 
 @Service("fileService")
 public class FileServiceImpl implements FileService
@@ -28,6 +28,11 @@ public class FileServiceImpl implements FileService
 	@Resource(name="sqlSessionTemplate")
 	private SqlSessionTemplate dao;
 
+	public void uploadFile(F‎ileVO vo) throws BizException
+	{
+		
+	}
+	
 	public void uploadFile(MultipartFile[] files, Map<String, Object> params) throws BizException
 	{
 		List<Map<String, Object>> fileInfoList = this.upload(files, params);
@@ -47,10 +52,9 @@ public class FileServiceImpl implements FileService
 		for ( MultipartFile multipartFile : files )
 		{
 			String date = XUtil.getCurrMisc();
-			Object orgId = params.get("orgId");
-
-			// 파일명 생성(년월일시분초밀리세컨)+부서명
-			String physFileNm = date+orgId;
+			
+			// 파일명 생성(년월일시분초밀리세컨)
+			String physFileNm = date;
 			
 			// 세부경로(시스템구분/업무분류/년도/월/일
 			LocalDate now = LocalDate.now();

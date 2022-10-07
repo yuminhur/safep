@@ -14,6 +14,7 @@ import com.dksys.shem.api.domain.RtnMsg;
 import com.dksys.shem.exception.BizException;
 import com.dksys.shem.web.cmon.service.FileService;
 import com.dksys.shem.web.cmon.service.SampleService;
+import com.dksys.shem.web.cmon.vo.F‎ileVO;
 @RequestMapping("/sys")
 @RestController
 public class SampleController
@@ -31,7 +32,14 @@ public class SampleController
 	public RtnMsg<Map<String, Object>> saveData(@RequestPart(value="files",required=false) MultipartFile[] files,
 			                                    @RequestPart(value="params",required=false) Map<String, Object> params)throws BizException
 	{
-		fileService.uploadFile(files, params);				
+		F‎ileVO vo = new F‎ileVO();
+		vo.setSysDivCd(FileService.SYS_DIV_SPS);
+		vo.setSubDiv(FileService.SUB_DIV_PRPS);
+		vo.setFiles(files);
+		vo.setParams(params);
+		fileService.uploadFile(vo);
+		
+//		fileService.uploadFile(files, params);				
 		return new RtnMsg<>();
 	}
 	
