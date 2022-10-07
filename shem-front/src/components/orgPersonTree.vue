@@ -91,10 +91,10 @@ export default {
 
             if ( $this.setInitData ) {
                 if ( SessionUtil.getUserInfo().cheifYn === 'Y' ) {
-                    $this.setExpandKeys(SessionUtil.getUserInfo().orgNm);
+                    $this.setExpandKeys(SessionUtil.getUserInfo().orgNm, 'ORG');
                     $this.setSelectKeys($this.orgList, SessionUtil.getUserInfo().orgId);
                 } else {
-                    $this.setExpandKeys(SessionUtil.getUserInfo().orgNm);
+                    $this.setExpandKeys(SessionUtil.getUserInfo().orgId, 'ORG');
                     $this.setSelectKeys($this.orgList, SessionUtil.getUserInfo().userId);
                 }
             }
@@ -199,14 +199,21 @@ export default {
                 });
             }
         },
-        setExpandKeys: function(searchKey) {
+        setExpandKeys: function(searchKey, searchDiv) {
             let $this = this;
             
             let findItemList = [];
             let levelOrg = [[],[],[],[],[]];
-            findItemList = _.filter($this.rawDataList, function(org) { 
-                return org.orgNm.indexOf(searchKey) > -1 || (!!org.displayName && org.displayName.indexOf(searchKey) > -1);
-            });
+            if ( searchDiv === 'ORG' ) {
+                findItemList = _.filter($this.rawDataList, function(org) { 
+                    return org.orgId.indexOf(searchKey) > -1;
+                });
+            } else {
+                findItemList = _.filter($this.rawDataList, function(org) { 
+                    return org.orgNm.indexOf(searchKey) > -1 || (!!org.displayName && org.displayName.indexOf(searchKey) > -1);
+                });
+            }
+            
 
             _.forEach(findItemList, function(item) {
                 levelOrg[item.level -1].push(item);
