@@ -379,7 +379,11 @@
           ,'SYSTEM'      AS UPDATE_USER_ID
     FROM   SHEM_MAIN.ORG_PERSON A
     WHERE  1 = 1
-    AND    A.SOCIAL_PER_ID IN ('saejoo.chang', 'saewook.chang')
+    AND    EXISTS(SELECT 1
+                  FROM   SHEM_MAIN.TB_SHEM_CD_DETL
+                  WHERE  CD_GRP = 'SRVY_SRCH_AUTH'
+                  AND    CD_VAL = A.SOCIAL_PER_ID)
+
 	</insert>
 
 	<update id="updatePswd">
