@@ -12,7 +12,7 @@ import com.dksys.shem.web.cmon.vo.FileVO;
 
 //@FeignClient(name="shem-server", url="http://10.90.9.44:8300"/*, fallback=CustomFeignError.class*/ )
 //@FeignClient(name="${feign.name}", url="${feign.url}"/*, fallback=CustomFeignError.class*/ )
-@FeignClient(name="${feign.name}", url="${feign.url}")
+@FeignClient(name="shem-server", url="${feign.client.config.shem-server.url}")
 public interface ShemMainFeignClient {
 	
 //	@RequestMapping(method = RequestMethod.POST, value = "/testFeign.sm")

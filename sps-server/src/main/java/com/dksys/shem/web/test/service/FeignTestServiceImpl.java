@@ -33,10 +33,7 @@ public class FeignTestServiceImpl implements FeignTestService {
 	
 	public Map<String, Object> filesUpload(Map<String, Object> params) throws BizException {
 		
-		log.info("jcw filesUpalod params :: {} ", params);
-		
-		String feignName = "${feign.name}";
-		log.info("jcw config :: {} ", feignName);
+		log.info("jcw filesUpalod params :: {} ", params);		
 		
 		FileVO files = new FileVO();
 		
