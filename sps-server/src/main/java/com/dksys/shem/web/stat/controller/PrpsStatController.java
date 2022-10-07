@@ -30,14 +30,14 @@ public class PrpsStatController {
 		
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
 		Map<String, Object> rtnMap = new HashMap<>();
-		List<Map<String, Object>> resultList = prpsStatService.searchPspsStat(params);
+		List<Map<String, Object>> resultList = prpsStatService.searchPrpsStat(params);
 		
 		if(resultList.size()==0) {
 			throw new BizException("ECOM025");
 		}else {
             if ( "Y".equals(params.get("paging")) ) 
             {
-               rtnMsg.setTotalCount(prpsStatService.searchPspsStatTotalCount(params));
+               rtnMsg.setTotalCount(prpsStatService.searchPrpsStatTotalCount(params));
             }
 		}
 		rtnMap.put("resultList", resultList);
