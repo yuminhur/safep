@@ -774,9 +774,6 @@ export const ComUtil = {
                 store.commit(types.ROLE_CD, response.data.rtnData.userInfo.roleCd);
                 store.commit(types.USER_ID, response.data.rtnData.userInfo.userId);
                 store.commit(types.USER_NM, response.data.rtnData.userInfo.empNm);
-                // console.log(SessionUtil.getUserInfo());
-                // console.log(SessionUtil.getMenuAuthList());
-                // console.log(SessionUtil.getSrvyTrgtList());
                 router.replace({name: 'home'});
             } else {
                 WebUtil.alert(response.data.rtnMsg);
@@ -928,6 +925,18 @@ export const ComUtil = {
                 to: endDt.format("YYYY-MM-DD"),
                 rslt: true
             };
+        }
+    },
+
+    isOpen: function() {
+        let currDt = moment().format('YYYYMMDD');  
+        let openDt = moment('20221011', 'YYYYMMDD');
+
+        // console.log(openDt.diff(currDt, 'days'));
+        if ( openDt.diff(currDt, 'days') > 0 ) {
+            return false;
+        } else {
+            return true;
         }
     }
 }

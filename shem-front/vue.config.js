@@ -7,7 +7,6 @@ module.exports = {
 		}
 	},
 	devServer: {
-		// overlay: false,
 		proxy: {
 			'.sm$': {
 				target: 'http://127.0.0.1:8300',
