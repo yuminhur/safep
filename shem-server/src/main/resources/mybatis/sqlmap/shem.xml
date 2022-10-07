@@ -227,6 +227,7 @@
         ,SHARE_YN           
         ,UP_ORG_ID    
         ,EMP_TYPE
+        ,UPDATE_DT
 	 )
 	 VALUES
 	 (
@@ -253,6 +254,7 @@
         ,#{shareYn}
         ,#{upOrgId}
         ,#{empType}
+        ,SYSDATE
 	 )
     </insert>
     

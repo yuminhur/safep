@@ -227,7 +227,8 @@ public class JobMain
 		stndDt = XUtil.getCurrDate();
 		
 		log.info("SYSTEM/STND_DT:{}", SYS_DIV, stndDt);
-		if ( "dev".equals(SYS_DIV) || ( "prd".equals(SYS_DIV) && Integer.parseInt(stndDt) < 20221012 ) )
+//		if ( "dev".equals(SYS_DIV) || ( "prd".equals(SYS_DIV) && Integer.parseInt(stndDt) < 20221012 ) )
+		if ( "dev".equals(SYS_DIV) )
 		{
 			startTime = System.currentTimeMillis();
 			jobNm     = "saveTbShemUserRoleJob";
