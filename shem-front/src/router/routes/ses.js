@@ -57,7 +57,6 @@ export default [
         path     : '/ses/rprt/workCharEvlRprt',
         name     : 'ses/rprt/workCharEvlRprt',
         component: () => import('@/views/ses/rprt/workCharEvlRprt.vue'),
-        props    : true,
         meta     : {
             requiresAuth : true,
             menuNo       : 'E300010'
@@ -68,7 +67,6 @@ export default [
         path     : '/ses/rprt/jobStrsEvlRprt',
         name     : 'ses/rprt/jobStrsEvlRprt',
         component: () => import('@/views/ses/rprt/jobStrsEvlRprt.vue'),
-        props    : true,
         meta     : {
             requiresAuth : true,
             menuNo       : 'E300020'
@@ -80,7 +78,6 @@ export default [
         path     : '/ses/stnd/srvyMng',
         name     : 'ses/stnd/srvyMng',
         component: () => import('@/views/ses/stnd/srvyMng.vue'),
-        props    : true,
         meta     : {
             requiresAuth : true,
             menuNo       : 'E100010'
@@ -92,7 +89,6 @@ export default [
         path     : '/ses/stnd/qustTypeMng',
         name     : 'ses/stnd/qustTypeMng',
         component: () => import('@/views/ses/stnd/qustTypeMng.vue'),
-        props    : true,
         meta     : {
             requiresAuth : true,
             menuNo       : 'E100020'
@@ -104,7 +100,6 @@ export default [
         path     : '/ses/stnd/examTypeMng',
         name     : 'ses/stnd/examTypeMng',
         component: () => import('@/views/ses/stnd/examTypeMng.vue'),
-        props    : true,
         meta     : {
             requiresAuth : true,
             menuNo       : 'E100030'
@@ -116,7 +111,6 @@ export default [
         path     : '/ses/stnd/qustMng',
         name     : 'ses/stnd/qustMng',
         component: () => import('@/views/ses/stnd/qustMng.vue'),
-        props    : true,
         meta     : {
             requiresAuth : true,
             menuNo       : 'E100040'
@@ -128,7 +122,6 @@ export default [
         path     : '/ses/stnd/rsltSrchAuthMng',
         name     : 'ses/stnd/rsltSrchAuthMng',
         component: () => import('@/views/ses/stnd/rsltSrchAuthMng.vue'),
-        props    : true,
         meta     : {
             requiresAuth : true,
             menuNo       : 'E100050'
@@ -140,7 +133,6 @@ export default [
         path     : '/ses/stnd/srvyTrgtMng',
         name     : 'ses/stnd/srvyTrgtMng',
         component: () => import('@/views/ses/stnd/srvyTrgtMng.vue'),
-        props    : true,
         meta     : {
             requiresAuth : true,
             menuNo       : 'E100060'
@@ -152,7 +144,6 @@ export default [
         path     : '/ses/stnd/jobStrsEvlRefMng',
         name     : 'ses/stnd/jobStrsEvlRefMng',
         component: () => import('@/views/ses/stnd/jobStrsEvlRefMng.vue'),
-        props    : true,
         meta     : {
             requiresAuth : true,
             menuNo       : 'E100070'
@@ -164,7 +155,6 @@ export default [
         path     : '/ses/stnd/evlExecStat',
         name     : 'ses/stnd/evlExecStat',
         component: () => import('@/views/ses/stnd/evlExecStat.vue'),
-        props    : true,
         meta     : {
             requiresAuth : true,
             menuNo       : 'E100080'

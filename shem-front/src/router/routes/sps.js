@@ -4,7 +4,6 @@ export default [
         path     : '/sps/prps/prpsReg',
         name     : 'sps/prps/prpsReg',
         component: () => import('@/views/sps/prps/prpsReg.vue'),
-        props    : true,
         meta     : {
             requiresAuth : true,
             menuNo       : 'P100010'
@@ -16,7 +15,6 @@ export default [
         path     : '/sps/stat/prpsStat',
         name     : 'sps/stat/prpsStat',
         component: () => import('@/views/sps/stat/prpsStat.vue'),
-        props    : true,
         meta     : {
             requiresAuth : true,
             menuNo       : 'P200010'
@@ -27,7 +25,6 @@ export default [
         path     : '/sps/stat/factRprt',
         name     : 'sps/stat/factRprt',
         component: () => import('@/views/sps/stat/factRprt.vue'),
-        props    : true,
         meta     : {
             requiresAuth : true,
             menuNo       : 'P200020'
@@ -38,7 +35,6 @@ export default [
         path     : '/sps/stat/teamRprt',
         name     : 'sps/stat/teamRprt',
         component: () => import('@/views/sps/stat/teamRprt.vue'),
-        props    : true,
         meta     : {
             requiresAuth : true,
             menuNo       : 'P200030'
@@ -49,7 +45,6 @@ export default [
         path     : '/sps/stat/evlStat',
         name     : 'sps/stat/evlStat',
         component: () => import('@/views/sps/stat/evlStat.vue'),
-        props    : true,
         meta     : {
             requiresAuth : true,
             menuNo       : 'P200040'
@@ -61,7 +56,6 @@ export default [
         path     : '/sps/stnd/evlStndMng',
         name     : 'sps/stnd/evlStndMng',
         component: () => import('@/views/sps/stnd/evlStndMng.vue'),
-        props    : true,
         meta     : {
             requiresAuth : true,
             menuNo       : 'P300010'
@@ -72,7 +66,6 @@ export default [
         path     : '/sps/stnd/safeGrdeMng',
         name     : 'sps/stnd/safeGrdeMng',
         component: () => import('@/views/sps/stnd/safeGrdeMng.vue'),
-        props    : true,
         meta     : {
             requiresAuth : true,
             menuNo       : 'P300020'
@@ -83,7 +76,6 @@ export default [
         path     : '/sps/stnd/evlRwrdMng',
         name     : 'sps/stnd/evlRwrdMng',
         component: () => import('@/views/sps/stnd/evlRwrdMng.vue'),
-        props    : true,
         meta     : {
             requiresAuth : true,
             menuNo       : 'P300030'
@@ -94,7 +86,6 @@ export default [
         path     : '/sps/stnd/evlChrgMng',
         name     : 'sps/stnd/evlChrgMng',
         component: () => import('@/views/sps/stnd/evlChrgMng.vue'),
-        props    : true,
         meta     : {
             requiresAuth : true,
             menuNo       : 'P300040'

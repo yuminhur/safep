@@ -1,13 +1,8 @@
-// const { defineConfig } = require('@vue/cli-service')
-// module.exports = defineConfig({
-//   transpileDependencies: true
-// })
-
 module.exports = {
 	lintOnSave: false,
 	pages: {
 		index: {
-			title: '안전환경 시스템',
+			title: '안전환경 플랫폼',
 			entry: 'src/main.js'
 		}
 	},
@@ -15,35 +10,20 @@ module.exports = {
 		// overlay: false,
 		proxy: {
 			'.sm$': {
-				target: 'http://10.90.9.42:8300',
-				ws: true
-			},
-			'.ss$': {
-				target: 'http://10.90.9.42:8320',
-				ws: true
-			},
-			'.sp$': {
-				target: 'http://10.90.9.42:8310',
-				ws: true
-			}
-
-			/*
-			'/shem': {
 				target: 'http://127.0.0.1:8300',
 				ws: true,
-				// changeOrigin: true
+				changeOrigin: true
 			},
-			'/ses': {
+			'.ss$': {
 				target: 'http://127.0.0.1:8320',
 				ws: true,
-				// changeOrigin: true
+				changeOrigin: true
 			},
-			'/sps': {
+			'.sp$': {
 				target: 'http://127.0.0.1:8310',
 				ws: true,
-				// changeOrigin: true
-			},
-			*/
+				changeOrigin: true
+			}
 		}
-	},
+	}
 }
