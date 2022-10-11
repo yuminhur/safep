@@ -73,7 +73,6 @@
                 </template>
                 <ColumnGroup type="header">
                     <Row>
-                        <!-- <Column header="순번"               field="srvyNo" /> -->
                         <Column header="순번"     style="width:5.3%"/>
                         <Column header="장소"     style="width:8.3%"/>
                         <Column header="상세장소" style="width:14.3%"/>
@@ -88,7 +87,6 @@
                         <Column header="완료일자" style="width:8.3%"/>
                     </Row>
                 </ColumnGroup>
-                <!-- <Column field="srvyNo"></Column> -->
                 <Column field="prpsNo"           style="width:5.3%"/> 
                 <Column field="workAreaCdNm"     style="width:8.3%"/> 
                 <Column field="detlPlac"         style="width:14.3%"/> 
@@ -127,7 +125,7 @@ import Checkbox        from 'primevue/checkbox'
 import Calendar        from 'primevue/calendar'
 import { WebUtil }     from '@/utils/webUtil.js'
 import { SessionUtil } from '@/utils/sessionUtil.js'
-import { DateUtil }     from '@/utils/dateUtil.js'
+import { DateUtil }    from '@/utils/dateUtil.js'
 import router          from '@/router'
 
 export default {
@@ -151,26 +149,26 @@ export default {
               , totalCount      : 0
               , first           : 0
               , rowCount        : 0
-              , userId          : '' //사용자_ID  
-              , prpsNo          : '' //제안_번호
+              , userId          : ''   //사용자_ID  
+              , prpsNo          : ''   //제안_번호
               , workAreaCd      : '00' //장소_코드
-              , safeGradCd      : '' //안전_등급_코드    
-              , prpsTypeCd      : '' //제안_유형_코드
-              , chrgOrgNm       : '' //담당_부서_명
-              , prpsPrcsStatCd  : '' //제안_진행_상태_코드
+              , safeGradCd      : ''   //안전_등급_코드    
+              , prpsTypeCd      : ''   //제안_유형_코드
+              , chrgOrgNm       : ''   //담당_부서_명
+              , prpsPrcsStatCd  : ''   //제안_진행_상태_코드
               , prpsRegDtFr     : null //제안_등록_일자_FR
               , prpsRegDtTo     : null //제안_등록_일자_TO
-              , myRegChkYn      : 'N' //나의_등록_체크_여부
-              , myChkYn         : 'N' //나의_담당_체크_여부
+              , myRegChkYn      : 'N'  //나의_등록_체크_여부
+              , myChkYn         : 'N'  //나의_담당_체크_여부
               , todayDt         : '' 
 
             }
           , codes :{
-                prpsStatList    : [] //제안_현황_리스트
-              , workAreaList    : [] //장소_리스트
-              , safeGradList    : [] //안전_등급_리스트
-              , prpsPrcsStatList: [] //제안_진행_상태_리스트
-              , prpsTypeList    : [] //신고_유형_리스트
+                prpsStatList    : []   //제안_현황_리스트
+              , workAreaList    : []   //장소_리스트
+              , safeGradList    : []   //안전_등급_리스트
+              , prpsPrcsStatList: []   //제안_진행_상태_리스트
+              , prpsTypeList    : []   //신고_유형_리스트
           }
         }
     },
@@ -208,13 +206,6 @@ export default {
                 $this.params.first        = 0;
             }
 
-            
-
-
-            console.log($this.params.prpsRegDtFr);
-            console.log($this.params.prpsRegDtTo);
-
-                //return false;
             $this.params.rowCount = $this.paging.rowCount;
             let params = _.extend({}, $this.paging, $this.params);
 
@@ -228,23 +219,11 @@ export default {
                 if(response.data.rtnCd =='00'){
                     $this.codes.prpsStatList = response.data.rtnData.resultList;
                     $this.params.totalCount  = response.data.totalCount;
-                    console.log($this.codes.prpsStatList);
                 }else{
                     $this.params.totalCount = 0;
                 }
             }); 
           }
-        //나의등록 선택
-      , myRegCheck(){
-            let $this = this;
-            //등록자 id 에 user id
-            //$this.searchPrpsStat();
-        }  
-        //나의담당 선택
-      , myCheck(){
-            let $this = this;
-            //$this.searchPrpsStat();
-        }
       , //페이지 이동(제목 클릭 시 )
         pageReDirection(data){
             let $this = this;
@@ -270,7 +249,13 @@ export default {
     
     },
     watch: {
-    
+        'params.prpsRegDtFr':function(newVal){
+            let $this = this;
+            if($this.params.prpsRegDtTo < newVal)
+            {
+                $this.params.prpsRegDtTo = newVal;
+            }
+        }
     },
     mounted(){
         let $this = this;
