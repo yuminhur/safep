@@ -16,14 +16,14 @@
 		     , SP.PRPR_MAIL_ADDR                                  AS PRPR_MAIL_ADDR       --제안자_메일_주소
 		     , SP.PRPS_USER_ID                                    AS PRPS_USER_ID         --제안_사용자_ID
 		     , SP.PRPS_USER_NM                                    AS PRPS_USER_NM         --제안_사용--자_명
-		     , SP.PRPS_TYPE_CD                                    AS PRPS_TYPE_CD         --제안_유형_코드
+		     , GETCDNM('PRPS_TYPE_CD', SP.PRPS_TYPE_CD)           AS PRPS_TYPE_CD         --제안_유형_코드
 		     , SP.SAFE_GRAD_CD                                    AS SAFE_GRAD_CD         --안전_등급_코드
 		     , GETCDNM('SAFE_GRAD_CD', SP.SAFE_GRAD_CD)           AS SAFE_GRAD_CD_NM      --안전_등급_코드_명
 		     , SP.WORK_AREA_CD                                    AS WORK_AREA_CD         --근무_지역_코드
 		     , GETCDNM('WORK_AREA_CD', SP.WORK_AREA_CD)           AS WORK_AREA_CD_NM      --근무_지역_코드_명
 		     , SP.DETL_PLAC                                       AS DETL_PLAC            --상세_장소
 		     , SP.MY_IMPR_YN                                      AS MY_IMPR_YN           --본인_개선_여부
-		     , SP.PRPS_TITLE                                      AS PRPS_TITLE           --제안_제목
+		     , SP.PRPS_TITL                                       AS PRPS_TITL            --제안_제목
 		     , SP.PRPS_CNTN                                       AS PRPS_CNTN            --제안_내용
 		     , SP.IMPR_PLAN                                       AS IMPR_PLAN            --개선_계획
 		     , SP.IMPR_BEFR_CNTN                                  AS IMPR_BEFR_CNTN       --개선_전_내용
@@ -55,7 +55,7 @@
 		<result property="detlPlac"         column="DETL_PLAC"            jdbcType="VARCHAR" />
 		<result property="myImprYn"         column="MY_IMPR_YN"           jdbcType="CHAR"    />
 		<result property="prpsCntn"         column="PRPS_CNTN"            jdbcType="CLOB"    javaType="java.lang.String" />
-		<result property="prpsTitle"        column="PRPS_TITLE"           jdbcType="VARCHAR" />
+		<result property="prpsTitl"         column="PRPS_TITL"            jdbcType="VARCHAR" />
 		<result property="imprPlan"         column="IMPR_PLAN"            jdbcType="CLOB"    javaType="java.lang.String" />
 		<result property="imprBefrCntn"     column="IMPR_BEFR_CNTN"       jdbcType="CLOB"    javaType="java.lang.String" />
 		<result property="imprAftrCntn"     column="IMPR_AFTR_CNTN"       jdbcType="CLOB"    javaType="java.lang.String" />
