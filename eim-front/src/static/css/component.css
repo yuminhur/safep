@@ -189,13 +189,13 @@
     border-collapse: collapse;
 }
 
+/* table 내 index 정의 및 참고사항 버튼 서식 */
+
 /* 테이블 타이틀(th)서식 */
 .p-panel .table_scroll table{
     font-family: "SUIT";
 }
-.p-panel .table_scroll table thead{
-    
-}
+
 .p-panel .table_scroll table thead th{
     padding: 8px 10px;
     border-bottom: 2px solid #c51f3a;
@@ -203,4 +203,11 @@
     font-size: 14px;
     font-weight: 600;
     color: #333333;
+}
+
+.p-panel .table_scroll table tbody td{
+    padding: 8px 10px;
+    font-size: 14px;
+    color: #333333;
+    border-bottom: 1px solid #e6e6e6;
 }
