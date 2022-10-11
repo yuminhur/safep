@@ -1,4 +1,4 @@
-package com.dongkuk.eim.modules.mail;
+package com.dksys.shem.modules.mail;
 
 public interface MailService
 {

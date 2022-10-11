@@ -1,6 +1,6 @@
-package com.dongkuk.eim.api.service;
+package com.dksys.shem.api.service;
 
-import com.dongkuk.eim.api.domain.HrVO;
+import com.dksys.shem.api.domain.HrVO;
 
 public interface RFCService
 {

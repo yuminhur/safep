@@ -1,4 +1,4 @@
-package com.dongkuk.eim.api.aop;
+package com.dksys.shem.api.aop;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -20,8 +20,8 @@ import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 
-import com.dongkuk.eim.api.domain.BaseVO;
-import com.dongkuk.eim.api.domain.SessionVO;
+import com.dksys.shem.api.domain.BaseVO;
+import com.dksys.shem.api.domain.SessionVO;
 
 @Component
 @Aspect

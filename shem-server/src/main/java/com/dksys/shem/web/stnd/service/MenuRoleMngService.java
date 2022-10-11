@@ -1,9 +1,9 @@
-package com.dongkuk.eim.web.stnd.service;
+package com.dksys.shem.web.stnd.service;
 
 import java.util.List;
 import java.util.Map;
 
-import com.dongkuk.eim.exception.BizException;
+import com.dksys.shem.exception.BizException;
 
 public interface MenuRoleMngService
 {

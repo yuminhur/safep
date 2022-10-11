@@ -1,4 +1,4 @@
-package com.dongkuk.eim.batch.role;
+package com.dksys.shem.batch.role;
 
 import javax.annotation.Resource;
 

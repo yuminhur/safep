@@ -1,4 +1,4 @@
-package com.dongkuk.eim.batch.mail;
+package com.dksys.shem.batch.mail;
 
 import java.util.List;
 import java.util.Map;
@@ -11,8 +11,8 @@ import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import com.dongkuk.eim.modules.mail.MailService;
-import com.dongkuk.eim.modules.mail.TransVO;
+import com.dksys.shem.modules.mail.MailService;
+import com.dksys.shem.modules.mail.TransVO;
 
 @Component
 public class MailJob

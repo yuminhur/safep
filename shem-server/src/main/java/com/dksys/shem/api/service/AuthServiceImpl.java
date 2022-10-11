@@ -1,4 +1,4 @@
-package com.dongkuk.eim.api.service;
+package com.dksys.shem.api.service;
 
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
@@ -17,16 +17,16 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
-import com.dongkuk.eim.api.domain.AccountVO;
-import com.dongkuk.eim.api.domain.HrVO;
-import com.dongkuk.eim.api.domain.SessionVO;
-import com.dongkuk.eim.auth.CustomAuthenticationProvider;
-import com.dongkuk.eim.auth.JwtTokenProvider;
-import com.dongkuk.eim.exception.BizException;
-import com.dongkuk.eim.exception.SysException;
-import com.dongkuk.eim.util.EncryptUtil;
-import com.dongkuk.eim.util.GEUtil;
-import com.dongkuk.eim.util.XUtil;
+import com.dksys.shem.api.domain.AccountVO;
+import com.dksys.shem.api.domain.HrVO;
+import com.dksys.shem.api.domain.SessionVO;
+import com.dksys.shem.auth.CustomAuthenticationProvider;
+import com.dksys.shem.auth.JwtTokenProvider;
+import com.dksys.shem.exception.BizException;
+import com.dksys.shem.exception.SysException;
+import com.dksys.shem.util.EncryptUtil;
+import com.dksys.shem.util.GEUtil;
+import com.dksys.shem.util.XUtil;
 
 @Service("authService")
 public class AuthServiceImpl implements AuthService

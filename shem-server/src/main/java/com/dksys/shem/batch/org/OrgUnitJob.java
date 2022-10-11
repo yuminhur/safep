@@ -1,4 +1,4 @@
-package com.dongkuk.eim.batch.org;
+package com.dksys.shem.batch.org;
 
 import java.util.ArrayList;
 import java.util.List;

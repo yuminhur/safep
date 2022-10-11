@@ -1,4 +1,4 @@
-package com.dongkuk.eim.api.domain;
+package com.dksys.shem.api.domain;
 
 import org.apache.commons.collections4.map.ListOrderedMap;
 

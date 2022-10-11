@@ -1,4 +1,4 @@
-package com.dongkuk.eim.util.constants;
+package com.dksys.shem.util.constants;
 
 public class XdbConstants {    
     /**

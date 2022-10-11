@@ -3,7 +3,7 @@
 	
     <Properties>
    	    <Property name="logFilePath">/WAS/JEUS/logs/DEV_SHEM_MAIN/APP</Property>
-        <Property name="logFileName">eim-server</Property>
+        <Property name="logFileName">shem-server</Property>
         <Property name="fileLayout">%d{HH:mm:ss.SSS} [%thread] %-5level %logger{10} - %msg%n</Property>
     </Properties>
     
@@ -33,11 +33,11 @@
         </logger>
 
         <!-- rolling file에는 debug, console에는 info 분리하여 처리 가능하다. -->
-        <logger name="com.dongkuk.eim" level="info" additivity="false" >
+        <logger name="com.dksys.shem" level="info" additivity="false" >
             <AppenderRef ref="file" />
         </logger>
 
-		<logger name="com.dongkuk.eim.batch" level="info" additivity="false" >
+		<logger name="com.dksys.shem.batch" level="info" additivity="false" >
             <AppenderRef ref="batch" />
         </logger>
     

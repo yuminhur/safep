@@ -1,4 +1,4 @@
-package com.dongkuk.eim.modules.mail;
+package com.dksys.shem.modules.mail;
 
 import java.io.UnsupportedEncodingException;
 import java.util.Date;
@@ -21,7 +21,7 @@ import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import com.dongkuk.eim.util.XUtil;
+import com.dksys.shem.util.XUtil;
 
 @Service("mailService")
 public class MailServiceImpl implements MailService

@@ -1,4 +1,4 @@
-package com.dongkuk.eim.batch;
+package com.dksys.shem.batch;
 
 import java.text.SimpleDateFormat;
 
@@ -8,16 +8,16 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
-import com.dongkuk.eim.batch.mail.MailJob;
-import com.dongkuk.eim.batch.org.OrgAdditionaljobJob;
-import com.dongkuk.eim.batch.org.OrgJoblevelSortMappingJob;
-import com.dongkuk.eim.batch.org.OrgJobpositionJob;
-import com.dongkuk.eim.batch.org.OrgJobtitleJob;
-import com.dongkuk.eim.batch.org.OrgJobtitleSortMappingJob;
-import com.dongkuk.eim.batch.org.OrgPersonJob;
-import com.dongkuk.eim.batch.org.OrgUnitJob;
-import com.dongkuk.eim.batch.role.TbShemUserRoleJob;
-import com.dongkuk.eim.util.XUtil;
+import com.dksys.shem.batch.mail.MailJob;
+import com.dksys.shem.batch.org.OrgAdditionaljobJob;
+import com.dksys.shem.batch.org.OrgJoblevelSortMappingJob;
+import com.dksys.shem.batch.org.OrgJobpositionJob;
+import com.dksys.shem.batch.org.OrgJobtitleJob;
+import com.dksys.shem.batch.org.OrgJobtitleSortMappingJob;
+import com.dksys.shem.batch.org.OrgPersonJob;
+import com.dksys.shem.batch.org.OrgUnitJob;
+import com.dksys.shem.batch.role.TbShemUserRoleJob;
+import com.dksys.shem.util.XUtil;
 
 @Component
 public class JobMain

@@ -1,4 +1,4 @@
-package com.dongkuk.eim.exception;
+package com.dksys.shem.exception;
 
 public class BaseException extends Exception {
 	

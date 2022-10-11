@@ -1,9 +1,9 @@
-package com.dongkuk.eim.util;
+package com.dksys.shem.util;
 
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
-import com.dongkuk.eim.util.tripleDES.TripleDESCrypt;
+import com.dksys.shem.util.tripleDES.TripleDESCrypt;
 
 public class EncryptUtil
 {

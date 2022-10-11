@@ -1,10 +1,10 @@
-package com.dongkuk.eim.api.service;
+package com.dksys.shem.api.service;
 
 import java.util.List;
 import java.util.Map;
 
-import com.dongkuk.eim.api.domain.AccountVO;
-import com.dongkuk.eim.exception.BizException;
+import com.dksys.shem.api.domain.AccountVO;
+import com.dksys.shem.exception.BizException;
 
 public interface AuthService
 {

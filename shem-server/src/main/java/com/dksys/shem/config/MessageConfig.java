@@ -1,4 +1,4 @@
-package com.dongkuk.eim.config;
+package com.dksys.shem.config;
 
 import java.io.IOException;
 import java.util.Locale;

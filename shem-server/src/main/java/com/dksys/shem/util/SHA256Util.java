@@ -1,4 +1,4 @@
-package com.dongkuk.eim.util;
+package com.dksys.shem.util;
 
 import java.io.UnsupportedEncodingException;
 import java.security.MessageDigest;

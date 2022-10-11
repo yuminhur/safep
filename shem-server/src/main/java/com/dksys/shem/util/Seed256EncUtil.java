@@ -1,9 +1,9 @@
-package com.dongkuk.eim.util;
+package com.dksys.shem.util;
 
 import java.util.Random;
 
-import com.dongkuk.eim.exception.SysException;
-import com.dongkuk.eim.util.seed256.Seed256;
+import com.dksys.shem.exception.SysException;
+import com.dksys.shem.util.seed256.Seed256;
 
 public class Seed256EncUtil {
 
