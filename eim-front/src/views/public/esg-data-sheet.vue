@@ -1,23 +1,21 @@
 <script>
 export default {
-  components: {
-  },
-  data() {
-    return {
-      list: 'none'
-    }
-  }
-}
+	components: {},
+	data() {
+		return {
+			list: 'none',
+		};
+	},
+};
 </script>
 
 <template>
-     <div v-cloak>
-    </div>
+	<div v-cloak></div>
 </template>
 
 <style scoped>
 li {
-    font-size: 20px;
-    margin-bottom: 15px;
+	font-size: 20px;
+	margin-bottom: 15px;
 }
 </style>

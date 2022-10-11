@@ -17,9 +17,11 @@ export default {
 </script>
 
 <template>
-	<HeaderSlot>
-		<template v-slot:header />
-	</HeaderSlot>
+	<header>
+		<HeaderSlot>
+			<template v-slot:header />
+		</HeaderSlot>
+	</header>
 	<MainSlot>
 		<template v-slot:main />
 	</MainSlot>
