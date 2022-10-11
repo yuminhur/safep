@@ -105,6 +105,7 @@
     border-radius:50px;
     font-weight:700;
     font-size:12px;
+    color: #ffffff;
 }
 .p-button-primary:hover {filter: brightness(65%);transition:0.15s;box-shadow:none;}
 .p-button.p-button-secondary, .p-buttonset.p-button-secondary > .p-button, .p-splitbutton.p-button-secondary > .p-button {
