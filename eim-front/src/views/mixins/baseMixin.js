@@ -7,7 +7,7 @@ import axios from '@/utils/axiosUtil.js';
 import moment from 'moment';
 
 // mixin 객체 생성
-const baseMixins = {
+const baseMixin = {
 	data() {
 		return {
 			IMAGE_URL:
@@ -327,4 +327,4 @@ const baseMixins = {
 	},
 };
 
-export default baseMixins;
+export default baseMixin;

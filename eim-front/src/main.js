@@ -78,7 +78,9 @@ app.config.globalProperties._ = _;
 // app.config.globalProperties.emitter = emitter;
 app.config.globalProperties.WebUtil = WebUtil;
 
-// app.mixin(baseMixin);
+app.mixin([baseMixin]);
+
+console.log('#### process.env', process.env);
 
 /**
  * Component Registration

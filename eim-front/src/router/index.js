@@ -23,7 +23,7 @@ requireRoute.keys().forEach((fileName) => {
 		if (!r.meta) {
 			r.meta = {};
 		}
-		r.meta.layout = (r.meta.layout ?? 'Default') + 'Layout';
+		r.meta.layout = (r.meta.layout ?? 'Admin') + 'Layout';
 	});
 	routes.push(...arr);
 });

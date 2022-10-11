@@ -4,6 +4,7 @@
 // })
 
 module.exports = {
+	publicPath: 'eim',
 	lintOnSave: false,
 	pages: {
 		index: {
@@ -19,6 +20,7 @@ module.exports = {
 		// 		warnings: false,
 		// 	},
 		// },
+		port: process.env.VUE_APP_PORT || 80,
 		proxy: {
 			'.sm$': {
 				target: 'http://10.90.9.42:8300',
