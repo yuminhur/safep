@@ -1,12 +1,12 @@
 spring:
   config:
     activate:
-      on-profile: dev
+      on-profile: prd
   datasource:
     jndi-name: SHEM_HEALTH
 
 logging:
-  config: classpath:log4j2-dev.xml
+  config: classpath:log4j2-prd.xml
   
   
 # 제강 HR 접속정보 개발 property
