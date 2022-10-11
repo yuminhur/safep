@@ -182,7 +182,8 @@ export default {
       , async initData(){
             let $this = this;
             //사용자_ID
-            $this.params.userId = SessionUtil.getUserInfo().userId;
+            $this.params.userId      = SessionUtil.getUserInfo().userId;
+            //Calender initDt
             $this.params.todayDt     = new Date();
             $this.params.lastMonth   = new Date();
             $this.params.prpsRegDtTo = new Date();
@@ -241,14 +242,8 @@ export default {
             $this.params.currentIndex = event.page;
             $this.searchPrpsStat(false);
         }
-    },
-    updated (){
-    
-    },
-    computed: {
-    
-    },
-    watch: {
+    }
+  , watch: {
         'params.prpsRegDtFr':function(newVal){
             let $this = this;
             if($this.params.prpsRegDtTo < newVal)
@@ -256,8 +251,8 @@ export default {
                 $this.params.prpsRegDtTo = newVal;
             }
         }
-    },
-    mounted(){
+    }
+  , mounted(){
         let $this = this;
         $this.init();
     }   
