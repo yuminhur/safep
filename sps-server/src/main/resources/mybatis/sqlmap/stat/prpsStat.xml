@@ -8,33 +8,65 @@
 	WITH _TMP
 	AS
 	(          
-	    SELECT SP.PRPS_NO                                         AS PRPS_NO              --제안_번호
-		     , SP.PRPS_PRCS_STAT_CD                               AS PRPS_PRCS_STAT_CD    --진행_상태_코드
-		     , GETCDNM('PRPS_PRCS_STAT_CD', SP.PRPS_PRCS_STAT_CD) AS PRPS_PRCS_STAT_CD_NM --진행_상태_코드_명
-		     , SP.PRPR_DVSN_ORG_ID                                AS PRPR_DVSN_ORG_ID     --제안자_소속_부서_ID
-		     , SP.PRPR_DVSN_ORG_NM                                AS PRPR_DVSN_ORG_NM     --제안자_소속_부서_명
-		     , SP.PRPR_MAIL_ADDR                                  AS PRPR_MAIL_ADDR       --제안자_메일_주소
-		     , SP.PRPS_USER_ID                                    AS PRPS_USER_ID         --제안_사용자_ID
-		     , SP.PRPS_USER_NM                                    AS PRPS_USER_NM         --제안_사용--자_명
-		     , GETCDNM('PRPS_TYPE_CD', SP.PRPS_TYPE_CD)           AS PRPS_TYPE_CD         --제안_유형_코드
-		     , SP.SAFE_GRAD_CD                                    AS SAFE_GRAD_CD         --안전_등급_코드
-		     , GETCDNM('SAFE_GRAD_CD', SP.SAFE_GRAD_CD)           AS SAFE_GRAD_CD_NM      --안전_등급_코드_명
-		     , SP.WORK_AREA_CD                                    AS WORK_AREA_CD         --근무_지역_코드
-		     , GETCDNM('WORK_AREA_CD', SP.WORK_AREA_CD)           AS WORK_AREA_CD_NM      --근무_지역_코드_명
-		     , SP.DETL_PLAC                                       AS DETL_PLAC            --상세_장소
-		     , SP.MY_IMPR_YN                                      AS MY_IMPR_YN           --본인_개선_여부
-		     , SP.PRPS_TITL                                       AS PRPS_TITL            --제안_제목
-		     , SP.PRPS_CNTN                                       AS PRPS_CNTN            --제안_내용
-		     , SP.IMPR_PLAN                                       AS IMPR_PLAN            --개선_계획
-		     , SP.IMPR_BEFR_CNTN                                  AS IMPR_BEFR_CNTN       --개선_전_내용
-		     , SP.IMPR_AFTR_CNTN                                  AS IMPR_AFTR_CNTN       --개선_후_내용
-		     , SP.PRPS_REG_DT                                     AS PRPS_REG_DT          --제안_등록_일자
-		     , SP.EPCT_CPL_DT                                     AS EPCT_CPL_DT          --예상_완료_일자
-		     , SP.REAL_CPL_DT                                     AS REAL_CPL_DT          --실제_완료_일자
-		     , SP.PRPR_EVL_CD                                     AS PRPR_EVL_CD          --제안자_평가_코드
-		     , SP.PRPR_EVL_CNTN                                   AS PRPR_EVL_CNTN        --제안자_평가_내용
-		FROM   SHEM_SAFETY.TB_SPS_PRPS SP
-		WHERE  1=1
+		SELECT   SP.PRPS_NO                                         AS PRPS_NO              --제안_번호
+		       , SP.PRPS_PRCS_STAT_CD                               AS PRPS_PRCS_STAT_CD    --진행_상태_코드
+		       , GETCDNM('PRPS_PRCS_STAT_CD', SP.PRPS_PRCS_STAT_CD) AS PRPS_PRCS_STAT_CD_NM --진행_상태_코드_명
+		       , SP.PRPR_DVSN_ORG_ID                                AS PRPR_DVSN_ORG_ID     --제안자_소속_부서_ID
+		       , SP.PRPR_DVSN_ORG_NM                                AS PRPR_DVSN_ORG_NM     --제안자_소속_부서_명
+		       , SP.PRPR_MAIL_ADDR                                  AS PRPR_MAIL_ADDR       --제안자_메일_주소
+		       , SP.PRPS_USER_ID                                    AS PRPS_USER_ID         --제안_사용자_ID
+		       , SP.PRPS_USER_NM                                    AS PRPS_USER_NM         --제안_사용_자_명
+		       , SP.PRPS_TYPE_CD                                    AS PRPS_TYPE_CD   	    --제안_유형_코드
+		       , GETCDNM('PRPS_TYPE_CD', SP.PRPS_TYPE_CD)           AS PRPS_TYPE_CD_NM      --제안_유형_코드_명
+		       , AH.CHRG_ORG_ID                                     AS CHRG_ORG_ID          --담당_부서_ID
+		       , AH.CHRG_ORG_NM                                     AS CHRG_ORG_NM          --담당_부서_명
+		       , AH.CHRG_USER_ID                                    AS CHRG_USER_ID         --담당_자_ID
+		       , AH.CHRG_USER_NM                                    AS CHRG_USER_NM         --담당_자_명
+		       , SP.SAFE_GRAD_CD                                    AS SAFE_GRAD_CD         --안전_등급_코드
+		       , GETCDNM('SAFE_GRAD_CD', SP.SAFE_GRAD_CD)           AS SAFE_GRAD_CD_NM      --안전_등급_코드_명
+		       , SP.WORK_AREA_CD                                    AS WORK_AREA_CD         --근무_지역_코드
+		       , GETCDNM('WORK_AREA_CD', SP.WORK_AREA_CD)           AS WORK_AREA_CD_NM      --근무_지역_코드_명
+		       , SP.DETL_PLAC                                       AS DETL_PLAC            --상세_장소
+		       , SP.MY_IMPR_YN                                      AS MY_IMPR_YN           --본인_개선_여부
+		       , SP.PRPS_TITL                                       AS PRPS_TITL            --제안_제목
+		       , SP.PRPS_CNTN                                       AS PRPS_CNTN            --제안_내용
+		       , SP.IMPR_PLAN                                       AS IMPR_PLAN            --개선_계획
+		       , SP.IMPR_BEFR_CNTN                                  AS IMPR_BEFR_CNTN       --개선_전_내용
+		       , SP.IMPR_AFTR_CNTN                                  AS IMPR_AFTR_CNTN       --개선_후_내용
+		       , SP.PRPS_REG_DT                                     AS PRPS_REG_DT          --제안_등록_일자
+		       , SP.EPCT_CPL_DT                                     AS EPCT_CPL_DT          --예상_완료_일자
+		       , SP.REAL_CPL_DT                                     AS REAL_CPL_DT          --실제_완료_일자
+		       , SP.PRPR_EVL_CD                                     AS PRPR_EVL_CD          --제안자_평가_코드
+		       , SP.PRPR_EVL_CNTN                                   AS PRPR_EVL_CNTN        --제안자_평가_내용
+		FROM     SHEM_SAFETY.TB_SPS_PRPS SP
+		         LEFT OUTER JOIN SHEM_SAFETY.TB_SPS_ALTN_HIST AH
+		                      ON SP.PRPS_NO = AH.PRPS_NO 
+		                     AND AH.SEQ     = (SELECT MAX(SEQ)
+		                                       FROM   SHEM_SAFETY.TB_SPS_ALTN_HIST TMP 
+				 		  					   WHERE  1=1                          
+				 		  					   AND    TMP.PRPS_NO = SP.PRPS_NO)
+	    WHERE  1=1
+	    AND      ((SP.PRPS_PRCS_STAT_CD = '010' AND SP.PRPS_USER_ID = #{userId})
+		         OR (SP.PRPS_PRCS_STAT_CD != '010'))
+    <if test =" workAreaCd     != null and workAreaCd     != '' ">
+    	AND      SP.WORK_AREA_CD = #{workAreaCd}                         </if>
+    <if test =" safeGradCd     != null and safeGradCd     != '' ">
+    	AND      SP.SAFE_GRAD_CD = #{safeGradCd}                         </if>
+    <if test =" prpsPrcsStatCd != null and prpsPrcsStatCd != '' ">
+    	AND      SP.PRPS_PRCS_STAT_CD = #{prpsPrcsStatCd}                </if>
+    <if test =" prpsTypeCd     != null and prpsTypeCd     != '' ">
+    	AND      SP.PRPS_TYPE_CD = #{prpsTypeCd}                         </if>      
+    <if test =" chrgOrgNm      != null and chrgOrgNm      != '' ">
+    	AND      AH.CHRG_ORG_NM = #{chrgOrgNm}                           </if>      
+   	<if test =" prpsRegDtFr    != null and prpsRegDtFr    != '' ">
+   		AND      SP.PRPS_REG_DT BETWEEN #{prpsRegDtFr} AND #{prpsRegDtTo}</if>
+   	<if test =' myRegChkYn     =="Y" '>
+    	AND      SP.PRPS_USER_ID = #{userId}                             </if>      
+   	<if test =' myChkYn        =="Y" '>
+    	AND      AH.CHRG_USER_ID = #{userId}                             </if>
+        ORDER BY DECODE(SP.PRPS_PRCS_STAT_CD, '010',1)
+               , SP.PRPS_NO     
+          
     )
 	</sql>
 	
@@ -47,7 +79,12 @@
 		<result property="prprMailAddr"     column="PRPR_MAIL_ADDR"       jdbcType="VARCHAR" />
 		<result property="prpsUserId"       column="PRPS_USER_ID"         jdbcType="VARCHAR" />
 		<result property="prpsUserNm"       column="PRPS_USER_NM"         jdbcType="VARCHAR" />
-		<result property="prpsTypeCd"       column="PRPS_TYPE_CD"         jdbcType="VARCHAR" />
+		<result property="prpsTypeCd"       column="PRPS_TYPE_CD"         jdbcType="VARCHAR" />		
+		<result property="prpsTypeCdNm"     column="PRPS_TYPE_CD_NM"      jdbcType="VARCHAR" />
+		<result property="chrgOrgNm"        column="CHRG_ORG_NM"          jdbcType="VARCHAR" />
+		<result property="chrgOrgId"        column="CHRG_ORG_ID"          jdbcType="VARCHAR" />
+		<result property="chrgUserId"       column="CHRG_USER_ID"         jdbcType="VARCHAR" />
+		<result property="chrgUserNm"       column="CHRG_USER_NM"         jdbcType="VARCHAR" />		
 		<result property="safeGradCd"       column="SAFE_GRAD_CD"         jdbcType="VARCHAR" />
 		<result property="safeGradCdNm"     column="SAFE_GRAD_CD_NM"      jdbcType="VARCHAR" />
 		<result property="workAreaCd"       column="WORK_AREA_CD"         jdbcType="VARCHAR" />
