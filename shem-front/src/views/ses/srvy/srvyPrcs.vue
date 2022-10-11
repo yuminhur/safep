@@ -20,8 +20,8 @@
                 <span class="dot_text"><strong>근속연수</strong> : {{srvyTrgtInfo.withTerm}}</span> 
                 <span class="dot_text"><strong>성별    </strong> : {{srvyTrgtInfo.sexNm}}   </span> 
                 <!-- 치트키얌 -->
-                <!-- <span v-show="true" v-on:click="autoSelectAnsr" style="background-color: #fafafa; border: none; height:400px; width:100px; position:fixed; left:10px; bottom:10px;" >
-                </span> -->
+                <span v-show="true" v-on:click="autoSelectAnsr" style="background-color: #fafafa; border: none; height:400px; width:100px; position:fixed; left:10px; bottom:10px;" >
+                </span>
             </div>
             <!--질문 내용-->
             <div class="survey_list_a border_box" v-for="(quest, idx) in qust.qustList" v-bind:key="idx">
@@ -364,24 +364,26 @@ export default {
         autoSelectAnsr: function()
         {
             let $this = this;
-
-            $this.cheatKeyCnt = $this.cheatKeyCnt+1;
-
-            function shuffle(array) 
+            if ( window.location.host !== 'she.dongkuk.com' )
             {
-                array.sort(() => Math.random() - 0.5);
-            }
-            if($this.cheatKeyCnt <= $this.qust.qustInfo.length)
-            {   
-                _.forEach($this.qust.qustList, function(qust)
-                {
-                    shuffle(qust.examlist);
+                $this.cheatKeyCnt = $this.cheatKeyCnt+1;
 
-                    qust.ansrNo = qust.examlist[0].examNo;
-                    qust.indc   = qust.examlist[0].indc;
-                });
-                
-                $this.moveSrvyPage('next');
+                function shuffle(array) 
+                {
+                    array.sort(() => Math.random() - 0.5);
+                }
+                if($this.cheatKeyCnt <= $this.qust.qustInfo.length)
+                {   
+                    _.forEach($this.qust.qustList, function(qust)
+                    {
+                        shuffle(qust.examlist);
+
+                        qust.ansrNo = qust.examlist[0].examNo;
+                        qust.indc   = qust.examlist[0].indc;
+                    });
+                    
+                    $this.moveSrvyPage('next');
+                }
             }
         },
         scrollDisable (){
