@@ -146,55 +146,61 @@
     border-radius: 5px;
     overflow: hidden;
 }
+
+.pn_border_box .p-panel{
+    margin-bottom: 0;
+}
+
 .pi{
     font-size: 12px;
 }
 /* panel 헤더 */
-.p-panel .p-panel-header{
+.pn_border_box .p-panel .p-panel-header{
     border-style: solid;
     border-width: 0px 0px 1px 0px;
+    border-color: #e6e6e6;
 }
-.p-panel:last-child .p-panel-header{
+.pn_border_box .p-panel:last-child .p-panel-header{
     border: 0;
 }
 
-.p-panel.p-panel-toggleable .p-panel-header{
+.pn_border_box .p-panel.p-panel-toggleable .p-panel-header{
     padding: 15px 20px;
 }
-.p-panel .p-panel-header .p-panel-title{
+.pn_border_box .p-panel .p-panel-header .p-panel-title{
     font-size: 16px;
     font-weight: 500;
     font-family: "SUIT";
 }
-.p-panel .p-panel-header .p-panel-header-icon{
+.pn_border_box .p-panel .p-panel-header .p-panel-header-icon{
     color: #ffffff;
     background-color: #c51f3a;
     width: 20px;
     height: 20px;
 }
-.p-panel .p-panel-header .p-panel-header-icon:enabled:hover{
+.pn_border_box .p-panel .p-panel-header .p-panel-header-icon:enabled:hover{
     color: #c51f3a;
     background-color: #ffffff;
     border:1px solid #c51f3a
 }
 /* panel 내용 서식*/
-.p-panel .p-panel-content{
+.pn_border_box .p-panel .p-panel-content{
     border: none;
     padding: 20px 20px 40px 20px;
 }
 
 /* table태그 서식 */
-.p-panel .table_scroll{
+.pn_border_box .p-panel .table_scroll{
     overflow-x: auto;
 }
-.p-panel .table_scroll table{
+.pn_border_box .p-panel .table_scroll table{
     width: 100%;
     min-width: 800px;
     border-collapse: collapse;
 }
 
 /* table 내 index 정의 및 참고사항 버튼 서식 */
-.p-panel .table_scroll table thead th.index_btn::after{
+.pn_border_box .p-panel .table_scroll table thead th.index_btn::after{
     content: "";
     width: 20px;
     height: 20px;
@@ -209,12 +215,13 @@
 }
 
 /* 테이블 타이틀(th)서식 */
-.p-panel .table_scroll table{
+.pn_border_box .p-panel .table_scroll table{
     font-family: "SUIT";
 }
 
-.p-panel .table_scroll table thead th{
+.pn_border_box .p-panel .table_scroll table thead th{
     padding: 8px 10px;
+    border-top: none;
     border-bottom: 2px solid #c51f3a;
     background-color: transparent;
     font-size: 14px;
@@ -224,15 +231,17 @@
 }
 
 /* 테이블 목록(td)서식 */
-.p-panel .table_scroll table tbody td{
+.pn_border_box .p-panel .table_scroll table tbody td{
     padding: 8px 10px;
     font-size: 14px;
     color: #333333;
+    border-left: none;
+    border-right: none;
     border-bottom: 1px solid #e6e6e6;
 }
-.p-panel .table_scroll table tbody tr:hover{
+.pn_border_box .p-panel .table_scroll table tbody tr:hover{
     background-color: #f6f6f6;
 }
-.p-panel .table_scroll table tbody td:nth-child(2){
+.pn_border_box .p-panel .table_scroll table tbody td:nth-child(2){
     background-color: #f6f6f6;
 }

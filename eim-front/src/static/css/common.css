@@ -5,9 +5,9 @@ a {cursor:pointer;color:#383737;text-decoration:none;}
 ul, li {list-style:none;}
 ul {padding:0px;margin:0;}
 table tr {padding:0;}
-.align_left{text-align: left;}
-.align_center{text-align: center;}
-.align_right{text-align: right;}
+.align_left{text-align: left !important;}
+.align_center{text-align: center !important;}
+.align_right{text-align: right !important;}
 .w1200 {width:1200px;margin:auto;}
 .w1800 {width:100%;margin:auto;padding:20px;}
 .w1800 .tit_d {margin-bottom:15px;}
