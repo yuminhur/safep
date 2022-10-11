@@ -39,6 +39,11 @@ public class EncryptUtil
     }
     
 	// 3DES 암호화
+    public static String get3DESEncryptOldKey(String value) throws Exception
+    {	
+    	return get3DESEncrypt(PUBLIC_KEY_3DES_SSO, value, EUC_KR_CHARSET);
+    }
+    
     public static String get3DESEncrypt(String value) throws Exception
     {	
     	return get3DESEncrypt(PUBLIC_KEY_3DES_DONGKUK_IRIS_2006, value, EUC_KR_CHARSET);
@@ -51,6 +56,11 @@ public class EncryptUtil
     }
     
 	// 3DES 복호화
+    public static String get3DESDecryptOldKey(String value) throws Exception
+    {
+    	return get3DESDecrypt(PUBLIC_KEY_3DES_SSO, value, EUC_KR_CHARSET);
+    }
+        
     public static String get3DESDecrypt(String value) throws Exception
     {
     	return get3DESDecrypt(PUBLIC_KEY_3DES_DONGKUK_IRIS_2006, value, EUC_KR_CHARSET);
