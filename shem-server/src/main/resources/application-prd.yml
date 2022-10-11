@@ -1,7 +1,7 @@
 spring: 
   config: 
     activate: 
-      on-profile: dev
+      on-profile: prd
   datasource:
     primary:
       jndi-name: SHEM_MAIN
@@ -11,7 +11,7 @@ spring:
       expected-type: javax.sql.DataSource 
 
 logging:
-  config: classpath:log4j2-dev.xml
+  config: classpath:log4j2-prd.xml
   
 sap:
   dks:
