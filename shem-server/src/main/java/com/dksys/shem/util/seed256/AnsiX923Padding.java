@@ -1,4 +1,4 @@
-package com.dongkuk.eim.util.seed256;
+package com.dksys.shem.util.seed256;
 
 public class AnsiX923Padding {
 	private String name = "ANSI-X.923-Padding";

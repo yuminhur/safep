@@ -8,12 +8,12 @@
 		<version>2.2.2.RELEASE</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>com.dongkuk.eim</groupId>
-	<artifactId>eim-server</artifactId>
+	<groupId>com.dksys.shem</groupId>
+	<artifactId>shem-server</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<packaging>war</packaging>
-	<name>eim-server</name>
-	<description>ESG Index Management Server</description>
+	<name>shem-server</name>
+	<description>Safety Environment Common Server</description>
 	<properties>
 		<java.version>11</java.version>
 		<project.lib.path>${project.basedir}/lib</project.lib.path>
