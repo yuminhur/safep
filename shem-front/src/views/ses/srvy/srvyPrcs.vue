@@ -20,8 +20,8 @@
                 <span class="dot_text"><strong>근속연수</strong> : {{srvyTrgtInfo.withTerm}}</span> 
                 <span class="dot_text"><strong>성별    </strong> : {{srvyTrgtInfo.sexNm}}   </span> 
                 <!-- 치트키얌 -->
-                <!-- <span v-show="true" v-on:click="autoSelectAnsr" style="background-color: #fafafa; border: none; height:400px; width:100px; position:fixed; left:10px; bottom:10px;" >
-                </span> -->
+                <span v-show="true" v-on:click="autoSelectAnsr" style="background-color: #fafafa; border: none; height:400px; width:100px; position:fixed; left:10px; bottom:10px;" >
+                </span>
             </div>
             <!--질문 내용-->
             <div class="survey_list_a border_box" v-for="(quest, idx) in qust.qustList" v-bind:key="idx">
