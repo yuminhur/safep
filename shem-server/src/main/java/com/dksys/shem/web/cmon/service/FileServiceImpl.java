@@ -18,7 +18,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.dksys.shem.exception.BizException;
 import com.dksys.shem.util.XUtil;
-import com.dksys.shem.web.cmon.vo.F‎ileVO;
+//import com.dksys.shem.web.cmon.vo.F‎ileVO;
 
 @Service("fileService")
 public class FileServiceImpl implements FileService
@@ -28,10 +28,10 @@ public class FileServiceImpl implements FileService
 	@Resource(name="sqlSessionTemplate")
 	private SqlSessionTemplate dao;
 
-	public void uploadFile(F‎ileVO vo) throws BizException
-	{
-		
-	}
+//	public void uploadFile(F‎ileVO vo) throws BizException
+//	{
+//		
+//	}
 	
 	public void uploadFile(MultipartFile[] files, Map<String, Object> params) throws BizException
 	{

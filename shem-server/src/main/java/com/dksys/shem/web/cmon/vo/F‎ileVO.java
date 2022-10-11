@@ -9,8 +9,8 @@ import lombok.Data;
 @Data
 public class F‎ileVO
 {
-	private String sysDivCd;		// SPS/SES/SHEM
-	private String subDiv;          // SPS - PRPS/ 
-	private Map<String, Object> params;
-	private MultipartFile[] files;
+//	private String sysDivCd;		// SPS/SES/SHEM
+//	private String subDiv;          // SPS - PRPS/ 
+//	private Map<String, Object> params;
+//	private MultipartFile[] files;
 }
