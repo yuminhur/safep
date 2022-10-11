@@ -8,9 +8,9 @@ export default [
 		}
 	},
 	{
-		path: '/pub/esgDataSheet',
-		name: 'pub/esgDataSheet',
-		component: () => import('@/views/pub/esgDataSheet.vue'),
+		path: '/pub/eimDataSheet',
+		name: 'pub/eimDataSheet',
+		component: () => import('@/views/pub/eimDataSheet.vue'),
 		meta: {
 			requiresAuth: false
 		}

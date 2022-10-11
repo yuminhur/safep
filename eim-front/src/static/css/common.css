@@ -1,10 +1,13 @@
 /*공통*/
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;600;700;900&display=swap');
-body {margin:0px;color:#383737;background:#fafafa;font-size:15px;font-family: 'Noto Sans KR', sans-serif;}
+body {margin:0px;color:#383737;background:#ffffff;font-size:15px;font-family: 'SUIT', sans-serif;}
 a {cursor:pointer;color:#383737;text-decoration:none;}
 ul, li {list-style:none;}
 ul {padding:0px;margin:0;}
 table tr {padding:0;}
+.align_left{text-align: left;}
+.align_center{text-align: center;}
+.align_right{text-align: right;}
 .w1200 {width:1200px;margin:auto;}
 .w1800 {width:100%;margin:auto;padding:20px;}
 .w1800 .tit_d {margin-bottom:15px;}
@@ -51,27 +54,11 @@ table tr {padding:0;}
 
 /*header*/
 header {width:100%;background:#fff;}
-header .top {padding:24px 0px;}
-header .t1200 {width:95%;margin:auto;}
-header .top .right {text-align:right;color:#666666;}
-header .top .right .user_info {font-weight:700;}
-header .top .right .user_info:after {clear:both;content:'';display: block;}
-header .top .right .user_info > div {float:left;margin-top:7px;}
-header .top .right .user_info > div a {font-weight:400;font-size:14px;color:#909090 !important;}
-header .top .right .user_info > div a:hover {color:#666 !important;transition:0.3s;}
-header .top .right .user_info span:last-child {margin-left:5px;}
-header .top .right .user_info img {width:35px;height:35px;margin-right:8px;border-radius:50%;border:1px solid #e3e3e3;display:block;float:left;}
-header .top .logo {width:280px;margin-bottom:-5px;}
-header nav {border-top:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;}
-header nav .menu {text-align:center;margin:auto;}
-header nav .menu li {display:inline-block;font-size:18px;padding:16px 0px;border-bottom:2px solid #ffffff;position: relative !important;}
-header nav .menu li > a {color:#002452;font-weight:bold;padding:0px 50px;display:block;}
-header nav .menu li:hover {font-weight:700;transition:0.2s;}
-header nav .menu li .sub_menu {width:230px;background-color:#fff;box-shadow: 0 8px 16px rgb(14 42 71 / 10%);left:50%;top:61px;transform:translate(-50%);position:absolute;left:50%;display:none;z-index:1000;border-top:2px solid #002452;}
-header nav .menu li .sub_menu a {font-size:16px;display:block;height:50px;line-height:50px;transition:0.2s;color:#6A6A6A;font-weight:normal;background-color:#fff;}
-header nav .menu li .sub_menu a:hover {background-color:#F5FBFF;color:#002452;font-weight:500;}
-.navi_home {border:1px solid #002452;padding:4px 10px;border-radius:3px;background-color: #fff;}
-.navi_home:hover {transition:0.3s;filter: brightness(0.9);}
+header h1{margin:0;font-size:1.2rem;width:130px;height:30px;display: inline-block;}
+header h1 img{vertical-align: middle;width: 100%;}
+header .top {padding:15px 50px;}
+header .t1200 {width:100%;margin:auto;text-align: right; background-image:url('../img/custom/h_bg_img.jpg'); background-repeat: no-repeat;background-size: cover;background-position: center;}
+
 
 /*footer*/
 footer {color:#BEBEBE;text-align:center;background:transparent;font-size:14px;width:100%;}
@@ -193,22 +180,7 @@ footer .w1200 {border-top:1px solid #e3e3e3;padding:25px 0px;}
 .popup_wrap .popup_close {position: absolute;top:20px;right:20px;color:#7E7E7E;}
 
 /*table 공통*/
-table, tr, td {border-collapse:collapse;padding:7px;box-sizing: border-box;}
-table tr th {padding:10px 12px;background:#EAEDF4;border-top:1px solid #CDD2DD;border-bottom:1px solid #CDD2DD;color:#002452;font-weight:bold;text-align:center !important;}
-table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 
-.table_a {width:100%;font-size:12px;margin-bottom:20px;}
-.table_a tr td {border-right:0px;border-left:0;padding:8px;}
-.table_a tr th {padding:8px;}
-.table_b {width:100%;margin-bottom:20px;font-size:12px;}
-.table_b tr td {text-align: center;padding:5px 0px;}
-.table_b tr td:first-child {border-left:none;}
-.table_b tr td:last-child {border-right:none;}
-.table_b tr th {border-left:1px solid #CDD2DD;padding:6px;}
-.table_b tr th:first-child {border-left:none;}
-.table_align {overflow:hidden;}
-.table_tit {background:#EAEDF4;border-top:1px solid #CDD2DD;border-bottom:1px solid #CDD2DD;color:#002452;font-weight:bold;text-align:center !important;font-size:12px;}
-.table_tit_r {background:#FFEFF0;border-top:1px solid #F4D8DA;border-bottom:1px solid #F4D8DA;color:#C51F2A;}
 
 /*안전특성 평가 분석표 팝업*/
 .descript_wrap {padding:20px !important;}
@@ -307,7 +279,7 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .authority_popup_tit > div:first-child {margin-right:602px;}
 
 /*결과조회 권한관리*/
-.rsltsrchauth_tit {background-color:#F8F8F8;padding:23px 10px;font-weight:600;font-size:13px;border-radius:3px;color:}
+.rsltsrchauth_tit {background-color:#F8F8F8;padding:23px 10px;font-weight:600;font-size:13px;border-radius:3px;}
 .rsltsrchauth li  {margin-right:10px;}
 .rsltsrchauth .search_btn {margin-top:32px;}
 .rsltsrchauth li > span {padding-bottom:7px;}
