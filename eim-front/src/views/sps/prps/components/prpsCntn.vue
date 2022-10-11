@@ -5,28 +5,20 @@
 </template>
 
 <script>
-import  from '@/views/mixins/baseMixins.vue'
-import { WebUtil } from '@/utils/webUtil.js'
+// import { WebUtil } from '@/utils/webUtil.js';
 
 export default {
-    mixins: [baseMixins],
-    data: function() {
+	data: function () {
 		return {
-            params: {
-                prpsNo: ''
-            }
-        }
-    },
-    methods: {
-        init: function() {
-
-        }
-    },
-    watch: {
-
-    },
-    mounted: function() {
-
-    }
-}
+			params: {
+				prpsNo: '',
+			},
+		};
+	},
+	methods: {
+		init: function () {},
+	},
+	watch: {},
+	mounted: function () {},
+};
 </script>
