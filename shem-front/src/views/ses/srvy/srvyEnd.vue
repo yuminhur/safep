@@ -63,11 +63,6 @@ export default {
         goToRsltPg: function()
         {
             let $this = this;
-
-
-            //현재_날짜
-            // const currDt = DateUtil.getCurrDate(DateUtil.DATE_FORMAT_WITHOUT_DELIMETER);
-
             //조회_기간_여부
             if(moment().isBetween($this.params.rsltSrchPerFr, $this.params.rsltSrchPerTo)){
                 if($this.params.srvyDivCd =='WORK_CHAR')
