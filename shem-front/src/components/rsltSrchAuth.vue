@@ -121,7 +121,7 @@ import ColumnGroup   from 'primevue/columngroup'
 import Column        from 'primevue/column'
 import Row           from 'primevue/row'
 import Checkbox      from 'primevue/checkbox'
-import { SessionUtil } from '@/utils/sessionUtil'
+import { SessionUtil } from '@/utils/sessionUtil.js'
 
 
 export default 
@@ -148,7 +148,7 @@ export default
             params: {    
                 paging       : 'Y'
               , currentIndex : 0
-              , totalCopunt  : 0
+              , totalCount  : 0
               , first        : 0
               , unitFullName : '' //소속
               , displayName  : '' //성명
