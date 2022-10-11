@@ -57,7 +57,7 @@ header {width:100%;background:#fff;}
 header h1{margin:0;font-size:1.2rem;width:130px;height:30px;display: inline-block;}
 header h1 img{vertical-align: middle;width: 100%;}
 header .top {padding:15px 50px;}
-header .t1200 {width:100%;margin:auto;text-align: right; background-image:url('../img/custom/h_bg_img.jpg'); background-repeat: no-repeat;background-size: cover;background-position: center;}
+header .t1200.eim_header {width:100%;margin:auto;text-align: right; background-image:url('../img/custom/h_bg_img.jpg'); background-repeat: no-repeat;background-size: cover;background-position: center;}
 
 
 /*footer*/

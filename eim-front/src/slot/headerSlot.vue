@@ -1,6 +1,6 @@
 <template>
 	<slot name="header">
-		<div class="top t1200">
+		<div class="top t1200 eim_header">
 			<h1>
 				<img :src="require('@/static/img/custom/h_logo.png')" />
 			</h1>
