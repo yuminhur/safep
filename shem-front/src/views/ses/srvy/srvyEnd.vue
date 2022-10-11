@@ -66,10 +66,10 @@ export default {
 
 
             //현재_날짜
-            const currDt = DateUtil.getCurrDate(DateUtil.DATE_FORMAT_WITHOUT_DELIMETER);
+            // const currDt = DateUtil.getCurrDate(DateUtil.DATE_FORMAT_WITHOUT_DELIMETER);
 
             //조회_기간_여부
-            if(moment(currDt).isBetween($this.params.rsltSrchPerFr, $this.params.rsltSrchPerTo)){
+            if(moment().isBetween($this.params.rsltSrchPerFr, $this.params.rsltSrchPerTo)){
                 if($this.params.srvyDivCd =='WORK_CHAR')
                 {
                     router.push({name:'ses/srvy/workCharEvlRsltSrch'});
