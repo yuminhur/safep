@@ -4,13 +4,13 @@
  */
 
 import AdminHeader from './admin/admin-header.vue';
-import MainSlot from '@/slot/mainSlot.vue';
+import AdminMain from './admin/admin-main';
 // import FooterSlot from '@/slot/footerSlot.vue';
 
 export default {
 	components: {
 		AdminHeader,
-		MainSlot,
+		AdminMain,
 		// FooterSlot
 	},
 };
@@ -18,9 +18,7 @@ export default {
 
 <template>
 	<AdminHeader></AdminHeader>
-	<MainSlot>
-		<template v-slot:main />
-	</MainSlot>
+	<AdminMain></AdminMain>
 	<!--
       <footer>
           <FooterSlot>

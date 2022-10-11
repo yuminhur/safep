@@ -3,23 +3,18 @@
  * vue.js 앱 기본
  */
 
-// primevue 프레임웍
+// primevue css
 import 'primevue/resources/themes/saga-blue/theme.css'; //theme
 import 'primevue/resources/primevue.min.css'; //core css
 import 'primeicons/primeicons.css'; //icons
 
-// custom
+// admin css
 import '@/static/css/admin/common.css';
 import '@/static/css/admin/component.css';
 
-// custom
+// public css
 import '@/static/css/common.css';
 import '@/static/css/component.css';
-
-// @ is an alias to /src
-import HeaderSlot from '@/slot/headerSlot.vue';
-import MainSlot from '@/slot/mainSlot.vue';
-import FooterSlot from '@/slot/footerSlot.vue';
 
 import { SessionUtil } from '@/utils/sessionUtil.js';
 import * as types from '@/store/mutation-types';
@@ -27,11 +22,7 @@ import * as types from '@/store/mutation-types';
 // import router from '@/router';
 
 export default {
-	components: {
-		HeaderSlot,
-		MainSlot,
-		FooterSlot,
-	},
+	components: {},
 	data: function () {
 		return {};
 	},

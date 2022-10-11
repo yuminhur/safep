@@ -55,7 +55,7 @@ export default {
 			<router-link to="/home">
 				<img
 					class="logo"
-					:src="require('@/static/img/custom/logo.png')"
+					:src="require('@/static/img/admin/logo.png')"
 					alt="로고"
 				/>
 			</router-link>
@@ -66,13 +66,13 @@ export default {
 						<span>{{ getUserNm }}</span>
 						<router-link
 							v-show="!getUserNm"
-							to="/login"
+							to="/eim/login"
 							class="navi_home"
 							style="color: #002452 !important"
 						>
 							로그인
 						</router-link>
-						<a> <span v-show="getUserNm" @click="logout"> 로그아웃 </span> </a>
+						<a><span v-show="getUserNm" @click="logout">로그아웃</span></a>
 					</div>
 				</div>
 			</div>

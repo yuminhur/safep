@@ -1,106 +1,125 @@
 <template>
-    <div class="t1200 cont_s center">
-        <ul class="main_menu">
+	<div class="t1200 cont_s center">
+		<ul class="main_menu">
+			<li>
+				<div>근로자 안전특성 평가</div>
+				<div>{{ getSrvyTerm('WORK_CHAR') }}</div>
+				<img
+					:src="require('@/static/img/admin/menu1.png')"
+					class="logo"
+				/><br />
+				<Button
+					type="button"
+					class="p-button-primary"
+					@click="gotoLink('WORK_CHAR')"
+					>{{ getLinkText('WORK_CHAR') }}</Button
+				>
+			</li>
+			<li>
+				<div>직무스트레스 평가</div>
+				<div>{{ getSrvyTerm('JOB_STRS') }}</div>
+				<img
+					:src="require('@/static/img/admin/menu2.png')"
+					class="logo"
+				/><br />
+				<Button
+					type="button"
+					class="p-button-primary"
+					@click="gotoLink('JOB_STRS')"
+					>{{ getLinkText('JOB_STRS') }}</Button
+				>
+			</li>
+
+			<!--
             <li>
-                <div>근로자 안전특성 평가</div>
-                <div>{{getSrvyTerm('WORK_CHAR')}}</div>
-                <img :src="require('@/static/img/custom/menu1.png')" class="logo"><br>
-                <Button type="button" class="p-button-primary" @click="gotoLink('WORK_CHAR')">{{getLinkText('WORK_CHAR')}}</Button>
-            </li>
-            <li>
-                <div>직무스트레스 평가</div>
-                <div>{{getSrvyTerm('JOB_STRS')}}</div>
-                <img :src="require('@/static/img/custom/menu2.png')" class="logo"><br>
-                <Button type="button" class="p-button-primary" @click="gotoLink('JOB_STRS')">{{getLinkText('JOB_STRS')}}</Button>
-            </li>
-            
-            <!--
-            <li>
-                <img :src="require('@/static/img/custom/menu3.png')" class="logo"><br>
+                <img :src="require('@/static/img/admin/menu3.png')" class="logo"><br>
                 <router-link to="/pub/srvyGuide">
                     <Button type="button" label="바로가기" class="p-button-primary" v-on:click="alert('현재 개발 중인 페이지입니다')"></Button>
                  </router-link> 
             </li>
             -->
-        </ul>
-    </div>
+		</ul>
+	</div>
 </template>
 
 <script>
-import { ComUtil } from '@/utils/commonUtil.js'
-import { SessionUtil } from '@/utils/sessionUtil.js'
-import baseMixins from '@/views/mixins/baseMixins.vue'
-import router from '@/router'
-import Button from 'primevue/button'
+import { ComUtil } from '@/utils/commonUtil.js';
+import { SessionUtil } from '@/utils/sessionUtil.js';
+import baseMixins from '@/views/mixins/baseMixins.vue';
+import router from '@/router';
+import Button from 'primevue/button';
 
 export default {
-    mixins: [baseMixins],
-    props: ['userId'],
-    components: {
-        Button
-    },
-    data: function() {
+	mixins: [baseMixins],
+	props: ['userId'],
+	components: {
+		Button,
+	},
+	data: function () {
 		return {
-            params: {
-                userId: '',
-                linkYn: 'N'
-            }
-        }
-    },
-    methods: {
-        init: function() {
-            let $this = this;
+			params: {
+				userId: '',
+				linkYn: 'N',
+			},
+		};
+	},
+	methods: {
+		init: function () {
+			let $this = this;
 
-            $this.params.userId = $this.$route.params.userId;
-            if ( $this.WebUtil.isNotNull($this.params.userId) )
-            {
-                $this.params.linkYn = "Y";
+			$this.params.userId = $this.$route.params.userId;
+			if ($this.WebUtil.isNotNull($this.params.userId)) {
+				$this.params.linkYn = 'Y';
 
-                const params = _.cloneDeep($this.params);
-                ComUtil.login(params);
-                router.replace({name: 'home'});
-            }
-        },
-        gotoLink(srvyDivCd) {
-            
-            const srvyInfo = ComUtil.getSrvyInfo(srvyDivCd);
-            if ( !!srvyInfo ) {
-                router.push({
-                    name: 'ses/srvy/srvyGuide',
-                    params: {
-                        srvyDivCds: srvyDivCd
-                    }
-                });
-            } else {
-                if ( srvyDivCd === 'WORK_CHAR' ) {
-                    router.push({name: 'ses/srvy/workCharEvlRsltSrch'});
-                } else {
-                    router.push({name: 'ses/srvy/jobStrsEvlRsltSrch'});
-                }
-            }
-        },
-        getSrvyTerm: function(srvyDivCd) {
-            const srvyInfo = ComUtil.getSrvyInfo(srvyDivCd);
-            if ( !!srvyInfo ) {
-                return '평가기간 : ' + this.formatDate(srvyInfo.srvyPerFr) + ' ~ ' + this.formatDate(srvyInfo.srvyPerTo);
-            } else {
-                return '평가 기간이 아닙니다';
-            }
-        },
-        getLinkText: function(srvyDivCd) {
-            const srvyInfo = ComUtil.getSrvyInfo(srvyDivCd);
-            if ( !!srvyInfo ) {
-                return '평가시작';
-            } else if ( ComUtil.getSrvyInfo(srvyDivCd, 'CPL') ) {
-                return '결과보기';
-            } else {
-                return '결과보기';
-            }
-        }
-    },
-    mounted: function() {
-        let $this = this;
-        $this.init();
-    }   
-}
+				const params = _.cloneDeep($this.params);
+				ComUtil.login(params);
+				router.replace({ name: 'home' });
+			}
+		},
+		gotoLink(srvyDivCd) {
+			const srvyInfo = ComUtil.getSrvyInfo(srvyDivCd);
+			if (!!srvyInfo) {
+				router.push({
+					name: 'ses/srvy/srvyGuide',
+					params: {
+						srvyDivCds: srvyDivCd,
+					},
+				});
+			} else {
+				if (srvyDivCd === 'WORK_CHAR') {
+					router.push({ name: 'ses/srvy/workCharEvlRsltSrch' });
+				} else {
+					router.push({ name: 'ses/srvy/jobStrsEvlRsltSrch' });
+				}
+			}
+		},
+		getSrvyTerm: function (srvyDivCd) {
+			const srvyInfo = ComUtil.getSrvyInfo(srvyDivCd);
+			if (!!srvyInfo) {
+				return (
+					'평가기간 : ' +
+					this.formatDate(srvyInfo.srvyPerFr) +
+					' ~ ' +
+					this.formatDate(srvyInfo.srvyPerTo)
+				);
+			} else {
+				return '평가 기간이 아닙니다';
+			}
+		},
+		getLinkText: function (srvyDivCd) {
+			const srvyInfo = ComUtil.getSrvyInfo(srvyDivCd);
+			if (!!srvyInfo) {
+				return '평가시작';
+			} else if (ComUtil.getSrvyInfo(srvyDivCd, 'CPL')) {
+				return '결과보기';
+			} else {
+				return '결과보기';
+			}
+		},
+	},
+	mounted: function () {
+		let $this = this;
+		$this.init();
+	},
+};
 </script>
