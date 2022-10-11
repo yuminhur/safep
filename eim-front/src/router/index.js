@@ -9,8 +9,6 @@ const requireRoute = require.context('./routes', false, /\.js$/); // Get js file
 const routes = [];
 // const emitter = mitt()
 
-const CONTEXT_ROOT = '/eim';
-
 requireRoute.keys().forEach((fileName) => {
 	// Avoid the index.js file
 	if (fileName === './index.js') {
@@ -19,7 +17,6 @@ requireRoute.keys().forEach((fileName) => {
 
 	const arr = requireRoute(fileName).default;
 	arr.forEach((r) => {
-		r.path = CONTEXT_ROOT + r.path;
 		if (!r.meta) {
 			r.meta = {};
 		}

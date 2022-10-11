@@ -12,8 +12,8 @@
 					type="button"
 					class="p-button-primary"
 					@click="gotoLink('WORK_CHAR')"
-					>{{ getLinkText('WORK_CHAR') }}</Button
-				>
+					>{{ getLinkText('WORK_CHAR') }}
+				</Button>
 			</li>
 			<li>
 				<div>직무스트레스 평가</div>
@@ -26,8 +26,8 @@
 					type="button"
 					class="p-button-primary"
 					@click="gotoLink('JOB_STRS')"
-					>{{ getLinkText('JOB_STRS') }}</Button
-				>
+					>{{ getLinkText('JOB_STRS') }}
+				</Button>
 			</li>
 
 			<!--
@@ -44,17 +44,14 @@
 
 <script>
 import { ComUtil } from '@/utils/commonUtil.js';
-import { SessionUtil } from '@/utils/sessionUtil.js';
+// import { SessionUtil } from '@/utils/sessionUtil.js';
 import baseMixins from '@/views/mixins/baseMixins.vue';
 import router from '@/router';
-import Button from 'primevue/button';
 
 export default {
 	mixins: [baseMixins],
 	props: ['userId'],
-	components: {
-		Button,
-	},
+	components: {},
 	data: function () {
 		return {
 			params: {
@@ -78,7 +75,7 @@ export default {
 		},
 		gotoLink(srvyDivCd) {
 			const srvyInfo = ComUtil.getSrvyInfo(srvyDivCd);
-			if (!!srvyInfo) {
+			if (srvyInfo) {
 				router.push({
 					name: 'ses/srvy/srvyGuide',
 					params: {
@@ -95,7 +92,7 @@ export default {
 		},
 		getSrvyTerm: function (srvyDivCd) {
 			const srvyInfo = ComUtil.getSrvyInfo(srvyDivCd);
-			if (!!srvyInfo) {
+			if (srvyInfo) {
 				return (
 					'평가기간 : ' +
 					this.formatDate(srvyInfo.srvyPerFr) +
@@ -108,7 +105,7 @@ export default {
 		},
 		getLinkText: function (srvyDivCd) {
 			const srvyInfo = ComUtil.getSrvyInfo(srvyDivCd);
-			if (!!srvyInfo) {
+			if (srvyInfo) {
 				return '평가시작';
 			} else if (ComUtil.getSrvyInfo(srvyDivCd, 'CPL')) {
 				return '결과보기';
