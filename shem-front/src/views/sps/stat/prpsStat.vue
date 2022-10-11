@@ -18,7 +18,7 @@
                 </li>
                 <li>
                     <span class="dot_text">신고유형</span><br>
-                    <Dropdown placeholder="신고유형" v-model="params.prpsTypeCd"      :option="codes.prpsTypeList"      optionLabel="cdNm" optionValue="cdVal"/>
+                    <Dropdown placeholder="신고유형" v-model="params.prpsTypeCd"      :options="codes.prpsTypeList"     optionLabel="cdNm" optionValue="cdVal"/>
                 </li>
                 <li>
                     <span class="dot_text">담당부서</span><br>
@@ -26,24 +26,24 @@
                 </li>
                 <li>
                     <span class="dot_text">등록일자</span><br>
-                    <Calendar class="period" v-model="params.prpsRegDtFr" dateFormat="yy-mm-dd" selectionMode="single"  />
+                    <Calendar class="period" v-model="params.prpsRegDtFr" dateFormat="yy-mm-dd" :maxDate="params.todayDt" selectionMode="single" placeholder="제안등록일자(From)" />
                 </li>
                 <li>
-                    <Calendar class="period" v-model="params.prpsRegDtTo" dateFormat="yy-mm-dd" selectionMode="single" style="margin-top:29px"/>
+                    <Calendar class="period" v-model="params.prpsRegDtTo" dateFormat="yy-mm-dd" :maxDate="params.todayDt" :minDate="params.prpsRegDtFr"   selectionMode="single" style="margin-top:29px"  placeholder="제안등록일자(To"/>
                 </li>
                 <li> 
                     <div class="checkbox_wrap">
-                        <div class="p-field-checkbox">                            
+                        <div class="p-field-checkbox" @click="searchPrpsStat(true)">                            
                             <Checkbox v-model="params.myRegChkYn" :binary="true" value="Y" true-value="Y" false-value="N" @change="myRegCheck" />
                             <label for="chkPrgsSchd">본인 작성</label>
                         </div>
-                        <div class="p-field-checkbox">
+                        <div class="p-field-checkbox" @click="searchPrpsStat(true)">
                             <Checkbox v-model="params.myChkYn"    :binary="true" value="Y" true-value="Y" false-value="N" @change="myCheck"/>
                             <label for="chkPrgsIng">본인 담당</label>
                         </div>
                     </div>
                 </li>
-                <li><Button label="검색" class="p-button-sm search_btn"></Button></li>
+                <li><Button label="검색" class="p-button-sm search_btn" @click="searchPrpsStat(true)"></Button></li>
             </ul>
         </div>
         <div class="border_box test" style="height:calc(100vh - 345px);overflow-y:auto;">
@@ -58,7 +58,7 @@
                 :scrollable="true"
                  scrollHeight="flex"
 
-                :value="codes.prpsPrcsStatList"
+                :value="codes.prpsStatList"
                 :lazy="true" 
                 :totalRecords="params.totalCount"
                 :resizableColumns="true"
@@ -68,39 +68,44 @@
 
                 <template #header>
                     <div style="text-align:right">
-                        <Button label="설문등록" class="registration_btn p-button-sm" ></Button>
+                        <Button label="제안등록" class="registration_btn p-button-sm" @click="regPrps" ></Button>
                     </div>
                 </template>
                 <ColumnGroup type="header">
                     <Row>
                         <!-- <Column header="순번"               field="srvyNo" /> -->
-                        <Column header="순번"                 style="width:7%"/>
-                        <Column header="장소"                 style="width:8%"/>
-                        <Column header="상세장소"             style="width:12%"/>
-                        <Column header="안전등급"             style="width:8%"/>
-                        <Column header="진행상태"             style="width:8%"/>
-                        <Column header="신고유형"             style="width:6%"/>
-                        <Column header="담당팀"               style="width:6%"/>
-                        <Column header="담장자"               style="width:6%"/>
-                        <Column header="제목"                 style="width:6%"/>
-                        <Column header="등록일자"             style="width:4%"/>
-                        <Column header="작성자"               style="width:4%"/>
-                        <Column header="완료일자"             style="width:4%"/>
+                        <Column header="순번"     style="width:5.3%"/>
+                        <Column header="장소"     style="width:8.3%"/>
+                        <Column header="상세장소" style="width:14.3%"/>
+                        <Column header="안전등급" style="width:5.3%"/>
+                        <Column header="진행상태" style="width:8.3%"/>
+                        <Column header="신고유형" style="width:5.3%"/>
+                        <Column header="담당부서" style="width:8.3%"/>
+                        <Column header="담장자"   style="width:8.3%"/>
+                        <Column header="제목"     style="width:11.3%"/>
+                        <Column header="등록일자" style="width:8.3%"/>
+                        <Column header="작성자"   style="width:8.3%"/>
+                        <Column header="완료일자" style="width:8.3%"/>
                     </Row>
                 </ColumnGroup>
                 <!-- <Column field="srvyNo"></Column> -->
-                <Column field="prpsNo"           style="width:7.08%">  </Column>
-                <Column field="workAreaCdNm"     style="width:8.1%">   </Column>
-                <Column field="detlPlac"          style="width:12.13%"> </Column>
-                <Column field="safeGradCdNm" style="width:8.1%">   </Column>
-                <Column field="prpsPrcsStatCdNm"     style="width:8.068%"> </Column>
-                <Column field="prpsTypeCdNm"     style="width:6.06%">  </Column>
-                <Column field="담당팀"     style="width:6.06%">  </Column>
-                <Column field="담당자"     style="width:6.06%">  </Column>
-                <Column field="prpsTitle"        style="width:6.025%"> </Column>
-                <Column field="chrgOrgNm"        style="width:6.05%">  </Column>
-                <Column field="chrgUserNm"       style="width:6.01%">  </Column>
-                <Column field="prpsUserNm"       style="width:4.02%">  </Column>
+                <Column field="prpsNo"           style="width:5.3%"/> 
+                <Column field="workAreaCdNm"     style="width:8.3%"/> 
+                <Column field="detlPlac"         style="width:14.3%"/> 
+                <Column field="safeGradCdNm"     style="width:5.3%"/> 
+                <Column field="prpsPrcsStatCdNm" style="width:8.3%"/> 
+                <Column field="prpsTypeCdNm"     style="width:5.3%"/> 
+                <Column field="chrgOrgNm"        style="width:8.3%"/> 
+                <Column field="chrgUserNm"       style="width:8.3%"/> 
+                <Column style="width:11.3%">
+                    <template  #body="{data}" >
+                        <div @click="pageReDirection(data)">
+                            <span>{{data.prpsTitl}}</span>   
+                        </div>
+                    </template></Column> 
+                <Column field="prpsRegDt"        style="width:8.3%"/> 
+                <Column field="prpsUserNm"       style="width:8.3%"/> 
+                <Column field="realCplDt"        style="width:8.3%"/> 
                 <template #empty>
                     <div class="nodata_alret" style="background-color:#fff;margin-top:20px">{{paging.noData}}</div>
                 </template>
@@ -120,7 +125,10 @@ import Column          from 'primevue/column'
 import Button          from 'primevue/button'
 import Checkbox        from 'primevue/checkbox'
 import Calendar        from 'primevue/calendar'
+import { WebUtil }     from '@/utils/webUtil.js'
 import { SessionUtil } from '@/utils/sessionUtil.js'
+import { DateUtil }     from '@/utils/dateUtil.js'
+import router          from '@/router'
 
 export default {
     mixins: [baseMixins],
@@ -145,15 +153,16 @@ export default {
               , rowCount        : 0
               , userId          : '' //사용자_ID  
               , prpsNo          : '' //제안_번호
-              , workAreaCd      : '' //장소_코드
+              , workAreaCd      : '00' //장소_코드
               , safeGradCd      : '' //안전_등급_코드    
               , prpsTypeCd      : '' //제안_유형_코드
               , chrgOrgNm       : '' //담당_부서_명
               , prpsPrcsStatCd  : '' //제안_진행_상태_코드
-              , prpsRegDtFr     : '' //제안_등록_일자_FR
-              , prpsRegDtTo     : '' //제안_등록_일자_TO
-              , myRegChkYn      : '' //나의_등록_체크_여부
-              , myChkYn         : '' //나의_담당_체크_여부
+              , prpsRegDtFr     : null //제안_등록_일자_FR
+              , prpsRegDtTo     : null //제안_등록_일자_TO
+              , myRegChkYn      : 'N' //나의_등록_체크_여부
+              , myChkYn         : 'N' //나의_담당_체크_여부
+              , todayDt         : '' 
 
             }
           , codes :{
@@ -170,50 +179,88 @@ export default {
             let $this = this;
             await $this.initData();
             $this.initCodeList();
-            $this.searchPrpsStat();
+            $this.searchPrpsStat(true);
         }
       , async initData(){
             let $this = this;
             //사용자_ID
             $this.params.userId = SessionUtil.getUserInfo().userId;
+            $this.params.todayDt     = new Date();
+            $this.params.lastMonth   = new Date();
+            $this.params.prpsRegDtTo = new Date();
+            $this.params.prpsRegDtFr = new Date($this.params.lastMonth.setMonth($this.params.lastMonth.getMonth() - 1));
         }
       , initCodeList(){
             let $this = this;
-            $this.getCmonCdList("WORK_AREA_CD"     , $this.codes.workAreaList    , null, 'Y'); //장소_리스트
+            $this.getCmonCdList("WORK_AREA_CD"     , $this.codes.workAreaList               ); //장소_리스트
             $this.getCmonCdList("SAFE_GRAD_CD"     , $this.codes.safeGradList    , null, 'Y'); //안전_등급_리스트
             $this.getCmonCdList("PRPS_PRCS_STAT_CD", $this.codes.prpsPrcsStatList, null, 'Y'); //제안_진행_상태_리스트
             $this.getCmonCdList("PRPS_TYPE_CD"     , $this.codes.prpsTypeList    , null, 'Y'); //신고_유형_리스트
         }
       //제안현황 조회
-      , searchPrpsStat(){
+      , searchPrpsStat(isSearch){
             let $this = this;
-            $this.params.rowCount = $this.rowCount;
+            
+            $this.codes.prpsStatList = [];
+
+            if(isSearch){
+                $this.params.currentIndex = 0;
+                $this.params.first        = 0;
+            }
+
+            
+
+
+            console.log($this.params.prpsRegDtFr);
+            console.log($this.params.prpsRegDtTo);
+
+                //return false;
             $this.params.rowCount = $this.paging.rowCount;
             let params = _.extend({}, $this.paging, $this.params);
+
+            params.prpsRegDtFr   = DateUtil.getDate(params.prpsRegDtFr).replaceAll('-','');
+            params.prpsRegDtTo   = DateUtil.getDate(params.prpsRegDtTo).replaceAll('-','');
+            if($this.params.workAreaCd =='00'){
+                params.workAreaCd = '';
+            }
+            
             $this.doPost("/sps/stat/prpsStat/searchPrpsStat.sp", params).then(function(response){
                 if(response.data.rtnCd =='00'){
-                    $this.codes.prpsPrcsStatList = response.data.rtnData.resultList;
-                    $this.params.totalCount      = response.data.totalCount;
-                    console.log($this.codes.prpsPrcsStatList);
+                    $this.codes.prpsStatList = response.data.rtnData.resultList;
+                    $this.params.totalCount  = response.data.totalCount;
+                    console.log($this.codes.prpsStatList);
                 }else{
                     $this.params.totalCount = 0;
                 }
             }); 
           }
-      //나의등록 선택
+        //나의등록 선택
       , myRegCheck(){
             let $this = this;
             //등록자 id 에 user id
             //$this.searchPrpsStat();
         }  
-      //나의담당 선택
+        //나의담당 선택
       , myCheck(){
             let $this = this;
             //$this.searchPrpsStat();
         }
-      , onPage(){
+      , //페이지 이동(제목 클릭 시 )
+        pageReDirection(data){
             let $this = this;
-            //페이징
+            WebUtil.setStorageData('PRPS_REG',data);
+            router.push({name: 'sps/prps/prpsReg'});
+        }
+        //제안등록Btn
+      , regPrps(){
+            let $this = this;
+            router.push({name: 'sps/prps/prpsReg'});
+      } 
+        //페이징
+      , onPage(event){
+            let $this = this;
+            $this.params.currentIndex = event.page;
+            $this.searchPrpsStat(false);
         }
     },
     updated (){

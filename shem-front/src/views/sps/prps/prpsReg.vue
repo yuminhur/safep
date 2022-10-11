@@ -175,7 +175,7 @@ export default {
                 $this.params.prpsNo         = params.prpsNo;
                 $this.params.prpsPrcsStatCd = params.prpsPrcsStatCd;
                 WebUtil.removeStorageData("PRPS_REG");
-                $this.searchPrpsInfo();
+                //$this.searchPrpsInfo();
             } else {
                 $this.prpsInfo.prprDvsnOrgId = SessionUtil.getUserInfo().orgId;
                 $this.prpsInfo.prprDvsnOrgNm = SessionUtil.getUserInfo().orgNm;
