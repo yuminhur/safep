@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="cmon">
+
+    <select id="searchOrgTree" resultType="MybatisMap">
+	SELECT A.ORG_ID
+	      ,A.ORG_NM
+	      ,A.UP_ORG_ID
+	FROM   SHEM_MAIN.ORG_UNIT A
+	       INNER JOIN SHEM_MAIN.ORG_UNIT B
+	       ON  B.ORG_ID = A.UP_ORG_ID
+	WHERE  1 = 1
+	AND    A.USAGE_STATE   = 'A' 
+	AND    A.COM_ORG_ID    = 'DKS'
+	AND    A.UNIT_TYPE_CD  = 'EMP'
+	START WITH A.UP_ORG_ID = 'DKS'
+	CONNECT BY PRIOR A.ORG_ID = A.UP_ORG_ID
+	ORDER BY TO_NUMBER(SUBSTR(A.UNIT_FULL_SORT_KEY||'\', 1, INSTR(A.UNIT_FULL_SORT_KEY||'\', '\', 1)-1)),
+			 TO_NUMBER(NVL(SUBSTR(A.UNIT_FULL_SORT_KEY||'\', INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 1)+1, (INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)-INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 1))-1), 0)),
+			 TO_NUMBER(NVL(SUBSTR(A.UNIT_FULL_SORT_KEY||'\', INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)+1, (INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)-INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 2))-1), 0)),
+			 TO_NUMBER(NVL(SUBSTR(A.UNIT_FULL_SORT_KEY||'\', INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)+1, (INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)-INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 3))-1), 0)),
+			 TO_NUMBER(NVL(SUBSTR(A.UNIT_FULL_SORT_KEY||'\', INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)+1, (INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)-INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 4))-1), 0)),
+			 TO_NUMBER(NVL(SUBSTR(A.UNIT_FULL_SORT_KEY||'\', INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)+1, (INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)-INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 5))-1), 0)),
+			 TO_NUMBER(NVL(SUBSTR(A.UNIT_FULL_SORT_KEY||'\', INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)+1, (INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)-INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 6))-1), 0)),
+			 TO_NUMBER(NVL(SUBSTR(A.UNIT_FULL_SORT_KEY||'\', INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)+1, (INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 8)-INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 7))-1), 0)),
+			 A.SORT_KEY,
+			 A.ORG_ID
+    </select>
+    
+    <select id="searchOrgPersonTree" resultType="MybatisMap">
+	SELECT     A.ORG_ID
+	         , A.ORG_NM
+	         , A.UP_ORG_ID
+	         , C.DISPLAY_NAME 
+             , C.SOCIAL_PER_ID
+             , C.PSTN_CODE
+             , C.TITLE_CODE
+             , (SELECT NAME
+                FROM   SHEM_MAIN.ORG_JOBPOSITION X
+                WHERE  X.PSTN_CODE = C.PSTN_CODE)    AS PSTN_NM
+             , (SELECT NAME
+                FROM   SHEM_MAIN.ORG_JOBTITLE X
+                WHERE  X.TITLE_CODE = C.TITLE_CODE)  AS TITLE_NM
+             , LEVEL
+	FROM       SHEM_MAIN.ORG_UNIT A
+	           INNER JOIN SHEM_MAIN.ORG_UNIT B
+	           ON  B.ORG_ID = A.UP_ORG_ID
+	           LEFT OUTER JOIN SHEM_MAIN.ORG_PERSON C 
+	           ON  A.ORG_ID = C.ORG_ID
+	           AND C.USAGE_STATE   = 'A'
+               AND C.SHARE_YN      = 'N'  
+	WHERE      1 = 1
+    AND        A.USAGE_STATE   = 'A' 
+    AND        B.USAGE_STATE   = 'A' 
+	AND        A.COM_ORG_ID    = 'DKS'
+	AND        A.UNIT_TYPE_CD  = 'EMP'
+	START WITH A.UP_ORG_ID = 'DKS'
+	CONNECT BY PRIOR A.ORG_ID = A.UP_ORG_ID
+	ORDER BY   TO_NUMBER(SUBSTR(A.UNIT_FULL_SORT_KEY||'\', 1, INSTR(A.UNIT_FULL_SORT_KEY||'\', '\', 1)-1)),
+		       TO_NUMBER(NVL(SUBSTR(A.UNIT_FULL_SORT_KEY||'\', INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 1)+1, (INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)-INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 1))-1), 0)),
+		       TO_NUMBER(NVL(SUBSTR(A.UNIT_FULL_SORT_KEY||'\', INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)+1, (INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)-INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 2))-1), 0)),
+		       TO_NUMBER(NVL(SUBSTR(A.UNIT_FULL_SORT_KEY||'\', INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)+1, (INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)-INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 3))-1), 0)),
+		       TO_NUMBER(NVL(SUBSTR(A.UNIT_FULL_SORT_KEY||'\', INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)+1, (INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)-INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 4))-1), 0)),
+		       TO_NUMBER(NVL(SUBSTR(A.UNIT_FULL_SORT_KEY||'\', INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)+1, (INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)-INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 5))-1), 0)),
+		       TO_NUMBER(NVL(SUBSTR(A.UNIT_FULL_SORT_KEY||'\', INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)+1, (INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)-INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 6))-1), 0)),
+		       TO_NUMBER(NVL(SUBSTR(A.UNIT_FULL_SORT_KEY||'\', INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)+1, (INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 8)-INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 7))-1), 0)),
+	           A.SORT_KEY
+	         , A.ORG_ID
+	         , CASE WHEN (SELECT COUNT(*)
+	                     FROM   SHEM_MAIN.ORG_JOBTITLE_SORT_MAPPING A
+	                      WHERE  A.USE_YN     = 'Y'
+	                      AND    A.TITLE_CODE = C.TITLE_CODE ) > 0 
+	                THEN (SELECT A.MAPPING_CODE
+	                      FROM   SHEM_MAIN.ORG_JOBTITLE_SORT_MAPPING A
+	                      WHERE  A.USE_YN     = 'Y'
+	                      AND    A.TITLE_CODE = C.TITLE_CODE
+	                      AND    ROWNUM = 1 )
+	                ELSE  C.TITLE_CODE
+	           END
+	         , C.PSTN_CODE
+	         , CASE WHEN C.COM_ORG_ID = 'DKS'
+	                AND  (SELECT COUNT(*)
+	                      FROM   SHEM_MAIN.ORG_JOBLEVEL_SORT_MAPPING B
+	                      WHERE  B.USE_YN     = 'Y'
+	                      AND    B.LEVEL_CODE = C.LEVEL_CODE ) > 0
+	                THEN (SELECT SUBSTR(B.MAPPING_CODE, 4)
+	                      FROM   SHEM_MAIN.ORG_JOBLEVEL_SORT_MAPPING B
+	                      WHERE  B.USE_YN     = 'Y'
+	                      AND    B.LEVEL_CODE = C.LEVEL_CODE
+	                      AND    ROWNUM     = 1 )
+	                ELSE  SUBSTR(C.LEVEL_CODE , 4)
+	           END DESC
+	         , CASE WHEN C.COM_ORG_ID = 'ITG' 
+	                THEN ''
+	           END
+	         , CASE WHEN C.COM_ORG_ID = 'UNC'
+	                THEN SUBSTR(C.LEVEL_CODE , 4)
+	           END DESC
+	         , CASE WHEN C.COM_ORG_ID = 'FEI'
+	                THEN ''
+	           END
+	         , C.PROMOTION_DT
+	         , C.ENTER_DT
+	         , C.DISPLAY_NAME
+    </select>
+    
+    <select id="downloadExcel" resultType="MybatisMap">
+	SELECT  TITLE_CODE
+           ,ENT_CODE
+           ,NAME
+           ,PARENT_TITLE_CODE
+           ,DEPTH
+           ,USAGE_STATE
+           ,NAME_ENG
+           ,EXEC_YN
+           ,TEAM_MGR_YN
+	FROM   SHEM_MAIN.ORG_JOBTITLE
+	WHERE  ROWNUM &lt; 100
+	ORDER BY TITLE_CODE
+    </select>
+    
+    <select id="searchCmonCdList" resultType="MybatisMap">
+	SELECT   CD.* 
+	FROM     SHEM_MAIN.TB_SHEM_CD_GRP CG
+	         INNER JOIN SHEM_MAIN.TB_SHEM_CD_DETL CD
+	                ON  CD.CD_GRP  =  CG.CD_GRP 
+	                AND CD.USE_YN = 'Y'
+	WHERE    1=1
+	AND      CG.USE_YN = 'Y'
+	AND      CG.CD_GRP = #{cdGrp}
+	ORDER BY CD.SORT_ORDR
+    </select>
+    
+
+</mapper>

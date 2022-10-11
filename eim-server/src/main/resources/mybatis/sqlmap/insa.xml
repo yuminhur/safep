@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="insa">
+
+    <select id="searchOrgJobtitleSortMapping" resultType="MybatisMap">
+    SELECT  TITLE_CODE
+           ,MAPPING_CODE
+           ,USE_YN
+           ,REMARK
+    FROM    COVI_SMART4J.V_IF_SHE_IRIS_ORG_JOBTITLE_SORT_MAPPING
+    </select>
+    
+    <select id="searchOrgJoblevelSortMapping" resultType="MybatisMap">
+    SELECT  LEVEL_CODE
+           ,MAPPING_CODE
+           ,USE_YN
+           ,REMARK
+    FROM    COVI_SMART4J.V_IF_SHE_IRIS_ORG_JOBLEVEL_SORT_MAPPING
+    </select>
+    
+    <select id="searchOrgJobtitle" resultType="MybatisMap">
+    SELECT  TITLE_CODE
+           ,ENT_CODE
+           ,NAME
+           ,PARENT_TITLE_CODE
+           ,DEPTH
+           ,USAGE_STATE
+           ,NAME_ENG
+           ,EXEC_YN
+           ,TEAM_MGR_YN
+    FROM    COVI_SMART4J.V_IF_SHE_IRIS_ORG_JOBTITLE
+    </select>
+    
+    <select id="searchOrgJobposition" resultType="MybatisMap">
+    SELECT  PSTN_CODE
+           ,ENT_CODE
+           ,NAME
+           ,PARENT_PSTN_CODE
+           ,DEPTH
+           ,USAGE_STATE
+           ,NAME_ENG
+           ,EXEC_YN
+           ,SORT_KEY
+    FROM    COVI_SMART4J.V_IF_SHE_IRIS_ORG_JOBPOSITION
+    </select>
+    
+    <select id="searchOrgAdditionaljob" resultType="MybatisMap">
+    SELECT  AJ_ID
+           ,TITLE_CODE
+           ,PSTN_CODE
+           ,PERSON_ID
+           ,PSTN_NAME
+           ,PERSON_CODE
+           ,TITLE_NAME
+           ,UNIT_ID
+           ,UNIT_CODE
+           ,UNIT_NAME
+    FROM    NIRIS_ADMIN.ORG_ADDITIONALJOB
+    </select>
+    
+    <select id="searchOrgUnit" resultType="MybatisMap">
+    SELECT  ORG_ID
+           ,ORG_NM
+           ,COM_ORG_ID
+           ,UP_ORG_ID
+           ,MANAGER_PER_ID
+           ,SORT_KEY
+           ,USAGE_STATE
+           ,UNIT_FULL_ID
+           ,UNIT_FULL_NAME
+           ,UNIT_FULL_SORT_KEY
+           ,UNIT_TYPE_CD
+    FROM    COVI_SMART4J.V_IF_SHE_IRIS_ORG_UNIT
+    </select>
+
+    <select id="searchOrgPerson" resultType="MybatisMap">
+    SELECT  SOCIAL_PER_ID      
+           ,DISPLAY_NAME       
+           ,USAGE_STATE        
+           ,SABUN              
+           ,COM_ORG_ID         
+           ,ORG_ID             
+           ,ORG_NM             
+           ,PSTN_CODE          
+           ,LEVEL_CODE         
+           ,TITLE_CODE         
+           ,LOGIN_PWD          
+           ,EMAIL              
+           ,REPLACE(MOBILE_TEL, '-', '')      AS MOBILE_TEL         
+           ,MEM_TYPE_CD        
+           ,WORK_AREA          
+           ,WORK_AREA_NM       
+           ,TO_CHAR(PROMOTION_DT, 'YYYYMMDD') AS PROMOTION_DT
+           ,REPLACE(ENTER_DT, '/', '')        AS ENTER_DT           
+           ,CASE WHEN BIRTH_DT = '00000000' THEN NULL ELSE BIRTH_DT END AS BIRTH_DT           
+           ,BIRTH_GBN           
+           ,SHARE_YN           
+           ,UP_ORG_ID
+           ,EMP_TYPE       
+    FROM    COVI_SMART4J.V_IF_SHE_IRIS_ORG_PERSON
+    </select>
+
+</mapper>

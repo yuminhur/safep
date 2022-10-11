@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="shem.main">
+  
+    <delete id="deleteOrgJobtitleSortMapping">
+    DELETE
+    FROM   SHEM_MAIN.ORG_JOBTITLE_SORT_MAPPING
+    WHERE  1 = 1
+    </delete>
+    
+    <insert id="insertOrgJobtitleSortMapping" parameterType="MybatisMap">
+    INSERT INTO SHEM_MAIN.ORG_JOBTITLE_SORT_MAPPING
+    (
+         TITLE_CODE
+        ,MAPPING_CODE
+        ,USE_YN
+        ,REMARK
+    )
+    VALUES
+    (
+         #{titleCode}
+        ,#{mappingCode}
+        ,#{useYn}
+        ,#{remark}
+    )
+    </insert>
+    
+    <delete id="deleteOrgJoblevelSortMapping">
+    DELETE
+    FROM   SHEM_MAIN.ORG_JOBLEVEL_SORT_MAPPING
+    WHERE  1 = 1
+    </delete>
+    
+    <insert id="insertOrgJoblevelSortMapping">
+    INSERT INTO SHEM_MAIN.ORG_JOBLEVEL_SORT_MAPPING
+    (
+         LEVEL_CODE
+        ,MAPPING_CODE
+        ,USE_YN
+        ,REMARK
+    )
+    VALUES
+    (
+         #{levelCode}
+        ,#{mappingCode}
+        ,#{useYn}
+        ,#{remark}   
+    )
+    </insert>
+    
+    <delete id="deleteOrgJobtitle">
+    DELETE
+    FROM   SHEM_MAIN.ORG_JOBTITLE
+    WHERE  1 = 1
+    </delete>
+    
+    <insert id="insertOrgJobtitle">
+    INSERT INTO SHEM_MAIN.ORG_JOBTITLE
+    (
+         TITLE_CODE
+        ,ENT_CODE
+        ,NAME
+        ,PARENT_TITLE_CODE
+        ,DEPTH
+        ,USAGE_STATE
+        ,NAME_ENG
+        ,EXEC_YN
+        ,TEAM_MGR_YN
+    )
+    VALUES
+    (
+         #{titleCode}
+        ,#{entCode}
+        ,#{name}
+        ,#{parentTitleCode}
+        ,#{depth}
+        ,#{usageState}
+        ,#{nameEng}
+        ,#{execYn}
+        ,#{teamMgrYn}   
+    )
+    </insert>
+    
+    <delete id="deleteOrgJobposition">
+    DELETE
+    FROM   SHEM_MAIN.ORG_JOBPOSITION
+    WHERE  1 = 1
+    </delete>
+    
+    <insert id="insertOrgJobposition">
+    INSERT INTO SHEM_MAIN.ORG_JOBPOSITION
+    (
+         PSTN_CODE
+        ,ENT_CODE
+        ,NAME
+        ,PARENT_PSTN_CODE
+        ,DEPTH
+        ,USAGE_STATE
+        ,NAME_ENG
+        ,EXEC_YN
+        ,SORT_KEY
+    )
+    VALUES
+    (
+         #{pstnCode}
+        ,#{entCode}
+        ,#{name}
+        ,#{parentPstnCode}
+        ,#{depth}
+        ,#{usageState}
+        ,#{nameEng}
+        ,#{execYn}
+        ,#{sortKey}
+    )
+    </insert>
+    
+    <delete id="deleteOrgAdditionaljob">
+    DELETE
+    FROM   SHEM_MAIN.ORG_ADDITIONALJOB
+    WHERE  1 = 1
+    </delete>
+    
+    <insert id="insertOrgAdditionaljob">
+    INSERT INTO SHEM_MAIN.ORG_ADDITIONALJOB
+    (
+         AJ_ID
+        ,TITLE_CODE
+        ,PSTN_CODE
+        ,PERSON_ID
+        ,PSTN_NAME
+        ,PERSON_CODE
+        ,TITLE_NAME
+        ,UNIT_ID
+        ,UNIT_CODE
+        ,UNIT_NAME
+    )
+    VALUES
+    (
+         #{ajId}
+        ,#{titleCode}
+        ,#{pstnCode}
+        ,#{personId}
+        ,#{pstnName}
+        ,#{personCode}
+        ,#{titleName}
+        ,#{unitId}
+        ,#{unitCode}
+        ,#{unitName}
+    )
+    </insert>
+    
+    <delete id="deleteOrgUnit">
+    DELETE
+    FROM   SHEM_MAIN.ORG_UNIT
+    WHERE  1 = 1
+    </delete>
+    
+    <insert id="insertOrgUnit">
+    INSERT INTO SHEM_MAIN.ORG_UNIT
+    (
+         ORG_ID
+        ,ORG_NM
+        ,COM_ORG_ID
+        ,UP_ORG_ID
+        ,MANAGER_PER_ID
+        ,SORT_KEY
+        ,USAGE_STATE
+        ,UNIT_FULL_ID
+        ,UNIT_FULL_NAME
+        ,UNIT_FULL_SORT_KEY
+        ,UNIT_TYPE_CD
+        ,BLNG_ORG_NM_1
+        ,BLNG_ORG_NM_2
+        ,BLNG_ORG_NM_3
+        ,CREAT_DT
+	 )
+	 VALUES
+	 (
+         #{orgId}
+        ,#{orgNm}
+        ,#{comOrgId}
+        ,#{upOrgId}
+        ,#{managerPerId}
+        ,#{sortKey}
+        ,#{usageState}
+        ,#{unitFullId}
+        ,#{unitFullName}
+        ,#{unitFullSortKey}
+        ,#{unitTypeCd}
+        ,#{blngOrgNm1}
+        ,#{blngOrgNm2}
+        ,#{blngOrgNm3}
+        ,SYSDATE
+	 )
+    </insert>
+
+    <delete id="deleteOrgPerson">
+    DELETE
+    FROM   SHEM_MAIN.ORG_PERSON
+    WHERE  1 = 1
+    </delete>
+
+    <insert id="insertOrgPerson">
+    INSERT INTO SHEM_MAIN.ORG_PERSON
+    (
+         SOCIAL_PER_ID      
+        ,DISPLAY_NAME       
+        ,USAGE_STATE        
+        ,SABUN              
+        ,COM_ORG_ID         
+        ,ORG_ID             
+        ,ORG_NM             
+        ,PSTN_CODE          
+        ,LEVEL_CODE         
+        ,TITLE_CODE         
+        ,LOGIN_PWD          
+        ,EMAIL              
+        ,MOBILE_TEL         
+        ,MEM_TYPE_CD        
+        ,WORK_AREA          
+        ,WORK_AREA_NM       
+        ,PROMOTION_DT       
+        ,ENTER_DT           
+        ,BIRTH_DT           
+        ,BIRTH_GBN           
+        ,SHARE_YN           
+        ,UP_ORG_ID    
+        ,EMP_TYPE
+        ,UPDATE_DT
+	 )
+	 VALUES
+	 (
+         #{socialPerId}
+        ,#{displayName}
+        ,#{usageState}
+        ,#{sabun}
+        ,#{comOrgId}
+        ,#{orgId}
+        ,#{orgNm}
+        ,#{pstnCode}
+        ,#{levelCode}
+        ,#{titleCode}
+        ,#{loginPwd}
+        ,#{email}
+        ,#{mobileTel}
+        ,#{memTypeCd}
+        ,#{workArea}
+        ,#{workAreaNm}
+        ,#{promotionDt}
+        ,#{enterDt}
+        ,#{birthDt}
+        ,#{birthGbn}
+        ,#{shareYn}
+        ,#{upOrgId}
+        ,#{empType}
+        ,SYSDATE
+	 )
+    </insert>
+    
+    <delete id="deleteTbShemUserRole">
+    DELETE
+    FROM   SHEM_MAIN.TB_SHEM_USER_ROLE
+    WHERE  1 = 1
+    AND    ROLE_CD != 'SYS' 
+    </delete>
+
+	<insert id="saveOperTbShemUserRole">
+	INSERT INTO SHEM_MAIN.TB_SHEM_USER_ROLE
+	(
+         USER_ID
+        ,ROLE_CD
+        ,CREAT_DT
+        ,CREAT_USER_ID
+        ,UPDATE_DT
+        ,UPDATE_USER_ID
+    )
+	SELECT  SOCIAL_PER_ID AS USER_ID
+	       ,'OPER'        AS ROLE_CD
+	       ,SYSDATE       AS CREAT_DT
+           ,'SYSTEM'      AS CREAT_USER_ID
+           ,SYSDATE       AS UPDATE_DT
+           ,'SYSTEM'      AS UPDATE_USER_ID
+	FROM    SHEM_MAIN.ORG_PERSON
+	WHERE   1 = 1
+	AND     ORG_ID      = 'DKS50143379' -- 안전환경기획팀
+	AND     USAGE_STATE = 'A'
+	AND     COM_ORG_ID  = 'DKS'
+    AND     MEM_TYPE_CD = 'EMP'
+	</insert>
+	
+	<insert id="saveSoperTbShemUserRole">
+	INSERT INTO SHEM_MAIN.TB_SHEM_USER_ROLE
+	(
+         USER_ID
+        ,ROLE_CD
+        ,CREAT_DT
+        ,CREAT_USER_ID
+        ,UPDATE_DT
+        ,UPDATE_USER_ID
+    )
+    WITH TMP AS
+    (
+    	SELECT B.SOCIAL_PER_ID AS USER_ID
+		FROM   SHEM_MAIN.TB_SHEM_CD_DETL A
+		       INNER JOIN SHEM_MAIN.ORG_PERSON B
+		       ON  B.ORG_ID     = A.CD_VAL
+		WHERE  1 = 1
+		AND    A.CD_GRP      = 'SOPER'
+		AND    A.FILT_VAL_1  = 'ORG'
+		AND    B.USAGE_STATE = 'A'
+		AND    B.COM_ORG_ID  = 'DKS'
+		AND    B.SHARE_YN    = 'N'
+		AND    B.MEM_TYPE_CD = 'EMP'
+		UNION
+		SELECT B.SOCIAL_PER_ID AS USER_ID
+		FROM   SHEM_MAIN.TB_SHEM_CD_DETL A
+		       INNER JOIN SHEM_MAIN.ORG_PERSON B
+		       ON  B.SOCIAL_PER_ID = A.CD_VAL
+		WHERE  1 = 1
+		AND    A.CD_GRP      = 'SOPER'
+		AND    A.FILT_VAL_1  = 'USER'
+		AND    B.USAGE_STATE = 'A'
+		AND    B.COM_ORG_ID  = 'DKS'
+		AND    B.SHARE_YN    = 'N'
+		AND    B.MEM_TYPE_CD = 'EMP'
+    )
+	SELECT  USER_ID  AS USER_ID
+	       ,'SOPER'   AS ROLE_CD
+	       ,SYSDATE  AS CREAT_DT
+           ,'SYSTEM' AS CREAT_USER_ID
+           ,SYSDATE  AS UPDATE_DT
+           ,'SYSTEM' AS UPDATE_USER_ID
+	FROM    TMP
+	WHERE   1 = 1
+	</insert>
+
+	<insert id="saveUserTbShemUserRole">
+    INSERT INTO SHEM_MAIN.TB_SHEM_USER_ROLE
+    (
+         USER_ID
+        ,ROLE_CD
+        ,CREAT_DT
+        ,CREAT_USER_ID
+        ,UPDATE_DT
+        ,UPDATE_USER_ID
+    )
+    SELECT SOCIAL_PER_ID AS USER_ID
+          ,'USER'        AS ROLE_CD
+          ,SYSDATE       AS CREAT_DT
+          ,'SYSTEM'      AS CREAT_USER_ID
+          ,SYSDATE       AS UPDATE_DT
+          ,'SYSTEM'      AS UPDATE_USER_ID
+    FROM   SHEM_MAIN.ORG_PERSON A
+    WHERE  1 = 1
+    AND    A.COM_ORG_ID  = 'DKS'
+    AND    A.USAGE_STATE = 'A'           --A[정상]
+    AND    A.MEM_TYPE_CD = 'EMP'
+    AND    NOT EXISTS(SELECT 1
+                      FROM   SHEM_MAIN.TB_SHEM_USER_ROLE
+                      WHERE  USER_ID = A.SOCIAL_PER_ID)
+	</insert>
+	
+	<insert id="saveVipTbShemUserRole">
+    INSERT INTO SHEM_MAIN.TB_SHEM_USER_ROLE
+    (
+         USER_ID
+        ,ROLE_CD
+        ,CREAT_DT
+        ,CREAT_USER_ID
+        ,UPDATE_DT
+        ,UPDATE_USER_ID
+    )
+    SELECT SOCIAL_PER_ID AS USER_ID
+          ,'USER'        AS ROLE_CD
+          ,SYSDATE       AS CREAT_DT
+          ,'SYSTEM'      AS CREAT_USER_ID
+          ,SYSDATE       AS UPDATE_DT
+          ,'SYSTEM'      AS UPDATE_USER_ID
+    FROM   SHEM_MAIN.ORG_PERSON A
+    WHERE  1 = 1
+    AND    EXISTS(SELECT 1
+                  FROM   SHEM_MAIN.TB_SHEM_CD_DETL
+                  WHERE  CD_GRP = 'SRVY_SRCH_AUTH'
+                  AND    CD_VAL = A.SOCIAL_PER_ID)
+
+	</insert>
+
+	<update id="updatePswd">
+	UPDATE ORG_PERSON
+	SET    LOGIN_PWD   = '90b618c49cfa85a7' -- 1234 
+	WHERE  USAGE_STATE = 'A'
+	</update>
+
+</mapper>
