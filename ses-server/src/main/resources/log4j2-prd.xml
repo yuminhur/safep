@@ -3,7 +3,7 @@
 
 	<!-- FILE -->
     <Properties>
-   	    <Property name="logFilePath">/WAS/JEUS/logs/DEV_SHEM_HEALTH/APP</Property>
+   	    <Property name="logFilePath">/WAS/JEUS/logs/SHEM_HEALTH/APP</Property>
         <Property name="logFileName">ses-server</Property>
         <Property name="fileLayout">%d{HH:mm:ss.SSS} [%thread] %-5level %logger{10} - %msg%n</Property>
     </Properties>
