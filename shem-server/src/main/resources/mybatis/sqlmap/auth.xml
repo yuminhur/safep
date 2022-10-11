@@ -3,7 +3,7 @@
 
 <mapper namespace="auth">
 
-    <select id="searchUserInfo" resultType="com.dksys.shem.api.domain.AccountVO">
+    <select id="searchUserInfo" resultType="com.dongkuk.eim.api.domain.AccountVO">
 	SELECT  A.SOCIAL_PER_ID                     AS USER_ID
 	       ,A.SABUN                             AS EMP_NO
 	       ,A.DISPLAY_NAME                      AS EMP_NM
@@ -87,7 +87,7 @@
     
     </select>
 
-	<update id="updateUserInfo"  parameterType="com.dksys.shem.api.domain.HrVO">
+	<update id="updateUserInfo"  parameterType="com.dongkuk.eim.api.domain.HrVO">
 	UPDATE  SHEM_MAIN.ORG_PERSON
 	SET     UPDATE_DT = SYSDATE
 		<if test=' joinDt != "" and joinDt != null '>

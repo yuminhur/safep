@@ -10,7 +10,7 @@
 	</settings>
 	
 	<typeAliases>
-		<typeAlias alias="MybatisMap" type="com.dksys.shem.api.domain.MybatisMap" />
+		<typeAlias alias="MybatisMap" type="com.dongkuk.eim.api.domain.MybatisMap" />
 		<typeAlias alias="Map" type="java.util.Map" />
 		<typeAlias alias="String" type="java.lang.String" />
 	</typeAliases>

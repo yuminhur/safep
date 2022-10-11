@@ -1,4 +1,4 @@
-package com.dksys.shem.api.controller;
+package com.dongkuk.eim.api.controller;
 
 import java.util.HashMap;
 import java.util.List;
@@ -11,10 +11,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.dksys.shem.api.domain.AccountVO;
-import com.dksys.shem.api.domain.RtnMsg;
-import com.dksys.shem.api.service.AuthService;
-import com.dksys.shem.exception.BizException;
+import com.dongkuk.eim.api.domain.AccountVO;
+import com.dongkuk.eim.api.domain.RtnMsg;
+import com.dongkuk.eim.api.service.AuthService;
+import com.dongkuk.eim.exception.BizException;
 
 @RestController
 @RequestMapping("/shem")

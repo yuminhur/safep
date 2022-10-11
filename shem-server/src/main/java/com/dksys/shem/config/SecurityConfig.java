@@ -1,4 +1,4 @@
-package com.dksys.shem.config;
+package com.dongkuk.eim.config;
 
 import java.util.LinkedHashSet;
 
@@ -13,7 +13,7 @@ import org.springframework.security.config.annotation.web.configuration.WebSecur
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
-import com.dksys.shem.auth.JwtTokenFilter;
+import com.dongkuk.eim.auth.JwtTokenFilter;
 
 @Configuration
 @EnableWebSecurity

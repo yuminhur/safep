@@ -1,4 +1,4 @@
-package com.dksys.shem.web.cmon.service;
+package com.dongkuk.eim.web.cmon.service;
 
 import java.io.File;
 import java.io.IOException;
@@ -16,9 +16,9 @@ import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.dksys.shem.exception.BizException;
-import com.dksys.shem.util.XUtil;
-//import com.dksys.shem.web.cmon.vo.F‎ileVO;
+import com.dongkuk.eim.exception.BizException;
+import com.dongkuk.eim.util.XUtil;
+//import com.dongkuk.eim.web.cmon.vo.F‎ileVO;
 
 @Service("fileService")
 public class FileServiceImpl implements FileService

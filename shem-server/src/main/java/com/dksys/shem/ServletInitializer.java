@@ -1,4 +1,4 @@
-package com.dksys.shem;
+package com.dongkuk.eim;
 
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;

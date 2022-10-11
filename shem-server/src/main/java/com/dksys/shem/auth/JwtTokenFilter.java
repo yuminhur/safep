@@ -1,4 +1,4 @@
-package com.dksys.shem.auth;
+package com.dongkuk.eim.auth;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -23,8 +23,8 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.GenericFilterBean;
 
 import com.auth0.jwt.interfaces.DecodedJWT;
-import com.dksys.shem.config.SecurityConfig;
-import com.dksys.shem.util.GEUtil;
+import com.dongkuk.eim.config.SecurityConfig;
+import com.dongkuk.eim.util.GEUtil;
 
 @Component
 public class JwtTokenFilter extends GenericFilterBean

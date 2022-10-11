@@ -1,4 +1,4 @@
-package com.dksys.shem.util;
+package com.dongkuk.eim.util;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
@@ -23,8 +23,8 @@ import java.util.StringTokenizer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import com.dksys.shem.util.constants.NumberConstants;
-import com.dksys.shem.util.constants.XdbConstants;
+import com.dongkuk.eim.util.constants.NumberConstants;
+import com.dongkuk.eim.util.constants.XdbConstants;
 
 /**
  * Framework 구동시 사용되는 Utility 클래스.

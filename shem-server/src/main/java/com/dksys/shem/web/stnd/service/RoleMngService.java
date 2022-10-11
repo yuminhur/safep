@@ -1,9 +1,9 @@
-package com.dksys.shem.web.stnd.service;
+package com.dongkuk.eim.web.stnd.service;
 
 import java.util.List;
 import java.util.Map;
 
-import com.dksys.shem.exception.BizException;
+import com.dongkuk.eim.exception.BizException;
 
 public interface RoleMngService
 {

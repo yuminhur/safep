@@ -1,4 +1,4 @@
-package com.dksys.shem.util;
+package com.dongkuk.eim.util;
 
 import java.io.File;
 import java.io.IOException;
@@ -21,8 +21,8 @@ import org.springframework.util.StringUtils;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
-import com.dksys.shem.api.domain.SessionVO;
-import com.dksys.shem.exception.SysException;
+import com.dongkuk.eim.api.domain.SessionVO;
+import com.dongkuk.eim.exception.SysException;
 
 public class GEUtil {
 

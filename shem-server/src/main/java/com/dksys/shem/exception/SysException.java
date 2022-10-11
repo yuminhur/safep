@@ -1,4 +1,4 @@
-package com.dksys.shem.exception;
+package com.dongkuk.eim.exception;
 
 import javax.annotation.Nullable;
 

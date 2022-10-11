@@ -1,4 +1,4 @@
-package com.dksys.shem.web.cmon.controller;
+package com.dongkuk.eim.web.cmon.controller;
 
 import java.util.HashMap;
 import java.util.List;
@@ -11,9 +11,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.dksys.shem.api.domain.RtnMsg;
-import com.dksys.shem.exception.BizException;
-import com.dksys.shem.web.cmon.service.CmonService;
+import com.dongkuk.eim.api.domain.RtnMsg;
+import com.dongkuk.eim.exception.BizException;
+import com.dongkuk.eim.web.cmon.service.CmonService;
 
 @RestController
 public class CmonController

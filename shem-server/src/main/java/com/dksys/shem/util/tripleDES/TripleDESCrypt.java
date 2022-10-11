@@ -1,4 +1,4 @@
-package com.dksys.shem.util.tripleDES;
+package com.dongkuk.eim.util.tripleDES;
 
 import java.io.ByteArrayOutputStream;
 import java.util.Arrays;

@@ -1,4 +1,4 @@
-package com.dksys.shem.api.aop;
+package com.dongkuk.eim.api.aop;
 
 import java.sql.SQLException;
 import java.util.HashMap;
@@ -19,10 +19,10 @@ import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
-import com.dksys.shem.api.domain.RtnMsg;
-import com.dksys.shem.exception.BaseException;
-import com.dksys.shem.exception.BizException;
-import com.dksys.shem.exception.SysException;
+import com.dongkuk.eim.api.domain.RtnMsg;
+import com.dongkuk.eim.exception.BaseException;
+import com.dongkuk.eim.exception.BizException;
+import com.dongkuk.eim.exception.SysException;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 

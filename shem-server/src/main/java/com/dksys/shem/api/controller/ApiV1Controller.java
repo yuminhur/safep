@@ -1,4 +1,4 @@
-package com.dksys.shem.api.controller;
+package com.dongkuk.eim.api.controller;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;

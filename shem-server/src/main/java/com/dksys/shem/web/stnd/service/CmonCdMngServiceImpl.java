@@ -1,4 +1,4 @@
-package com.dksys.shem.web.stnd.service;
+package com.dongkuk.eim.web.stnd.service;
 
 import java.util.List;
 import java.util.Map;
@@ -10,7 +10,7 @@ import org.apache.logging.log4j.Logger;
 import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.stereotype.Service;
 
-import com.dksys.shem.exception.BizException;
+import com.dongkuk.eim.exception.BizException;
 
 @Service("CmonCdMngService")
 public class CmonCdMngServiceImpl implements CmonCdMngService

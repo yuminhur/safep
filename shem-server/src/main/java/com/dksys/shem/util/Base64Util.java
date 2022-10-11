@@ -1,4 +1,4 @@
-package com.dksys.shem.util;
+package com.dongkuk.eim.util;
 
 import java.util.Base64;
 

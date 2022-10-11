@@ -1,6 +1,6 @@
 spring:
   application:
-    name: shem-server
+    name: eim-server
 
 jwt:
   token:

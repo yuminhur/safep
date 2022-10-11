@@ -1,4 +1,4 @@
-package com.dksys.shem.modules.mail;
+package com.dongkuk.eim.modules.mail;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;

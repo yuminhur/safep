@@ -1,4 +1,4 @@
-package com.dksys.shem.batch.org;
+package com.dongkuk.eim.batch.org;
 
 import java.util.List;
 import java.util.Map;

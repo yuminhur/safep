@@ -1,4 +1,4 @@
-package com.dksys.shem.auth;
+package com.dongkuk.eim.auth;
 
 import java.util.List;
 
@@ -10,7 +10,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.stereotype.Component;
 
-import com.dksys.shem.api.domain.SessionVO;
+import com.dongkuk.eim.api.domain.SessionVO;
 
 @Component
 public class CustomAuthenticationProvider implements AuthenticationProvider

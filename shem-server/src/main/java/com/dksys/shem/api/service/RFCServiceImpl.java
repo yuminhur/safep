@@ -1,4 +1,4 @@
-package com.dksys.shem.api.service;
+package com.dongkuk.eim.api.service;
 
 import java.io.IOException;
 
@@ -7,8 +7,8 @@ import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.dksys.shem.api.domain.ErpVO;
-import com.dksys.shem.api.domain.HrVO;
+import com.dongkuk.eim.api.domain.ErpVO;
+import com.dongkuk.eim.api.domain.HrVO;
 import com.sap.conn.jco.JCoException;
 import com.sap.conn.jco.JCoParameterList;
 import com.sap.conn.jco.JCoStructure;

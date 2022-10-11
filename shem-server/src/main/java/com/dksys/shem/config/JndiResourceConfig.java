@@ -1,4 +1,4 @@
-package com.dksys.shem.config;
+package com.dongkuk.eim.config;
 
 import javax.naming.NamingException;
 import javax.sql.DataSource;

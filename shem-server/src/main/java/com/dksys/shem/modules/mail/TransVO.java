@@ -1,4 +1,4 @@
-package com.dksys.shem.modules.mail;
+package com.dongkuk.eim.modules.mail;
 
 import java.util.Map;
 

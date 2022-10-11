@@ -1,4 +1,4 @@
-package com.dksys.shem.auth;
+package com.dongkuk.eim.auth;
 
 import java.time.Instant;
 import java.util.Date;
@@ -24,8 +24,8 @@ import com.auth0.jwt.exceptions.SignatureVerificationException;
 import com.auth0.jwt.exceptions.TokenExpiredException;
 import com.auth0.jwt.interfaces.Claim;
 import com.auth0.jwt.interfaces.DecodedJWT;
-import com.dksys.shem.exception.SysException;
-import com.dksys.shem.util.Seed256EncUtil;
+import com.dongkuk.eim.exception.SysException;
+import com.dongkuk.eim.util.Seed256EncUtil;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 

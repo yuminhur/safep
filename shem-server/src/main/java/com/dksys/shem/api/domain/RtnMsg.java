@@ -1,4 +1,4 @@
-package com.dksys.shem.api.domain;
+package com.dongkuk.eim.api.domain;
 
 import java.util.Map;
 

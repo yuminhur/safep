@@ -1,4 +1,4 @@
-package com.dksys.shem.util.seed256;
+package com.dongkuk.eim.util.seed256;
 
 public class Seed256 {
 	public void setKey (String key) throws Exception
