@@ -1,11 +1,11 @@
 <template>
-    <div>
-        <h1>제목 및 내용</h1>
-    </div>
+	<div>
+		<h1>제목 및 내용</h1>
+	</div>
 </template>
 
 <script>
-import baseMixins from '@/views/mixins/baseMixins.vue'
+import  from '@/views/mixins/baseMixins.vue'
 import { WebUtil } from '@/utils/webUtil.js'
 
 export default {
@@ -23,10 +23,10 @@ export default {
         }
     },
     watch: {
-    
+
     },
     mounted: function() {
-        
-    }   
+
+    }
 }
 </script>

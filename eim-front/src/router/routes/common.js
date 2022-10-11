@@ -4,32 +4,32 @@ export default [
 		name: 'root',
 		redirect: '/home',
 		meta: {
-			requiresAuth: false
-		}
+			requiresAuth: false,
+		},
 	},
 	{
 		path: '/index.html',
 		name: 'index',
 		redirect: '/home',
 		meta: {
-			requiresAuth: false
-		}
+			requiresAuth: false,
+		},
 	},
 	{
 		path: '/home/:userId?',
 		name: 'home',
-		component: () => import("@/views/cmon/home.vue"),
+		component: () => import('@/views/cmon/home.vue'),
 		props: true,
 		meta: {
-			requiresAuth: false
-		}
+			requiresAuth: false,
+		},
 	},
 	{
 		path: '/login',
 		name: 'login',
 		component: () => import('@/views/cmon/login.vue'),
 		meta: {
-			requiresAuth: false
-		}
-	}
-]
+			requiresAuth: false,
+		},
+	},
+];

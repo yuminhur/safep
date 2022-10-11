@@ -1,16 +1,18 @@
-import { createApp } from 'vue'
-import App from '@/app.vue'
-import axios from "axios"
-import _ from "lodash";
-import store from '@/store'
-import router from '@/router'
-import VueCookies from 'vue3-cookies'
-import $ from 'jquery'
-import mitt from 'mitt'
-import globalMethods from '@/utils/globalMethods.js'
-import { WebUtil } from '@/utils/webUtil.js'
+import { createApp } from 'vue';
+import App from '@/app.vue';
+import router from '@/router';
+import store from '@/store';
 import PrimeVue from 'primevue/config';
-import locale from '@/utils/locales.js'
+import axios from 'axios';
+import _ from 'lodash';
+// import VueCookies from 'vue3-cookies';
+import $ from 'jquery';
+// import mitt from 'mitt';
+import globalMethods from '@/utils/globalMethods.js';
+import { WebUtil } from '@/utils/webUtil.js';
+import locale from '@/utils/locales.js';
+
+import baseMixin from '@/views/mixins/baseMixin';
 
 /**
  * vue3-cookies
@@ -29,18 +31,10 @@ import locale from '@/utils/locales.js'
  */
 
 /**
- * npm install jquery
- */
-
-/**
- * npm i jquery-ui
- */
-
-/**
  * npm install chart.js @j-t-mcc/vue3-chartjs
  * https://vuejsexamples.com/a-simple-chartjs-wrapper-for-vue3/
  * https://www.chartjs.org/docs/latest/getting-started/usage.html
- * 
+ *
  * 도넛라벨
  * npm i chartjs-plugin-doughnutlabel-v3
  * https://www.npmjs.com/package/chartjs-plugin-doughnutlabel-v3
@@ -69,16 +63,30 @@ import locale from '@/utils/locales.js'
  * https://github.com/raiblaze/vue3-html2pdf
  */
 
+import DefaultLayout from '@/layouts/default-layout';
+import AdminLayout from '@/layouts/admin-layout';
+import PubLayout from '@/layouts/pub-layout';
+
 window.$ = $;
 
-const emitter = mitt();
+// const emitter = mitt();
 
 const app = createApp(App);
 app.config.globalProperties.$axios = axios;
 app.config.globalProperties.$store = store;
 app.config.globalProperties._ = _;
-app.config.globalProperties.emitter = emitter;
+// app.config.globalProperties.emitter = emitter;
 app.config.globalProperties.WebUtil = WebUtil;
+
+app.mixin(baseMixin);
+
+/**
+ * Component Registration
+ */
+// layouts
+app.component('DefaultLayout', DefaultLayout);
+app.component('AdminLayout', AdminLayout);
+app.component('PubLayout', PubLayout);
 
 app.use(router);
 app.use(store);

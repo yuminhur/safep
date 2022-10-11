@@ -7,22 +7,16 @@
 </template> -->
 
 <script>
-
 export default {
-    components: {
-    },
-    data: function() {
-        return {
-            
-        }
-    },
-    methods: {
-        init: function() {
-
-        },
-    },
-    mounted() {
-        this.init();
-    }
-}
+	components: {},
+	data: function () {
+		return {};
+	},
+	methods: {
+		init: function () {},
+	},
+	mounted() {
+		this.init();
+	},
+};
 </script>

@@ -4,24 +4,26 @@ export default [
 		name: 'pub/eimGuide',
 		component: () => import('@/views/pub/eimGuide.vue'),
 		meta: {
-			requiresAuth: false
-		}
+			layout: 'Pub',
+			requiresAuth: false,
+		},
 	},
 	{
 		path: '/pub/eimDataSheet',
 		name: 'pub/eimDataSheet',
 		component: () => import('@/views/pub/eimDataSheet.vue'),
 		meta: {
-			requiresAuth: false
-		}
+			layout: 'Pub',
+			requiresAuth: false,
+		},
 	},
 	{
 		path: '/pub/main',
 		name: 'pub/main',
 		component: () => import('@/views/pub/pubMain.vue'),
 		meta: {
-			requiresAuth: false
-		}
+			requiresAuth: false,
+		},
 	},
 	// 설문관리
 	{
@@ -29,8 +31,8 @@ export default [
 		name: 'pub/srvyMng',
 		component: () => import('@/views/pub/srvyMng.vue'),
 		meta: {
-			requiresAuth: false
-		}
+			requiresAuth: false,
+		},
 	},
 	// 질문유형관리
 	{
@@ -38,8 +40,8 @@ export default [
 		name: 'pub/qustTypeMng',
 		component: () => import('@/views/pub/qustTypeMng.vue'),
 		meta: {
-			requiresAuth: false
-		}
+			requiresAuth: false,
+		},
 	},
 	// 보기유형관리
 	{
@@ -47,8 +49,8 @@ export default [
 		name: 'pub/examTypeMng',
 		component: () => import('@/views/pub/examTypeMng.vue'),
 		meta: {
-			requiresAuth: false
-		}
+			requiresAuth: false,
+		},
 	},
 	// 질문관리
 	{
@@ -56,8 +58,8 @@ export default [
 		name: 'pub/qustMng',
 		component: () => import('@/views/pub/qustMng.vue'),
 		meta: {
-			requiresAuth: false
-		}
+			requiresAuth: false,
+		},
 	},
 	// 설문대상관리
 	{
@@ -65,8 +67,8 @@ export default [
 		name: 'pub/srvyTrgtMng',
 		component: () => import('@/views/pub/srvyTrgtMng.vue'),
 		meta: {
-			requiresAuth: false
-		}
+			requiresAuth: false,
+		},
 	},
 	// 결과조회권한관리
 	{
@@ -74,8 +76,8 @@ export default [
 		name: 'pub/rsltSrchAtrtMng',
 		component: () => import('@/views/pub/rsltSrchAtrtMng.vue'),
 		meta: {
-			requiresAuth: false
-		}
+			requiresAuth: false,
+		},
 	},
 	// 직무스트레스 참고치관리
 	{
@@ -83,8 +85,8 @@ export default [
 		name: 'pub/jobStrsEvlRefMng',
 		component: () => import('@/views/pub/jobStrsEvlRefMng.vue'),
 		meta: {
-			requiresAuth: false
-		}
+			requiresAuth: false,
+		},
 	},
 	// 설문시작
 	{
@@ -92,8 +94,8 @@ export default [
 		name: 'pub/srvyGuide',
 		component: () => import('@/views/pub/srvyGuide.vue'),
 		meta: {
-			requiresAuth: false
-		}
+			requiresAuth: false,
+		},
 	},
 	// 설문진행
 	{
@@ -101,8 +103,8 @@ export default [
 		name: 'pub/srvyPrcs',
 		component: () => import('@/views/pub/srvyPrcs.vue'),
 		meta: {
-			requiresAuth: false
-		}
+			requiresAuth: false,
+		},
 	},
 	// 설문종료
 	{
@@ -110,8 +112,8 @@ export default [
 		name: 'pub/surveyEnd',
 		component: () => import('@/views/pub/surveyEnd.vue'),
 		meta: {
-			requiresAuth: false
-		}
+			requiresAuth: false,
+		},
 	},
 	// 근로자특성평가 결과조회
 	{
@@ -119,8 +121,8 @@ export default [
 		name: 'pub/workCharEvlRsltSrch',
 		component: () => import('@/views/pub/workCharEvlRsltSrch.vue'),
 		meta: {
-			requiresAuth: false
-		}
+			requiresAuth: false,
+		},
 	},
 	// 근로자특성평가 분석표
 	{
@@ -128,8 +130,8 @@ export default [
 		name: 'pub/workCharEvlAnal',
 		component: () => import('@/views/pub/workCharEvlAnal.vue'),
 		meta: {
-			requiresAuth: false
-		}
+			requiresAuth: false,
+		},
 	},
 	// 직무 스트레스 평가 결과조회
 	{
@@ -137,8 +139,8 @@ export default [
 		name: 'pub/jobStrsEvlRsltSrch',
 		component: () => import('@/views/pub/jobStrsEvlRsltSrch.vue'),
 		meta: {
-			requiresAuth: false
-		}
+			requiresAuth: false,
+		},
 	},
 	// 직무 스트레스 평가 분석표
 	{
@@ -146,8 +148,8 @@ export default [
 		name: 'pub/jobStrsEvlAnal',
 		component: () => import('@/views/pub/jobStrsEvlAnal.vue'),
 		meta: {
-			requiresAuth: false
-		}
+			requiresAuth: false,
+		},
 	},
 	// 근로자 특성 평가 리포트
 	{
@@ -155,8 +157,8 @@ export default [
 		name: 'pub/workCharEvlRprt',
 		component: () => import('@/views/pub/workCharEvlRprt.vue'),
 		meta: {
-			requiresAuth: false
-		}
+			requiresAuth: false,
+		},
 	},
 	// 직무 스트레스 평가 리포트
 	{
@@ -164,7 +166,7 @@ export default [
 		name: 'pub/jobStrsEvlRprt',
 		component: () => import('@/views/pub/jobStrsEvlRprt.vue'),
 		meta: {
-			requiresAuth: false
-		}
+			requiresAuth: false,
+		},
 	},
-]
+];
