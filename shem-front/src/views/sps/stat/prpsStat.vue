@@ -34,11 +34,11 @@
                 <li> 
                     <div class="checkbox_wrap">
                         <div class="p-field-checkbox" @click="searchPrpsStat(true)">                            
-                            <Checkbox v-model="params.myRegChkYn" :binary="true" value="Y" true-value="Y" false-value="N" @change="myRegCheck" />
+                            <Checkbox v-model="params.myRegChkYn" :binary="true" value="Y" true-value="Y" false-value="N" />
                             <label for="chkPrgsSchd">본인 작성</label>
                         </div>
                         <div class="p-field-checkbox" @click="searchPrpsStat(true)">
-                            <Checkbox v-model="params.myChkYn"    :binary="true" value="Y" true-value="Y" false-value="N" @change="myCheck"/>
+                            <Checkbox v-model="params.myChkYn"    :binary="true" value="Y" true-value="Y" false-value="N" />
                             <label for="chkPrgsIng">본인 담당</label>
                         </div>
                     </div>
@@ -160,7 +160,7 @@ export default {
               , prpsRegDtTo     : null //제안_등록_일자_TO
               , myRegChkYn      : 'N'  //나의_등록_체크_여부
               , myChkYn         : 'N'  //나의_담당_체크_여부
-              , todayDt         : '' 
+              , todayDt         : null 
 
             }
           , codes :{
