@@ -5,7 +5,7 @@
 
 	<!--제안현황 조회쿼리 -->
 	<sql id="search">
-	WITH TMP
+	WITH _TMP
 	AS
 	(          
 	    SELECT SP.PRPS_NO                                         AS PRPS_NO              --제안_번호
@@ -23,6 +23,7 @@
 		     , GETCDNM('WORK_AREA_CD', SP.WORK_AREA_CD)           AS WORK_AREA_CD_NM      --근무_지역_코드_명
 		     , SP.DETL_PLAC                                       AS DETL_PLAC            --상세_장소
 		     , SP.MY_IMPR_YN                                      AS MY_IMPR_YN           --본인_개선_여부
+		     , SP.PRPS_TITLE                                      AS PRPS_TITLE           --제안_제목
 		     , SP.PRPS_CNTN                                       AS PRPS_CNTN            --제안_내용
 		     , SP.IMPR_PLAN                                       AS IMPR_PLAN            --개선_계획
 		     , SP.IMPR_BEFR_CNTN                                  AS IMPR_BEFR_CNTN       --개선_전_내용
@@ -37,8 +38,36 @@
     )
 	</sql>
 	
-	<!--제안현황 조회  -->
-	<select id ="searchPrpsStat" resultType="MybatisMap">
+	<resultMap type="HashMap" id="searchPrpsStat">
+		<result property="prpsNo"           column="PRPS_NO"              jdbcType="VARCHAR"  />
+		<result property="prpsPrcsStatCd"   column="PRPS_PRCS_STAT_CD"    jdbcType="VARCHAR" />
+		<result property="prpsPrcsStatCdNm" column="PRPS_PRCS_STAT_CD_NM" jdbcType="VARCHAR" />
+		<result property="prprDvsnOrgId"    column="PRPR_DVSN_ORG_ID"     jdbcType="VARCHAR" />
+		<result property="prprDvsnOrgNm"    column="PRPR_DVSN_ORG_NM"     jdbcType="VARCHAR" />
+		<result property="prprMailAddr"     column="PRPR_MAIL_ADDR"       jdbcType="VARCHAR" />
+		<result property="prpsUserId"       column="PRPS_USER_ID"         jdbcType="VARCHAR" />
+		<result property="prpsUserNm"       column="PRPS_USER_NM"         jdbcType="VARCHAR" />
+		<result property="prpsTypeCd"       column="PRPS_TYPE_CD"         jdbcType="VARCHAR" />
+		<result property="safeGradCd"       column="SAFE_GRAD_CD"         jdbcType="VARCHAR" />
+		<result property="safeGradCdNm"     column="SAFE_GRAD_CD_NM"      jdbcType="VARCHAR" />
+		<result property="workAreaCd"       column="WORK_AREA_CD"         jdbcType="VARCHAR" />
+		<result property="workAreaCdNm"     column="WORK_AREA_CD_NM"      jdbcType="VARCHAR" />
+		<result property="detlPlac"         column="DETL_PLAC"            jdbcType="VARCHAR" />
+		<result property="myImprYn"         column="MY_IMPR_YN"           jdbcType="CHAR"    />
+		<result property="prpsCntn"         column="PRPS_CNTN"            jdbcType="CLOB"    javaType="java.lang.String" />
+		<result property="prpsTitle"        column="PRPS_TITLE"           jdbcType="VARCHAR" />
+		<result property="imprPlan"         column="IMPR_PLAN"            jdbcType="CLOB"    javaType="java.lang.String" />
+		<result property="imprBefrCntn"     column="IMPR_BEFR_CNTN"       jdbcType="CLOB"    javaType="java.lang.String" />
+		<result property="imprAftrCntn"     column="IMPR_AFTR_CNTN"       jdbcType="CLOB"    javaType="java.lang.String" />
+		<result property="prpsRegDt"        column="PRPS_REG_DT"          jdbcType="VARCHAR" />
+		<result property="epctCplDt"        column="EPCT_CPL_DT"          jdbcType="VARCHAR" />
+		<result property="realCplDt"        column="REAL_CPL_DT"          jdbcType="VARCHAR" />
+		<result property="prprEvlCd"        column="PRPR_EVL_CD"          jdbcType="VARCHAR" />
+		<result property="prprEvlCntn"      column="PRPR_EVL_CNTN"        jdbcType="VARCHAR" />
+	</resultMap>
+	
+	<!--제안현황 조회-->
+	<select id ="searchPrpsStat" resultType="MybatisMap" resultMap="searchPrpsStat">
 		<include refid="search" />
 		<if test='paging.equals("Y")'>
 			<include refid="SYS.PAGE" />

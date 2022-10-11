@@ -28,15 +28,15 @@ public class PrpsStatController {
 	@RequestMapping("/stat/prpsStat/searchPrpsStat.sp")
 	public RtnMsg<Map<String, Object>> searchPrpsStat(@RequestBody Map<String, Object> params) throws BizException{
 		
-		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
-		Map<String, Object> rtnMap = new HashMap<>();
+		RtnMsg<Map<String, Object>> rtnMsg   = new RtnMsg<>();
+		Map<String, Object> rtnMap           = new HashMap<>();
 		List<Map<String, Object>> resultList = prpsStatService.searchPrpsStat(params);
 		
-		if(resultList.size()==0) {
-			throw new BizException("ECOM025");
-		}else {
-            if ( "Y".equals(params.get("paging")) ) 
-            {
+		if(resultList.size()==0) 
+        {
+        	throw new BizException("ECOM025");
+        }else {
+            if ( "Y".equals(params.get("paging")) ) {
                rtnMsg.setTotalCount(prpsStatService.searchPrpsStatTotalCount(params));
             }
 		}
