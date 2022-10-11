@@ -43,11 +43,47 @@
                             <tr>
                                 <td class="align_left">ESG 정보공개</td>
                                 <td class="align_left">기업지배구조헌장 공개</td>
-                                <td class="align_left">1</td>
-                                <td class="align_center">1</td>
-                                <td class="align_right">1</td>
-                                <td class="align_right">1</td>
-                                <td class="align_right">1</td>
+                                <td class="align_left">투명하고 건전한 지배구조 확립과 주주권익 보호, 공정한 기업활동에 대한 기업의 의지를 담은 기본적인 준칙</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 정보공개</td>
+                                <td class="align_left">지속가능경영보고서 공개</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 전담조직</td>
+                                <td class="align_left">ESG 총괄조직</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 전담조직</td>
+                                <td class="align_left">윤리경영 전담조직</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
                                 <td class="align_center"></td>
                                 <td class="align_center"></td>
                             </tr>
@@ -58,37 +94,1247 @@
 
             <!-- 환경 -->
             <Panel header="환경" :toggleable="true" :collapsed="true">
-            
+                <div class="table_scroll">
+                    <table>
+                        <colgroup>
+                            <col width="160px">
+                            <col width="240px">
+                            <col width>
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="110px">
+                            <col width="110px">
+                        </colgroup>
+
+                        <thead>
+                            <tr>
+                                <th class="align_left">Key Issue</th>
+                                <th class="align_left">Index</th>
+                                <th class="align_left index_btn">Index 정의 및 참고사항</th>
+                                <th class="align_center">단위</th>
+                                <th class="align_right">2019</th>
+                                <th class="align_right">2020</th>
+                                <th class="align_right">2021</th>
+                                <th class="align_center">Files</th>
+                                <th class="align_center">Link</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td class="align_left">ESG 정보공개</td>
+                                <td class="align_left">기업지배구조헌장 공개</td>
+                                <td class="align_left">투명하고 건전한 지배구조 확립과 주주권익 보호, 공정한 기업활동에 대한 기업의 의지를 담은 기본적인 준칙</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 정보공개</td>
+                                <td class="align_left">지속가능경영보고서 공개</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 전담조직</td>
+                                <td class="align_left">ESG 총괄조직</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 전담조직</td>
+                                <td class="align_left">윤리경영 전담조직</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </Panel>
 
             <!-- 인권보호 -->
             <Panel header="인권보호" :toggleable="true" :collapsed="true">
-            
+                <div class="table_scroll">
+                    <table>
+                        <colgroup>
+                            <col width="160px">
+                            <col width="240px">
+                            <col width>
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="110px">
+                            <col width="110px">
+                        </colgroup>
+
+                        <thead>
+                            <tr>
+                                <th class="align_left">Key Issue</th>
+                                <th class="align_left">Index</th>
+                                <th class="align_left index_btn">Index 정의 및 참고사항</th>
+                                <th class="align_center">단위</th>
+                                <th class="align_right">2019</th>
+                                <th class="align_right">2020</th>
+                                <th class="align_right">2021</th>
+                                <th class="align_center">Files</th>
+                                <th class="align_center">Link</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td class="align_left">ESG 정보공개</td>
+                                <td class="align_left">기업지배구조헌장 공개</td>
+                                <td class="align_left">투명하고 건전한 지배구조 확립과 주주권익 보호, 공정한 기업활동에 대한 기업의 의지를 담은 기본적인 준칙</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 정보공개</td>
+                                <td class="align_left">지속가능경영보고서 공개</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 전담조직</td>
+                                <td class="align_left">ESG 총괄조직</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 전담조직</td>
+                                <td class="align_left">윤리경영 전담조직</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </Panel>
 
             <!-- 노동/인적자원개발 -->
             <Panel header="노동/인적자원개발" :toggleable="true" :collapsed="true">
-            
+                <div class="table_scroll">
+                    <table>
+                        <colgroup>
+                            <col width="160px">
+                            <col width="240px">
+                            <col width>
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="110px">
+                            <col width="110px">
+                        </colgroup>
+
+                        <thead>
+                            <tr>
+                                <th class="align_left">Key Issue</th>
+                                <th class="align_left">Index</th>
+                                <th class="align_left index_btn">Index 정의 및 참고사항</th>
+                                <th class="align_center">단위</th>
+                                <th class="align_right">2019</th>
+                                <th class="align_right">2020</th>
+                                <th class="align_right">2021</th>
+                                <th class="align_center">Files</th>
+                                <th class="align_center">Link</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td class="align_left">ESG 정보공개</td>
+                                <td class="align_left">기업지배구조헌장 공개</td>
+                                <td class="align_left">투명하고 건전한 지배구조 확립과 주주권익 보호, 공정한 기업활동에 대한 기업의 의지를 담은 기본적인 준칙</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 정보공개</td>
+                                <td class="align_left">지속가능경영보고서 공개</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 전담조직</td>
+                                <td class="align_left">ESG 총괄조직</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 전담조직</td>
+                                <td class="align_left">윤리경영 전담조직</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </Panel>
 
             <!-- 다양성 및 포용성 -->
             <Panel header="다양성 및 포용성" :toggleable="true" :collapsed="true">
-            
+                <div class="table_scroll">
+                    <table>
+                        <colgroup>
+                            <col width="160px">
+                            <col width="240px">
+                            <col width>
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="110px">
+                            <col width="110px">
+                        </colgroup>
+
+                        <thead>
+                            <tr>
+                                <th class="align_left">Key Issue</th>
+                                <th class="align_left">Index</th>
+                                <th class="align_left index_btn">Index 정의 및 참고사항</th>
+                                <th class="align_center">단위</th>
+                                <th class="align_right">2019</th>
+                                <th class="align_right">2020</th>
+                                <th class="align_right">2021</th>
+                                <th class="align_center">Files</th>
+                                <th class="align_center">Link</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td class="align_left">ESG 정보공개</td>
+                                <td class="align_left">기업지배구조헌장 공개</td>
+                                <td class="align_left">투명하고 건전한 지배구조 확립과 주주권익 보호, 공정한 기업활동에 대한 기업의 의지를 담은 기본적인 준칙</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 정보공개</td>
+                                <td class="align_left">지속가능경영보고서 공개</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 전담조직</td>
+                                <td class="align_left">ESG 총괄조직</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 전담조직</td>
+                                <td class="align_left">윤리경영 전담조직</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </Panel>
 
             <!-- 안전 및 보건 -->
             <Panel header="안전 및 보건" :toggleable="true" :collapsed="true">
-        
+                <div class="table_scroll">
+                    <table>
+                        <colgroup>
+                            <col width="160px">
+                            <col width="240px">
+                            <col width>
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="110px">
+                            <col width="110px">
+                        </colgroup>
+
+                        <thead>
+                            <tr>
+                                <th class="align_left">Key Issue</th>
+                                <th class="align_left">Index</th>
+                                <th class="align_left index_btn">Index 정의 및 참고사항</th>
+                                <th class="align_center">단위</th>
+                                <th class="align_right">2019</th>
+                                <th class="align_right">2020</th>
+                                <th class="align_right">2021</th>
+                                <th class="align_center">Files</th>
+                                <th class="align_center">Link</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td class="align_left">ESG 정보공개</td>
+                                <td class="align_left">기업지배구조헌장 공개</td>
+                                <td class="align_left">투명하고 건전한 지배구조 확립과 주주권익 보호, 공정한 기업활동에 대한 기업의 의지를 담은 기본적인 준칙</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 정보공개</td>
+                                <td class="align_left">지속가능경영보고서 공개</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 전담조직</td>
+                                <td class="align_left">ESG 총괄조직</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 전담조직</td>
+                                <td class="align_left">윤리경영 전담조직</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </Panel>
 
             <!-- 준법경영 -->
             <Panel header="준법경영" :toggleable="true" :collapsed="true">
-        
+                <div class="table_scroll">
+                    <table>
+                        <colgroup>
+                            <col width="160px">
+                            <col width="240px">
+                            <col width>
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="110px">
+                            <col width="110px">
+                        </colgroup>
+
+                        <thead>
+                            <tr>
+                                <th class="align_left">Key Issue</th>
+                                <th class="align_left">Index</th>
+                                <th class="align_left index_btn">Index 정의 및 참고사항</th>
+                                <th class="align_center">단위</th>
+                                <th class="align_right">2019</th>
+                                <th class="align_right">2020</th>
+                                <th class="align_right">2021</th>
+                                <th class="align_center">Files</th>
+                                <th class="align_center">Link</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td class="align_left">ESG 정보공개</td>
+                                <td class="align_left">기업지배구조헌장 공개</td>
+                                <td class="align_left">투명하고 건전한 지배구조 확립과 주주권익 보호, 공정한 기업활동에 대한 기업의 의지를 담은 기본적인 준칙</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 정보공개</td>
+                                <td class="align_left">지속가능경영보고서 공개</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 전담조직</td>
+                                <td class="align_left">ESG 총괄조직</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 전담조직</td>
+                                <td class="align_left">윤리경영 전담조직</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </Panel>
 
             <!-- 정보보호 -->
             <Panel header="정보보호" :toggleable="true" :collapsed="true">
-        
+                <div class="table_scroll">
+                    <table>
+                        <colgroup>
+                            <col width="160px">
+                            <col width="240px">
+                            <col width>
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="110px">
+                            <col width="110px">
+                        </colgroup>
+
+                        <thead>
+                            <tr>
+                                <th class="align_left">Key Issue</th>
+                                <th class="align_left">Index</th>
+                                <th class="align_left index_btn">Index 정의 및 참고사항</th>
+                                <th class="align_center">단위</th>
+                                <th class="align_right">2019</th>
+                                <th class="align_right">2020</th>
+                                <th class="align_right">2021</th>
+                                <th class="align_center">Files</th>
+                                <th class="align_center">Link</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td class="align_left">ESG 정보공개</td>
+                                <td class="align_left">기업지배구조헌장 공개</td>
+                                <td class="align_left">투명하고 건전한 지배구조 확립과 주주권익 보호, 공정한 기업활동에 대한 기업의 의지를 담은 기본적인 준칙</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 정보공개</td>
+                                <td class="align_left">지속가능경영보고서 공개</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 전담조직</td>
+                                <td class="align_left">ESG 총괄조직</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 전담조직</td>
+                                <td class="align_left">윤리경영 전담조직</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </Panel>
+
+            <!-- 사회공헌 및 지역사회 소통 -->
+            <Panel header="사회공헌 및 지역사회 소통" :toggleable="true" :collapsed="true">
+                <div class="table_scroll">
+                    <table>
+                        <colgroup>
+                            <col width="160px">
+                            <col width="240px">
+                            <col width>
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="110px">
+                            <col width="110px">
+                        </colgroup>
+
+                        <thead>
+                            <tr>
+                                <th class="align_left">Key Issue</th>
+                                <th class="align_left">Index</th>
+                                <th class="align_left index_btn">Index 정의 및 참고사항</th>
+                                <th class="align_center">단위</th>
+                                <th class="align_right">2019</th>
+                                <th class="align_right">2020</th>
+                                <th class="align_right">2021</th>
+                                <th class="align_center">Files</th>
+                                <th class="align_center">Link</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td class="align_left">ESG 정보공개</td>
+                                <td class="align_left">기업지배구조헌장 공개</td>
+                                <td class="align_left">투명하고 건전한 지배구조 확립과 주주권익 보호, 공정한 기업활동에 대한 기업의 의지를 담은 기본적인 준칙</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 정보공개</td>
+                                <td class="align_left">지속가능경영보고서 공개</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 전담조직</td>
+                                <td class="align_left">ESG 총괄조직</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 전담조직</td>
+                                <td class="align_left">윤리경영 전담조직</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </Panel>
+
+            <!-- 윤리경영 -->
+            <Panel header="윤리경영" :toggleable="true" :collapsed="true">
+                <div class="table_scroll">
+                    <table>
+                        <colgroup>
+                            <col width="160px">
+                            <col width="240px">
+                            <col width>
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="110px">
+                            <col width="110px">
+                        </colgroup>
+
+                        <thead>
+                            <tr>
+                                <th class="align_left">Key Issue</th>
+                                <th class="align_left">Index</th>
+                                <th class="align_left index_btn">Index 정의 및 참고사항</th>
+                                <th class="align_center">단위</th>
+                                <th class="align_right">2019</th>
+                                <th class="align_right">2020</th>
+                                <th class="align_right">2021</th>
+                                <th class="align_center">Files</th>
+                                <th class="align_center">Link</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td class="align_left">ESG 정보공개</td>
+                                <td class="align_left">기업지배구조헌장 공개</td>
+                                <td class="align_left">투명하고 건전한 지배구조 확립과 주주권익 보호, 공정한 기업활동에 대한 기업의 의지를 담은 기본적인 준칙</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 정보공개</td>
+                                <td class="align_left">지속가능경영보고서 공개</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 전담조직</td>
+                                <td class="align_left">ESG 총괄조직</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 전담조직</td>
+                                <td class="align_left">윤리경영 전담조직</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </Panel>
+
+            <!-- 공급망 -->
+            <Panel header="공급망" :toggleable="true" :collapsed="true">
+                <div class="table_scroll">
+                    <table>
+                        <colgroup>
+                            <col width="160px">
+                            <col width="240px">
+                            <col width>
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="110px">
+                            <col width="110px">
+                        </colgroup>
+
+                        <thead>
+                            <tr>
+                                <th class="align_left">Key Issue</th>
+                                <th class="align_left">Index</th>
+                                <th class="align_left index_btn">Index 정의 및 참고사항</th>
+                                <th class="align_center">단위</th>
+                                <th class="align_right">2019</th>
+                                <th class="align_right">2020</th>
+                                <th class="align_right">2021</th>
+                                <th class="align_center">Files</th>
+                                <th class="align_center">Link</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td class="align_left">ESG 정보공개</td>
+                                <td class="align_left">기업지배구조헌장 공개</td>
+                                <td class="align_left">투명하고 건전한 지배구조 확립과 주주권익 보호, 공정한 기업활동에 대한 기업의 의지를 담은 기본적인 준칙</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 정보공개</td>
+                                <td class="align_left">지속가능경영보고서 공개</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 전담조직</td>
+                                <td class="align_left">ESG 총괄조직</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 전담조직</td>
+                                <td class="align_left">윤리경영 전담조직</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </Panel> 
+
+            <!-- 경영권 안정성 -->
+            <Panel header="경영권 안정성" :toggleable="true" :collapsed="true">
+                <div class="table_scroll">
+                    <table>
+                        <colgroup>
+                            <col width="160px">
+                            <col width="240px">
+                            <col width>
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="110px">
+                            <col width="110px">
+                        </colgroup>
+
+                        <thead>
+                            <tr>
+                                <th class="align_left">Key Issue</th>
+                                <th class="align_left">Index</th>
+                                <th class="align_left index_btn">Index 정의 및 참고사항</th>
+                                <th class="align_center">단위</th>
+                                <th class="align_right">2019</th>
+                                <th class="align_right">2020</th>
+                                <th class="align_right">2021</th>
+                                <th class="align_center">Files</th>
+                                <th class="align_center">Link</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td class="align_left">ESG 정보공개</td>
+                                <td class="align_left">기업지배구조헌장 공개</td>
+                                <td class="align_left">투명하고 건전한 지배구조 확립과 주주권익 보호, 공정한 기업활동에 대한 기업의 의지를 담은 기본적인 준칙</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 정보공개</td>
+                                <td class="align_left">지속가능경영보고서 공개</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 전담조직</td>
+                                <td class="align_left">ESG 총괄조직</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 전담조직</td>
+                                <td class="align_left">윤리경영 전담조직</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </Panel>
+
+            <!-- 주주권리보호 -->
+            <Panel header="주주권리보호" :toggleable="true" :collapsed="true">
+                <div class="table_scroll">
+                    <table>
+                        <colgroup>
+                            <col width="160px">
+                            <col width="240px">
+                            <col width>
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="110px">
+                            <col width="110px">
+                        </colgroup>
+
+                        <thead>
+                            <tr>
+                                <th class="align_left">Key Issue</th>
+                                <th class="align_left">Index</th>
+                                <th class="align_left index_btn">Index 정의 및 참고사항</th>
+                                <th class="align_center">단위</th>
+                                <th class="align_right">2019</th>
+                                <th class="align_right">2020</th>
+                                <th class="align_right">2021</th>
+                                <th class="align_center">Files</th>
+                                <th class="align_center">Link</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td class="align_left">ESG 정보공개</td>
+                                <td class="align_left">기업지배구조헌장 공개</td>
+                                <td class="align_left">투명하고 건전한 지배구조 확립과 주주권익 보호, 공정한 기업활동에 대한 기업의 의지를 담은 기본적인 준칙</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 정보공개</td>
+                                <td class="align_left">지속가능경영보고서 공개</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 전담조직</td>
+                                <td class="align_left">ESG 총괄조직</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 전담조직</td>
+                                <td class="align_left">윤리경영 전담조직</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </Panel>
+
+            <!-- 이사회 -->
+            <Panel header="이사회" :toggleable="true" :collapsed="true">
+                <div class="table_scroll">
+                    <table>
+                        <colgroup>
+                            <col width="160px">
+                            <col width="240px">
+                            <col width>
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="110px">
+                            <col width="110px">
+                        </colgroup>
+
+                        <thead>
+                            <tr>
+                                <th class="align_left">Key Issue</th>
+                                <th class="align_left">Index</th>
+                                <th class="align_left index_btn">Index 정의 및 참고사항</th>
+                                <th class="align_center">단위</th>
+                                <th class="align_right">2019</th>
+                                <th class="align_right">2020</th>
+                                <th class="align_right">2021</th>
+                                <th class="align_center">Files</th>
+                                <th class="align_center">Link</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td class="align_left">ESG 정보공개</td>
+                                <td class="align_left">기업지배구조헌장 공개</td>
+                                <td class="align_left">투명하고 건전한 지배구조 확립과 주주권익 보호, 공정한 기업활동에 대한 기업의 의지를 담은 기본적인 준칙</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 정보공개</td>
+                                <td class="align_left">지속가능경영보고서 공개</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 전담조직</td>
+                                <td class="align_left">ESG 총괄조직</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 전담조직</td>
+                                <td class="align_left">윤리경영 전담조직</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </Panel>
+
+            <!-- 감사 -->
+            <Panel header="감사" :toggleable="true" :collapsed="true">
+                <div class="table_scroll">
+                    <table>
+                        <colgroup>
+                            <col width="160px">
+                            <col width="240px">
+                            <col width>
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="110px">
+                            <col width="110px">
+                        </colgroup>
+
+                        <thead>
+                            <tr>
+                                <th class="align_left">Key Issue</th>
+                                <th class="align_left">Index</th>
+                                <th class="align_left index_btn">Index 정의 및 참고사항</th>
+                                <th class="align_center">단위</th>
+                                <th class="align_right">2019</th>
+                                <th class="align_right">2020</th>
+                                <th class="align_right">2021</th>
+                                <th class="align_center">Files</th>
+                                <th class="align_center">Link</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td class="align_left">ESG 정보공개</td>
+                                <td class="align_left">기업지배구조헌장 공개</td>
+                                <td class="align_left">투명하고 건전한 지배구조 확립과 주주권익 보호, 공정한 기업활동에 대한 기업의 의지를 담은 기본적인 준칙</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 정보공개</td>
+                                <td class="align_left">지속가능경영보고서 공개</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 전담조직</td>
+                                <td class="align_left">ESG 총괄조직</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 전담조직</td>
+                                <td class="align_left">윤리경영 전담조직</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </Panel>
+
+            <!-- 조세회계 -->
+            <Panel header="조세회계" :toggleable="true" :collapsed="true">
+                <div class="table_scroll">
+                    <table>
+                        <colgroup>
+                            <col width="160px">
+                            <col width="240px">
+                            <col width>
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="103px">
+                            <col width="110px">
+                            <col width="110px">
+                        </colgroup>
+
+                        <thead>
+                            <tr>
+                                <th class="align_left">Key Issue</th>
+                                <th class="align_left">Index</th>
+                                <th class="align_left index_btn">Index 정의 및 참고사항</th>
+                                <th class="align_center">단위</th>
+                                <th class="align_right">2019</th>
+                                <th class="align_right">2020</th>
+                                <th class="align_right">2021</th>
+                                <th class="align_center">Files</th>
+                                <th class="align_center">Link</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td class="align_left">ESG 정보공개</td>
+                                <td class="align_left">기업지배구조헌장 공개</td>
+                                <td class="align_left">투명하고 건전한 지배구조 확립과 주주권익 보호, 공정한 기업활동에 대한 기업의 의지를 담은 기본적인 준칙</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 정보공개</td>
+                                <td class="align_left">지속가능경영보고서 공개</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 전담조직</td>
+                                <td class="align_left">ESG 총괄조직</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+
+                            <tr>
+                                <td class="align_left">ESG 전담조직</td>
+                                <td class="align_left">윤리경영 전담조직</td>
+                                <td class="align_left">-</td>
+                                <td class="align_center">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_right">-</td>
+                                <td class="align_center"></td>
+                                <td class="align_center"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </Panel>
         </div>
 

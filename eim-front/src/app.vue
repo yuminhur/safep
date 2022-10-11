@@ -9,6 +9,10 @@ import 'primevue/resources/primevue.min.css'; //core css
 import 'primeicons/primeicons.css'; //icons
 
 // custom
+import '@/static/css/admin/common.css';
+import '@/static/css/admin/component.css';
+
+// custom
 import '@/static/css/common.css';
 import '@/static/css/component.css';
 

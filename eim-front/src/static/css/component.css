@@ -154,6 +154,10 @@
     border-style: solid;
     border-width: 0px 0px 1px 0px;
 }
+.p-panel:last-child .p-panel-header{
+    border: 0;
+}
+
 .p-panel.p-panel-toggleable .p-panel-header{
     padding: 15px 20px;
 }
@@ -173,7 +177,7 @@
     background-color: #ffffff;
     border:1px solid #c51f3a
 }
-/* panel 내용 */
+/* panel 내용 서식*/
 .p-panel .p-panel-content{
     border: none;
     padding: 20px 20px 40px 20px;
@@ -190,6 +194,19 @@
 }
 
 /* table 내 index 정의 및 참고사항 버튼 서식 */
+.p-panel .table_scroll table thead th.index_btn::after{
+    content: "";
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    top: calc(50% - 10px);
+    right: 10px;
+    background-image: url(../img/custom/index_btn_minus.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    cursor: pointer;
+}
 
 /* 테이블 타이틀(th)서식 */
 .p-panel .table_scroll table{
@@ -203,11 +220,19 @@
     font-size: 14px;
     font-weight: 600;
     color: #333333;
+    position: relative;
 }
 
+/* 테이블 목록(td)서식 */
 .p-panel .table_scroll table tbody td{
     padding: 8px 10px;
     font-size: 14px;
     color: #333333;
     border-bottom: 1px solid #e6e6e6;
+}
+.p-panel .table_scroll table tbody tr:hover{
+    background-color: #f6f6f6;
+}
+.p-panel .table_scroll table tbody td:nth-child(2){
+    background-color: #f6f6f6;
 }
