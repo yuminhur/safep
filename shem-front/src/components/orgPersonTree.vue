@@ -91,7 +91,7 @@ export default {
 
             if ( $this.setInitData ) {
                 if ( SessionUtil.getUserInfo().cheifYn === 'Y' ) {
-                    $this.setExpandKeys(SessionUtil.getUserInfo().orgNm, 'ORG');
+                    $this.setExpandKeys(SessionUtil.getUserInfo().orgId, 'ORG');
                     $this.setSelectKeys($this.orgList, SessionUtil.getUserInfo().orgId);
                 } else {
                     $this.setExpandKeys(SessionUtil.getUserInfo().orgId, 'ORG');
