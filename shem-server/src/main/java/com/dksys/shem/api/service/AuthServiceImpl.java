@@ -60,7 +60,7 @@ public class AuthServiceImpl implements AuthService
 			
 			try {
 				decUserId = EncryptUtil.get3DESDecrypt(params.getUserId());
-				log.debug("decUserId", decUserId);
+				log.debug("decUserId {}", decUserId);
 			} catch ( Exception e ) {
 				e.printStackTrace();
 			}
@@ -76,9 +76,12 @@ public class AuthServiceImpl implements AuthService
 			String encUserPw = ""; 
 			// password1234 / B9C950640E1B3740E98ACB93E669C65766F6670DD1609BA91FF41052BA48C6F3
 			try {
-				encUserPw = EncryptUtil.getSHA256(params.getUserPw());
-//				log.debug("encUserPw : {}", encUserPw);
+//				encUserPw = EncryptUtil.getSHA256(params.getUserPw());
+				encUserPw = EncryptUtil.get3DESEncryptOldKey(params.getUserPw());
+//				log.debug("params.getUserPw()/encUserPw : {}/{}", params.getUserPw(), encUserPw);
 			} catch ( NoSuchAlgorithmException e ) {
+				e.printStackTrace();
+			} catch ( Exception e ) {
 				e.printStackTrace();
 			}
 			
