@@ -15,13 +15,27 @@ requireRoute.keys().forEach((fileName) => {
 		return;
 	}
 
+	// 레이아웃
 	const arr = requireRoute(fileName).default;
 	arr.forEach((r) => {
 		if (!r.meta) {
 			r.meta = {};
 		}
-		r.meta.layout = (r.meta.layout ?? 'Admin') + 'Layout';
+		let l = {};
+		if (typeof r.meta.layout === 'string') {
+			l.name = r.meta.layout;
+		} else if (typeof r.meta.layout === 'object') {
+			l = r.meta.layout;
+		}
+		r.meta.layout = {
+			name: 'AdminLayout',
+			hasHeader: true,
+			hasMenu: true,
+			hasFooter: true,
+			...l,
+		};
 	});
+
 	routes.push(...arr);
 });
 

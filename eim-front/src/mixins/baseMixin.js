@@ -21,7 +21,21 @@ const baseMixin = {
 			},
 		};
 	},
+	computed: {
+		$layout() {
+			return this.$route?.['meta']?.layout;
+		},
+		// isOpen() {
+		//     if ( this.$store.getters.alertDialog ) {
+		//         this.$refs.baseModal.open();
+		//     }
+		// },
+	},
 	methods: {
+		// 이미지 경로
+		imgSrc() {
+			return require('@/static/img/custom/h_logo.png');
+		},
 		/* 년수 리스트 구하기
 		 *  curYr : 구하는 년도 수
 		 */
@@ -288,42 +302,6 @@ const baseMixin = {
 		getSessionOrgId: function () {
 			return SessionUtil.getUserInfo().orgId;
 		},
-	},
-	computed: {
-		// isOpen() {
-		//     if ( this.$store.getters.alertDialog ) {
-		//         this.$refs.baseModal.open();
-		//     }
-		// },
-	},
-	beforeCreate: function () {
-		// console.log(":::::::: mixin beforeCreate ::::::::");
-		// 로그인 사용자 정보 쿠키로부터 얻기
-	},
-	created: function () {
-		//console.log(":::::::: mixin created ::::::::");
-	},
-	beforeMount: function () {
-		// console.log(":::::::: mixin beforeMount ::::::::");
-		// this.setMainMenu();
-		// this.hideChildren();
-	},
-	mounted: function () {
-		//console.log(":::::::: mixin mounted ::::::::");
-	},
-	beforeUpdate: function () {
-		//console.log(":::::::: mixin beforeUpdate ::::::::");
-	},
-	updated: function () {
-		//console.log(":::::::: mixin updated ::::::::");
-	},
-	beforeDestroy: function () {
-		// console.log(":::::::: mixin beforeDestroy ::::::::");
-		// this.setMainMenu();
-		// this.hideChildren();
-	},
-	destroyed: function () {
-		//console.log(":::::::: mixin destroyed ::::::::");
 	},
 };
 

@@ -5,27 +5,20 @@
 
 import AdminHeader from './admin/admin-header.vue';
 import AdminMain from './admin/admin-main';
-// import FooterSlot from '@/slot/footerSlot.vue';
+import AdminFooter from './admin/admin-footer';
 
 export default {
 	components: {
 		AdminHeader,
 		AdminMain,
-		// FooterSlot
+		AdminFooter,
 	},
+	computed: {},
 };
 </script>
 
 <template>
-	<AdminHeader></AdminHeader>
+	<AdminHeader v-if="this.$layout.hasHeader"></AdminHeader>
 	<AdminMain></AdminMain>
-	<!--
-      <footer>
-          <FooterSlot>
-              <template v-slot:footer>
-
-              </template>
-          </FooterSlot>
-      </footer>
-  -->
+	<AdminFooter></AdminFooter>
 </template>

@@ -131,7 +131,6 @@
 </template>
 
 <script>
-import baseMixins from '@/views/mixins/baseMixins.vue';
 import { SessionUtil } from '@/utils/sessionUtil.js';
 import { WebUtil } from '@/utils/webUtil.js';
 import { DateUtil } from '@/utils/dateUtil.js';
@@ -140,7 +139,6 @@ import router from '@/router';
 import RadioButton from 'primevue/radiobutton';
 
 export default {
-	mixins: [baseMixins],
 	components: { RadioButton: RadioButton },
 	data: function () {
 		return {

@@ -26,7 +26,7 @@ export default {
 	},
 	computed: {
 		layout() {
-			return this.$route['meta'].layout;
+			return this.$route?.['meta']?.layout?.name;
 		},
 	},
 	mounted() {
@@ -46,7 +46,13 @@ export default {
 </script>
 
 <template>
-	<component :is="layout">
+	<component v-if="layout" :is="layout" v-cloak>
 		<router-view />
 	</component>
 </template>
+
+<style>
+[v-cloak] {
+	display: none;
+}
+</style>

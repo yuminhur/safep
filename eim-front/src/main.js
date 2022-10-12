@@ -12,7 +12,7 @@ import globalMethods from '@/utils/globalMethods.js';
 import { WebUtil } from '@/utils/webUtil.js';
 import locale from '@/utils/locales.js';
 
-import baseMixin from '@/views/mixins/baseMixin';
+import baseMixin from '@/mixins/baseMixin';
 
 /**
  * vue3-cookies
@@ -64,6 +64,7 @@ import baseMixin from '@/views/mixins/baseMixin';
  */
 
 import DefaultLayout from '@/layouts/default-layout';
+import PublicLayout from '@/layouts/public-layout';
 import AdminLayout from '@/layouts/admin-layout';
 import PubLayout from '@/layouts/pub-layout';
 
@@ -78,7 +79,7 @@ app.config.globalProperties._ = _;
 // app.config.globalProperties.emitter = emitter;
 app.config.globalProperties.WebUtil = WebUtil;
 
-app.mixin([baseMixin]);
+app.mixin(baseMixin);
 
 console.log('#### process.env', process.env);
 
@@ -87,6 +88,7 @@ console.log('#### process.env', process.env);
  */
 // layouts
 app.component('DefaultLayout', DefaultLayout);
+app.component('PublicLayout', PublicLayout);
 app.component('AdminLayout', AdminLayout);
 app.component('PubLayout', PubLayout);
 

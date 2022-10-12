@@ -45,11 +45,9 @@
 <script>
 import { ComUtil } from '@/utils/commonUtil.js';
 // import { SessionUtil } from '@/utils/sessionUtil.js';
-import baseMixins from '@/views/mixins/baseMixins.vue';
 import router from '@/router';
 
 export default {
-	mixins: [baseMixins],
 	props: ['userId'],
 	components: {},
 	data: function () {

@@ -1,9 +1,13 @@
 <script>
+/**
+ * 관리자 레이아웃 > 헤더
+ */
+
 import { ComUtil } from '@/utils/commonUtil.js';
 // import { SessionUtil } from '@/utils/sessionUtil.js';
 
 export default {
-	data: function () {
+	data() {
 		return {};
 	},
 	computed: {
@@ -30,12 +34,8 @@ export default {
 			);
 		},
 	},
-	mounted: function () {
-		let $this = this;
-		$this.init();
-	},
+	mounted() {},
 	methods: {
-		init: function () {},
 		onMouseEnter: function (e) {
 			$($(e.target).children('.sub_menu')[0]).stop().slideDown();
 		},
@@ -53,11 +53,7 @@ export default {
 	<header>
 		<div class="top t1200">
 			<router-link to="/home">
-				<img
-					class="logo"
-					:src="require('@/static/img/admin/main_logo.png')"
-					alt="로고"
-				/>
+				<img class="logo" src="@/static/img/admin/main_logo.png" alt="로고" />
 			</router-link>
 			<div class="right">
 				<div class="user_info">
@@ -77,7 +73,7 @@ export default {
 				</div>
 			</div>
 		</div>
-		<nav>
+		<nav v-if="$layout.hasMenu">
 			<div class="t1200">
 				<ul class="menu">
 					<li

@@ -261,7 +261,6 @@
 </template>
 
 <script>
-import baseMixins from '@/views/mixins/baseMixins.vue';
 import { WebUtil } from '@/utils/webUtil.js';
 import { SessionUtil } from '@/utils/sessionUtil.js';
 import { DateUtil } from '@/utils/dateUtil.js';
@@ -278,7 +277,6 @@ import JobAnal from '@/views/ses/srvy/jobStrsEvlAnal.vue';
 import OrgPersonTree from '@/components/orgPersonTree.vue';
 
 export default {
-	mixins: [baseMixins],
 	components: {
 		InputText,
 		Dropdown,

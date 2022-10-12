@@ -2,7 +2,7 @@ export default [
 	{
 		path: '/',
 		name: 'root',
-		redirect: '/home',
+		redirect: '/login',
 		meta: {
 			requiresAuth: false,
 		},
@@ -10,7 +10,7 @@ export default [
 	{
 		path: '/index.html',
 		name: 'index',
-		redirect: '/home',
+		redirect: '/login',
 		meta: {
 			requiresAuth: false,
 		},
@@ -18,7 +18,7 @@ export default [
 	{
 		path: '/home/:userId?',
 		name: 'home',
-		component: () => import('@/views/cmon/home.vue'),
+		component: () => import('@/views/common/home.vue'),
 		props: true,
 		meta: {
 			requiresAuth: false,
@@ -27,8 +27,12 @@ export default [
 	{
 		path: '/login',
 		name: 'login',
-		component: () => import('@/views/cmon/login.vue'),
+		component: () => import('@/views/user/user-login.vue'),
 		meta: {
+			layout: {
+				hasHeader: true,
+				hasMenu: false,
+			},
 			requiresAuth: false,
 		},
 	},

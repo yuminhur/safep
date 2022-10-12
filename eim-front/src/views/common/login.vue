@@ -34,11 +34,7 @@
 import { ComUtil } from '@/utils/commonUtil.js';
 import { WebUtil } from '@/utils/webUtil.js';
 
-import baseMixins from '@/views/mixins/baseMixins.vue';
-import 'primeicons/primeicons.css';
-
 export default {
-	mixins: [baseMixins],
 	data: function () {
 		return {
 			params: {

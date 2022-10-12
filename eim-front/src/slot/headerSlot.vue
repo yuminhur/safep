@@ -11,10 +11,7 @@
 <script>
 import { ComUtil } from '@/utils/commonUtil.js';
 // import { SessionUtil } from '@/utils/sessionUtil.js';
-import baseMixins from '@/views/mixins/baseMixins.vue';
-
 export default {
-	mixins: [baseMixins],
 	data: function () {
 		return {};
 	},
