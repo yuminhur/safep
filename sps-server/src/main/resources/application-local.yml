@@ -30,13 +30,11 @@ sap:
     user: NRPGWUSR
     passwd: 123456
 
-
- 
-feign:
-  client:
-    config:
-      shem-server:
-        url: http://10.90.9.44:8300
+feign: 
+#  url: http://localhost:8300
+  client: 
+    config: 
+      shem-server: 
         connectTimeout: 10000
         readTimeout: 10000
         loggerLevel: full
