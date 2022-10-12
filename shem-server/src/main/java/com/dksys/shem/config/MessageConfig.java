@@ -15,7 +15,7 @@ public class MessageConfig
 	public ReloadableResourceBundleMessageSource messageSource() throws IOException
 	{
 		ReloadableResourceBundleMessageSource source = new ReloadableResourceBundleMessageSource();
-		
+		 
 		// 메세지 프로퍼티파일의 위치와 이름을 지정한다.
 		source.setBasename("classpath:/messages/message");
 		
