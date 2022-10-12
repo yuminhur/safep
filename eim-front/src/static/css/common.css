@@ -6,7 +6,7 @@
     font-style: normal;
 }
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;600;700;900&display=swap');
-body {margin:0px;color:#383737;background:#ffffff;font-size:15px;font-family: 'SUIT', sans-serif;}
+body {margin:0px;color:#383737;background:#ffffff;font-size:15px;font-family: 'SUIT-Regular', sans-serif;}
 a {cursor:pointer;color:#383737;text-decoration:none;}
 ul, li {list-style:none;}
 ul {padding:0px;margin:0;}
