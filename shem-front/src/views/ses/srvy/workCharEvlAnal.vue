@@ -1,7 +1,7 @@
 <template>
     <CustomModal ref="baseModal" :is-open="isOpen" @close="closePopup">
-        <div class="tit_c">근로자 안전특성 평가 결과</div>
-        <div class="chart_wrap work_chart center">
+        <div class="chart_wrap work_chart center">            
+            <div class="tit_c">근로자 안전특성 평가 결과</div>
             <!--관리자 결과표 화면-->
             <!--인적사항-->
             <table class="table_b">
@@ -199,210 +199,208 @@
             </table>
             <!--일반 사용자 결과표 화면-->
             <!--안전행동/불안전행동-->
-            <div style="page-break-after: always">
-                <div class="table_align">
-                    <table class="table_b">
-                        <thead>
-                            <tr>
-                                <th colspan="4">안전행동</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>평균</strong></td>
-                                <td>{{bhvrIdx.aa001Idx}}점</td>
-                                <td><strong>수준</strong></td>
-                                <td>{{afterData.aa001GrdStr}}</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <table class="table_b">
-                        <thead>
-                            <tr>
-                                <th colspan="4" class="table_tit_r">불안전행동</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>평균</strong></td>
-                                <td>{{bhvrIdx.aa002Idx}}점</td>
-                                <td><strong>수준</strong></td>
-                                <td>{{afterData.aa002GrdStr}}</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-                <!--차트-->
-                <div class="chart_a">
-                    <BarLineChart
-                        :chartdata="barChart.data"
-                        :options="barChart.options"
-                        ref="refBarChart">
-                    </BarLineChart>
-                </div>
+            <div class="table_align">
                 <table class="table_b">
-                    <colgroup>
-                        <col width="13%">
-                        <col width="10.9%">
-                        <col width="10.9%">
-                        <col width="10.9%">
-                        <col width="10.9%">
-                        <col width="10.9%">
-                        <col width="10.9%">
-                        <col width="10.9%">
-                        <col >
-                    </colgroup>
                     <thead>
                         <tr>
-                            <th></th>
-                            <th>준수</th>
-                            <th>습관</th>
-                            <th>주의력</th>
-                            <th>안전지식</th>
-                            <th>실수</th>
-                            <th>위반</th>
-                            <th>심적갈등</th>
-                            <th>건강문제</th>
+                            <th colspan="4">안전행동</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <th>평균</th>
-                            <td :class="[bhvrIdx.aaa01Grad == 'A' ? 'posi' : [ bhvrIdx.aaa01Grad == 'C' ? 'neg' : '']]">{{bhvrIdx.aaa01Idx}}점</td>
-                            <td :class="[bhvrIdx.aaa02Grad == 'A' ? 'posi' : [ bhvrIdx.aaa02Grad == 'C' ? 'neg' : '']]">{{bhvrIdx.aaa02Idx}}점</td>
-                            <td :class="[bhvrIdx.aaa03Grad == 'A' ? 'posi' : [ bhvrIdx.aaa03Grad == 'C' ? 'neg' : '']]">{{bhvrIdx.aaa03Idx}}점</td>
-                            <td :class="[bhvrIdx.aaa04Grad == 'A' ? 'posi' : [ bhvrIdx.aaa04Grad == 'C' ? 'neg' : '']]">{{bhvrIdx.aaa04Idx}}점</td>
-                            <td :class="[bhvrIdx.aaa05Grad == 'A' ? 'posi' : [ bhvrIdx.aaa05Grad == 'C' ? 'neg' : '']]">{{bhvrIdx.aaa05Idx}}점</td>
-                            <td :class="[bhvrIdx.aaa06Grad == 'A' ? 'posi' : [ bhvrIdx.aaa06Grad == 'C' ? 'neg' : '']]">{{bhvrIdx.aaa06Idx}}점</td>
-                            <td :class="[bhvrIdx.aaa07Grad == 'A' ? 'posi' : [ bhvrIdx.aaa07Grad == 'C' ? 'neg' : '']]">{{bhvrIdx.aaa07Idx}}점</td>
-                            <td :class="[bhvrIdx.aaa08Grad == 'A' ? 'posi' : [ bhvrIdx.aaa08Grad == 'C' ? 'neg' : '']]">{{bhvrIdx.aaa08Idx}}점</td>
-                        </tr>
-                        <tr>
-                            <th>수준</th>
-                            <td :class="[bhvrIdx.aaa01Grad == 'A' ? 'posi' : [ bhvrIdx.aaa01Grad == 'C' ? 'neg' : '']]">{{afterData.aaa01GrdStr}}</td>
-                            <td :class="[bhvrIdx.aaa02Grad == 'A' ? 'posi' : [ bhvrIdx.aaa02Grad == 'C' ? 'neg' : '']]">{{afterData.aaa02GrdStr}}</td>
-                            <td :class="[bhvrIdx.aaa03Grad == 'A' ? 'posi' : [ bhvrIdx.aaa03Grad == 'C' ? 'neg' : '']]">{{afterData.aaa03GrdStr}}</td>                            
-                            <td :class="[bhvrIdx.aaa04Grad == 'A' ? 'posi' : [ bhvrIdx.aaa04Grad == 'C' ? 'neg' : '']]">{{afterData.aaa04GrdStr}}</td>
-                            <td :class="[bhvrIdx.aaa05Grad == 'A' ? 'posi' : [ bhvrIdx.aaa05Grad == 'C' ? 'neg' : '']]">{{afterData.aaa05GrdStr}}</td>
-                            <td :class="[bhvrIdx.aaa06Grad == 'A' ? 'posi' : [ bhvrIdx.aaa06Grad == 'C' ? 'neg' : '']]">{{afterData.aaa06GrdStr}}</td>
-                            <td :class="[bhvrIdx.aaa07Grad == 'A' ? 'posi' : [ bhvrIdx.aaa07Grad == 'C' ? 'neg' : '']]">{{afterData.aaa07GrdStr}}</td>
-                            <td :class="[bhvrIdx.aaa08Grad == 'A' ? 'posi' : [ bhvrIdx.aaa08Grad == 'C' ? 'neg' : '']]">{{afterData.aaa08GrdStr}}</td>
-                        </tr>
-                        <tr>
-                            <th>이탈행동</th>
-                            <td>{{brkIdx.aaa01BrkVal}}개</td>
-                            <td>{{brkIdx.aaa02BrkVal}}개</td>
-                            <td>{{brkIdx.aaa03BrkVal}}개</td>
-                            <td>{{brkIdx.aaa04BrkVal}}개</td>
-                            <td>{{brkIdx.aaa05BrkVal}}개</td>
-                            <td>{{brkIdx.aaa06BrkVal}}개</td>
-                            <td>{{brkIdx.aaa07BrkVal}}개</td>
-                            <td>{{brkIdx.aaa08BrkVal}}개</td>
-                        </tr>
-                        <tr>
-                            <th>주의력과의<br>관계</th>
-                            <td :class="[bhvrIdx.aaa01Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa01AtnStr}}<br>경향성</td>
-                            <td :class="[bhvrIdx.aaa02Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa02AtnStr}}<br>경향성</td>
-                            <td>-</td>
-                            <td :class="[bhvrIdx.aaa04Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa04AtnStr}}<br>경향성</td>
-                            <td :class="[bhvrIdx.aaa05Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa05AtnStr}}<br>경향성</td>
-                            <td :class="[bhvrIdx.aaa06Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa06AtnStr}}<br>경향성</td>
-                            <td :class="[bhvrIdx.aaa07Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa07AtnStr}}<br>경향성</td>
-                            <td :class="[bhvrIdx.aaa08Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa08AtnStr}}<br>경향성</td>
+                            <td><strong>평균</strong></td>
+                            <td>{{bhvrIdx.aa001Idx}}점</td>
+                            <td><strong>수준</strong></td>
+                            <td>{{afterData.aa001GrdStr}}</td>
                         </tr>
                     </tbody>
                 </table>
-                <!--해설내용-->
-                <table class="table_a">
+                <table class="table_b">
                     <thead>
                         <tr>
-                            <th>해설내용</th>
+                            <th colspan="4" class="table_tit_r">불안전행동</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td class="descript_wrap">
-                                <div class="description">
-                                    <div>1.</div>
-                                    <div>
-                                        {{dscr.str1}}
-                                    </div>
-                                </div>
-                                <div class="description">
-                                    <div>2.</div>
-                                    <div>
-                                        {{dscr.str2}}
-                                    </div>
-                                </div>
-                                <div class="description">
-                                    <div>3.</div>
-                                    <div>
-                                        {{dscr.str3}}
-                                    </div>
-                                </div>
-                                <div class="description">
-                                    <div>4.</div>
-                                    <div>
-                                        {{dscr.str4}}
-                                    </div>
-                                </div>
-                                <div class="description">
-                                    <div>5.</div>
-                                    <div>
-                                        {{dscr.str5}}
-                                    </div>
-                                </div>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-                <!--최근 3년간 사고 경험의 정도-->
-                <table class="table_a">
-                    <tbody>
-                        <tr>   
-                            <th rowspan="5" width="190px">최근 3년간<br>사고 경험의 정도</th>
-                            <template v-if="acdtDgr.indc1 == 1">
-                                <td>{{acdtDgr.qustCntn1}}</td>
-                            </template>
-                            <template v-else>
-                                <td>&nbsp;</td>
-                            </template>
-                        </tr>
-                            <tr>
-                            <template v-if="acdtDgr.indc2 == 1">
-                                <td>{{acdtDgr.qustCntn2}}</td>
-                            </template>
-                            <template v-else>
-                                <td>&nbsp;</td>
-                            </template>
-                        </tr>
-                            <tr>
-                            <template v-if="acdtDgr.indc3 == 1">
-                                <td>{{acdtDgr.qustCntn3}}</td>
-                            </template>
-                            <template v-else>
-                                <td>&nbsp;</td>
-                            </template>
-                        </tr>
-                            <tr>
-                            <template v-if="acdtDgr.indc4 == 1">
-                                <td>{{acdtDgr.qustCntn4}}</td>
-                            </template>
-                            <template v-else>
-                                <td>&nbsp;</td>
-                            </template>
-                        </tr>
-                            <tr>
-                            <template v-if="acdtDgr.indc5 == 1">
-                                <td>{{acdtDgr.qustCntn5}}</td>
-                            </template>
-                            <template v-else>
-                                <td>&nbsp;</td>
-                            </template>
+                            <td><strong>평균</strong></td>
+                            <td>{{bhvrIdx.aa002Idx}}점</td>
+                            <td><strong>수준</strong></td>
+                            <td>{{afterData.aa002GrdStr}}</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
+            <!--차트-->
+            <div class="chart_a">
+                <BarLineChart
+                    :chartdata="barChart.data"
+                    :options="barChart.options"
+                    ref="refBarChart">
+                </BarLineChart>
+            </div>
+            <table class="table_b">
+                <colgroup>
+                    <col width="13%">
+                    <col width="10.9%">
+                    <col width="10.9%">
+                    <col width="10.9%">
+                    <col width="10.9%">
+                    <col width="10.9%">
+                    <col width="10.9%">
+                    <col width="10.9%">
+                    <col >
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>준수</th>
+                        <th>습관</th>
+                        <th>주의력</th>
+                        <th>안전지식</th>
+                        <th>실수</th>
+                        <th>위반</th>
+                        <th>심적갈등</th>
+                        <th>건강문제</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>평균</th>
+                        <td :class="[bhvrIdx.aaa01Grad == 'A' ? 'posi' : [ bhvrIdx.aaa01Grad == 'C' ? 'neg' : '']]">{{bhvrIdx.aaa01Idx}}점</td>
+                        <td :class="[bhvrIdx.aaa02Grad == 'A' ? 'posi' : [ bhvrIdx.aaa02Grad == 'C' ? 'neg' : '']]">{{bhvrIdx.aaa02Idx}}점</td>
+                        <td :class="[bhvrIdx.aaa03Grad == 'A' ? 'posi' : [ bhvrIdx.aaa03Grad == 'C' ? 'neg' : '']]">{{bhvrIdx.aaa03Idx}}점</td>
+                        <td :class="[bhvrIdx.aaa04Grad == 'A' ? 'posi' : [ bhvrIdx.aaa04Grad == 'C' ? 'neg' : '']]">{{bhvrIdx.aaa04Idx}}점</td>
+                        <td :class="[bhvrIdx.aaa05Grad == 'A' ? 'posi' : [ bhvrIdx.aaa05Grad == 'C' ? 'neg' : '']]">{{bhvrIdx.aaa05Idx}}점</td>
+                        <td :class="[bhvrIdx.aaa06Grad == 'A' ? 'posi' : [ bhvrIdx.aaa06Grad == 'C' ? 'neg' : '']]">{{bhvrIdx.aaa06Idx}}점</td>
+                        <td :class="[bhvrIdx.aaa07Grad == 'A' ? 'posi' : [ bhvrIdx.aaa07Grad == 'C' ? 'neg' : '']]">{{bhvrIdx.aaa07Idx}}점</td>
+                        <td :class="[bhvrIdx.aaa08Grad == 'A' ? 'posi' : [ bhvrIdx.aaa08Grad == 'C' ? 'neg' : '']]">{{bhvrIdx.aaa08Idx}}점</td>
+                    </tr>
+                    <tr>
+                        <th>수준</th>
+                        <td :class="[bhvrIdx.aaa01Grad == 'A' ? 'posi' : [ bhvrIdx.aaa01Grad == 'C' ? 'neg' : '']]">{{afterData.aaa01GrdStr}}</td>
+                        <td :class="[bhvrIdx.aaa02Grad == 'A' ? 'posi' : [ bhvrIdx.aaa02Grad == 'C' ? 'neg' : '']]">{{afterData.aaa02GrdStr}}</td>
+                        <td :class="[bhvrIdx.aaa03Grad == 'A' ? 'posi' : [ bhvrIdx.aaa03Grad == 'C' ? 'neg' : '']]">{{afterData.aaa03GrdStr}}</td>                            
+                        <td :class="[bhvrIdx.aaa04Grad == 'A' ? 'posi' : [ bhvrIdx.aaa04Grad == 'C' ? 'neg' : '']]">{{afterData.aaa04GrdStr}}</td>
+                        <td :class="[bhvrIdx.aaa05Grad == 'A' ? 'posi' : [ bhvrIdx.aaa05Grad == 'C' ? 'neg' : '']]">{{afterData.aaa05GrdStr}}</td>
+                        <td :class="[bhvrIdx.aaa06Grad == 'A' ? 'posi' : [ bhvrIdx.aaa06Grad == 'C' ? 'neg' : '']]">{{afterData.aaa06GrdStr}}</td>
+                        <td :class="[bhvrIdx.aaa07Grad == 'A' ? 'posi' : [ bhvrIdx.aaa07Grad == 'C' ? 'neg' : '']]">{{afterData.aaa07GrdStr}}</td>
+                        <td :class="[bhvrIdx.aaa08Grad == 'A' ? 'posi' : [ bhvrIdx.aaa08Grad == 'C' ? 'neg' : '']]">{{afterData.aaa08GrdStr}}</td>
+                    </tr>
+                    <tr>
+                        <th>이탈행동</th>
+                        <td>{{brkIdx.aaa01BrkVal}}개</td>
+                        <td>{{brkIdx.aaa02BrkVal}}개</td>
+                        <td>{{brkIdx.aaa03BrkVal}}개</td>
+                        <td>{{brkIdx.aaa04BrkVal}}개</td>
+                        <td>{{brkIdx.aaa05BrkVal}}개</td>
+                        <td>{{brkIdx.aaa06BrkVal}}개</td>
+                        <td>{{brkIdx.aaa07BrkVal}}개</td>
+                        <td>{{brkIdx.aaa08BrkVal}}개</td>
+                    </tr>
+                    <tr>
+                        <th>주의력과의<br>관계</th>
+                        <td :class="[bhvrIdx.aaa01Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa01AtnStr}}<br>경향성</td>
+                        <td :class="[bhvrIdx.aaa02Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa02AtnStr}}<br>경향성</td>
+                        <td>-</td>
+                        <td :class="[bhvrIdx.aaa04Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa04AtnStr}}<br>경향성</td>
+                        <td :class="[bhvrIdx.aaa05Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa05AtnStr}}<br>경향성</td>
+                        <td :class="[bhvrIdx.aaa06Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa06AtnStr}}<br>경향성</td>
+                        <td :class="[bhvrIdx.aaa07Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa07AtnStr}}<br>경향성</td>
+                        <td :class="[bhvrIdx.aaa08Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa08AtnStr}}<br>경향성</td>
+                    </tr>
+                </tbody>
+            </table>
+            <!--해설내용-->
+            <table class="table_a">
+                <thead>
+                    <tr>
+                        <th>해설내용</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="descript_wrap">
+                            <div class="description">
+                                <div class="dot_text">1.</div>
+                                <div>
+                                    {{dscr.str1}}
+                                </div>
+                            </div>
+                            <div class="description">
+                                <div class="dot_text">2.</div>
+                                <div>
+                                    {{dscr.str2}}
+                                </div>
+                            </div>
+                            <div class="description">
+                                <div class="dot_text">3.</div>
+                                <div>
+                                    {{dscr.str3}}
+                                </div>
+                            </div>
+                            <div class="description">
+                                <div class="dot_text">4.</div>
+                                <div>
+                                    {{dscr.str4}}
+                                </div>
+                            </div>
+                            <div class="description">
+                                <div class="dot_text">5.</div>
+                                <div>
+                                    {{dscr.str5}}
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <!--최근 3년간 사고 경험의 정도-->
+            <table class="table_a">
+                <tbody>
+                    <tr>   
+                        <th rowspan="5" width="190px">최근 3년간<br>사고 경험의 정도</th>
+                        <template v-if="acdtDgr.indc1 == 1">
+                            <td>{{acdtDgr.qustCntn1}}</td>
+                        </template>
+                        <template v-else>
+                            <td>&nbsp;</td>
+                        </template>
+                    </tr>
+                        <tr>
+                        <template v-if="acdtDgr.indc2 == 1">
+                            <td>{{acdtDgr.qustCntn2}}</td>
+                        </template>
+                        <template v-else>
+                            <td>&nbsp;</td>
+                        </template>
+                    </tr>
+                        <tr>
+                        <template v-if="acdtDgr.indc3 == 1">
+                            <td>{{acdtDgr.qustCntn3}}</td>
+                        </template>
+                        <template v-else>
+                            <td>&nbsp;</td>
+                        </template>
+                    </tr>
+                        <tr>
+                        <template v-if="acdtDgr.indc4 == 1">
+                            <td>{{acdtDgr.qustCntn4}}</td>
+                        </template>
+                        <template v-else>
+                            <td>&nbsp;</td>
+                        </template>
+                    </tr>
+                        <tr>
+                        <template v-if="acdtDgr.indc5 == 1">
+                            <td>{{acdtDgr.qustCntn5}}</td>
+                        </template>
+                        <template v-else>
+                            <td>&nbsp;</td>
+                        </template>
+                    </tr>
+                </tbody>
+            </table>
         </div>
         <a class="btn_next_lg" @click="downloadPdf">인쇄하기</a>
         <Vue3Html2pdf
@@ -426,11 +424,10 @@
             ref="html2Pdf"
         >
             <template v-slot:pdf-content>
-                <div class="chart_wrap work_chart center">
+                <div class="chart_wrap work_chart center">                    
                     <div class="tit_c">근로자 안전특성 평가 결과</div>
                     <!--관리자 결과표 화면-->
                     <!--인적사항-->
-                    <div :style="[roleCd=='SYS' || roleCd=='OPER' ? 'page-break-after: always' : null]">
                     <table class="table_b">
                         <colgroup>
                             <col width="6%">
@@ -615,216 +612,214 @@
                                 <td>{{acdtDgr.indc5}}</td>
                             </tr>
                         </tbody>
-                    </table>
-                    
+                    </table>                    
                     </template>
-                    </div>
-                    <!--일반 사용자 결과표 화면-->
-                    <!--안전행동/불안전행동-->
-                    <div>
-                        <div class="table_align">
-                            <table class="table_b">
-                                <thead>
-                                    <tr>
-                                        <th colspan="4">안전행동</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td><strong>평균</strong></td>
-                                        <td>{{bhvrIdx.aa001Idx}}점</td>
-                                        <td><strong>수준</strong></td>
-                                        <td>{{afterData.aa001GrdStr}}</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                            <table class="table_b">
-                                <thead>
-                                    <tr>
-                                        <th colspan="4" class="table_tit_r">불안전행동</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td><strong>평균</strong></td>
-                                        <td>{{bhvrIdx.aa002Idx}}점</td>
-                                        <td><strong>수준</strong></td>
-                                        <td>{{afterData.aa002GrdStr}}</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <!--차트-->
-                        <div class="chart_a">
-                            <BarLineChart
-                                :chartdata="barChart.data"
-                                :options="barChart.options"
-                                ref="refBarChart1">
-                            </BarLineChart>
-                        </div>
+                </div>
+                <!--일반 사용자 결과표 화면-->
+                <!--안전행동/불안전행동-->
+                <div class="chart_wrap work_chart center">
+                    <div class="table_align">
                         <table class="table_b">
-                            <colgroup>
-                                <col width="13%">
-                                <col width="10.9%">
-                                <col width="10.9%">
-                                <col width="10.9%">
-                                <col width="10.9%">
-                                <col width="10.9%">
-                                <col width="10.9%">
-                                <col width="10.9%">
-                                <col >
-                            </colgroup>
                             <thead>
                                 <tr>
-                                    <th></th>
-                                    <th>준수</th>
-                                    <th>습관</th>
-                                    <th>주의력</th>
-                                    <th>안전지식</th>
-                                    <th>실수</th>
-                                    <th>위반</th>
-                                    <th>심적갈등</th>
-                                    <th>건강문제</th>
+                                    <th colspan="4">안전행동</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <th>평균</th>
-                                    <td :class="[bhvrIdx.aaa01Grad == 'A' ? 'posi' : [ bhvrIdx.aaa01Grad == 'C' ? 'neg' : '']]">{{bhvrIdx.aaa01Idx}}점</td>
-                                    <td :class="[bhvrIdx.aaa02Grad == 'A' ? 'posi' : [ bhvrIdx.aaa02Grad == 'C' ? 'neg' : '']]">{{bhvrIdx.aaa02Idx}}점</td>
-                                    <td :class="[bhvrIdx.aaa03Grad == 'A' ? 'posi' : [ bhvrIdx.aaa03Grad == 'C' ? 'neg' : '']]">{{bhvrIdx.aaa03Idx}}점</td>
-                                    <td :class="[bhvrIdx.aaa04Grad == 'A' ? 'posi' : [ bhvrIdx.aaa04Grad == 'C' ? 'neg' : '']]">{{bhvrIdx.aaa04Idx}}점</td>
-                                    <td :class="[bhvrIdx.aaa05Grad == 'A' ? 'posi' : [ bhvrIdx.aaa05Grad == 'C' ? 'neg' : '']]">{{bhvrIdx.aaa05Idx}}점</td>
-                                    <td :class="[bhvrIdx.aaa06Grad == 'A' ? 'posi' : [ bhvrIdx.aaa06Grad == 'C' ? 'neg' : '']]">{{bhvrIdx.aaa06Idx}}점</td>
-                                    <td :class="[bhvrIdx.aaa07Grad == 'A' ? 'posi' : [ bhvrIdx.aaa07Grad == 'C' ? 'neg' : '']]">{{bhvrIdx.aaa07Idx}}점</td>
-                                    <td :class="[bhvrIdx.aaa08Grad == 'A' ? 'posi' : [ bhvrIdx.aaa08Grad == 'C' ? 'neg' : '']]">{{bhvrIdx.aaa08Idx}}점</td>
-                                </tr>
-                                <tr>
-                                    <th>수준</th>
-                                    <td :class="[bhvrIdx.aaa01Grad == 'A' ? 'posi' : [ bhvrIdx.aaa01Grad == 'C' ? 'neg' : '']]">{{afterData.aaa01GrdStr}}</td>
-                                    <td :class="[bhvrIdx.aaa02Grad == 'A' ? 'posi' : [ bhvrIdx.aaa02Grad == 'C' ? 'neg' : '']]">{{afterData.aaa02GrdStr}}</td>
-                                    <td :class="[bhvrIdx.aaa03Grad == 'A' ? 'posi' : [ bhvrIdx.aaa03Grad == 'C' ? 'neg' : '']]">{{afterData.aaa03GrdStr}}</td>                            
-                                    <td :class="[bhvrIdx.aaa04Grad == 'A' ? 'posi' : [ bhvrIdx.aaa04Grad == 'C' ? 'neg' : '']]">{{afterData.aaa04GrdStr}}</td>
-                                    <td :class="[bhvrIdx.aaa05Grad == 'A' ? 'posi' : [ bhvrIdx.aaa05Grad == 'C' ? 'neg' : '']]">{{afterData.aaa05GrdStr}}</td>
-                                    <td :class="[bhvrIdx.aaa06Grad == 'A' ? 'posi' : [ bhvrIdx.aaa06Grad == 'C' ? 'neg' : '']]">{{afterData.aaa06GrdStr}}</td>
-                                    <td :class="[bhvrIdx.aaa07Grad == 'A' ? 'posi' : [ bhvrIdx.aaa07Grad == 'C' ? 'neg' : '']]">{{afterData.aaa07GrdStr}}</td>
-                                    <td :class="[bhvrIdx.aaa08Grad == 'A' ? 'posi' : [ bhvrIdx.aaa08Grad == 'C' ? 'neg' : '']]">{{afterData.aaa08GrdStr}}</td>
-                                </tr>
-                                <tr>
-                                    <th>이탈행동</th>
-                                    <td>{{brkIdx.aaa01BrkVal}}개</td>
-                                    <td>{{brkIdx.aaa02BrkVal}}개</td>
-                                    <td>{{brkIdx.aaa03BrkVal}}개</td>
-                                    <td>{{brkIdx.aaa04BrkVal}}개</td>
-                                    <td>{{brkIdx.aaa05BrkVal}}개</td>
-                                    <td>{{brkIdx.aaa06BrkVal}}개</td>
-                                    <td>{{brkIdx.aaa07BrkVal}}개</td>
-                                    <td>{{brkIdx.aaa08BrkVal}}개</td>
-                                </tr>
-                                <tr>
-                                    <th>주의력과의<br>관계</th>
-                                    <td :class="[bhvrIdx.aaa01Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa01AtnStr}}<br>경향성</td>
-                                    <td :class="[bhvrIdx.aaa02Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa02AtnStr}}<br>경향성</td>
-                                    <td>-</td>
-                                    <td :class="[bhvrIdx.aaa04Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa04AtnStr}}<br>경향성</td>
-                                    <td :class="[bhvrIdx.aaa05Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa05AtnStr}}<br>경향성</td>
-                                    <td :class="[bhvrIdx.aaa06Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa06AtnStr}}<br>경향성</td>
-                                    <td :class="[bhvrIdx.aaa07Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa07AtnStr}}<br>경향성</td>
-                                    <td :class="[bhvrIdx.aaa08Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa08AtnStr}}<br>경향성</td>
+                                    <td><strong>평균</strong></td>
+                                    <td>{{bhvrIdx.aa001Idx}}점</td>
+                                    <td><strong>수준</strong></td>
+                                    <td>{{afterData.aa001GrdStr}}</td>
                                 </tr>
                             </tbody>
                         </table>
-                        <!--해설내용-->
-                        <table class="table_a">
+                        <table class="table_b">
                             <thead>
                                 <tr>
-                                    <th>해설내용</th>
+                                    <th colspan="4" class="table_tit_r">불안전행동</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td class="descript_wrap">
-                                        <div class="description">
-                                            <div>1.</div>
-                                            <div>
-                                                {{dscr.str1}}
-                                            </div>
-                                        </div>
-                                        <div class="description">
-                                            <div>2.</div>
-                                            <div>
-                                                {{dscr.str2}}
-                                            </div>
-                                        </div>
-                                        <div class="description">
-                                            <div>3.</div>
-                                            <div>
-                                                {{dscr.str3}}
-                                            </div>
-                                        </div>
-                                        <div class="description">
-                                            <div>4.</div>
-                                            <div>
-                                                {{dscr.str4}}
-                                            </div>
-                                        </div>
-                                        <div class="description">
-                                            <div>5.</div>
-                                            <div>
-                                                {{dscr.str5}}
-                                            </div>
-                                        </div>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        <!--최근 3년간 사고 경험의 정도-->
-                        <table class="table_a">
-                            <tbody>
-                                <tr>   
-                                    <th rowspan="5" width="190px">최근 3년간<br>사고 경험의 정도</th>
-                                    <template v-if="acdtDgr.indc1 == 1">
-                                        <td>{{acdtDgr.qustCntn1}}</td>
-                                    </template>
-                                    <template v-else>
-                                        <td>&nbsp;</td>
-                                    </template>
-                                </tr>
-                                    <tr>
-                                    <template v-if="acdtDgr.indc2 == 1">
-                                        <td>{{acdtDgr.qustCntn2}}</td>
-                                    </template>
-                                    <template v-else>
-                                        <td>&nbsp;</td>
-                                    </template>
-                                </tr>
-                                    <tr>
-                                    <template v-if="acdtDgr.indc3 == 1">
-                                        <td>{{acdtDgr.qustCntn3}}</td>
-                                    </template>
-                                    <template v-else>
-                                        <td>&nbsp;</td>
-                                    </template>
-                                </tr>
-                                    <tr>
-                                    <template v-if="acdtDgr.indc4 == 1">
-                                        <td>{{acdtDgr.qustCntn4}}</td>
-                                    </template>
-                                    <template v-else>
-                                        <td>&nbsp;</td>
-                                    </template>
-                                </tr>
-                                    <tr>
-                                    <template v-if="acdtDgr.indc5 == 1">
-                                        <td>{{acdtDgr.qustCntn5}}</td>
-                                    </template>
-                                    <template v-else>
-                                        <td>&nbsp;</td>
-                                    </template>
+                                    <td><strong>평균</strong></td>
+                                    <td>{{bhvrIdx.aa002Idx}}점</td>
+                                    <td><strong>수준</strong></td>
+                                    <td>{{afterData.aa002GrdStr}}</td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
+                    <!--차트-->
+                    <div class="chart_a">
+                        <BarLineChart
+                            :chartdata="barChart.data"
+                            :options="barChart.options"
+                            ref="refBarChart1">
+                        </BarLineChart>
+                    </div>
+                    <table class="table_b">
+                        <colgroup>
+                            <col width="13%">
+                            <col width="10.9%">
+                            <col width="10.9%">
+                            <col width="10.9%">
+                            <col width="10.9%">
+                            <col width="10.9%">
+                            <col width="10.9%">
+                            <col width="10.9%">
+                            <col >
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>준수</th>
+                                <th>습관</th>
+                                <th>주의력</th>
+                                <th>안전지식</th>
+                                <th>실수</th>
+                                <th>위반</th>
+                                <th>심적갈등</th>
+                                <th>건강문제</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th>평균</th>
+                                <td :class="[bhvrIdx.aaa01Grad == 'A' ? 'posi' : [ bhvrIdx.aaa01Grad == 'C' ? 'neg' : '']]">{{bhvrIdx.aaa01Idx}}점</td>
+                                <td :class="[bhvrIdx.aaa02Grad == 'A' ? 'posi' : [ bhvrIdx.aaa02Grad == 'C' ? 'neg' : '']]">{{bhvrIdx.aaa02Idx}}점</td>
+                                <td :class="[bhvrIdx.aaa03Grad == 'A' ? 'posi' : [ bhvrIdx.aaa03Grad == 'C' ? 'neg' : '']]">{{bhvrIdx.aaa03Idx}}점</td>
+                                <td :class="[bhvrIdx.aaa04Grad == 'A' ? 'posi' : [ bhvrIdx.aaa04Grad == 'C' ? 'neg' : '']]">{{bhvrIdx.aaa04Idx}}점</td>
+                                <td :class="[bhvrIdx.aaa05Grad == 'A' ? 'posi' : [ bhvrIdx.aaa05Grad == 'C' ? 'neg' : '']]">{{bhvrIdx.aaa05Idx}}점</td>
+                                <td :class="[bhvrIdx.aaa06Grad == 'A' ? 'posi' : [ bhvrIdx.aaa06Grad == 'C' ? 'neg' : '']]">{{bhvrIdx.aaa06Idx}}점</td>
+                                <td :class="[bhvrIdx.aaa07Grad == 'A' ? 'posi' : [ bhvrIdx.aaa07Grad == 'C' ? 'neg' : '']]">{{bhvrIdx.aaa07Idx}}점</td>
+                                <td :class="[bhvrIdx.aaa08Grad == 'A' ? 'posi' : [ bhvrIdx.aaa08Grad == 'C' ? 'neg' : '']]">{{bhvrIdx.aaa08Idx}}점</td>
+                            </tr>
+                            <tr>
+                                <th>수준</th>
+                                <td :class="[bhvrIdx.aaa01Grad == 'A' ? 'posi' : [ bhvrIdx.aaa01Grad == 'C' ? 'neg' : '']]">{{afterData.aaa01GrdStr}}</td>
+                                <td :class="[bhvrIdx.aaa02Grad == 'A' ? 'posi' : [ bhvrIdx.aaa02Grad == 'C' ? 'neg' : '']]">{{afterData.aaa02GrdStr}}</td>
+                                <td :class="[bhvrIdx.aaa03Grad == 'A' ? 'posi' : [ bhvrIdx.aaa03Grad == 'C' ? 'neg' : '']]">{{afterData.aaa03GrdStr}}</td>                            
+                                <td :class="[bhvrIdx.aaa04Grad == 'A' ? 'posi' : [ bhvrIdx.aaa04Grad == 'C' ? 'neg' : '']]">{{afterData.aaa04GrdStr}}</td>
+                                <td :class="[bhvrIdx.aaa05Grad == 'A' ? 'posi' : [ bhvrIdx.aaa05Grad == 'C' ? 'neg' : '']]">{{afterData.aaa05GrdStr}}</td>
+                                <td :class="[bhvrIdx.aaa06Grad == 'A' ? 'posi' : [ bhvrIdx.aaa06Grad == 'C' ? 'neg' : '']]">{{afterData.aaa06GrdStr}}</td>
+                                <td :class="[bhvrIdx.aaa07Grad == 'A' ? 'posi' : [ bhvrIdx.aaa07Grad == 'C' ? 'neg' : '']]">{{afterData.aaa07GrdStr}}</td>
+                                <td :class="[bhvrIdx.aaa08Grad == 'A' ? 'posi' : [ bhvrIdx.aaa08Grad == 'C' ? 'neg' : '']]">{{afterData.aaa08GrdStr}}</td>
+                            </tr>
+                            <tr>
+                                <th>이탈행동</th>
+                                <td>{{brkIdx.aaa01BrkVal}}개</td>
+                                <td>{{brkIdx.aaa02BrkVal}}개</td>
+                                <td>{{brkIdx.aaa03BrkVal}}개</td>
+                                <td>{{brkIdx.aaa04BrkVal}}개</td>
+                                <td>{{brkIdx.aaa05BrkVal}}개</td>
+                                <td>{{brkIdx.aaa06BrkVal}}개</td>
+                                <td>{{brkIdx.aaa07BrkVal}}개</td>
+                                <td>{{brkIdx.aaa08BrkVal}}개</td>
+                            </tr>
+                            <tr>
+                                <th>주의력과의<br>관계</th>
+                                <td :class="[bhvrIdx.aaa01Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa01AtnStr}}<br>경향성</td>
+                                <td :class="[bhvrIdx.aaa02Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa02AtnStr}}<br>경향성</td>
+                                <td>-</td>
+                                <td :class="[bhvrIdx.aaa04Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa04AtnStr}}<br>경향성</td>
+                                <td :class="[bhvrIdx.aaa05Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa05AtnStr}}<br>경향성</td>
+                                <td :class="[bhvrIdx.aaa06Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa06AtnStr}}<br>경향성</td>
+                                <td :class="[bhvrIdx.aaa07Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa07AtnStr}}<br>경향성</td>
+                                <td :class="[bhvrIdx.aaa08Mins < 0 ? 'neg' : 'posi']">{{afterData.aaa08AtnStr}}<br>경향성</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <!--해설내용-->
+                    <table class="table_a">
+                        <thead>
+                            <tr>
+                                <th>해설내용</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="descript_wrap">
+                                    <div class="description">
+                                        <div class="dot_text">1.</div>
+                                        <div>
+                                            {{dscr.str1}}
+                                        </div>
+                                    </div>
+                                    <div class="description">
+                                        <div class="dot_text">2.</div>
+                                        <div>
+                                            {{dscr.str2}}
+                                        </div>
+                                    </div>
+                                    <div class="description">
+                                        <div class="dot_text">3.</div>
+                                        <div>
+                                            {{dscr.str3}}
+                                        </div>
+                                    </div>
+                                    <div class="description">
+                                        <div class="dot_text">4.</div>
+                                        <div>
+                                            {{dscr.str4}}
+                                        </div>
+                                    </div>
+                                    <div class="description">
+                                        <div class="dot_text">5.</div>
+                                        <div>
+                                            {{dscr.str5}}
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <!--최근 3년간 사고 경험의 정도-->
+                    <table class="table_a">
+                        <tbody>
+                            <tr>   
+                                <th rowspan="5" width="190px">최근 3년간<br>사고 경험의 정도</th>
+                                <template v-if="acdtDgr.indc1 == 1">
+                                    <td>{{acdtDgr.qustCntn1}}</td>
+                                </template>
+                                <template v-else>
+                                    <td>&nbsp;</td>
+                                </template>
+                            </tr>
+                                <tr>
+                                <template v-if="acdtDgr.indc2 == 1">
+                                    <td>{{acdtDgr.qustCntn2}}</td>
+                                </template>
+                                <template v-else>
+                                    <td>&nbsp;</td>
+                                </template>
+                            </tr>
+                                <tr>
+                                <template v-if="acdtDgr.indc3 == 1">
+                                    <td>{{acdtDgr.qustCntn3}}</td>
+                                </template>
+                                <template v-else>
+                                    <td>&nbsp;</td>
+                                </template>
+                            </tr>
+                                <tr>
+                                <template v-if="acdtDgr.indc4 == 1">
+                                    <td>{{acdtDgr.qustCntn4}}</td>
+                                </template>
+                                <template v-else>
+                                    <td>&nbsp;</td>
+                                </template>
+                            </tr>
+                                <tr>
+                                <template v-if="acdtDgr.indc5 == 1">
+                                    <td>{{acdtDgr.qustCntn5}}</td>
+                                </template>
+                                <template v-else>
+                                    <td>&nbsp;</td>
+                                </template>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </template>
         </Vue3Html2pdf>

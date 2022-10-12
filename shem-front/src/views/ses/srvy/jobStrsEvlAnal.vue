@@ -1,7 +1,7 @@
 <template>
     <CustomModal ref="baseModal" :is-open="isOpen" @close="closePopup">
-        <div class="tit_c">직무스트레스 평가 결과</div>
         <div class="chart_wrap stress_chart center">
+            <div class="tit_c">직무스트레스 평가 결과</div>
             <!--인적사항-->
             <table class="table_b">
                 <colgroup>
@@ -165,8 +165,8 @@
             ref="html2Pdf"
         >
             <template v-slot:pdf-content>
-                <div class="tit_c">직무스트레스 평가 결과</div>
                 <div class="chart_wrap stress_chart center">
+                    <div class="tit_c">직무스트레스 평가 결과</div>
                     <!--인적사항-->
                     <table class="table_b">
                         <colgroup>
