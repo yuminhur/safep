@@ -81,15 +81,24 @@ public class PrpsHistServiceImpl implements PrpsHistService
 		}
 		
 		Map<String, String> rslt = this.selectTbSpsPrcsStatHist(params);
-		if ( rslt.get("seq").equals(params.getPrevSeq()) ) {
-			if ( !rslt.get("prcsStatcd").equals(params.getPrcsStatCd()) ) {
-				SessionVO session = GEUtil.getSessionVO();
-				params.setCreatUserId(session.getUserId());
-				params.setUpdateUserId(session.getUserId());
-				dao.insert("prps.prpsHist.saveTbSpsPrcsStatHist", params);
-			}
+		boolean saveYn = false;
+		if ( rslt == null || rslt.isEmpty() ) {
+			saveYn = true;
 		} else {
-			throw new BizException("ECOM999", new String[] {"진행상태가 변경되었습니다.\n조회 후 다시 저장하시기 바랍니다."});
+			if ( rslt.get("seq").equals(params.getPrevSeq()) ) {
+				if ( !rslt.get("prcsStatcd").equals(params.getPrcsStatCd()) ) {
+					saveYn = true;
+				}
+			} else {
+				throw new BizException("ECOM999", new String[] {"진행상태가 변경되었습니다.\n조회 후 다시 저장하시기 바랍니다."});
+			}
+		}
+		
+		if ( saveYn ) {
+			SessionVO session = GEUtil.getSessionVO();
+			params.setCreatUserId(session.getUserId());
+			params.setUpdateUserId(session.getUserId());
+			dao.insert("prps.prpsHist.saveTbSpsPrcsStatHist", params);
 		}
 	}
 	
@@ -108,15 +117,24 @@ public class PrpsHistServiceImpl implements PrpsHistService
 		}
 				
 		Map<String, String> rslt = this.selectTbSpsGradChngHist(params);
-		if ( rslt.get("seq").equals(params.getPrevSeq()) ) {
-			if ( !rslt.get("safeGradCd").equals(params.getSafeGradCd()) ) {
-				SessionVO session = GEUtil.getSessionVO();
-				params.setCreatUserId(session.getUserId());
-				params.setUpdateUserId(session.getUserId());
-				dao.insert("prps.prpsHist.saveTbSpsGradChngHist", params);
-			}
+		boolean saveYn = false;
+		if ( rslt == null || rslt.isEmpty() ) {
+			saveYn = true;
 		} else {
-			throw new BizException("ECOM999", new String[] {"안전등급이 변경되었습니다.\n조회 후 다시 저장하시기 바랍니다."});
+			if ( rslt.get("seq").equals(params.getPrevSeq()) ) {
+				if ( !rslt.get("safeGradCd").equals(params.getSafeGradCd()) ) {
+					saveYn = true;
+				}
+			} else {
+				throw new BizException("ECOM999", new String[] {"안전등급이 변경되었습니다.\n조회 후 다시 저장하시기 바랍니다."});
+			}
+		}
+		
+		if ( saveYn ) {
+			SessionVO session = GEUtil.getSessionVO();
+			params.setCreatUserId(session.getUserId());
+			params.setUpdateUserId(session.getUserId());
+			dao.insert("prps.prpsHist.saveTbSpsGradChngHist", params);
 		}
 	}
 	
@@ -135,16 +153,25 @@ public class PrpsHistServiceImpl implements PrpsHistService
 		}
 		
 		Map<String, String> rslt = this.selectTbSpsAltnHist(params);
-		if ( rslt.get("seq").equals(params.getPrevSeq()) ) {
-			if ( !rslt.get("chrgOrgId").equals(params.getChrgOrgId()) || !rslt.get("chrgUserId").equals(params.getChrgUserId()) ) {
-				SessionVO session = GEUtil.getSessionVO();
-				params.setCreatUserId(session.getUserId());
-				params.setUpdateUserId(session.getUserId());
-				dao.insert("prps.prpsHist.saveTbSpsAltnHist", params);
-			}
+		boolean saveYn = false;
+		if ( rslt == null || rslt.isEmpty() ) {
+			saveYn = true;
 		} else {
-			throw new BizException("ECOM999", new String[] {"담당자 및 담당부서가 변경되었습니다.\n조회 후 다시 저장하시기 바랍니다."});
+			if ( rslt.get("seq").equals(params.getPrevSeq()) ) {
+				if ( !rslt.get("chrgOrgId").equals(params.getChrgOrgId()) || !rslt.get("chrgUserId").equals(params.getChrgUserId()) ) {
+					saveYn = true;
+				}
+			} else {
+				throw new BizException("ECOM999", new String[] {"담당자 및 담당부서가 변경되었습니다.\n조회 후 다시 저장하시기 바랍니다."});
+			}
 		}
+		
+		if ( saveYn ) {
+			SessionVO session = GEUtil.getSessionVO();
+			params.setCreatUserId(session.getUserId());
+			params.setUpdateUserId(session.getUserId());
+			dao.insert("prps.prpsHist.saveTbSpsAltnHist", params);
+		}			
 	}
 	
 	public void saveTbSpsAprvHist(TbSpsAprvHistVO params) throws BizException
@@ -170,15 +197,24 @@ public class PrpsHistServiceImpl implements PrpsHistService
 		}
 		
 		Map<String, String> rslt = this.selectTbSpsAprvHist(params);
-		if ( rslt.get("seq").equals(params.getPrevSeq()) ) {
-			if ( !rslt.get("prcsStatcd").equals(params.getPrcsStatCd()) ) {
-				SessionVO session = GEUtil.getSessionVO();
-				params.setCreatUserId(session.getUserId());
-				params.setUpdateUserId(session.getUserId());
-				dao.insert("prps.prpsHist.saveTbSpsAprvHist", params);
-			}
+		boolean saveYn = false;
+		if ( rslt == null || rslt.isEmpty() ) {
+			saveYn = true;
 		} else {
-			throw new BizException("ECOM999", new String[] {"진행상태가 변경되었습니다.\n조회 후 다시 저장하시기 바랍니다."});
+			if ( rslt.get("seq").equals(params.getPrevSeq()) ) {
+				if ( !rslt.get("prcsStatcd").equals(params.getPrcsStatCd()) ) {
+					saveYn = true;
+				}
+			} else {
+				throw new BizException("ECOM999", new String[] {"진행상태가 변경되었습니다.\n조회 후 다시 저장하시기 바랍니다."});
+			}
+		}
+		
+		if ( saveYn ) {
+			SessionVO session = GEUtil.getSessionVO();
+			params.setCreatUserId(session.getUserId());
+			params.setUpdateUserId(session.getUserId());
+			dao.insert("prps.prpsHist.saveTbSpsAprvHist", params);
 		}
 	}
 }
