@@ -4,7 +4,6 @@
         <div class="chart_wrap work_chart center">
             <!--관리자 결과표 화면-->
             <!--인적사항-->
-            <div style="page-break-after: always">
             <table class="table_b">
                 <colgroup>
                     <col width="6%">
@@ -198,7 +197,6 @@
                     </tr>
                 </tbody>
             </table>
-            </div>
             <!--일반 사용자 결과표 화면-->
             <!--안전행동/불안전행동-->
             <div style="page-break-after: always">
@@ -325,31 +323,31 @@
                         <tr>
                             <td class="descript_wrap">
                                 <div class="description">
-                                    <div class="dot_text">1.</div>
+                                    <div>1.</div>
                                     <div>
                                         {{dscr.str1}}
                                     </div>
                                 </div>
                                 <div class="description">
-                                    <div class="dot_text">2.</div>
+                                    <div>2.</div>
                                     <div>
                                         {{dscr.str2}}
                                     </div>
                                 </div>
                                 <div class="description">
-                                    <div class="dot_text">3.</div>
+                                    <div>3.</div>
                                     <div>
                                         {{dscr.str3}}
                                     </div>
                                 </div>
                                 <div class="description">
-                                    <div class="dot_text">4.</div>
+                                    <div>4.</div>
                                     <div>
                                         {{dscr.str4}}
                                     </div>
                                 </div>
                                 <div class="description">
-                                    <div class="dot_text">5.</div>
+                                    <div>5.</div>
                                     <div>
                                         {{dscr.str5}}
                                     </div>
@@ -428,8 +426,8 @@
             ref="html2Pdf"
         >
             <template v-slot:pdf-content>
-                <div class="tit_c">근로자 안전특성 평가 결과</div>
                 <div class="chart_wrap work_chart center">
+                    <div class="tit_c">근로자 안전특성 평가 결과</div>
                     <!--관리자 결과표 화면-->
                     <!--인적사항-->
                     <div :style="[roleCd=='SYS' || roleCd=='OPER' ? 'page-break-after: always' : null]">
@@ -747,31 +745,31 @@
                                 <tr>
                                     <td class="descript_wrap">
                                         <div class="description">
-                                            <div class="dot_text">1.</div>
+                                            <div>1.</div>
                                             <div>
                                                 {{dscr.str1}}
                                             </div>
                                         </div>
                                         <div class="description">
-                                            <div class="dot_text">2.</div>
+                                            <div>2.</div>
                                             <div>
                                                 {{dscr.str2}}
                                             </div>
                                         </div>
                                         <div class="description">
-                                            <div class="dot_text">3.</div>
+                                            <div>3.</div>
                                             <div>
                                                 {{dscr.str3}}
                                             </div>
                                         </div>
                                         <div class="description">
-                                            <div class="dot_text">4.</div>
+                                            <div>4.</div>
                                             <div>
                                                 {{dscr.str4}}
                                             </div>
                                         </div>
                                         <div class="description">
-                                            <div class="dot_text">5.</div>
+                                            <div>5.</div>
                                             <div>
                                                 {{dscr.str5}}
                                             </div>
