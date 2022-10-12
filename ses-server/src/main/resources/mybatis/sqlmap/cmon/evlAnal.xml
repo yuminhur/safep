@@ -838,6 +838,7 @@
 	                        SHEM_HEALTH.TB_SES_SRVY_BASE SB
 	                        ON  QB.QUST_TYPE_GRP_NO = SB.QUST_TYPE_GRP_NO
 	                        AND SB.SRVY_DIV_CD = 'JOB_STRS'
+	                        AND SB.DEL_YN = 'N'
 	            WHERE       1=1
 	            AND         QB.PSTG_YN      = 'Y'
 	            AND         QB.DEL_YN       = 'N'
@@ -888,6 +889,7 @@
 	                                                SHEM_HEALTH.TB_SES_SRVY_BASE SB
 	                                                ON  AH.SRVY_NO  = SB.SRVY_NO
 	                                                AND SB.SRVY_DIV_CD = 'JOB_STRS'
+	                                                AND SB.DEL_YN = 'N'
 	                                                INNER JOIN
 										            SHEM_HEALTH.TB_SES_QUST_BASE QB
 										            ON  AH.QUST_NO  = QB.QUST_NO
