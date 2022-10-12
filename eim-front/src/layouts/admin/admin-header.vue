@@ -66,7 +66,7 @@ export default {
 						<span>{{ getUserNm }}</span>
 						<router-link
 							v-show="!getUserNm"
-							to="/eim/login"
+							to="/login"
 							class="navi_home"
 							style="color: #002452 !important"
 						>

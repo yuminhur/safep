@@ -19,8 +19,6 @@ import '@/static/css/component.css';
 import { SessionUtil } from '@/utils/sessionUtil.js';
 import * as types from '@/store/mutation-types';
 
-// import router from '@/router';
-
 export default {
 	components: {},
 	data: function () {
