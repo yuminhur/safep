@@ -127,7 +127,8 @@ export default {
         isDevlop() {
             if ( this.$store.getters.userId === 'jaehyun.kim.ptn' || 
                  this.$store.getters.userId === 'chiwon.jang.ptn' || 
-                 this.$store.getters.userId === 'hyesu.jung.ptn' )
+                 this.$store.getters.userId === 'hyesu.jung.ptn'  ||
+                 this.$store.getters.userId === 'semi.han' )
             {
                 return true;
             }
