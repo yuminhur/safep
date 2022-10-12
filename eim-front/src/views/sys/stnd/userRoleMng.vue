@@ -150,7 +150,6 @@
 </template>
 
 <script>
-import baseMixins from '@/views/mixins/baseMixins.vue';
 import InputText from 'primevue/inputtext';
 import Dropdown from 'primevue/dropdown';
 import DataTable from 'primevue/datatable';

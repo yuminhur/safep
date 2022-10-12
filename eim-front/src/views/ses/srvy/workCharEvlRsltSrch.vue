@@ -295,7 +295,6 @@
 </template>
 
 <script>
-import baseMixins from '@/views/mixins/baseMixins.vue';
 import { WebUtil } from '@/utils/webUtil.js';
 import { SessionUtil } from '@/utils/sessionUtil.js';
 import { DateUtil } from '@/utils/dateUtil.js';

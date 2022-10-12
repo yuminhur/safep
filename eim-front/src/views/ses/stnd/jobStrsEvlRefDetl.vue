@@ -101,7 +101,6 @@
 	<a v-else class="btn_save_disabled">저장</a>
 </template>
 <script>
-import baseMixins from '@/views/mixins/baseMixins.vue';
 import { WebUtil } from '@/utils/webUtil.js';
 import InputNumber from 'primevue/inputnumber';
 import DataTable from 'primevue/datatable';

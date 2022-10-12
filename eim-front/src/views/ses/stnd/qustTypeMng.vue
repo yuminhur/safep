@@ -246,7 +246,6 @@
 </template>
 
 <script>
-import baseMixins from '@/views/mixins/baseMixins.vue';
 import { WebUtil } from '@/utils/webUtil.js';
 
 import Dropdown from 'primevue/dropdown';

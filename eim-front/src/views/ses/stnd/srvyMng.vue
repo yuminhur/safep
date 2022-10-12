@@ -247,7 +247,6 @@
 </template>
 
 <script>
-import baseMixins from '@/views/mixins/baseMixins.vue';
 import { WebUtil } from '@/utils/webUtil.js';
 import { DateUtil } from '@/utils/dateUtil.js';
 import router from '@/router';

@@ -117,12 +117,10 @@
 						<tr>
 							<td>
 								<span class="dot_text">
-									<strong>성별</strong> :
-									{{ anal.sex }} </span
+									<strong>성별</strong> : {{ anal.sex }} </span
 								><br />
 								<span class="dot_text">
-									<strong>점수</strong> :
-									{{ anal.totalVal }} </span
+									<strong>점수</strong> : {{ anal.totalVal }} </span
 								><br />
 								<span class="dot_text">
 									<strong>참고치</strong> :
@@ -299,12 +297,10 @@
 								<tr>
 									<td>
 										<span class="dot_text">
-											<strong>성별</strong> :
-											{{ anal.sex }} </span
+											<strong>성별</strong> : {{ anal.sex }} </span
 										><br />
 										<span class="dot_text">
-											<strong>점수</strong> :
-											{{ anal.totalVal }} </span
+											<strong>점수</strong> : {{ anal.totalVal }} </span
 										><br />
 										<span class="dot_text">
 											<strong>참고치</strong> :
@@ -343,7 +339,6 @@
 </template>
 
 <script>
-import baseMixins from '@/views/mixins/baseMixins.vue';
 import { WebUtil } from '@/utils/webUtil';
 import { SessionUtil } from '@/utils/sessionUtil';
 

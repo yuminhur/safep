@@ -154,7 +154,6 @@
 </template>
 
 <script>
-import baseMixins from '@/views/mixins/baseMixins.vue';
 import { SessionUtil } from '@/utils/sessionUtil';
 import InputText from 'primevue/inputtext';
 import Dropdown from 'primevue/dropdown';

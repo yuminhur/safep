@@ -1147,7 +1147,6 @@
 </template>
 
 <script>
-import baseMixins from '@/views/mixins/baseMixins.vue';
 import { WebUtil } from '@/utils/webUtil';
 import { SessionUtil } from '@/utils/sessionUtil';
 

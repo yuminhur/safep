@@ -45,7 +45,6 @@
 </template>
 
 <script>
-import baseMixins from '@/views/mixins/baseMixins.vue';
 import KakaoMap from '@/components/map/kakaoMap.vue';
 import MarkerHandler from '@/components/map/marker-handler.js';
 import Overlay from '@/components/map/overlay.js';
