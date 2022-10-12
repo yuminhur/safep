@@ -18,3 +18,12 @@ sap:
     client: 100
     user: NRPGWUSR
     passwd: 123456
+    
+feign: 
+  url: http://localhost:8300
+  client: 
+    config: 
+      shem-server: # http://localhost:8300 
+        connectTimeout: 10000
+        readTimeout: 10000
+        loggerLevel: full
