@@ -559,7 +559,7 @@
 	                                                INNER JOIN
 	                                                SHEM_HEALTH.TB_SES_SRVY_BASE    SSB
 	                                                ON  SAH.SRVY_NO		= SSB.SRVY_NO
-	                                                AND H_SSB.DEL_YN 	= 'N'
+	                                                AND SSB.DEL_YN 	= 'N'
 	                                                INNER JOIN
 	                                                USER_INFO UI
 	                                                ON  SAH.TRGT_USER_ID  = UI.SOCIAL_PER_ID
