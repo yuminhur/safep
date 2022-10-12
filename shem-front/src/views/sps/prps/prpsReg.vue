@@ -1,6 +1,6 @@
 <template>
-    <div>
-        <div>
+    <div class="w1200 center">
+        <div class="border_box_n">
             <div>
                 <!-- 사용자정보 -->
                 <UserInfo v-model:prpsInfo="prpsInfo"></UserInfo>
@@ -99,35 +99,36 @@ export default {
     data: function() {
 		return {
             params: {
-                prpsNo: '',
+                prpsNo        : '',
                 prpsPrcsStatCd: '00',
             },
             prpsInfo: {
-                prpsNo: '',
+                prpsNo        : '',   
                 prpsPrcsStatCd: '010',
-                prprDvsnOrgId: '',
-                prprDvsnOrgNm: '',
-                prprMailAddr: '',
-                prprUserId: '',
-                prprUserNm: '',
-                prprTypeCd: '',
-                safeGradCd: '',
-                workAreaCd: '',
-                detlPlac: '',
-                myImprYn: '',
-                prpsCntn: '',
-                imprPlan: '',
-                imprBefrCntn: '',
-                imprAftrCntn: '',
-                prpsRegDt: '',
-                epctCplDt: '',
-                realCplDt: '',
+                prprDvsnOrgId : '',   
+                prprDvsnOrgNm : '',
+                prprMailAddr  : '',
+                prprUserId    : '',
+                prprUserNm    : '',
+                prprTypeCd    : '',
+                safeGradCd    : '',
+                workAreaCd    : '',
+                detlPlac      : '',
+                myImprYn      : '',
+                prpsTitl      : '',
+                prpsCntn      : '',
+                imprPlan      : '',
+                imprBefrCntn  : '',
+                imprAftrCntn  : '',
+                prpsRegDt     : '',
+                epctCplDt     : '',
+                realCplDt     : '',
 
-                chrgOrgId: '',
-                chrgOrgNm: '',
-                chrgUserId: '',
-                chrgUserNm: '',
-                altnDt: '',
+                chrgOrgId     : '',
+                chrgOrgNm     : '',
+                chrgUserId    : '',
+                chrgUserNm    : '',
+                altnDt        : '',
             },
             prpsCntnFileList: [],
             imprBefrFileList: [],

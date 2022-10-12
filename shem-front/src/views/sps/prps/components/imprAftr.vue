@@ -1,16 +1,32 @@
 <template>
-    <div>
-        <h1>변경전</h1>
+    <div class="right_wrap">
+        <div class="left">
+            <span class="dot_text">개선 후</span>
+            <Textarea v-model="prpsInfo.imprAftrCntn"></Textarea>
+        </div>
+        <div class="right2">
+            <span class="dot_text">개선 후 사진</span>
+            <Textarea  placeholder="담당 부서" v-model="imprAftrFileList"  rows="5" cols="30" />
+        </div>
     </div>
 </template>
 
 <script>
 import baseMixins from '@/views/mixins/baseMixins.vue'
 import { WebUtil } from '@/utils/webUtil.js'
+import Textarea    from 'primevue/textarea'
 
 export default {
-    mixins: [baseMixins],
-    data: function() {
+    mixins: [baseMixins]
+  , components: {Textarea}
+  , props : {
+        prpsInfo: Object
+      , imprAftrFileList : Object  
+  }
+  , emits: [
+        'update:prpsInfo'
+      , 'update:imprAftrFileList']
+  , data: function() {
 		return {
             params: {
                 prpsNo: ''
@@ -30,3 +46,10 @@ export default {
     }   
 }
 </script>
+<style scoped>
+.right_wrap{width:50%; float: right;}
+span{float: left;}
+.left{width:98%;}
+.right2{width:98%;}
+Textarea{resize:none; height:150px;}
+</style>
