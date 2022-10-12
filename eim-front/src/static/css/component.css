@@ -246,3 +246,29 @@
 .pn_border_box .p-panel .table_scroll table tbody td:nth-child(2){
     background-color: #f6f6f6;
 }
+
+/* 테이블 내 link 아이콘 서식 */
+.pn_border_box .p-panel .table_scroll table tbody td.link_btn{
+    text-align: center;
+}
+
+.pn_border_box .p-panel .table_scroll table tbody td.link_btn a{
+    display: inline-block;
+    width: 22px;
+    height: 12px;
+}
+
+.pn_border_box .p-panel .table_scroll table tbody td.link_btn a img{
+    width: 100%;
+}
+
+/* 테이블 내 files 아이콘 서삭 */
+.pn_border_box .p-panel .table_scroll table tbody td.files_btn{
+    text-align: center;
+}
+.pn_border_box .p-panel .table_scroll table tbody td.files_btn a .pi-file{
+    font-size: 14px;
+    font-weight: bold;
+    color: #c51f3a;
+}
+

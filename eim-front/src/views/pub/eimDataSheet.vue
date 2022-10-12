@@ -48,8 +48,16 @@
                                 <td class="align_right">-</td>
                                 <td class="align_right">-</td>
                                 <td class="align_right">-</td>
-                                <td class="align_center"></td>
-                                <td class="align_center"></td>
+                                <td class="align_center files_btn">
+                                    <a href="#" title="파일다운로드">
+                                        <i class="pi pi-file"></i>
+                                    </a>
+                                </td>
+                                <td class="align_center link_btn">
+                                    <a href="#" title="링크바로가기">
+                                        <img src="../../static/img/custom/link_btn.png" alt="linkicon">
+                                    </a>
+                                </td>
                             </tr>
 
                             <tr>
