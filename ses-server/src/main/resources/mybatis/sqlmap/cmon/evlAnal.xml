@@ -216,7 +216,7 @@
 													INNER JOIN
 													SHEM_HEALTH.TB_SES_SRVY_BASE	H_SSB
 													ON	H_SAH.SRVY_NO 	= H_SSB.SRVY_NO
-													AND H_SSB.DEL_YN = 'N'
+													AND H_SSB.DEL_YN 	= 'N'
 													INNER JOIN
 													USER_INFO UI
 													ON	H_SAH.TRGT_USER_ID	 = UI.SOCIAL_PER_ID
@@ -558,8 +558,8 @@
 	                                                ON  SAH.QUST_NO       = SQB.QUST_NO
 	                                                INNER JOIN
 	                                                SHEM_HEALTH.TB_SES_SRVY_BASE    SSB
-	                                                ON  SAH.SRVY_NO       = SSB.SRVY_NO
-	                                                AND H_SSB.DEL_YN = 'N'
+	                                                ON  SAH.SRVY_NO		= SSB.SRVY_NO
+	                                                AND H_SSB.DEL_YN 	= 'N'
 	                                                INNER JOIN
 	                                                USER_INFO UI
 	                                                ON  SAH.TRGT_USER_ID  = UI.SOCIAL_PER_ID
@@ -633,7 +633,7 @@
 	
 	WITH		CALC_INDC AS
 				(
-				SELECT		QB.QUST_TYPE_CD_SML, COUNT(1) AS SML_ROW_CNT, SUM(MAX_INDC) AS SML_MAX_INDC
+				SELECT		SB.SRVY_NO, QB.QUST_TYPE_CD_SML, COUNT(1) AS SML_ROW_CNT, SUM(MAX_INDC) AS SML_MAX_INDC
 				FROM		SHEM_HEALTH.TB_SES_QUST_BASE QB
 							INNER JOIN
 							(
@@ -648,8 +648,11 @@
 							ON	QB.QUST_TYPE_GRP_NO = SB.QUST_TYPE_GRP_NO
 							AND	SB.SRVY_DIV_CD = 'JOB_STRS'
 							AND SB.DEL_YN = 'N'
+							AND	SB.SRVY_NO = ${srvyNo}
 				WHERE		1=1
-				GROUP BY	QB.QUST_TYPE_CD_SML
+	            AND         QB.PSTG_YN      = 'Y'
+	            AND         QB.DEL_YN       = 'N'
+	            GROUP BY    SB.SRVY_NO, QB.QUST_TYPE_CD_SML
 				),
 				SRVY_INFO AS
 				(
@@ -704,6 +707,8 @@
 													INNER JOIN
 													CALC_INDC CI
 													ON	QB.QUST_TYPE_CD_SML = CI.QUST_TYPE_CD_SML
+													AND SB.SRVY_NO = CI.SRVY_NO
+													AND	AH.SRVY_NO = CI.SRVY_NO
 										WHERE		1=1												
 										AND			QB.PSTG_YN 		= 'Y'
 										AND			QB.DEL_YN 		= 'N'
@@ -828,7 +833,7 @@
 	            UPDATE_USER_ID)          
 	WITH        CALC_INDC AS
 	            (
-	            SELECT      QB.QUST_TYPE_CD_SML, COUNT(1) AS SML_ROW_CNT, SUM(MAX_INDC) AS SML_MAX_INDC
+	            SELECT      SB.SRVY_NO, QB.QUST_TYPE_CD_SML, COUNT(1) AS SML_ROW_CNT, SUM(MAX_INDC) AS SML_MAX_INDC
 	            FROM        SHEM_HEALTH.TB_SES_QUST_BASE QB
 	                        INNER JOIN
 	                        (
@@ -842,11 +847,12 @@
 	                        SHEM_HEALTH.TB_SES_SRVY_BASE SB
 	                        ON  QB.QUST_TYPE_GRP_NO = SB.QUST_TYPE_GRP_NO
 	                        AND SB.SRVY_DIV_CD = 'JOB_STRS'
-	                        AND SB.DEL_YN = 'N'
+	                        AND SB.DEL_YN	= 'N'
+	            			AND SB.SRVY_NO	= ${srvyNo}
 	            WHERE       1=1
 	            AND         QB.PSTG_YN      = 'Y'
 	            AND         QB.DEL_YN       = 'N'
-	            GROUP BY    QB.QUST_TYPE_CD_SML
+	            GROUP BY    SB.SRVY_NO, QB.QUST_TYPE_CD_SML
 	            ),
 	            SRVY_INFO AS
 	            (
@@ -901,6 +907,8 @@
 	                                                INNER JOIN
 	                                                CALC_INDC CI
 	                                                ON  QB.QUST_TYPE_CD_SML = CI.QUST_TYPE_CD_SML
+	                                                AND SB.SRVY_NO = CI.SRVY_NO
+	                                                AND AH.SRVY_NO = CI.SRVY_NO
 	                                    WHERE       1=1                                                                                     
 	                                    AND         QB.PSTG_YN      = 'Y'
 	                                    AND         QB.DEL_YN       = 'N'
