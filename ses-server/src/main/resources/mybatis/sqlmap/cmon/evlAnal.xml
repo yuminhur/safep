@@ -216,6 +216,7 @@
 													INNER JOIN
 													SHEM_HEALTH.TB_SES_SRVY_BASE	H_SSB
 													ON	H_SAH.SRVY_NO 	= H_SSB.SRVY_NO
+													AND H_SSB.DEL_YN = 'N'
 													INNER JOIN
 													USER_INFO UI
 													ON	H_SAH.TRGT_USER_ID	 = UI.SOCIAL_PER_ID
@@ -558,6 +559,7 @@
 	                                                INNER JOIN
 	                                                SHEM_HEALTH.TB_SES_SRVY_BASE    SSB
 	                                                ON  SAH.SRVY_NO       = SSB.SRVY_NO
+	                                                AND H_SSB.DEL_YN = 'N'
 	                                                INNER JOIN
 	                                                USER_INFO UI
 	                                                ON  SAH.TRGT_USER_ID  = UI.SOCIAL_PER_ID
@@ -645,6 +647,7 @@
 							SHEM_HEALTH.TB_SES_SRVY_BASE SB
 							ON	QB.QUST_TYPE_GRP_NO = SB.QUST_TYPE_GRP_NO
 							AND	SB.SRVY_DIV_CD = 'JOB_STRS'
+							AND SB.DEL_YN = 'N'
 				WHERE		1=1
 				GROUP BY	QB.QUST_TYPE_CD_SML
 				),
@@ -693,6 +696,7 @@
 													SHEM_HEALTH.TB_SES_SRVY_BASE SB
 													ON	AH.SRVY_NO	= SB.SRVY_NO
 													AND	SB.SRVY_DIV_CD = 'JOB_STRS'
+													AND SB.DEL_YN = 'N'
 													INNER JOIN
 										            SHEM_HEALTH.TB_SES_QUST_BASE QB
 										            ON  AH.QUST_NO  = QB.QUST_NO
