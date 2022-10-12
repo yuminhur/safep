@@ -28,12 +28,13 @@ requireRoute.keys().forEach((fileName) => {
 			l = r.meta.layout;
 		}
 		r.meta.layout = {
-			name: 'AdminLayout',
+			name: 'Admin',
 			hasHeader: true,
 			hasMenu: true,
 			hasFooter: true,
 			...l,
 		};
+		r.meta.layout.name = r.meta.layout.name + 'Layout';
 	});
 
 	routes.push(...arr);
