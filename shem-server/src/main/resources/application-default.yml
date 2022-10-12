@@ -1,15 +1,24 @@
 spring: 
-  config: 
+  config:
     activate: 
       on-profile: default
-  datasource: 
-    primary: 
-      jndi-name: SHEM_MAIN
-      expected-type: javax.sql.DataSource 
-    secondary: 
-      jndi-name: INSA
-      expected-type: javax.sql.DataSource 
-
+  datasource:
+    hikari: 
+      primary: 
+        driver-class-name: com.tmax.tibero.jdbc.TbDriver
+        jdbc-url: jdbc:tibero:thin:@172.31.1.25:5858:DASSET
+#        jdbc-url: jdbc:tibero:thin:@172.31.1.9:4848:ASSET
+        username: SHEM_MAIN
+        password: shem_dev
+#        password: shem_main_2022
+        connection-test-query: SELECT 1 FROM DUAL
+      secondary: 
+        driver-class-name: com.tmax.tibero.jdbc.TbDriver
+        jdbc-url: jdbc:tibero:thin:@10.92.28.6:8010:NIRIS
+        username: EAI_USER
+        password: eai_user2022
+        connection-test-query: SELECT 1 FROM DUAL
+        
 logging:
   config: classpath:log4j2-default.xml
 
@@ -21,7 +30,7 @@ sap:
     client: 100
     user: NRPGWUSR
     passwd: 123456
-
+  
 mail: 
   smtp: 
     host: smtp.worksmobile.com
