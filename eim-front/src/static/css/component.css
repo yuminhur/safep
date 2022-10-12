@@ -103,10 +103,11 @@
 .Shortcut_bx .Shortcut_data li:last-child p{
     position: absolute;
     bottom: -21px;
-    right: 0px;
+    right: 0;
     margin: 0;
-    width: 100px;
+    width: 120px;
     font-size: 12px;
+    text-align: right;
     color: #787878;
 }
 

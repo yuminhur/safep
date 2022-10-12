@@ -1,4 +1,10 @@
 /*공통*/
+@font-face {
+    font-family: 'SUIT-Regular';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_suit@1.0/SUIT-Regular.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+}
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;600;700;900&display=swap');
 body {margin:0px;color:#383737;background:#ffffff;font-size:15px;font-family: 'SUIT', sans-serif;}
 a {cursor:pointer;color:#383737;text-decoration:none;}

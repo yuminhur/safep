@@ -23,7 +23,7 @@
           <li>
             <h5>ESG Data Dashboard</h5>
             <button>바로가기</button>
-             <p>*2023년내 개발예정</p>
+            <p>*2023년내 개발예정</p>
           </li>
         </ul>
       </div>
