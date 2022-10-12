@@ -25,8 +25,8 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter
 			"/V1/filesUpload.sm",
 			"/testFeign.sm",
 			"/testFeign2.sm",
-		"/common/v1/heartbeat",
-		"/shem/login.sm",	// 로그인
+			"/common/v1/heartbeat",
+			"/shem/login.sm",	// 로그인
 	};
 	
 	@Autowired
