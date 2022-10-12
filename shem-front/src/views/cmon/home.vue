@@ -3,17 +3,16 @@
         <ul class="main_menu">
             <li>
                 <div>근로자 안전특성 평가</div>
-                <div>{{getSrvyTerm('WORK_CHAR')}}</div>
+                <div>{{srvyTerm.workChar}}</div>
                 <img :src="require('@/static/img/custom/menu1.png')" class="logo"><br>
-                <Button type="button" class="p-button-primary" @click="gotoLink('WORK_CHAR')">{{getLinkText('WORK_CHAR')}}</Button>
+                <Button type="button" class="p-button-primary" @click="gotoLink('WORK_CHAR')">{{btnText.workChar}}</Button>
             </li>
             <li>
                 <div>직무스트레스 평가</div>
-                <div>{{getSrvyTerm('JOB_STRS')}}</div>
+                <div>{{srvyTerm.jobStrs}}</div>
                 <img :src="require('@/static/img/custom/menu2.png')" class="logo"><br>
-                <Button type="button" class="p-button-primary" @click="gotoLink('JOB_STRS')">{{getLinkText('JOB_STRS')}}</Button>
+                <Button type="button" class="p-button-primary" @click="gotoLink('JOB_STRS')">{{btnText.jobStrs}}</Button>
             </li>
-            
             <!--
             <li>
                 <img :src="require('@/static/img/custom/menu3.png')" class="logo"><br>
@@ -44,11 +43,19 @@ export default {
             params: {
                 userId: '',
                 linkYn: 'N'
+            },
+            srvyTerm: {
+                workChar: '',
+                jobStrs : '',
+            },
+            btnText: {
+                workChar: '',
+                jobStrs : '',
             }
         }
     },
     methods: {
-        init: function() {
+        async init() {
             let $this = this;
 
             $this.params.userId = $this.$route.params.userId;
@@ -57,8 +64,20 @@ export default {
                 $this.params.linkYn = "Y";
 
                 const params = _.cloneDeep($this.params);
-                ComUtil.login(params);
-                router.replace({name: 'home'});
+                await ComUtil.login(params);
+                
+                await $this.getSrvyTerm('WORK_CHAR');
+                await $this.getSrvyTerm('JOB_STRS');
+
+                await $this.getLinkText('WORK_CHAR');
+                await $this.getLinkText('JOB_STRS');
+            }
+            else{
+                await $this.getSrvyTerm('WORK_CHAR');
+                await $this.getSrvyTerm('JOB_STRS');
+
+                await $this.getLinkText('WORK_CHAR');
+                await $this.getLinkText('JOB_STRS');
             }
         },
         gotoLink(srvyDivCd) {
@@ -79,25 +98,44 @@ export default {
                 }
             }
         },
-        getSrvyTerm: function(srvyDivCd) {
+        async getSrvyTerm(srvyDivCd) {
+            
+            let $this = this;
             const srvyInfo = ComUtil.getSrvyInfo(srvyDivCd);
+            let termText = '';
             if ( !!srvyInfo ) {
-                return '평가기간 : ' + this.formatDate(srvyInfo.srvyPerFr) + ' ~ ' + this.formatDate(srvyInfo.srvyPerTo);
+                termText = '평가기간 : ' + this.formatDate(srvyInfo.srvyPerFr) + ' ~ ' + this.formatDate(srvyInfo.srvyPerTo);
             } else {
-                return '평가 기간이 아닙니다';
+                termText = '평가 기간이 아닙니다';
+            }
+
+            if ( srvyDivCd === 'WORK_CHAR' ) {
+                $this.srvyTerm.workChar = termText;
+            } else {
+                $this.srvyTerm.jobStrs  = termText;
             }
         },
-        getLinkText: function(srvyDivCd) {
+        async getLinkText(srvyDivCd) {
+
+            let $this = this;
             const srvyInfo = ComUtil.getSrvyInfo(srvyDivCd);
+            let text = '';
             if ( !!srvyInfo ) {
-                return '평가시작';
+                text = '평가시작';
             } else if ( ComUtil.getSrvyInfo(srvyDivCd, 'CPL') ) {
-                return '결과보기';
+                text = '결과보기';
             } else {
-                return '결과보기';
+                text = '결과보기';
+            }
+
+            if ( srvyDivCd === 'WORK_CHAR' ) {
+                $this.btnText.workChar = text;
+            } else {
+                $this.btnText.jobStrs  = text;
             }
         }
     },
+
     mounted: function() {
         let $this = this;
         $this.init();

@@ -751,7 +751,7 @@ export const ComUtil = {
     //     });
     // },
     
-    login : function(params) {
+    async login(params) {
         let $this = this;
 
         if ( WebUtil.isNull(params.userId) ) {
@@ -766,7 +766,7 @@ export const ComUtil = {
             }
         }
         
-        axios.post('/shem/login.sm', params).then(function(response) {
+        await axios.post('/shem/login.sm', params).then(function(response) {
             if ( response.data.rtnCd == '00' ) {
                 SessionUtil.setUserInfo(response.data.rtnData.userInfo);
                 SessionUtil.setMenuAuthList(response.data.rtnData.menuAuthList);

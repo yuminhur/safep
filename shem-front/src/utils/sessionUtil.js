@@ -137,11 +137,11 @@ export const SessionUtil = {
     },
 
     setMenuAuthList: function(menuAuthList) {
-        this.setLocalStorageData('MENU_AUTH_LIST', {'MENU_AUTH_LIST': menuAuthList})
+        this.setStorageData('MENU_AUTH_LIST', {'MENU_AUTH_LIST': menuAuthList})
     },
 
     getMenuAuthList: function() {
-        const data = this.getLocalStorageData('MENU_AUTH_LIST');
+        const data = this.getStorageData('MENU_AUTH_LIST');
         if ( !!data ) {
             return data['MENU_AUTH_LIST']
         } else {
@@ -150,15 +150,15 @@ export const SessionUtil = {
     },
 
     clearMenuAuthList: function() {
-        this.removeLocalStorageData('MENU_AUTH_LIST');
+        this.removeStorageData('MENU_AUTH_LIST');
     },
 
     setSrvyTrgtList: function(srvyTrgtList) {
-        this.setLocalStorageData('SRVY_TRGT_LIST', {'SRVY_TRGT_LIST': srvyTrgtList})
+        this.setStorageData('SRVY_TRGT_LIST', {'SRVY_TRGT_LIST': srvyTrgtList})
     },
 
     getSrvyTrgtList: function() {
-        const data = this.getLocalStorageData('SRVY_TRGT_LIST');
+        const data = this.getStorageData('SRVY_TRGT_LIST');
         if ( !!data ) {
             return data['SRVY_TRGT_LIST']
         } else {
@@ -167,7 +167,7 @@ export const SessionUtil = {
     },
 
     clearSrvyTrgtList: function() {
-        this.removeLocalStorageData('SRVY_TRGT_LIST');
+        this.removeStorageData('SRVY_TRGT_LIST');
     },
     changeSrvyPrcsStat: function(srvyDivCd) {
         let list = this.getSrvyTrgtList();
