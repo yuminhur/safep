@@ -55,7 +55,7 @@ export default {
 			<router-link to="/home">
 				<img
 					class="logo"
-					:src="require('@/static/img/admin/logo.png')"
+					:src="require('@/static/img/admin/main_logo.png')"
 					alt="로고"
 				/>
 			</router-link>
