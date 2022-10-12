@@ -29,7 +29,7 @@
                             <tr>
                                 <th class="align_left">Key Issue</th>
                                 <th class="align_left">Index</th>
-                                <th class="align_left index_btn">Index 정의 및 참고사항</th>
+                                <th class="align_left index_btn_minus">Index 정의 및 참고사항</th>
                                 <th class="align_center">단위</th>
                                 <th class="align_right">2019</th>
                                 <th class="align_right">2020</th>

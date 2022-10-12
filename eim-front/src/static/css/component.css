@@ -201,7 +201,7 @@
 }
 
 /* table 내 index 정의 및 참고사항 버튼 서식 */
-.pn_border_box .p-panel .table_scroll table thead th.index_btn::after{
+.pn_border_box .p-panel .table_scroll table thead th.index_btn_minus::after{
     content: "";
     width: 20px;
     height: 20px;
@@ -209,6 +209,20 @@
     top: calc(50% - 10px);
     right: 10px;
     background-image: url(../img/custom/index_btn_minus.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    cursor: pointer;
+}
+
+.pn_border_box .p-panel .table_scroll table thead th.index_btn_plus::after{
+    content: "";
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    top: calc(50% - 10px);
+    right: 10px;
+    background-image: url(../img/custom/index_btn_plus.png);
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
