@@ -322,31 +322,31 @@
                     <tr>
                         <td class="descript_wrap">
                             <div class="description">
-                                <div class="dot_text">1.</div>
+                                <div>1.</div>
                                 <div>
                                     {{dscr.str1}}
                                 </div>
                             </div>
                             <div class="description">
-                                <div class="dot_text">2.</div>
+                                <div>2.</div>
                                 <div>
                                     {{dscr.str2}}
                                 </div>
                             </div>
                             <div class="description">
-                                <div class="dot_text">3.</div>
+                                <div>3.</div>
                                 <div>
                                     {{dscr.str3}}
                                 </div>
                             </div>
                             <div class="description">
-                                <div class="dot_text">4.</div>
+                                <div>4.</div>
                                 <div>
                                     {{dscr.str4}}
                                 </div>
                             </div>
                             <div class="description">
-                                <div class="dot_text">5.</div>
+                                <div>5.</div>
                                 <div>
                                     {{dscr.str5}}
                                 </div>
@@ -741,31 +741,31 @@
                             <tr>
                                 <td class="descript_wrap">
                                     <div class="description">
-                                        <div class="dot_text">1.</div>
+                                        <div>1.</div>
                                         <div>
                                             {{dscr.str1}}
                                         </div>
                                     </div>
                                     <div class="description">
-                                        <div class="dot_text">2.</div>
+                                        <div>2.</div>
                                         <div>
                                             {{dscr.str2}}
                                         </div>
                                     </div>
                                     <div class="description">
-                                        <div class="dot_text">3.</div>
+                                        <div>3.</div>
                                         <div>
                                             {{dscr.str3}}
                                         </div>
                                     </div>
                                     <div class="description">
-                                        <div class="dot_text">4.</div>
+                                        <div>4.</div>
                                         <div>
                                             {{dscr.str4}}
                                         </div>
                                     </div>
                                     <div class="description">
-                                        <div class="dot_text">5.</div>
+                                        <div>5.</div>
                                         <div>
                                             {{dscr.str5}}
                                         </div>
