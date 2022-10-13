@@ -190,11 +190,7 @@ export default {
             await $this.initData();
             $this.initCodeList();
             $this.searchPrpsStat(true);
-        }
-      , formatDt(data){
-        
-        return DateUtil.getDate(data);
-      }  
+        }  
       , async initData(){
             let $this = this;
             //사용자_ID
@@ -258,6 +254,10 @@ export default {
             $this.params.currentIndex = event.page;
             $this.searchPrpsStat(false);
         }
+        //일자포맷('YYYY-MM-DD')
+      , formatDt(data){
+            return DateUtil.getDate(data);
+      }
     }
   , watch: {
         'params.prpsRegDtFr':function(newVal){
