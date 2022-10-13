@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="stnd.menuMng">
+	
+	<!-- 메뉴_관리 조회 : menuBase -->
+	<select id="searchMenuBaseList" resultType="MybatisMap">
+	SELECT      MENU_NO,
+	            UPPR_MENU_NO,
+	            MENU_URL,
+	            MENU_NM,
+	            MENU_DESC,
+	            SORT_ORDR,
+	            USE_YN,
+	            CREAT_USER_ID,
+	            UPDATE_USER_ID
+	FROM        SHEM_MGT.EIM_MENU
+	<where>
+		<if test=" menuNo != '' and menuNo != null ">
+	            (MENU_NO LIKE UPPER('%'||#{menuNo}||'%') OR MENU_NO LIKE LOWER('%'||#{menuNo}||'%')
+			OR  MENU_NM LIKE UPPER('%'||#{menuNo}||'%') OR MENU_NM LIKE LOWER('%'||#{menuNo}||'%'))
+		</if>
+	</where>
+	ORDER BY    MENU_NO, UPPR_MENU_NO, SORT_ORDR, CREAT_DT
+	</select>
+	
+	<!-- 메뉴_관리 중복 체크 : menuBase -->
+	<select id="chkDupSaveBase" resultType="int">
+	SELECT      COUNT(1)
+	FROM        SHEM_MGT.EIM_MENU
+	WHERE       MENU_NO = #{menuNo}
+	</select>
+	
+	<insert id="insertMenuBaseList" parameterType="MybatisMap">
+	INSERT INTO SHEM_MGT.EIM_MENU
+	            (
+	            MENU_NO,
+	            UPPR_MENU_NO,
+	            MENU_URL,
+	            MENU_NM,
+	            MENU_DESC,
+	            SORT_ORDR,
+	            USE_YN,
+	            CREAT_USER_ID,
+	            UPDATE_USER_ID
+	            )
+	VALUES      (
+	            UPPER(TRIM(#{menuNo})),
+	            UPPER(TRIM(#{upprMenuNo})),
+	            TRIM(#{menuUrl}),
+	            TRIM(#{menuNm}),
+	            #{menuDesc},
+	            ${sortOrdr},
+	            #{useYn},
+	            #{creatUserId},
+	            #{updateUserId}
+	            )
+	</insert>
+	
+	<update id="updateMenuBaseList" parameterType="MybatisMap">
+	UPDATE      SHEM_MGT.EIM_MENU
+	SET         MENU_URL    = TRIM(#{menuUrl}),
+	            MENU_NM     = TRIM(#{menuNm}),
+	            MENU_DESC   = #{menuDesc},
+	            SORT_ORDR   = ${sortOrdr},
+	            USE_YN      = #{useYn},
+	            UPDATE_USER_ID = #{updateUserId}
+	WHERE       MENU_NO     = #{menuNo}
+	</update>
+	
+	<update id="deleteMenuBaseList" parameterType="MybatisMap">
+	</update>
+	
+</mapper>

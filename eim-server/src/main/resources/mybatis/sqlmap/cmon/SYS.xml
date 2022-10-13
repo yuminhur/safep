@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="SYS">
+	
+	<!-- io.clayon.devops.model.handler.TimestampHandler -->
+	<resultMap type="MybatisMap" id="defaultMap">
+		<!-- <result column="REG_DTTM" property="regDttm" typeHandler="com.dksys.handler.TimestampHandler" />
+		<result column="UPT_DTTM" property="uptDttm" typeHandler="com.dksys.handler.TimestampHandler" /> -->
+	</resultMap>
+	
+	<sql id="PAGE">
+	,_TMP_SEQ AS
+	(
+		SELECT ROWNUM AS _SEQ, A.*
+		FROM   _TMP A
+	)
+	SELECT *
+	FROM   _TMP_SEQ
+	WHERE  _SEQ > #{currentIndex} * #{rowCount}
+	AND    _SEQ &lt;= #{currentIndex} * #{rowCount} + #{rowCount} 
+	</sql>
+	
+</mapper>

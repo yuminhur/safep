@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="file">
+    
+    <insert id="insertTbShemFile">
+		<selectKey keyProperty="fileNo" resultType="int" order="BEFORE">
+		SELECT CASE WHEN MAX(FILE_NO) IS NULL THEN 1
+					ELSE MAX(FILE_NO) + 1
+			   END
+		FROM   SHEM_MGT.EIM_FILE
+		</selectKey>
+
+	INSERT INTO SHEM_MGT.EIM_FILE
+	(
+		 FILE_NO
+		,SYS_DIV_CD
+		,FILE_ROUT
+		,PHGI_FILE_NM
+		,LOGI_FILE_NM
+		,EXT_NM
+		,DEL_YN
+		,CREAT_DT
+		,CREAT_USER_ID
+		,UPDATE_DT
+		,UPDATE_USER_ID
+	)
+	VALUES
+	(
+		 #{fileNo}
+		,#{sysDivCd}
+		,#{fileRout}
+		,#{phgiFileNm}
+		,#{logiFileNm}
+		,#{extNm}
+		,'N'
+		,SYSDATE
+		,#{creatUserId}
+		,SYSDATE
+		,#{updateUserId}
+	)    
+    </insert>
+    
+</mapper>

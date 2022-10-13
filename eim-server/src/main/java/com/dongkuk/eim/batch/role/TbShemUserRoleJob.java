@@ -1,0 +1,44 @@
+package com.dongkuk.eim.batch.role;
+
+import javax.annotation.Resource;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.mybatis.spring.SqlSessionTemplate;
+import org.springframework.stereotype.Component;
+
+@Component
+public class TbShemUserRoleJob
+{
+	private final Logger log = LogManager.getLogger(this.getClass());
+	
+	@Resource(name="batchSqlSessionTemplate")
+    private SqlSessionTemplate shemDao;
+	
+	public void process(String stndDt) throws Exception
+	{
+		log.info("process start [{}]", this.getClass().getName(), stndDt);
+		
+		// SYS 제외하고 모두 삭제
+		shemDao.insert("eim.main.deleteTbShemUserRole");
+		
+		// 운영관리자 등록(안전환경기획팀)
+		shemDao.insert("eim.main.saveOperTbShemUserRole");
+		
+		// 사업장 운영관리자 등록(사업장의 안전환경팀) 
+		shemDao.insert("eim.main.saveSoperTbShemUserRole");
+		
+		// 일반 사용자 등록
+		shemDao.insert("eim.main.saveUserTbShemUserRole");
+		
+		// VIP 등록
+		shemDao.insert("eim.main.saveVipTbShemUserRole");
+		
+		log.info("prcess end");
+	}
+	
+	public void updatePswd() throws Exception
+	{
+		shemDao.update("eim.main.updatePswd");
+	}
+}
