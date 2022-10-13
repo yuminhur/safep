@@ -18,7 +18,6 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.dksys.shem.exception.BizException;
 import com.dksys.shem.util.XUtil;
-//import com.dksys.shem.web.cmon.vo.F‎ileVO;
 
 @Service("fileService")
 public class FileServiceImpl implements FileService
@@ -28,11 +27,6 @@ public class FileServiceImpl implements FileService
 	@Resource(name="sqlSessionTemplate")
 	private SqlSessionTemplate dao;
 
-//	public void uploadFile(F‎ileVO vo) throws BizException
-//	{
-//		
-//	}
-	
 	public void uploadFile(MultipartFile[] files, Map<String, Object> params) throws BizException
 	{
 		List<Map<String, Object>> fileInfoList = this.upload(files, params);
@@ -96,7 +90,6 @@ public class FileServiceImpl implements FileService
 
 	private void saveTbShemFile(List<Map<String,Object>> fileInfoList) throws BizException
 	{
-
 		if(fileInfoList.size()>0) {
 			for(Map<String, Object> map : fileInfoList) {
 				dao.insert("file.insertTbShemFile", map);
