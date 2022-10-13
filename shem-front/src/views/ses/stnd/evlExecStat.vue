@@ -141,6 +141,7 @@ export default {
       , async searchEvlExecStat(isSearch){
             let $this = this;
 
+            $this.params.expandedKeys = {}
             if (isSearch)
             {
                 $this.params.currentIndex = 0;
@@ -208,7 +209,7 @@ export default {
         //평가실시현황상세 조회
       , searchEvlExecDetl(srvyNo){
             let $this = this;
-
+        
             let params = {srvyNo : srvyNo};
             $this.doPost("/ses/stnd/evlExecStat/searchEvlExecDetl.ss", params).then(function(response)
             {
