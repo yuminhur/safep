@@ -101,9 +101,21 @@
                             <span>{{data.prpsTitl}}</span>   
                         </div>
                     </template></Column> 
-                <Column field="prpsRegDt"        style="width:8.3%"/> 
+                <Column style="width:8.3%">
+                    <template #body="{data}">
+                        <div>
+                            <span>{{formatDt(data.prpsRegDt)}}</span>
+                        </div>
+                    </template>
+                </Column>
                 <Column field="prpsUserNm"       style="width:8.3%"/> 
-                <Column field="realCplDt"        style="width:8.3%"/> 
+                <Column style="width:8.3%">
+                    <template #body="{data}">
+                        <div>
+                            <span>{{formatDt(data.realCplDt)}}</span>
+                        </div>
+                    </template>
+                </Column> 
                 <template #empty>
                     <div class="nodata_alret" style="background-color:#fff;margin-top:20px">{{paging.noData}}</div>
                 </template>
@@ -179,6 +191,10 @@ export default {
             $this.initCodeList();
             $this.searchPrpsStat(true);
         }
+      , formatDt(data){
+        
+        return DateUtil.getDate(data);
+      }  
       , async initData(){
             let $this = this;
             //사용자_ID
