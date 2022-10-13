@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="dataSourceStorageLocal" created-in="IU-212.5712.43">
+    <data-source name="SHEM_MGT-DEV" uuid="8f76b5ea-7830-4665-a6d7-3fba27bdeeb5">
+      <database-info product="Tibero" version="6" jdbc-version="4.0" driver-name="Tibero Tibero_6.0.154243_JDBC_1.6_release_20180727" driver-version="6.0. " dbms="TIBERO" exact-version="6.0" exact-driver-version="6.0">
+        <extra-name-characters>$#</extra-name-characters>
+        <identifier-quote-string>&quot;</identifier-quote-string>
+      </database-info>
+      <case-sensitivity plain-identifiers="upper" quoted-identifiers="exact" />
+      <secret-storage>master_key</secret-storage>
+      <user-name>SHEM_MGT</user-name>
+      <schema-mapping>
+        <introspection-scope>
+          <node kind="database" qname="@">
+            <node kind="schema" qname="@" />
+          </node>
+        </introspection-scope>
+      </schema-mapping>
+    </data-source>
+  </component>
+</project>
