@@ -388,6 +388,7 @@
 		                                            AND    X.SRVY_NO     = NH.SRVY_NO
 		                                            AND    X.TRGT_DIV_CD = NH.TRGT_DIV_CD)
 			WHERE  1=1
+			AND    SB.DEL_YN ='N'
 			)  SELECT * FROM CHILD_TEMP 
 				UNION ALL
 				SELECT * FROM PARENT_TMP
