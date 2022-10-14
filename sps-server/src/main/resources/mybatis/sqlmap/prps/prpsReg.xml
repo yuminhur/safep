@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="prps.prpsReg">
+
+    <select id="searchPrpsInfo" resultType="MybatisMap">
+		SELECT      PRPS_NO,
+		            PRPS_PRCS_STAT_CD,
+		            PRPR_DVSN_ORG_ID,
+		            PRPR_DVSN_ORG_NM,
+		            PRPR_MAIL_ADDR,
+		            PRPS_USER_ID,
+		            PRPS_USER_NM,
+		            PRPS_TYPE_CD,
+		            SAFE_GRAD_CD,
+		            WORK_AREA_CD,
+		            DETL_PLAC,
+		            MY_IMPR_YN,
+		            PRPS_TITL,
+		            PRPS_CNTN,
+		            IMPR_PLAN,
+		            IMPR_BEFR_CNTN,
+		            IMPR_AFTR_CNTN,
+		            PRPS_REG_DT,
+		            EPCT_CPL_DT,
+		            REAL_CPL_DT,
+		            PRPR_EVL_CD,
+		            PRPR_EVL_CNTN,
+		            DEL_YN
+		FROM        SHEM_SAFETY.TB_SPS_PRPS
+		WHERE       1=1
+		AND         PRPS_NO = ${prpsNo}
+    </select>
+
+
+</mapper>
