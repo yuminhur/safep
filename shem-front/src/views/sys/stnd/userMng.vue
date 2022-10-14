@@ -12,6 +12,10 @@
                     <span class="dot_text">성명</span>
                     <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.displayName"  placeholder="성명" v-on:keyup.enter="searchUserList(true)" />
                 </li>
+                <li>
+                    <span class="dot_text">ID</span>
+                    <InputText class="p-inputtext-sm" style="border-color:#e3e3e3 !important" type="text" v-model="params.socialPerId"  placeholder="ID" v-on:keyup.enter="searchUserList(true)" />
+                </li>
                 <li><a class="search_btn" v-on:click="searchUserList(true)">검색</a></li>
             </ul>
         </div>
@@ -90,6 +94,7 @@ export default{
               , first         : 0
               , unitFullName  : "" //사용자_부서
               , displayName   : "" //사용자_명
+              , socialPerId   : "" //사용자_ID
             },
             codes :{
                 userList      : [] //사용자_목록
