@@ -5,13 +5,14 @@ import java.util.Map;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.dksys.shem.api.domain.RtnMsg;
 import com.dksys.shem.exception.BizException;
+import com.dksys.shem.web.cmon.service.FileService;
 import com.dksys.shem.web.cmon.vo.FileVO;
 
 
@@ -44,18 +45,30 @@ public class FileUploadController
 //
 //	}
 	
+	@Autowired
+	private FileService fileService;
+	
 	@RequestMapping("/V1/filesUpload.sm")
-	public Map<String, Object> filesUpload(@RequestBody FileVO files) throws BizException {
+	public RtnMsg filesUpload(@RequestBody FileVO files) {
 		
 		log.info("shem-server filesUpload");
+		
+		RtnMsg rtnMsg = new RtnMsg();
 		
 		FileVO fileVO = files;
 		
 		Map<String, Object> rtnMap = new HashMap<>();
 		
-		rtnMap.put("reuslt", "filesUpload Succes");
+		try {
+			
+			fileService.uploadFile(files.getFiles()[0], files.getParams());
+			
+		} catch ( BizException e ) {
+			rtnMsg.setRtnCd("ECOM999");
+			rtnMsg.setRtnMsg("오류임");
+		}
 		
-		return rtnMap;
+		return rtnMsg;
 	}
 	
 }

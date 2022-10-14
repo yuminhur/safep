@@ -11,7 +11,10 @@ public interface FileService
 	public static final String SYS_DIV_SES  = "SES";
 	public static final String SYS_DIV_SPS  = "SPS";
 	public static final String SUB_DIV_PRPS = "PRPS";
-		
-	void uploadFile(MultipartFile[] files, Map<String, Object> params)  throws BizException;
+	
+	
+	void uploadFile(MultipartFile file, Map<String, Object> params)  throws BizException;
+	
+	void uploadFile(MultipartFile[] files, Map<String, Object> params) throws BizException;
 	
 }
