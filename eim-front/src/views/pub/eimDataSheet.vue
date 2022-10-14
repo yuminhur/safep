@@ -9,8 +9,15 @@
         </div>
  
         <div class="pn_border_box">
+
             <!-- 일반 -->
             <Panel header="일반" :toggleable="true" :collapsed="true">
+                <template #icons>
+                <button class="hide_btn">
+                    보기
+                </button>
+                </template>
+                
                 <div class="table_scroll">
                     <table>
                         <colgroup>
@@ -1377,6 +1384,8 @@ li {
             return {
                 list: 'none'
             }
-        }
+        },
+
+        
     };
 </script>
