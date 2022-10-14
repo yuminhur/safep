@@ -12,4 +12,7 @@ public interface UserMngService
 	
 	//사용자목록 조회cnt
 	int searchUserListTotalCount(Map<String, Object> params) throws BizException;
+	
+	//비밀번호초기화
+	void savePwInit(Map<String, Object> params) throws BizException;
 }

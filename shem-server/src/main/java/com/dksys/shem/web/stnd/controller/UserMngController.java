@@ -45,5 +45,15 @@ public class UserMngController
 		rtnMsg.setRtnData(rtnMap);
 		return rtnMsg;
 	}
+	
+	//비밀번호초기화
+	@RequestMapping("/stnd/userMng/pwInit.sm")
+	public RtnMsg<Map<String, Object>> pwInit(@RequestBody Map<String, Object> params) throws BizException
+	{
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+		userMngService.savePwInit(params);
+		
+		return rtnMsg;
+	}
 }
 

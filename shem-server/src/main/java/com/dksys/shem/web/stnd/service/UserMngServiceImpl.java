@@ -31,4 +31,16 @@ public class UserMngServiceImpl implements UserMngService
     {
        return dao.selectOne("stnd.userMng.searchUserListTotalCount", params);
     }
+    
+    //비밀번호초기화
+    public void savePwInit(Map<String, Object> params) throws BizException
+    {
+    	int saveCnt = 0;
+    	saveCnt += dao.update("stnd.userMng.savePwInit", params);
+    	
+    	if(saveCnt == 0) {
+    		throw new BizException("ECOM999", new String[] {"초기화 실패하였습니다"});
+    	}
+    	
+    }
 }
