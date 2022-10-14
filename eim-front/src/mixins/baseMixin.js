@@ -22,6 +22,10 @@ const baseMixin = {
 		};
 	},
 	computed: {
+		contextPath() {
+			const base = process.env.BASE_URL;
+			return base.substring(0, base.length - 1);
+		},
 		$layout() {
 			return this.$route?.['meta']?.layout;
 		},
@@ -126,10 +130,10 @@ const baseMixin = {
 		*/
 
 		doPost: function (url, data) {
-			return axios.post(url, data);
+			return axios.post(this.contextPath + url, data);
 		},
 		doGet: function (url, data) {
-			return axios.get(url, data);
+			return axios.get(this.contextPath + url, data);
 		},
 
 		doPostForm: function (url, data) {

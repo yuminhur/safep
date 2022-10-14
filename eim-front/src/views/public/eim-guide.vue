@@ -13,7 +13,7 @@ export default {
 
 <template>
 	<div class="manager_btn">
-		<button type="button" @click="$router.push('/eim/login')">
+		<button type="button" @click="$router.push('/login')">
 			ESG Data 관리자로 이동
 		</button>
 	</div>

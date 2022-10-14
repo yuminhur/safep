@@ -51,20 +51,21 @@ export default {
 						<colgroup>
 							<col style="width: 160px" />
 							<col style="width: 240px" />
-							<col />
+							<col style="min-width: 200px" />
+							<col style="width: 90px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
-							<col style="width: 103px" />
-							<col style="width: 110px" />
-							<col style="width: 110px" />
+							<col style="width: 60px" />
+							<col style="width: 60px" />
 						</colgroup>
-
 						<thead>
 							<tr>
 								<th class="align_left">Key Issue</th>
 								<th class="align_left">Index</th>
-								<th class="align_left index_btn">Index 정의 및 참고사항</th>
+								<th class="align_left index_btn_minus">
+									Index 정의 및 참고사항
+								</th>
 								<th class="align_center">단위</th>
 								<th class="align_right">2019</th>
 								<th class="align_right">2020</th>
@@ -73,7 +74,6 @@ export default {
 								<th class="align_center">Link</th>
 							</tr>
 						</thead>
-
 						<tbody>
 							<tr>
 								<td class="align_left">ESG 정보공개</td>
@@ -86,10 +86,20 @@ export default {
 								<td class="align_right">1234567</td>
 								<td class="align_right">1234567</td>
 								<td class="align_right">1234567</td>
-								<td class="align_center"></td>
-								<td class="align_center"></td>
+								<td class="align_center files_btn">
+									<a href="#" title="파일다운로드">
+										<i class="pi pi-file"></i>
+									</a>
+								</td>
+								<td class="align_center link_btn">
+									<a href="#" title="링크바로가기">
+										<img
+											src="../../static/img/custom/link_btn.png"
+											alt="linkicon"
+										/>
+									</a>
+								</td>
 							</tr>
-
 							<tr>
 								<td class="align_left">ESG 정보공개</td>
 								<td class="align_left">지속가능경영보고서 공개</td>
@@ -101,23 +111,21 @@ export default {
 								<td class="align_center"></td>
 								<td class="align_center"></td>
 							</tr>
-
 							<tr>
 								<td class="align_left">ESG 전담조직</td>
 								<td class="align_left">ESG 총괄조직</td>
-								<td class="align_left">-</td>
-								<td class="align_center">-</td>
-								<td class="align_right">-</td>
-								<td class="align_right">-</td>
-								<td class="align_right">-</td>
+								<td class="align_left">&check;</td>
+								<td class="align_center">&check;</td>
+								<td class="align_right">&check;</td>
+								<td class="align_right">&check;</td>
+								<td class="align_right">&check;</td>
 								<td class="align_center"></td>
 								<td class="align_center"></td>
 							</tr>
-
 							<tr>
 								<td class="align_left">ESG 전담조직</td>
 								<td class="align_left">윤리경영 전담조직</td>
-								<td class="align_left">-</td>
+								<td class="align_left">&check;</td>
 								<td class="align_center">-</td>
 								<td class="align_right">-</td>
 								<td class="align_right">-</td>
@@ -137,15 +145,14 @@ export default {
 						<colgroup>
 							<col style="width: 160px" />
 							<col style="width: 240px" />
-							<col />
+							<col style="min-width: 200px" />
+							<col style="width: 90px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
-							<col style="width: 103px" />
-							<col style="width: 110px" />
-							<col style="width: 110px" />
+							<col style="width: 60px" />
+							<col style="width: 60px" />
 						</colgroup>
-
 						<thead>
 							<tr>
 								<th class="align_left">Key Issue</th>
@@ -159,7 +166,6 @@ export default {
 								<th class="align_center">Link</th>
 							</tr>
 						</thead>
-
 						<tbody>
 							<tr>
 								<td class="align_left">ESG 정보공개</td>
@@ -223,15 +229,14 @@ export default {
 						<colgroup>
 							<col style="width: 160px" />
 							<col style="width: 240px" />
-							<col />
+							<col style="min-width: 200px" />
+							<col style="width: 90px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
-							<col style="width: 103px" />
-							<col style="width: 110px" />
-							<col style="width: 110px" />
+							<col style="width: 60px" />
+							<col style="width: 60px" />
 						</colgroup>
-
 						<thead>
 							<tr>
 								<th class="align_left">Key Issue</th>
@@ -245,7 +250,6 @@ export default {
 								<th class="align_center">Link</th>
 							</tr>
 						</thead>
-
 						<tbody>
 							<tr>
 								<td class="align_left">ESG 정보공개</td>
@@ -261,7 +265,6 @@ export default {
 								<td class="align_center"></td>
 								<td class="align_center"></td>
 							</tr>
-
 							<tr>
 								<td class="align_left">ESG 정보공개</td>
 								<td class="align_left">지속가능경영보고서 공개</td>
@@ -309,13 +312,13 @@ export default {
 						<colgroup>
 							<col style="width: 160px" />
 							<col style="width: 240px" />
-							<col width />
+							<col style="min-width: 200px" />
+							<col style="width: 90px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
-							<col style="width: 103px" />
-							<col style="width: 110px" />
-							<col style="width: 110px" />
+							<col style="width: 60px" />
+							<col style="width: 60px" />
 						</colgroup>
 
 						<thead>
@@ -395,13 +398,13 @@ export default {
 						<colgroup>
 							<col style="width: 160px" />
 							<col style="width: 240px" />
-							<col width />
+							<col style="min-width: 200px" />
+							<col style="width: 90px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
-							<col style="width: 103px" />
-							<col style="width: 110px" />
-							<col style="width: 110px" />
+							<col style="width: 60px" />
+							<col style="width: 60px" />
 						</colgroup>
 
 						<thead>
@@ -481,13 +484,13 @@ export default {
 						<colgroup>
 							<col style="width: 160px" />
 							<col style="width: 240px" />
-							<col width />
+							<col style="min-width: 200px" />
+							<col style="width: 90px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
-							<col style="width: 103px" />
-							<col style="width: 110px" />
-							<col style="width: 110px" />
+							<col style="width: 60px" />
+							<col style="width: 60px" />
 						</colgroup>
 
 						<thead>
@@ -567,13 +570,13 @@ export default {
 						<colgroup>
 							<col style="width: 160px" />
 							<col style="width: 240px" />
-							<col width />
+							<col style="min-width: 200px" />
+							<col style="width: 90px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
-							<col style="width: 103px" />
-							<col style="width: 110px" />
-							<col style="width: 110px" />
+							<col style="width: 60px" />
+							<col style="width: 60px" />
 						</colgroup>
 
 						<thead>
@@ -653,13 +656,13 @@ export default {
 						<colgroup>
 							<col style="width: 160px" />
 							<col style="width: 240px" />
-							<col width />
+							<col style="min-width: 200px" />
+							<col style="width: 90px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
-							<col style="width: 103px" />
-							<col style="width: 110px" />
-							<col style="width: 110px" />
+							<col style="width: 60px" />
+							<col style="width: 60px" />
 						</colgroup>
 
 						<thead>
@@ -743,13 +746,13 @@ export default {
 						<colgroup>
 							<col style="width: 160px" />
 							<col style="width: 240px" />
-							<col width />
+							<col style="min-width: 200px" />
+							<col style="width: 90px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
-							<col style="width: 103px" />
-							<col style="width: 110px" />
-							<col style="width: 110px" />
+							<col style="width: 60px" />
+							<col style="width: 60px" />
 						</colgroup>
 
 						<thead>
@@ -829,13 +832,13 @@ export default {
 						<colgroup>
 							<col style="width: 160px" />
 							<col style="width: 240px" />
-							<col width />
+							<col style="min-width: 200px" />
+							<col style="width: 90px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
-							<col style="width: 103px" />
-							<col style="width: 110px" />
-							<col style="width: 110px" />
+							<col style="width: 60px" />
+							<col style="width: 60px" />
 						</colgroup>
 
 						<thead>
@@ -915,13 +918,13 @@ export default {
 						<colgroup>
 							<col style="width: 160px" />
 							<col style="width: 240px" />
-							<col width />
+							<col style="min-width: 200px" />
+							<col style="width: 90px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
-							<col style="width: 103px" />
-							<col style="width: 110px" />
-							<col style="width: 110px" />
+							<col style="width: 60px" />
+							<col style="width: 60px" />
 						</colgroup>
 
 						<thead>
@@ -1001,13 +1004,13 @@ export default {
 						<colgroup>
 							<col style="width: 160px" />
 							<col style="width: 240px" />
-							<col width />
+							<col style="min-width: 200px" />
+							<col style="width: 90px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
-							<col style="width: 103px" />
-							<col style="width: 110px" />
-							<col style="width: 110px" />
+							<col style="width: 60px" />
+							<col style="width: 60px" />
 						</colgroup>
 
 						<thead>
@@ -1087,13 +1090,13 @@ export default {
 						<colgroup>
 							<col style="width: 160px" />
 							<col style="width: 240px" />
-							<col width />
+							<col style="min-width: 200px" />
+							<col style="width: 90px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
-							<col style="width: 103px" />
-							<col style="width: 110px" />
-							<col style="width: 110px" />
+							<col style="width: 60px" />
+							<col style="width: 60px" />
 						</colgroup>
 
 						<thead>
@@ -1173,13 +1176,13 @@ export default {
 						<colgroup>
 							<col style="width: 160px" />
 							<col style="width: 240px" />
-							<col width />
+							<col style="min-width: 200px" />
+							<col style="width: 90px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
-							<col style="width: 103px" />
-							<col style="width: 110px" />
-							<col style="width: 110px" />
+							<col style="width: 60px" />
+							<col style="width: 60px" />
 						</colgroup>
 
 						<thead>
@@ -1259,13 +1262,13 @@ export default {
 						<colgroup>
 							<col style="width: 160px" />
 							<col style="width: 240px" />
-							<col width />
+							<col style="min-width: 200px" />
+							<col style="width: 90px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
-							<col style="width: 103px" />
-							<col style="width: 110px" />
-							<col style="width: 110px" />
+							<col style="width: 60px" />
+							<col style="width: 60px" />
 						</colgroup>
 
 						<thead>
@@ -1345,13 +1348,13 @@ export default {
 						<colgroup>
 							<col style="width: 160px" />
 							<col style="width: 240px" />
-							<col width />
+							<col style="min-width: 200px" />
+							<col style="width: 90px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
-							<col style="width: 103px" />
-							<col style="width: 110px" />
-							<col style="width: 110px" />
+							<col style="width: 60px" />
+							<col style="width: 60px" />
 						</colgroup>
 
 						<thead>
