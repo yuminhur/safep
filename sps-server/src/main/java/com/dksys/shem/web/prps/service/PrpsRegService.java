@@ -5,6 +5,10 @@ import com.dksys.shem.exception.BizException;
 
 public interface PrpsRegService {
 	
-	public Map<String, Object> searchPrpsInfo(Map<String, Object> params) throws BizException;
+	public Map<String, Object> searchPrpsRegInfo(Map<String, Object> params) throws BizException;
+	
+	void deletePrpsRegInfo(Map<String, Object> params) throws BizException;
+	
+	void insertPrpsRegInfo(Map<String, Object> params) throws BizException;
 
 }

@@ -16,19 +16,41 @@ import com.dksys.shem.web.prps.service.PrpsRegService;
 public class PrpsRegController {
 	
 	@Autowired
-	private static PrpsRegService prpsRegService; 
+	private PrpsRegService prpsRegService; 
 	
-	@RequestMapping("/sps/prpsReg/searchPrpsInfo")
-	public RtnMsg<Map<String, Object>> searchPrpsInfo(@RequestBody Map<String, Object> params) throws BizException {
+	@RequestMapping("/sps/prps/prpsReg/searchPrpsRegInfo.sp")
+	public RtnMsg<Map<String, Object>> searchPrpsRegInfo(@RequestBody Map<String, Object> params) throws BizException {
 		
 		Map<String, Object> rtnMap = new HashMap<>();		
-		rtnMap.put("prpsInfo", prpsRegService.searchPrpsInfo(params));
+		rtnMap.put("prpsRegInfo", prpsRegService.searchPrpsRegInfo(params));
 		
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();		
 		rtnMsg.setRtnData(rtnMap);
 		
 		return rtnMsg;
 		
+	}
+	
+	@RequestMapping("/sps/prps/prpsReg/deletePrpsRegInfo.sp")
+	public RtnMsg<Map<String, Object>> deletePrpsRegInfo(@RequestBody Map<String, Object> params) throws BizException {
+		
+		
+		prpsRegService.deletePrpsRegInfo(params);
+		
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+		
+		return rtnMsg;
+		
+	}
+	
+	@RequestMapping("/sps/prps/prpsReg/insertPrpsRegInfo.sp")
+	public RtnMsg<Map<String, Object>> insertPrpsRegInfo(@RequestBody Map<String, Object> params) throws BizException {
+		
+		prpsRegService.insertPrpsRegInfo(params);
+		
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+		
+		return rtnMsg;
 	}
 
 }
