@@ -67,6 +67,7 @@
                             <router-link to="/sys/stnd/menuRoleMng">메뉴 역할 관리</router-link>
                             <router-link to="/sys/stnd/userRoleMng">사용자 역할 관리</router-link>
                             <router-link to="/sys/stnd/cmonCdMng">공통 코드 관리</router-link>
+                            <router-link to="/sys/stnd/userMng">사용자 관리</router-link>
                         </div>
                     </li>
                 </ul>

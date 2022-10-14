@@ -48,5 +48,15 @@ export default [
             requiresAuth : true,
             menuNo       : 'S100050'
         }
+    },
+    // 사용자 관리
+    {
+        path     : '/sys/stnd/userMng',
+        name     : 'stnd/userMng',
+        component: () => import('@/views/sys/stnd/userMng.vue'),
+        meta     : {
+            requiresAuth : true,
+            menuNo       : 'S100060'
+        }
     }
 ]
