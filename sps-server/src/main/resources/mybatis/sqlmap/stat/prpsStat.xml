@@ -70,37 +70,11 @@
     )
 	</sql>
 	
-	<resultMap type="HashMap" id="searchPrpsStat">
-		<result property="prpsNo"           column="PRPS_NO"              jdbcType="VARCHAR"  />
-		<result property="prpsPrcsStatCd"   column="PRPS_PRCS_STAT_CD"    jdbcType="VARCHAR" />
-		<result property="prpsPrcsStatCdNm" column="PRPS_PRCS_STAT_CD_NM" jdbcType="VARCHAR" />
-		<result property="prprDvsnOrgId"    column="PRPR_DVSN_ORG_ID"     jdbcType="VARCHAR" />
-		<result property="prprDvsnOrgNm"    column="PRPR_DVSN_ORG_NM"     jdbcType="VARCHAR" />
-		<result property="prprMailAddr"     column="PRPR_MAIL_ADDR"       jdbcType="VARCHAR" />
-		<result property="prpsUserId"       column="PRPS_USER_ID"         jdbcType="VARCHAR" />
-		<result property="prpsUserNm"       column="PRPS_USER_NM"         jdbcType="VARCHAR" />
-		<result property="prpsTypeCd"       column="PRPS_TYPE_CD"         jdbcType="VARCHAR" />		
-		<result property="prpsTypeCdNm"     column="PRPS_TYPE_CD_NM"      jdbcType="VARCHAR" />
-		<result property="chrgOrgNm"        column="CHRG_ORG_NM"          jdbcType="VARCHAR" />
-		<result property="chrgOrgId"        column="CHRG_ORG_ID"          jdbcType="VARCHAR" />
-		<result property="chrgUserId"       column="CHRG_USER_ID"         jdbcType="VARCHAR" />
-		<result property="chrgUserNm"       column="CHRG_USER_NM"         jdbcType="VARCHAR" />		
-		<result property="safeGradCd"       column="SAFE_GRAD_CD"         jdbcType="VARCHAR" />
-		<result property="safeGradCdNm"     column="SAFE_GRAD_CD_NM"      jdbcType="VARCHAR" />
-		<result property="workAreaCd"       column="WORK_AREA_CD"         jdbcType="VARCHAR" />
-		<result property="workAreaCdNm"     column="WORK_AREA_CD_NM"      jdbcType="VARCHAR" />
-		<result property="detlPlac"         column="DETL_PLAC"            jdbcType="VARCHAR" />
-		<result property="myImprYn"         column="MY_IMPR_YN"           jdbcType="CHAR"    />
-		<result property="prpsCntn"         column="PRPS_CNTN"            jdbcType="CLOB"    javaType="java.lang.String" />
-		<result property="prpsTitl"         column="PRPS_TITL"            jdbcType="VARCHAR" />
-		<result property="imprPlan"         column="IMPR_PLAN"            jdbcType="CLOB"    javaType="java.lang.String" />
-		<result property="imprBefrCntn"     column="IMPR_BEFR_CNTN"       jdbcType="CLOB"    javaType="java.lang.String" />
-		<result property="imprAftrCntn"     column="IMPR_AFTR_CNTN"       jdbcType="CLOB"    javaType="java.lang.String" />
-		<result property="prpsRegDt"        column="PRPS_REG_DT"          jdbcType="VARCHAR" />
-		<result property="epctCplDt"        column="EPCT_CPL_DT"          jdbcType="VARCHAR" />
-		<result property="realCplDt"        column="REAL_CPL_DT"          jdbcType="VARCHAR" />
-		<result property="prprEvlCd"        column="PRPR_EVL_CD"          jdbcType="VARCHAR" />
-		<result property="prprEvlCntn"      column="PRPR_EVL_CNTN"        jdbcType="VARCHAR" />
+	<resultMap type="MybatisMap" id="searchPrpsStat">
+		<result property="PRPS_CNTN"         column="PRPS_CNTN"            jdbcType="CLOB"    javaType="java.lang.String" />
+		<result property="IMPR_PLAN"         column="IMPR_PLAN"            jdbcType="CLOB"    javaType="java.lang.String" />
+		<result property="IMPR_BEFR_CNTN"    column="IMPR_BEFR_CNTN"       jdbcType="CLOB"    javaType="java.lang.String" />
+		<result property="IMPR_AFTR_CNTN"    column="IMPR_AFTR_CNTN"       jdbcType="CLOB"    javaType="java.lang.String" />
 	</resultMap>
 	
 	<!--제안현황 조회-->
