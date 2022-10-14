@@ -35,7 +35,7 @@
             :lazy="true" 
             :totalRecords="params.totalCount"
             :loading="params.loading"
-            @page="onPageBase($event)"
+            @page="onPage($event)"
             :rowHover="true" 
             :resizableColumns="true" 
             >   
@@ -112,13 +112,12 @@ export default{
         {
             let $this = this;
             $this.codes.userList = [];
-
-            if( !isSearch )
+            
+            if( isSearch )
             {
                 $this.params.currentIndex = 0;
                 $this.params.first        = 0;
-            }
-            
+            }            
             let params = _.extend({}, $this.paging, $this.params);
             
             $this.doPost("/sys/stnd/userMng/searchUserList.sm", params).then(function(response)
@@ -140,7 +139,7 @@ export default{
             console.log(data);
         },
         //페이징
-        onPageBase(event){
+        onPage(event){
             let $this = this;
             $this.params.currentIndex = event.page;
             $this.searchUserList(false);

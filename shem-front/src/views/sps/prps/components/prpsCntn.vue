@@ -2,15 +2,15 @@
         <div>
             <div>
                 <span class="dot_text">제목</span>
-                <InputText placeholder="담당 부서" v-model="prpsInfo.prpsTitl"/>
+                <InputText placeholder="제목" v-model="prpsInfo.prpsTitl"/>
             </div>
             <div class="left">
-                <span class="dot_text">내용</span>
-                <Textarea v-model="prpsInfo.prpsCntn"></Textarea>
+                <span class="dot_text">제안 내용</span>
+                <Textarea placeholder="제안 내용" v-model="prpsInfo.prpsCntn"></Textarea>
             </div>
             <div class="right">
                 <span class="dot_text">사진</span>
-                <Textarea  placeholder="담당 부서" v-model="prpsInfo.prpsCntn"  rows="5" cols="30" />
+                <FileUpload @select="getFiles" v-model="prpsCntnFileList"></FileUpload >
             </div>
         </div>
 </template>
@@ -19,16 +19,21 @@
 import baseMixins  from '@/views/mixins/baseMixins.vue'
 import InputText   from 'primevue/inputtext' 
 import Textarea    from 'primevue/textarea'
+import FileUpload from  '@/components/upload/FileUpload.vue'
 
 export default {
     mixins: [baseMixins]
-  , components: {InputText
-                ,Textarea  }
+  , components: {
+        InputText
+      , Textarea 
+      , FileUpload }
   , props : {
-    prpsInfo: Object
-  } 
-  , emits: ['update:prpsInfo']
-  , data: function() {
+        prpsInfo: Object
+      , prpsCntnFileList: Object } 
+  , emits: [
+        'update:prpsInfo'
+      , 'update:prpsCntnFileList'  ]
+  , data() {
 		return {
             params: {
                 prpsNo: ''
@@ -36,15 +41,18 @@ export default {
         }
     },
     methods: {
-        init: function() {
-
+        init() {
+        },
+        getFiles(files){
+            let $this = this;
+            $this.$emit('update:prpsCntnFileList',files);           
         }
     },
     watch: {
     
     },
-    mounted: function() {
-        
+    mounted() {
+        this.init();
     }   
 }
 </script>

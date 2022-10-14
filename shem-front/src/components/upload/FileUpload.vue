@@ -7,8 +7,8 @@
                     <span :class="advancedChooseIconClass"></span>
                     <span class="p-button-label">{{ chooseButtonLabel }}</span>
                 </span>
-                <FileUploadButton v-if="showUploadButton" :label="uploadButtonLabel" :icon="uploadIcon" @click="upload" :disabled="uploadDisabled" />
-                <FileUploadButton v-if="showCancelButton" :label="cancelButtonLabel" :icon="cancelIcon" @click="clear" :disabled="cancelDisabled" />
+                <!-- <FileUploadButton v-if="showUploadButton" :label="uploadButtonLabel" :icon="uploadIcon" @click="upload" :disabled="uploadDisabled" />
+                <FileUploadButton v-if="showCancelButton" :label="cancelButtonLabel" :icon="cancelIcon" @click="clear" :disabled="cancelDisabled" /> -->
             </slot>
         </div>
         <div ref="content" class="p-fileupload-content" @dragenter="onDragEnter" @dragover="onDragOver" @dragleave="onDragLeave" @drop="onDrop">
@@ -185,7 +185,7 @@ export default {
                     }
                 }
             }
-            this.$emit('select', { originalEvent: event, files: this.files });
+            this.$emit('select',this.files);
             if (this.fileLimit) {
                 this.checkFileLimit();
             }
@@ -353,25 +353,19 @@ export default {
             this.clearInputElement();
             let removedFile = this.files.splice(index, 1)[0];
             this.files = [...this.files];
-            this.$emit('remove', {
-                file: removedFile,
-                files: this.files
-            });
+            this.$emit('select', this.files);
         },
         removeUploadedFile(index) {
             let removedFile = this.uploadedFiles.splice(index, 1)[0];
             this.uploadedFiles = [...this.uploadedFiles];
-            this.$emit('removeUploadedFile', {
-                file: removedFile,
-                files: this.uploadedFiles
-            });
+            this.$emit('select', this.uploadedFiles);
         },
         clearInputElement() {
             this.$refs.fileInput.value = '';
         },
         clearIEInput() {
             if (this.$refs.fileInput) {
-                this.duplicateIEEvent = true; //IE11 fix to prevent onFileChange trigger again
+                this.duplicateIEEvent = false; //IE11 fix to prevent onFileChange trigger again
                 this.$refs.fileInput.value = '';
             }
         },

@@ -6,7 +6,7 @@
         </div>
         <div class="right2">
             <span class="dot_text">개선 후 사진</span>
-            <Textarea  placeholder="담당 부서" v-model="imprAftrFileList"  rows="5" cols="30" />
+            <FileUpload @select="getFiles" v-model="imprAftrFileList"></FileUpload>
         </div>
     </div>
 </template>
@@ -15,10 +15,13 @@
 import baseMixins from '@/views/mixins/baseMixins.vue'
 import { WebUtil } from '@/utils/webUtil.js'
 import Textarea    from 'primevue/textarea'
+import FileUpload  from '@/components/upload/FileUpload.vue'
 
 export default {
     mixins: [baseMixins]
-  , components: {Textarea}
+  , components: 
+        {  Textarea
+         , FileUpload}
   , props : {
         prpsInfo: Object
       , imprAftrFileList : Object  
@@ -26,7 +29,7 @@ export default {
   , emits: [
         'update:prpsInfo'
       , 'update:imprAftrFileList']
-  , data: function() {
+  , data() {
 		return {
             params: {
                 prpsNo: ''
@@ -34,15 +37,19 @@ export default {
         }
     },
     methods: {
-        init: function() {
+        init() {
 
+        },
+        getFiles(files){
+            let $this = this;
+            $this.$emit('update:imprAftrFileList', files);
         }
     },
     watch: {
     
     },
-    mounted: function() {
-
+    mounted() {
+        this.init();
     }   
 }
 </script>

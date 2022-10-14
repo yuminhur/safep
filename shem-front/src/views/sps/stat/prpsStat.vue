@@ -98,7 +98,7 @@
                 <Column style="width:11.3%">
                     <template  #body="{data}" >
                         <div @click="pageReDirection(data)">
-                            <span>{{data.prpsTitl}}</span>   
+                            <a>{{data.prpsTitl}}</a>   
                         </div>
                     </template></Column> 
                 <Column style="width:8.3%">
