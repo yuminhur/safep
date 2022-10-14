@@ -1,9 +1,8 @@
 package com.dongkuk.eim.web.stnd.controller;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import com.dongkuk.eim.api.domain.RtnMsg;
+import com.dongkuk.eim.exception.BizException;
+import com.dongkuk.eim.web.stnd.service.CmonCdMngService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -11,105 +10,94 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.dongkuk.eim.api.domain.RtnMsg;
-import com.dongkuk.eim.exception.BizException;
-import com.dongkuk.eim.web.stnd.service.CmonCdMngService;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 @RestController
-public class CmonCdMngController
-{
+@RequestMapping("/eim/sys")
+public class CmonCdMngController {
+
 	private final Logger log = LogManager.getLogger(this.getClass());
-	
+
 	@Autowired
 	private CmonCdMngService cmonCdMngService;
-	
+
 	// 공통_코드_관리 조회 : cmonCdGrp
-	@RequestMapping("/sys/stnd/cmonCdMng/searchCmonCdGrpList.sm")
-	public RtnMsg<Map<String, Object>> searchCmonCdGrpList(@RequestBody Map<String, Object> params) throws BizException
-	{	
+	@RequestMapping("/stnd/cmonCdMng/searchCmonCdGrpList.sm")
+	public RtnMsg<Map<String, Object>> searchCmonCdGrpList(@RequestBody Map<String, Object> params) throws BizException {
 		List<Map<String, Object>> cmonCdGrpList = cmonCdMngService.searchCmonCdGrpList(params);
-		
+
 		Map<String, Object> rtnMap = new HashMap<>();
 		rtnMap.put("cmonCdGrpList", cmonCdGrpList);
-		
-		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();		
+
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
 		rtnMsg.setRtnData(rtnMap);
-		
+
 		return rtnMsg;
 	}
-	
+
 	// 공통_코드_관리 중복 체크 : cmonCdGrp
-	@RequestMapping("/sys/stnd/cmonCdMng/chkDupSaveBase.sm")
-	public RtnMsg<Map<String, Object>> chkDupSaveBase(@RequestBody List<Map<String, Object>> params) throws BizException
-	{	
+	@RequestMapping("/stnd/cmonCdMng/chkDupSaveBase.sm")
+	public RtnMsg<Map<String, Object>> chkDupSaveBase(@RequestBody List<Map<String, Object>> params) throws BizException {
 		int dupCnt = 0;
-		
-		for(int i=0; i < params.size(); i++) {
+
+		for (int i = 0; i < params.size(); i++) {
 			dupCnt += cmonCdMngService.chkDupSaveBase(params.get(i));
 		}
-		
+
 		Map<String, Object> rtnMap = new HashMap<>();
 		rtnMap.put("dupCnt", dupCnt);
-		
-		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();		
+
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
 		rtnMsg.setRtnData(rtnMap);
-		
 		return rtnMsg;
 	}
-	
+
 	// 공통_코드_관리 저장 : cmonCdGrp
-	@RequestMapping("/sys/stnd/cmonCdMng/saveCmonCdGrpList.sm")
-	public RtnMsg<Map<String, Object>> saveCmonCdGrpList(@RequestBody List<Map<String, Object>> params) throws BizException
-	{	
-		cmonCdMngService.saveCmonCdGrpList(params);		
-		
+	@RequestMapping("/stnd/cmonCdMng/saveCmonCdGrpList.sm")
+	public RtnMsg<Map<String, Object>> saveCmonCdGrpList(@RequestBody List<Map<String, Object>> params) throws BizException {
+		cmonCdMngService.saveCmonCdGrpList(params);
 		return new RtnMsg<>();
 	}
-	
+
 	// 공통_코드_관리 조회 : cmonCdSpec
-	@RequestMapping("/sys/stnd/cmonCdMng/searchCmonCdSpecList.sm")
-	public RtnMsg<Map<String, Object>> searchCmonCdSpecList(@RequestBody Map<String, Object> params) throws BizException
-	{	
+	@RequestMapping("/stnd/cmonCdMng/searchCmonCdSpecList.sm")
+	public RtnMsg<Map<String, Object>> searchCmonCdSpecList(@RequestBody Map<String, Object> params) throws BizException {
 		List<Map<String, Object>> cmonCdSpecList = cmonCdMngService.searchCmonCdSpecList(params);
-		
+
 		Map<String, Object> rtnMap = new HashMap<>();
 		rtnMap.put("cmonCdSpecList", cmonCdSpecList);
-		
-		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();		
+
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
 		rtnMsg.setRtnData(rtnMap);
-		
 		return rtnMsg;
 	}
-	
+
 	// 공통_코드_관리 중복 체크 : cmonCdSpec
-	@RequestMapping("/sys/stnd/cmonCdMng/chkDupSaveDetl.sm")
-	public RtnMsg<Map<String, Object>> chkDupSaveDetl(@RequestBody List<Map<String, Object>> params) throws BizException
-	{
+	@RequestMapping("/stnd/cmonCdMng/chkDupSaveDetl.sm")
+	public RtnMsg<Map<String, Object>> chkDupSaveDetl(@RequestBody List<Map<String, Object>> params) throws BizException {
 		int dupCnt = 0;
-		
-		for(int i=0; i < params.size(); i++) {
+
+		for (int i = 0; i < params.size(); i++) {
 			dupCnt += cmonCdMngService.chkDupSaveDetl(params.get(i));
 		}
-		
+
 		Map<String, Object> rtnMap = new HashMap<>();
 		rtnMap.put("dupCnt", dupCnt);
-		
-		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();		
+
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
 		rtnMsg.setRtnData(rtnMap);
-		
-		return rtnMsg;
-	}	
-	
-	// 공통_코드_관리 저장 : cmonCdSpec
-	@RequestMapping("/sys/stnd/cmonCdMng/saveCmonCdSpecList.sm")
-	public RtnMsg<Map<String, Object>> saveCmonCdSpecList(@RequestBody List<Map<String, Object>> params) throws BizException
-	{	
-		cmonCdMngService.saveCmonCdSpecList(params);
-		
-		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
-		
+
 		return rtnMsg;
 	}
-	
-}
 
+	// 공통_코드_관리 저장 : cmonCdSpec
+	@RequestMapping("/stnd/cmonCdMng/saveCmonCdSpecList.sm")
+	public RtnMsg<Map<String, Object>> saveCmonCdSpecList(@RequestBody List<Map<String, Object>> params) throws BizException {
+		cmonCdMngService.saveCmonCdSpecList(params);
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+		return rtnMsg;
+	}
+
+}

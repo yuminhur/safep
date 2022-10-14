@@ -49,7 +49,7 @@
 	<select id="searchRoleCdList" resultType="MybatisMap">
 		SELECT RB.ROLE_CD              AS CD_VAL      --역할코드
              , RB.ROLE_NM              AS CD_NM       --역할명
-        FROM   SHEM_MGT.EIM_ROLE_BASE RB         --TB_SHEM_역할_기본
+        FROM   SHEM_MGT.EIM_ROLE RB         --TB_SHEM_역할_기본
         WHERE  1=1
 	</select>
 	

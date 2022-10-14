@@ -4,11 +4,36 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bde991b1-bcb5-4684-abab-31cea671bef5" name="Changes" comment="" />
+    <list default="true" id="bde991b1-bcb5-4684-abab-31cea671bef5" name="Changes" comment="초기설정">
+      <change beforePath="$PROJECT_DIR$" beforeDir="true" afterPath="$PROJECT_DIR$" afterDir="true" />
+      <change beforePath="$PROJECT_DIR$/.idea/sqldialects.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/sqldialects.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/EimServerApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/EimServerApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/ServletInitializer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/ServletInitializer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/api/aop/GlobalControllerAdvice.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/api/aop/GlobalControllerAdvice.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/auth/CustomAuthenticationProvider.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/auth/CustomAuthenticationProvider.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/auth/JwtTokenFilter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/auth/JwtTokenFilter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/auth/JwtTokenProvider.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/auth/JwtTokenProvider.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/batch/JobMain.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/batch/JobMain.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/cmon/controller/CmonController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/cmon/controller/CmonController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/stnd/controller/CmonCdMngController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/stnd/controller/CmonCdMngController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/stnd/controller/MenuMngController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/stnd/controller/MenuMngController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/stnd/controller/MenuRoleMngController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/stnd/controller/MenuRoleMngController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/stnd/controller/RoleMngController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/stnd/controller/RoleMngController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/stnd/controller/UserRoleMngController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/stnd/controller/UserRoleMngController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/mybatis/sqlmap/stnd/menuRoleMng.xml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/mybatis/sqlmap/stnd/menuRoleMng.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/mybatis/sqlmap/stnd/roleMng.xml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/mybatis/sqlmap/stnd/roleMng.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/mybatis/sqlmap/stnd/userRoleMng.xml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/mybatis/sqlmap/stnd/userRoleMng.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ChangesViewManager">
+    <option name="groupingKeys">
+      <option value="directory" />
+    </option>
   </component>
   <component name="DatabaseLocalColorSettings">
     <colors>
@@ -22,6 +47,9 @@
       <filtered-out-file-type name="TAG" />
       <filtered-out-file-type name="COMMIT_BY_MESSAGE" />
     </file-type-list>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedIndex" value="1" />
   </component>
   <component name="ProjectId" id="2FenD6PeqLMc93BVwMTNvk7boZT" />
   <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
@@ -143,7 +171,8 @@
       <workItem from="1665500757963" duration="818000" />
       <workItem from="1665531465811" duration="2883000" />
       <workItem from="1665535007190" duration="5291000" />
-      <workItem from="1665621061842" duration="11369000" />
+      <workItem from="1665621061842" duration="12431000" />
+      <workItem from="1665653786286" duration="3174000" />
     </task>
     <task id="LOCAL-00001" summary="she 프로젝트 복사">
       <created>1665481120409</created>
@@ -173,7 +202,21 @@
       <option name="project" value="LOCAL" />
       <updated>1665536216467</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="초기설정">
+      <created>1665652832947</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1665652832947</updated>
+    </task>
+    <task id="LOCAL-00006" summary="초기설정">
+      <created>1665653454987</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1665653454987</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

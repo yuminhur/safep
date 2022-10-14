@@ -10,7 +10,7 @@
 	            ROLE_DESC,
 	            CREAT_USER_ID,
 	            UPDATE_USER_ID
-	FROM        SHEM_MGT.EIM_ROLE_BASE
+	FROM        SHEM_MGT.EIM_ROLE
 	WHERE       1=1
 	<if test=" roleCd != '' and roleCd != null ">
 	AND         (ROLE_CD LIKE UPPER('%'||#{roleCd}||'%') OR ROLE_CD LIKE LOWER('%'||#{roleCd}||'%')
@@ -22,13 +22,13 @@
 	<!-- 역할_관리 중복 체크 : roleBase -->
 	<select id="chkDupSaveBase" resultType="int">
 	SELECT      COUNT(1)
-	FROM        SHEM_MGT.EIM_ROLE_BASE
+	FROM        SHEM_MGT.EIM_ROLE
 	WHERE       1=1
 	AND         ROLE_CD = #{roleCd}
 	</select>
 	
 	<insert id="insertRoleBaseList" parameterType="MybatisMap">
-	INSERT INTO SHEM_MGT.EIM_ROLE_BASE
+	INSERT INTO SHEM_MGT.EIM_ROLE
 	            (
 	            ROLE_CD,
 	            ROLE_NM,
@@ -46,7 +46,7 @@
 	</insert>
 	
 	<update id="updateRoleBaseList" parameterType="MybatisMap">
-	UPDATE      SHEM_MGT.EIM_ROLE_BASE
+	UPDATE      SHEM_MGT.EIM_ROLE
 	SET         ROLE_NM     = #{roleNm},
 	            ROLE_DESC   = #{roleDesc},
 	            UPDATE_USER_ID = #{updateUserId}
