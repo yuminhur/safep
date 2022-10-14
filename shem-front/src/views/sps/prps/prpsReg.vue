@@ -38,6 +38,14 @@
                 <!-- 첨부파일 -->
                 <AtchFile v-model="atchFileList"></AtchFile>
             </div>
+
+            <!-- jcw 임시 조회 버튼 -->
+            <div>
+                <InputText type="number" v-model="params.prpsNo" placeholder="제안번호"></InputText>
+                <Button @click="searchPrpsRegInfo()" label="임시 조회 버튼"/>
+                {{prpsInfo}}
+            </div>
+
             <div v-if="panel.visible.btnArea">
                 <Button class="authority_btn p-button-sm" @click="openPopup('aprvHist')" label="승인이력"/>
                 <Button class="authority_btn p-button-sm" @click="openPopup('prcsHist')" label="진행상태이력"/>
@@ -72,29 +80,31 @@
 </template>
 
 <script>
-import baseMixins from '@/views/mixins/baseMixins.vue'
-import { WebUtil } from '@/utils/webUtil.js'
-import { SessionUtil } from '@/utils/sessionUtil.js'
+import BaseMixins       from '@/views/mixins/baseMixins.vue'
+import { WebUtil }      from '@/utils/webUtil.js'
+import { SessionUtil }  from '@/utils/sessionUtil.js'
+import { DateUtil }     from '@/utils/dateUtil.js'
 
-import UserInfo from '@/views/sps/prps/components/userInfo.vue'    // 사용자 정보
-import PrpsClas from '@/views/sps/prps/components/prpsClas.vue'    // 제안장소 및 안전등급
-import PrpsCntn from '@/views/sps/prps/components/prpsCntn.vue'    // 제목 및 내용
-import ChrgInfo from '@/views/sps/prps/components/chrgInfo.vue'    // 담당자 및 날짜정보
-import ImprBefr from '@/views/sps/prps/components/imprBefr.vue'    // 개선전
-import ImprAftr from '@/views/sps/prps/components/imprAftr.vue'    // 개선후
-import AtchFile from '@/views/sps/prps/components/atchFile.vue'    // 첨부파일
-import AprvHist from '@/views/sps/prps/components/aprvHist.vue'    // 승인이력[팝업]
-import PrcsHist from '@/views/sps/prps/components/prcsHist.vue'    // 진행상태이력[팝업]
-import GrdeHist from '@/views/sps/prps/components/grdeHist.vue'    // 안전등급이력[팝업]
-import AltnHist from '@/views/sps/prps/components/altnHist.vue'    // 담당자배정이력[팝업]
+import UserInfo         from '@/views/sps/prps/components/userInfo.vue'    // 사용자 정보
+import PrpsClas         from '@/views/sps/prps/components/prpsClas.vue'    // 제안장소 및 안전등급
+import PrpsCntn         from '@/views/sps/prps/components/prpsCntn.vue'    // 제목 및 내용
+import ChrgInfo         from '@/views/sps/prps/components/chrgInfo.vue'    // 담당자 및 날짜정보
+import ImprBefr         from '@/views/sps/prps/components/imprBefr.vue'    // 개선전
+import ImprAftr         from '@/views/sps/prps/components/imprAftr.vue'    // 개선후
+import AtchFile         from '@/views/sps/prps/components/atchFile.vue'    // 첨부파일
+import AprvHist         from '@/views/sps/prps/components/aprvHist.vue'    // 승인이력[팝업]
+import PrcsHist         from '@/views/sps/prps/components/prcsHist.vue'    // 진행상태이력[팝업]
+import GrdeHist         from '@/views/sps/prps/components/grdeHist.vue'    // 안전등급이력[팝업]
+import AltnHist         from '@/views/sps/prps/components/altnHist.vue'    // 담당자배정이력[팝업]
 
-import Button from 'primevue/button'
+import Button           from 'primevue/button'
+import InputText        from 'primevue/inputtext' 
 
 export default {
-    mixins: [baseMixins],
+    mixins: [BaseMixins],
     components: {
         UserInfo, PrpsClas, PrpsCntn, ChrgInfo, ImprBefr, ImprAftr, AtchFile, AprvHist, PrcsHist, GrdeHist, AltnHist,
-        Button
+        Button, InputText
     },
     data: function() {
 		return {
@@ -108,13 +118,13 @@ export default {
                 prprDvsnOrgId : '',   
                 prprDvsnOrgNm : '',
                 prprMailAddr  : '',
-                prprUserId    : '',
-                prprUserNm    : '',
-                prprTypeCd    : '',
+                prpsUserId    : '',
+                prpsUserNm    : '',
+                prpsTypeCd    : '',
                 safeGradCd    : '',
                 workAreaCd    : '',
                 detlPlac      : '',
-                myImprYn      : '',
+                myImprYn      : 'N',
                 prpsTitl      : '',
                 prpsCntn      : '',
                 imprPlan      : '',
@@ -169,31 +179,41 @@ export default {
             this.initData();
         },
         initData() {
-            console.log('initData');
             let $this = this;
             const params = WebUtil.getStorageData("PRPS_REG");
+
+            console.log("jcw initData :: ", params);
+
             if ( !!params ) {
                 $this.params.prpsNo         = params.prpsNo;
                 $this.params.prpsPrcsStatCd = params.prpsPrcsStatCd;
                 WebUtil.removeStorageData("PRPS_REG");
-                //$this.searchPrpsInfo();
+                $this.searchPrpsRegInfo();
             } else {
-                $this.prpsInfo.prprDvsnOrgId = SessionUtil.getUserInfo().orgId;
-                $this.prpsInfo.prprDvsnOrgNm = SessionUtil.getUserInfo().orgNm;
-                $this.prpsInfo.prprMailAddr  = SessionUtil.getUserInfo().email;
-                $this.prpsInfo.prprUserId    = SessionUtil.getUserInfo().userId;
-                $this.prpsInfo.prprUserNm    = SessionUtil.getUserInfo().empNm;
+                const userInfo = SessionUtil.getUserInfo();
+                $this.prpsInfo.prprDvsnOrgId    = userInfo.orgId;
+                $this.prpsInfo.prprDvsnOrgNm    = userInfo.orgNm;
+                $this.prpsInfo.prprMailAddr     = userInfo.email;
+                $this.prpsInfo.prpsUserId       = userInfo.userId;
+                $this.prpsInfo.prpsUserNm       = userInfo.empNm;
+                
+                $this.prpsInfo.prpsRegDt        = DateUtil.getCurrDate('YYYY-MM-DD');
             }
         },
-        searchPrpsInfo() {
+        searchPrpsRegInfo() {
 
             let $this = this;
             const params = _.cloneDeep($this.params);
+            
+            // jcw 임시
+            params.prpsNo = 1;
 
-            $this.doPost('/sps/prsp/prpsReg/searchPrpsInfo.sp', params).then(function(response) {
+            console.log("jcw searchPrpsRegInfo :: ", params);
+            $this.doPost('/sps/prps/prpsReg/searchPrpsRegInfo.sp', params).then(function(response) {
+                console.log("jcw 조회 후 response :: ", response);
                 if ( response.data.rtnCd === '00' )
                 {
-                    $this.prpsInfo         = response.data.prpsInfo;
+                    $this.prpsInfo         = response.data.rtnData.prpsRegInfo;
 
                     $this.prpsCntnFileList = response.data.prpsCntnFileList;
                     $this.imprBefrFileList = response.data.imprBefrFileList;
@@ -203,6 +223,8 @@ export default {
                 else {
                     $this.alert(response.data.rtnMsg);
                 }
+
+                console.log("jcw 조회 후 prpsRegInfo :: ", $this.prpsInfo);
             });
         },
         savePrpsInfo(prpsPrcsStatCd) {
@@ -210,8 +232,11 @@ export default {
             let $this = this;
 
             // validation
+            if(!$this.chkVald()) {
+                return false;
+            }
 
-
+            console.log("jcw savePrpsInfo :: ");
 
             $this.prpsInfo.prpsPrcsStatCd = prpsPrcsStatCd;
 
@@ -221,7 +246,7 @@ export default {
             params.imprAftrFileList = $this.imprAftrFileList;
             params.atchFileList     = $this.atchFileList;
 
-            $this.doPost('/sps/prsp/prpsReg/savePrpsInfo.sp', params).then(function(response) {
+            $this.doPost('/sps/prps/prpsReg/savePrpsInfo.sp', params).then(function(response) {
                 if ( response.data.rtnCd === '00' ) {
                     $this.alert("저장되었습니다.");
                 } else {
@@ -241,13 +266,47 @@ export default {
 
             const params = _.cloneDeep($this.params);
 
-            $this.doPost('/sps/prsp/prpsReg/deletePrpsInfo.sp', params).then(function(response) {
+            $this.doPost('/sps/prps/prpsReg/deletePrpsRegInfo.sp', params).then(function(response) {
                 if ( response.data.rtnCd === '00' ) {
                     $this.alert("삭제되었습니다.");
                 } else {
                     $this.alert(response.data.rtnMsg);   
                 }
             });
+        },
+        chkVald() {
+            let $this = this;
+
+            let chkPrpsInfo = $this.prpsInfo;
+            let rtn = true;
+            
+            if(WebUtil.isNull(chkPrpsInfo.prpsUserId)) {
+                alert("제안자 ID 정보가 없습니다.");
+                rtn = false;
+            }
+            else if(WebUtil.isNull(chkPrpsInfo.prprDvsnOrgId)) {
+                alert("제안자 소속 부서 정보가 없습니다.");
+                rtn = false;
+            }
+            else if(WebUtil.isNull(chkPrpsInfo.prpsTypeCd)) {
+                alert("제안 유형 정보가 없습니다.");
+                rtn = false;
+            }
+            // jcw :: 장소는 null 허용이고 세부장소는 not null?
+            else if(WebUtil.isNull(chkPrpsInfo.detlPlac)) {
+                alert("세부장소 정보가 없습니다.");
+                rtn = false;
+            }
+            else if(WebUtil.isNull(chkPrpsInfo.detlPlac)) {
+                alert("세부장소 정보가 없습니다.");
+                rtn = false;
+            }
+            else if(WebUtil.isNull(chkPrpsInfo.myImprYn)) {
+                alert("본인개선 여부 정보가 없습니다.");
+                rtn = false;
+            }
+
+            return rtn;
         },
         controlVisiblePanel() {
             let $this = this;
