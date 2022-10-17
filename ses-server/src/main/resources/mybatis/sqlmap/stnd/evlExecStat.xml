@@ -260,7 +260,7 @@
 	</insert>
 	
 	<!--엑셀다운로드-->
-	<select id ="excelDownLoadWorkEvlExecStatList" resultType="MybatisMap">
+	<select id ="excelDownLoadEvlStatExecStatList" resultType="MybatisMap">
 		WITH SRVY_RD_TEMP
 	    AS 
 	    (
@@ -396,5 +396,92 @@
 				ORDER BY SRVY_NO, WORK_AREA
 	</select>
 	
+	<!--엑셀다운로드_대상-->
+	<select id = "excelDownLoadEvlTrgtExecStatList"  resultType="MybatisMap">
+	SELECT OU.BLNG_ORG_NM_1                                                 AS BLNG_ORG_NM_1         
+	     , OU.BLNG_ORG_NM_2                                                 AS BLNG_ORG_NM_2         
+	     , OU.BLNG_ORG_NM_3                                                 AS BLNG_ORG_NM_3         
+	     , ST.TRGT_USER_ORG_FULL_NM                                         AS TRGT_USER_ORG_FULL_NM 
+	     , OP.DISPLAY_NAME                                                  AS DISPLAY_NAME             
+	     , (
+	        SELECT CASE WHEN OJ.NAME = 'none' THEN '공용' ELSE OJ.NAME END
+	        FROM   SHEM_MAIN.ORG_JOBTITLE OJ
+	        WHERE  1=1
+	        AND    OP.TITLE_CODE = OJ.TITLE_CODE 
+	       )                                                                AS TITLE_NAME       --직급_명 
+	     , OP.SABUN                                                         AS SABUN 
+	     , (SELECT CD.CD_NM
+	        FROM   SHEM_MAIN.TB_SHEM_CD_GRP CG
+	               INNER JOIN SHEM_MAIN.TB_SHEM_CD_DETL CD
+	                       ON CG.CD_GRP = CD.CD_GRP 
+	                      AND CD.USE_YN = 'Y' 
+	        WHERE  1=1
+	        AND    CG.USE_YN = 'Y' 
+	        AND    CG.CD_GRP = 'SRVY_PRCS_STAT_CD'       
+	        AND    CD.CD_VAL = ST.SRVY_PRCS_STAT_CD 
+	       )                                                                AS SRVY_PRCS_STAT_CD_NM
+	FROM   SHEM_MAIN.ORG_PERSON OP 
+	       INNER JOIN SHEM_HEALTH.TB_SES_SRVY_TRGT ST 
+	               ON OP.SOCIAL_PER_ID = ST.TRGT_USER_ID
+	       INNER JOIN SHEM_HEALTH.TB_SES_SRVY_BASE SB
+	              ON ST.SRVY_NO = SB.SRVY_NO
+	       LEFT OUTER JOIN SHEM_MAIN.ORG_UNIT  OU 
+	                    ON OP.ORG_ID = OU.ORG_ID 
+	WHERE  1=1
+  <if test ="srvyNo   != null and srvyNo     != ''">	
+	AND    SB.SRVY_NO   =  #{srvyNo}    </if>
+  <if test ='workArea != null and workArea != "" and workArea != "00"' >
+  	AND    OP.WORK_AREA = #{workArea} </if>	
+	ORDER BY TO_NUMBER(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', 1, INSTR(OU.UNIT_FULL_SORT_KEY||'\', '\', 1)-1))
+			       , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 1)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)-INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 1))-1), 0))
+			       , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)-INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 2))-1), 0))
+			       , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)-INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 3))-1), 0))
+			       , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)-INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 4))-1), 0))
+			       , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)-INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 5))-1), 0))
+			       , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)-INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 6))-1), 0))
+			       , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 8)-INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 7))-1), 0))
+			       , OU.SORT_KEY
+			       , OP.ORG_ID
+			       , CASE WHEN ( SELECT COUNT(*)
+			                     FROM   SHEM_MAIN.ORG_JOBTITLE_SORT_MAPPING A
+			                     WHERE  A.USE_YN     = 'Y'
+			                     AND    A.TITLE_CODE = OP.TITLE_CODE 
+			                   ) > 0 
+			              THEN ( SELECT A.MAPPING_CODE
+			                     FROM   SHEM_MAIN.ORG_JOBTITLE_SORT_MAPPING A
+			                     WHERE  A.USE_YN     = 'Y'
+			                     AND    A.TITLE_CODE = OP.TITLE_CODE
+			                     AND    ROWNUM = 1 
+			                   )
+			              ELSE  OP.TITLE_CODE
+			              END
+			        , OP.PSTN_CODE
+			        , CASE WHEN OP.COM_ORG_ID = 'DKS'
+			               AND  ( SELECT COUNT(*)
+			                      FROM   SHEM_MAIN.ORG_JOBLEVEL_SORT_MAPPING B
+			                      WHERE  B.USE_YN     = 'Y'
+			                      AND    B.LEVEL_CODE = OP.LEVEL_CODE 
+			                    ) > 0
+			              THEN  ( SELECT SUBSTR(B.MAPPING_CODE, 4)
+			                      FROM   SHEM_MAIN.ORG_JOBLEVEL_SORT_MAPPING B
+			                      WHERE  B.USE_YN     = 'Y'
+			                      AND    B.LEVEL_CODE = OP.LEVEL_CODE
+			                      AND    ROWNUM     = 1 
+			                    )
+			              ELSE SUBSTR(OP.LEVEL_CODE , 4)
+			              END  DESC
+			        , CASE WHEN OP.COM_ORG_ID = 'ITG' 
+			               THEN ''
+			          END
+			        , CASE WHEN OP.COM_ORG_ID = 'UNC'
+			               THEN SUBSTR(OP.LEVEL_CODE , 4)
+			          END  DESC
+			        , CASE WHEN OP.COM_ORG_ID = 'FEI'
+			               THEN ''
+			          END
+			        , OP.PROMOTION_DT
+			        , OP.ENTER_DT
+			        , OP.DISPLAY_NAME      
+	</select>
 	
 </mapper>

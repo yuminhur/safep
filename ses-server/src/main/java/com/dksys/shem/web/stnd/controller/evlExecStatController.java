@@ -95,9 +95,12 @@ public class evlExecStatController {
   	@RequestMapping("/stnd/evlExecStat/evlExecStatExcelDownload/excel.ss")
   	public ModelAndView downloadExcel(@RequestBody Map<String, String> params) throws BizException {
   	
-  		List<Map<String, String>> result = dao.selectList("stnd.evlExecStat.excelDownLoadWorkEvlExecStatList", params);
+  		log.debug("params얌"+params);
+  		
+  		String stat = params.get("stat");
+  		List<Map<String, String>> result = stat.equals("stat")? dao.selectList("stnd.evlExecStat.excelDownLoadEvlStatExecStatList", params) : dao.selectList("stnd.evlExecStat.excelDownLoadEvlTrgtExecStatList", params) ;
 
-  		return new ModelAndView("excelXlsView", getExcelMap(result));
+  		return new ModelAndView("excelXlsView", stat.equals("stat")? getExcelMap(result) : getTrgtExcelMap(result) );
   	}
   	private Map<String, Object> getExcelMap(List<Map<String, String>> list) {
   		String[] arrHeader = {   "설문 명"            
@@ -131,6 +134,42 @@ public class evlExecStatController {
   			data.add(info.get("notiTypeCdNm"));                    //알림유형          
   			data.add(XUtil.nvl(String.valueOf(info.get( "sendDt"))));         //전송일시           
   			data.add(info.get("sendUserId"));                      //전송자         
+  			dataList.add(data);
+  		}
+  		
+  		Map<String, Object> map = new HashMap<>();
+  		map.put(ExcelConstant.FILE_NAME, "excel");
+  		map.put(ExcelConstant.HEAD, headerList);
+  		map.put(ExcelConstant.BODY, dataList);
+  		return map;
+  	} 
+  	
+  	private Map<String, Object> getTrgtExcelMap(List<Map<String, String>> list) {
+  		String[] arrHeader = {   "소속1"            
+				   			   , "소속2"        
+  							   , "소속3"    
+  							   , "소속"   
+  							   , "이름"       
+  							   , "직급"       
+  							   , "사번"       
+  							   , "실시/미실시"  
+  							 };
+  		List<String> headerList = Arrays.asList(arrHeader);
+
+  		List<List<String>> dataList = new ArrayList<List<String>>();
+  		List<String> data;
+
+  		for (Map<String, String> info : list) 	
+  		{
+  			data = new ArrayList<String>();
+  			data.add(info.get("blngOrgNm1"));                            
+  			data.add(info.get("blngOrgNm2"));                            
+  			data.add(info.get("blngOrgNm3"));                            
+  			data.add(info.get("trgtUserOrgFullNm"));                            
+  			data.add(info.get("displayName"));                            
+  			data.add(info.get("titleName"));                            
+  			data.add(info.get("sabun"));                            
+  			data.add(info.get("srvyPrcsStatCdNm"));
   			dataList.add(data);
   		}
   		
