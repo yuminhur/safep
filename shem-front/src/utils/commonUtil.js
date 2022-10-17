@@ -813,19 +813,12 @@ export const ComUtil = {
     validSrvyPrcs: function(srvyDivCd) {
 
         const srvyInfo = _.find(SessionUtil.getSrvyTrgtList(), function(srvy) { return srvy.srvyDivCd === srvyDivCd; });
-        // console.log(srvyInfo);
         if ( !srvyInfo )
         {
             return false;
         }
         else
         {
-            // const currDt = DateUtil.getCurrDate(DateUtil.DATE_FORMAT_WITHOUT_DELIMETER);
-            // console.log(currDt);
-            // console.log(srvyInfo.srvyRd);
-            // console.log(moment(currDt));
-            // console.log(moment(currDt).isBetween(srvyInfo.srvyPerFr, srvyInfo.srvyPerTo));            
-            // console.log(moment().isBetween(srvyInfo.srvyPerFr, srvyInfo.srvyPerTo));            
             if ( srvyInfo.srvyRd === 1 && moment().isBetween(srvyInfo.srvyPerFr, srvyInfo.srvyPerTo) )
             {
                 return srvyInfo;
@@ -854,7 +847,6 @@ export const ComUtil = {
         }
         else
         {
-            // const currDt = DateUtil.getCurrDate(DateUtil.DATE_FORMAT_WITHOUT_DELIMETER);
             if ( srvyInfo.srvyRd === 1 && moment().isBetween(srvyInfo.srvyPerFr, srvyInfo.srvyPerTo) )
             {
                 return srvyInfo;
