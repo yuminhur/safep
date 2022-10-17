@@ -1,7 +1,8 @@
 <template>
     <div v-for="(file, index) of files" :key="file.name + file.type + file.size" class="card flex justify-content-between border-1 surface-border">
+        <div style="background-color:red">{{index}}</div>
         <div class="align-self-center">
-            <img role="presentation" :alt="name" :src="src" height="50" width="50" />
+            <img role="presentation" :alt="file.name" :src="file.objectURL" height="50" width="50" />
         </div>
         <div class="p-fileupload-content-body flex flex-column justify-content-between">
             <div>{{ file.name }}</div>
@@ -38,12 +39,6 @@ export default {
         }
     },
     components: {Badge:Badge, Button:Button},
-    data(){
-        return{
-            src : 'C:\Users\Administrator\Downloads'
-          , name : '8478ca901173463e3b571a29f9211d42.jpg'
-        }
-    },
     methods: {
         formatSize(bytes) {
             if (bytes === 0) {

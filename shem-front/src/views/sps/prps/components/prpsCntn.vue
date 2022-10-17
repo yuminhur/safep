@@ -10,7 +10,7 @@
             </div>
             <div class="right">
                 <span class="dot_text">사진</span>
-                <FileUpload @select="getFiles" v-model="prpsCntnFileList"></FileUpload >
+                <FileUpload @select="getFiles" v-model:tmpFiles="prpsCntnFileList"></FileUpload >
             </div>
         </div>
 </template>
@@ -30,18 +30,17 @@ export default {
   , props : {
         prpsInfo: Object
       , prpsCntnFileList: Object } 
-  , emits: [
-        'update:prpsInfo'
-      , 'update:prpsCntnFileList'  ]
+  , emits: ['update:prpsCntnFileList', 'prpsCntnFileList']
   , data() {
 		return {
             params: {
-                prpsNo: ''
+                prpsNo: ''  
             }
         }
     },
     methods: {
         init() {
+            
         },
         getFiles(files){
             let $this = this;

@@ -28,14 +28,6 @@
             </div>
         </div>
     </div>
-    <div v-else-if="isBasic" class="p-fileupload p-fileupload-basic p-component">
-        <FileUploadMessage v-for="msg of messages" :key="msg" severity="error" @close="onMessageClose">{{ msg }}</FileUploadMessage>
-        <span v-ripple :class="basicChooseButtonClass" :style="style" @mouseup="onBasicUploaderClick" @keydown.enter="choose" @focus="onFocus" @blur="onBlur" tabindex="0">
-            <span :class="basicChooseButtonIconClass"></span>
-            <span class="p-button-label">{{ basicChooseButtonLabel }}</span>
-            <input v-if="!hasFiles" ref="fileInput" type="file" :accept="accept" :disabled="disabled" :multiple="multiple" @change="onFileSelect" @focus="onFocus" @blur="onBlur" />
-        </span>
-    </div>
 </template>
 
 <script>
@@ -49,6 +41,9 @@ export default {
     name: 'FileUpload',
     emits: ['select', 'uploader', 'before-upload', 'progress', 'upload', 'error', 'before-send', 'clear', 'remove', 'removeUploadedFile'],
     props: {
+        tmpFiles : {
+            type : Object
+        },
         name: {
             type: String,
             default: null
@@ -365,7 +360,7 @@ export default {
         },
         clearIEInput() {
             if (this.$refs.fileInput) {
-                this.duplicateIEEvent = false; //IE11 fix to prevent onFileChange trigger again
+                this.duplicateIEEvent = true; //IE11 fix to prevent onFileChange trigger again
                 this.$refs.fileInput.value = '';
             }
         },
@@ -452,7 +447,14 @@ export default {
         cancelButtonLabel() {
             return this.cancelLabel || this.$primevue.config.locale.cancel;
         }
+        
     },
+    mounted(){
+        let $this = this;
+        if($this.tmpFiles != null || $this.tmpFiles != '' ){
+            $this.files = $this.tmpFiles;
+        }
+    },  
     components: {
         FileUploadButton: Button,
         FileUploadProgressBar: ProgressBar,

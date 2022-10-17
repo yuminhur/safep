@@ -2,11 +2,11 @@
     <div class="left_wrap">
         <div class="left">
             <span class="dot_text">개선 전</span>
-            <Textarea v-model="prpsInfo.imprBefrCntn"></Textarea>
+            <Textarea v-model="imprBefrCntn"></Textarea>
         </div>
         <div class="right2">
             <span class="dot_text">개선 전 사진</span>
-            <FileUpload @select="getFiles" v-model="imprBefrFileList"></FileUpload>
+            <FileUpload @select="getFiles" v-model:tmpFiles="imprBefrFileList"></FileUpload >
         </div>
     </div>
 </template>
@@ -24,12 +24,14 @@ export default {
          , FileUpload
         }
   , props     : {
-        prpsInfo: Object
+        imprBefrCntn: Object
       , imprBefrFileList : Object  
   }
   , emits: [
-        'update:prpsInfo'
-      , 'update:imprBefrFileList']
+        'imprBefrCntn'
+      , 'imprBefrFileList'
+      , 'update:imprBefrCntn'
+      , 'update:imprBefrFileList', 'imprBefrFileList']
   , data() {
 		return {
             params: {

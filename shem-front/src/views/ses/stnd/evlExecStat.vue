@@ -26,7 +26,7 @@
                             <div style="overflow: hidden;">
                                 <div class="excel_btn">
                                     <span>정렬개수 : </span>
-                                    <Button label="Excel download" icon="pi pi-file-excel" v-on:click="downExcel"></Button>
+                                    <Button label="Excel download" icon="pi pi-file-excel" v-on:click="downExcel()"></Button>
                                 </div>
                                 <div class="search_area">
                                     <Dropdown v-model="params.srvyDivCd" :options="codes.srvyDivCdList" optionLabel="cdNm" optionValue="cdVal" v-on:change="selectSrvyDivCd" />
@@ -59,8 +59,13 @@
                                 <Button type="button" label="보내기" class="p-button-primary" :disabled="sendDtCheck(data.node)" v-on:click="sendAlim(data.node)"></Button>  
                             </template>  
                         </Column>
-                        <Column field= "sendDt"      header="전송 일시"  />
+                        <Column field= "sendDt"      header="전송 일시" />
                         <Column field= "sendUserId"  header="전송자"    />
+                        <Column header ="대상자리스트">
+                            <template #body="data">
+                                <Button type="button" label="다운로드" class="p-button-primary" v-on:click="downExcel(data.node)"></Button>  
+                            </template>  
+                        </Column>
                         <!--
                         <template #empty>
                             <div class="nodata_alret">{{paging.noData}}</div>
@@ -105,6 +110,7 @@ export default {
               , srvyNm          : '' //설문_명
               , todayDt         : '' 
               , expandedKeys    : {}
+              , stat            : 'stat'
             },
             codes: {
                 evlExecStatList   : [] //평가_실시_현황_리스트
@@ -337,13 +343,20 @@ export default {
             this.searchEvlExecStat(false);
         }
         //엑셀다운로드
-      , downExcel: function() 
+      , downExcel: function(data) 
         {
             let $this  = this;
-            
-            let excelFileNm = '평가실시현황및이력_'+$this.params.todayDt+'.xls';
-            
-            let params = {srvyNo : $this.params.srvyNo};
+            let excelFileNm  = '평가실시현황및이력_'+$this.params.todayDt+'.xls';
+            let params       = {'stat' :'stat'}
+
+            if(data != null){
+                excelFileNm = '평가실시대상자_'+($this.codes.evlExecStatList.find(item => item.key == data.key)).data.srvyNm+'_'+data.data.workAreaNm+'_'+$this.params.todayDt +'.xls'
+                params      =  { 'stat' : data.data['stat'] = 'trgt'
+                              ,  'srvyNo'     : data.key 
+                              ,  'workArea'   : data.data.workArea }
+            }
+            console.log(params);
+
             this.doDownExcel('/ses/stnd/evlExecStat/evlExecStatExcelDownload/excel.ss', params, excelFileNm);
         },
     } 

@@ -56,7 +56,7 @@
                 <Column field="shareYn"           style="text-align: left;   width:10%;" />
                 <Column style="width:10%; text-align:center; " >
                     <template #body="{data}" >
-                        <Button type="button" label="초기화" class="p-button-primary" @click="pwInit(data)"></Button>
+                        <Button type="button" label="동기화" class="p-button-primary" @click="pwInit(data)"></Button>
                     </template>
                 </Column>
                 <template #empty>
@@ -112,7 +112,7 @@ export default{
         {
             let $this = this;
             $this.codes.userList = [];
-            
+
             if( isSearch )
             {
                 $this.params.currentIndex = 0;
@@ -132,11 +132,19 @@ export default{
                 }
             });
         },
-        //비밀번호초기화
+        //비밀번호동기화
         pwInit(data)
         {
             let $this = this;
-            console.log(data);
+            if(!confirm([data.displayName + "님의 "+ "비밀번호를 동기화 하시겠습니까?"])) {
+                return false;
+            }	
+            let params = _.cloneDeep(data);
+            $this.doPost("/sys/stnd/userMng/pwInit.sm", params).then(function(response){
+                if(response.data.rtnCd == "00"){
+                    $this.alert('비밀번호가 동기화되었습니다');
+                }
+            });
         },
         //페이징
         onPage(event){
@@ -148,7 +156,5 @@ export default{
     mounted(){
         this.init();
     }
-
-
 }
 </script>
