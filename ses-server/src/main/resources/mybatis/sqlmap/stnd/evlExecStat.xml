@@ -430,8 +430,10 @@
 	WHERE  1=1
   <if test ="srvyNo   != null and srvyNo     != ''">	
 	AND    SB.SRVY_NO   =  #{srvyNo}    </if>
-  <if test ='workArea != null and workArea != "" and workArea != "00"' >
+  <if test ='workArea != null and workArea != "" and workArea != "00" and workArea !="9900"'>
   	AND    OP.WORK_AREA = #{workArea} </if>	
+  <if test ="workArea == '9900' ">
+	AND   OP.WORK_AREA NOT IN('01','1100','1200','1300','1400','1500','1600') </if>	  	
 	ORDER BY TO_NUMBER(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', 1, INSTR(OU.UNIT_FULL_SORT_KEY||'\', '\', 1)-1))
 			       , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 1)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)-INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 1))-1), 0))
 			       , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)-INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 2))-1), 0))
