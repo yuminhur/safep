@@ -136,7 +136,7 @@
 	UPDATE TB_SES_QUST_BASE
 	SET    DEL_YN         = 'Y'
 	      ,UPDATE_DT      = SYSDATE
-		  ,UPDATE_USER_ID = '#{updateUserId}'
+		  ,UPDATE_USER_ID = #{updateUserId}
 	WHERE  QUST_NO = #{qustNo}
     </update>
     
