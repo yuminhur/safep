@@ -35,4 +35,7 @@ public class AccountVO
 	private String jobDivCd;	// 업무구분코드
 	private String jobDivNm;	// 업무구분명
 	private String roleCd;      // 역할코드
+	private String blngOrgNm1;	// 소속부서1
+	private String blngOrgNm2;	// 소속부서2
+	private String blngOrgNm3;	// 소속부서3
 }

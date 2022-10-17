@@ -37,6 +37,9 @@
            ,(SELECT ROLE_CD
              FROM   SHEM_MAIN.TB_SHEM_USER_ROLE
              WHERE  USER_ID = A.SOCIAL_PER_ID)  AS ROLE_CD
+           ,B.BLNG_ORG_NM_1
+           ,B.BLNG_ORG_NM_2
+           ,B.BLNG_ORG_NM_3
 	FROM    SHEM_MAIN.ORG_PERSON A
 	        INNER JOIN SHEM_MAIN.ORG_UNIT B
 	        ON  B.ORG_ID = A.ORG_ID
