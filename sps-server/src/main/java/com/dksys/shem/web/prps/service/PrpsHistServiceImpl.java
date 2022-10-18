@@ -26,22 +26,22 @@ public class PrpsHistServiceImpl implements PrpsHistService
 	// 이력 리스트 
 	public List<Map<String, String>> selectTbSpsPrcsStatHistList(TbSpsPrcsStatHistVO params)
 	{
-		return dao.selectList("prps.prpsHist.selectTbSpsPrcsStatHist", params);
+		return dao.selectList("prps.prpsHist.selectTbSpsPrcsStatHistList", params);
 	}
 	
 	public List<Map<String, String>> selectTbSpsGradChngHistList(TbSpsGradChngHistVO params)
 	{
-		return dao.selectList("prps.prpsHist.selectTbSpsGradChngHist", params);
+		return dao.selectList("prps.prpsHist.selectTbSpsGradChngHistList", params);
 	}
 	
 	public List<Map<String, String>> selectTbSpsAltnHistList(TbSpsAltnHistVO params)
 	{
-		return dao.selectList("prps.prpsHist.selectTbSpsAltnHist", params);
+		return dao.selectList("prps.prpsHist.selectTbSpsAltnHistList", params);
 	}
 	
 	public List<Map<String, String>> selectTbSpsAprvHistList(TbSpsAprvHistVO params)
 	{
-		return dao.selectList("prps.prpsHist.selectTbSpsAprvHist", params);
+		return dao.selectList("prps.prpsHist.selectTbSpsAprvHistList", params);
 	}
 	
 	// 이력 단건 조회
@@ -192,9 +192,9 @@ public class PrpsHistServiceImpl implements PrpsHistService
 			throw new BizException("VALID.001", new String[] {"승인상태"});
 		}
 		
-		if ( XUtil.isEmpty(params.getAprvUserId()) ) {
-			throw new BizException("VALID.001", new String[] {"승인자정보"});
-		}
+//		if ( XUtil.isEmpty(params.getAprvUserId()) ) {
+//			throw new BizException("VALID.001", new String[] {"승인자정보"});
+//		}
 		
 		Map<String, String> rslt = this.selectTbSpsAprvHist(params);
 		boolean saveYn = false;

@@ -4,33 +4,82 @@
 <mapper namespace="prps.prpsReg">
 
     <select id="searchPrpsRegInfo" resultType="MybatisMap" resultMap="mappingData">
-		SELECT      PRPS_NO,
-		            PRPS_PRCS_STAT_CD,
-		            PRPR_DVSN_ORG_ID,
-		            PRPR_DVSN_ORG_NM,
-		            PRPR_MAIL_ADDR,
-		            PRPS_USER_ID,
-		            PRPS_USER_NM,
-		            PRPS_TYPE_CD,
-		            SAFE_GRAD_CD,
-		            WORK_AREA_CD,
-		            DETL_PLAC,
-		            MY_IMPR_YN,
-		            PRPS_TITL,
-		            PRPS_CNTN,
-		            IMPR_PLAN,
-		            IMPR_BEFR_CNTN,
-		            IMPR_AFTR_CNTN,
-		            PRPS_REG_DT,
-		            EPCT_CPL_DT,
-		            REAL_CPL_DT,
-		            PRPR_EVL_CD,
-		            PRPR_EVL_CNTN,
-		            DEL_YN
-		FROM        SHEM_SAFETY.TB_SPS_PRPS
+		WITH        PRCS_STAT_HIST AS
+		            (
+		            SELECT      PRPS_NO, MAX(SEQ) AS PRCS_STAT_SEQ, PRCS_STAT_CD
+		            FROM        SHEM_SAFETY.TB_SPS_PRCS_STAT_HIST
+		            WHERE       PRPS_NO = 13
+		            GROUP BY    PRPS_NO, PRCS_STAT_CD
+		            ),
+		            GRAD_CHNG_HIST AS
+		            (
+		            SELECT      PRPS_NO, MAX(SEQ) AS GRAD_CHNG_SEQ, SAFE_GRAD_CD
+		            FROM        SHEM_SAFETY.TB_SPS_GRAD_CHNG_HIST
+		            WHERE       PRPS_NO = 13
+		            GROUP BY    PRPS_NO, SAFE_GRAD_CD
+		            ),
+		            APRV_HIST AS
+		            (
+		            SELECT      PRPS_NO, MAX(SEQ) AS APRV_SEQ, PRCS_STAT_CD AS APRV_PRCS_STAT_CD, APRV_STAT_CD
+		            FROM        SHEM_SAFETY.TB_SPS_APRV_HIST
+		            WHERE       PRPS_NO = 13
+		            GROUP BY    PRPS_NO, PRCS_STAT_CD, APRV_STAT_CD
+		            ),
+		            ALTN_HIST AS
+		            (
+		            SELECT      PRPS_NO, MAX(SEQ) AS ALTN_SEQ, CHRG_ORG_ID, CHRG_ORG_NM, CHRG_USER_ID, CHRG_USER_NM, ALTN_DT
+		            FROM        SHEM_SAFETY.TB_SPS_ALTN_HIST
+		            WHERE       PRPS_NO = 13
+		            GROUP BY    PRPS_NO, CHRG_ORG_ID, CHRG_ORG_NM, CHRG_USER_ID, CHRG_USER_NM, ALTN_DT
+		            )
+		SELECT      P.PRPS_NO,
+		            P.PRPS_PRCS_STAT_CD,
+		            P.PRPR_DVSN_ORG_ID,
+		            P.PRPR_DVSN_ORG_NM,
+		            P.PRPR_MAIL_ADDR,
+		            P.PRPS_USER_ID,
+		            P.PRPS_USER_NM,
+		            P.PRPS_TYPE_CD,
+		            P.SAFE_GRAD_CD,
+		            P.WORK_AREA_CD,
+		            P.DETL_PLAC,
+		            P.MY_IMPR_YN,
+		            P.PRPS_TITL,
+		            P.PRPS_CNTN,
+		            P.IMPR_PLAN,
+		            P.IMPR_BEFR_CNTN,
+		            P.IMPR_AFTR_CNTN,
+		            P.PRPS_REG_DT,
+		            P.EPCT_CPL_DT,
+		            P.REAL_CPL_DT,
+		            P.PRPR_EVL_CD,
+		            P.PRPR_EVL_CNTN,
+		            P.DEL_YN,
+		            NVL(PSH.PRCS_STAT_SEQ, 0)   AS PRCS_STAT_SEQ,
+		            NVL(GCH.GRAD_CHNG_SEQ, 0)   AS GRAD_CHNG_SEQ,
+		            NVL(AH.APRV_SEQ, 0)         AS APRV_SEQ,
+		            NVL(ALH.ALTN_SEQ, 0)        AS ALTN_SEQ,
+		            ALH.CHRG_ORG_ID,
+		            ALH.CHRG_ORG_NM,
+		            ALH.CHRG_USER_ID,
+		            ALH.CHRG_USER_NM,
+		            ALH.ALTN_DT
+		FROM        SHEM_SAFETY.TB_SPS_PRPS P
+		            LEFT OUTER JOIN            
+		            PRCS_STAT_HIST          PSH
+		            ON  P.PRPS_NO = PSH.PRPS_NO
+		            LEFT OUTER JOIN            
+		            GRAD_CHNG_HIST          GCH
+		            ON  P.PRPS_NO = GCH.PRPS_NO
+		            LEFT OUTER JOIN            
+		            APRV_HIST               AH
+		            ON  P.PRPS_NO = AH.PRPS_NO
+		            LEFT OUTER JOIN            
+		            ALTN_HIST               ALH
+		            ON  P.PRPS_NO = ALH.PRPS_NO
 		WHERE       1=1
-		AND         PRPS_NO = ${prpsNo}
-		AND         DEL_YN = 'N'
+		AND         P.PRPS_NO = ${prpsNo}
+		AND         P.DEL_YN = 'N'
     </select>
     
     <resultMap type="MybatisMap" id="mappingData">
@@ -41,58 +90,67 @@
     </resultMap>
     
     <insert id="insertPrpsRegInfo" parameterType="MybatisMap">
+    
+    	<selectKey keyProperty="prpsNo" resultType="int" order="BEFORE">	
+    		SELECT 	NVL(MAX(PRPS_NO), 0)+1 AS PRPS_NO 
+    		FROM 	SHEM_SAFETY.TB_SPS_PRPS
+    	</selectKey>
 	    INSERT INTO SHEM_SAFETY.TB_SPS_PRPS
 		            (
 		            PRPS_NO,
 		            PRPS_PRCS_STAT_CD,
 		            PRPR_DVSN_ORG_ID,
-		            <if test="prprDvsnOrgNm">
+		            <if test="prprDvsnOrgNm != '' and prprDvsnOrgNm != null">
 		            PRPR_DVSN_ORG_NM,
 		            </if>
-		            <if test="prprMailAddr">
+		            <if test="prprMailAddr != '' and prprMailAddr != null">
 		            PRPR_MAIL_ADDR,
 		            </if>
 		            PRPS_USER_ID,
-		            <if test="prpsUserNm">
+		            <if test="prpsUserNm != '' and prpsUserNm != null">
 		            PRPS_USER_NM,
 		            </if>
+		            <if test="prpsTypeCd != '' and prpsTypeCd != null">
 		            PRPS_TYPE_CD,
-		            <if test="safeGradCd">
+		            </if>
+		            <if test="safeGradCd != '' and safeGradCd != null">
 		            SAFE_GRAD_CD,
 		            </if>
-		            <if test="workAreaCd">
+		            <if test="workAreaCd != '' and workAreaCd != null">
 		            WORK_AREA_CD,		            
 		            </if>
+		            <if test="detlPlac != '' and detlPlac != null">
 		            DETL_PLAC,
+		            </if>
 		            MY_IMPR_YN,
-		            <if test="prpsTitl">
+		            <if test="prpsTitl != '' and prpsTitl != null">
 		            PRPS_TITL,
 		            </if>
-		            <if test="prpsCntn">
+		            <if test="prpsCntn != '' and prpsCntn != null">
 		            PRPS_CNTN,
 		            </if>
-		            <if test="imprPlan">
+		            <if test="imprPlan != '' and imprPlan != null">
 		            IMPR_PLAN,
 		            </if>
-		            <if test="imprBefrCntn">
+		            <if test="imprBefrCntn != '' and imprBefrCntn != null">
 		            IMPR_BEFR_CNTN,
 		            </if>
-		            <if test="imprAftrCntn">
+		            <if test="imprAftrCntn != '' and imprAftrCntn != null">
 		            IMPR_AFTR_CNTN,
 		            </if>
-		            <if test="prpsRegDt">
+		            <if test="prpsRegDt != '' and prpsRegDt != null">
 		            PRPS_REG_DT,
 		            </if>
-		            <if test="epctCplDt">
+		            <if test="epctCplDt != '' and epctCplDt != null">
 		            EPCT_CPL_DT,
 		            </if>
-		            <if test="realCplDt">
+		            <if test="realCplDt != '' and realCplDt != null">
 		            REAL_CPL_DT,
 		            </if>
-		            <if test="prprEvlCd">
+		            <if test="prprEvlCd != '' and prprEvlCd != null">
 		            PRPR_EVL_CD,
 		            </if>
-		            <if test="prprEvlCntn">
+		            <if test="prprEvlCntn != '' and prprEvlCntn != null">
 		            PRPR_EVL_CNTN,
 		            </if>
 		            CREAT_USER_ID,
@@ -100,64 +158,89 @@
 		            )
 		            VALUES
 		            (
-		            (SELECT NVL(MAX(PRPS_NO), 0)+1 FROM SHEM_SAFETY.TB_SPS_PRPS),
+		            ${prpsNo},
 		            #{prpsPrcsStatCd},
 		            #{prprDvsnOrgId},		            
-		            <if test="prprDvsnOrgNm">
+		            <if test="prprDvsnOrgNm != '' and prprDvsnOrgNm != null">
 		            #{prprDvsnOrgNm},
 		            </if>
-		            <if test="prprMailAddr">
+		            <if test="prprMailAddr != '' and prprMailAddr != null">
 		            #{prprMailAddr},
 		            </if>
-		            #{prprUserId},
-		            <if test="prprUserNm">
-		            #{prprUserNm},
+		            #{prpsUserId},
+		            <if test="prpsTypeCd != '' and prpsTypeCd != null">
+		            #{prpsUserNm},
 		            </if>
-		            <if test="prprTypeCd">
-		            #{prprTypeCd},
+		            <if test="prpsTypeCd != '' and prpsTypeCd != null">
+		            #{prpsTypeCd},
 		            </if>
-		            <if test="safeGradCd">
+		            <if test="safeGradCd != '' and safeGradCd != null">
 		            #{safeGradCd},
 		            </if>
-		            <if test="workAreaCd">
+		            <if test="workAreaCd != '' and workAreaCd != null">
 		            #{workAreaCd},
 		            </if>
+		            <if test="detlPlac != '' and detlPlac != null">		            
 		            #{detlPlac},
+		            </if>
 		            #{myImprYn},
-		            <if test="prpsTitl">		            
+		            <if test="prpsTitl != '' and prpsTitl != null">		            
 		            #{prpsTitl},
 		            </if>
-		            <if test="prpsCntn">
+		            <if test="prpsCntn != '' and prpsCntn != null">
 		            #{prpsCntn},
 		            </if>
-		            <if test="imprPlan">
+		            <if test="imprPlan != '' and imprPlan != null">
 		            #{imprPlan},
 		            </if>
-		            <if test="imprBefrCntn">
+		            <if test="imprBefrCntn != '' and imprBefrCntn != null">
 		            #{imprBefrCntn},
 		            </if>
-		            <if test="imprAftrCntn">
+		            <if test="imprAftrCntn != '' and imprAftrCntn != null">
 		            #{imprAftrCntn},
 		            </if>
-		            <if test="prpsRegDt">
+		            <if test="prpsRegDt != '' and prpsRegDt != null">
 		            #{prpsRegDt},
 		            </if>
-		            <if test="epctCplDt">
+		            <if test="epctCplDt != '' and epctCplDt != null">
 		            #{epctCplDt},
 		            </if>
-		            <if test="realCplDt">
+		            <if test="realCplDt != '' and realCplDt != null">
 		            #{realCplDt},
 		            </if>
-		            <if test="prprEvlCd">
+		            <if test="prprEvlCd != '' and prprEvlCntn != null">
 		            #{prprEvlCd},
 		            </if>
-		            <if test="prprEvlCntn">
+		            <if test="prprEvlCntn != '' and prprEvlCntn != null">
 		            #{prprEvlCntn},
 		            </if>
 		            #{creatUserId},
 		            #{updateUserId}
 		            )
     </insert>
+    
+    <update id="updatePrpsRegInfo">
+		UPDATE      SHEM_SAFETY.TB_SPS_PRPS
+		SET         PRPS_PRCS_STAT_CD   = #{prpsPrcsStatCd},            
+		            PRPS_TYPE_CD        = #{prpsTypeCd},
+		            SAFE_GRAD_CD        = #{safeGradCd},
+		            WORK_AREA_CD        = #{workAreaCd},
+		            DETL_PLAC           = #{detlPlac},
+		            MY_IMPR_YN          = #{myImprYn},
+		            PRPS_TITL           = #{prpsTitl},
+		            PRPS_CNTN           = #{prpsCntn},
+		            IMPR_PLAN           = #{imprPlan},
+		            IMPR_BEFR_CNTN      = #{imprBefrCntn},
+		            IMPR_AFTR_CNTN      = #{imprAftrCntn},
+		            EPCT_CPL_DT         = #{epctCplDt},
+		            REAL_CPL_DT         = #{realCplDt},
+		            PRPR_EVL_CD         = #{prprEvlCd},
+		            PRPR_EVL_CNTN       = #{prprEvlCntn},
+		            UPDATE_DT           = SYSDATE,
+		            UPDATE_USER_ID      = #{updateUserId}            
+		WHERE       1=1
+		AND         PRPS_NO             = ${prpsNo}
+	</update>
 
 	<update id="deletePrpsRegInfo">
 		UPDATE      SHEM_SAFETY.TB_SPS_PRPS
@@ -166,6 +249,7 @@
 		            UPDATE_USER_ID = #{updateUserId}            
 		WHERE       1=1
 		AND         PRPS_NO = ${prpsNo}
+		AND			PRPS_PRCS_STAT_CD IN ('010', '020')
 	</update>
 	
 	

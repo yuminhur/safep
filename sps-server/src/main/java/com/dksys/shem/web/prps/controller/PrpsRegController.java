@@ -43,10 +43,10 @@ public class PrpsRegController {
 		
 	}
 	
-	@RequestMapping("/sps/prps/prpsReg/insertPrpsRegInfo.sp")
-	public RtnMsg<Map<String, Object>> insertPrpsRegInfo(@RequestBody Map<String, Object> params) throws BizException {
+	@RequestMapping("/sps/prps/prpsReg/savePrpsRegInfo.sp")
+	public RtnMsg<Map<String, Object>> savePrpsRegInfo(@RequestBody Map<String, Object> params) throws BizException {
 		
-		prpsRegService.insertPrpsRegInfo(params);
+		prpsRegService.savePrpsRegInfo(params);
 		
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
 		

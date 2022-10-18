@@ -9,6 +9,6 @@ public interface PrpsRegService {
 	
 	void deletePrpsRegInfo(Map<String, Object> params) throws BizException;
 	
-	void insertPrpsRegInfo(Map<String, Object> params) throws BizException;
+	void savePrpsRegInfo(Map<String, Object> params) throws BizException;
 
 }

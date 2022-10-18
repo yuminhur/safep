@@ -22,7 +22,19 @@
 	                   FROM   SHEM_SAFETY.TB_SPS_PRCS_STAT_HIST
 	                   WHERE  PRPS_NO = A.PRPS_NO)	</if>
 	ORDER BY SEQ DESC
-
+	</select>
+	
+	<select id="selectTbSpsPrcsStatHistList" resultType="MybatisMap">
+	SELECT  PRPS_NO
+	       ,SEQ
+	       ,PRCS_STAT_CD
+	       ,GETCDNM('PRCS_STAT_CD', PRCS_STAT_CD) AS PRCS_STAT_NM
+	       ,CREAT_USER_ID
+	       ,UPDATE_USER_ID
+	FROM    SHEM_SAFETY.TB_SPS_PRCS_STAT_HIST A
+	WHERE   1 = 1
+	AND     PRPS_NO = #{prpsNo}
+	ORDER BY SEQ DESC
 	</select>
 	
 	<select id="selectTbSpsGradChngHist" resultType="MybatisMap">
@@ -43,6 +55,19 @@
 	AND     SEQ     = (SELECT MAX(SEQ)
 	                   FROM   SHEM_SAFETY.TB_SPS_GRAD_CHNG_HIST
 	                   WHERE  PRPS_NO = A.PRPS_NO)	</if>
+	ORDER BY SEQ DESC
+	</select>
+	
+	<select id="selectTbSpsGradChngHistLsit" resultType="MybatisMap">
+	SELECT  PRPS_NO
+	       ,SEQ
+	       ,SAFE_GRAD_CD
+	       ,GETCDNM('SAFE_GRAD_CD', SAFE_GRAD_CD) AS SAFE_GRAD_NM
+	       ,CREAT_USER_ID
+	       ,UPDATE_USER_ID
+	FROM    SHEM_SAFETY.TB_SPS_GRAD_CHNG_HIST A
+	WHERE   1 = 1
+	AND     PRPS_NO = #{prpsNo}
 	ORDER BY SEQ DESC
 	</select>
 	
@@ -70,6 +95,22 @@
 	ORDER BY SEQ DESC
 	</select>
 	
+	<select id="selectTbSpsAltnHistList" resultType="MybatisMap">
+	SELECT  PRPS_NO
+	       ,SEQ
+	       ,CHRG_ORG_ID
+	       ,CHRG_ORG_NM
+	       ,CHRG_USER_ID
+	       ,CHRG_USER_NM
+	       ,ALTN_DT
+	       ,CREAT_USER_ID
+	       ,UPDATE_USER_ID
+	FROM    SHEM_SAFETY.TB_SPS_ALTN_HIST A
+	WHERE   1 = 1
+	AND     PRPS_NO = #{prpsNo}
+	ORDER BY SEQ DESC
+	</select>
+	
 	<select id="selectTbSpsAprvHist" resultType="MybatisMap">
 	SELECT  PRPS_NO
 	       ,SEQ
@@ -94,6 +135,25 @@
 	AND     SEQ     = (SELECT MAX(SEQ)
 	                   FROM   SHEM_SAFETY.TB_SPS_APRV_HIST
 	                   WHERE  PRPS_NO = A.PRPS_NO)	</if>
+	ORDER BY SEQ DESC
+	</select>
+	
+	<select id="selectTbSpsAprvHistList" resultType="MybatisMap">
+	SELECT  PRPS_NO
+	       ,SEQ
+	       ,PRCS_STAT_CD
+	       ,GETCDNM('PRCS_STAT_CD', PRCS_STAT_CD) AS PRCS_STAT_NM
+	       ,APRV_STAT_CD
+	       ,GETCDNM('APRV_STAT_CD', APRV_STAT_CD) AS APRV_STAT_NM
+	       ,APRV_USER_ID
+	       ,APRV_USER_NM
+	       ,APRV_DT
+	       ,RESN
+	       ,CREAT_USER_ID
+	       ,UPDATE_USER_ID
+	FROM    SHEM_SAFETY.TB_SPS_APRV_HIST A
+	WHERE   1 = 1
+	AND     PRPS_NO = #{prpsNo}
 	ORDER BY SEQ DESC
 	</select>
 	
@@ -223,7 +283,7 @@
 	    ,${seq}
 	    ,#{prcsStatCd}
 	    ,#{aprvStatCd}
-	    ,#{aprvUserId}
+	    ,#{creatUserId}
 	    ,#{aprvUserNm}
 	    ,SYSDATE
 	    ,#{resn}
