@@ -47,13 +47,13 @@
             </div>
 
             <div v-if="panel.visible.btnArea">
-                <Button class="authority_btn p-button-sm" @click="openPopup('aprvHist')" label="승인이력"/>
-                <Button class="authority_btn p-button-sm" @click="openPopup('prcsHist')" label="진행상태이력"/>
-                <Button class="authority_btn p-button-sm" @click="openPopup('grdeHist')" label="안전등급이력"/>
-                <Button class="authority_btn p-button-sm" @click="openPopup('altnHist')" label="담당자배정이력"/>
-                <Button class="authority_btn p-button-sm" @click="savePrpsInfo('010')"   label="임시저장"/>
-                <Button class="authority_btn p-button-sm" @click="savePrpsInfo('020')"   label="저장"/>
-                <Button class="authority_btn p-button-sm" @click="deletePrpsInfo"        label="삭제"/>
+                <Button class="authority_btn p-button-sm" @click="openPopup('aprvHist')"    label="승인이력"/>
+                <Button class="authority_btn p-button-sm" @click="openPopup('prcsHist')"    label="진행상태이력"/>
+                <Button class="authority_btn p-button-sm" @click="openPopup('grdeHist')"    label="안전등급이력"/>
+                <Button class="authority_btn p-button-sm" @click="openPopup('altnHist')"    label="담당자배정이력"/>
+                <Button class="authority_btn p-button-sm" @click="savePrpsRegInfo('010')"   label="임시저장"/>
+                <Button class="authority_btn p-button-sm" @click="savePrpsRegInfo('020')"   label="저장"/>
+                <Button class="authority_btn p-button-sm" @click="deletePrpsInfo"           label="삭제"/>
             </div>
         </div>
 
@@ -109,41 +109,49 @@ export default {
     data: function() {
 		return {
             params: {
-                prpsNo        : '',
-                prpsPrcsStatCd: '00',
+                prpsNo          : '',
+                prpsPrcsStatCd  : '00',
             },
             prpsInfo: {
-                prpsNo        : '',   
-                prpsPrcsStatCd: '010',
-                prprDvsnOrgId : '',   
-                prprDvsnOrgNm : '',
-                prprMailAddr  : '',
-                prpsUserId    : '',
-                prpsUserNm    : '',
-                prpsTypeCd    : '',
-                safeGradCd    : '',
-                workAreaCd    : '',
-                detlPlac      : '',
-                myImprYn      : 'N',
-                prpsTitl      : '',
-                prpsCntn      : '',
-                imprPlan      : '',
-                imprBefrCntn  : '',
-                imprAftrCntn  : '',
-                prpsRegDt     : '',
-                epctCplDt     : '',
-                realCplDt     : '',
+                prpsNo          : '',   
+                prpsPrcsStatCd  : '010',
+                prprDvsnOrgId   : '',   
+                prprDvsnOrgNm   : '',
+                prprMailAddr    : '',
+                prpsUserId      : '',
+                prpsUserNm      : '',
+                prpsTypeCd      : '',
+                safeGradCd      : '',
+                workAreaCd      : '',
+                detlPlac        : '',
+                myImprYn        : 'N',
+                prpsTitl        : '',
+                prpsCntn        : '',
+                imprPlan        : '',
+                imprBefrCntn    : '',
+                imprAftrCntn    : '',
+                prpsRegDt       : '',
+                epctCplDt       : '',
+                realCplDt       : '',
+                blngOrgNm1      : '',
+                blngOrgNm2      : '',
+                blngOrgNm3      : '',
 
-                chrgOrgId     : '',
-                chrgOrgNm     : '',
-                chrgUserId    : '',
-                chrgUserNm    : '',
-                altnDt        : '',
+                chrgOrgId       : '',
+                chrgOrgNm       : '',
+                chrgUserId      : '',
+                chrgUserNm      : '',
+                altnDt          : '',
+
+                prcsStatSeq     : '',
+                gradChngSeq     : '',
+                aprvSeq         : '',
+                altnSeq         : '',
             },
-            prpsCntnFileList: [],
-            imprBefrFileList: [],
-            imprAftrFileList: [],
-            atchFileList: [],
+            prpsCntnFileList:   [],
+            imprBefrFileList:   [],
+            imprAftrFileList:   [],
+            atchFileList:       [],
             panel: {
                 visible: {
                     userInfo : true,
@@ -196,6 +204,9 @@ export default {
                 $this.prpsInfo.prprMailAddr     = userInfo.email;
                 $this.prpsInfo.prpsUserId       = userInfo.userId;
                 $this.prpsInfo.prpsUserNm       = userInfo.empNm;
+                $this.prpsInfo.blngOrgNm1       = userInfo.blngOrgNm1;
+                $this.prpsInfo.blngOrgNm2       = userInfo.blngOrgNm2;
+                $this.prpsInfo.blngOrgNm3       = userInfo.blngOrgNm3;
                 
                 $this.prpsInfo.prpsRegDt        = DateUtil.getCurrDate('YYYY-MM-DD');
             }
@@ -227,7 +238,7 @@ export default {
                 console.log("jcw 조회 후 prpsRegInfo :: ", $this.prpsInfo);
             });
         },
-        savePrpsInfo(prpsPrcsStatCd) {
+        savePrpsRegInfo(prpsPrcsStatCd) {
 
             let $this = this;
 
@@ -236,8 +247,6 @@ export default {
                 return false;
             }
 
-            console.log("jcw savePrpsInfo :: ");
-
             $this.prpsInfo.prpsPrcsStatCd = prpsPrcsStatCd;
 
             let params = _.cloneDeep($this.prpsInfo);
@@ -245,13 +254,16 @@ export default {
             params.imprBefrFileList = $this.imprBefrFileList;
             params.imprAftrFileList = $this.imprAftrFileList;
             params.atchFileList     = $this.atchFileList;
+            params.prpsRegDt        = DateUtil.getFormatDate($this.prpsInfo.prpsRegDt, 'YYYYMMDD');
+            
+            console.log("jcw savePrpsRegInfo params :: ", params);
 
-            $this.doPost('/sps/prps/prpsReg/savePrpsInfo.sp', params).then(function(response) {
+            $this.doPost('/sps/prps/prpsReg/savePrpsRegInfo.sp', params).then(function(response) {
                 if ( response.data.rtnCd === '00' ) {
                     $this.alert("저장되었습니다.");
                 } else {
                     console.log(response);
-                    $this.alert(response.data.rtnMsg);   
+                    $this.alert(response.data.rtnMsg);
                 }
             });
         },
@@ -293,14 +305,14 @@ export default {
                 rtn = false;
             }
             // jcw :: 장소는 null 허용이고 세부장소는 not null?
-            else if(WebUtil.isNull(chkPrpsInfo.detlPlac)) {
-                alert("세부장소 정보가 없습니다.");
+            else if(WebUtil.isNull(chkPrpsInfo.workAreaCd)) {
+                alert("장소 정보가 없습니다.");
                 rtn = false;
             }
-            else if(WebUtil.isNull(chkPrpsInfo.detlPlac)) {
-                alert("세부장소 정보가 없습니다.");
-                rtn = false;
-            }
+            // else if(WebUtil.isNull(chkPrpsInfo.detlPlac)) {
+            //     alert("세부장소 정보가 없습니다.");
+            //     rtn = false;
+            // }
             else if(WebUtil.isNull(chkPrpsInfo.myImprYn)) {
                 alert("본인개선 여부 정보가 없습니다.");
                 rtn = false;

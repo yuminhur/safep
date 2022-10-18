@@ -2,22 +2,22 @@
     <div>
         <h1>사용자정보</h1>
         제안일자
-        <Calendar :disabled="true" v-model="prpsInfo.prpsRegDt" dateFormat="yy-mm-dd" selectionMode="single" />
+        <Calendar :disabled="false" v-model="prpsInfo.prpsRegDt" dateFormat="yy-mm-dd" selectionMode="single" />
         <br>
         제안자
-        <InputText v-model="prpsInfo.prpsUserNm" type="text" />
+        <InputText :disabled="false" v-model="prpsInfo.prpsUserNm" type="text" />
         <br>
         제안자 메일주소
-        <InputText v-model="prpsInfo.prprMailAddr" type="text" />
+        <InputText :disabled="false" v-model="prpsInfo.prprMailAddr" type="text" />
         <br>
         공장
-        <InputText v-model="prpsInfo.blngOrgNm1" type="text" />
+        <InputText :disabled="false" v-model="prpsInfo.blngOrgNm1" type="text" />
         <br>
         팀
-        <InputText v-model="prpsInfo.blngOrgNm3" type="text" />
+        <InputText :disabled="false" v-model="prpsInfo.blngOrgNm2" type="text" />
         <br>
         소속
-        <InputText v-model="prpsInfo.prprDvsnOrgNm" type="text" />
+        <InputText :disabled="false" v-model="prpsInfo.blngOrgNm3" type="text" />
         <br>        
     </div>
 </template>
