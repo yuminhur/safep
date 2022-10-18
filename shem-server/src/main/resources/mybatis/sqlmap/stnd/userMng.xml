@@ -102,10 +102,20 @@
       FROM   _TMP
    </select>
    
+   <!--인사정보 조회-->
+   <select id = "searchOrgPerson" resultType="MybatisMap">
+	   SELECT IOP.SOCIAL_PER_ID       AS SOCIAL_PER_ID     
+	        , IOP.DISPLAY_NAME        AS DISPLAY_NAME      
+	        , IOP.LOGIN_PWD           AS LOGIN_PWD    
+	   FROM   COVI_SMART4J.V_IF_SHE_IRIS_ORG_PERSON IOP
+	   WHERE  1=1
+	   AND    IOP.SOCIAL_PER_ID = #{socialPerId}
+   </select>
+   
    <!--비밀번호초기화-->
    <update id = "savePwInit">
-   	   <!-- UPDATE SHEM_MAIN.ORG_PERSON
-   	   SET    LOGIN_PWD     = 초기화비밀번호
-   	   WHERE  SOCIAL_PER_ID = #{socialPerId} -->
+   	   UPDATE SHEM_MAIN.ORG_PERSON
+   	   SET    LOGIN_PWD     = #{loginPwd}
+   	   WHERE  SOCIAL_PER_ID = #{socialPerId}
    </update>
 </mapper>

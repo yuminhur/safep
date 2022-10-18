@@ -99,6 +99,10 @@
            ,UP_ORG_ID
            ,EMP_TYPE       
     FROM    COVI_SMART4J.V_IF_SHE_IRIS_ORG_PERSON
+    WHERE   1=1
+ <if test="socialPerId != null and socialPerId != '' ">
+    AND     SOCIAL_PER_ID = #{socialPerId}
+ </if>  
     </select>
 
 </mapper>
