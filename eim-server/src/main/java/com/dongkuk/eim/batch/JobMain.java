@@ -1,6 +1,5 @@
 package com.dongkuk.eim.batch;
 
-import com.dongkuk.eim.batch.mail.MailJob;
 import com.dongkuk.eim.batch.org.*;
 import com.dongkuk.eim.batch.role.TbShemUserRoleJob;
 import com.dongkuk.eim.util.XUtil;
@@ -8,7 +7,6 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
-import org.springframework.stereotype.Component;
 
 import java.text.SimpleDateFormat;
 
@@ -33,8 +31,6 @@ public class JobMain {
 
 	@Autowired
 	private TbShemUserRoleJob tbShemUserRoleJob;                // 사원이 추가 된 경우는 UserGrp에 넣어주어야 함
-	@Autowired
-	private MailJob mailJob;                        // 메일
 
 	private long startTime = 0l;
 
@@ -184,29 +180,6 @@ public class JobMain {
 	}
 
 	/**
-	 * 메일 전송 배치
-	 * 2분에 50건식 전송
-	 * 3초에 1건씩 발송 -> 1분 20건 -> 2분 40건 -> 3분 ->60건
-	 * 5분 -> 50건
-	 */
-	@Scheduled(cron = "0 0/5 * * * ?")
-	public void sendMailJob() throws Exception {
-		final String SYS_DIV = System.getProperty("spring.profiles.active");
-
-		stndDt = XUtil.getCurrDate();
-
-		log.info("SYSTEM/STND_DT:{}", SYS_DIV, stndDt);
-		if (!XUtil.isEmpty(SYS_DIV) && ("dev".equals(SYS_DIV) || "prd".equals(SYS_DIV))) {
-			startTime = System.currentTimeMillis();
-			jobNm = "sendMailJob";
-
-			mailJob.process(stndDt);
-
-			processTime();
-		}
-	}
-
-	/**
 	 * 비밀번호 초기화 1234로 변경
 	 */
 	@Scheduled(cron = "0 55 4 * * ?")
@@ -228,10 +201,10 @@ public class JobMain {
 		}
 	}
 
-
 	private void processTime() {
 		long endTime = System.currentTimeMillis();
 		long procTime = (endTime - startTime) / 1000;
 		log.info("[{}][{}] 시작시각:{}, 종료시각:{}, 처리시간 : {}(ms)", stndDt, jobNm, simpleDateFormat.format(startTime), simpleDateFormat.format(endTime), procTime);
 	}
+
 }

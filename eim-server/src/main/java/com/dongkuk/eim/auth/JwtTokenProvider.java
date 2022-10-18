@@ -163,22 +163,22 @@ public class JwtTokenProvider {
 		param.put("userId", userId);
 		param.put("clntId", clientId);
 
-		Map<String, String> toknKeyData = this.dao.selectOne("tokn.select", param);
+		Map<String, String> toknKeyData = this.dao.selectOne("token.select", param);
 
-		if (toknKeyData == null || toknKeyData.containsKey("keyVal") == false) {
+		if (toknKeyData == null || toknKeyData.containsKey("token") == false) {
 			log.debug("DB에 토큰 정보 없음");
 			return null;
 		} else {
-			return toknKeyData.get("keyVal");
+			return toknKeyData.get("token");
 		}
 	}
 
 	private void saveToken(String userId, String clientId, String encKey) {
 		Map<String, String> param = new HashMap<>();
 		param.put("userId", userId);
-		param.put("keyVal", encKey);
+		param.put("token", encKey);
 
-		this.dao.update("tokn.merge", param);
+		this.dao.update("token.merge", param);
 	}
 
 	public void removeToken(String userId, String clientId) {
@@ -187,7 +187,7 @@ public class JwtTokenProvider {
 		dbParam.put("userId", userId);
 		dbParam.put("clntId", userId);
 
-		this.dao.delete("tokn.delete", dbParam);
+		this.dao.delete("token.delete", dbParam);
 	}
 
 	private void addBlackListToken(String token) {

@@ -4,7 +4,7 @@ spring:
       on-profile: dev
   datasource:
     primary:
-      jndi-name: SHEM_MGT
+      jndi-name: SHEM_EIM
       expected-type: javax.sql.DataSource 
     secondary: 
       jndi-name: INSA

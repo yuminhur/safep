@@ -27,8 +27,9 @@ import com.dongkuk.eim.util.constants.XdbConstants;
 /**
  * Framework 구동시 사용되는 Utility 클래스.
  */
-@SuppressWarnings({ "rawtypes", "unchecked", "unused" })
+@SuppressWarnings({"rawtypes", "unchecked", "unused"})
 public class XUtil {
+
 	private static int lastPos = 0;
 	private static String caller = null;
 
@@ -122,6 +123,7 @@ public class XUtil {
 	 */
 
 	// private static Logger log = Logger.getLogger(Util.class.getName());
+
 	/**
 	 * 메소드명 : isDigit 설명 : 문자열이 숫자만으로 구성되어있는지를 확인 메소드인수1 : String number - 확인할 문자열
 	 * 메소드리턴값 : boolean - 숫자여부
@@ -131,6 +133,7 @@ public class XUtil {
 	}
 
 	// private static Logger log = Logger.getLogger(Util.class.getName());
+
 	/**
 	 * 메소드명 : isDigit 설명 : 문자열이 숫자만으로 구성되어있는지를 확인 메소드인수1 : String number - 확인할 문자열
 	 * 메소드인수2 : boolean isDouble - double 형인지 여부 메소드리턴값 : boolean - 숫자여부
@@ -647,7 +650,7 @@ public class XUtil {
 			}
 
 			if ((str.getBytes()).length > length) { // 처리하려는 문자열이 기준길이보다 길 경우
-													// 문자열이 기준보다 길면 그대로 리턴
+				// 문자열이 기준보다 길면 그대로 리턴
 			}
 
 			if (!fillRightYn) {
@@ -720,7 +723,6 @@ public class XUtil {
 
 	/**
 	 * null => ""
-	 * 
 	 */
 	public static String nvl(String stValue) {
 		String stNew = nvl(stValue, "");
@@ -729,7 +731,6 @@ public class XUtil {
 
 	/**
 	 * null => stNew
-	 * 
 	 */
 	public static String nvl(String stValue, String stNew) {
 
@@ -976,7 +977,7 @@ public class XUtil {
 
 	/**
 	 * 설명문자열이 null 일경우 지정문자열로 변환
-	 * 
+	 *
 	 * @param String input - 변환할 문자열
 	 * @param String output - 지정 문자열 메소드리턴값String - 변환된 String
 	 */
@@ -995,7 +996,7 @@ public class XUtil {
 
 	/**
 	 * 설명문자열이 null 일경우 Empty String("") 으로 변환
-	 * 
+	 *
 	 * @param String input - 변환할 문자열
 	 * @param String output - 지정 문자열 메소드리턴값String - 변환된 String
 	 */
@@ -1025,7 +1026,7 @@ public class XUtil {
 
 	/**
 	 * 숫자문자열을 term만큼 증가시킴(예increaseString("0005", 1) --> "0006")
-	 * 
+	 *
 	 * @param strNum 숫자문자열
 	 * @param term   증가범위
 	 * @return String term만큼 증가한 숫자문자열
@@ -1045,7 +1046,7 @@ public class XUtil {
 
 	/**
 	 * 좌측에 특정 문자를 채워서 자리수를 맞춤
-	 * 
+	 *
 	 * @param val 변환할 값
 	 * @param 채울  문자
 	 * @param 자리수
@@ -1063,7 +1064,7 @@ public class XUtil {
 
 	/**
 	 * 숫자문자열을 term만큼 감소시킴(예decreaseString("0005", 1) --> "0004")
-	 * 
+	 *
 	 * @param strNum 숫자문자열
 	 * @param term   감소범위
 	 * @return String term만큼 감소한 숫자문자열
@@ -1090,7 +1091,7 @@ public class XUtil {
 
 	/**
 	 * 주어진 문자열을 CamelCase 로 변환
-	 * 
+	 *
 	 * @param String strInput 문자열
 	 * @return CamelCase 로 변환된 문자열
 	 */
@@ -1119,7 +1120,7 @@ public class XUtil {
 
 	/**
 	 * 주어진 문자열을 PastcalCase 로 변환
-	 * 
+	 *
 	 * @param String strInput 문자열
 	 * @return PastcalCase 로 변환된 문자열
 	 */
@@ -1138,10 +1139,10 @@ public class XUtil {
 
 	/**
 	 * String => 숫자형을 기준 자릿수 이하에서 올림후 문자값으로 리턴
-	 * 
+	 *
+	 * @return String - 절사된 문자값
 	 * @paramdouble dDecimal - 입력받은 숫자
 	 * @paramint iDgtCnt - 값이 널인 경우 "0"으로 리턴할지 여부
-	 * @return String - 절사된 문자값
 	 */
 	public static String ceil(double dDecimal, int iDgtCnt) {
 		String out = "0";
@@ -1160,10 +1161,10 @@ public class XUtil {
 
 	/**
 	 * String => String, 숫자형 문자값을 기준 자릿수 이하에서 올림후 문자값으로 리턴
-	 * 
+	 *
+	 * @return String - 절사된 문자값
 	 * @paramString sDecimal - 입력받은 숫자형 문자열
 	 * @paramint iDgtCnt - 값이 널인 경우 "0"으로 리턴할지 여부
-	 * @return String - 절사된 문자값
 	 */
 	public static String ceil(String sDecimal, int iDgtCnt) {
 		if (sDecimal == null || sDecimal == "")
@@ -1174,12 +1175,12 @@ public class XUtil {
 
 	/**
 	 * String => 숫자형을 기준 자릿수 이하에서 올림, 반올림, 버림후 문자값으로 리턴
-	 * 
+	 *
+	 * @return String sRslt - 올림, 반올림, 버림된 결과값
 	 * @paramdouble dDecimal - 입력받은 숫자
 	 * @paramint iDgtCnt - 올림, 반올림, 버림 기준 자릿수
 	 * @paramint format - 올림, 반올림, 버림 여부
 	 * @paramString isNullToZero - 값이 널인 경우 "0"으로 리턴할지 여부
-	 * @return String sRslt - 올림, 반올림, 버림된 결과값
 	 */
 	public static String calcDecimal(double dDecimal, int iDgtCnt, int format) {
 		BigDecimal bd = new BigDecimal(dDecimal);
@@ -1189,7 +1190,7 @@ public class XUtil {
 
 	/**
 	 * String => 숫자형을 기준 자릿수 이하에서 올림, 반올림, 버림후 문자값으로 리턴
-	 * 
+	 *
 	 * @param String sDecimal - 입력받은 숫자형 문자열
 	 * @param int    iDgtCnt - 올림, 반올림, 버림 기준 자릿수
 	 * @param int    format - 올림, 반올림, 버림 여부
@@ -1208,7 +1209,7 @@ public class XUtil {
 
 	/**
 	 * 문장중 시작 패턴에대해 분할하여 목록으로 리턴함.
-	 * 
+	 *
 	 * @param String stmt대상문자열
 	 * @param String startSep시작 식별자
 	 * @return List
@@ -1227,7 +1228,7 @@ public class XUtil {
 
 	/**
 	 * 문장중 시작/종료 패턴 내의 문자를 분할하여 목록으로 리턴함.
-	 * 
+	 *
 	 * @param String stmt대상문자열
 	 * @param String startSep시작 식별자
 	 * @return List
@@ -1477,9 +1478,7 @@ public class XUtil {
 
 			if ((sString == null || "null".equals(sString)) && isNullToSpace.equals("Y")) {
 				sRslt = "";
-			}
-
-			else if (sString != null) {
+			} else if (sString != null) {
 
 				sRslt = sString.trim();
 				if (sRslt.length() == 0) {
@@ -1690,7 +1689,6 @@ public class XUtil {
 
 	/**
 	 * 빈값(Null/공백문자열)인지를 체크함
-	 * 
 	 */
 	public static boolean isEmpty(String stValue) {
 		boolean bResult = false;
@@ -2292,28 +2290,28 @@ public class XUtil {
 		try {
 			int day = 0;
 			switch (month) {
-			case 1:
-			case 3:
-			case 5:
-			case 7:
-			case 8:
-			case 10:
-			case 12:
-				day = 31;
-				break;
-			case 2:
-				if ((year % 4) == 0) {
-					if ((year % 100) == 0 && (year % 400) != 0) {
-						day = 28;
+				case 1:
+				case 3:
+				case 5:
+				case 7:
+				case 8:
+				case 10:
+				case 12:
+					day = 31;
+					break;
+				case 2:
+					if ((year % 4) == 0) {
+						if ((year % 100) == 0 && (year % 400) != 0) {
+							day = 28;
+						} else {
+							day = 29;
+						}
 					} else {
-						day = 29;
+						day = 28;
 					}
-				} else {
-					day = 28;
-				}
-				break;
-			default:
-				day = 30;
+					break;
+				default:
+					day = 30;
 			}
 			return day;
 		} catch (Exception e) {
@@ -3055,27 +3053,27 @@ public class XUtil {
 		int dayNum = cal.get(Calendar.DAY_OF_WEEK);
 
 		switch (dayNum) {
-		case 1:
-			day = "일요일";
-			break;
-		case 2:
-			day = "월요일";
-			break;
-		case 3:
-			day = "화요일";
-			break;
-		case 4:
-			day = "수요일";
-			break;
-		case 5:
-			day = "목요일";
-			break;
-		case 6:
-			day = "금요일";
-			break;
-		case 7:
-			day = "토요일";
-			break;
+			case 1:
+				day = "일요일";
+				break;
+			case 2:
+				day = "월요일";
+				break;
+			case 3:
+				day = "화요일";
+				break;
+			case 4:
+				day = "수요일";
+				break;
+			case 5:
+				day = "목요일";
+				break;
+			case 6:
+				day = "금요일";
+				break;
+			case 7:
+				day = "토요일";
+				break;
 		}
 		return day;
 	}

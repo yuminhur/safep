@@ -8,10 +8,10 @@
 		SELECT CASE WHEN MAX(FILE_NO) IS NULL THEN 1
 					ELSE MAX(FILE_NO) + 1
 			   END
-		FROM   SHEM_MGT.EIM_FILE
+		FROM   SHEM_EIM.EIM_FILE
 		</selectKey>
 
-	INSERT INTO SHEM_MGT.EIM_FILE
+	INSERT INTO SHEM_EIM.EIM_FILE
 	(
 		 FILE_NO
 		,SYS_DIV_CD
@@ -21,9 +21,9 @@
 		,EXT_NM
 		,DEL_YN
 		,CREAT_DT
-		,CREAT_USER_ID
+		,CREATE_ID
 		,UPDATE_DT
-		,UPDATE_USER_ID
+		,UPDATE_ID
 	)
 	VALUES
 	(
@@ -35,9 +35,9 @@
 		,#{extNm}
 		,'N'
 		,SYSDATE
-		,#{creatUserId}
+		,#{createId}
 		,SYSDATE
-		,#{updateUserId}
+		,#{updateId}
 	)    
     </insert>
     

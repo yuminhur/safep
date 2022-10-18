@@ -25,7 +25,7 @@ public class MenuMngController {
 	private MenuMngService menuMngService;
 
 	// 메뉴_관리 조회 : menuBase
-	@RequestMapping("/stnd/menuMng/searchMenuBaseList.sm")
+	@RequestMapping("/menuMng/searchMenuBaseList.sm")
 	public RtnMsg<Map<String, Object>> searchMenuBaseList(@RequestBody Map<String, Object> params) throws BizException {
 		List<Map<String, Object>> menuBaseList = menuMngService.searchMenuBaseList(params);
 
@@ -39,7 +39,7 @@ public class MenuMngController {
 	}
 
 	// 메뉴_관리 중복 체크 : menuBase
-	@RequestMapping("/stnd/menuMng/chkDupSaveBase.sm")
+	@RequestMapping("/menuMng/chkDupSaveBase.sm")
 	public RtnMsg<Map<String, Object>> chkDupSaveBase(@RequestBody List<Map<String, Object>> params) throws BizException {
 		int dupCnt = 0;
 
@@ -57,7 +57,7 @@ public class MenuMngController {
 	}
 
 	// 메뉴_관리 저장 : menuBase
-	@RequestMapping("/stnd/menuMng/saveMenuBaseList.sm")
+	@RequestMapping("/menuMng/saveMenuBaseList.sm")
 	public RtnMsg<Map<String, Object>> saveMenuBaseList(@RequestBody List<Map<String, Object>> params) throws BizException {
 		menuMngService.saveMenuBaseList(params);
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();

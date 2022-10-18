@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="token">
+
+    <select id="select" resultType="MybatisMap">
+        SELECT USER_ID
+             , TOKEN
+        FROM SHEM_EIM.USR_USER_TOKEN
+        WHERE USER_ID = #{userId}
+    </select>
+
+    <insert id="insert">
+        INSERT INTO SHEM_EIM.USR_USER_TOKEN
+        (
+        USER_ID
+        <if test="token != null">
+            ,TOKEN
+        </if>
+        )
+        VALUES
+        (
+        #{userId}
+        <if test="token != null">
+            , #{token}
+        </if>
+        )
+    </insert>
+
+    <update id="update">
+        UPDATE SHEM_EIM.USR_USER_TOKEN
+        SET TOKEN = #{token}
+        WHERE USER_ID = #{userId}
+    </update>
+
+    <update id="merge">
+        MERGE
+        INTO SHEM_EIM.USR_USER_TOKEN A
+        USING DUAL
+        ON (A.USER_ID = #{userId})
+        WHEN MATCHED THEN
+            UPDATE
+            SET A.TOKEN = #{token}
+        WHEN NOT MATCHED THEN
+            INSERT (A.USER_ID, A.TOKEN)
+            VALUES (#{userId}, #{token})
+    </update>
+
+    <delete id="delete">
+        DELETE
+        FROM SHEM_EIM.USR_USER_TOKEN
+        WHERE USER_ID = #{userId}
+    </delete>
+
+</mapper>

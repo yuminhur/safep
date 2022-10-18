@@ -78,8 +78,8 @@ public class MybatisAop
 			{
 				Map param = (Map) args[1];
 
-				param.put("creatUserId" , regUserId);
-				param.put("updateUserId", uptUserId);
+				param.put("createId" , regUserId);
+				param.put("updateId", uptUserId);
 
 				BoundSql bSql = stmt.getBoundSql(param);
 				List<ParameterMapping> params = bSql.getParameterMappings();

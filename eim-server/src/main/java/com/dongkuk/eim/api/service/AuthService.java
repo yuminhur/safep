@@ -6,11 +6,12 @@ import java.util.Map;
 import com.dongkuk.eim.exception.BizException;
 import com.dongkuk.eim.api.domain.AccountVO;
 
-public interface AuthService
-{
-	AccountVO login(AccountVO params) throws BizException;
-	
-	List<Map<String, String>> searchMenuAuthList(AccountVO params);
-	
-	void logout() throws BizException;
+public interface AuthService {
+
+	public AccountVO login(AccountVO params) throws BizException;
+
+	public List<Map<String, String>> searchMenuAuthList(String userId);
+
+	public void logout() throws BizException;
+
 }

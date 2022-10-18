@@ -1,11 +1,5 @@
 package com.dongkuk.eim.config;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Properties;
-
-import javax.sql.DataSource;
-
 import org.aspectj.lang.annotation.Aspect;
 import org.springframework.aop.Advisor;
 import org.springframework.aop.aspectj.AspectJExpressionPointcut;
@@ -21,10 +15,15 @@ import org.springframework.transaction.interceptor.RollbackRuleAttribute;
 import org.springframework.transaction.interceptor.RuleBasedTransactionAttribute;
 import org.springframework.transaction.interceptor.TransactionInterceptor;
 
+import javax.sql.DataSource;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Properties;
+
 @Aspect
 @Configuration
-public class TransactionConfig
-{
+public class TransactionConfig {
+
 	private static final int TX_METHOD_TIMEOUT = 3;
 	private static final String AOP_POINTCUT_EXPRESSION = "execution(* com.dongkuk.eim..*ServiceImpl.*(..))";
 
@@ -34,14 +33,12 @@ public class TransactionConfig
 
 	@Bean
 	@Qualifier("platformTransactionManager")
-	public PlatformTransactionManager transactionManager(@Qualifier("eimDataSource") DataSource dataSource)
-	{
+	public PlatformTransactionManager transactionManager(@Qualifier("eimDataSource") DataSource dataSource) {
 		return new DataSourceTransactionManager(dataSource);
 	}
 
 	@Bean
-	public TransactionInterceptor txAdvice()
-	{
+	public TransactionInterceptor txAdvice() {
 		TransactionInterceptor txAdvice = new TransactionInterceptor();
 
 		List<RollbackRuleAttribute> rollbackRules = new ArrayList<RollbackRuleAttribute>();
@@ -53,14 +50,14 @@ public class TransactionConfig
 		String writeTransactionAttributesDefinition = writeAttribute.toString();
 
 		Properties txAttributes = new Properties();
-		txAttributes.setProperty("reg*"   , writeTransactionAttributesDefinition);
-		txAttributes.setProperty("mod*"   , writeTransactionAttributesDefinition);
-		txAttributes.setProperty("upt*"   , writeTransactionAttributesDefinition);
+		txAttributes.setProperty("reg*", writeTransactionAttributesDefinition);
+		txAttributes.setProperty("mod*", writeTransactionAttributesDefinition);
+		txAttributes.setProperty("upt*", writeTransactionAttributesDefinition);
 		txAttributes.setProperty("insert*", writeTransactionAttributesDefinition);
 		txAttributes.setProperty("update*", writeTransactionAttributesDefinition);
-		txAttributes.setProperty("save*"  , writeTransactionAttributesDefinition);
-		txAttributes.setProperty("del*"   , writeTransactionAttributesDefinition);
-		txAttributes.setProperty("proc*"  , writeTransactionAttributesDefinition);
+		txAttributes.setProperty("save*", writeTransactionAttributesDefinition);
+		txAttributes.setProperty("del*", writeTransactionAttributesDefinition);
+		txAttributes.setProperty("proc*", writeTransactionAttributesDefinition);
 
 		txAdvice.setTransactionAttributes(txAttributes);
 		txAdvice.setTransactionManager(transactionManager);
@@ -70,8 +67,7 @@ public class TransactionConfig
 	}
 
 	@Bean
-	public Advisor txAdviceAdvisor()
-	{
+	public Advisor txAdviceAdvisor() {
 		AspectJExpressionPointcut pointcut = new AspectJExpressionPointcut();
 		pointcut.setExpression(AOP_POINTCUT_EXPRESSION);
 

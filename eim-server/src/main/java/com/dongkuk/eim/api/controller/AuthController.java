@@ -29,7 +29,7 @@ public class AuthController {
     public RtnMsg login(@RequestBody AccountVO params) throws BizException {
         AccountVO userInfo = authService.login(params);
 
-        List<Map<String, String>> menuAuthList = authService.searchMenuAuthList(params);
+        List<Map<String, String>> menuAuthList = authService.searchMenuAuthList(params.getUserId());
 
         Map<String, Object> result = new HashMap<String, Object>();
         result.put("userInfo", userInfo);

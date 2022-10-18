@@ -22,7 +22,7 @@ public class JndiResourceConfig
 {
 	private final Logger log = LogManager.getLogger(this.getClass());
 	
-	@Value("${spring.datasource.primary.jndi-name:SHEM_MGT}")
+	@Value("${spring.datasource.primary.jndi-name:SHEM_EIM}")
 	private String shemJndiName;
 	
 	@Value("${spring.datasource.secondary.jndi-name:INSA}")

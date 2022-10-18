@@ -8,9 +8,9 @@
 	SELECT      CD_GRP,
 	            CD_GRP_NM,
 	            USE_YN,
-	            CREAT_USER_ID,
-	            UPDATE_USER_ID
-	FROM        SHEM_MGT.EIM_CD_GRP
+	            CREATE_ID,
+	            UPDATE_ID
+	FROM        SHEM_EIM.EIM_CD_GRP
 	WHERE       1=1
 	<if test=" cdGrp != '' and cdGrp != null ">
 	AND         (CD_GRP LIKE UPPER('%'||#{cdGrp}||'%') OR CD_GRP LIKE LOWER('%'||#{cdGrp}||'%')
@@ -22,35 +22,35 @@
 	<!-- 공통_코드_관리 중복 체크 : cmonCdGrp -->
 	<select id="chkDupSaveBase" resultType="int">
 	SELECT      COUNT(1)
-	FROM        SHEM_MGT.EIM_CD_GRP
+	FROM        SHEM_EIM.EIM_CD_GRP
 	WHERE       1=1
 	AND         CD_GRP = #{cdGrp}
 	</select>
 	
 	<insert id="insertCmonCdGrpList" parameterType="MybatisMap">
-	INSERT INTO SHEM_MGT.EIM_CD_GRP
+	INSERT INTO SHEM_EIM.EIM_CD_GRP
 	            (
 	            CD_GRP,
 	            CD_GRP_NM,
 	            USE_YN,
-	            CREAT_USER_ID,
-	            UPDATE_USER_ID
+	            CREATE_ID,
+	            UPDATE_ID
 	            )
 	VALUES      (
 	            UPPER(TRIM(#{cdGrp})),
 	            TRIM(#{cdGrpNm}),
 	            #{useYn},
-	            #{creatUserId},
-	            #{updateUserId}
+	            #{createId},
+	            #{updateId}
 	            )
 	</insert>
 	
 	<update id="updateCmonCdGrpList" parameterType="MybatisMap">
-	UPDATE      SHEM_MGT.EIM_CD_GRP
+	UPDATE      SHEM_EIM.EIM_CD_GRP
 	SET         CD_GRP_NM		= TRIM(#{cdGrpNm}),
 	            USE_YN			= #{useYn},
 	            UPDATE_DT       = SYSDATE,
-	            UPDATE_USER_ID  = #{updateUserId}
+	            UPDATE_ID  = #{updateId}
 	WHERE       1=1
 	AND         CD_GRP			= #{cdGrp}
 	</update>
@@ -67,27 +67,27 @@
 	            FILT_VAL_1,
 	            FILT_VAL_2,
 	            FILT_VAL_3,
-	            SORT_ORDR,
+	            ORDER_NO,
 	            USE_YN,
-	            CREAT_USER_ID,
-	            UPDATE_USER_ID
-	FROM        SHEM_MGT.EIM_CD_DETAIL
+	            CREATE_ID,
+	            UPDATE_ID
+	FROM        SHEM_EIM.EIM_CD_DETAIL
 	WHERE       1=1
 	AND         CD_GRP = #{cdGrp}
-	ORDER BY	CD_VAL, SORT_ORDR, CREAT_DT
+	ORDER BY	CD_VAL, ORDER_NO, CREAT_DT
 	</select>
 	
 	<!-- 공통_코드_관리 중복 체크 : cmonCdSpec -->
 	<select id="chkDupSaveDetl" resultType="int">
 	SELECT      COUNT(1)
-	FROM        SHEM_MGT.EIM_CD_DETAIL
+	FROM        SHEM_EIM.EIM_CD_DETAIL
 	WHERE       1=1
 	AND         CD_GRP = #{cdGrp}
 	AND         CD_VAL = #{cdVal}
 	</select>
 	
 	<insert id="insertCmonCdSpecList" parameterType="MybatisMap">	
-	INSERT INTO SHEM_MGT.EIM_CD_DETAIL
+	INSERT INTO SHEM_EIM.EIM_CD_DETAIL
 	            (
 	            CD_GRP,
 	            CD_VAL,
@@ -96,10 +96,10 @@
 	            FILT_VAL_1,
 	            FILT_VAL_2,
 	            FILT_VAL_3,
-	            SORT_ORDR,
+	            ORDER_NO,
 	            USE_YN,
-	            CREAT_USER_ID,
-	            UPDATE_USER_ID
+	            CREATE_ID,
+	            UPDATE_ID
 	            )
 	VALUES      (
 	            UPPER(TRIM(#{cdGrp})),
@@ -109,25 +109,25 @@
 	            TRIM(#{filtVal1}),
 	            TRIM(#{filtVal2}),
 	            TRIM(#{filtVal3}),
-	            ${sortOrdr},
+	            ${orderNo},
 	            #{useYn},
-	            #{creatUserId},
-	            #{updateUserId}
+	            #{createId},
+	            #{updateId}
 	            )
 	</insert>
 	
 	<update id="updateCmonCdSpecList" parameterType="MybatisMap">
-	UPDATE      SHEM_MGT.EIM_CD_DETAIL
+	UPDATE      SHEM_EIM.EIM_CD_DETAIL
 	SET         CD_VAL			= TRIM(#{cdVal}),
 				CD_NM			= TRIM(#{cdNm}),
 				CD_DESC			= #{cdDesc},
 				FILT_VAL_1		= TRIM(#{filtVal1}),
 				FILT_VAL_2		= TRIM(#{filtVal2}),
 				FILT_VAL_3		= TRIM(#{filtVal3}),
-				SORT_ORDR		= ${sortOrdr},
+				ORDER_NO		= ${orderNo},
 	            USE_YN			= #{useYn},
 	            UPDATE_DT       = SYSDATE,
-	            UPDATE_USER_ID  = #{updateUserId}
+	            UPDATE_ID  = #{updateId}
 	WHERE       1=1
 	AND         CD_GRP			= #{cdGrp}
 	AND         CD_VAL			= #{cdVal}

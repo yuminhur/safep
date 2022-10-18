@@ -14,18 +14,29 @@ import com.zaxxer.hikari.HikariDataSource;
 @Configuration
 @Profile("local")
 public class DataSourceConfig {
+
     @Bean(name = "eimHikariConfig")
-    @Primary
-    @ConfigurationProperties(prefix = "spring.datasource.hikari.primary")
+    @ConfigurationProperties(prefix = "spring.datasource.hikari.eim")
     public HikariConfig eimHikariConfig() {
         HikariConfig config = new HikariConfig();
         return config;
     }
 
     @Bean(name = "eimDataSource")
-    @Primary
     public DataSource eimDataSource() throws Exception {
         return new HikariDataSource(eimHikariConfig());
+    }
+
+    @Bean(name = "mainHikariConfig")
+    @ConfigurationProperties(prefix = "spring.datasource.hikari.main")
+    public HikariConfig mainHikariConfig() {
+        HikariConfig config = new HikariConfig();
+        return config;
+    }
+
+    @Bean(name = "mainDataSource")
+    public DataSource mainDataSource() throws Exception {
+        return new HikariDataSource(mainHikariConfig());
     }
 
     @Bean(name = "insaHikariConfig")
@@ -39,4 +50,5 @@ public class DataSourceConfig {
     public DataSource insaDataSource() throws Exception {
         return new HikariDataSource(insaHikariConfig());
     }
+
 }

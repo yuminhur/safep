@@ -2,7 +2,7 @@
 <Configuration status="info" monitorInterval="5">
 	
     <Properties>
-   	    <Property name="logFilePath">/WAS/JEUS/logs/SHEM_MGT/APP</Property>
+   	    <Property name="logFilePath">/WAS/JEUS/logs/SHEM_EIM/APP</Property>
         <Property name="logFileName">eim-server</Property>
         <Property name="fileLayout">%d{HH:mm:ss.SSS} [%thread] %-5level %logger{10} - %msg%n</Property>
     </Properties>

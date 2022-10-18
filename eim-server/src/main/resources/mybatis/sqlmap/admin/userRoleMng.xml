@@ -110,10 +110,10 @@
                  AND    OP.TITLE_CODE = OJ.TITLE_CODE )        AS TITLE     --직급_명 
               , OP.SOCIAL_PER_ID                               AS USER_ID   --사용자_ID
               , (SELECT RB.ROLE_NM
-                FROM   SHEM_MGT.EIM_ROLE RB
+                FROM   SHEM_EIM.CMM_ROLE RB
                 WHERE  1=1
                 AND    RB.ROLE_CD = UR.ROLE_CD )               AS ROLE_NM   --역할_명
-       FROM     SHEM_MGT.EIM_USER_ROLE UR
+       FROM     SHEM_EIM.EIM_USER_ROLE UR
                 INNER JOIN SHEM_MAIN.ORG_PERSON OP
                         ON UR.USER_ID = OP.SOCIAL_PER_ID
                 INNER JOIN SHEM_MAIN.ORG_UNIT OU 
@@ -198,10 +198,10 @@
 	                 AND    OP.TITLE_CODE = OJ.TITLE_CODE )        AS TITLE     --직급_명 
 	              , OP.SOCIAL_PER_ID                               AS USER_ID   --사용자_ID
 	              , (SELECT RB.ROLE_NM
-	                FROM   SHEM_MGT.EIM_ROLE RB
+	                FROM   SHEM_EIM.CMM_ROLE RB
 	                WHERE  1=1
 	                AND    RB.ROLE_CD = UR.ROLE_CD )               AS ROLE_NM   --역할_명
-	       FROM     SHEM_MGT.EIM_USER_ROLE UR
+	       FROM     SHEM_EIM.EIM_USER_ROLE UR
 	                INNER JOIN SHEM_MAIN.ORG_PERSON OP
 	                        ON UR.USER_ID = OP.SOCIAL_PER_ID
 	                INNER JOIN SHEM_MAIN.ORG_UNIT OU 
@@ -227,27 +227,27 @@
 	<select id="searchRoleCdList" resultType="MybatisMap">
 		SELECT RB.ROLE_CD              AS CD_VAL      --역할코드
              , RB.ROLE_NM              AS CD_NM       --역할명
-        FROM   SHEM_MGT.EIM_ROLE RB         --TB_SHEM_역할_기본
+        FROM   SHEM_EIM.CMM_ROLE RB         --TB_SHEM_역할_기본
         WHERE  1=1
 	</select>
 	
 	<!-- 사용자역할 insert -->
 	<insert id="insertUserRoleList">
-       INSERT INTO SHEM_MGT.EIM_USER_ROLE UR
+       INSERT INTO SHEM_EIM.EIM_USER_ROLE UR
        VALUES
        (
        	 #{userId}
         , #{roleCd}
         , SYSDATE
-        , #{creatUserId}
+        , #{createId}
         , SYSDATE
-        , #{updateUserId}
+        , #{updateId}
        )
 	</insert>
 	
 	<!-- 사용자역할 delete -->
 	<delete id="deleteUserRoleList">
-		DELETE FROM SHEM_MGT.EIM_USER_ROLE UR
+		DELETE FROM SHEM_EIM.EIM_USER_ROLE UR
 		WHERE  1=1
 		AND    UR.USER_ID = #{userId}
 		AND    UR.ROLE_CD = #{roleCd}
