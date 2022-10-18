@@ -145,13 +145,19 @@ public class evlExecStatController {
   	} 
   	
   	private Map<String, Object> getTrgtExcelMap(List<Map<String, String>> list) {
-  		String[] arrHeader = {   "소속1"            
-				   			   , "소속2"        
-  							   , "소속3"    
-  							   , "소속"   
-  							   , "이름"       
-  							   , "직급"       
-  							   , "사번"       
+		String[] arrHeader = {   "시행 연도"    
+							   , "설문 명"  
+							   , "설문 회차" 
+							   , "직무 구분" 
+							   , "조직정보"  
+							   , "조직정보"
+							   , "조직정보"
+							   , "성명"
+							   , "직급"
+							   , "사번"  
+							   , "근속 기간(년)"
+							   , "성별"
+							   , "나이"
   							   , "실시/미실시"  
   							 };
   		List<String> headerList = Arrays.asList(arrHeader);
@@ -162,13 +168,19 @@ public class evlExecStatController {
   		for (Map<String, String> info : list) 	
   		{
   			data = new ArrayList<String>();
-  			data.add(info.get("blngOrgNm1"));                            
-  			data.add(info.get("blngOrgNm2"));                            
-  			data.add(info.get("blngOrgNm3"));                            
-  			data.add(info.get("trgtUserOrgFullNm"));                            
-  			data.add(info.get("displayName"));                            
-  			data.add(info.get("titleName"));                            
-  			data.add(info.get("sabun"));                            
+			data.add(info.get("srvyEnfcYy"));
+			data.add(info.get("srvyNm"));
+			data.add(XUtil.nvl(String.valueOf(info.get("srvyRd"))));
+			data.add(info.get("jobDivNm"));
+			data.add(info.get("blngOrgNm1"));
+			data.add(info.get("blngOrgNm2"));
+			data.add(info.get("blngOrgNm3"));
+			data.add(info.get("empNm"));
+			data.add(info.get("titleNm"));
+			data.add(info.get("empNo"));
+			data.add(XUtil.nvl(String.valueOf(info.get("cnsvPer"))));
+			data.add(info.get("sexNm"));
+			data.add(XUtil.nvl(String.valueOf(info.get("age"))));          
   			data.add(info.get("srvyPrcsStatCdNm"));
   			dataList.add(data);
   		}

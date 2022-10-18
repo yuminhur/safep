@@ -398,18 +398,28 @@
 	
 	<!--엑셀다운로드_대상-->
 	<select id = "excelDownLoadEvlTrgtExecStatList"  resultType="MybatisMap">
-	SELECT OU.BLNG_ORG_NM_1                                                 AS BLNG_ORG_NM_1         
+	SELECT SB.SRVY_ENFC_YY                                                  AS SRVY_ENFC_YY     --설문_시행_년
+         , SB.SRVY_NM                                                       AS SRVY_NM          --설문_명
+         , ST.SRVY_RD                                                       AS SRVY_RD          --설문_회차
+         , OU.BLNG_ORG_NM_1                                                 AS BLNG_ORG_NM_1         
 	     , OU.BLNG_ORG_NM_2                                                 AS BLNG_ORG_NM_2         
 	     , OU.BLNG_ORG_NM_3                                                 AS BLNG_ORG_NM_3         
-	     , ST.TRGT_USER_ORG_FULL_NM                                         AS TRGT_USER_ORG_FULL_NM 
-	     , OP.DISPLAY_NAME                                                  AS DISPLAY_NAME             
-	     , (
-	        SELECT CASE WHEN OJ.NAME = 'none' THEN '공용' ELSE OJ.NAME END
-	        FROM   SHEM_MAIN.ORG_JOBTITLE OJ
-	        WHERE  1=1
-	        AND    OP.TITLE_CODE = OJ.TITLE_CODE 
-	       )                                                                AS TITLE_NAME       --직급_명 
-	     , OP.SABUN                                                         AS SABUN 
+	     , OP.DISPLAY_NAME                                                  AS EMP_NM             
+         , ( SELECT NAME                                                           
+             FROM   SHEM_MAIN.ORG_JOBTITLE                                         
+             WHERE  TITLE_CODE = OP.TITLE_CODE)                             AS TITLE_NM         --직급
+         , ( SELECT CD.CD_NM                                                       
+             FROM   SHEM_MAIN.TB_SHEM_CD_DETL CD                                   
+             WHERE  1=1                                                            
+             AND    CD.CD_GRP = 'JOB_DIV_CD'                                       
+             AND    CD.CD_VAL = SUBSTR(OU.UNIT_FULL_ID, 9, 4))              AS JOB_DIV_NM       --직무_구분_코드
+         , OP.SABUN                                                         AS EMP_NO           --사번
+         , TRUNC(MONTHS_BETWEEN(SYSTIMESTAMP, OP.ENTER_DT)/12)              AS CNSV_PER         --근속_기간
+         , (SELECT CD_NM                                                          
+            FROM   SHEM_MAIN.TB_SHEM_CD_DETL                                      
+            WHERE  CD_GRP = 'SEX_CD'                                              
+            AND    CD_VAL = JSER.SEX_CD)                                    AS SEX_NM --성별                         
+         , TRUNC(MONTHS_BETWEEN(SYSTIMESTAMP, OP.BIRTH_DT)/12)              AS AGE              --나이 
 	     , (SELECT CD.CD_NM
 	        FROM   SHEM_MAIN.TB_SHEM_CD_GRP CG
 	               INNER JOIN SHEM_MAIN.TB_SHEM_CD_DETL CD
