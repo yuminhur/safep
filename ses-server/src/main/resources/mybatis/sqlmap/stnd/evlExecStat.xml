@@ -434,9 +434,13 @@
 	       INNER JOIN SHEM_HEALTH.TB_SES_SRVY_TRGT ST 
 	               ON OP.SOCIAL_PER_ID = ST.TRGT_USER_ID
 	       INNER JOIN SHEM_HEALTH.TB_SES_SRVY_BASE SB
-	              ON ST.SRVY_NO = SB.SRVY_NO
-	       LEFT OUTER JOIN SHEM_MAIN.ORG_UNIT  OU 
-	                    ON OP.ORG_ID = OU.ORG_ID 
+	               ON ST.SRVY_NO = SB.SRVY_NO
+	       INNER JOIN SHEM_MAIN.ORG_UNIT OU
+                   ON OU.ORG_ID = OP.ORG_ID
+           LEFT OUTER JOIN SHEM_HEALTH.TB_SES_JOB_STRS_EVL_RSLT JSER
+		                ON JSER.SRVY_NO = ST.SRVY_NO
+		               AND JSER.TRGT_USER_ID = ST.TRGT_USER_ID
+		               AND JSER.SRVY_RD = ST.SRVY_RD   
 	WHERE  1=1
   <if test ="srvyNo   != null and srvyNo     != ''">	
 	AND    SB.SRVY_NO   =  #{srvyNo}    </if>
