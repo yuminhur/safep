@@ -2,7 +2,7 @@
    
    <div class="w1800 center">
         <div class="border_box_n">
-            <div class="tit_d">제안 현황</div>
+            <div class="tit_d">제안현황</div>
             <ul class="search_list srvymug">
                 <li>
                     <span class="dot_text">장소</span><br>
@@ -73,49 +73,52 @@
                 </template>
                 <ColumnGroup type="header">
                     <Row>
-                        <Column header="순번"     style="width:5.3%"/>
-                        <Column header="장소"     style="width:8.3%"/>
-                        <Column header="상세장소" style="width:14.3%"/>
-                        <Column header="안전등급" style="width:5.3%"/>
-                        <Column header="진행상태" style="width:8.3%"/>
+                        <Column header="순번"     style="width:3.5%"/>
+                        <Column header="등록일자" style="width:7%"/>
+                        <Column header="진행상태" style="width:5.3%"/>
                         <Column header="신고유형" style="width:5.3%"/>
+                        <Column header="안전등급" style="width:7.6%"/>
+                        <Column header="장소"     style="width:6%"/>
+                        <Column header="상세장소" style="width:14%"/>
+                        <Column header="제목"     style="width:24%"/>
                         <Column header="담당부서" style="width:8.3%"/>
-                        <Column header="담장자"   style="width:8.3%"/>
-                        <Column header="제목"     style="width:11.3%"/>
-                        <Column header="등록일자" style="width:8.3%"/>
-                        <Column header="작성자"   style="width:8.3%"/>
-                        <Column header="완료일자" style="width:8.3%"/>
+                        <Column header="담장자"   style="width:6%"/>
+                        <Column header="완료일자" style="width:7%"/>
+                        <Column header="작성자"   style="width:6%"/>
                     </Row>
                 </ColumnGroup>
-                <Column field="prpsNo"           style="width:5.3%"/> 
-                <Column field="workAreaCdNm"     style="width:8.3%"/> 
-                <Column field="detlPlac"         style="width:14.3%"/> 
-                <Column field="safeGradCdNm"     style="width:5.3%"/> 
-                <Column field="prpsPrcsStatCdNm" style="width:8.3%"/> 
-                <Column field="prpsTypeCdNm"     style="width:5.3%"/> 
-                <Column field="chrgOrgNm"        style="width:8.3%"/> 
-                <Column field="chrgUserNm"       style="width:8.3%"/> 
-                <Column style="width:11.3%">
-                    <template  #body="{data}" >
-                        <div @click="pageReDirection(data)">
-                            <a>{{data.prpsTitl}}</a>   
-                        </div>
-                    </template></Column> 
-                <Column style="width:8.3%">
+
+                <Column field="prpsNo"           style="width:3.53%"/> 
+                <Column style="width:7%">
                     <template #body="{data}">
                         <div>
                             <span>{{formatDt(data.prpsRegDt)}}</span>
                         </div>
                     </template>
                 </Column>
-                <Column field="prpsUserNm"       style="width:8.3%"/> 
-                <Column style="width:8.3%">
+                <Column field="prpsPrcsStatCdNm" style="width:5.32%"/> 
+                <Column field="prpsTypeCdNm"     style="width:5.3%"/>
+                <Column field="safeGradCdNm"     style="width:7.6%"/>
+                <Column field="workAreaCdNm"     style="width:6.02%"/> 
+                <Column field="detlPlac"         style="width:13.99%"/> 
+                <Column style="width:24.01%;font-weight:bold;text-decoration:underline;">
+                    <template  #body="{data}" >
+                        <div @click="pageReDirection(data)">
+                            <a>{{data.prpsTitl}}</a>   
+                        </div>
+                    </template>
+                </Column> 
+                <Column field="chrgOrgNm"        style="width:8.3%"/> 
+                <Column field="chrgUserNm"       style="width:6%"/>
+                <Column style="width:7%">
                     <template #body="{data}">
                         <div>
                             <span>{{formatDt(data.realCplDt)}}</span>
                         </div>
                     </template>
-                </Column> 
+                </Column>
+                <Column field="prpsUserNm"       style="width:6%"/> 
+                
                 <template #empty>
                     <div class="nodata_alret" style="background-color:#fff;margin-top:20px">{{paging.noData}}</div>
                 </template>
