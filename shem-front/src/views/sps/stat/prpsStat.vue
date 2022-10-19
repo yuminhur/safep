@@ -10,7 +10,25 @@
                 </li>
                 <li>
                     <span class="dot_text">안전등급</span><br>
-                    <Dropdown placeholder="안전등급"  v-model="params.safeGradCd"     :options="codes.safeGradList"     optionLabel="cdNm" optionValue="cdVal"/>
+                    <Dropdown v-model="params.safeGradCd" :options="codes.safeGradList" optionLabel="cdNm" optionValue="cdVal" >
+                        <template #value="slotProps">
+                            <div v-if="slotProps.value">
+                                <div style="width:20px; height:20px; display:inline-block; border-radius:20px;"
+                                :style="{backgroundColor:(slotProps.value=='BLUE'?'#19AC0C':(slotProps.value=='RED'?'#E80000':(slotProps.value=='YELO'?'#F6B100':'')))}" 
+                                ></div>
+                                <div style=" width:100%; display:inline-block; text-align: center;">{{getSafeGradNm(slotProps.value)}}</div>
+                            </div>
+                            <span v-else>
+                                전체
+                            </span>
+                        </template>
+                        <template #option="slotProps">
+                                <div style="width:20px; height:20px; display:inline-block; border-radius:20px;"
+                                :style="{backgroundColor:(slotProps.option.cdVal=='BLUE'?'#19AC0C':(slotProps.option.cdVal=='RED'?'#E80000':(slotProps.option.cdVal=='YELO'?'#F6B100':'')))}" 
+                                ></div>
+                                <div style=" width:100%; display:inline-block; text-align: center;">{{slotProps.option.cdNm}}</div>
+                        </template>
+                    </Dropdown>
                 </li>
                 <li>
                     <span class="dot_text">진행상태</span><br>
@@ -100,8 +118,8 @@
                 <Column style="width:7%">
                     <template #body="{data}">
                         <div>
-                            <div style="width:12px;height:12px;line-height:20px;display:inline-block;margin-right:5px;border-radius:20px;"
-                                 :style="{backgroundColor:(data.safeGradCd=='BLUE'?'blue':(data.safeGradCd=='RED'?'red':'yellow'))}" 
+                            <div style="width:20px; height:20px; display:inline-block; border-radius:20px;"
+                                 :style="{backgroundColor:(data.safeGradCd=='BLUE'?'#19AC0C':(data.safeGradCd=='RED'?'#E80000':'#F6B100'))}" 
                             ></div>
                             <span>{{data.safeGradCdNm}}</span>
                         </div>
@@ -268,7 +286,11 @@
          //일자포맷('YYYY-MM-DD')
        , formatDt(data){
              return DateUtil.getDate(data);
+       } 
+        , getSafeGradNm(cdVal) {
+           return _.filter(this.codes.safeGradList, function(item) { return item.cdVal === cdVal; })[0].cdNm;
        }
+
      }
    , watch: {
          'params.prpsRegDtFr':function(newVal){
