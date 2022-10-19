@@ -90,8 +90,10 @@ export default {
             await $this.getCmonCdList("SRVY_DIV_CD", $this.codes.srvyDivCdList);
             await $this.searchSrvyNm();
         }
-      , async openPopup(){
+      , async openPopup(srvyNo, srvyDivCd){
             let $this = this;
+            $this.$emit('update:srvyNo'   , srvyNo);
+            $this.$emit('update:srvyDivCd', srvyDivCd);
         }
         //설문구분코드 선택
       , selectSrvyDivCd(data){

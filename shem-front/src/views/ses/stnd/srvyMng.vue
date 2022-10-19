@@ -151,7 +151,10 @@
 
     <div v-if="srchShowYn">
         <RsltSrchAuthDetl
-            ref="rsltSrchAuthDetl">
+            ref="rsltSrchAuthDetl"
+            @closePopup = "closePopup"
+            v-model:srvyNo   = "params.srvyNo" 
+            v-model:srvyDivCd= "params.srvyDivCd">
         </RsltSrchAuthDetl>
     </div>
     
@@ -190,7 +193,7 @@ export default {
     data: function() {
 		return {
             params: {
-                srvyNo:         '',
+                srvyNo:         null,
                 srvyDivCd:      '',
                 srvyEnfcYy:     '',
                 srvyNm:         '',
