@@ -106,16 +106,17 @@
                     </Row>
                 </ColumnGroup>
 
-                <Column field="prpsNo"           style="width:3.53%"/> 
-                <Column style="width:7%">
+                <Column field="prpsNo"           style="width:3.45%"/> 
+                <Column style="width:6.93%">
                      <template #body="{data}">
                          <div>
-                             <span>{{formatDt(data.realCplDt)}}</span>
+                             <span>{{formatDt(data.prpsRegDt)}}</span>
                          </div>
                      </template>
                  </Column>
-
-                <Column style="width:7%">
+                <Column field="prpsPrcsStatCdNm" style="width:5.25%"></Column>
+                <Column field="prpsTypeCdNm" style="width:5.25%"></Column>
+                <Column style="width:7.5%">
                     <template #body="{data}">
                         <div>
                             <div style="width:20px; height:20px; display:inline-block; border-radius:20px;"
@@ -124,10 +125,11 @@
                             <span>{{data.safeGradCdNm}}</span>
                         </div>
                     </template>
+
                  </Column>
-                 <Column field="workAreaCdNm"     style="width:6.02%"/> 
-                 <Column field="detlPlac"         style="width:13.99%"/> 
-                 <Column style="width:24.01%;font-weight:bold;text-decoration:underline;">
+                 <Column field="workAreaCdNm"     style="width:5.95%"/> 
+                 <Column field="detlPlac"         style="width:13.96%"/> 
+                 <Column style="width:23.89%;font-weight:bold;text-decoration:underline;">
                      <template  #body="{data}" >
                          <div @click="pageReDirection(data)">
                              <a>{{data.prpsTitl}}</a>   
@@ -135,16 +137,15 @@
                      </template>
                  </Column> 
                  <Column field="chrgOrgNm"        style="width:8.3%"/> 
-                 <Column field="chrgUserNm"       style="width:6%"/>
-                 <Column style="width:7%">
+                 <Column field="chrgUserNm"       style="width:5.91%"/>
+                 <Column style="width:6.93%">
                      <template #body="{data}">
                          <div>
                              <span>{{formatDt(data.realCplDt)}}</span>
                          </div>
                      </template>
                  </Column>
-                 <Column field="prpsUserNm"       style="width:6%"/> 
-                 
+                 <Column field="prpsUserNm"    style="width:5.9%"/> 
                  <template #empty>
                      <div class="nodata_alret" style="background-color:#fff;margin-top:20px">{{paging.noData}}</div>
                  </template>
