@@ -119,18 +119,5 @@
 	WHERE  ROWNUM &lt; 100
 	ORDER BY TITLE_CODE
     </select>
-    
-    <select id="searchCmonCdList" resultType="MybatisMap">
-	SELECT   CD.* 
-	FROM     SHEM_EIM.EIM_CD_GRP CG
-	         INNER JOIN SHEM_EIM.EIM_CD_DETAIL CD
-	                ON  CD.CD_GRP  =  CG.CD_GRP 
-	                AND CD.USE_YN = 'Y'
-	WHERE    1=1
-	AND      CG.USE_YN = 'Y'
-	AND      CG.CD_GRP = #{cdGrp}
-	ORDER BY CD.ORDER_NO
-    </select>
-    
 
 </mapper>

@@ -31,7 +31,6 @@ public class RoleMngServiceImpl implements RoleMngService {
 	// 역할_관리 저장 : roleBase
 	public void saveRoleBaseList(List<Map<String, Object>> params) throws BizException {
 		for (int i = 0; i < params.size(); i++) {
-
 			switch (String.valueOf(params.get(i).get("crud"))) {
 				case "I":
 					this.insertRoleBaseList(params.get(i));

@@ -3,25 +3,49 @@
 
 <mapper namespace="role">
 
+    <!-- 역할코드 목록 조회 -->
+    <select id="searchRoleCdList" resultType="MybatisMap">
+        SELECT ROLE_CD
+             , ROLE_NM
+        FROM SHEM_EIM.CMM_ROLE
+        ORDER BY ROLE_NM
+    </select>
+
+    <!-- 역할코드 목록 조회(상세) -->
+    <select id="searchRoleBaseList" resultType="MybatisMap">
+        SELECT ROLE_CD,
+               ROLE_NM,
+               ROLE_DESC,
+               CREATE_ID,
+               UPDATE_ID
+        FROM SHEM_EIM.CMM_ROLE
+        <where>
+            <if test="roleCd != '' and roleCd != null">
+                (ROLE_CD LIKE UPPER('%' || #{roleCd} || '%') OR ROLE_CD LIKE LOWER('%' || #{roleCd} || '%')
+                    OR ROLE_NM LIKE UPPER('%' || #{roleCd} || '%') OR ROLE_NM LIKE LOWER('%' || #{roleCd} || '%'))
+            </if>
+        </where>
+        ORDER BY ROLE_NM
+    </select>
+
     <select id="selectRoleCdByUserId" resultType="String">
         SELECT ROLE_CD
         FROM SHEM_EIM.USR_USER_ROLE
         WHERE USER_ID = #{userId}
     </select>
 
-    <!-- 역할_관리 조회 : roleBase -->
-    <select id="searchRoleBaseList" resultType="MybatisMap">
-        SELECT ROLE_CD,
-        ROLE_NM,
-        ROLE_DESC
-        FROM SHEM_EIM.CMM_ROLE
+    <select id="selectUserRoleInfo" resultType="MybatisMap">
+        SELECT UR.USER_ID, R.ROLE_CD, R.ROLE_NM
+        FROM SHEM_EIM.USR_USER_ROLE UR
+                 INNER JOIN SHEM_EIM.CMM_ROLE R ON R.ROLE_CD = UR.ROLE_CD
         <where>
-            <if test="roleCd != '' and roleCd != null">
-                (ROLE_CD LIKE UPPER('%'||#{roleCd}||'%') OR ROLE_CD LIKE LOWER('%'||#{roleCd}||'%')
-                OR ROLE_NM LIKE UPPER('%'||#{roleCd}||'%') OR ROLE_NM LIKE LOWER('%'||#{roleCd}||'%'))
+            <if test="userId != null and userId != ''">
+                AND UR.USER_ID = #{userId}
+            </if>
+            <if test="roleCd != null and roleCd != ''">
+                AND UR.ROLE_CD = #{roleCd}
             </if>
         </where>
-        ORDER BY ROLE_NM
     </select>
 
     <!-- 역할_관리 중복 체크 : roleBase -->
@@ -54,5 +78,4 @@
 
     <update id="deleteRoleBaseList" parameterType="MybatisMap">
     </update>
-
 </mapper>

@@ -26,6 +26,6 @@ public class CmonServiceImpl implements CmonService
 	
 	public List<Map<String, String>> searchCmonCdList(Map<String, String> params)
 	{
-		return dao.selectList("cmon.searchCmonCdList", params);
+		return dao.selectList("code.searchCmonCdList", params);
 	}
 }

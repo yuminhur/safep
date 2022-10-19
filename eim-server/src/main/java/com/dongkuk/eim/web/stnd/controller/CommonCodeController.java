@@ -14,22 +14,25 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * 공통코드
+ */
 @RestController
 @RequestMapping("/eim/sys")
-public class CmonCdMngController {
+public class CommonCodeController {
 
 	private final Logger log = LogManager.getLogger(this.getClass());
 
 	@Autowired
-	private CmonCdMngService cmonCdMngService;
+	private CmonCdMngService service;
 
-	// 공통_코드_관리 조회 : cmonCdGrp
-	@RequestMapping("/cmonCdMng/searchCmonCdGrpList.sm")
-	public RtnMsg<Map<String, Object>> searchCmonCdGrpList(@RequestBody Map<String, Object> params) throws BizException {
-		List<Map<String, Object>> cmonCdGrpList = cmonCdMngService.searchCmonCdGrpList(params);
+	// 공통코드 > 코드그룹 조회
+	@RequestMapping("/code/getParentCodeList.sm")
+	public RtnMsg<Map<String, Object>> getParentCodeList(@RequestBody Map<String, Object> params) throws BizException {
+		List<Map<String, Object>> list = service.getParentCodeList(params);
 
 		Map<String, Object> rtnMap = new HashMap<>();
-		rtnMap.put("cmonCdGrpList", cmonCdGrpList);
+		rtnMap.put("list", list);
 
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
 		rtnMsg.setRtnData(rtnMap);
@@ -37,13 +40,39 @@ public class CmonCdMngController {
 		return rtnMsg;
 	}
 
+	// 공통코드 > 코드 목록 조회(사용 중만)
+	@RequestMapping("/code/getCodeList.sm")
+	public RtnMsg<Map<String, Object>> getCodeList(@RequestBody Map<String, Object> params) throws BizException {
+		List<Map<String, Object>> list = service.getCodeList(params);
+
+		Map<String, Object> rtnMap = new HashMap<>();
+		rtnMap.put("list", list);
+
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
+		rtnMsg.setRtnData(rtnMap);
+		return rtnMsg;
+	}
+
+	// 공통코드 > 코드 목록 조회(상세정보/미사용 포함)
+	@RequestMapping("/code/getCodeListAll.sm")
+	public RtnMsg<Map<String, Object>> getCodeListAll(@RequestBody Map<String, Object> params) throws BizException {
+		List<Map<String, Object>> list = service.getCodeListAll(params);
+
+		Map<String, Object> rtnMap = new HashMap<>();
+		rtnMap.put("list", list);
+
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
+		rtnMsg.setRtnData(rtnMap);
+		return rtnMsg;
+	}
+
 	// 공통_코드_관리 중복 체크 : cmonCdGrp
-	@RequestMapping("/cmonCdMng/chkDupSaveBase.sm")
+	@RequestMapping("/code/chkDupSaveBase.sm")
 	public RtnMsg<Map<String, Object>> chkDupSaveBase(@RequestBody List<Map<String, Object>> params) throws BizException {
 		int dupCnt = 0;
 
 		for (int i = 0; i < params.size(); i++) {
-			dupCnt += cmonCdMngService.chkDupSaveBase(params.get(i));
+			dupCnt += service.chkDupSaveBase(params.get(i));
 		}
 
 		Map<String, Object> rtnMap = new HashMap<>();
@@ -54,33 +83,21 @@ public class CmonCdMngController {
 		return rtnMsg;
 	}
 
-	// 공통_코드_관리 저장 : cmonCdGrp
-	@RequestMapping("/cmonCdMng/saveCmonCdGrpList.sm")
-	public RtnMsg<Map<String, Object>> saveCmonCdGrpList(@RequestBody List<Map<String, Object>> params) throws BizException {
-		cmonCdMngService.saveCmonCdGrpList(params);
+	// 공통코드 > 코드그룹 목록 저장
+	@RequestMapping("/code/saveParentCodeList.sm")
+	public RtnMsg<Map<String, Object>> saveParentCodeList(@RequestBody List<Map<String, Object>> params) throws BizException {
+		service.saveParentCodeList(params);
 		return new RtnMsg<>();
 	}
 
-	// 공통_코드_관리 조회 : cmonCdSpec
-	@RequestMapping("/cmonCdMng/searchCmonCdSpecList.sm")
-	public RtnMsg<Map<String, Object>> searchCmonCdSpecList(@RequestBody Map<String, Object> params) throws BizException {
-		List<Map<String, Object>> cmonCdSpecList = cmonCdMngService.searchCmonCdSpecList(params);
-
-		Map<String, Object> rtnMap = new HashMap<>();
-		rtnMap.put("cmonCdSpecList", cmonCdSpecList);
-
-		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
-		rtnMsg.setRtnData(rtnMap);
-		return rtnMsg;
-	}
 
 	// 공통_코드_관리 중복 체크 : cmonCdSpec
-	@RequestMapping("/cmonCdMng/chkDupSaveDetl.sm")
+	@RequestMapping("/code/chkDupSaveDetl.sm")
 	public RtnMsg<Map<String, Object>> chkDupSaveDetl(@RequestBody List<Map<String, Object>> params) throws BizException {
 		int dupCnt = 0;
 
 		for (int i = 0; i < params.size(); i++) {
-			dupCnt += cmonCdMngService.chkDupSaveDetl(params.get(i));
+			dupCnt += service.chkDupSaveDetl(params.get(i));
 		}
 
 		Map<String, Object> rtnMap = new HashMap<>();
@@ -93,9 +110,9 @@ public class CmonCdMngController {
 	}
 
 	// 공통_코드_관리 저장 : cmonCdSpec
-	@RequestMapping("/cmonCdMng/saveCmonCdSpecList.sm")
+	@RequestMapping("/code/saveCmonCdSpecList.sm")
 	public RtnMsg<Map<String, Object>> saveCmonCdSpecList(@RequestBody List<Map<String, Object>> params) throws BizException {
-		cmonCdMngService.saveCmonCdSpecList(params);
+		service.saveCmonCdSpecList(params);
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
 		return rtnMsg;
 	}

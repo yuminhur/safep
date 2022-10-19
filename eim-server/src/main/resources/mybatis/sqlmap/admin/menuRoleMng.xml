@@ -45,14 +45,7 @@
         ORDER BY MR.MENU_CD, TMP.ORDER_NO
     </select>
 
-    <!-- 역할코드목록 조회 -->
-    <select id="searchRoleCdList" resultType="MybatisMap">
-        SELECT RB.ROLE_CD AS CD_VAL --역할코드
-             , RB.ROLE_NM AS CD_NM  --역할명
-        FROM SHEM_EIM.CMM_ROLE RB --TB_SHEM_역할_기본
-    </select>
-
-    <!-- 메뉴역할 insert -->
+     <!-- 메뉴역할 insert -->
     <insert id="insertMenuRoleList">
         INSERT INTO SHEM_EIM.CMM_ROLE_MENU (ROLE_CD, MENU_CD, CREATE_ID)
         VALUES (#{roleCd}, #{menuCd}, #{createId});

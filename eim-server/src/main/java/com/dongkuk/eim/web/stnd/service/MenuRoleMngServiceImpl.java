@@ -32,7 +32,7 @@ public class MenuRoleMngServiceImpl implements MenuRoleMngService {
 
 	//역할코드목록 조회
 	public List<Map<String, Object>> searchRoleCdList(Map<String, Object> params) throws BizException {
-		return dao.selectList("roleMenu.searchRoleCdList", params);
+		return dao.selectList("role.searchRoleCdList", params);
 	}
 
 	//메뉴역할 저장
