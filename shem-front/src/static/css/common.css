@@ -394,3 +394,10 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .p-fileupload-row > div > img{ max-width: 100%; max-height: 100%; } .portrait { height: 80px; width: 30px; } .landscape { height: 30px; width: 80px; } .square { height: 75px; width: 75px; }
 .p-fileupload-row > div:nth-child(3){display: none;}
 .p-fileupload-row > div:nth-child(4){position: none;}
+
+/*제안현황*/
+.prpsstat .period {width:210px !important;}
+.prpsstat .checkbox_list {margin-top:29px;}
+.prpsstat .checkbox_list > div > div {float:left;}
+.prpsstat .checkbox_list > div > div:last-child {margin-left:10px;margin-right:0px;}
+.prpsstat li:last-child {margin-top:29px;min-width:52.5px;}

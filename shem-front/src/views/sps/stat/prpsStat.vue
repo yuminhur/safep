@@ -1,107 +1,106 @@
 <template>
    
-    <div class="w1800 center">
-         <div class="border_box_n">
-             <div class="tit_d">제안현황</div>
-             <ul class="search_list srvymug">
-                 <li>
-                     <span class="dot_text">장소</span><br>
-                    <Dropdown placeholder="장소"      v-model="params.workAreaCd"     :options="codes.workAreaList"     optionLabel=[cdNm,cdVal] optionValue="cdVal"/>
-                 </li>
-                 <li>
-                     <span class="dot_text">안전등급</span><br>
-                     <Dropdown placeholder="안전등급"  v-model="params.safeGradCd"     :options="codes.safeGradList"     optionLabel="cdNm" optionValue="cdVal"/>
-                 </li>
-                 <li>
-                     <span class="dot_text">진행상태</span><br>
-                     <Dropdown  placeholder="진행상태" v-model="params.prpsPrcsStatCd" :options="codes.prpsPrcsStatList" optionLabel="cdNm" optionValue="cdVal"/>
-                 </li>
-                 <li>
-                     <span class="dot_text">신고유형</span><br>
-                     <Dropdown placeholder="신고유형" v-model="params.prpsTypeCd"      :options="codes.prpsTypeList"     optionLabel="cdNm" optionValue="cdVal"/>
-                 </li>
-                 <li>
-                     <span class="dot_text">담당부서</span><br>
-                     <InputText placeholder="담당 부서" v-model="params.chrgOrgNm"/>
-                 </li>
-                 <li>
-                     <span class="dot_text">등록일자</span><br>
-                     <Calendar class="period" v-model="params.prpsRegDtFr" dateFormat="yy-mm-dd" :maxDate="params.todayDt" selectionMode="single" placeholder="제안등록일자(From)" />
-                 </li>
-                 <li>
-                     <Calendar class="period" v-model="params.prpsRegDtTo" dateFormat="yy-mm-dd" :maxDate="params.todayDt" :minDate="params.prpsRegDtFr"   selectionMode="single" style="margin-top:29px"  placeholder="제안등록일자(To"/>
-                 </li>
-                 <li> 
-                     <div class="checkbox_wrap">
-                         <div class="p-field-checkbox" @click="searchPrpsStat(true)">                            
-                             <Checkbox v-model="params.myRegChkYn" :binary="true" value="Y" true-value="Y" false-value="N" />
-                             <label for="chkPrgsSchd">본인 작성</label>
-                         </div>
-                         <div class="p-field-checkbox" @click="searchPrpsStat(true)">
-                             <Checkbox v-model="params.myChkYn"    :binary="true" value="Y" true-value="Y" false-value="N" />
-                             <label for="chkPrgsIng">본인 담당</label>
-                         </div>
-                     </div>
-                 </li>
-                 <li><Button label="검색" class="p-button-sm search_btn" @click="searchPrpsStat(true)"></Button></li>
-             </ul>
-         </div>
-         <div class="border_box test" style="height:calc(100vh - 345px);overflow-y:auto;">
-             <DataTable
-                 ref="dt"
-                 dataKey="id"
-                 :paginator="true"
-                 v-model:rows="paging.rowCount"
-                 :rowsPerPageOptions=paging.rowsPerPageOptions
-                 responsiveLayout="scroll"
-                 v-model:first="params.first"
-                 :scrollable="true"
-                  scrollHeight="flex"
- 
-                 :value="codes.prpsStatList"
-                 :lazy="true" 
-                 :totalRecords="params.totalCount"
-                 :resizableColumns="true"
-                 :rowHover="true" 
-                 @page="onPage($event)"
-                 >
- 
-                 <template #header>
-                     <div style="text-align:right">
-                         <Button label="제안등록" class="registration_btn p-button-sm" @click="regPrps" ></Button>
-                     </div>
-                 </template>
-                 <ColumnGroup type="header">
-                     <Row>
-                         <Column header="순번"     style="width:3.5%"/>
-                         <Column header="등록일자" style="width:7%"/>
-                         <Column header="진행상태" style="width:5.3%"/>
-                         <Column header="신고유형" style="width:5.3%"/>
-                         <Column header="안전등급" style="width:7.6%"/>
-                         <Column header="장소"     style="width:6%"/>
-                         <Column header="상세장소" style="width:14%"/>
-                         <Column header="제목"     style="width:24%"/>
-                         <Column header="담당부서" style="width:8.3%"/>
-                         <Column header="담장자"   style="width:6%"/>
-                         <Column header="완료일자" style="width:7%"/>
-                         <Column header="작성자"   style="width:6%"/>
-                     </Row>
-                 </ColumnGroup>
- 
-                 <Column field="prpsNo"           style="width:3.53%"/> 
-                 <Column style="width:7%">
+   <div class="w1800 center">
+        <div class="border_box_n">
+            <div class="tit_d">제안현황</div>
+            <ul class="search_list prpsstat">
+                <li>
+                    <span class="dot_text">장소</span><br>
+                    <Dropdown placeholder="장소"      v-model="params.workAreaCd"     :options="codes.workAreaList"     optionLabel="cdNm" optionValue="cdVal"/>
+                </li>
+                <li>
+                    <span class="dot_text">안전등급</span><br>
+                    <Dropdown placeholder="안전등급"  v-model="params.safeGradCd"     :options="codes.safeGradList"     optionLabel="cdNm" optionValue="cdVal"/>
+                </li>
+                <li>
+                    <span class="dot_text">진행상태</span><br>
+                    <Dropdown  placeholder="진행상태" v-model="params.prpsPrcsStatCd" :options="codes.prpsPrcsStatList" optionLabel="cdNm" optionValue="cdVal"/>
+                </li>
+                <li>
+                    <span class="dot_text">신고유형</span><br>
+                    <Dropdown placeholder="신고유형" v-model="params.prpsTypeCd"      :options="codes.prpsTypeList"     optionLabel="cdNm" optionValue="cdVal"/>
+                </li>
+                <li>
+                    <span class="dot_text">담당부서</span><br>
+                    <InputText placeholder="담당 부서" v-model="params.chrgOrgNm"/>
+                </li>
+                <li>
+                    <span class="dot_text">등록일자</span><br>
+                    <Calendar class="period" v-model="params.prpsRegDtFr" dateFormat="yy-mm-dd" :maxDate="params.todayDt" selectionMode="single" placeholder="제안등록일자(From)" />
+                </li>
+                <li>
+                    <Calendar class="period" v-model="params.prpsRegDtTo" dateFormat="yy-mm-dd" :maxDate="params.todayDt" :minDate="params.prpsRegDtFr"   selectionMode="single" style="margin-top:29px"  placeholder="제안등록일자(To"/>
+                </li>
+                <li class="checkbox_list"> 
+                    <div class="checkbox_wrap">
+                        <div class="p-field-checkbox" @click="searchPrpsStat(true)">                            
+                            <Checkbox v-model="params.myRegChkYn" :binary="true" value="Y" true-value="Y" false-value="N" />
+                            <label for="chkPrgsSchd">본인 작성</label>
+                        </div>
+                        <div class="p-field-checkbox" @click="searchPrpsStat(true)">
+                            <Checkbox v-model="params.myChkYn"    :binary="true" value="Y" true-value="Y" false-value="N" />
+                            <label for="chkPrgsIng">본인 담당</label>
+                        </div>
+                    </div>
+                </li>
+                <li><Button label="검색" class="p-button-sm search_btn" @click="searchPrpsStat(true)"></Button></li>
+            </ul>
+        </div>
+        <div class="border_box test" style="height:calc(100vh - 380px);overflow-y:auto;">
+            <DataTable
+                ref="dt"
+                dataKey="id"
+                :paginator="true"
+                v-model:rows="paging.rowCount"
+                :rowsPerPageOptions=paging.rowsPerPageOptions
+                responsiveLayout="scroll"
+                v-model:first="params.first"
+                :scrollable="true"
+                 scrollHeight="flex"
+
+                :value="codes.prpsStatList"
+                :lazy="true" 
+                :totalRecords="params.totalCount"
+                :resizableColumns="true"
+                :rowHover="true" 
+                @page="onPage($event)"
+                >
+
+                <template #header>
+                    <div style="text-align:right">
+                        <Button label="제안등록" class="registration_btn p-button-sm" @click="regPrps" ></Button>
+                    </div>
+                </template>
+                <ColumnGroup type="header">
+                    <Row>
+                        <Column header="순번"     style="width:3.5%"/>
+                        <Column header="등록일자" style="width:7%"/>
+                        <Column header="진행상태" style="width:5.3%"/>
+                        <Column header="신고유형" style="width:5.3%"/>
+                        <Column header="안전등급" style="width:7.6%"/>
+                        <Column header="장소"     style="width:6%"/>
+                        <Column header="상세장소" style="width:14%"/>
+                        <Column header="제목"     style="width:24%"/>
+                        <Column header="담당부서" style="width:8.3%"/>
+                        <Column header="담장자"   style="width:6%"/>
+                        <Column header="완료일자" style="width:7%"/>
+                        <Column header="작성자"   style="width:6%"/>
+                    </Row>
+                </ColumnGroup>
+
+                <Column field="prpsNo"           style="width:3.53%"/> 
+                <Column style="width:7%">
                      <template #body="{data}">
                          <div>
-                             <span>{{formatDt(data.prpsRegDt)}}</span>
+                             <span>{{formatDt(data.realCplDt)}}</span>
                          </div>
                      </template>
                  </Column>
-                 <Column field="prpsPrcsStatCdNm" style="width:5.32%"/> 
-                 <Column field="prpsTypeCdNm"     style="width:5.3%"/>
-                 <Column style="width:7.6%">
+
+                <Column style="width:7%">
                     <template #body="{data}">
                         <div>
-                            <div style="width:20px; height:20px; display:inline-block; border-radius:20px;"
+                            <div style="width:12px;height:12px;line-height:20px;display:inline-block;margin-right:5px;border-radius:20px;"
                                  :style="{backgroundColor:(data.safeGradCd=='BLUE'?'blue':(data.safeGradCd=='RED'?'red':'yellow'))}" 
                             ></div>
                             <span>{{data.safeGradCdNm}}</span>
