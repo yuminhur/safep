@@ -50,22 +50,22 @@ export default {
                 $this.params.userId = userInfo.userId;
             }
         }
-    //   , async myUploader(event){
-    //         let $this = this;
-    //         const formData = new FormData();
-    //         for(let i = 0; i < event.files.length; i++){
-    //         console.log(event.files[i]);
-    //             formData.append("files", event.files[i]);
-    //         }
-    //         formData.append("params", new Blob([JSON.stringify($this.params)] , {type: "application/json"}));
-    //         this.doPostForm("/sys/cmon/sample/saveData.sm", formData).then(function(response){
-    //             if(response.data.rtnCd == "00"){
-    //                 $this.alert("저장 완료");
-    //             }else{
-    //                 this.alert(response.data.rtnMsg);
-    //             }
-    //         });
-    //     }
+      , async myUploader(event){
+            let $this = this;
+            const formData = new FormData();
+            for(let i = 0; i < event.files.length; i++){
+            console.log(event.files[i]);
+                formData.append("files", event.files[i]);
+            }
+            formData.append("params", new Blob([JSON.stringify($this.params)] , {type: "application/json"}));
+            this.doPostForm("/sys/cmon/sample/saveData.sm", formData).then(function(response){
+                if(response.data.rtnCd == "00"){
+                    $this.alert("저장 완료");
+                }else{
+                    this.alert(response.data.rtnMsg);
+                }
+            });
+        }
       , select(event) {
             this.$emit('select',event.files);
         }

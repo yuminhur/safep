@@ -2,7 +2,7 @@
         <div>
             <div>
                 <span class="dot_text">제목</span>
-                <InputText placeholder="제목" v-model="prpsInfo.prpsTitl"/>
+                <InputText placeholder="제목"    v-model="prpsInfo.prpsTitl"/>
             </div>
             <div class="left">
                 <span class="dot_text">제안 내용</span>
@@ -10,7 +10,7 @@
             </div>
             <div class="right">
                 <span class="dot_text">사진</span>
-                <FileUpload @select="getFiles" v-model:tmpFiles="prpsCntnFileList"></FileUpload >
+                <FileUpload @select="getFiles"  v-model:tmpFiles="prpsCntnFileList"  accept="video/*,image/*"></FileUpload >
             </div>
         </div>
 </template>
@@ -44,6 +44,7 @@ export default {
         },
         getFiles(files){
             let $this = this;
+            files.forEach(item => item['imgTypeCd'] = "prps");
             $this.$emit('update:prpsCntnFileList',files);           
         }
     },

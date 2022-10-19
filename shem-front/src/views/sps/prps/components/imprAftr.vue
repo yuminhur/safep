@@ -6,7 +6,7 @@
         </div>
         <div class="right2">
             <span class="dot_text">개선 후 사진</span>
-            <FileUpload @select="getFiles" v-model:tmpFiles="imprAftrFileList"></FileUpload >
+            <FileUpload @select="getFiles" v-model:tmpFiles="imprAftrFileList" accept="video/*,image/*"></FileUpload >
         </div>
     </div>
 </template>
@@ -42,6 +42,7 @@ export default {
         },
         getFiles(files){
             let $this = this;
+            files.forEach(item => item['imgTypeCd'] = "aftr");
             $this.$emit('update:imprAftrFileList', files);
         }
     },
