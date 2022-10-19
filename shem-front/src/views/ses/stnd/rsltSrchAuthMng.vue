@@ -433,7 +433,6 @@ export default {
             if(saveYn=='Y'){
                 let srvyMngSrchAuth = SessionUtil.getStorageData('srvyMngSrchAuth');
                 if (WebUtil.isNotNull(srvyMngSrchAuth)){   
-                    console.log(srvyMngSrchAuth);
                     $this.params.srvyNo    = srvyMngSrchAuth.srvyNo;
                     $this.params.srvyDivCd = srvyMngSrchAuth.srvyDivCd;
                     $this.searchRsltSrchAuthBaseList(true);
@@ -458,16 +457,6 @@ export default {
         //     //$this.authReg.modalShow = true;
         //     $this.$refs.orgSelectTree.openPopup();
         // },
-        , srvyDivCd(){
-            let $this = this;
-            console.log($this.params.srvyDivCd);
-        }
-        , srvyNo(){
-            let $this = this;
-            console.log($this.params.srvyDivCd);
-            console.log($this.params.srvyNo);
-        }
-
     },
     updated () {
     
