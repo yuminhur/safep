@@ -6,7 +6,7 @@
             <ul class="search_list srvymug">
                 <li>
                     <span class="dot_text">장소</span><br>
-                    <Dropdown placeholder="장소"      v-model="params.workAreaCd"     :options="codes.workAreaList"     optionLabel="cdNm" optionValue="cdVal"/>
+                    <Dropdown placeholder="장소"      v-model="params.workAreaCd"     :options="codes.workAreaList"     optionLabel=[cdNm,cdVal] optionValue="cdVal"/>
                 </li>
                 <li>
                     <span class="dot_text">안전등급</span><br>
