@@ -1,279 +1,289 @@
 <template>
    
-   <div class="w1800 center">
-        <div class="border_box_n">
-            <div class="tit_d">제안현황</div>
-            <ul class="search_list srvymug">
-                <li>
-                    <span class="dot_text">장소</span><br>
+    <div class="w1800 center">
+         <div class="border_box_n">
+             <div class="tit_d">제안현황</div>
+             <ul class="search_list srvymug">
+                 <li>
+                     <span class="dot_text">장소</span><br>
                     <Dropdown placeholder="장소"      v-model="params.workAreaCd"     :options="codes.workAreaList"     optionLabel=[cdNm,cdVal] optionValue="cdVal"/>
-                </li>
-                <li>
-                    <span class="dot_text">안전등급</span><br>
-                    <Dropdown placeholder="안전등급"  v-model="params.safeGradCd"     :options="codes.safeGradList"     optionLabel="cdNm" optionValue="cdVal"/>
-                </li>
-                <li>
-                    <span class="dot_text">진행상태</span><br>
-                    <Dropdown  placeholder="진행상태" v-model="params.prpsPrcsStatCd" :options="codes.prpsPrcsStatList" optionLabel="cdNm" optionValue="cdVal"/>
-                </li>
-                <li>
-                    <span class="dot_text">신고유형</span><br>
-                    <Dropdown placeholder="신고유형" v-model="params.prpsTypeCd"      :options="codes.prpsTypeList"     optionLabel="cdNm" optionValue="cdVal"/>
-                </li>
-                <li>
-                    <span class="dot_text">담당부서</span><br>
-                    <InputText placeholder="담당 부서" v-model="params.chrgOrgNm"/>
-                </li>
-                <li>
-                    <span class="dot_text">등록일자</span><br>
-                    <Calendar class="period" v-model="params.prpsRegDtFr" dateFormat="yy-mm-dd" :maxDate="params.todayDt" selectionMode="single" placeholder="제안등록일자(From)" />
-                </li>
-                <li>
-                    <Calendar class="period" v-model="params.prpsRegDtTo" dateFormat="yy-mm-dd" :maxDate="params.todayDt" :minDate="params.prpsRegDtFr"   selectionMode="single" style="margin-top:29px"  placeholder="제안등록일자(To"/>
-                </li>
-                <li> 
-                    <div class="checkbox_wrap">
-                        <div class="p-field-checkbox" @click="searchPrpsStat(true)">                            
-                            <Checkbox v-model="params.myRegChkYn" :binary="true" value="Y" true-value="Y" false-value="N" />
-                            <label for="chkPrgsSchd">본인 작성</label>
-                        </div>
-                        <div class="p-field-checkbox" @click="searchPrpsStat(true)">
-                            <Checkbox v-model="params.myChkYn"    :binary="true" value="Y" true-value="Y" false-value="N" />
-                            <label for="chkPrgsIng">본인 담당</label>
-                        </div>
-                    </div>
-                </li>
-                <li><Button label="검색" class="p-button-sm search_btn" @click="searchPrpsStat(true)"></Button></li>
-            </ul>
-        </div>
-        <div class="border_box test" style="height:calc(100vh - 345px);overflow-y:auto;">
-            <DataTable
-                ref="dt"
-                dataKey="id"
-                :paginator="true"
-                v-model:rows="paging.rowCount"
-                :rowsPerPageOptions=paging.rowsPerPageOptions
-                responsiveLayout="scroll"
-                v-model:first="params.first"
-                :scrollable="true"
-                 scrollHeight="flex"
-
-                :value="codes.prpsStatList"
-                :lazy="true" 
-                :totalRecords="params.totalCount"
-                :resizableColumns="true"
-                :rowHover="true" 
-                @page="onPage($event)"
-                >
-
-                <template #header>
-                    <div style="text-align:right">
-                        <Button label="제안등록" class="registration_btn p-button-sm" @click="regPrps" ></Button>
-                    </div>
-                </template>
-                <ColumnGroup type="header">
-                    <Row>
-                        <Column header="순번"     style="width:3.5%"/>
-                        <Column header="등록일자" style="width:7%"/>
-                        <Column header="진행상태" style="width:5.3%"/>
-                        <Column header="신고유형" style="width:5.3%"/>
-                        <Column header="안전등급" style="width:7.6%"/>
-                        <Column header="장소"     style="width:6%"/>
-                        <Column header="상세장소" style="width:14%"/>
-                        <Column header="제목"     style="width:24%"/>
-                        <Column header="담당부서" style="width:8.3%"/>
-                        <Column header="담장자"   style="width:6%"/>
-                        <Column header="완료일자" style="width:7%"/>
-                        <Column header="작성자"   style="width:6%"/>
-                    </Row>
-                </ColumnGroup>
-
-                <Column field="prpsNo"           style="width:3.53%"/> 
-                <Column style="width:7%">
+                 </li>
+                 <li>
+                     <span class="dot_text">안전등급</span><br>
+                     <Dropdown placeholder="안전등급"  v-model="params.safeGradCd"     :options="codes.safeGradList"     optionLabel="cdNm" optionValue="cdVal"/>
+                 </li>
+                 <li>
+                     <span class="dot_text">진행상태</span><br>
+                     <Dropdown  placeholder="진행상태" v-model="params.prpsPrcsStatCd" :options="codes.prpsPrcsStatList" optionLabel="cdNm" optionValue="cdVal"/>
+                 </li>
+                 <li>
+                     <span class="dot_text">신고유형</span><br>
+                     <Dropdown placeholder="신고유형" v-model="params.prpsTypeCd"      :options="codes.prpsTypeList"     optionLabel="cdNm" optionValue="cdVal"/>
+                 </li>
+                 <li>
+                     <span class="dot_text">담당부서</span><br>
+                     <InputText placeholder="담당 부서" v-model="params.chrgOrgNm"/>
+                 </li>
+                 <li>
+                     <span class="dot_text">등록일자</span><br>
+                     <Calendar class="period" v-model="params.prpsRegDtFr" dateFormat="yy-mm-dd" :maxDate="params.todayDt" selectionMode="single" placeholder="제안등록일자(From)" />
+                 </li>
+                 <li>
+                     <Calendar class="period" v-model="params.prpsRegDtTo" dateFormat="yy-mm-dd" :maxDate="params.todayDt" :minDate="params.prpsRegDtFr"   selectionMode="single" style="margin-top:29px"  placeholder="제안등록일자(To"/>
+                 </li>
+                 <li> 
+                     <div class="checkbox_wrap">
+                         <div class="p-field-checkbox" @click="searchPrpsStat(true)">                            
+                             <Checkbox v-model="params.myRegChkYn" :binary="true" value="Y" true-value="Y" false-value="N" />
+                             <label for="chkPrgsSchd">본인 작성</label>
+                         </div>
+                         <div class="p-field-checkbox" @click="searchPrpsStat(true)">
+                             <Checkbox v-model="params.myChkYn"    :binary="true" value="Y" true-value="Y" false-value="N" />
+                             <label for="chkPrgsIng">본인 담당</label>
+                         </div>
+                     </div>
+                 </li>
+                 <li><Button label="검색" class="p-button-sm search_btn" @click="searchPrpsStat(true)"></Button></li>
+             </ul>
+         </div>
+         <div class="border_box test" style="height:calc(100vh - 345px);overflow-y:auto;">
+             <DataTable
+                 ref="dt"
+                 dataKey="id"
+                 :paginator="true"
+                 v-model:rows="paging.rowCount"
+                 :rowsPerPageOptions=paging.rowsPerPageOptions
+                 responsiveLayout="scroll"
+                 v-model:first="params.first"
+                 :scrollable="true"
+                  scrollHeight="flex"
+ 
+                 :value="codes.prpsStatList"
+                 :lazy="true" 
+                 :totalRecords="params.totalCount"
+                 :resizableColumns="true"
+                 :rowHover="true" 
+                 @page="onPage($event)"
+                 >
+ 
+                 <template #header>
+                     <div style="text-align:right">
+                         <Button label="제안등록" class="registration_btn p-button-sm" @click="regPrps" ></Button>
+                     </div>
+                 </template>
+                 <ColumnGroup type="header">
+                     <Row>
+                         <Column header="순번"     style="width:3.5%"/>
+                         <Column header="등록일자" style="width:7%"/>
+                         <Column header="진행상태" style="width:5.3%"/>
+                         <Column header="신고유형" style="width:5.3%"/>
+                         <Column header="안전등급" style="width:7.6%"/>
+                         <Column header="장소"     style="width:6%"/>
+                         <Column header="상세장소" style="width:14%"/>
+                         <Column header="제목"     style="width:24%"/>
+                         <Column header="담당부서" style="width:8.3%"/>
+                         <Column header="담장자"   style="width:6%"/>
+                         <Column header="완료일자" style="width:7%"/>
+                         <Column header="작성자"   style="width:6%"/>
+                     </Row>
+                 </ColumnGroup>
+ 
+                 <Column field="prpsNo"           style="width:3.53%"/> 
+                 <Column style="width:7%">
+                     <template #body="{data}">
+                         <div>
+                             <span>{{formatDt(data.prpsRegDt)}}</span>
+                         </div>
+                     </template>
+                 </Column>
+                 <Column field="prpsPrcsStatCdNm" style="width:5.32%"/> 
+                 <Column field="prpsTypeCdNm"     style="width:5.3%"/>
+                 <Column style="width:7.6%">
                     <template #body="{data}">
                         <div>
-                            <span>{{formatDt(data.prpsRegDt)}}</span>
+                            <div style="width:20px; height:20px; display:inline-block; border-radius:20px;"
+                                 :style="{backgroundColor:(data.safeGradCd=='BLUE'?'blue':(data.safeGradCd=='RED'?'red':'yellow'))}" 
+                            ></div>
+                            <span>{{data.safeGradCdNm}}</span>
                         </div>
                     </template>
-                </Column>
-                <Column field="prpsPrcsStatCdNm" style="width:5.32%"/> 
-                <Column field="prpsTypeCdNm"     style="width:5.3%"/>
-                <Column field="safeGradCdNm"     style="width:7.6%"/>
-                <Column field="workAreaCdNm"     style="width:6.02%"/> 
-                <Column field="detlPlac"         style="width:13.99%"/> 
-                <Column style="width:24.01%;font-weight:bold;text-decoration:underline;">
-                    <template  #body="{data}" >
-                        <div @click="pageReDirection(data)">
-                            <a>{{data.prpsTitl}}</a>   
-                        </div>
-                    </template>
-                </Column> 
-                <Column field="chrgOrgNm"        style="width:8.3%"/> 
-                <Column field="chrgUserNm"       style="width:6%"/>
-                <Column style="width:7%">
-                    <template #body="{data}">
-                        <div>
-                            <span>{{formatDt(data.realCplDt)}}</span>
-                        </div>
-                    </template>
-                </Column>
-                <Column field="prpsUserNm"       style="width:6%"/> 
-                
-                <template #empty>
-                    <div class="nodata_alret" style="background-color:#fff;margin-top:20px">{{paging.noData}}</div>
-                </template>
-            </DataTable>
-        </div>
-    </div>
-</template>
-
-<script>
-import baseMixins      from '@/views/mixins/baseMixins.vue'
-import InputText       from 'primevue/inputtext' 
-import Dropdown        from 'primevue/dropdown'             
-import DataTable       from 'primevue/datatable'            
-import Row             from 'primevue/row'
-import ColumnGroup     from 'primevue/columngroup'
-import Column          from 'primevue/column'
-import Button          from 'primevue/button'
-import Checkbox        from 'primevue/checkbox'
-import Calendar        from 'primevue/calendar'
-import { WebUtil }     from '@/utils/webUtil.js'
-import { SessionUtil } from '@/utils/sessionUtil.js'
-import { DateUtil }    from '@/utils/dateUtil.js'
-import router          from '@/router'
-
-export default {
-    mixins: [baseMixins],
-    components: {
-        InputText   
-      , Dropdown    
-      , DataTable   
-      , Row         
-      , ColumnGroup 
-      , Column      
-      , Button      
-      , Checkbox    
-      , Calendar    
-    },
-    data() {
-		return {
-            params:{   
-                paging          : 'Y'
-              , currentIndex    : 0
-              , totalCount      : 0
-              , first           : 0
-              , rowCount        : 0
-              , userId          : ''   //사용자_ID  
-              , prpsNo          : ''   //제안_번호
-              , workAreaCd      : '00' //장소_코드
-              , safeGradCd      : ''   //안전_등급_코드    
-              , prpsTypeCd      : ''   //제안_유형_코드
-              , chrgOrgNm       : ''   //담당_부서_명
-              , prpsPrcsStatCd  : ''   //제안_진행_상태_코드
-              , prpsRegDtFr     : null //제안_등록_일자_FR
-              , prpsRegDtTo     : null //제안_등록_일자_TO
-              , myRegChkYn      : 'N'  //나의_등록_체크_여부
-              , myChkYn         : 'N'  //나의_담당_체크_여부
-              , todayDt         : null 
-
-            }
-          , codes :{
-                prpsStatList    : []   //제안_현황_리스트
-              , workAreaList    : []   //장소_리스트
-              , safeGradList    : []   //안전_등급_리스트
-              , prpsPrcsStatList: []   //제안_진행_상태_리스트
-              , prpsTypeList    : []   //신고_유형_리스트
-          }
-        }
-    },
-    methods: {
-        async init(){
-            let $this = this;
-            await $this.initData();
-            $this.initCodeList();
-            $this.searchPrpsStat(true);
-        }  
-      , async initData(){
-            let $this = this;
-            //사용자_ID
-            $this.params.userId      = SessionUtil.getUserInfo().userId;
-            //Calender initDt
-            $this.params.todayDt     = new Date();
-            $this.params.lastMonth   = new Date();
-            $this.params.prpsRegDtTo = new Date();
-            $this.params.prpsRegDtFr = new Date($this.params.lastMonth.setMonth($this.params.lastMonth.getMonth() - 1));
-        }
-      , initCodeList(){
-            let $this = this;
-            $this.getCmonCdList("WORK_AREA_CD"     , $this.codes.workAreaList               ); //장소_리스트
-            $this.getCmonCdList("SAFE_GRAD_CD"     , $this.codes.safeGradList    , null, 'Y'); //안전_등급_리스트
-            $this.getCmonCdList("PRPS_PRCS_STAT_CD", $this.codes.prpsPrcsStatList, null, 'Y'); //제안_진행_상태_리스트
-            $this.getCmonCdList("PRPS_TYPE_CD"     , $this.codes.prpsTypeList    , null, 'Y'); //신고_유형_리스트
-        }
-      //제안현황 조회
-      , searchPrpsStat(isSearch){
-            let $this = this;
-            
-            $this.codes.prpsStatList = [];
-
-            if(isSearch){
-                $this.params.currentIndex = 0;
-                $this.params.first        = 0;
-            }
-
-            $this.params.rowCount = $this.paging.rowCount;
-            let params = _.extend({}, $this.paging, $this.params);
-
-            params.prpsRegDtFr   = DateUtil.getDate(params.prpsRegDtFr).replaceAll('-','');
-            params.prpsRegDtTo   = DateUtil.getDate(params.prpsRegDtTo).replaceAll('-','');
-            if($this.params.workAreaCd =='00'){
-                params.workAreaCd = '';
-            }
-            
-            $this.doPost("/sps/stat/prpsStat/searchPrpsStat.sp", params).then(function(response){
-                if(response.data.rtnCd =='00'){
-                    $this.codes.prpsStatList = response.data.rtnData.resultList;
-                    $this.params.totalCount  = response.data.totalCount;
-                }else{
-                    $this.params.totalCount = 0;
-                }
-            }); 
-          }
-      , //페이지 이동(제목 클릭 시 )
-        pageReDirection(data){
-            let $this = this;
-            WebUtil.setStorageData('PRPS_REG',data);
-            router.push({name: 'sps/prps/prpsReg'});
-        }
-        //제안등록Btn
-      , regPrps(){
-            let $this = this;
-            router.push({name: 'sps/prps/prpsReg'});
-      } 
-        //페이징
-      , onPage(event){
-            let $this = this;
-            $this.params.currentIndex = event.page;
-            $this.searchPrpsStat(false);
-        }
-        //일자포맷('YYYY-MM-DD')
-      , formatDt(data){
-            return DateUtil.getDate(data);
-      }
-    }
-  , watch: {
-        'params.prpsRegDtFr':function(newVal){
-            let $this = this;
-            if($this.params.prpsRegDtTo < newVal)
-            {
-                $this.params.prpsRegDtTo = newVal;
-            }
-        }
-    }
-  , mounted(){
-        let $this = this;
-        $this.init();
-    }   
-}
-</script>
+                 </Column>
+                 <Column field="workAreaCdNm"     style="width:6.02%"/> 
+                 <Column field="detlPlac"         style="width:13.99%"/> 
+                 <Column style="width:24.01%;font-weight:bold;text-decoration:underline;">
+                     <template  #body="{data}" >
+                         <div @click="pageReDirection(data)">
+                             <a>{{data.prpsTitl}}</a>   
+                         </div>
+                     </template>
+                 </Column> 
+                 <Column field="chrgOrgNm"        style="width:8.3%"/> 
+                 <Column field="chrgUserNm"       style="width:6%"/>
+                 <Column style="width:7%">
+                     <template #body="{data}">
+                         <div>
+                             <span>{{formatDt(data.realCplDt)}}</span>
+                         </div>
+                     </template>
+                 </Column>
+                 <Column field="prpsUserNm"       style="width:6%"/> 
+                 
+                 <template #empty>
+                     <div class="nodata_alret" style="background-color:#fff;margin-top:20px">{{paging.noData}}</div>
+                 </template>
+             </DataTable>
+         </div>
+     </div>
+ </template>
+ 
+ <script>
+ import baseMixins      from '@/views/mixins/baseMixins.vue'
+ import InputText       from 'primevue/inputtext' 
+ import Dropdown        from 'primevue/dropdown'             
+ import DataTable       from 'primevue/datatable'            
+ import Row             from 'primevue/row'
+ import ColumnGroup     from 'primevue/columngroup'
+ import Column          from 'primevue/column'
+ import Button          from 'primevue/button'
+ import Checkbox        from 'primevue/checkbox'
+ import Calendar        from 'primevue/calendar'
+ import { WebUtil }     from '@/utils/webUtil.js'
+ import { SessionUtil } from '@/utils/sessionUtil.js'
+ import { DateUtil }    from '@/utils/dateUtil.js'
+ import router          from '@/router'
+ 
+ export default {
+     mixins: [baseMixins],
+     components: {
+         InputText   
+       , Dropdown    
+       , DataTable   
+       , Row         
+       , ColumnGroup 
+       , Column      
+       , Button      
+       , Checkbox    
+       , Calendar    
+     },
+     data() {
+         return {
+             params:{   
+                 paging          : 'Y'
+               , currentIndex    : 0
+               , totalCount      : 0
+               , first           : 0
+               , rowCount        : 0
+               , userId          : ''   //사용자_ID  
+               , prpsNo          : ''   //제안_번호
+               , workAreaCd      : '00' //장소_코드
+               , safeGradCd      : ''   //안전_등급_코드    
+               , prpsTypeCd      : ''   //제안_유형_코드
+               , chrgOrgNm       : ''   //담당_부서_명
+               , prpsPrcsStatCd  : ''   //제안_진행_상태_코드
+               , prpsRegDtFr     : null //제안_등록_일자_FR
+               , prpsRegDtTo     : null //제안_등록_일자_TO
+               , myRegChkYn      : 'N'  //나의_등록_체크_여부
+               , myChkYn         : 'N'  //나의_담당_체크_여부
+               , todayDt         : null 
+ 
+             }
+           , codes :{
+                 prpsStatList    : []   //제안_현황_리스트
+               , workAreaList    : []   //장소_리스트
+               , safeGradList    : []   //안전_등급_리스트
+               , prpsPrcsStatList: []   //제안_진행_상태_리스트
+               , prpsTypeList    : []   //신고_유형_리스트
+           }
+         }
+     },
+     methods: {
+         async init(){
+             let $this = this;
+             await $this.initData();
+             $this.initCodeList();
+             $this.searchPrpsStat(true);
+         }  
+       , async initData(){
+             let $this = this;
+             //사용자_ID
+             $this.params.userId      = SessionUtil.getUserInfo().userId;
+             //Calender initDt
+             $this.params.todayDt     = new Date();
+             $this.params.lastMonth   = new Date();
+             $this.params.prpsRegDtTo = new Date();
+             $this.params.prpsRegDtFr = new Date($this.params.lastMonth.setMonth($this.params.lastMonth.getMonth() - 1));
+         }
+       , initCodeList(){
+             let $this = this;
+             $this.getCmonCdList("WORK_AREA_CD"     , $this.codes.workAreaList               ); //장소_리스트
+             $this.getCmonCdList("SAFE_GRAD_CD"     , $this.codes.safeGradList    , null, 'Y'); //안전_등급_리스트
+             $this.getCmonCdList("PRPS_PRCS_STAT_CD", $this.codes.prpsPrcsStatList, null, 'Y'); //제안_진행_상태_리스트
+             $this.getCmonCdList("PRPS_TYPE_CD"     , $this.codes.prpsTypeList    , null, 'Y'); //신고_유형_리스트
+         }
+       //제안현황 조회
+       , searchPrpsStat(isSearch){
+             let $this = this;
+             
+             $this.codes.prpsStatList = [];
+ 
+             if(isSearch){
+                 $this.params.currentIndex = 0;
+                 $this.params.first        = 0;
+             }
+ 
+             $this.params.rowCount = $this.paging.rowCount;
+             let params = _.extend({}, $this.paging, $this.params);
+ 
+             params.prpsRegDtFr   = DateUtil.getDate(params.prpsRegDtFr).replaceAll('-','');
+             params.prpsRegDtTo   = DateUtil.getDate(params.prpsRegDtTo).replaceAll('-','');
+             if($this.params.workAreaCd =='00'){
+                 params.workAreaCd = '';
+             }
+             
+             $this.doPost("/sps/stat/prpsStat/searchPrpsStat.sp", params).then(function(response){
+                 if(response.data.rtnCd =='00'){
+                     $this.codes.prpsStatList = response.data.rtnData.resultList;
+                     $this.params.totalCount  = response.data.totalCount;
+                 }else{
+                     $this.params.totalCount = 0;
+                 }
+             }); 
+           }
+       , //페이지 이동(제목 클릭 시 )
+         pageReDirection(data){
+             let $this = this;
+             WebUtil.setStorageData('PRPS_REG',data);
+             router.push({name: 'sps/prps/prpsReg'});
+         }
+         //제안등록Btn
+       , regPrps(){
+             let $this = this;
+             router.push({name: 'sps/prps/prpsReg'});
+       } 
+         //페이징
+       , onPage(event){
+             let $this = this;
+             $this.params.currentIndex = event.page;
+             $this.searchPrpsStat(false);
+         }
+         //일자포맷('YYYY-MM-DD')
+       , formatDt(data){
+             return DateUtil.getDate(data);
+       }
+     }
+   , watch: {
+         'params.prpsRegDtFr':function(newVal){
+             let $this = this;
+             if($this.params.prpsRegDtTo < newVal)
+             {
+                 $this.params.prpsRegDtTo = newVal;
+             }
+         }
+     }
+   , mounted(){
+         let $this = this;
+         $this.init();
+     }   
+ }
+ </script>
+ 
