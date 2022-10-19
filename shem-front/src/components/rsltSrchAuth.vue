@@ -128,6 +128,12 @@ export default
 {
     mixins : [baseMixins]
   , props  : {
+        'srvyNo':{
+            type     : Number
+        },  
+        'srvyDivCd':{
+            type     : String
+        },  
         'trgtType': {
             type     : String
           , default  : 'srch'
@@ -148,7 +154,7 @@ export default
             params: {    
                 paging       : 'Y'
               , currentIndex : 0
-              , totalCount  : 0
+              , totalCount   : 0
               , first        : 0
               , unitFullName : '' //소속
               , displayName  : '' //성명
@@ -183,10 +189,7 @@ export default
       }
       , searchRsltSrchAuth(isSearch){
             let $this = this;    
-            
-            let srvyInfo = SessionUtil.getStorageData('rsltSrchAuthparams');
-            $this.params.srvyNo    = srvyInfo.srvyNo;
-            
+                        
             $this.codes.srchRsltList = [];
 
             if ( isSearch ) 
@@ -194,7 +197,7 @@ export default
                 $this.params.currentIndex = 0;
                 $this.params.first        = 0;
             }
-            let params = _.extend({}, $this.paging, $this.params);
+            let params = _.extend({}, $this.paging, $this.params, $this.srvyNo, $this.srvyDivCd);
             $this.doPost("/ses/stnd/rsltSrchAuthMng/searchRsltSrchAuthDetlList.ss", params).then(function(response)
             {
                 if ( response.data.rtnCd === '00' )

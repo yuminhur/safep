@@ -7,11 +7,11 @@
                 <ul class="input_lg">
                     <li>
                         <span class="dot_text">설문 구분</span>
-                        <Dropdown v-model="params.srvyDivCd" :options="codes.srvyDivCdList" optionLabel="cdNm" optionValue="cdVal"  v-on:change="selectSrvyDivCd"/>
+                        <Dropdown v-model="srvyDivCd" :options="codes.srvyDivCdList" optionLabel="cdNm" optionValue="cdVal"  v-on:change="selectSrvyDivCd"/>
                     </li>
                     <li>
                         <span class="dot_text">설문 명</span>
-                        <Dropdown v-model="params.srvyNo" :options="codes.filterSrvyNmList" optionLabel="srvyNm"  optionValue="srvyNo"  v-on:change="selectSrvyNo"/>
+                        <Dropdown v-model="srvyNo" :options="codes.filterSrvyNmList" optionLabel="srvyNm"  optionValue="srvyNo"  v-on:change="selectSrvyNo"/>
                     </li>
                     <li>
                     </li>
@@ -25,11 +25,15 @@
             <div class="authority_popup">
                 <!-- 조회자(좌)  -->
                 <div class=" border_box left">
-                    <RsltSrchAuth trgt-type="srch" ref="srch"></RsltSrchAuth>
+                    <RsltSrchAuth v-model:srvyNo    ="srvyNo" 
+                                  v-model:srvyDivCd ="srvyDivCd"  
+                                  trgt-type="srch" ref="srch"></RsltSrchAuth>
                 </div>
                 <!-- 대상자(우)  -->
                 <div class=" border_box right">
-                    <RsltSrchAuth trgt-type="trgt" ref="trgt"></RsltSrchAuth>
+                    <RsltSrchAuth v-model:srvyNo    ="srvyNo" 
+                                  v-model:srvyDivCd ="srvyDivCd"  
+                                  trgt-type="trgt" ref="trgt"></RsltSrchAuth>
                 </div>
             </div>
             <a class="btn_save" v-on:click="saveBtn">저장</a>
@@ -45,6 +49,17 @@ import RsltSrchAuth  from '@/components/rsltSrchAuth.vue'
 
 export default {
     mixins: [baseMixins],
+    props:{
+        'srvyNo' : {
+            type : Number
+        },
+        'srvyDivCd' : {
+            type : String
+        }
+    },
+    emits:[
+        'update:srvyNo','update:srvyDivCd' ,'closePopup' ,'srvyNo' ,'srvyDivCd'
+    ],
     components: {
         Dropdown
       , RsltSrchAuth
@@ -52,9 +67,7 @@ export default {
     data() {
         return {
             params:{    
-                crud              : 'C'                     
-              , srvyDivCd         : '' //설문_구분_코드
-              , srvyNo            : '' //설문_번호
+                crud              : 'C'           
               , srchInsertList    : [] //조회자_저장_리스트
               , trgtInsertlist    : [] //대상자_저장_리스트
               , saveYn            : 'N'//저장_여부
@@ -77,23 +90,23 @@ export default {
             await $this.getCmonCdList("SRVY_DIV_CD", $this.codes.srvyDivCdList);
             await $this.searchSrvyNm();
         }
-      , async openPopup(_srvyNo, _srvyDivCd){
+      , async openPopup(){
             let $this = this;
-            $this.params.srvyNo    = _srvyNo;
-            $this.params.srvyDivCd = _srvyDivCd;
         }
         //설문구분코드 선택
-      , selectSrvyDivCd(){
+      , selectSrvyDivCd(data){
             let $this = this;
             $this.searchSrvyNm();
-            $this.params.srvyNo = '';
+            $this.$emit('update:srvyDivCd',data.value);
+            $this.$emit('update:srvyNo',null);
         }
         //설문명 선택
-      , selectSrvyNo(){
+      , selectSrvyNo(data){
             let $this = this;
             //설문_구분_역선택
-            let _srvyDivCd = $this.codes.srvyNmList.filter(item=> item.srvyNo == $this.params.srvyNo);
-            $this.params.srvyDivCd = _srvyDivCd[0].srvyDivCd
+            let _srvyDivCd = $this.codes.srvyNmList.filter(item=> item.srvyNo == $this.srvyNo);
+            $this.$emit('update:srvyDivCd',_srvyDivCd[0].srvyDivCd);
+            $this.$emit('update:srvyNo',data.value);
         } 
         //저장버튼 선택
       , saveBtn(){
@@ -112,13 +125,23 @@ export default {
             {
                 return false;
             }
-            let params = _.cloneDeep($this.params);
-            console.log(params);
+            let params = 
+                {  'crud'           : $this.params.crud
+                 , 'saveYn'         : $this.params.saveYn
+                 , 'srchInsertList' : $this.params.srchInsertList
+                 , 'trgtInsertlist' : $this.params.trgtInsertlist
+                 , 'srvyNo'         : $this.srvyNo
+                 , 'srvyDivCd'      : $this.srvyDivCd
+                };
             $this.doPost("/ses/stnd/rsltSrchAuthMng/saveRsltSrchAuthData.ss", params).then(function(response)
             {
                 if(response.data.rtnCd==='00'){
                     $this.params.saveYn = 'Y';
                     $this.alert('저장이 완료되었습니다');
+                    SessionUtil.setStorageData('srvyMngSrchAuth',{
+                        'srvyNo'    : $this.srvyNo   
+                       ,'srvyDivCd' : $this.srvyDivCd
+                    })
                     //$this.closePopup();     
                 }
                 else
@@ -130,7 +153,8 @@ export default {
         //설문명 검색
       , async searchSrvyNm(){
             let $this  = this;
-            const params =  {  srvyDivCd  : $this.params.srvyDivCd //설문_구분_코드
+            
+            const params =  {  srvyDivCd  : $this.srvyDivCd //설문_구분_코드
                              //, divCd      : 'rsltSrchAuth'         //설문_기간_구분_코드(설문 종료 일 이하)
             };
             $this.doPost("/ses/stnd/rsltSrchAuthMng/searchSrvyNm.ss", params).then(function(response)
@@ -147,23 +171,16 @@ export default {
         //설문명 필터
       , filterSrvyNm(){
             let $this = this;
-            $this.codes.filterSrvyNmList = $this.codes.srvyNmList.filter(item => item.srvyDivCd == $this.params.srvyDivCd);
-            $this.params.srvyNo = $this.codes.filterSrvyNmList[0].srvyNo;
+            $this.codes.filterSrvyNmList = $this.codes.srvyNmList.filter(item => item.srvyDivCd == $this.srvyDivCd);
+            $this.srvyNo = $this.codes.filterSrvyNmList[0].srvyNo;
       }
-      , setRsltSrchAuthStorageData() {
-        let $this = this;
-        SessionUtil.setStorageData('rsltSrchAuthparams'
-                ,{  srvyNo    : $this.params.srvyNo
-                  , srvyDivCd : $this.params.srvyDivCd
-                });
-        } 
       , valid(){
             let $this = this;
-            if ( !$this.params.srvyDivCd  ) {
+            if ( !$this.srvyDivCd  ) {
                 $this.alert('설문 구분을 선택해주세요')
                 return false;
             }
-            if ( !$this.params.srvyNo) {
+            if ( !$this.srvyNo) {
                 $this.alert('설문 명을 선택해주세요')
                 return false;
             }
@@ -179,15 +196,8 @@ export default {
         //닫기
       , closePopup(){
             let $this = this;
-            this.$parent.closePopup($this.params.saveYn);
+            $this.$emit('closePopup', $this.params.saveYn);
         },
-    },
-    watch :{ 
-        'params.srvyNo':function()
-        {
-            let $this = this;
-            $this.setRsltSrchAuthStorageData();
-        }
     },
     mounted() {
         let $this = this;

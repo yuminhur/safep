@@ -106,7 +106,12 @@
         </div>  
     </div>
     <div v-if="showYn">
-        <RsltSrchAuthDetl ref="rsltSrchAuthDetl"></RsltSrchAuthDetl>
+        <RsltSrchAuthDetl 
+         @closePopup      = "closePopup" 
+         v-model:srvyNo   = "params.srvyNo" 
+         v-model:srvyDivCd= "params.srvyDivCd"
+         ref="rsltSrchAuthDetl"></RsltSrchAuthDetl
+         >
     </div>
 </template>
 
@@ -153,7 +158,7 @@ export default {
               , srvyEnfcYy        : '' //설문_시행_년
               , srvyDivCd         : '' //설문_구문_코드
               , srvyNm            : '' //설문_명
-              , srvyNo            : '' //설문_번호
+              , srvyNo            : null //설문_번호
               , srchUserOrgFullNm : '' //조회_자_부서_전체_명
               , srchUserNm        : '' //조회_자_명
               , srchUserId        : '' //조회_자_ID
@@ -191,6 +196,7 @@ export default {
             }
             let srvyMngSrchAuth = SessionUtil.getStorageData('srvyMngSrchAuth');
             if (WebUtil.isNotNull(srvyMngSrchAuth)){   
+                console.log(srvyMngSrchAuth);
                 $this.params.srvyNo    = srvyMngSrchAuth.srvyNo;
                 $this.params.srvyDivCd = srvyMngSrchAuth.srvyDivCd;
                 $this.searchRsltSrchAuthBaseList(true);
@@ -396,7 +402,7 @@ export default {
         scrollAble (){
             $('html, body').removeClass('hidden');
         },
-        openPopup()
+        async openPopup()
         {
             let $this = this;
             $this.showYn = true;
@@ -425,19 +431,25 @@ export default {
             $this.showYn = false;
             //팝업창 저장 시 해당 설문 조회
             if(saveYn=='Y'){
-                let srvyInfo = SessionUtil.getStorageData('rsltSrchAuthSrvyinfo');
-                
-                $this.params.srvyDivCd = srvyInfo.srvyDivCd;
-                $this.params.srvyNo    = srvyInfo.srvyNo;
+                let srvyMngSrchAuth = SessionUtil.getStorageData('srvyMngSrchAuth');
+                if (WebUtil.isNotNull(srvyMngSrchAuth)){   
+                    console.log(srvyMngSrchAuth);
+                    $this.params.srvyNo    = srvyMngSrchAuth.srvyNo;
+                    $this.params.srvyDivCd = srvyMngSrchAuth.srvyDivCd;
+                    $this.searchRsltSrchAuthBaseList(true);
+
+                    SessionUtil.removeStorageData('srvyMngSrchAuth');
+                }
                 $this.searchRsltSrchAuthBaseList(true);
-                
-                SessionUtil.removeStorageData('rsltSrchAuthSrvyinfo');
             }
             //팝업창 미저장 시
-            if(saveYn =='N' && $this.valStat =='N'){
-                $this.params.srvyNo    = '' ;
-                $this.params.srvyDivCd = '' ;
-                $this.valStat = 'Y';
+            else {
+                if($this.valStat =='N')
+                {
+                    $this.params.srvyNo    = '' ;
+                    $this.params.srvyDivCd = '' ;
+                    $this.valStat = 'Y';
+                }
             }
             //$this.searchRsltSrchAuthBaseList(true);
         }
@@ -446,6 +458,15 @@ export default {
         //     //$this.authReg.modalShow = true;
         //     $this.$refs.orgSelectTree.openPopup();
         // },
+        , srvyDivCd(){
+            let $this = this;
+            console.log($this.params.srvyDivCd);
+        }
+        , srvyNo(){
+            let $this = this;
+            console.log($this.params.srvyDivCd);
+            console.log($this.params.srvyNo);
+        }
 
     },
     updated () {
