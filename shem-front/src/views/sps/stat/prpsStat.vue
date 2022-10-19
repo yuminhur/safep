@@ -13,7 +13,7 @@
                     <Dropdown v-model="params.safeGradCd" :options="codes.safeGradList" optionLabel="cdNm" optionValue="cdVal" >
                         <template #value="slotProps">
                             <div v-if="slotProps.value">
-                                <div style="width:20px; height:20px; display:inline-block; border-radius:20px;"
+                                <div style="width:12px; height:12px; display:inline-block; border-radius:20px;"
                                 :style="{backgroundColor:(slotProps.value=='BLUE'?'#19AC0C':(slotProps.value=='RED'?'#E80000':(slotProps.value=='YELO'?'#F6B100':'')))}" 
                                 ></div>
                                 <div style=" width:100%; display:inline-block; text-align: center;">{{getSafeGradNm(slotProps.value)}}</div>
@@ -23,7 +23,7 @@
                             </span>
                         </template>
                         <template #option="slotProps">
-                                <div style="width:20px; height:20px; display:inline-block; border-radius:20px;"
+                                <div style="width:12px; height:12px; display:inline-block; border-radius:20px;"
                                 :style="{backgroundColor:(slotProps.option.cdVal=='BLUE'?'#19AC0C':(slotProps.option.cdVal=='RED'?'#E80000':(slotProps.option.cdVal=='YELO'?'#F6B100':'')))}" 
                                 ></div>
                                 <div style=" width:100%; display:inline-block; text-align: center;">{{slotProps.option.cdNm}}</div>
@@ -119,7 +119,7 @@
                 <Column style="width:7.5%">
                     <template #body="{data}">
                         <div>
-                            <div style="width:20px; height:20px; display:inline-block; border-radius:20px;"
+                            <div style="width:12px; height:12px; display:inline-block; margin-right:5px; border-radius:20px;"
                                  :style="{backgroundColor:(data.safeGradCd=='BLUE'?'#19AC0C':(data.safeGradCd=='RED'?'#E80000':'#F6B100'))}" 
                             ></div>
                             <span>{{data.safeGradCdNm}}</span>
