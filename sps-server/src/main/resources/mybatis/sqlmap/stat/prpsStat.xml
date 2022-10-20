@@ -57,7 +57,7 @@
     <if test =" prpsTypeCd     != null and prpsTypeCd     != '' ">
     	AND      SP.PRPS_TYPE_CD = #{prpsTypeCd}                         </if>      
     <if test =" chrgOrgNm      != null and chrgOrgNm      != '' ">
-    	AND      AH.CHRG_ORG_NM = #{chrgOrgNm}                           </if>      
+    	AND      AH.CHRG_ORG_NM LIKE '%'||#{chrgOrgNm}||'%'              </if>      
    	<if test =" prpsRegDtFr    != null and prpsRegDtFr    != '' ">
    		AND      SP.PRPS_REG_DT BETWEEN #{prpsRegDtFr} AND #{prpsRegDtTo}</if>
    	<if test =' myRegChkYn     =="Y" '>

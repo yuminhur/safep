@@ -37,8 +37,8 @@ public class FeignTestServiceImpl implements FeignTestService {
 		
 		FileVO files = new FileVO();
 		
-		files.setField1("filed1");
-		files.setField2("filed2");
+//		files.setField1("filed1");
+//		files.setField2("filed2");
 		
 		return shemMainFeignService.filesUpload(files);
 	}

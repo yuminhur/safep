@@ -1,5 +1,6 @@
 package com.dksys.shem.api.feign.service;
 
+import java.util.HashMap;
 import java.util.Map;
 
 import org.apache.logging.log4j.LogManager;
@@ -48,6 +49,7 @@ public class ShemMainFeignService {
 	public Map<String, Object> filesUpload(FileVO files) throws BizException {
 		
 		log.info("filesUpload Service");
+		log.debug("shemMainFeignService(files얌)"+files);
 		
 		Map<String, Object> rtnMap = shemMainfeignClient.filesUpload(files);
 		

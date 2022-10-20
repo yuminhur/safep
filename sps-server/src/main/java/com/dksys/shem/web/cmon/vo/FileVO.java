@@ -1,6 +1,7 @@
 package com.dksys.shem.web.cmon.vo;
 
-import java.util.List;
+import java.util.Map;
+
 import org.springframework.web.multipart.MultipartFile;
 
 import lombok.Data;
@@ -8,9 +9,10 @@ import lombok.Data;
 @Data
 public class FileVO {
 	
-	private List<MultipartFile> files;
-	private String field1;
-	private String field2;
-	private String field3;
-
+	   private String sysDivCd;      // SPS/SES/SHEM
+	   private String subDiv;          // SPS - PRPS/
+	   private String imgTypeCd;
+	   private MultipartFile[] files;
+	   
+	   private Map<String, Object> params;
 }
