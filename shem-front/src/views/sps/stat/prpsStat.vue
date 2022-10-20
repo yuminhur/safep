@@ -18,9 +18,10 @@
                                 ></div>
                                 <div style=" width:100%; display:inline-block; text-align:left;margin-left:8px;">{{getSafeGradNm(slotProps.value)}}</div>
                             </div>
-                            <span v-else>
-                                전체
-                            </span>
+                            <div v-else>
+                                <div style="width:12px; height:12px; display:inline-block; border-radius:20px; backgroundColor:#B6B6B6"></div>
+                                <span style="width:100%; display:inline-block; text-align:left;margin-left:8px;">전체</span>
+                            </div>
                         </template>
                         <template #option="slotProps">
                                 <div style="width:12px; height:12px; display:inline-block; border-radius:20px;"
@@ -289,6 +290,8 @@
              return DateUtil.getDate(data);
        } 
         , getSafeGradNm(cdVal) {
+            console.log(cdVal);
+            console.log(this.codes.safeGradList);
            return _.filter(this.codes.safeGradList, function(item) { return item.cdVal === cdVal; })[0].cdNm;
        }
 
