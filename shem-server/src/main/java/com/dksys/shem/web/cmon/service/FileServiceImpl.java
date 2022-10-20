@@ -3,7 +3,7 @@ package com.dksys.shem.web.cmon.service;
 import java.io.File;
 import java.io.IOException;
 import java.time.LocalDate;
-import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -18,6 +18,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.dksys.shem.exception.BizException;
 import com.dksys.shem.util.XUtil;
+import com.dksys.shem.web.cmon.vo.FileVO;
 
 @Service("fileService")
 public class FileServiceImpl implements FileService
@@ -27,6 +28,25 @@ public class FileServiceImpl implements FileService
 	@Resource(name="sqlSessionTemplate")
 	private SqlSessionTemplate dao;
 
+	public void uploadFile(FileVO fileVO) throws BizException
+	{
+		MultipartFile [] files = fileVO.getFiles();
+		
+		Map<String, Object> params = new HashMap<>();
+		params.put("imgTypeCd", fileVO.getImgTypeCd());
+		params.put("sysDivCd", fileVO.getSysDivCd());
+		params.put("subDiv", fileVO.getSubDiv());
+		
+		for ( MultipartFile file : files )
+		{
+			Map<String, Object> fileInfoMap = this.upload(file, params);
+			this.saveTbShemFile(fileInfoMap);
+		}
+		
+		
+		
+	}
+	
 	public void uploadFile(MultipartFile[] files, Map<String, Object> params) throws BizException
 	{
 		if(files.length == 0){
@@ -47,6 +67,7 @@ public class FileServiceImpl implements FileService
 	
 	private Map<String, Object> upload(MultipartFile multipartFile, Map<String, Object> params) throws BizException {
 				
+//		application.yml
 		String absolutePath = "C:\\temp\\";
 	
 		String date = XUtil.getCurrMisc();
@@ -60,7 +81,7 @@ public class FileServiceImpl implements FileService
 		String year  = String.valueOf(now.getYear());
 		String month = String.valueOf(now.getMonthValue());
 		String day   = String.valueOf(now.getDayOfMonth());
-		String filePath   = "SPS" + File.separator + "REG" + File.separator + year + File.separator + month + File.separator + day + File.separator;
+		String filePath   = params.get("sysDivCd") + File.separator + params.get("subDiv") + File.separator + year + File.separator + month + File.separator + day + File.separator;
 					
 		// 실제 저장 경로 디렉토리가 존재하는지 체크하고 없으면 생성한다.
 		// C:\temp\SPS\REG\2022\09\30 

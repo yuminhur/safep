@@ -51,8 +51,7 @@ public class FileUploadController
 	@RequestMapping("/V1/filesUpload.sm")
 	public RtnMsg filesUpload(@RequestBody FileVO files) {
 		
-		log.info("shem-server filesUpload");
-		
+		log.info("shem-server filesUpload : {}", files);		
 		RtnMsg rtnMsg = new RtnMsg();
 		
 		FileVO fileVO = files;
@@ -60,6 +59,8 @@ public class FileUploadController
 		Map<String, Object> rtnMap = new HashMap<>();
 		
 		try {
+			
+			fileService.uploadFile(files);
 			
 			fileService.uploadFile(files.getFiles()[0], files.getParams());
 			

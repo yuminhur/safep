@@ -5,6 +5,7 @@ import java.util.Map;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.dksys.shem.exception.BizException;
+import com.dksys.shem.web.cmon.vo.FileVO;
 
 public interface FileService
 {
@@ -16,5 +17,8 @@ public interface FileService
 	void uploadFile(MultipartFile file, Map<String, Object> params)  throws BizException;
 	
 	void uploadFile(MultipartFile[] files, Map<String, Object> params) throws BizException;
+	
+	void uploadFile(FileVO files) throws BizException;
+	
 	
 }

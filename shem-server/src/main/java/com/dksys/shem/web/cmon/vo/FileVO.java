@@ -10,7 +10,9 @@ import lombok.Data;
 public class FileVO
 {
    private String sysDivCd;      // SPS/SES/SHEM
-   private String subDiv;          // SPS - PRPS/ 
-   private Map<String, Object> params;
+   private String subDiv;          // SPS - PRPS/
+   private String imgTypeCd;
    private MultipartFile[] files;
+   
+   private Map<String, Object> params;
 }
