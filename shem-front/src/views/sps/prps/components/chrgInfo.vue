@@ -1,17 +1,19 @@
 <template>
     <div>
-        <h1>담당자정보</h1>
+        <h1>담당자 정보 chrgInfo</h1>        
+        <Button     :disabled="disableYn" class="authority_btn p-button-sm" @click="openTree()"    label="배정"/>
+        <br>
         담당부서
-        <InputText :disabled="false" v-model="prpsInfo.chrgOrgNm" type="text" />
+        <InputText  :disabled="disableYn" v-model="prpsInfo.chrgOrgNm" type="text" @click="openTree()" />
         <br>
         담당자
-        <InputText :disabled="false" v-model="prpsInfo.chrgUserNm" type="text" />
+        <InputText  :disabled="disableYn" v-model="prpsInfo.chrgUserNm" type="text" @click="openTree()" />
         <br>
         예상완료일자
-        <Calendar :disabled="false" v-model="prpsInfo.epctCplDt" dateFormat="yy-mm-dd" selectionMode="single" />
+        <Calendar   :disabled="disableYn" v-model="prpsInfo.epctCplDt" dateFormat="yy-mm-dd" selectionMode="single" />
         <br>
         실제완료일자
-        <Calendar :disabled="false" v-model="prpsInfo.realCplDt" dateFormat="yy-mm-dd" selectionMode="single" />
+        <Calendar   :disabled="true" v-model="prpsInfo.realCplDt" dateFormat="yy-mm-dd" selectionMode="single" />
         <br>
     </div>
 </template>
@@ -22,12 +24,14 @@ import { WebUtil }      from '@/utils/webUtil.js'
 
 import InputText        from 'primevue/inputtext'
 import Calendar         from 'primevue/calendar'
+import Button           from 'primevue/button'
 
 export default {
     mixins: [baseMixins],
-    components: {InputText, Calendar},
+    components: {InputText, Calendar, Button},
     props: {
-        prpsInfo: Object
+        prpsInfo: Object,
+        disableYn: Boolean
     },
     data: function() {
 		return {
@@ -39,6 +43,10 @@ export default {
     methods: {
         init: function() {
 
+        },
+        openTree() {
+            let $this = this;
+            $this.$parent.openPopup('altnTree');
         }
     },
     watch: {

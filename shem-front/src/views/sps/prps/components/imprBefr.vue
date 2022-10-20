@@ -1,12 +1,13 @@
 <template>
     <div class="left_wrap">
+        <h1>개선 전 imprBefr</h1>
         <div class="left">
             <span class="dot_text">개선 전</span>
-            <Textarea v-model="imprBefrCntn"></Textarea>
+            <Textarea   :disabled="disableYn" v-model="imprBefrCntn"></Textarea>
         </div>
         <div class="right2">
             <span class="dot_text">개선 전 사진</span>
-            <FileUpload @select="getFiles" v-model:tmpFiles="imprBefrFileList" accept="video/*,image/*"></FileUpload >
+            <FileUpload :disabled="disableYn" @select="getFiles" v-model:tmpFiles="imprBefrFileList" accept="video/*,image/*"></FileUpload >
         </div>
     </div>
 </template>
@@ -26,6 +27,7 @@ export default {
   , props     : {
         imprBefrCntn: Object
       , imprBefrFileList : Object  
+      , disableYn: Boolean
   }
   , emits: [
         'imprBefrCntn'

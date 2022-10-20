@@ -173,6 +173,8 @@ export default {
                             label    : $this.rawDataList[i].displayName + ' ' + $this.rawDataList[i].pstnNm,
                             div      : 'EMP',
                             icon     : 'pi pi-user',
+                            orgId    : $this.rawDataList[i].orgId,
+                            orgNm    : $this.rawDataList[i].orgNm,
                         });
                     }
                 }

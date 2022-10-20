@@ -1,20 +1,20 @@
 <template>
     <div>
-        <h1>제안장소 및 안전등급</h1>
+        <h1>제안장소 및 안전등급 prpsClas</h1>
         제안유형
-        <Dropdown v-model="prpsInfo.prpsTypeCd" :options="prpsTypeCdList" optionValue="cdVal" optionLabel="cdNm" placeholder="제안유형 선택" />
+        <Dropdown   :disabled="disableYn" v-model="prpsInfo.prpsTypeCd" :options="prpsTypeCdList" optionValue="cdVal" optionLabel="cdNm" placeholder="제안유형 선택" />
         <br>
         장소
-        <Dropdown v-model="prpsInfo.workAreaCd" :options="workAreaCdList" optionValue="cdVal" optionLabel="cdNm" placeholder="장소 선택" />
+        <Dropdown   :disabled="disableYn" v-model="prpsInfo.workAreaCd" :options="workAreaCdList" optionValue="cdVal" optionLabel="cdNm" placeholder="장소 선택" />
         <br>
         세부장소
-        <InputText v-model="prpsInfo.detlPlac" type="text" placeholder="세부장소 입력" />
+        <InputText  :disabled="disableYn" v-model="prpsInfo.detlPlac" type="text" placeholder="세부장소 입력" />
         <br>
         본인개선여부
-        <Checkbox v-model="prpsInfo.myImprYn" value="Y" :binary="true" true-value="Y" false-value="N" />
+        <Checkbox   :disabled="disableYn" v-model="prpsInfo.myImprYn" value="Y" :binary="true" true-value="Y" false-value="N" @change="changeMyImprYn()"/>
         <br>
         안전등급
-        <Dropdown v-model="prpsInfo.safeGradCd" :options="safeGradCdList" optionValue="cdVal" optionLabel="cdNm" placeholder="안전등급 선택" />
+        <Dropdown   :disabled="disableYn" v-model="prpsInfo.safeGradCd" :options="safeGradCdList" optionValue="cdVal" optionLabel="cdNm" placeholder="안전등급 선택" />
     </div>
 </template>
 
@@ -25,6 +25,7 @@ import { WebUtil }      from '@/utils/webUtil.js'
 import Dropdown         from 'primevue/dropdown'
 import InputText        from 'primevue/inputtext'
 import Checkbox         from 'primevue/checkbox'
+import { DateUtil }     from '@/utils/dateUtil'
 
 
 export default {
@@ -32,7 +33,8 @@ export default {
     components: {Dropdown, InputText, Checkbox},
     props: {
         prpsParams: Object,
-        prpsInfo: Object
+        prpsInfo: Object,
+        disableYn: Boolean
     },
     emits: ['update:prpsInfo'],
     data: function() {
@@ -64,12 +66,19 @@ export default {
             await this.getCmonCdList("WORK_AREA_CD", $this.workAreaCdList);
             await this.getCmonCdList("SAFE_GRAD_CD", $this.safeGradCdList);
         },
+        changeMyImprYn() {
+            let $this = this;
+            $this.$parent.clickMyImprYn();
+        },
     },
     watch: {
         'prpsParams.prpsNo'(nv, ov) {
             console.log(nv, ov);
         },
         'prpsParams.prpsPrcsStatCd'(nv, ov) {
+            console.log(nv, ov);
+        },
+        'disableYn'(nv, ov) {
             console.log(nv, ov);
         }
     },

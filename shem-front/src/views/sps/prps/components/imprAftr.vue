@@ -1,12 +1,13 @@
 <template>
     <div class="right_wrap">
+        <h1>개선 후 imprAftr</h1>
         <div class="left">
             <span class="dot_text">개선 후</span>
-            <Textarea v-model="prpsInfo.imprAftrCntn"></Textarea>
+            <Textarea   :disabled="disableYn" v-model="prpsInfo.imprAftrCntn"></Textarea>
         </div>
         <div class="right2">
             <span class="dot_text">개선 후 사진</span>
-            <FileUpload @select="getFiles" v-model:tmpFiles="imprAftrFileList" accept="video/*,image/*"></FileUpload >
+            <FileUpload :disabled="disableYn" @select="getFiles" v-model:tmpFiles="imprAftrFileList" accept="video/*,image/*"></FileUpload >
         </div>
     </div>
 </template>
@@ -21,10 +22,12 @@ export default {
     mixins: [baseMixins]
   , components: 
         {  Textarea
-         , FileUpload}
+         , FileUpload
+         }
   , props : {
         prpsInfo: Object
-      , imprAftrFileList : Object  
+      , imprAftrFileList : Object
+      , disableYn: Boolean
   }
   , emits: [
         'update:prpsInfo'
