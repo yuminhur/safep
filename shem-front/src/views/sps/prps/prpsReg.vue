@@ -435,6 +435,8 @@ export default {
             this.panel.visible.tmpSave  = true;            
         },
         prcsStat010() {
+            let $this = this;
+
             console.log('jcw 010');
             this.panel.disable.userInfo = true;
             this.panel.disable.prpsClas = false;
@@ -452,6 +454,8 @@ export default {
             this.panel.visible.tmpSave  = true;
         },
         prcsStat020() {
+            let $this = this;
+            
             console.log('jcw 020');
             this.panel.disable.userInfo = true;
             this.panel.disable.prpsClas = false;
