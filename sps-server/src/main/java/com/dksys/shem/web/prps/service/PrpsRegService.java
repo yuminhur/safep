@@ -11,7 +11,7 @@ public interface PrpsRegService {
 	
 	void deletePrpsRegInfo(Map<String, Object> params) throws BizException;
 	
-	void insertPrpsRegInfo(MultipartFile[] cntnFiles,
+	void savePrpsRegInfo(MultipartFile[] cntnFiles,
 						   MultipartFile[] befrFiles,
 						   MultipartFile[] aftrFiles,
 						   MultipartFile[] atchFiles,

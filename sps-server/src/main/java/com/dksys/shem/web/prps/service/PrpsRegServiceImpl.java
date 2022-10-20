@@ -50,7 +50,7 @@ public class PrpsRegServiceImpl implements PrpsRegService {
 		
 	}
 	
-	public void insertPrpsRegInfo(MultipartFile[] cntnFiles,
+	public void savePrpsRegInfo(MultipartFile[] cntnFiles,
 								  MultipartFile[] befrFiles, 
 								  MultipartFile[] aftrFiles, 
 								  MultipartFile[] atchFiles,
