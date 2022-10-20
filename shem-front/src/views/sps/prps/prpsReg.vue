@@ -457,8 +457,13 @@ export default {
             this.panel.disable.prpsClas = false;
             this.panel.disable.prpsCntn = false;
             this.panel.disable.chrgInfo = false;
-            this.panel.disable.imprBefr = true;
-            this.panel.disable.imprAftr = true;
+            if($this.prpsInfo.myImprYn == 'Y') {                
+                this.panel.disable.imprBefr = false;
+                this.panel.disable.imprAftr = false;
+            } else {
+                this.panel.disable.imprBefr = true;
+                this.panel.disable.imprAftr = true;
+            }
             this.panel.disable.atchFile = false;
 
             this.panel.visible.tmpSave  = false;
