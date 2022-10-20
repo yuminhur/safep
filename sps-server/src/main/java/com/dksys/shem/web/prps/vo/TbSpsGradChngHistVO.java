@@ -6,7 +6,7 @@ import lombok.Data;
 public class TbSpsGradChngHistVO
 {
 	private String prpsNo;
-	private String seq;
+	private int seq;
 	private String prevSeq;
 	private String safeGradCd;
 	private String safeGradNm;
