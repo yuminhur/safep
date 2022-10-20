@@ -14,7 +14,7 @@
                         <template #value="slotProps">
                             <div v-if="slotProps.value">
                                 <div style="width:12px; height:12px; display:inline-block; border-radius:20px;"
-                                :style="{backgroundColor:(slotProps.value=='BLUE'?'#19AC0C':(slotProps.value=='RED'?'#E80000':(slotProps.value=='YELO'?'#F6B100':'')))}" 
+                                :style="{backgroundColor:(slotProps.value=='BLUE'?'#19AC0C':(slotProps.value=='RED'?'#E80000':(slotProps.value=='YELO'?'#F6B100':'#B6B6B6')))}" 
                                 ></div>
                                 <div style=" width:100%; display:inline-block; text-align:left;margin-left:8px;">{{getSafeGradNm(slotProps.value)}}</div>
                             </div>
