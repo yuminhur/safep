@@ -305,7 +305,7 @@ export default {
 
             //console.log("jcw savePrpsRegInfo params :: ", params);
                 
-            $this.doPost('/sps/prps/prpsReg/insertPrpsRegInfo.sp', formData).then(function(response) {
+            $this.doPost('/sps/prps/prpsReg/savePrpsRegInfo.sp', formData).then(function(response) {
                 if ( response.data.rtnCd === '00' ) {
                     $this.alert("저장되었습니다.");
                 } else {
