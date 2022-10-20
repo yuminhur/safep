@@ -44,3 +44,10 @@ mail:
       id: she.cmn
       addr: she.cmn@dongkuk.com
       pswd: initpw1!
+      
+upload:
+  path:
+    absolute: C:\HBBL\project\dongkuk\workspace\shem-front\dist
+    temp: C:\temp
+  
+      

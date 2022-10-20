@@ -2,8 +2,10 @@ package com.dksys.shem.web.cmon.service;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.time.LocalDate;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -13,6 +15,7 @@ import org.apache.commons.collections4.map.HashedMap;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.mybatis.spring.SqlSessionTemplate;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -28,24 +31,107 @@ public class FileServiceImpl implements FileService
 	@Resource(name="sqlSessionTemplate")
 	private SqlSessionTemplate dao;
 
+	@Value("${upload.path.absolute}")
+	private String ABSOLUTE_PATH ;
+	
+	@Value("${upload.path.temp}")
+	private String TEMP_PATH ;
+	
+	private String IMG_TYPE_CD = "";
+	private String SYS_DIV_CD  = "";
+	private String SUB_DIV     = "";
+	
 	public void uploadFile(FileVO fileVO) throws BizException
 	{
 		MultipartFile [] files = fileVO.getFiles();
 		
-		Map<String, Object> params = new HashMap<>();
-		params.put("imgTypeCd", fileVO.getImgTypeCd());
-		params.put("sysDivCd", fileVO.getSysDivCd());
-		params.put("subDiv", fileVO.getSubDiv());
+		IMG_TYPE_CD = fileVO.getImgTypeCd();
+		SYS_DIV_CD  = fileVO.getSysDivCd();
+		SUB_DIV     = fileVO.getSubDiv();
 		
 		for ( MultipartFile file : files )
 		{
-			Map<String, Object> fileInfoMap = this.upload(file, params);
+			Map<String, Object> fileInfoMap = this.upload(file);
 			this.saveTbShemFile(fileInfoMap);
+			this.moveFile(fileInfoMap);
+		}
+	}
+	
+	private Map<String, Object> upload(MultipartFile multipartFile) throws BizException
+	{
+		// 파일명 생성(년월일시분초밀리세컨)
+		String physFileNm = XUtil.getCurrMisc();
+		
+		// 세부경로(시스템구분/업무분류/년도/월/일
+		LocalDate now = LocalDate.now();
+		
+		String year  = String.valueOf(now.getYear());
+		String month = String.valueOf(now.getMonthValue());
+		String day   = String.valueOf(now.getDayOfMonth());
+		String filePath = SYS_DIV_CD + File.separator + SUB_DIV + File.separator + year + File.separator + month + File.separator + day + File.separator;
+					
+		// 임시 저장 경로 디렉토리가 존재하는지 체크하고 없으면 생성한다.
+		// C:\temp\20291928182188219.jpg 
+		File file = new File(TEMP_PATH, physFileNm);
+		if ( !file.exists() ) {
+			file.mkdirs();
+		}
+		 
+		String ext = multipartFile.getName().substring(multipartFile.getName().lastIndexOf(".") + 1);
+		Map<String, Object> map = new HashedMap<>();
+		
+        map.put("logiFileNm", multipartFile.getOriginalFilename()); //논리파일명
+        map.put("phgiFileNm", physFileNm+"."+ext);                  //물리_파일_명
+        map.put("extNm", ext);                                      //확장자
+        map.put("size", multipartFile.getSize());                   //크기
+        map.put("filePath", filePath);                              //파일_경로
+        map.put("sysDivCd", SYS_DIV_CD);                            //시스템_구분_코드
+		
+		try {
+			multipartFile.transferTo(file);
+			
+		} catch ( IOException e ) {
+			e.printStackTrace();
+			throw new BizException("ECOM999", new String[] {"파일저장에 실패하였습니다."});
 		}
 		
-		
-		
+		return map;
 	}
+	
+	private void moveFile(Map<String,Object> fileInfoMap) throws BizException
+	{
+		try {
+			Path tempPath = Paths.get(TEMP_PATH+fileInfoMap.get("logiFileNm")+fileInfoMap.get("extNm"));
+			Path realPath = Paths.get(ABSOLUTE_PATH+fileInfoMap.get("filePath")+fileInfoMap.get("logiFileNm")+fileInfoMap.get("extNm"));
+			File _realPath = new File(ABSOLUTE_PATH+fileInfoMap.get("filePath"));
+			
+			if ( !_realPath.exists() ) {
+				_realPath.mkdirs();
+			}
+			Files.move(tempPath, realPath);
+		} catch ( IOException e ) {
+			e.printStackTrace();
+			throw new BizException("ECOM999", new String[] {"파일저장에 실패하였습니다."});
+		}
+		
+		//tempFile -> realFile 이동(구글링) 화이팅!!!!!!!!!!!!!!!!
+	}
+	
+//	public void uploadFile(FileVO fileVO) throws BizException
+//	{
+//		MultipartFile [] files = fileVO.getFiles();
+//		
+//		Map<String, Object> params = new HashMap<>();
+//		params.put("imgTypeCd", fileVO.getImgTypeCd());
+//		params.put("sysDivCd", fileVO.getSysDivCd());
+//		params.put("subDiv", fileVO.getSubDiv());
+//		
+//		for ( MultipartFile file : files )
+//		{
+//			Map<String, Object> fileInfoMap = this.upload(file, params);
+//			this.saveTbShemFile(fileInfoMap);
+//		}
+//	}
 	
 	public void uploadFile(MultipartFile[] files, Map<String, Object> params) throws BizException
 	{
@@ -99,7 +185,7 @@ public class FileServiceImpl implements FileService
         map.put("size", multipartFile.getSize());                   //크기
         map.put("filePath", absolutePath + filePath);               //파일_경로
         map.put("sysDivCd", "SPS");                                 //시스템_구분_코드
-		
+		map.put("imgTypeCd",IMG_TYPE_CD);
 		try {
 			multipartFile.transferTo(file);
 			
@@ -113,6 +199,7 @@ public class FileServiceImpl implements FileService
 
 	private void saveTbShemFile(Map<String,Object> fileInfoMap) throws BizException
 	{
+		
 		dao.insert("file.insertTbShemFile", fileInfoMap);
 	}
 	

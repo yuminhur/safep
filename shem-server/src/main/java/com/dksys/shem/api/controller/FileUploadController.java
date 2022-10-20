@@ -62,8 +62,6 @@ public class FileUploadController
 			
 			fileService.uploadFile(files);
 			
-			fileService.uploadFile(files.getFiles()[0], files.getParams());
-			
 		} catch ( BizException e ) {
 			rtnMsg.setRtnCd("ECOM999");
 			rtnMsg.setRtnMsg("오류임");
