@@ -22,6 +22,7 @@ public class QustMngController
 	@RequestMapping("/stnd/qustMng/searchQustInfo.ss")
 	public RtnMsg<Map<String, Object>> searchQustInfo(@RequestBody Map<String, String> params)
 	{
+		String qustChngAvailYn                 = qustMngService.searchQustChngAvailYn(params);
 		List<Map<String, String>> qustTypeList = qustMngService.searchQustType(params);
 		List<Map<String, String>> qustList     = qustMngService.searchQust(params);
 		List<Map<String, String>> examList     = qustMngService.searchExam(params);
@@ -29,6 +30,7 @@ public class QustMngController
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
 		Map<String, Object> rtnMap = new HashMap<>();
 		
+		rtnMap.put("qustChngYn"  , qustChngAvailYn);
 		rtnMap.put("qustTypeList", qustTypeList);
 		rtnMap.put("qustList"    , qustList);
 		rtnMap.put("examList"    , examList);

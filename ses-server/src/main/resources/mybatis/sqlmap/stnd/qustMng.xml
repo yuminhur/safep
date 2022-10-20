@@ -1,7 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace = "stnd.qustMng">
+<mapper namespace="stnd.qustMng">
+
+	<select id="searchQustChngAvailYn" resultType="string">
+	SELECT CASE WHEN COUNT(1) = 0 THEN 'Y' ELSE 'N' END AS CHNG_AVAIL_YN
+	FROM   SHEM_HEALTH.TB_SES_SRVY_BASE
+	WHERE  1 = 1
+	AND    DEL_YN           = 'N'
+	AND    QUST_TYPE_GRP_NO = #{qustTypeGrpNo}
+	AND    SRVY_PER_FR  &lt;= TO_CHAR(SYSDATE, 'YYYYMMDD')
+	</select>
 
 	<select id="searchQustTypeGrp" resultType="MybatisMap">
     SELECT  QUST_TYPE_GRP_NO
