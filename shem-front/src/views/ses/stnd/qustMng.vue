@@ -123,7 +123,7 @@
                     <template #empty>
                         {{paging.noData}}
                     </template>
-                    <template #footer>
+                    <template v-if="isQustChng" #footer>
                         <div style="text-align:right">
                             <a class="table_icons" @click="addRow(idx)"><i class="pi pi-plus"></i></a>
                             <a class="table_icons" @click="delRow(idx)"><i class="pi pi-minus"></i></a>
@@ -134,7 +134,7 @@
             <div v-show="qustTypeList.length===0" style="display:flex;justify-content: center; align-items: center;height:calc(100vh - 400px)">
                 질문유형을 선택해주세요
             </div>
-        <a v-if="qustTypeList.length>0" class="btn_save" @click="saveData">저장</a>
+        <a v-if="isQustChng" class="btn_save" @click="saveData">저장</a>
         </div>
     </div>
 </template>
@@ -174,9 +174,10 @@ export default {
                     {cdVal: 'N', cdNm: 'N'}
                 ]
             },
+            qustChngYn: 'N',
             qustTypeGrpList: [],
             qustTypeList: [],
-            noData      : ''
+            noData      : '',
         }
     },
     methods: {
@@ -292,7 +293,7 @@ export default {
                     }
                     
                     $this.codes.examList = response.data.rtnData.examList;
-
+                    $this.qustChngYn     = response.data.rtnData.qustChngYn;
                     // console.log(response.data.rtnData.qustTypeList);
                     // console.log(response.data.rtnData.qustList);
                     // console.log(response.data.rtnData.examList);
@@ -403,14 +404,26 @@ export default {
         },
         onChangeQustTypeList(idx) {
             let $this = this;
+            console.log(idx);
             _.forEach($this.qustTypeList[idx].qustList, function(qust) {
                 if ( $this.qustTypeList[idx].chk === 'Y' ) {
+                    qust.chk = 'Y';
                     $this.qustTypeList[idx].delList.push(qust);
                 } else {
                     const fidx = _.findIndex($this.qustTypeList[idx].delList, qust);
+                    qust.chk = 'N';
                     $this.qustTypeList[idx].delList.splice(fidx, 1);
                 }
             });
+        }
+    },
+    computed: {
+        isQustChng: function() {
+            if ( this.qustTypeList.length > 0 && this.qustChngYn === 'Y' ) {
+                return true;
+            } else {
+                return false;
+            }
         }
     },
     mounted: function() {
