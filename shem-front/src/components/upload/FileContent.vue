@@ -1,6 +1,5 @@
 <template>
     <div v-for="(file, index) of files" :key="file.name + file.type + file.size" class="card flex justify-content-between border-1 surface-border">
-        <div style="background-color:red">{{index}}</div>
         <div class="align-self-center">
             <img role="presentation" :alt="file.name" :src="file.objectURL" height="50" width="50" />
         </div>

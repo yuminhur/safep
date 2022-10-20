@@ -45,12 +45,8 @@ export default {
         },
         getFiles(files){
             let $this = this;
-            files.forEach(item => item['imgTypeCd'] = "aftr");
             $this.$emit('update:imprAftrFileList', files);
         }
-    },
-    watch: {
-    
     },
     mounted() {
         this.init();

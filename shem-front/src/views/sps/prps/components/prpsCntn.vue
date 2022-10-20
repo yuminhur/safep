@@ -44,12 +44,8 @@ export default {
         },
         getFiles(files){
             let $this = this;
-            files.forEach(item => item['imgTypeCd'] = "prps");
             $this.$emit('update:prpsCntnFileList',files);           
         }
-    },
-    watch: {
-    
     },
     mounted() {
         this.init();

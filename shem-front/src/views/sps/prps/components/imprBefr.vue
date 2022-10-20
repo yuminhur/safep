@@ -43,16 +43,11 @@ export default {
     },
     methods: {
         init() {
-
         },
         getFiles(files){
             let $this = this;
-            files.forEach(item => item['imgTypeCd'] = "befr");
             $this.$emit('update:imprBefrFileList',files);
         }
-    },
-    watch: {
-    
     },
     mounted() {
         this.init();

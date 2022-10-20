@@ -49,7 +49,7 @@
             <div>
                 <!-- 첨부파일 -->
                 <AtchFile 
-                    v-model="atchFileList"
+                    v-model:atchFileList="atchFileList"
                     :disableYn="panel.disable.atchFile">
                 </AtchFile>
             </div>
@@ -217,8 +217,8 @@ export default {
         },
         initData() {
             let $this = this;
-
-            $this.curDate = DateUtil.getCurrDate('YYYY-MM-DD');     
+            console.log("jcw initData :: ", params);
+            $this.curDate = DateUtil.getCurrDate('YYYY-MM-DD');  
 
             const params = WebUtil.getStorageData("PRPS_REG");
             if ( !!params ) {
@@ -278,9 +278,9 @@ export default {
             let $this = this;
 
             // validation
-            if(!$this.chkVald()) {
-                return false;
-            }
+            // if(!$this.chkVald()) {
+            //     return false;
+            // }
             
             if(!$this.prpsInfo.prpsNo) {
                 $this.setPrevSeq(); 
@@ -291,17 +291,21 @@ export default {
             }
 
             $this.prpsInfo.prpsPrcsStatCd = prpsPrcsStatCd;
-
-            let params = _.cloneDeep($this.prpsInfo);
-            params.prpsCntnFileList = $this.prpsCntnFileList;
-            params.imprBefrFileList = $this.imprBefrFileList;
-            params.imprAftrFileList = $this.imprAftrFileList;
-            params.atchFileList     = $this.atchFileList;
-            params.prpsRegDt        = DateUtil.getFormatDate($this.prpsInfo.prpsRegDt, 'YYYYMMDD');
             
-            console.log("jcw savePrpsRegInfo params :: ", params);
+            const formData = new FormData();
+            $this.prpsCntnFileList.forEach(item => formData.append("cntnFiles", item)); 
+            $this.imprBefrFileList.forEach(item => formData.append("befrFiles", item));
+            $this.imprAftrFileList.forEach(item => formData.append("aftrFiles", item));
+            $this.atchFileList.forEach(item => formData.append("atchFiles", item));
+        
 
-            $this.doPost('/sps/prps/prpsReg/savePrpsRegInfo.sp', params).then(function(response) {
+            $this.prpsInfo.prpsRegDt = DateUtil.getFormatDate($this.prpsInfo.prpsRegDt, 'YYYYMMDD');
+            
+            formData.append("params", new Blob([JSON.stringify($this.prpsInfo)] , {type: "application/json"}));
+
+            //console.log("jcw savePrpsRegInfo params :: ", params);
+                
+            $this.doPost('/sps/prps/prpsReg/insertPrpsRegInfo.sp', formData).then(function(response) {
                 if ( response.data.rtnCd === '00' ) {
                     $this.alert("저장되었습니다.");
                 } else {
@@ -583,15 +587,15 @@ export default {
         }
     },
     watch: {
-        'params.prpsNo'(nv, ov) {
-            console.log(nv, ov);
-        },
-        'prpsInfo.prprMailAddr'(nv, ov) {
-            console.log(nv, ov);
-        },
-        'prpsInfo.prpsClas.myImprYn'(nv, ov) {
-            console.log(nv, ov);
-        }
+        // 'params.prpsNo'(nv, ov) {
+        //     console.log(nv, ov);
+        // },
+        // 'prpsInfo.prprMailAddr'(nv, ov) {
+        //     console.log(nv, ov);
+        // },
+        // 'prpsInfo.prpsClas.myImprYn'(nv, ov) {
+        //     console.log(nv, ov);
+        // }
     },
     mounted: function() {
         let $this = this;
