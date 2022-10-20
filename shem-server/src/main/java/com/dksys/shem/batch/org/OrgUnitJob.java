@@ -59,6 +59,7 @@ public class OrgUnitJob
 				               .replaceAll("관리직\\\\", "")
 				               .replaceAll("생산현장\\\\", "")
 				               .replaceAll("사장\\\\", "")
+				               .replaceAll("관리담당\\(생\\)\\\\", "")
 				               .replaceAll("생산담당\\(생\\)\\\\", "")
 				               .replaceAll("생산당담\\(생\\)\\\\", "");
 		
