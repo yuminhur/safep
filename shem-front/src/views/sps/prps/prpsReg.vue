@@ -217,7 +217,7 @@ export default {
         },
         initData() {
             let $this = this;
-            console.log("jcw initData :: ", params);
+            console.log("jcw initData :: ", $this.params);
             $this.curDate = DateUtil.getCurrDate('YYYY-MM-DD');  
 
             const params = WebUtil.getStorageData("PRPS_REG");
