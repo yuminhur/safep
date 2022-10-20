@@ -16,7 +16,7 @@
                                 <div style="width:12px; height:12px; display:inline-block; border-radius:20px;"
                                 :style="{backgroundColor:(slotProps.value=='BLUE'?'#19AC0C':(slotProps.value=='RED'?'#E80000':(slotProps.value=='YELO'?'#F6B100':'')))}" 
                                 ></div>
-                                <div style=" width:100%; display:inline-block; text-align: center;">{{getSafeGradNm(slotProps.value)}}</div>
+                                <div style=" width:100%; display:inline-block; text-align:left;margin-left:8px;">{{getSafeGradNm(slotProps.value)}}</div>
                             </div>
                             <span v-else>
                                 전체
@@ -26,7 +26,7 @@
                                 <div style="width:12px; height:12px; display:inline-block; border-radius:20px;"
                                 :style="{backgroundColor:(slotProps.option.cdVal=='BLUE'?'#19AC0C':(slotProps.option.cdVal=='RED'?'#E80000':(slotProps.option.cdVal=='YELO'?'#F6B100':'')))}" 
                                 ></div>
-                                <div style=" width:100%; display:inline-block; text-align: center;">{{slotProps.option.cdNm}}</div>
+                                <div style=" width:100%; display:inline-block; text-align:left;margin-left:8px;">{{slotProps.option.cdNm}}</div>
                         </template>
                     </Dropdown>
                 </li>
