@@ -24,7 +24,7 @@
                         </template>
                         <template #option="slotProps">
                                 <div style="width:12px; height:12px; display:inline-block; border-radius:20px;"
-                                :style="{backgroundColor:(slotProps.option.cdVal=='BLUE'?'#19AC0C':(slotProps.option.cdVal=='RED'?'#E80000':(slotProps.option.cdVal=='YELO'?'#F6B100':'')))}" 
+                                :style="{backgroundColor:(slotProps.option.cdVal=='BLUE'?'#19AC0C':(slotProps.option.cdVal=='RED'?'#E80000':(slotProps.option.cdVal=='YELO'?'#F6B100':'#B6B6B6')))}" 
                                 ></div>
                                 <div style=" width:100%; display:inline-block; text-align:left;margin-left:8px;">{{slotProps.option.cdNm}}</div>
                         </template>
@@ -40,7 +40,7 @@
                 </li>
                 <li>
                     <span class="dot_text">담당부서</span><br>
-                    <InputText placeholder="담당 부서" v-model="params.chrgOrgNm"/>
+                    <InputText placeholder="담당 부서" v-model="params.chrgOrgNm" @keyup.enter="searchPrpsStat(true)"/>
                 </li>
                 <li>
                     <span class="dot_text">등록일자</span><br>
