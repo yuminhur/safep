@@ -1,7 +1,5 @@
 package com.dksys.shem.web.cmon.vo;
 
-import java.util.Map;
-
 import org.springframework.web.multipart.MultipartFile;
 
 import lombok.Data;
