@@ -71,8 +71,8 @@ router.beforeEach(function (to, from, next) {
 			}
 
 			if (
-				!record.meta.menuNo ||
-				!menuList.some((data) => data.menuNo === record.meta.menuNo)
+				!record.meta.menuCd ||
+				!menuList.some((data) => data.menuCd === record.meta.menuCd)
 			) {
 				alert(
 					'해당 메뉴에 대한 권한이 없습니다.\n관리자에게 문의하시기 바랍니다.',

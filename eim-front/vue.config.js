@@ -22,17 +22,9 @@ module.exports = {
 		},
 		port: process.env.VUE_APP_PORT || 80,
 		proxy: {
-			'.sm$': {
-				target: 'http://localhost:8300',
-				ws: true,
-			},
-			'.ss$': {
-				target: 'http://localhost:8320',
-				ws: true,
-			},
-			'.sp$': {
-				target: 'http://localhost:8310',
-				ws: true,
+			'.eim$': {
+				target: 'http://localhost:8450',
+				// ws: true,
 			},
 			// '.sm$': {
 			// 	target: 'http://10.90.9.42:8300',

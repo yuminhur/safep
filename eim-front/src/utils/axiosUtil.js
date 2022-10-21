@@ -16,7 +16,7 @@ instance.interceptors.request.use(
 			config.headers['Content-Type'] = 'application/json; charset=utf-8';
 		}
 
-		if (config.url !== '/eim/login.sm') {
+		if (config.url !== '/eim/login.eim') {
 			if (!SessionUtil.getToken()) {
 				router.replace({ name: 'login' });
 			} else {
@@ -39,7 +39,7 @@ instance.interceptors.response.use(
 	},
 	async function (error) {
 		const originalConfig = error.config;
-		if (originalConfig.url !== '/eim/login.sm' && error.response) {
+		if (originalConfig.url !== '/eim/login.eim' && error.response) {
 			// Access Token was expired 재발급
 			if (error.response.status === 401 && !originalConfig._retry) {
 				originalConfig._retry = true;
@@ -58,7 +58,7 @@ instance.interceptors.response.use(
 				alert('세션이 종료되었습니다.\n다시 로그인 해주세요.');
 				await router.replace({ name: 'login' });
 			} else {
-				if (originalConfig.url !== '/eim/logout.sm') {
+				if (originalConfig.url !== '/eim/logout.eim') {
 					alert(
 						'서버와 통신중 오류가 발생되었습니다.\n다시 시도해 주시기 바랍니다.',
 					);

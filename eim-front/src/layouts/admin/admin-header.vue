@@ -4,13 +4,25 @@
  */
 
 import { ComUtil } from '@/utils/commonUtil.js';
-// import { SessionUtil } from '@/utils/sessionUtil.js';
+import { SessionUtil } from '@/utils/sessionUtil.js';
 
 export default {
 	data() {
 		return {};
 	},
 	computed: {
+		menuList() {
+			console.log(SessionUtil.getMenuAuthList());
+			return SessionUtil.getMenuAuthList();
+		},
+		gnbList() {
+			return this.menuList.filter((o) => o.parentMenuCd === '0');
+		},
+		lnbList() {
+			return this.menuList.filter(
+				(o) => o.parentMenuCd && o.parentMenuCd !== '0',
+			);
+		},
 		getUserId() {
 			return this.$store.getters.userId;
 		},
@@ -34,7 +46,9 @@ export default {
 			);
 		},
 	},
-	mounted() {},
+	mounted() {
+		console.log(SessionUtil.getMenuAuthList());
+	},
 	methods: {
 		onMouseEnter: function (e) {
 			$($(e.target).children('.sub_menu')[0]).stop().slideDown();
@@ -73,108 +87,26 @@ export default {
 				</div>
 			</div>
 		</div>
+		<!-- 레이아웃 설정: $layout -->
 		<nav v-if="$layout.hasMenu">
 			<div class="t1200">
 				<ul class="menu">
 					<li
-						v-if="isDevlop"
 						@mouseenter="onMouseEnter"
 						@mouseleave="onMouseLeave"
+						v-for="gnb in gnbList"
+						:key="gnb.menuCd"
 					>
-						<a href="#">안전신호등</a>
+						<a href="#">{{ gnb.menuNm }}</a>
 						<div class="sub_menu">
-							<router-link to="/sps/prps/prpsReg"> 제안등록</router-link>
-							<router-link to="/sps/stat/prpsStat"> 제안현황</router-link>
-							<router-link to="/sps/stat/factRprt"> 사업장리포트</router-link>
-							<router-link to="/sps/stat/teamRprt"> 팀리포트</router-link>
-							<router-link to="/sps/stat/evlStat"> 평가현황</router-link>
-							<router-link to="/sps/stnd/evlStndMng">
-								평가기준관리
-							</router-link>
-							<router-link to="/sps/stnd/safeGrdeMng">
-								안전등급관리
-							</router-link>
-							<router-link to="/sps/stnd/evlRwrdMng">
-								평가점수및보상금관리
-							</router-link>
-							<router-link to="/sps/stnd/evlChrgMng"> 담당자관리</router-link>
-						</div>
-					</li>
-					<li @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
-						<a href="#">근로자 안전특성 평가</a>
-						<div class="sub_menu">
-							<router-link to="/ses/srvy/srvyGuide/WORK_CHAR">
-								평가하기
-							</router-link>
-							<router-link to="/ses/srvy/workCharEvlRsltSrch">
-								결과보기
-							</router-link>
-							<router-link v-if="isOper" to="/ses/rprt/workCharEvlRprt">
-								리포트
-							</router-link>
-						</div>
-					</li>
-					<li @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
-						<a href="#">직무스트레스 평가</a>
-						<div class="sub_menu">
-							<router-link to="/ses/srvy/srvyGuide/JOB_STRS">
-								평가하기
-							</router-link>
-							<router-link to="/ses/srvy/jobStrsEvlRsltSrch">
-								결과보기
-							</router-link>
-							<router-link v-if="isOper" to="/ses/rprt/jobStrsEvlRprt">
-								리포트
-							</router-link>
-						</div>
-					</li>
-					<li
-						v-if="isOper"
-						@mouseenter="onMouseEnter"
-						@mouseleave="onMouseLeave"
-					>
-						<a href="#">관리자</a>
-						<div class="sub_menu">
-							<router-link to="/ses/stnd/evlExecStat">
-								평가 실시 현황 및 이력
-							</router-link>
-							<router-link to="/ses/stnd/srvyMng"> 설문 관리</router-link>
-							<router-link to="/ses/stnd/qustTypeMng">
-								질문 유형 관리
-							</router-link>
-							<router-link to="/ses/stnd/examTypeMng">
-								보기 유형 관리
-							</router-link>
-							<router-link to="/ses/stnd/qustMng"> 질문 관리</router-link>
-							<router-link to="/ses/stnd/srvyTrgtMng">
-								설문 대상 관리
-							</router-link>
-							<router-link to="/ses/stnd/rsltSrchAuthMng">
-								결과 조회 권한 관리
-							</router-link>
-							<router-link to="/ses/stnd/jobStrsEvlRefMng">
-								직무스트레스 참고치 관리
-							</router-link>
-						</div>
-					</li>
-					<li
-						v-if="isSys"
-						@mouseenter="onMouseEnter"
-						@mouseleave="onMouseLeave"
-					>
-						<a href="#">시스템</a>
-						<div class="sub_menu">
-							<router-link to="/sys/stnd/menuMng"> 메뉴 관리</router-link>
-							<router-link to="/sys/stnd/roleMng"> 역할 관리</router-link>
-							<router-link to="/sys/stnd/menuRoleMng">
-								메뉴 역할 관리
-							</router-link>
-							<router-link to="/sys/stnd/userRoleMng">
-								사용자 역할 관리
-							</router-link>
-							<router-link to="/sys/stnd/cmonCdMng">
-								공통 코드 관리
-							</router-link>
+							<template v-for="lnb in lnbList" :key="lnb.menuCd">
+								<router-link
+									:to="lnb.menuUrl"
+									v-if="lnb.parentMenuCd === gnb.menuCd"
+								>
+									{{ lnb.menuNm }}
+								</router-link>
+							</template>
 						</div>
 					</li>
 				</ul>

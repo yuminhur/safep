@@ -56,7 +56,7 @@ export default {
 				'params',
 				new Blob([JSON.stringify($this.params)], { type: 'application/json' }),
 			);
-			this.doPostForm('/sys/cmon/sample/saveData.sm', formData).then(function (
+			this.doPostForm('/sys/cmon/sample/saveData.eim', formData).then(function (
 				response,
 			) {
 				if (response.data.rtnCd == '00') {

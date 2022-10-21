@@ -1,57 +1,52 @@
 export default [
 	// 메뉴 관리
 	{
-		path: '/sys/stnd/menuMng',
-		name: 'stnd/menuMng',
-		component: () => import('@/views/sys/stnd/menuMng.vue'),
+		path: '/sys/menuMng',
+		component: () => import('@/views/admin/sys/MenuMng.vue'),
 		props: true,
 		meta: {
 			requiresAuth: true,
-			menuNo: 'S100010',
+			menuCd: 'S100010',
 		},
 	},
 	// 역할 관리
 	{
-		path: '/sys/stnd/roleMng',
-		name: 'stnd/roleMng',
-		component: () => import('@/views/sys/stnd/roleMng.vue'),
+		path: '/sys/roleMng',
+		component: () => import('@/views/admin/sys/RoleMng.vue'),
 		props: true,
 		meta: {
 			requiresAuth: true,
-			menuNo: 'S100020',
+			menuCd: 'S100020',
 		},
 	},
 	// 메뉴 역할 관리
 	{
-		path: '/sys/stnd/menuRoleMng',
-		name: 'stnd/menuRoleMng',
-		component: () => import('@/views/sys/stnd/menuRoleMng.vue'),
+		path: '/sys/menuRoleMng',
+		component: () => import('@/views/admin/sys/MenuRoleMng.vue'),
 		props: true,
 		meta: {
 			requiresAuth: true,
-			menuNo: 'S100030',
+			menuCd: 'S100030',
 		},
 	},
 	// 사용자 역할 관리
 	{
-		path: '/sys/stnd/userRoleMng',
-		name: 'stnd/userRoleMng',
-		component: () => import('@/views/sys/stnd/userRoleMng.vue'),
+		path: '/sys/userRoleMng',
+		component: () => import('@/views/admin/sys/UserRoleMng.vue'),
 		props: true,
 		meta: {
 			requiresAuth: true,
-			menuNo: 'S100040',
+			menuCd: 'S100040',
 		},
 	},
 	// 공통 코드 관리
 	{
-		path: '/sys/stnd/cmonCdMng',
-		name: 'stnd/cmonCdMng',
-		component: () => import('@/views/sys/stnd/cmonCdMng.vue'),
+		path: '/sys/codeMng',
+		component: () => import('@/views/admin/sys/CodeMng.vue'),
 		props: true,
 		meta: {
 			requiresAuth: true,
-			menuNo: 'S100050',
+			menuCd: 'S100050',
 		},
 	},
 ];

@@ -46,12 +46,15 @@ export default {
 		<div class="pn_border_box">
 			<!-- 일반 -->
 			<Panel header="일반" :toggleable="true" :collapsed="true">
+				<template #icons>
+					<button class="hide_btn">보기</button>
+				</template>
 				<div class="table_scroll">
 					<table>
 						<colgroup>
 							<col style="width: 160px" />
 							<col style="width: 240px" />
-							<col style="min-width: 200px" />
+							<col style="min-width: 230px" />
 							<col style="width: 90px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />

@@ -10,6 +10,7 @@ import moment from 'moment';
 const baseMixin = {
 	data() {
 		return {
+			userId: SessionUtil.getUserId(),
 			IMAGE_URL:
 				'https://band.dongkuk.com/service/getProfileImage.action?socialPerId=',
 			paging: {
@@ -29,6 +30,21 @@ const baseMixin = {
 		$layout() {
 			return this.$route?.['meta']?.layout;
 		},
+		SELECT_OPTIONS() {
+			return {
+				YN: [
+					{
+						codeCd: 'Y',
+						codeNm: '예',
+					},
+					{
+						codeCd: 'N',
+						codeNm: '아니오',
+					},
+				],
+			};
+		},
+
 		// isOpen() {
 		//     if ( this.$store.getters.alertDialog ) {
 		//         this.$refs.baseModal.open();
@@ -43,7 +59,7 @@ const baseMixin = {
 		/* 년수 리스트 구하기
 		 *  curYr : 구하는 년도 수
 		 */
-		getCurYrList: function (curYr, arrayObject) {
+		getCurYrList(curYr, arrayObject) {
 			if (
 				curYr > 0 &&
 				curYr != '' &&
@@ -51,43 +67,25 @@ const baseMixin = {
 				Array.isArray(arrayObject)
 			) {
 				arrayObject.push({
-					cdVal: '',
-					cdNm: '최근 5년',
+					codeCd: '',
+					codeNm: '최근 5년',
 				});
 				curYr = curYr * -1;
 				for (let i = 0; i > curYr; i--) {
 					arrayObject.push({
-						cdVal: moment().add(i, 'years').format(YEAR_FORMAT),
-						cdNm: moment().add(i, 'years').format(YEAR_FORMAT) + '년',
+						codeCd: moment().add(i, 'years').format(YEAR_FORMAT),
+						codeNm: moment().add(i, 'years').format(YEAR_FORMAT) + '년',
 					});
 				}
 			} else return arrayObject;
 		},
-		/* 설문명 리스트 구하기
-		 *  srvyDivCd   : 설문구분코드
-		 *  arrayObject : 코드 리스트 넣을 리스트
-		 */
-		getSrvyNmList: function (srvyEnfcYy, srvyDivCd, callback) {
-			let params = {
-				srvyEnfcYy: srvyEnfcYy,
-				srvyDivCd: srvyDivCd,
-			};
-
-			this.doPost('/ses/stnd/rsltSrchAuthMng/searchSrvyNm.ss', params).then(
-				function (response) {
-					if (response.data.rtnCd === '00') {
-						callback(response.data.rtnData.srvyNmList);
-					}
-				},
-			);
-		},
 		/* 공통 코드 리스트 구하기
-		 *  cdGrp       : 코드 그룹
+		 *  parentCodeId       : 코드 그룹
 		 *  arrayObject : 코드 리스트 넣을 리스트
 		 */
-		async getCmonCdList(cdGrp, arrayObject, callback, allAddYn) {
+		async getCmonCdList(parentCodeId, arrayObject, callback, allAddYn) {
 			let params = {
-				cdGrp: cdGrp,
+				parentCodeId: parentCodeId,
 			};
 			await this.doPost('/cmon/code/searchCmonCdList.ss', params).then(
 				function (response) {
@@ -99,8 +97,8 @@ const baseMixin = {
 
 							for (m = 0; m < dataCnt; m++) {
 								arrayObject.push({
-									cdVal: dataList[m].cdVal,
-									cdNm: dataList[m].cdNm,
+									codeCd: dataList[m].codeCd,
+									codeNm: dataList[m].codeNm,
 									sortOrd: dataList[m].sortOrd,
 								});
 							}
@@ -110,8 +108,8 @@ const baseMixin = {
 						}
 						if (allAddYn === 'Y') {
 							arrayObject.unshift({
-								cdVal: '',
-								cdNm: '전체',
+								codeCd: '',
+								codeNm: '전체',
 							});
 						}
 					} else {
@@ -121,29 +119,29 @@ const baseMixin = {
 			);
 		},
 		/*
-		doPost: function(opt) {
+		doPost(opt) {
 				AjaxUtil.post(opt);
 		},
-		doGet: function(opt) {
+		doGet(opt) {
 				AjaxUtil.get(opt);
 		},
 		*/
 
-		doPost: function (url, data) {
+		doPost(url, data) {
 			return axios.post(this.contextPath + url, data);
 		},
-		doGet: function (url, data) {
+		doGet(url, data) {
 			return axios.get(this.contextPath + url, data);
 		},
 
-		doPostForm: function (url, data) {
+		doPostForm(url, data) {
 			return axios.postForm(url, data, {
 				headers: {
 					'Content-Type': 'multipart/form-data',
 				},
 			});
 		},
-		doDownExcel: function (url, data, fileNm) {
+		doDownExcel(url, data, fileNm) {
 			if (WebUtil.isNull(fileNm)) {
 				alert('파일명이 없습니다.');
 				return;
@@ -181,7 +179,7 @@ const baseMixin = {
 					}
 				});
 		},
-		alert: function (opt) {
+		alert(opt) {
 			let title = '알림';
 			let content = '';
 
@@ -205,9 +203,7 @@ const baseMixin = {
 				console.log('내용을 넣어주세요.');
 			}
 		},
-		confirm: function (opt) {
-			let $this = this;
-
+		confirm(opt) {
 			let title = '확인창';
 			let content = '';
 			let yesText = '확인';
@@ -265,7 +261,7 @@ const baseMixin = {
 				}
 				return true;
 			} else {
-				if (!!noCallback) {
+				if (noCallback) {
 					noCallback();
 				}
 				return false;
@@ -273,37 +269,37 @@ const baseMixin = {
 
 			// let res;
 			// if ( WebUtil.isNotNull(content) ) {
-			//     $this.$store.commit(types.CONFIRM_TITLE        , title);
-			//     $this.$store.commit(types.CONFIRM_CONTENT      , content);
-			//     $this.$store.commit(types.CONFIRM_YES_TEXT     , yesText);
-			//     $this.$store.commit(types.CONFIRM_NO_TEXT      , noText);
-			//     $this.$store.commit(types.CONFIRM_YES_VISIBLE  , yesVisible);
-			//     $this.$store.commit(types.CONFIRM_NO_VISIBLE   , noVisible);
-			//     $this.$store.commit(types.CONFIRM_YES_CALLBACK , yesCallback);
-			//     $this.$store.commit(types.CONFIRM_NO_CALLBACK  , noCallback);
-			//     $this.$store.commit(types.CONFIRM_DIALOG       , true);
+			//     this.$store.commit(types.CONFIRM_TITLE        , title);
+			//     this.$store.commit(types.CONFIRM_CONTENT      , content);
+			//     this.$store.commit(types.CONFIRM_YES_TEXT     , yesText);
+			//     this.$store.commit(types.CONFIRM_NO_TEXT      , noText);
+			//     this.$store.commit(types.CONFIRM_YES_VISIBLE  , yesVisible);
+			//     this.$store.commit(types.CONFIRM_NO_VISIBLE   , noVisible);
+			//     this.$store.commit(types.CONFIRM_YES_CALLBACK , yesCallback);
+			//     this.$store.commit(types.CONFIRM_NO_CALLBACK  , noCallback);
+			//     this.$store.commit(types.CONFIRM_DIALOG       , true);
 
 			// } else {
 			//     console.log('내용을 넣어주세요.');
 			// }
 		},
-		openWindowPopup: function (url) {
+		openWindowPopup(url) {
 			if (WebUtil.isNull(url)) {
 				this.alert('경로가 없습니다.');
 			} else {
 				window.open(url);
 			}
 		},
-		formatDate: function (val) {
+		formatDate(val) {
 			return DateUtil.getFormatDate(val);
 		},
-		formatTime: function (val) {
+		formatTime(val) {
 			return DateUtil.getFormatTime(val);
 		},
-		formatDateTime: function (val) {
+		formatDateTime(val) {
 			return DateUtil.getFormatDateTime(val);
 		},
-		getSessionOrgId: function () {
+		getSessionOrgId() {
 			return SessionUtil.getUserInfo().orgId;
 		},
 	},

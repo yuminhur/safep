@@ -51,7 +51,7 @@
 									<Dropdown
 										v-model="params.srvyPrcsStatCd"
 										:options="codeList.srvyPrcsStatCdList"
-										optionLabel="cdNm"
+										optionLabel="codeNm"
 										optionValue="cdVal"
 										v-on:change="changeSrvyStatCd"
 									/>
@@ -121,11 +121,7 @@
 	</div>
 </template>
 <script>
-import {
-	DateUtil,
-	DATE_FORMAT_WITHOUT_DELIMETER,
-	YEAR_FORMAT,
-} from '@/utils/dateUtil.js';
+import { DATE_FORMAT_WITHOUT_DELIMETER, DateUtil } from '@/utils/dateUtil.js';
 import Dropdown from 'primevue/dropdown';
 import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
@@ -133,7 +129,7 @@ import ColumnGroup from 'primevue/columngroup';
 import Row from 'primevue/row';
 import Button from 'primevue/button';
 import OrgPersonTree from '@/components/orgPersonTree.vue';
-import JobStrsEvlAnal from '@/views/ses/srvy/jobStrsEvlAnal.vue';
+// import JobStrsEvlAnal from '@/views/ses/srvy/jobStrsEvlAnal.vue';
 
 export default {
 	mixins: [baseMixins],
