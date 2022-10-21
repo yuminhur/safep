@@ -1,5 +1,6 @@
 package com.dksys.shem.web.cmon.service;
 
+import java.util.List;
 import java.util.Map;
 
 import org.springframework.web.multipart.MultipartFile;
@@ -18,7 +19,6 @@ public interface FileService
 	
 	void uploadFile(MultipartFile[] files, Map<String, Object> params) throws BizException;
 	
-	void uploadFile(FileVO files) throws BizException;
-	
-	
+	List<String> uploadFile(FileVO files) throws BizException;
+		
 }

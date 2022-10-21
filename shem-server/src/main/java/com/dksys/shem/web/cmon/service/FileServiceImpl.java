@@ -6,6 +6,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -41,9 +42,19 @@ public class FileServiceImpl implements FileService
 	private String SYS_DIV_CD  = "";
 	private String SUB_DIV     = "";
 	
-	public void uploadFile(FileVO fileVO) throws BizException
+
+	
+	public void uploadFile(MultipartFile file, Map<String, Object> params) throws BizException
+	{
+//		Map<String, Object> fileInfoMap = this.upload(file, params);
+//		this.saveTbShemFile(fileInfoMap);
+	}
+	
+	
+	public List<String> uploadFile(FileVO fileVO) throws BizException
 	{
 		MultipartFile [] files = fileVO.getFiles();
+		List<String> list = new ArrayList<>() ;
 		
 		IMG_TYPE_CD = fileVO.getImgTypeCd();
 		SYS_DIV_CD  = fileVO.getSysDivCd();
@@ -52,15 +63,24 @@ public class FileServiceImpl implements FileService
 		for ( MultipartFile file : files )
 		{
 			Map<String, Object> fileInfoMap = this.upload(file);
-			this.saveTbShemFile(fileInfoMap);
-			this.moveFile(fileInfoMap);
+			Map<String, Object> insertParams = fileInfoMap;
+			String fileNo = this.saveTbShemFile(fileInfoMap);
+			this.moveFile(insertParams);
+			
+			list.add(fileNo);
 		}
+
+		log.debug("uploadFile완료 후 return list얌:"+list);
+		return list;
 	}
 	
 	private Map<String, Object> upload(MultipartFile multipartFile) throws BizException
 	{
-		// 파일명 생성(년월일시분초밀리세컨)
-		String physFileNm = XUtil.getCurrMisc();
+		String fileName = multipartFile.getOriginalFilename();
+		String ext = fileName.substring(fileName.lastIndexOf(".") + 1);
+		
+		// 물리파일명 생성(년월일시분초밀리세컨)
+		String physFileNm = XUtil.getCurrMisc()+"."+ext;
 		
 		// 세부경로(시스템구분/업무분류/년도/월/일
 		LocalDate now = LocalDate.now();
@@ -76,15 +96,14 @@ public class FileServiceImpl implements FileService
 		if ( !file.exists() ) {
 			file.mkdirs();
 		}
-		 
-		String ext = multipartFile.getName().substring(multipartFile.getName().lastIndexOf(".") + 1);
+
 		Map<String, Object> map = new HashedMap<>();
 		
         map.put("logiFileNm", multipartFile.getOriginalFilename()); //논리파일명
-        map.put("phgiFileNm", physFileNm+"."+ext);                  //물리_파일_명
+        map.put("phgiFileNm", physFileNm);                  //물리_파일_명
         map.put("extNm", ext);                                      //확장자
         map.put("size", multipartFile.getSize());                   //크기
-        map.put("filePath", filePath);                              //파일_경로
+        map.put("fileRout", ABSOLUTE_PATH+"\\"+filePath);                              //파일_경로
         map.put("sysDivCd", SYS_DIV_CD);                            //시스템_구분_코드
 		
 		try {
@@ -101,9 +120,9 @@ public class FileServiceImpl implements FileService
 	private void moveFile(Map<String,Object> fileInfoMap) throws BizException
 	{
 		try {
-			Path tempPath = Paths.get(TEMP_PATH+fileInfoMap.get("logiFileNm")+fileInfoMap.get("extNm"));
-			Path realPath = Paths.get(ABSOLUTE_PATH+fileInfoMap.get("filePath")+fileInfoMap.get("logiFileNm")+fileInfoMap.get("extNm"));
-			File _realPath = new File(ABSOLUTE_PATH+fileInfoMap.get("filePath"));
+			Path tempPath = Paths.get(TEMP_PATH +"\\"+ fileInfoMap.get("phgiFileNm"));
+			Path realPath = Paths.get(fileInfoMap.get("fileRout")+String.valueOf(fileInfoMap.get("phgiFileNm")));
+			File _realPath = new File(String.valueOf(fileInfoMap.get("fileRout")));
 			
 			if ( !_realPath.exists() ) {
 				_realPath.mkdirs();
@@ -132,27 +151,8 @@ public class FileServiceImpl implements FileService
 //			this.saveTbShemFile(fileInfoMap);
 //		}
 //	}
-	
-	public void uploadFile(MultipartFile[] files, Map<String, Object> params) throws BizException
-	{
-		if(files.length == 0){
-			 throw new BizException("ECOM999", new String[]{"저장 이미지가 존재하지 않습니다."});
-		}
-		
-		for ( MultipartFile file : files )
-		{
-			this.uploadFile(file, params);
-		}
-	}
-	
-	public void uploadFile(MultipartFile file, Map<String, Object> params) throws BizException
-	{
-		Map<String, Object> fileInfoMap = this.upload(file, params);
-		this.saveTbShemFile(fileInfoMap);
-	}
-	
 	private Map<String, Object> upload(MultipartFile multipartFile, Map<String, Object> params) throws BizException {
-				
+		
 //		application.yml
 		String absolutePath = "C:\\temp\\";
 	
@@ -196,11 +196,23 @@ public class FileServiceImpl implements FileService
 		
 		return map;
 	}
-
-	private void saveTbShemFile(Map<String,Object> fileInfoMap) throws BizException
+	public void uploadFile(MultipartFile[] files, Map<String, Object> params) throws BizException
 	{
+		if(files.length == 0){
+			 throw new BizException("ECOM999", new String[]{"저장 이미지가 존재하지 않습니다."});
+		}
 		
+		for ( MultipartFile file : files )
+		{
+			this.uploadFile(file, params);
+		}
+	}
+
+	private String saveTbShemFile(Map<String, Object> fileInfoMap) throws BizException
+	{
 		dao.insert("file.insertTbShemFile", fileInfoMap);
+	
+		return String.valueOf(fileInfoMap.get("fileNo"));		
 	}
 	
 	private void saveTbShemFile(List<Map<String,Object>> fileInfoList) throws BizException
