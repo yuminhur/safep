@@ -50,6 +50,12 @@ public class FileServiceImpl implements FileService
 //		this.saveTbShemFile(fileInfoMap);
 	}
 	
+	public Map<String, Object> uploadFile(MultipartFile[] file, String sysDivCd, String subDiv) throws BizException
+	{
+		
+		return null;
+	}
+	
 	
 	public List<String> uploadFile(FileVO fileVO) throws BizException
 	{

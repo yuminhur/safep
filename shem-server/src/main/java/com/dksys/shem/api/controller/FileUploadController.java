@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.dksys.shem.api.domain.RtnMsg;
+import com.dksys.shem.exception.BizException;
 import com.dksys.shem.web.cmon.service.FileService;
 
 @RestController
@@ -33,14 +34,16 @@ public class FileUploadController {
 		
 		Map<String, Object> rtnMap = new HashMap<>();
 	
-//			try {
-//				
-//				fileService.uploadFile(files, sysDivCd, subDiv, imgTypeCd);
-//				
-//			} catch ( BizException e ) {
-//				rtnMsg.setRtnCd("ECOM999");
-//				rtnMsg.setRtnMsg("오류임");
-//			}
+			try {
+				
+				rtnMap = fileService.uploadFile(files, sysDivCd, subDiv);
+				
+			} catch ( BizException e ) {
+				rtnMsg.setRtnCd("ECOM999");
+				rtnMsg.setRtnMsg("오류임");
+			}
+			
+			rtnMsg.setRtnData(rtnMap);
 	
 		return rtnMsg;
 	}

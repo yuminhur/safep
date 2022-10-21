@@ -20,5 +20,7 @@ public interface FileService
 	void uploadFile(MultipartFile[] files, Map<String, Object> params) throws BizException;
 	
 	List<String> uploadFile(FileVO files) throws BizException;
+	
+	Map<String, Object> uploadFile(MultipartFile[] file, String sysDivCd, String subDiv) throws BizException;
 		
 }
