@@ -27,7 +27,7 @@ public class CommonCodeController {
 	private CmonCdMngService service;
 
 	// 공통코드 > 코드그룹 조회
-	@RequestMapping("/code/getParentCodeList.sm")
+	@RequestMapping("/code/getParentCodeList.eim")
 	public RtnMsg<Map<String, Object>> getParentCodeList(@RequestBody Map<String, Object> params) throws BizException {
 		List<Map<String, Object>> list = service.getParentCodeList(params);
 
@@ -41,7 +41,7 @@ public class CommonCodeController {
 	}
 
 	// 공통코드 > 코드 목록 조회(사용 중만)
-	@RequestMapping("/code/getCodeList.sm")
+	@RequestMapping("/code/getCodeList.eim")
 	public RtnMsg<Map<String, Object>> getCodeList(@RequestBody Map<String, Object> params) throws BizException {
 		List<Map<String, Object>> list = service.getCodeList(params);
 
@@ -54,7 +54,7 @@ public class CommonCodeController {
 	}
 
 	// 공통코드 > 코드 목록 조회(상세정보/미사용 포함)
-	@RequestMapping("/code/getCodeListAll.sm")
+	@RequestMapping("/code/getCodeListAll.eim")
 	public RtnMsg<Map<String, Object>> getCodeListAll(@RequestBody Map<String, Object> params) throws BizException {
 		List<Map<String, Object>> list = service.getCodeListAll(params);
 
@@ -67,7 +67,7 @@ public class CommonCodeController {
 	}
 
 	// 공통_코드_관리 중복 체크 : cmonCdGrp
-	@RequestMapping("/code/chkDupSaveBase.sm")
+	@RequestMapping("/code/chkDupSaveBase.eim")
 	public RtnMsg<Map<String, Object>> chkDupSaveBase(@RequestBody List<Map<String, Object>> params) throws BizException {
 		int dupCnt = 0;
 
@@ -84,7 +84,7 @@ public class CommonCodeController {
 	}
 
 	// 공통코드 > 코드그룹 목록 저장
-	@RequestMapping("/code/saveParentCodeList.sm")
+	@RequestMapping("/code/saveParentCodeList.eim")
 	public RtnMsg<Map<String, Object>> saveParentCodeList(@RequestBody List<Map<String, Object>> params) throws BizException {
 		service.saveParentCodeList(params);
 		return new RtnMsg<>();
@@ -92,7 +92,7 @@ public class CommonCodeController {
 
 
 	// 공통_코드_관리 중복 체크 : cmonCdSpec
-	@RequestMapping("/code/chkDupSaveDetl.sm")
+	@RequestMapping("/code/chkDupSaveDetl.eim")
 	public RtnMsg<Map<String, Object>> chkDupSaveDetl(@RequestBody List<Map<String, Object>> params) throws BizException {
 		int dupCnt = 0;
 
@@ -110,7 +110,7 @@ public class CommonCodeController {
 	}
 
 	// 공통_코드_관리 저장 : cmonCdSpec
-	@RequestMapping("/code/saveCmonCdSpecList.sm")
+	@RequestMapping("/code/saveCmonCdSpecList.eim")
 	public RtnMsg<Map<String, Object>> saveCmonCdSpecList(@RequestBody List<Map<String, Object>> params) throws BizException {
 		service.saveCmonCdSpecList(params);
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();

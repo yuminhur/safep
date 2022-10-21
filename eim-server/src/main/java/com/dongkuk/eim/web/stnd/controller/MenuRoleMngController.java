@@ -25,7 +25,7 @@ public class MenuRoleMngController {
 	private MenuRoleMngService menuRoleMngService;
 
 	//메뉴기본목록 조회
-	@RequestMapping("/menuRoleMng/searchMenuBaseList.sm")
+	@RequestMapping("/menuRoleMng/searchMenuBaseList.eim")
 	public RtnMsg<Map<String, Object>> searchMenuBaseList(@RequestBody Map<String, Object> params) throws BizException {
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
 		Map<String, Object> rtnMap = new HashMap<>();
@@ -38,7 +38,7 @@ public class MenuRoleMngController {
 	}
 
 	//메뉴기본목록 조회
-	@RequestMapping("/menuRoleMng/searchMenuRoleList.sm")
+	@RequestMapping("/menuRoleMng/searchMenuRoleList.eim")
 	public RtnMsg<Map<String, Object>> searchMenuRoleList(@RequestBody Map<String, Object> params) throws BizException {
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
 		Map<String, Object> rtnMap = new HashMap<>();
@@ -51,7 +51,7 @@ public class MenuRoleMngController {
 	}
 
 	//역할코드목록 조회
-	@RequestMapping("/menuRoleMng/searchRoleCdList.sm")
+	@RequestMapping("/menuRoleMng/searchRoleCdList.eim")
 	public RtnMsg<Map<String, Object>> searchRoleCdList(@RequestBody Map<String, Object> params) throws BizException {
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
 		Map<String, Object> rtnMap = new HashMap<>();
@@ -65,7 +65,7 @@ public class MenuRoleMngController {
 
 	//메뉴역할 저장
 
-	@RequestMapping("/menuRoleMng/saveMenuRoleList.sm")
+	@RequestMapping("/menuRoleMng/saveMenuRoleList.eim")
 	public RtnMsg<Map<String, Object>> saveMenuRoleList(@RequestBody Map<String, Object> params) throws BizException {
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
 		menuRoleMngService.saveMenuRoleList(params);

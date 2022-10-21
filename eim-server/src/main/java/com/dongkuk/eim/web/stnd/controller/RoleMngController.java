@@ -25,7 +25,7 @@ public class RoleMngController {
 	private RoleMngService roleMngService;
 
 	// 역할_관리 조회 : roleBase
-	@RequestMapping("/roleMng/searchRoleBaseList.sm")
+	@RequestMapping("/roleMng/searchRoleBaseList.eim")
 	public RtnMsg<Map<String, Object>> searchRoleBaseList(@RequestBody Map<String, Object> params) throws BizException {
 		List<Map<String, Object>> roleBaseList = roleMngService.searchRoleBaseList(params);
 
@@ -39,7 +39,7 @@ public class RoleMngController {
 	}
 
 	// 역할_관리 중복 체크 : roleBase
-	@RequestMapping("/roleMng/chkDupSaveBase.sm")
+	@RequestMapping("/roleMng/chkDupSaveBase.eim")
 	public RtnMsg<Map<String, Object>> chkDupSaveBase(@RequestBody List<Map<String, Object>> params) throws BizException {
 		int dupCnt = 0;
 
@@ -57,7 +57,7 @@ public class RoleMngController {
 	}
 
 	// 역할_관리 저장 : roleBase
-	@RequestMapping("/roleMng/saveRoleBaseList.sm")
+	@RequestMapping("/roleMng/saveRoleBaseList.eim")
 	public RtnMsg<Map<String, Object>> saveRoleBaseList(@RequestBody List<Map<String, Object>> params) throws BizException {
 		roleMngService.saveRoleBaseList(params);
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();

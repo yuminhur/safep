@@ -3,7 +3,7 @@ spring:
     name: eim-server
 
 server:
-  port: 8300
+  port: 8450
 
 jwt:
   token:

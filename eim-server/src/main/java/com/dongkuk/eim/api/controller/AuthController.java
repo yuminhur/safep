@@ -25,7 +25,7 @@ public class AuthController {
 
     private final Logger log = LogManager.getLogger(this.getClass());
 
-    @RequestMapping("/login.sm")
+    @RequestMapping("/login.eim")
     public RtnMsg login(@RequestBody AccountVO params) throws BizException {
         AccountVO userInfo = authService.login(params);
 
@@ -41,7 +41,7 @@ public class AuthController {
         return vo;
     }
 
-    @RequestMapping("/logout.sm")
+    @RequestMapping("/logout.eim")
     public RtnMsg logout() throws BizException {
         authService.logout();
 

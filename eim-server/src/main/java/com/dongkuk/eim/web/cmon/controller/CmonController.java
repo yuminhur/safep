@@ -23,7 +23,7 @@ public class CmonController {
 	@Autowired
 	private CmonService cmonService;
 
-	@RequestMapping("/ses/cmon/searchOrgTree.sm")
+	@RequestMapping("/ses/cmon/searchOrgTree.eim")
 	public RtnMsg searchOrgTree(Map<String, String> params) throws BizException {
 		List<Map<String, String>> orgTree = cmonService.searchOrgTree(params);
 
@@ -33,7 +33,7 @@ public class CmonController {
 		return vo;
 	}
 
-	@RequestMapping("/ses/cmon/searchOrgPersonTree.sm")
+	@RequestMapping("/ses/cmon/searchOrgPersonTree.eim")
 	public RtnMsg searchOrgPersonTree(Map<String, String> params) throws BizException {
 		List<Map<String, String>> orgTree = cmonService.searchOrgPersonTree(params);
 
@@ -43,7 +43,7 @@ public class CmonController {
 		return vo;
 	}
 
-	@RequestMapping("/cmon/code/searchCmonCdList.sm")
+	@RequestMapping("/cmon/code/searchCmonCdList.eim")
 	public RtnMsg searchCmonCdList(@RequestBody Map<String, String> params) throws BizException {
 		List<Map<String, String>> result = cmonService.searchCmonCdList(params);
 

@@ -5,20 +5,24 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="bde991b1-bcb5-4684-abab-31cea671bef5" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/esg" afterDir="true" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/esg/controller" afterDir="true" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/esg/controller/CategoryController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/esg/service" afterDir="true" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/esg/service/CategoryService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/esg/service/CategoryServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/mybatis/sqlmap/api" afterDir="true" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/mybatis/sqlmap/esg-category.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/cmon/service/CmonServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/cmon/service/CmonServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/stnd/controller/CmonCdMngController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/stnd/controller/CommonCodeController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/stnd/service/CmonCdMngService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/stnd/service/CmonCdMngService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/stnd/service/CmonCdMngServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/stnd/service/CmonCdMngServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/stnd/service/MenuRoleMngServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/stnd/service/MenuRoleMngServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/stnd/service/RoleMngServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/stnd/service/RoleMngServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/stnd/service/UserRoleMngServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/stnd/service/UserRoleMngServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/mybatis/sqlmap/admin/cmonCdMng.xml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/mybatis/sqlmap/admin/code.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/mybatis/sqlmap/admin/menuRoleMng.xml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/mybatis/sqlmap/admin/menuRoleMng.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/mybatis/sqlmap/admin/role.xml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/mybatis/sqlmap/admin/role.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/mybatis/sqlmap/admin/userRoleMng.xml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/mybatis/sqlmap/admin/userRoleMng.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/mybatis/sqlmap/cmon/cmon.xml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/mybatis/sqlmap/cmon/cmon.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/mybatis/sqlmap/user/user.xml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/mybatis/sqlmap/user/user.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/api/controller/AuthController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/api/controller/AuthController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/config/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/config/SecurityConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/cmon/controller/CmonController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/cmon/controller/CmonController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/stnd/controller/CommonCodeController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/stnd/controller/CommonCodeController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/stnd/controller/MenuMngController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/stnd/controller/MenuMngController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/stnd/controller/MenuRoleMngController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/stnd/controller/MenuRoleMngController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/stnd/controller/RoleMngController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/stnd/controller/RoleMngController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/stnd/controller/UserRoleMngController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/stnd/controller/UserRoleMngController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -84,26 +88,31 @@
     <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
     <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/web/cmon/service" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/src/main/resources/mybatis/sqlmap" />
     <property name="node.js.detected.package.eslint" value="true" />
     <property name="node.js.detected.package.tslint" value="true" />
     <property name="node.js.selected.package.eslint" value="(autodetect)" />
     <property name="node.js.selected.package.tslint" value="(autodetect)" />
+    <property name="nodejs_package_manager_path" value="npm" />
     <property name="project.structure.last.edited" value="Modules" />
     <property name="project.structure.proportion" value="0.15" />
     <property name="project.structure.side.proportion" value="0.20892018" />
-    <property name="settings.editor.selected.configurable" value="com.ccnode.codegenerator.K.a" />
+    <property name="settings.editor.selected.configurable" value="preferences.sourceCode.XML" />
     <property name="vue.rearranger.settings.migration" value="true" />
   </component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\workspace-esg-index-management\eim-server\src\main\resources\mybatis\sqlmap" />
+      <recent name="D:\workspace-esg-index-management\eim-server\src\main\java\com\dongkuk\eim\web\esg\service" />
       <recent name="D:\workspace-esg-index-management\eim-server\src\main\java\com\dongkuk\eim\web\cmon\service" />
       <recent name="D:\workspace-esg-index-management\eim-server\src\main\resources\mybatis\sqlmap\user" />
       <recent name="D:\workspace-esg-index-management\eim-server\src\main\resources\mybatis\sqlmap\menu" />
-      <recent name="D:\workspace-esg-index-management\eim-server\src\main\resources\mybatis\sqlmap\admin" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="D:\workspace-esg-index-management\eim-server\src\main\resources\mybatis\sqlmap\admin" />
+    </key>
+    <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="com.dongkuk.eim.web.esg" />
     </key>
   </component>
   <component name="RunDashboard">
@@ -179,7 +188,10 @@
       <workItem from="1665707931474" duration="32833000" />
       <workItem from="1666056693135" duration="12562000" />
       <workItem from="1666071381888" duration="5323000" />
-      <workItem from="1666077106268" duration="26503000" />
+      <workItem from="1666077106268" duration="34972000" />
+      <workItem from="1666255238722" duration="8677000" />
+      <workItem from="1666315747206" duration="1791000" />
+      <workItem from="1666317616134" duration="2212000" />
     </task>
     <task id="LOCAL-00001" summary="she 프로젝트 복사">
       <created>1665481120409</created>
@@ -237,7 +249,14 @@
       <option name="project" value="LOCAL" />
       <updated>1666054246985</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="관리자 &gt; 시스템 개발">
+      <created>1666190368280</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1666190368280</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -248,7 +267,8 @@
     <option name="CHECK_NEW_TODO" value="false" />
     <MESSAGE value="she 프로젝트 복사" />
     <MESSAGE value="초기설정" />
-    <option name="LAST_COMMIT_MESSAGE" value="초기설정" />
+    <MESSAGE value="관리자 &gt; 시스템 개발" />
+    <option name="LAST_COMMIT_MESSAGE" value="관리자 &gt; 시스템 개발" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

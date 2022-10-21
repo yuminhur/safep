@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="esg.category">
+	<!-- ESG 카테고리 조회 -->
+	<select id="getCategories" resultType="MybatisMap">
+		SELECT CATEGORY_SEQ,
+			   CATEGORY_NM,
+			   ORDER_NO,
+			   USE_YN,
+			   DEL_YN,
+			   CREATE_ID,
+			   UPDATE_ID
+		FROM SHEM_EIM.ESG_CATEGORY
+		<where>
+			<if test="categorySeq != null">
+				CATEGORY_SEQ = #{categorySeq}
+			</if>
+			<if test="categoryNm != null">
+				AND CATEGORY_NM LIKE '%' || #{categoryNm} || '%'
+			</if>
+			AND USE_YN = NVL(#{useYn}, 'Y')
+			AND DEL_YN = NVL(#{delYn}, 'N')
+		</where>
+		ORDER BY ORDER_NO, CATEGORY_NM
+	</select>
+
+	<insert id="insertCategory" parameterType="MybatisMap">
+		<selectKey keyProperty="categorySeq" resultType="int" order="BEFORE">
+			SELECT SEQ_ESG_CATEGORY_CATEGORY_SEQ.NEXTVAL
+			FROM DUAL
+		</selectKey>
+		INSERT INTO SHEM_EIM.ESG_CATEGORY (CATEGORY_SEQ, CATEGORY_NM, ORDER_NO, USE_YN, CREATE_ID)
+		VALUES (#{categorySeq}, #{categoryNm}, #{orderNo}, #{useYn}, #{createId})
+	</insert>
+
+	<update id="updateCategory" parameterType="MybatisMap">
+		UPDATE SHEM_EIM.ESG_CATEGORY
+		SET CATEGORY_NM = TRIM(#{categoryNm}),
+			ORDER_NO    = #{orderNo},
+			USE_YN      = #{useYn},
+			DEL_YN      = NVL(#{delYn}, 'N'),
+			UPDATE_DT   = CURRENT_TIMESTAMP,
+			UPDATE_ID   = #{updateId}
+		WHERE CATEGORY_SEQ = #{categorySeq}
+	</update>
+</mapper>
