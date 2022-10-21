@@ -13,7 +13,7 @@ spring:
       connection-test-query: SELECT 1 FROM DUAL
   servlet:
     multipart:
-#      file-size-threshold: 1MB
+      file-size-threshold: 1MB
 #      location: C:/Temp
       max-file-size: 20MB
       max-request-size: 20MB

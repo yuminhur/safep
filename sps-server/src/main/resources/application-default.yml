@@ -6,6 +6,12 @@ spring:
     primary:
       jndi-name: SHEM_SAFETY
       expected-type: javax.sql.DataSource 
+  servlet:
+    multipart:
+      file-size-threshold: 1MB
+#      location: C:/Temp
+      max-file-size: 20MB
+      max-request-size: 20MB
 
 logging:
   config: classpath:log4j2-default.xml

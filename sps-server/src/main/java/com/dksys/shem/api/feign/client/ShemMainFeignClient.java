@@ -20,7 +20,6 @@ public interface ShemMainFeignClient {
 	Map<String, Object> filesUpload(@RequestPart MultipartFile[] cntnFiles													  
 								  , @RequestParam String sysDivCd
 								  , @RequestParam String subDiv
-								  , @RequestParam String imgTypeCd
 								 	) throws BizException;
 
 }

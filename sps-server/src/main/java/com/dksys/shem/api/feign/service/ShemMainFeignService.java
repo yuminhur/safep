@@ -19,12 +19,12 @@ public class ShemMainFeignService {
 	@Autowired
 	ShemMainFeignClient shemMainfeignClient;	
 	
-	public Map<String, Object> filesUpload(MultipartFile[] files, String sysDivCd, String subDiv, String imgTypeCd) throws BizException {
+	public Map<String, Object> filesUpload(MultipartFile[] files, String subDiv) throws BizException {
 		
 		log.info("filesUpload Service");
 		log.debug("shemMainFeignService(files얌)"+files);
 		
-		Map<String, Object> rtnMap = shemMainfeignClient.filesUpload(files, sysDivCd, subDiv, imgTypeCd);
+		Map<String, Object> rtnMap = shemMainfeignClient.filesUpload(files, "SPS", subDiv);
 		
 		log.info("reuslt :: {} ", rtnMap);
 		

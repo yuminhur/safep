@@ -53,25 +53,20 @@ public class PrpsRegServiceImpl implements PrpsRegService {
 		log.debug("prpsRegServiceImpl(atchFiles얌):"+atchFiles.length);
 		log.debug("prpsRegServiceImpl(params얌):"+params);
 		
+		String subDiv = "PRPS";		
+		
 		if(cntnFiles.length != 0) {
-			String sysDivCd 	= "SPS";
-			String subDiv 		= "PRPS";
-			shemMainFeignService.filesUpload(cntnFiles, sysDivCd, subDiv, "CNTN");
+			shemMainFeignService.filesUpload(cntnFiles, subDiv);
+			
 		}
 		if(befrFiles.length != 0) {
-			String sysDivCd 	= "SPS";
-			String subDiv 		= "PRPS";
-			shemMainFeignService.filesUpload(befrFiles, sysDivCd, subDiv, "BEFR");
+			shemMainFeignService.filesUpload(befrFiles, subDiv);
 		}
 		if(aftrFiles.length != 0) {
-			String sysDivCd 	= "SPS";
-			String subDiv 		= "PRPS";
-			shemMainFeignService.filesUpload(aftrFiles, sysDivCd, subDiv, "AFTR");
+			shemMainFeignService.filesUpload(aftrFiles, subDiv);
 		}
 		if(atchFiles.length != 0) {
-			String sysDivCd 	= "SPS";
-			String subDiv 		= "PRPS";
-			shemMainFeignService.filesUpload(atchFiles, sysDivCd, subDiv, "ATCH");
+			shemMainFeignService.filesUpload(atchFiles, subDiv);
 		}
 		
 //		int cnt = 0;
