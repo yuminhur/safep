@@ -23,7 +23,7 @@ public class FileUploadController {
 	private FileService fileService;
 
 	@RequestMapping("/V1/filesUpload.sm")
-	public RtnMsg<Map<String, Object>> filesUpload(@RequestPart MultipartFile[] files, @RequestParam String sysDivCd, @RequestParam String subDiv, @RequestParam String imgTypeCd) {
+	public RtnMsg<Map<String, Object>> filesUpload(@RequestPart MultipartFile[] files, @RequestParam String sysDivCd, @RequestParam String subDiv) {
 		
 		log.info("shem-server filesUpload files ::  " + files);
 		log.info("shem-server filesUpload sysDivCd ::  " + sysDivCd);
