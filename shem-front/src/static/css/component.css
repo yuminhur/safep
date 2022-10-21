@@ -187,3 +187,8 @@
 
 /*fileupload*/
 .p-fileupload .p-fileupload-buttonbar .p-button {font-size:14px;margin-right:0;padding:0.4rem;}
+.p-fileupload .p-fileupload-buttonbar {background-color: #fff;padding:0px;}
+.p-fileupload .p-fileupload-content {border-top:0px;}
+.p-fileupload-content .p-progressbar[data-v-496e6a2b] {display:none;}
+.p-badge.p-badge-warning {display:none;}
+.p-fileupload {position:relative;}

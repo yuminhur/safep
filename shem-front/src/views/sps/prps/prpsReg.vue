@@ -9,7 +9,7 @@
                 <span class="dot_text">자료가 부정하거나 사실에 근거하지 않은 비방글은 처리되지 않으니 구체적으로 작성하여 주시기 바랍니다.</span><br>
                 <span class="dot_text">제보내용을 조사하는 과정에서 사실확인을 위한 구체적인 추가정보가 필요할 수 있습니다.</span>
             </div>
-            <div class="border_box">
+            <div class="border_box" style="padding:35px 45px;">
                 <div>
                     <!-- 사용자정보 -->
                     <UserInfo 

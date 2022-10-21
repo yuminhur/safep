@@ -1,20 +1,32 @@
 <template>
-    <div>
+    <div class="report_form">
         <!--<h1>제안장소 및 안전등급 prpsClas</h1>-->
-        제안유형
-        <Dropdown   :disabled="disableYn" v-model="prpsInfo.prpsTypeCd" :options="prpsTypeCdList" optionValue="cdVal" optionLabel="cdNm" placeholder="제안유형 선택" />
-        <br>
-        장소
-        <Dropdown   :disabled="disableYn" v-model="prpsInfo.workAreaCd" :options="workAreaCdList" optionValue="cdVal" optionLabel="cdNm" placeholder="장소 선택" />
-        <br>
-        세부장소
-        <InputText  :disabled="disableYn" v-model="prpsInfo.detlPlac" type="text" placeholder="세부장소 입력" />
-        <br>
-        본인개선여부
-        <Checkbox   :disabled="disableYn" v-model="prpsInfo.myImprYn" value="Y" :binary="true" true-value="Y" false-value="N" @change="changeMyImprYn()"/>
-        <br>
-        안전등급
-        <Dropdown   :disabled="disableYn" v-model="prpsInfo.safeGradCd" :options="safeGradCdList" optionValue="cdVal" optionLabel="cdNm" placeholder="안전등급 선택" />
+        <ul>
+            <li>
+                <span class="dot_text">제안유형</span>
+                <Dropdown   :disabled="disableYn" v-model="prpsInfo.prpsTypeCd" :options="prpsTypeCdList" optionValue="cdVal" optionLabel="cdNm" placeholder="제안유형 선택" />
+            </li>
+            <li>
+                <span class="dot_text">안전등급</span>
+                <Dropdown   :disabled="disableYn" v-model="prpsInfo.safeGradCd" :options="safeGradCdList" optionValue="cdVal" optionLabel="cdNm" placeholder="안전등급 선택" />
+            </li>
+            <li class="myimpr">
+                <span class="dot_text">본인개선여부</span>
+                <Checkbox   :disabled="disableYn" v-model="prpsInfo.myImprYn" value="Y" :binary="true" true-value="Y" false-value="N" @change="changeMyImprYn()"/>
+            </li>
+        </ul>
+        <div class="line"></div>
+        <ul class="form2">
+            <li>
+                <span class="dot_text">장소</span>
+                <Dropdown   :disabled="disableYn" v-model="prpsInfo.workAreaCd" :options="workAreaCdList" optionValue="cdVal" optionLabel="cdNm" placeholder="장소 선택" />
+            </li>
+            <li>
+                <span class="dot_text">세부장소</span>
+                <InputText  :disabled="disableYn" v-model="prpsInfo.detlPlac" type="text" placeholder="세부장소 입력" />
+            </li>
+        </ul>
+        <div class="line"></div>
     </div>
 </template>
 

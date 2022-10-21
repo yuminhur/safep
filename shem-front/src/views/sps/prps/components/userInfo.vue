@@ -1,26 +1,35 @@
 <template>
     <div class="report_form">
         <!--<h1>사용자 정보 userInfo</h1>-->
-        <span class="dot_text">제안일자</span>
-        <Calendar   :disabled="disableYn" v-model="prpsInfo.prpsRegDt" dateFormat="yy-mm-dd" selectionMode="single" />
-        
-        <span class="dot_text">제안자</span>
-        <InputText  :disabled="disableYn" v-model="prpsInfo.prpsUserNm" type="text" />
-        
-        <span class="dot_text">이메일</span>
-        <InputText  :disabled="disableYn" v-model="prpsInfo.prprMailAddr" type="text" />
-        
+        <ul>
+            <li>
+                <span class="dot_text">제안일자</span>
+                <Calendar   :disabled="disableYn" v-model="prpsInfo.prpsRegDt" dateFormat="yy-mm-dd" selectionMode="single" />
+            </li>
+            <li>
+                <span class="dot_text">제안자</span>
+                <InputText  :disabled="disableYn" v-model="prpsInfo.prpsUserNm" type="text" />
+            </li>
+            <li>
+                <span class="dot_text">이메일</span>
+                <InputText  :disabled="disableYn" v-model="prpsInfo.prprMailAddr" type="text" />
+            </li>
+        </ul>
         <div class="line"></div>
-
-        <span class="dot_text">공장</span>
-        <InputText  :disabled="disableYn" v-model="prpsInfo.blngOrgNm1" type="text" />
-        
-        <span class="dot_text">팀</span>
-        <InputText  :disabled="disableYn" v-model="prpsInfo.blngOrgNm2" type="text" />
-        
-        <span class="dot_text">소속</span>
-        <InputText  :disabled="disableYn" v-model="prpsInfo.blngOrgNm3" type="text" />
-        
+        <ul>
+            <li>
+                <span class="dot_text">공장</span>
+                <InputText  :disabled="disableYn" v-model="prpsInfo.blngOrgNm1" type="text" />
+            </li>        
+            <li>   
+                <span class="dot_text">소속팀</span>
+                <InputText  :disabled="disableYn" v-model="prpsInfo.blngOrgNm2" type="text" />
+            </li>
+            <li>
+                <span class="dot_text">소속파트</span>
+                <InputText  :disabled="disableYn" v-model="prpsInfo.blngOrgNm3" type="text" />
+            </li>
+        </ul>
         <div class="line"></div>
     </div>
 </template>
