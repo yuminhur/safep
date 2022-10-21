@@ -18,6 +18,12 @@ spring:
         username: EAI_USER
         password: eai_user2022
         connection-test-query: SELECT 1 FROM DUAL
+  servlet:
+    multipart:
+#      file-size-threshold: 1MB
+#      location: C:/Temp
+      max-file-size: 20MB
+      max-request-size: 20MB
         
 logging:
   config: classpath:log4j2-default.xml
@@ -44,3 +50,10 @@ mail:
       id: she.cmn
       addr: she.cmn@dongkuk.com
       pswd: initpw1!
+      
+upload:
+  path:
+    absolute: C:\HBBL\project\dongkuk\workspace\shem-front\dist\files
+    temp: C:\temp
+        
+      

@@ -19,6 +19,13 @@ spring:
         password: eai_user2022
         connection-test-query: SELECT 1 FROM DUAL
         
+  servlet:
+    multipart:
+#      file-size-threshold: 1MB
+#      location: C:/Temp
+      max-file-size: 20MB
+      max-request-size: 20MB
+        
 logging:
   config: classpath:log4j2-local.xml
 
@@ -47,7 +54,7 @@ mail:
       
 upload:
   path:
-    absolute: C:\HBBL\project\dongkuk\workspace\shem-front\dist
+    absolute: C:\HBBL\project\dongkuk\workspace\shem-front\dist\files
     temp: C:\temp
   
       
