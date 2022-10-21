@@ -1,6 +1,6 @@
 <template>
     <div>
-        <h1>첨부파일 atchFile</h1>
+        <!--<h1>첨부파일 atchFile</h1>-->
         <span class="dot_text">첨부파일</span>
         <FileUpload @select="getFiles"  v-model:tmpFiles="atchFileList" ></FileUpload >
     </div>

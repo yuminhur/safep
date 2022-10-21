@@ -1,6 +1,6 @@
 <template>
     <div class="left_wrap">
-        <h1>개선 전 imprBefr</h1>
+        <!--<h1>개선 전 imprBefr</h1>-->
         <div class="left">
             <span class="dot_text">개선 전</span>
             <Textarea   :disabled="disableYn" v-model="imprBefrCntn"></Textarea>

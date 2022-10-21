@@ -1,79 +1,88 @@
 <template>
-    <div class="w1200 center">
-        <div class="border_box_n">
-            <div>
-                <!-- 사용자정보 -->
-                <UserInfo 
-                    v-model:prpsInfo="prpsInfo"
-                    :disableYn="panel.disable.userInfo">
-                </UserInfo>
+    <div class="cont">
+        <div class="w1200">
+            <div class="tit_a center">신고 및 제보하기</div>
+            <br>
+            <div class="border_box_n" style="padding:40px;line-height:30px;">
+                <span class="dot_text">실명의 경우 처리결과 확인 및 회신을 위해서는 이름, 이메일, 연락처, 비밀번호가 필요합니다.</span><br>
+                <span class="dot_text">제보하신 내용은 철저히 보호되며 공명하게 처리하겠습니다.</span><br>
+                <span class="dot_text">자료가 부정하거나 사실에 근거하지 않은 비방글은 처리되지 않으니 구체적으로 작성하여 주시기 바랍니다.</span><br>
+                <span class="dot_text">제보내용을 조사하는 과정에서 사실확인을 위한 구체적인 추가정보가 필요할 수 있습니다.</span>
             </div>
-            <div>
-                <!-- 제안장소 및 안전등급 -->
-                <PrpsClas 
-                    :prps-params="params"
-                    v-model:prpsInfo="prpsInfo"
-                    :disableYn="panel.disable.prpsClas"></PrpsClas>
-            </div>
-            <div>
-                <!-- 제목 및 내용 -->
-                <PrpsCntn
-                    v-model:prpsInfo="prpsInfo"
-                    v-model:prpsCntnFileList="prpsCntnFileList"
-                    :disableYn="panel.disable.prpsCntn">
-                </PrpsCntn>
-            </div>
-            <div>
-                <!-- 담당자 및 날짜정보 -->
-                <ChrgInfo
-                    v-model:prpsInfo="prpsInfo"
-                    :disableYn="panel.disable.chrgInfo">
-                </ChrgInfo>
-            </div>
-            <div>
-                <!-- 개선전 -->
-                <ImprBefr
-                    v-model:prpsInfo="prpsInfo"
-                    v-model:imprBefrFileList="imprBefrFileList"
-                    :disableYn="panel.disable.imprBefr">
-                </ImprBefr>
-            </div>
-            <div>
-                <!-- 개선후 -->
-                <ImprAftr
-                    v-model:prpsInfo="prpsInfo"
-                    v-model:imprAftrFileList="imprAftrFileList"
-                    :disableYn="panel.disable.imprAftr">
-                </ImprAftr>
-            </div>
-            <div>
-                <!-- 첨부파일 -->
-                <AtchFile 
-                    v-model:atchFileList="atchFileList"
-                    :disableYn="panel.disable.atchFile">
-                </AtchFile>
-            </div>
+            <div class="border_box">
+                <div>
+                    <!-- 사용자정보 -->
+                    <UserInfo 
+                        v-model:prpsInfo="prpsInfo"
+                        :disableYn="panel.disable.userInfo">
+                    </UserInfo>
+                </div>
+                <div>
+                    <!-- 제안장소 및 안전등급 -->
+                    <PrpsClas 
+                        :prps-params="params"
+                        v-model:prpsInfo="prpsInfo"
+                        :disableYn="panel.disable.prpsClas"></PrpsClas>
+                </div>
+                <div>
+                    <!-- 제목 및 내용 -->
+                    <PrpsCntn
+                        v-model:prpsInfo="prpsInfo"
+                        v-model:prpsCntnFileList="prpsCntnFileList"
+                        :disableYn="panel.disable.prpsCntn">
+                    </PrpsCntn>
+                </div>
+                <div>
+                    <!-- 담당자 및 날짜정보 -->
+                    <ChrgInfo
+                        v-model:prpsInfo="prpsInfo"
+                        :disableYn="panel.disable.chrgInfo">
+                    </ChrgInfo>
+                </div>
+                <div>
+                    <!-- 개선전 -->
+                    <ImprBefr
+                        v-model:prpsInfo="prpsInfo"
+                        v-model:imprBefrFileList="imprBefrFileList"
+                        :disableYn="panel.disable.imprBefr">
+                    </ImprBefr>
+                </div>
+                <div>
+                    <!-- 개선후 -->
+                    <ImprAftr
+                        v-model:prpsInfo="prpsInfo"
+                        v-model:imprAftrFileList="imprAftrFileList"
+                        :disableYn="panel.disable.imprAftr">
+                    </ImprAftr>
+                </div>
+                <div>
+                    <!-- 첨부파일 -->
+                    <AtchFile 
+                        v-model:atchFileList="atchFileList"
+                        :disableYn="panel.disable.atchFile">
+                    </AtchFile>
+                </div>
 
-            <!-- jcw 임시 조회 버튼 -->
-            <div>
-                <InputText type="number" v-model="params.prpsNo" placeholder="제안번호"></InputText>
-                <Button @click="searchPrpsRegInfo()" label="임시 조회 버튼"/>
-                {{prpsInfo}}
-            </div>
-            <div>
-                <Button @click="tempBtn()"    label="임시 버튼"/>
-            </div>
+                <!-- jcw 임시 조회 버튼 -->
+                <div>
+                    <InputText type="number" v-model="params.prpsNo" placeholder="제안번호"></InputText>
+                    <Button @click="searchPrpsRegInfo()" label="임시 조회 버튼"/>
+                    {{prpsInfo}}
+                </div>
+                <div>
+                    <Button @click="tempBtn()"    label="임시 버튼"/>
+                </div>
 
-            <div v-if="panel.disable.btnArea">
-                <Button class="authority_btn p-button-sm" @click="openPopup('aprvHist')"    label="승인이력"/>
-                <Button class="authority_btn p-button-sm" @click="openPopup('prcsHist')"    label="진행상태이력"/>
-                <Button class="authority_btn p-button-sm" @click="openPopup('grdeHist')"    label="안전등급이력"/>
-                <Button class="authority_btn p-button-sm" @click="openPopup('altnHist')"    label="담당자배정이력"/>
-                <Button class="authority_btn p-button-sm" @click="savePrpsRegInfo('010')"   label="임시저장" v-show="panel.visible.tmpSave"/>
-                <Button class="authority_btn p-button-sm" @click="savePrpsRegInfo('020')"   label="저장"/>
-                <Button class="authority_btn p-button-sm" @click="deletePrpsInfo"           label="삭제"/>
+                <div v-if="panel.disable.btnArea">
+                    <Button class="authority_btn p-button-sm" @click="openPopup('aprvHist')"    label="승인이력"/>
+                    <Button class="authority_btn p-button-sm" @click="openPopup('prcsHist')"    label="진행상태이력"/>
+                    <Button class="authority_btn p-button-sm" @click="openPopup('grdeHist')"    label="안전등급이력"/>
+                    <Button class="authority_btn p-button-sm" @click="openPopup('altnHist')"    label="담당자배정이력"/>
+                    <Button class="authority_btn p-button-sm" @click="savePrpsRegInfo('010')"   label="임시저장" v-show="panel.visible.tmpSave"/>
+                    <Button class="authority_btn p-button-sm" @click="savePrpsRegInfo('020')"   label="저장"/>
+                    <Button class="authority_btn p-button-sm" @click="deletePrpsInfo"           label="삭제"/>
+                </div>
             </div>
-        </div>
 
         <!-- 팝업 -->
         <div>                        
@@ -101,6 +110,7 @@
             </div>
         </div>
     </div>
+</div>
 </template>
 
 <script>

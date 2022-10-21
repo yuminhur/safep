@@ -401,3 +401,7 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .prpsstat .checkbox_list > div > div {float:left;}
 .prpsstat .checkbox_list > div > div:last-child {margin-left:10px;margin-right:0px;}
 .prpsstat li:last-child {margin-top:29px;min-width:52.5px;}
+
+/*안전신문고*/
+.report_form .p-inputtext {border:1px solid red;width:250px;}
+.report_form .line {margin-bottom:20px;margin-top:20px;}

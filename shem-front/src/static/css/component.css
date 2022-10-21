@@ -184,3 +184,6 @@
 /*Tabview*/
 .p-tabview .p-tabview-nav li .p-tabview-nav-link {padding:0.6rem;}
 .p-tabview .p-tabview-panels {padding:1rem 0 0 0}
+
+/*fileupload*/
+.p-fileupload .p-fileupload-buttonbar .p-button {font-size:14px;margin-right:0;padding:0.4rem;}

@@ -1,6 +1,6 @@
 <template>
     <div>
-        <h1>제안장소 및 안전등급 prpsClas</h1>
+        <!--<h1>제안장소 및 안전등급 prpsClas</h1>-->
         제안유형
         <Dropdown   :disabled="disableYn" v-model="prpsInfo.prpsTypeCd" :options="prpsTypeCdList" optionValue="cdVal" optionLabel="cdNm" placeholder="제안유형 선택" />
         <br>

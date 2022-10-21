@@ -1,6 +1,6 @@
 <template>
     <div>
-        <h1>담당자 정보 chrgInfo</h1>        
+        <!--<h1>담당자 정보 chrgInfo</h1>-->        
         <Button     :disabled="disableYn" class="authority_btn p-button-sm" @click="openTree()"    label="배정"/>
         <br>
         담당부서

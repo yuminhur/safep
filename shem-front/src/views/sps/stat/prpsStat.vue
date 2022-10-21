@@ -108,7 +108,7 @@
                 </ColumnGroup>
 
                 <Column field="prpsNo"           style="width:3.45%"/> 
-                <Column style="width:6.93%">
+                <Column style="width:6.95%">
                      <template #body="{data}">
                          <div>
                              <span>{{formatDt(data.prpsRegDt)}}</span>
@@ -116,8 +116,8 @@
                      </template>
                  </Column>
                 <Column field="prpsPrcsStatCdNm" style="width:5.25%"></Column>
-                <Column field="prpsTypeCdNm" style="width:5.25%"></Column>
-                <Column style="width:7.5%">
+                <Column field="prpsTypeCdNm" style="width:5.21%"></Column>
+                <Column style="width:7.53%">
                     <template #body="{data}">
                         <div>
                             <div style="width:12px; height:12px; display:inline-block; margin-right:5px; border-radius:20px;"
@@ -129,15 +129,15 @@
 
                  </Column>
                  <Column field="workAreaCdNm"     style="width:5.95%"/> 
-                 <Column field="detlPlac"         style="width:13.96%"/> 
-                 <Column style="width:23.89%;font-weight:bold;text-decoration:underline;">
+                 <Column field="detlPlac"         style="width:13.9%"/> 
+                 <Column style="width:23.95%;font-weight:bold;text-decoration:underline;">
                      <template  #body="{data}" >
                          <div @click="pageReDirection(data)">
                              <a>{{data.prpsTitl}}</a>   
                          </div>
                      </template>
                  </Column> 
-                 <Column field="chrgOrgNm"        style="width:8.3%"/> 
+                 <Column field="chrgOrgNm"        style="width:8.25%"/> 
                  <Column field="chrgUserNm"       style="width:5.91%"/>
                  <Column style="width:6.93%">
                      <template #body="{data}">

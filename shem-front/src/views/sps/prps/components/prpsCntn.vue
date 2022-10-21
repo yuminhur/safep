@@ -1,5 +1,5 @@
 <template>
-    <h1>제안 내용 prpsCntn</h1>
+    <!--<h1>제안 내용 prpsCntn</h1>-->
     <div>
         <span class="dot_text">제목</span>
         <InputText  :disabled="disableYn" placeholder="제목" v-model="prpsInfo.prpsTitl"/>
@@ -8,8 +8,8 @@
         <span class="dot_text">제안 내용</span>
         <Textarea   :disabled="disableYn" placeholder="제안 내용" v-model="prpsInfo.prpsCntn"></Textarea>
     </div>
+    <span class="dot_text">사진</span>
     <div class="right">
-        <span class="dot_text">사진</span>
         <FileUpload :disabled="disableYn" @select="getFiles" v-model:tmpFiles="prpsCntnFileList" accept="video/*,image/*"></FileUpload >
     </div>
 </template>

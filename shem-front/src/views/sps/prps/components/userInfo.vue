@@ -1,24 +1,27 @@
 <template>
-    <div>
-        <h1>사용자 정보 userInfo</h1>
-        제안일자
+    <div class="report_form">
+        <!--<h1>사용자 정보 userInfo</h1>-->
+        <span class="dot_text">제안일자</span>
         <Calendar   :disabled="disableYn" v-model="prpsInfo.prpsRegDt" dateFormat="yy-mm-dd" selectionMode="single" />
-        <br>
-        제안자
+        
+        <span class="dot_text">제안자</span>
         <InputText  :disabled="disableYn" v-model="prpsInfo.prpsUserNm" type="text" />
-        <br>
-        제안자 메일주소
+        
+        <span class="dot_text">이메일</span>
         <InputText  :disabled="disableYn" v-model="prpsInfo.prprMailAddr" type="text" />
-        <br>
-        공장
+        
+        <div class="line"></div>
+
+        <span class="dot_text">공장</span>
         <InputText  :disabled="disableYn" v-model="prpsInfo.blngOrgNm1" type="text" />
-        <br>
-        팀
+        
+        <span class="dot_text">팀</span>
         <InputText  :disabled="disableYn" v-model="prpsInfo.blngOrgNm2" type="text" />
-        <br>
-        소속
+        
+        <span class="dot_text">소속</span>
         <InputText  :disabled="disableYn" v-model="prpsInfo.blngOrgNm3" type="text" />
-        <br>        
+        
+        <div class="line"></div>
     </div>
 </template>
 
