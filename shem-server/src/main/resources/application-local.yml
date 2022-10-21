@@ -17,11 +17,10 @@ spring:
         jdbc-url: jdbc:tibero:thin:@10.92.28.6:8010:NIRIS
         username: EAI_USER
         password: eai_user2022
-        connection-test-query: SELECT 1 FROM DUAL
-        
+        connection-test-query: SELECT 1 FROM DUAL        
   servlet:
     multipart:
-#      file-size-threshold: 1MB
+      file-size-threshold: 1MB
 #      location: C:/Temp
       max-file-size: 20MB
       max-request-size: 20MB
