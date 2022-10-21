@@ -49,11 +49,11 @@ public class PrpsRegController {
 	}
 
 	@RequestMapping("/sps/prps/prpsReg/savePrpsRegInfo.sp")
-	public RtnMsg<Map<String, Object>> savePrpsRegInfo(	@RequestPart(value="cntnFiles",required=false) MultipartFile[] cntnFiles,
-															@RequestPart(value="befrFiles",required=false) MultipartFile[] befrFiles,
-															@RequestPart(value="aftrFiles",required=false) MultipartFile[] aftrFiles,
-															@RequestPart(value="atchFiles",required=false) MultipartFile[] atchFiles,
-		    												@RequestPart(value="params",required=false) Map<String, Object> params)throws BizException {
+	public RtnMsg<Map<String, Object>> savePrpsRegInfo(@RequestPart(value="cntnFiles",required=false) MultipartFile[] cntnFiles
+													, @RequestPart(value="befrFiles",required=false) MultipartFile[] befrFiles
+													, @RequestPart(value="aftrFiles",required=false) MultipartFile[] aftrFiles
+													, @RequestPart(value="atchFiles",required=false) MultipartFile[] atchFiles
+	    											, @RequestPart(value="params",required=false) Map<String, Object> params)throws BizException {
 		
 
 		log.debug("prpsRegController(cntnFiles얌):"+cntnFiles.length);

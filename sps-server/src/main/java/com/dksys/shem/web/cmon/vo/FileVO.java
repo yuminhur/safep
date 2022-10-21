@@ -14,5 +14,5 @@ public class FileVO {
 	   private String imgTypeCd;
 	   private MultipartFile[] files;
 	   
-	   private Map<String, Object> params;
+//	   private Map<String, Object> params;
 }

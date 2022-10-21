@@ -19,18 +19,6 @@ public class FeignTestServiceImpl implements FeignTestService {
 	@Autowired
 	private ShemMainFeignService shemMainFeignService;
 	
-//	public Map<String, Object> testFeign(Map<String, Object> params) throws BizException {
-//		
-//		System.out.println("jcw sps-server serviceImpl params :: " + params);
-//		return shemMainFeignService.testFeign(params);
-//	}
-//	
-//	public Map<String, Object> testFeign2(Map<String, Object> params) throws BizException {
-//		
-//		log.info("jcw serviceImpl testFeign2 params :: {} ", params);
-//		return shemMainFeignService.testFeign2(params);
-//	}
-	
 	public Map<String, Object> filesUpload(Map<String, Object> params) throws BizException {
 		
 		log.info("jcw filesUpalod params :: {} ", params);		
@@ -40,6 +28,7 @@ public class FeignTestServiceImpl implements FeignTestService {
 //		files.setField1("filed1");
 //		files.setField2("filed2");
 		
-		return shemMainFeignService.filesUpload(files);
+//		return shemMainFeignService.filesUpload(files);
+		return null;
 	}
 }
