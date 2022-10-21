@@ -6,68 +6,41 @@ import java.util.Map;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.dksys.shem.api.domain.RtnMsg;
-import com.dksys.shem.exception.BizException;
 import com.dksys.shem.web.cmon.service.FileService;
-import com.dksys.shem.web.cmon.vo.FileVO;
-
 
 @RestController
-public class FileUploadController
-{
-	private final Logger log = LogManager.getLogger(this.getClass());	
+public class FileUploadController {
+	private final Logger log = LogManager.getLogger(this.getClass());
 
-//	@RequestMapping("/testFeign.sm")
-//	public Map<String, Object> fileUpload() throws BizException {
-//			
-//		log.debug("jcw :: testFeign params ");
-//		
-//		Map<String, Object> rtnMap = new HashMap<>();		
-//		rtnMap.put("testFeign", "testFeign 성공!");
-//		
-//		return rtnMap;
-//
-//	}
-//	
-//	@RequestMapping("/testFeign2.sm")
-//	public Map<String, Object> fileUpload2(@RequestBody Map<String, Object> params) throws BizException {
-//			
-//		log.debug("jcw :: testFeign2 {} ", params);
-//		
-//		Map<String, Object> rtnMap = new HashMap<>();		
-//		rtnMap.put("testFeign2", "testFeign2 성공!");
-//		
-//		return rtnMap;
-//
-//	}
-	
 	@Autowired
 	private FileService fileService;
-	
+
 	@RequestMapping("/V1/filesUpload.sm")
-	public RtnMsg filesUpload(@RequestBody FileVO files) {
+	public RtnMsg<Map<String, Object>> filesUpload(@RequestPart MultipartFile[] files, @RequestParam String sysDivCd, @RequestParam String subDiv, @RequestParam String imgTypeCd) {
 		
-		log.info("shem-server filesUpload : {}", files);		
-		RtnMsg rtnMsg = new RtnMsg();
+		log.info("shem-server filesUpload ::  " + files);
 		
-		FileVO fileVO = files;
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
 		
 		Map<String, Object> rtnMap = new HashMap<>();
-		
-		try {
-			
-			fileService.uploadFile(files);
-			
-		} catch ( BizException e ) {
-			rtnMsg.setRtnCd("ECOM999");
-			rtnMsg.setRtnMsg("오류임");
-		}
-		
+	
+//			try {
+//				
+//				fileService.uploadFile(files, sysDivCd, subDiv, imgTypeCd);
+//				
+//			} catch ( BizException e ) {
+//				rtnMsg.setRtnCd("ECOM999");
+//				rtnMsg.setRtnMsg("오류임");
+//			}
+	
 		return rtnMsg;
 	}
-	
+
 }
