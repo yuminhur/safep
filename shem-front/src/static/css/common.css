@@ -423,8 +423,9 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .report_form .line {margin-bottom:20px;margin-top:20px;}
 .report_form .dot_text {font-weight: bold;font-size:14px;}
 .report_form .form2 {display:flex;justify-content:flex-start !important;}
+.report_form .form2 li {width:33%;}
 .report_form .form2 li:first-child {margin-right:39px;}
-.form_tit {display: flex;}
+.form_tit {display: flex;align-items: center;}
 .form_tit span {width:75px;}
 .form_cont {display: flex;justify-content:space-between;;}
 .form_cont > div {width:49%;}
