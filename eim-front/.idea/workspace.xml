@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="0aedc1ce-21ad-44f9-a9dd-b0facc3d9050" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ChangesViewManager" show_ignored="true">
+    <option name="groupingKeys">
+      <option value="directory" />
+      <option value="module" />
+    </option>
+  </component>
+  <component name="GitSEFilterConfiguration">
+    <file-type-list>
+      <filtered-out-file-type name="LOCAL_BRANCH" />
+      <filtered-out-file-type name="REMOTE_BRANCH" />
+      <filtered-out-file-type name="TAG" />
+      <filtered-out-file-type name="COMMIT_BY_MESSAGE" />
+    </file-type-list>
+  </component>
+  <component name="JsBowerSettings">
+    <bower-package value="" />
+    <bower.json value="" />
+  </component>
+  <component name="ProjectId" id="2FkVbW6qGepUAxHbSWiUn8yf1zX" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="autoscrollFromSource" value="true" />
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">
+    <property name="FileHistory.org.jetbrains.idea.svn.history.SvnHistoryProvider_flatOrder0" value="0" />
+    <property name="FileHistory.org.jetbrains.idea.svn.history.SvnHistoryProvider_flatOrder1" value="1" />
+    <property name="FileHistory.org.jetbrains.idea.svn.history.SvnHistoryProvider_flatOrder2" value="2" />
+    <property name="FileHistory.org.jetbrains.idea.svn.history.SvnHistoryProvider_flatOrder3" value="3" />
+    <property name="FileHistory.org.jetbrains.idea.svn.history.SvnHistoryProvider_flatOrder4" value="4" />
+    <property name="FileHistory.org.jetbrains.idea.svn.history.SvnHistoryProvider_flatOrder5" value="5" />
+    <property name="FileHistory.org.jetbrains.idea.svn.history.SvnHistoryProvider_flatWidth0" value="199" />
+    <property name="FileHistory.org.jetbrains.idea.svn.history.SvnHistoryProvider_flatWidth1" value="199" />
+    <property name="FileHistory.org.jetbrains.idea.svn.history.SvnHistoryProvider_flatWidth2" value="199" />
+    <property name="FileHistory.org.jetbrains.idea.svn.history.SvnHistoryProvider_flatWidth3" value="199" />
+    <property name="FileHistory.org.jetbrains.idea.svn.history.SvnHistoryProvider_flatWidth4" value="200" />
+    <property name="FileHistory.org.jetbrains.idea.svn.history.SvnHistoryProvider_flatWidth5" value="199" />
+    <property name="FileHistory.org.jetbrains.idea.svn.history.SvnHistoryProvider_treeOrder0" value="0" />
+    <property name="FileHistory.org.jetbrains.idea.svn.history.SvnHistoryProvider_treeOrder1" value="1" />
+    <property name="FileHistory.org.jetbrains.idea.svn.history.SvnHistoryProvider_treeOrder2" value="2" />
+    <property name="FileHistory.org.jetbrains.idea.svn.history.SvnHistoryProvider_treeOrder3" value="3" />
+    <property name="FileHistory.org.jetbrains.idea.svn.history.SvnHistoryProvider_treeOrder4" value="4" />
+    <property name="FileHistory.org.jetbrains.idea.svn.history.SvnHistoryProvider_treeOrder5" value="5" />
+    <property name="FileHistory.org.jetbrains.idea.svn.history.SvnHistoryProvider_treeWidth0" value="199" />
+    <property name="FileHistory.org.jetbrains.idea.svn.history.SvnHistoryProvider_treeWidth1" value="199" />
+    <property name="FileHistory.org.jetbrains.idea.svn.history.SvnHistoryProvider_treeWidth2" value="199" />
+    <property name="FileHistory.org.jetbrains.idea.svn.history.SvnHistoryProvider_treeWidth3" value="199" />
+    <property name="FileHistory.org.jetbrains.idea.svn.history.SvnHistoryProvider_treeWidth4" value="200" />
+    <property name="FileHistory.org.jetbrains.idea.svn.history.SvnHistoryProvider_treeWidth5" value="199" />
+    <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
+    <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
+    <property name="WebServerToolWindowFactoryState" value="false" />
+    <property name="js.last.introduce.type" value="CONST" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/src/views/admin/esg" />
+    <property name="node.js.detected.package.eslint" value="true" />
+    <property name="node.js.detected.package.standard" value="true" />
+    <property name="node.js.detected.package.tslint" value="true" />
+    <property name="node.js.selected.package.eslint" value="(autodetect)" />
+    <property name="node.js.selected.package.standard" value="" />
+    <property name="node.js.selected.package.tslint" value="(autodetect)" />
+    <property name="nodejs_package_manager_path" value="npm" />
+    <property name="prettierjs.PrettierConfiguration.Package" value="D:\workspace-esg-index-management\eim-front\node_modules\prettier" />
+    <property name="project.structure.last.edited" value="Project" />
+    <property name="project.structure.proportion" value="0.0" />
+    <property name="project.structure.side.proportion" value="0.0" />
+    <property name="settings.editor.selected.configurable" value="Errors" />
+    <property name="ts.external.directory.path" value="C:\Users\jay81\AppData\Local\JetBrains\Toolbox\apps\IDEA-U\ch-0\212.5712.43\plugins\JavaScriptLanguage\jsLanguageServicesImpl\external" />
+    <property name="vue.rearranger.settings.migration" value="true" />
+  </component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\workspace-esg-index-management\eim-front\src\views\admin\esg" />
+      <recent name="D:\workspace-esg-index-management\eim-front\src\router\routes" />
+      <recent name="D:\workspace-esg-index-management\eim-front\src\layouts\admin" />
+      <recent name="D:\workspace-esg-index-management\eim-front\src\views" />
+      <recent name="D:\workspace-esg-index-management\eim-front\src\layouts\public" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\workspace-esg-index-management\eim-front\src\views\admin" />
+      <recent name="D:\workspace-esg-index-management\eim-front\src\views\sys" />
+      <recent name="D:\workspace-esg-index-management\eim-front\src\mixins" />
+    </key>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="SvnConfiguration" cleanupOnStartRun="true">
+    <configuration>C:\Users\jay81\AppData\Roaming\Subversion</configuration>
+    <supportedVersion>125</supportedVersion>
+  </component>
+  <component name="SvnFileUrlMappingImpl">
+    <option name="myMappingRoots">
+      <list>
+        <SvnCopyRootSimple>
+          <option name="myVcsRoot" value="D:\workspace-esg-index-management\eim-front" />
+          <option name="myCopyRoot" value="D:\workspace-esg-index-management\eim-front" />
+        </SvnCopyRootSimple>
+      </list>
+    </option>
+    <option name="myMoreRealMappingRoots">
+      <list>
+        <SvnCopyRootSimple>
+          <option name="myVcsRoot" value="D:\workspace-esg-index-management\eim-front" />
+          <option name="myCopyRoot" value="D:\workspace-esg-index-management\eim-front" />
+        </SvnCopyRootSimple>
+      </list>
+    </option>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="0aedc1ce-21ad-44f9-a9dd-b0facc3d9050" name="Changes" comment="" />
+      <created>1665036141798</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1665036141798</updated>
+      <workItem from="1665036143482" duration="14851000" />
+      <workItem from="1665108619078" duration="50000" />
+      <workItem from="1665108743771" duration="1764000" />
+      <workItem from="1665114223534" duration="16516000" />
+      <workItem from="1665449382298" duration="3865000" />
+      <workItem from="1665453324355" duration="1261000" />
+      <workItem from="1665454622621" duration="17153000" />
+      <workItem from="1665475530340" duration="5198000" />
+      <workItem from="1665532242867" duration="3808000" />
+      <workItem from="1665539442872" duration="13819000" />
+      <workItem from="1665558774149" duration="6669000" />
+      <workItem from="1665618661426" duration="13606000" />
+      <workItem from="1665706839394" duration="28512000" />
+      <workItem from="1666056160950" duration="172000" />
+      <workItem from="1666056388562" duration="69000" />
+      <workItem from="1666056540553" duration="4891000" />
+      <workItem from="1666077071968" duration="39728000" />
+      <workItem from="1666255199138" duration="19685000" />
+      <workItem from="1666315266331" duration="2188000" />
+      <workItem from="1666317526468" duration="34000" />
+      <workItem from="1666317606453" duration="2192000" />
+      <workItem from="1666323742670" duration="2251000" />
+      <workItem from="1666326356769" duration="33392000" />
+    </task>
+    <task id="LOCAL-00001">
+      <created>1665036830653</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1665036830653</updated>
+    </task>
+    <task id="LOCAL-00002">
+      <created>1665040148055</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1665040148055</updated>
+    </task>
+    <task id="LOCAL-00003">
+      <created>1665043523793</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1665043523793</updated>
+    </task>
+    <task id="LOCAL-00004">
+      <created>1665045031174</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1665045031174</updated>
+    </task>
+    <task id="LOCAL-00005">
+      <created>1665118719709</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1665118719709</updated>
+    </task>
+    <task id="LOCAL-00006">
+      <created>1665118991109</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1665118991109</updated>
+    </task>
+    <task id="LOCAL-00007" summary="eslint, prettier 설정">
+      <created>1665461591963</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1665461591963</updated>
+    </task>
+    <task id="LOCAL-00008" summary="레이아웃 설정">
+      <created>1665466804123</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1665466804123</updated>
+    </task>
+    <task id="LOCAL-00009" summary="레이아웃 설정">
+      <created>1665466960028</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1665466960028</updated>
+    </task>
+    <task id="LOCAL-00010" summary="레이아웃 설정">
+      <created>1665468118490</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1665468118490</updated>
+    </task>
+    <task id="LOCAL-00011" summary="관리자 css">
+      <created>1665474870448</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1665474870448</updated>
+    </task>
+    <task id="LOCAL-00012" summary="관리자 이미지">
+      <created>1665474890928</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1665474890928</updated>
+    </task>
+    <task id="LOCAL-00013" summary="레이아웃 설정">
+      <created>1665477399657</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1665477399657</updated>
+    </task>
+    <task id="LOCAL-00014" summary="레이아웃 설정">
+      <created>1665477445339</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1665477445339</updated>
+    </task>
+    <task id="LOCAL-00015" summary="레이아웃 설정">
+      <created>1665477873482</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1665477873482</updated>
+    </task>
+    <task id="LOCAL-00016" summary="레이아웃 설정">
+      <created>1665539282084</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1665539282084</updated>
+    </task>
+    <task id="LOCAL-00017" summary="기초 설정">
+      <created>1665564531779</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1665564531779</updated>
+    </task>
+    <task id="LOCAL-00018" summary="기초 설정">
+      <created>1665564650455</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1665564650455</updated>
+    </task>
+    <task id="LOCAL-00019" summary="기초 설정">
+      <created>1665564767000</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1665564767000</updated>
+    </task>
+    <task id="LOCAL-00020" summary="기초 설정">
+      <created>1665565195440</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1665565195440</updated>
+    </task>
+    <task id="LOCAL-00021" summary="기초 설정">
+      <created>1665710569546</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1665710569546</updated>
+    </task>
+    <task id="LOCAL-00022" summary="개발 중">
+      <created>1666325944654</created>
+      <option name="number" value="00022" />
+      <option name="presentableId" value="LOCAL-00022" />
+      <option name="project" value="LOCAL" />
+      <updated>1666325944654</updated>
+    </task>
+    <task id="LOCAL-00023" summary="개발 중">
+      <created>1666587295304</created>
+      <option name="number" value="00023" />
+      <option name="presentableId" value="LOCAL-00023" />
+      <option name="project" value="LOCAL" />
+      <updated>1666587295304</updated>
+    </task>
+    <option name="localTasksCounter" value="24" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
+    <option name="CHECK_NEW_TODO" value="false" />
+    <MESSAGE value="eslint, prettier 설정" />
+    <MESSAGE value="관리자 css" />
+    <MESSAGE value="관리자 이미지" />
+    <MESSAGE value="레이아웃 설정" />
+    <MESSAGE value="기초 설정" />
+    <MESSAGE value="개발 중" />
+    <option name="LAST_COMMIT_MESSAGE" value="개발 중" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/src/slot/mainSlot.vue</url>
+          <line>6</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
+  </component>
+</project>
