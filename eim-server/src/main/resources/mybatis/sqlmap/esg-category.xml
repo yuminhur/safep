@@ -16,22 +16,20 @@
 			<if test="categorySeq != null">
 				CATEGORY_SEQ = #{categorySeq}
 			</if>
-			<if test="categoryNm != null">
+			<if test="categoryNm != null and categoryNm != ''">
 				AND CATEGORY_NM LIKE '%' || #{categoryNm} || '%'
 			</if>
-			AND USE_YN = NVL(#{useYn}, 'Y')
+			<if test="useYn != null">
+				AND USE_YN = #{useYn}
+			</if>
 			AND DEL_YN = NVL(#{delYn}, 'N')
 		</where>
 		ORDER BY ORDER_NO, CATEGORY_NM
 	</select>
 
 	<insert id="insertCategory" parameterType="MybatisMap">
-		<selectKey keyProperty="categorySeq" resultType="int" order="BEFORE">
-			SELECT SEQ_ESG_CATEGORY_CATEGORY_SEQ.NEXTVAL
-			FROM DUAL
-		</selectKey>
 		INSERT INTO SHEM_EIM.ESG_CATEGORY (CATEGORY_SEQ, CATEGORY_NM, ORDER_NO, USE_YN, CREATE_ID)
-		VALUES (#{categorySeq}, #{categoryNm}, #{orderNo}, #{useYn}, #{createId})
+		VALUES (SEQ_ESG_CATEGORY_CATEGORY_SEQ.NEXTVAL, #{categoryNm}, #{orderNo}, #{useYn}, #{createId})
 	</insert>
 
 	<update id="updateCategory" parameterType="MybatisMap">
@@ -39,7 +37,7 @@
 		SET CATEGORY_NM = TRIM(#{categoryNm}),
 			ORDER_NO    = #{orderNo},
 			USE_YN      = #{useYn},
-			DEL_YN      = NVL(#{delYn}, 'N'),
+			DEL_YN      = #{delYn},
 			UPDATE_DT   = CURRENT_TIMESTAMP,
 			UPDATE_ID   = #{updateId}
 		WHERE CATEGORY_SEQ = #{categorySeq}

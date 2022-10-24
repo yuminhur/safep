@@ -1,0 +1,51 @@
+package com.dongkuk.eim.web.esg.controller;
+
+import com.dongkuk.eim.api.domain.RtnMsg;
+import com.dongkuk.eim.exception.BizException;
+import com.dongkuk.eim.web.esg.service.IndexService;
+import com.dongkuk.eim.web.esg.service.KeyIssueService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * ESG 지표 관리 API > 인덱스
+ */
+@RestController
+@RequestMapping("/eim/api/esg")
+public class IndexController {
+
+	private final Logger log = LogManager.getLogger(this.getClass());
+
+	@Autowired
+	private IndexService service;
+
+	// 인덱스 > 목록 조회
+	@RequestMapping("/getIndices.eim")
+	public RtnMsg<Map<String, Object>> getIndices(@RequestBody Map<String, Object> params) throws BizException {
+		List<Map<String, Object>> list = service.getIndices(params);
+
+		Map<String, Object> rtnMap = new HashMap<>();
+		rtnMap.put("list", list);
+
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
+		rtnMsg.setRtnData(rtnMap);
+
+		return rtnMsg;
+	}
+
+	// 인덱스 > 목록 저장
+	@RequestMapping("/saveIndices.eim")
+	public RtnMsg<Map<String, Object>> saveIndices(@RequestBody List<Map<String, Object>> params) throws BizException {
+		service.saveIndices(params);
+		return new RtnMsg<>();
+	}
+
+}

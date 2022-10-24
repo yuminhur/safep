@@ -26,7 +26,7 @@ public class CategoryController {
 	@Autowired
 	private CategoryService service;
 
-	// 공통코드 > 코드그룹 조회
+	// 카테고리 목록 조회
 	@RequestMapping("/getCategories.eim")
 	public RtnMsg<Map<String, Object>> getCategories(@RequestBody Map<String, Object> params) throws BizException {
 		List<Map<String, Object>> list = service.getCategories(params);
@@ -40,7 +40,7 @@ public class CategoryController {
 		return rtnMsg;
 	}
 
-	// 공통코드 > 코드그룹 목록 저장
+	// 카테고리 목록 저장
 	@RequestMapping("/saveCategories.eim")
 	public RtnMsg<Map<String, Object>> saveCategories(@RequestBody List<Map<String, Object>> params) throws BizException {
 		service.saveCategories(params);
