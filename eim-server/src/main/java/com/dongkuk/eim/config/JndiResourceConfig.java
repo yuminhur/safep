@@ -27,11 +27,7 @@ public class JndiResourceConfig {
 	@Value("${spring.datasource.primary.jndi-name:SHEM_MAIN}")
 	private String mainJndiName;
 
-	@Value("${spring.datasource.secondary.jndi-name:INSA}")
-	private String insaJndiName;
-
 	@Bean(name = "eimDataSource")
-	@Primary
 	public DataSource eimDataSource() throws IllegalArgumentException, NamingException {
 		log.debug("jndiName : {}", eimJndiName);
 		JndiObjectFactoryBean bean = new JndiObjectFactoryBean();    // create JNDI data source
@@ -43,7 +39,6 @@ public class JndiResourceConfig {
 	}
 
 	@Bean(name = "mainDataSource")
-	@Primary
 	public DataSource mainDataSource() throws IllegalArgumentException, NamingException {
 		log.debug("jndiName : {}", mainJndiName);
 		JndiObjectFactoryBean bean = new JndiObjectFactoryBean();    // create JNDI data source
@@ -54,27 +49,10 @@ public class JndiResourceConfig {
 		return (DataSource) bean.getObject();
 	}
 
-	@Bean(name = "insaDataSource")
-	public DataSource insaDataSource() throws IllegalArgumentException, NamingException {
-		log.debug("jndiName : {}", insaJndiName);
-		JndiObjectFactoryBean bean = new JndiObjectFactoryBean();    // create JNDI data source
-		bean.setJndiName(insaJndiName);                                // jndiDataSource is name of JNDI data source
-		bean.setProxyInterface(DataSource.class);
-		bean.setLookupOnStartup(false);
-		bean.afterPropertiesSet();
-		return (DataSource) bean.getObject();
-	}
-
 //	@Bean(name="eimDataSource")
 //	@Primary
 //	@ConfigurationProperties(prefix="spring.datasource.primary")
 //	public FactoryBean primaryDataSource() {
-//	    return new JndiObjectFactoryBean();
-//	}
-//
-//	@Bean(name="insaDataSource")
-//	@ConfigurationProperties(prefix="spring.datasource.secondary")
-//	public FactoryBean secondaryDataSource() {
 //	    return new JndiObjectFactoryBean();
 //	}
 

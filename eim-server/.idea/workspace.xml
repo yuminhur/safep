@@ -4,7 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bde991b1-bcb5-4684-abab-31cea671bef5" name="Changes" comment="" />
+    <list default="true" id="bde991b1-bcb5-4684-abab-31cea671bef5" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/config/JndiResourceConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/config/JndiResourceConfig.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -175,7 +178,7 @@
       <workItem from="1666255238722" duration="8677000" />
       <workItem from="1666315747206" duration="1791000" />
       <workItem from="1666317616134" duration="2275000" />
-      <workItem from="1666326375732" duration="31380000" />
+      <workItem from="1666326375732" duration="31453000" />
     </task>
     <task id="LOCAL-00001" summary="she 프로젝트 복사">
       <created>1665481120409</created>
@@ -275,7 +278,14 @@
       <option name="project" value="LOCAL" />
       <updated>1666589569631</updated>
     </task>
-    <option name="localTasksCounter" value="15" />
+    <task id="LOCAL-00015" summary="관리자 개발">
+      <created>1666589816040</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1666589816040</updated>
+    </task>
+    <option name="localTasksCounter" value="16" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
