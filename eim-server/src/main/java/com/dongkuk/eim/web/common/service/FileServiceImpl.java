@@ -17,7 +17,7 @@ import org.apache.logging.log4j.Logger;
 import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-//import com.dongkuk.eim.web.cmon.vo.F‎ileVO;
+//import com.dongkuk.eim.web.common.vo.F‎ileVO;
 
 @Service("fileService")
 public class FileServiceImpl implements FileService

@@ -16,7 +16,7 @@ import com.dongkuk.eim.exception.BizException;
 import com.dongkuk.eim.web.stnd.service.MenuRoleMngService;
 
 @RestController
-@RequestMapping("/eim/sys")
+@RequestMapping("common./sys")
 public class MenuRoleMngController {
 
 	private final Logger log = LogManager.getLogger(this.getClass());

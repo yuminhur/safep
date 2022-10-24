@@ -4,7 +4,7 @@ import java.util.Map;
 
 import com.dongkuk.eim.exception.BizException;
 import org.springframework.web.multipart.MultipartFile;
-//import com.dongkuk.eim.web.cmon.vo.F‎ileVO;
+//import com.dongkuk.eim.web.common.vo.F‎ileVO;
 
 public interface FileService
 {

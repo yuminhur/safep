@@ -19,7 +19,7 @@ import java.util.Map;
  * ESG 지표 관리 API > 인덱스
  */
 @RestController
-@RequestMapping("/eim/api/esg")
+@RequestMapping("common./api/esg")
 public class IndexController {
 
 	private final Logger log = LogManager.getLogger(this.getClass());

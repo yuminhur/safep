@@ -17,7 +17,7 @@ import com.dongkuk.eim.api.domain.RtnMsg;
 import com.dongkuk.eim.api.service.AuthService;
 
 @RestController
-@RequestMapping("/eim")
+
 public class AuthController {
 
     @Autowired

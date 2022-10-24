@@ -19,7 +19,7 @@ import java.util.Map;
  * ESG 지표 관리 API > 키 이슈
  */
 @RestController
-@RequestMapping("/eim/api/esg")
+@RequestMapping("common./api/esg")
 public class KeyIssueController {
 
 	private final Logger log = LogManager.getLogger(this.getClass());

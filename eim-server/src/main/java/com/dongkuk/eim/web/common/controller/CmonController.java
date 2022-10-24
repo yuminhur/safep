@@ -16,8 +16,9 @@ import org.springframework.web.bind.annotation.RestController;
 import com.dongkuk.eim.web.common.service.CmonService;
 
 @RestController
-@RequestMapping("/eim")
+
 public class CmonController {
+
 	private final Logger log = LogManager.getLogger(this.getClass());
 
 	@Autowired

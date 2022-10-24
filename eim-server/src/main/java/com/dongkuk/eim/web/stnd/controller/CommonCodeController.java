@@ -18,7 +18,7 @@ import java.util.Map;
  * 공통코드
  */
 @RestController
-@RequestMapping("/eim/sys")
+@RequestMapping("common./sys")
 public class CommonCodeController {
 
 	private final Logger log = LogManager.getLogger(this.getClass());
