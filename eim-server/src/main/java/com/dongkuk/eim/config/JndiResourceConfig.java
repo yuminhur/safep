@@ -16,10 +16,10 @@ import javax.sql.DataSource;
 public class JndiResourceConfig {
 	private final Logger log = LogManager.getLogger(this.getClass());
 
-	@Value("${spring.datasource.primary.jndi-name:SHEM_EIM}")
+	@Value("${spring.datasource.eim.jndi-name:SHEM_EIM}")
 	private String eimJndiName;
 
-	@Value("${spring.datasource.primary.jndi-name:SHEM_MAIN}")
+	@Value("${spring.datasource.main.jndi-name:SHEM_MAIN}")
 	private String mainJndiName;
 
 	@Value("${spring.datasource.secondary.jndi-name:INSA}")
