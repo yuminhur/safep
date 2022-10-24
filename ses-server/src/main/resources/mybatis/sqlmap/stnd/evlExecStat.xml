@@ -198,6 +198,7 @@
 		                    FROM   SHEM_HEALTH.TB_SES_SRVY_TRGT X
 		                    WHERE  X.SRVY_NO           = ST.SRVY_NO
 		                    AND    X.TRGT_USER_ID      = ST.TRGT_USER_ID)
+        AND    ST.SRVY_PRCS_STAT_CD = 'INCPL'		                    
 		AND    ST.SRVY_NO   = #{srvyNo}
 	<if test ="trgtDivCd != '00' and trgtDivCd != '9900' ">
 		AND    OP.WORK_AREA = #{trgtDivCd}
