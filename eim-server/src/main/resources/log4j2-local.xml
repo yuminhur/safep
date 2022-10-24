@@ -3,7 +3,7 @@
 
 	<!-- FILE -->
     <Properties>
-   	    <Property name="logFilePath">/WAS/JEUS/logs/DEV_SHEM_MGT/APP</Property>
+   	    <Property name="logFilePath">/WAS/JEUS/logs/DEV_SHEM_EIM/APP</Property>
         <Property name="logFileName">eim-server</Property>
         <Property name="consoleLayout">%d{HH:mm:ss.SSS} [%thread] %-5level %logger{10} - %msg%n</Property>
         <Property name="fileLayout">%d{HH:mm:ss.SSS} [%thread] %-5level %logger{10} - %msg%n</Property>
