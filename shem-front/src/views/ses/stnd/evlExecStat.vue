@@ -87,6 +87,7 @@ import Button          from 'primevue/button'
 import TreeTable       from 'primevue/treetable'
 import { DateUtil, DATE_FORMAT_WITHOUT_DELIMETER} from '@/utils/dateUtil.js'
 import moment from 'moment'
+import { WebUtil } from '@/utils/webUtil'
 
 export default {
     mixins : [baseMixins],
@@ -194,7 +195,8 @@ export default {
                                       , sendDt       : ''          
                                       , sendUserId   : ''             
                                       , trgtUserCnt  : ''               
-                                      , workArea     : ''                
+                                      , workArea     : ''      
+                                      , srvyNo       : item.srvyNo            
 
                                 }
                             }]
@@ -239,6 +241,7 @@ export default {
                                     , sendUserId   : item.sendUserId               
                                     , trgtUserCnt  : item.trgtUserCnt                
                                     , workArea     : item.workArea      
+                                    , srvyNo       : item.srvyNo    
                             }
                         }
                         $this.codes.evlExecStatList[idx].children.push(childNode);
@@ -299,14 +302,16 @@ export default {
         //알림전송일자 체크
       , sendDtCheck(node){
             let $this = this;
+            
+            let parent = $this.codes.evlExecStatList.filter(item => item.data.srvyNo == node.data.srvyNo &&(item.data.mailSendAvailYn == 'N' || item.data.srvyEndYn == 'Y'));
             if ( node.data.workArea === '00') {
-                if(node.data.mailSendAvailYn == 'N' && node.data.sendDt != null || node.data.srvyEndYn == 'Y'){
+                if(node.data.mailSendAvailYn == 'N' ||node.data.srvyEndYn == 'Y'){
                     return true;
                 } else {
                     return false;
                 }
             } else {
-                if(node.data.notiTypeCd=='MAIL' && node.data.sendDt != null && $this.params.todayDt == node.data.sendDt.substr(0,10).replaceAll('-','')){  
+                if(parent.length > 0 || (node.data.notiTypeCd=='MAIL' && (node.data.sendDt != null && $this.params.todayDt == node.data.sendDt.substr(0,10).replaceAll('-','')))){  
                     return true;
                 }else{
                     return false;
