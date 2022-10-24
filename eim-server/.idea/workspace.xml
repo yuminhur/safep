@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bde991b1-bcb5-4684-abab-31cea671bef5" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/src/main/resources/application-dev.yml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application-dev.yml" afterDir="false" />
-    </list>
+    <list default="true" id="bde991b1-bcb5-4684-abab-31cea671bef5" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -177,7 +175,7 @@
       <workItem from="1666255238722" duration="8677000" />
       <workItem from="1666315747206" duration="1791000" />
       <workItem from="1666317616134" duration="2275000" />
-      <workItem from="1666326375732" duration="31126000" />
+      <workItem from="1666326375732" duration="31380000" />
     </task>
     <task id="LOCAL-00001" summary="she 프로젝트 복사">
       <created>1665481120409</created>
@@ -270,7 +268,14 @@
       <option name="project" value="LOCAL" />
       <updated>1666589498616</updated>
     </task>
-    <option name="localTasksCounter" value="14" />
+    <task id="LOCAL-00014" summary="관리자 개발">
+      <created>1666589569631</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1666589569631</updated>
+    </task>
+    <option name="localTasksCounter" value="15" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -279,6 +284,7 @@
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
     <option name="CHECK_NEW_TODO" value="false" />
+    <option name="LOCAL_CHANGES_DETAILS_PREVIEW_SHOWN" value="false" />
     <MESSAGE value="she 프로젝트 복사" />
     <MESSAGE value="초기설정" />
     <MESSAGE value="관리자 &gt; 시스템 개발" />

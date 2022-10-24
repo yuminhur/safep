@@ -9,9 +9,6 @@ spring:
     main:
       jndi-name: SHEM_MAIN
       expected-type: javax.sql.DataSource
-    secondary:
-      jndi-name: INSA
-      expected-type: javax.sql.DataSource 
 
 logging:
   config: classpath:log4j2-dev.xml
