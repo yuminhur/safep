@@ -109,7 +109,7 @@ export default {
 					this.initData();
 					this.noDataBase = '';
 
-					if (response.data['rtnCd'] === '00') {
+					if (response.data.rtnCd === '00') {
 						if (response.data['rtnData']['list'].length) {
 							$.each(response.data['rtnData']['list'], (index, item) => {
 								this.gridBase.push({
@@ -151,7 +151,7 @@ export default {
 
 			this.doPost('/sys/code/getCodeListAll.eim', this.params).then(
 				(response) => {
-					if (response.data['rtnCd'] === '00') {
+					if (response.data.rtnCd === '00') {
 						if (response.data['rtnData']['list'].length) {
 							$.each(response.data['rtnData']['list'], (index, item) => {
 								this.gridDetl.push({
@@ -200,7 +200,7 @@ export default {
 
 			await this.doPost('/sys/code/saveParentCodeList.eim', this.gridBase).then(
 				(response) => {
-					if (response.data['rtnCd'] === '00') {
+					if (response.data.rtnCd === '00') {
 						this.alert('저장되었습니다.');
 						this.getParentCodeList();
 					} else {
@@ -224,7 +224,7 @@ export default {
 
 			await this.doPost('/sys/code/saveCmonCdSpecList.eim', this.gridDetl).then(
 				(response) => {
-					if (response.data['rtnCd'] === '00') {
+					if (response.data.rtnCd === '00') {
 						this.alert('저장되었습니다.');
 						this.getCodeListAll();
 					} else {
@@ -253,7 +253,7 @@ export default {
 
 			await this.doPost('/sys/code/chkDupSaveBase.eim', paramBase).then(
 				(response) => {
-					if (response.data['rtnCd'] === '00') {
+					if (response.data.rtnCd === '00') {
 						if (response.data['rtnData']['dupCnt'] > 0) {
 							this.alert('이미 등록된 코드가 존재합니다.');
 							return (rtn = false);
@@ -293,7 +293,7 @@ export default {
 
 			await this.doPost('/sys/code/chkDupSaveDetl.eim', paramDetl).then(
 				(response) => {
-					if (response.data['rtnCd'] === '00') {
+					if (response.data.rtnCd === '00') {
 						if (response.data['rtnData']['dupCnt'] > 0) {
 							this.alert('이미 등록된 코드가 존재합니다.');
 							return (rtn = false);

@@ -70,8 +70,7 @@ export default {
 	},
 	watch: {
 		categorySeq() {
-			alert(1);
-			this.getList();
+			this.getKeyIssues();
 		},
 	},
 	mounted() {
@@ -127,8 +126,13 @@ export default {
 				},
 			);
 		},
-		async getList() {
-			await this.doPost('/api/esg/getKeyIssues.eim', this.searchParam).then(
+		// 키 이슈 목록 조회
+		async getKeyIssues() {
+			const p = {
+				categorySeq: this.categorySeq,
+				delYn: 'N',
+			};
+			await this.doPost('/api/esg/getKeyIssues.eim', p).then(
 				(response) => {
 					this.initData();
 					this.noDataBase = '';
@@ -154,19 +158,23 @@ export default {
 			);
 		},
 		// 저장
-		async saveList() {
+		async saveKeyIssues() {
 			const b = this.validateForm();
 			if (!b) {
 				return false;
 			}
 
-			this.keyIssues.forEach((o, i) => (o.orderNo = i + 1));
+			this.keyIssues.forEach((o, i) => {
+				o.categorySeq = this.categorySeq;
+				o.orderNo = i + 1;
+				if (o.crud === 'U') o.updateId = this.userId;
+			});
 
-			await this.doPost('/api/esg/saveCategories.eim', this.keyIssues).then(
+			await this.doPost('/api/esg/saveKeyIssues.eim', this.keyIssues).then(
 				(response) => {
-					if (response.data['rtnCd'] === '00') {
+					if (response.data.rtnCd === '00') {
 						this.alert('저장되었습니다.');
-						this.getList();
+						this.getKeyIssues();
 					} else {
 						this.alert(response.data.rtnMsg);
 					}
@@ -179,7 +187,7 @@ export default {
 		// 유효성 체크
 		validateForm() {
 			const b = this.keyIssues.some((row, i) => {
-				if (row.categoryNm.trim() === '') {
+				if (row.keyIssueNm.trim() === '') {
 					this.alert(i + 1 + ' 번째 행 카테고리명을 입력해 주세요.');
 					return true;
 				}
@@ -216,9 +224,9 @@ export default {
 						class="p-inputtext-sm"
 						type="text"
 						placeholder="메뉴번호 또는 메뉴명 검색"
-						@keyup.enter="getList()"
+						@keyup.enter="getKeyIssues()"
 					/>
-					<a href="#none" @click.prevent="getList()">검색</a>
+					<a href="#none" @click.prevent="getKeyIssues()">검색</a>
 				</div>
 				<div class="line"></div>
 
@@ -280,6 +288,7 @@ export default {
 									v-model="row.data.chkYn"
 									true-value="Y"
 									false-value="N"
+									:binary="true"
 									v-if="row.data.crud == 'I'"
 								/>
 							</template>
@@ -315,7 +324,10 @@ export default {
 						</template>
 					</DataTable>
 				</div>
-				<a href="#none" class="btn_next_m center" @click.prevent="saveList()"
+				<a
+					href="#none"
+					class="btn_next_m center"
+					@click.prevent="saveKeyIssues()"
 					>저장</a
 				>
 			</div>

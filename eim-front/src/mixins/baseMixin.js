@@ -52,6 +52,45 @@ const baseMixin = {
 		// },
 	},
 	methods: {
+		// 공통코드 조회
+		async getCommonCodes(parentCodeId) {
+			// let o = {};
+			// if (typeof opts === 'object') {
+			// 	o = opts;
+			// } else {
+			// 	o.parentCodeId = opts;
+			// }
+			// const options = {
+			// 	defaultText: '-- 선택 --',
+			// 	useDefault
+			// 	...o,
+			// };
+
+			const p = {
+				parentCodeId,
+			};
+			return this.doPost('/sys/code/getCodeList.eim', p).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						const list = response.data.rtnData.list;
+						//
+						// list.unshift({
+						// 	codeCd: '',
+						// 	codeNm: '-- 선택하세요 --',
+						// });
+
+						return list;
+					} else {
+						this.alert(response.data.rtnMsg);
+						return null;
+					}
+				},
+				(error) => {
+					this.alert(error.response.data.rtnMsg);
+					return null;
+				},
+			);
+		},
 		// 이미지 경로
 		imgSrc() {
 			return require('@/static/img/custom/h_logo.png');

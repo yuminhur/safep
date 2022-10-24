@@ -94,7 +94,7 @@ export default {
 					this.initData();
 					this.noDataBase = '';
 
-					if (response.data['rtnCd'] == '00') {
+					if (response.data.rtnCd == '00') {
 						if (response.data['rtnData']['menuBaseList'].length) {
 							response.data['rtnData']['menuBaseList'].forEach((item) => {
 								this.gridBase.push({
@@ -134,7 +134,7 @@ export default {
 			let paramBase = this.gridBase;
 			await this.doPost('/sys/menuMng/saveMenuBaseList.eim', paramBase).then(
 				(response) => {
-					if (response.data['rtnCd'] == '00') {
+					if (response.data.rtnCd == '00') {
 						this.alert('저장되었습니다.');
 						this.searchMenuBase();
 					} else {
@@ -173,7 +173,7 @@ export default {
 
 			await this.doPost('/sys/menuMng/chkDupSaveBase.eim', paramBase).then(
 				(response) => {
-					if (response.data['rtnCd'] == '00') {
+					if (response.data.rtnCd == '00') {
 						if (response.data['rtnData']['dupCnt'] > 0) {
 							this.alert('이미 등록된 코드가 존재합니다.');
 							return (rtn = false);

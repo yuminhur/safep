@@ -4,7 +4,7 @@
 // })
 
 module.exports = {
-	publicPath: '/eim/',
+	// publicPath: '/eim/',
 	lintOnSave: false,
 	pages: {
 		index: {

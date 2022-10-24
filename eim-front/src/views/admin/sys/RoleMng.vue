@@ -75,7 +75,7 @@ export default {
 					this.initData();
 					this.noDataBase = '';
 
-					if (response.data['rtnCd'] === '00') {
+					if (response.data.rtnCd === '00') {
 						if (response.data['rtnData']['roleBaseList'].length) {
 							$.each(
 								response.data['rtnData']['roleBaseList'],
@@ -117,7 +117,7 @@ export default {
 			}));
 			await this.doPost('/sys/roleMng/saveRoleBaseList.eim', params).then(
 				(response) => {
-					if (response.data['rtnCd'] === '00') {
+					if (response.data.rtnCd === '00') {
 						this.alert('저장되었습니다.');
 						this.searchRoleBase();
 					} else {
@@ -148,7 +148,7 @@ export default {
 
 			await this.doPost('/sys/roleMng/chkDupSaveBase.eim', paramBase).then(
 				(response) => {
-					if (response.data['rtnCd'] === '00') {
+					if (response.data.rtnCd === '00') {
 						if (response.data['rtnData']['dupCnt'] > 0) {
 							this.alert('이미 등록된 코드가 존재합니다.');
 							return (rtn = false);

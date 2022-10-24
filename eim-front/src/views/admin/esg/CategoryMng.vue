@@ -132,11 +132,14 @@ export default {
 				return false;
 			}
 
-			this.categories.forEach((o, i) => (o.orderNo = i + 1));
+			this.categories.forEach((o, i) => {
+				o.orderNo = i + 1;
+				if (o.crud === 'U') o.updateId = this.userId;
+			});
 
 			await this.doPost('/api/esg/saveCategories.eim', this.categories).then(
 				(response) => {
-					if (response.data['rtnCd'] === '00') {
+					if (response.data.rtnCd === '00') {
 						this.alert('저장되었습니다.');
 						this.getList();
 					} else {
@@ -232,6 +235,7 @@ export default {
 									v-model="row.data.chkYn"
 									true-value="Y"
 									false-value="N"
+									:binary="true"
 									v-if="row.data.crud == 'I'"
 								/>
 							</template>
