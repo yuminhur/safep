@@ -5,10 +5,6 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="bde991b1-bcb5-4684-abab-31cea671bef5" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom-dev.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom-dev.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/config/JndiResourceConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/dongkuk/eim/config/JndiResourceConfig.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/application-dev.yml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application-dev.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -181,7 +177,7 @@
       <workItem from="1666255238722" duration="8677000" />
       <workItem from="1666315747206" duration="1791000" />
       <workItem from="1666317616134" duration="2275000" />
-      <workItem from="1666326375732" duration="30868000" />
+      <workItem from="1666326375732" duration="31126000" />
     </task>
     <task id="LOCAL-00001" summary="she 프로젝트 복사">
       <created>1665481120409</created>
@@ -260,7 +256,21 @@
       <option name="project" value="LOCAL" />
       <updated>1666588820971</updated>
     </task>
-    <option name="localTasksCounter" value="12" />
+    <task id="LOCAL-00012" summary="관리자 개발">
+      <created>1666589358794</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1666589358794</updated>
+    </task>
+    <task id="LOCAL-00013" summary="관리자 개발">
+      <created>1666589498616</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1666589498616</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
