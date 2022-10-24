@@ -40,4 +40,11 @@
 	)    
     </insert>
     
+    <delete id="deleteTbShemFile">
+    UPDATE SHEM_MAIN.TB_SHEM_FILE SF
+    SET    SF.DEL_YN = 'Y'
+    WHERE  1=1
+    AND    FILE_NO = #{fileNo}
+    </delete>
+    
 </mapper>
