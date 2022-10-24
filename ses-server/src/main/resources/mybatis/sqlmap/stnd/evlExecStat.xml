@@ -172,6 +172,28 @@
 	</select>
 	
 	<select id="searchTrgtInfo" resultType="MybatisMap">
+	   SELECT OP.DISPLAY_NAME
+		     ,SB.SRVY_PER_FR
+		     ,SB.SRVY_PER_TO
+		     ,SB.SRVY_NM
+		     ,OP.SOCIAL_PER_ID AS TRGT_USER_ID
+		     ,'INCPL'          AS SRVY_PRCS_STAT_CD
+		     ,CASE OP.WORK_AREA WHEN '01'   THEN '01'
+		                        WHEN '1100' THEN '01'
+		                        WHEN '1200' THEN '1200'
+		                        WHEN '1300' THEN '1300'
+		                        WHEN '1400' THEN '1400'
+		                        WHEN '1500' THEN '1500'
+		                        WHEN '1600' THEN '1600'
+		                        ELSE '9900' 
+		      END AS WORK_AREA
+		FROM  SHEM_MAIN.ORG_PERSON OP
+		      CROSS JOIN SHEM_HEALTH.TB_SES_SRVY_BASE SB
+		WHERE 1=1
+		AND   SB.DEL_YN  = 'N'
+		AND   SB.SRVY_NO = #{srvyNo}
+		AND   OP.ORG_ID  = 'DKS50143379'
+		UNION
 		SELECT OP.DISPLAY_NAME
 		      ,SB.SRVY_PER_FR
 		      ,SB.SRVY_PER_TO
@@ -186,25 +208,25 @@
 		                         WHEN '1500' THEN '1500'
 		                         WHEN '1600' THEN '1600'
 		                         ELSE '9900' 
-		       END AS WORK_AREA
-		FROM   SHEM_HEALTH.TB_SES_SRVY_TRGT ST
-		       INNER JOIN SHEM_MAIN.ORG_PERSON OP
-		               ON  OP.SOCIAL_PER_ID = ST.TRGT_USER_ID
-		       INNER JOIN SHEM_HEALTH.TB_SES_SRVY_BASE SB
-		               ON  SB.SRVY_NO = ST.SRVY_NO         
-		WHERE  1=1
-		AND    ST.DEL_YN  = 'N'
-		AND    ST.SRVY_RD = (SELECT MAX(SRVY_RD)
-		                    FROM   SHEM_HEALTH.TB_SES_SRVY_TRGT X
-		                    WHERE  X.SRVY_NO           = ST.SRVY_NO
-		                    AND    X.TRGT_USER_ID      = ST.TRGT_USER_ID)
-        AND    ST.SRVY_PRCS_STAT_CD = 'INCPL'		                    
-		AND    ST.SRVY_NO   = #{srvyNo}
+		      END AS WORK_AREA
+		FROM  SHEM_HEALTH.TB_SES_SRVY_TRGT ST
+		      INNER JOIN SHEM_MAIN.ORG_PERSON OP
+		              ON  OP.SOCIAL_PER_ID = ST.TRGT_USER_ID
+		      INNER JOIN SHEM_HEALTH.TB_SES_SRVY_BASE SB
+		              ON  SB.SRVY_NO = ST.SRVY_NO         
+		WHERE 1=1
+		AND   ST.DEL_YN  = 'N'
+		AND   ST.SRVY_RD = (SELECT MAX(SRVY_RD)
+		                   FROM   SHEM_HEALTH.TB_SES_SRVY_TRGT X
+		                   WHERE  X.SRVY_NO           = ST.SRVY_NO
+		                   AND    X.TRGT_USER_ID      = ST.TRGT_USER_ID)
+        AND   ST.SRVY_PRCS_STAT_CD = 'INCPL'		                    
+		AND   ST.SRVY_NO   = #{srvyNo}
 	<if test ="trgtDivCd != '00' and trgtDivCd != '9900' ">
-		AND    OP.WORK_AREA = #{trgtDivCd}
+		AND   OP.WORK_AREA = #{trgtDivCd}
 	</if>
 	<if test ="trgtDivCd == '9900' ">
-		AND    (OP.WORK_AREA NOT IN('01','1100','1200','1300','1400','1500','1600') OR OP.WORK_AREA IS NULL)
+		AND   (OP.WORK_AREA NOT IN('01','1100','1200','1300','1400','1500','1600') OR OP.WORK_AREA IS NULL)
 	</if>
 	</select>
 	<!--알림이력 insert-->	
