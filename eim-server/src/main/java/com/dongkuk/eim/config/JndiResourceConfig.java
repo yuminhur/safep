@@ -18,41 +18,53 @@ import lombok.extern.slf4j.Slf4j;
 
 @Configuration
 @Profile("!local")
-public class JndiResourceConfig
-{
+public class JndiResourceConfig {
 	private final Logger log = LogManager.getLogger(this.getClass());
-	
+
 	@Value("${spring.datasource.primary.jndi-name:SHEM_EIM}")
-	private String shemJndiName;
-	
+	private String eimJndiName;
+
+	@Value("${spring.datasource.primary.jndi-name:SHEM_MAIN}")
+	private String mainJndiName;
+
 	@Value("${spring.datasource.secondary.jndi-name:INSA}")
 	private String insaJndiName;
-	
-	@Bean(name="eimDataSource")
+
+	@Bean(name = "eimDataSource")
 	@Primary
-    public DataSource eimDataSource() throws IllegalArgumentException, NamingException
-    {
-		log.debug("jndiName : {}", shemJndiName);
-        JndiObjectFactoryBean bean = new JndiObjectFactoryBean();	// create JNDI data source
-        bean.setJndiName(shemJndiName);								// jndiDataSource is name of JNDI data source 
-        bean.setProxyInterface(DataSource.class);
-        bean.setLookupOnStartup(false);
-        bean.afterPropertiesSet();
-        return (DataSource) bean.getObject();
-    }
-	
-	@Bean(name="insaDataSource")
-    public DataSource insaDataSource() throws IllegalArgumentException, NamingException
-    {
+	public DataSource eimDataSource() throws IllegalArgumentException, NamingException {
+		log.debug("jndiName : {}", eimJndiName);
+		JndiObjectFactoryBean bean = new JndiObjectFactoryBean();    // create JNDI data source
+		bean.setJndiName(eimJndiName);                                // jndiDataSource is name of JNDI data source
+		bean.setProxyInterface(DataSource.class);
+		bean.setLookupOnStartup(false);
+		bean.afterPropertiesSet();
+		return (DataSource) bean.getObject();
+	}
+
+	@Bean(name = "mainDataSource")
+	@Primary
+	public DataSource mainDataSource() throws IllegalArgumentException, NamingException {
+		log.debug("jndiName : {}", mainJndiName);
+		JndiObjectFactoryBean bean = new JndiObjectFactoryBean();    // create JNDI data source
+		bean.setJndiName(mainJndiName);                                // jndiDataSource is name of JNDI data source
+		bean.setProxyInterface(DataSource.class);
+		bean.setLookupOnStartup(false);
+		bean.afterPropertiesSet();
+		return (DataSource) bean.getObject();
+	}
+
+	@Bean(name = "insaDataSource")
+	public DataSource insaDataSource() throws IllegalArgumentException, NamingException {
 		log.debug("jndiName : {}", insaJndiName);
-        JndiObjectFactoryBean bean = new JndiObjectFactoryBean();	// create JNDI data source
-        bean.setJndiName(insaJndiName);								// jndiDataSource is name of JNDI data source 
-        bean.setProxyInterface(DataSource.class);
-        bean.setLookupOnStartup(false);
-        bean.afterPropertiesSet();
-        return (DataSource) bean.getObject();
-    }
-	
+		JndiObjectFactoryBean bean = new JndiObjectFactoryBean();    // create JNDI data source
+		bean.setJndiName(insaJndiName);                                // jndiDataSource is name of JNDI data source
+		bean.setProxyInterface(DataSource.class);
+		bean.setLookupOnStartup(false);
+		bean.afterPropertiesSet();
+		return (DataSource) bean.getObject();
+	}
+
 //	@Bean(name="eimDataSource")
 //	@Primary
 //	@ConfigurationProperties(prefix="spring.datasource.primary")
@@ -65,6 +77,6 @@ public class JndiResourceConfig
 //	public FactoryBean secondaryDataSource() {
 //	    return new JndiObjectFactoryBean();
 //	}
-	
+
 
 }
