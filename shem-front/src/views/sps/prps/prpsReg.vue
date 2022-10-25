@@ -308,6 +308,9 @@ export default {
             $this.imprAftrFileList.forEach(item => formData.append("aftrFiles", item));
             $this.atchFileList.forEach(item => formData.append("atchFiles", item));
         
+            console.log('jcw $this.prpsCntnFileList :: ', $this.prpsCntnFileList);
+            console.log('jcw formData :: ', formData);
+            console.log('jcw formData :: ', formData.cntnFiles);
 
             $this.prpsInfo.prpsRegDt = DateUtil.getFormatDate($this.prpsInfo.prpsRegDt, 'YYYYMMDD');
             
@@ -394,7 +397,7 @@ export default {
             $this.prpsInfo.imprBefrCntn = '';
             $this.prpsInfo.imprAftrCntn = '';
 
-            $this.prpsCntnFileList      = [];
+            // $this.prpsCntnFileList      = [];
             $this.imprBefrFileList      = [];
             $this.imprAftrFileList      = [];
             $this.atchFileList          = [];
