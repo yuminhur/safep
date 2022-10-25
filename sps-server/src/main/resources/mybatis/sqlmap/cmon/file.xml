@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="file">
+    
+    <insert id="insertTbSpsImgFile" parameterType="MybatisMap">
+	<selectKey keyProperty="seq" resultType="int" order="BEFORE">
+    SELECT      NVL(MAX(SEQ), 0)+1 AS SEQ
+	FROM        SHEM_SAFETY.TB_SPS_IMG_FILE
+	WHERE       PRPS_NO = ${prpsNo}
+    </selectKey>    
+	INSERT INTO SHEM_SAFETY.TB_SPS_IMG_FILE
+            (
+            PRPS_NO,
+            SEQ,
+            IMG_TYPE_CD,
+            FILE_NO,
+            CREAT_USER_ID,
+            UPDATE_USER_ID
+            )
+            VALUES
+            (
+            ${prpsNo},
+            ${seq},
+            #{imgTypeCd},
+            ${fileNo},
+            #{creatUserId},
+            #{updateUserId}            
+            ) 
+    </insert>
+    
+</mapper>

@@ -1,25 +1,31 @@
 package com.dksys.shem.api.feign.client;
 
-import java.util.Map;
+import java.util.List;
 
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.dksys.shem.api.domain.RtnMsg;
 import com.dksys.shem.exception.BizException;
+import com.dksys.shem.web.cmon.vo.FileVO;
 
 //@FeignClient(name="${feign.name}", url="${feign.url}"/*, fallback=CustomFeignError.class*/ )
 @FeignClient(name="shem-server", url="${feign.url}")
 public interface ShemMainFeignClient {
 	
 	@RequestMapping(method = RequestMethod.POST, value = "/V1/filesUpload.sm", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-	Map<String, Object> filesUpload(@RequestPart MultipartFile[] cntnFiles													  
+	RtnMsg<List<String>> filesUpload(@RequestPart MultipartFile[] cntnFiles													  
 								  , @RequestParam String sysDivCd
 								  , @RequestParam String subDiv
 								 	) throws BizException;
+	
+//	@RequestMapping(method = RequestMethod.POST, value = "/V1/filesUpload.sm", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+//	RtnMsg<List<String>> filesUploadTest(@ModelAttribute FileVO files) throws BizException;
 
 }

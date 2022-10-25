@@ -1,5 +1,8 @@
 package com.dksys.shem.web.prps.service;
 
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 
 import javax.annotation.Resource;
@@ -11,8 +14,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.dksys.shem.api.domain.RtnMsg;
 import com.dksys.shem.api.feign.service.ShemMainFeignService;
 import com.dksys.shem.exception.BizException;
+import com.dksys.shem.web.cmon.vo.FileVO;
 
 @Service("prpsRegService")
 public class PrpsRegServiceImpl implements PrpsRegService {
@@ -52,19 +57,67 @@ public class PrpsRegServiceImpl implements PrpsRegService {
 		log.debug("prpsRegServiceImpl(aftrFiles얌):"+aftrFiles.length);
 		log.debug("prpsRegServiceImpl(atchFiles얌):"+atchFiles.length);
 		log.debug("prpsRegServiceImpl(params얌):"+params);
+
+		RtnMsg<List<String>> rtnMsg = new RtnMsg<>();
 		
-		String subDiv = "PRPS";		
+		String subDiv = "PRPS";
 		
-		if(cntnFiles.length != 0) {
-			shemMainFeignService.filesUpload(cntnFiles, subDiv);
+		if(cntnFiles.length != 0) {		
 			
+			rtnMsg = shemMainFeignService.filesUpload(cntnFiles, subDiv);
+			
+//			FileVO fileVo = new FileVO();
+//			
+//			fileVo.setFiles(cntnFiles);
+//			fileVo.setImgTypeCd("CNTN");
+//			fileVo.setSubDiv("PRPS");
+//			fileVo.setSysDivCd("SPS");
+//			
+//			FileVO fileVo1 = new FileVO();
+//			
+//			fileVo1.setFiles(befrFiles);
+//			fileVo1.setImgTypeCd("BEFR");
+//			fileVo1.setSubDiv("PRPS");
+//			fileVo1.setSysDivCd("SPS");
+//			
+//			FileVO fileVo2 = new FileVO();			
+//			
+//			fileVo2.setFiles(aftrFiles);
+//			fileVo2.setImgTypeCd("AFTR");
+//			fileVo2.setSubDiv("PRPS");
+//			fileVo2.setSysDivCd("SPS");
+//			
+//			FileVO fileVo3 = new FileVO();
+//			
+//			fileVo3.setFiles(atchFiles);
+//			fileVo3.setImgTypeCd("ATCH");
+//			fileVo3.setSubDiv("PRPS");
+//			fileVo3.setSysDivCd("SPS");
+//			
+//			shemMainFeignService.filesUploadTest(fileVo 리스트로);
+					
+			if(!"00".equals(rtnMsg.getRtnCd())) {
+				// rollback
+			} else {
+				// TB_SPS_IMG_FILE 저장 처리
+				params.put("imgTypeCd", "CNTN");
+
+				log.info("jcw for 전 params :: {} ", params);
+				for(String fileNo : rtnMsg.getRtnData()) {
+					params.put("fileNo", fileNo);
+					dao.insert("file.insertTbSpsImgFile", params);
+				}
+			}			
 		}
+		
 		if(befrFiles.length != 0) {
 			shemMainFeignService.filesUpload(befrFiles, subDiv);
 		}
+		
 		if(aftrFiles.length != 0) {
 			shemMainFeignService.filesUpload(aftrFiles, subDiv);
 		}
+		
 		if(atchFiles.length != 0) {
 			shemMainFeignService.filesUpload(atchFiles, subDiv);
 		}
