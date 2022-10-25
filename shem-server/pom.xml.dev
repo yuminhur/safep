@@ -112,12 +112,6 @@
 			<artifactId>spring-boot-starter-security</artifactId>
 		</dependency>
 		
-		<!-- Batch -->
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-batch</artifactId>
-		</dependency>
-		
 		<!-- JwtToken -->
 		<dependency>
 			<groupId>com.auth0</groupId>
