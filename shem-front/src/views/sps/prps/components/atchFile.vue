@@ -33,14 +33,14 @@ export default {
             }
         }
     },
-    getFiles(files){
-            let $this = this;
-            $this.$emit('update:atchFileList',files);           
-    },
     methods: {
         init: function() {
 
-        }
+        },
+        getFiles(files){
+                let $this = this;
+                $this.$emit('update:atchFileList',files);           
+        },
     },
     watch: {
     
