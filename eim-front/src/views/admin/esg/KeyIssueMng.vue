@@ -11,16 +11,11 @@ import Row from 'primevue/row';
 import ColumnGroup from 'primevue/columngroup';
 import Column from 'primevue/column';
 import Checkbox from 'primevue/checkbox';
-import { SessionUtil } from '@/utils/sessionUtil';
-import InputNumber from 'primevue/inputnumber';
-
 import Toolbar from 'primevue/toolbar';
-import Button from 'primevue/button';
 
 export default {
 	components: {
 		InputText,
-		InputNumber,
 		Dropdown,
 		DataTable,
 		Row,
@@ -28,7 +23,6 @@ export default {
 		Column,
 		Checkbox,
 		Toolbar,
-		Button,
 	},
 	data() {
 		return {
@@ -218,34 +212,45 @@ export default {
 		<div class="box_wrap">
 			<div class="border_box">
 				<div class="input_lg">
-					<span class="dot_text">키 이슈명</span>
-					<InputText
-						v-model="searchParam.keyIssueNm"
-						class="p-inputtext-sm"
+					<span class="dot_text">카테고리</span>
+					<Dropdown
+						v-model="categorySeq"
+						class="p-inputtext-sm ml-2"
 						type="text"
-						placeholder="메뉴번호 또는 메뉴명 검색"
-						@keyup.enter="getKeyIssues()"
+						:options="categories"
+						option-value="categorySeq"
+						option-label="categoryNm"
+						placeholder="선택해 주세요."
+						style="width: 20em"
 					/>
-					<a href="#none" @click.prevent="getKeyIssues()">검색</a>
+					<!--					<span class="dot_text">키 이슈명</span>-->
+					<!--					<InputText-->
+					<!--						v-model="searchParam.keyIssueNm"-->
+					<!--						class="p-inputtext-sm"-->
+					<!--						type="text"-->
+					<!--						placeholder="메뉴번호 또는 메뉴명 검색"-->
+					<!--						@keyup.enter="getKeyIssues()"-->
+					<!--					/>-->
+					<!--					<a href="#none" @click.prevent="getKeyIssues()">검색</a>-->
 				</div>
 				<div class="line"></div>
 
-				<Toolbar class="mb-4">
-					<template #start>
-						카테고리:
-						<Dropdown
-							v-model="categorySeq"
-							class="p-inputtext-sm ml-2"
-							type="text"
-							:options="categories"
-							option-value="categorySeq"
-							option-label="categoryNm"
-							placeholder="선택해 주세요."
-							style="width: 20em"
-						/>
-					</template>
-					<template #end></template>
-				</Toolbar>
+				<!--				<Toolbar class="mb-4">-->
+				<!--					<template #start>-->
+				<!--						카테고리:-->
+				<!--						<Dropdown-->
+				<!--							v-model="categorySeq"-->
+				<!--							class="p-inputtext-sm ml-2"-->
+				<!--							type="text"-->
+				<!--							:options="categories"-->
+				<!--							option-value="categorySeq"-->
+				<!--							option-label="categoryNm"-->
+				<!--							placeholder="선택해 주세요."-->
+				<!--							style="width: 20em"-->
+				<!--						/>-->
+				<!--					</template>-->
+				<!--					<template #end></template>-->
+				<!--				</Toolbar>-->
 
 				<div class="header_btns" style="text-align: right">
 					<a class="table_icons" @click="addRow()"

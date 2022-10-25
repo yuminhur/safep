@@ -322,47 +322,71 @@ export default {
 		<div class="box_wrap">
 			<div class="border_box">
 				<div class="input_lg">
-					<span class="dot_text">인덱스명</span>
-					<InputText
-						v-model="searchParam.indexNm"
+					<span class="dot_text">카테고리</span>
+					<Dropdown
+						id="search-category-seq"
+						v-model="categorySeq"
+						class="p-inputtext-sm mr-2"
+						type="text"
+						:options="categories"
+						option-value="categorySeq"
+						option-label="categoryNm"
+						placeholder="선택해 주세요."
+						style="width: 12em"
+					/>
+					<span class="dot_text">키 이슈</span>
+					<Dropdown
+						id="search-key-issue-seq"
+						v-model="keyIssueSeq"
 						class="p-inputtext-sm"
 						type="text"
-						placeholder="메뉴번호 또는 메뉴명 검색"
-						@keyup.enter="getKeyIssues()"
+						:options="keyIssues"
+						option-value="keyIssueSeq"
+						option-label="keyIssueNm"
+						placeholder="선택해 주세요."
+						style="width: 20em"
 					/>
-					<a href="#none" @click.prevent="getKeyIssues()">검색</a>
+					<!--					<span class="dot_text">인덱스명</span>-->
+					<!--					<InputText-->
+					<!--						v-model="searchParam.indexNm"-->
+					<!--						class="p-inputtext-sm"-->
+					<!--						type="text"-->
+					<!--						placeholder="메뉴번호 또는 메뉴명 검색"-->
+					<!--						@keyup.enter="getKeyIssues()"-->
+					<!--					/>-->
+					<!--					<a href="#none" @click.prevent="getKeyIssues()">검색</a>-->
 				</div>
 				<div class="line"></div>
 
-				<Toolbar class="mb-4">
-					<template #start>
-						<label for="search-category-seq">카테고리:</label>
-						<Dropdown
-							id="search-category-seq"
-							v-model="categorySeq"
-							class="p-inputtext-sm mr-2"
-							type="text"
-							:options="categories"
-							option-value="categorySeq"
-							option-label="categoryNm"
-							placeholder="선택해 주세요."
-							style="width: 12em"
-						/>
-						<label for="search-key-issue-seq">키 이슈:</label>
-						<Dropdown
-							id="search-key-issue-seq"
-							v-model="keyIssueSeq"
-							class="p-inputtext-sm ml-2"
-							type="text"
-							:options="keyIssues"
-							option-value="keyIssueSeq"
-							option-label="keyIssueNm"
-							placeholder="선택해 주세요."
-							style="width: 20em"
-						/>
-					</template>
-					<template #end></template>
-				</Toolbar>
+				<!--				<Toolbar class="mb-4">-->
+				<!--					<template #start>-->
+				<!--						<label for="search-category-seq">카테고리:</label>-->
+				<!--						<Dropdown-->
+				<!--							id="search-category-seq"-->
+				<!--							v-model="categorySeq"-->
+				<!--							class="p-inputtext-sm mr-2"-->
+				<!--							type="text"-->
+				<!--							:options="categories"-->
+				<!--							option-value="categorySeq"-->
+				<!--							option-label="categoryNm"-->
+				<!--							placeholder="선택해 주세요."-->
+				<!--							style="width: 12em"-->
+				<!--						/>-->
+				<!--						<label for="search-key-issue-seq">키 이슈:</label>-->
+				<!--						<Dropdown-->
+				<!--							id="search-key-issue-seq"-->
+				<!--							v-model="keyIssueSeq"-->
+				<!--							class="p-inputtext-sm ml-2"-->
+				<!--							type="text"-->
+				<!--							:options="keyIssues"-->
+				<!--							option-value="keyIssueSeq"-->
+				<!--							option-label="keyIssueNm"-->
+				<!--							placeholder="선택해 주세요."-->
+				<!--							style="width: 20em"-->
+				<!--						/>-->
+				<!--					</template>-->
+				<!--					<template #end></template>-->
+				<!--				</Toolbar>-->
 
 				<div class="header_btns" style="text-align: right">
 					<a class="table_icons" @click="addRow()"

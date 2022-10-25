@@ -11,7 +11,6 @@ import Row from 'primevue/row';
 import ColumnGroup from 'primevue/columngroup';
 import Column from 'primevue/column';
 import Checkbox from 'primevue/checkbox';
-// import { SessionUtil } from '@/utils/sessionUtil';
 import InputNumber from 'primevue/inputnumber';
 
 import Toolbar from 'primevue/toolbar';
@@ -57,73 +56,26 @@ export default {
 			categorySeq: null,
 			keyIssues: [],
 			keyIssueSeq: null,
-			indices: [],
+			list: [],
 			noDataBase: '',
-			// 단위
-			unitCodeCds: [],
-			// 주관부서 팝업
-			orgList: [],
-			isOpenOrgPopup: false,
-			orgPopupRow: null,
-			selectedOrgs: null,
-			ynCdList: [
-				{
-					key: 'Y',
-					val: '예',
-				},
-				{
-					key: 'N',
-					val: '아니오',
-				},
-			],
 		};
 	},
 	computed: {
 		newList() {
-			return this.indices.filter((o) => o.crud === 'I');
-		},
-		allChecked: {
-			get: function () {
-				return (
-					this.newList.length &&
-					this.newList.length ===
-						this.newList.filter((o) => o.chkYn === 'Y').length
-				);
-			},
-			set: function (b) {
-				this.newList.forEach((o) => (o.chkYn = b ? 'Y' : 'N'));
-			},
-		},
-		categoryNm() {
-			return this.categories.find((o) => o.categorySeq === this.categorySeq)
-				.categoryNm;
-		},
-		keyIssueNm() {
-			return this.keyIssues.find((o) => o.keyIssueSeq === this.keyIssueSeq)
-				.keyIssueNm;
+			return this.list.filter((o) => o.crud === 'I');
 		},
 	},
-	watch: {
-		categorySeq() {
-			this.getKeyIssues();
-		},
-		keyIssueSeq() {
-			this.getIndices();
-		},
-	},
+	watch: {},
 	mounted() {
 		this.init();
 	},
 	methods: {
 		async init() {
-			this.unitCodeCds = await this.getCommonCodes('UNIT');
-			await this.getOrgTree();
-			this.getCategories();
 			this.initData();
+			this.unitCodeCds = await this.getCommonCodes('UNIT');
+			await this.getIndices();
 		},
 		initData() {
-			this.indices = [];
-
 			if (WebUtil.isNotNull(this.userId)) {
 				this.searchParam.userId = this.userId;
 			} else {
@@ -149,86 +101,10 @@ export default {
 				},
 			);
 		},
-		// 부서 목록 조회
-		async getOrgTree() {
-			this.doPost('/common/getOrgTree.eim', {}).then(
-				(response) => {
-					this.orgList = response.data.rtnData;
-				},
-				(error) => {
-					console.log(error);
-				},
-			);
-		},
-		getRowObject() {
-			return {
-				crud: 'I',
-				chkYn: 'N',
-				indexSeq: null,
-				categorySeq: this.categorySeq,
-				categoryNm: this.categoryNm,
-				keyIssueSeq: this.keyIssueSeq,
-				keyIssueNm: this.keyIssueNm,
-				indexNm: '',
-				indexDesc: '',
-				unitCodeCd: 'NONE',
-				orderNo: null,
-				orgId: null,
-				orgNm: '',
-				useYn: 'Y',
-				delYn: 'N',
-				createId: this.userId,
-				updateId: null,
-			};
-		},
-		// 카테고리 목록 조회
-		async getCategories() {
-			const p = {
-				useYn: 'Y',
-				delYn: 'N',
-			};
-			await this.doPost('/esg/getCategories.eim', p).then(
-				(response) => {
-					if (response.data.rtnCd === '00') {
-						const list = response.data.rtnData.list;
-						this.categories = list;
-						this.categorySeq = list[0].categorySeq;
-					} else {
-						this.alert(response.data.rtnMsg);
-					}
-				},
-				(error) => {
-					alert(error.response.data.rtnMsg);
-				},
-			);
-		},
-		// 키 이슈 목록 조회
-		async getKeyIssues() {
-			const p = {
-				categorySeq: this.categorySeq,
-				useYn: 'Y',
-				delYn: 'N',
-			};
-			await this.doPost('/esg/getKeyIssues.eim', p).then(
-				(response) => {
-					if (response.data.rtnCd === '00') {
-						const list = response.data.rtnData.list;
-						this.keyIssues = list;
-						this.keyIssueSeq = list[0].keyIssueSeq;
-					} else {
-						this.alert(response.data.rtnMsg);
-					}
-				},
-				(error) => {
-					alert(error.response.data.rtnMsg);
-				},
-			);
-		},
 		// 인덱스 목록 조회
 		async getIndices() {
 			const p = {
-				keyIssueSeq: this.keyIssueSeq,
-				indexNm: this.searchParam.indexNm,
+				userYn: 'Y',
 				delYn: 'N',
 			};
 			await this.doPost('/esg/getIndices.eim', p).then(
@@ -241,11 +117,8 @@ export default {
 							const list = response.data.rtnData.list;
 							list.forEach((item) => {
 								item.crud = 'U';
-								item.chkYn = 'N';
-								item.orgNm =
-									this.orgList.find((o) => o.orgId === item.orgId)?.orgNm ?? '';
 							});
-							this.indices = list;
+							this.list = list;
 						} else {
 							this.noDataBase = '조회된 데이터가 없습니다.';
 						}
@@ -265,12 +138,11 @@ export default {
 				return false;
 			}
 
-			this.indices.forEach((o, i) => {
-				o.orderNo = i + 1;
+			this.list.forEach((o, i) => {
 				if (o.crud === 'U') o.updateId = this.userId;
 			});
 
-			await this.doPost('/esg/saveIndices.eim', this.indices).then(
+			await this.doPost('/esg/saveIndices.eim', this.list).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						this.alert('저장되었습니다.');
@@ -286,34 +158,13 @@ export default {
 		},
 		// 유효성 체크
 		validateForm() {
-			const b = this.indices.some((row, i) => {
+			const b = this.list.some((row, i) => {
 				if (row.indexNm.trim() === '') {
 					this.alert(i + 1 + ' 번째 행 인덱스명을 입력해 주세요.');
 					return true;
 				}
 			});
 			return !b;
-		},
-		// 행추가
-		addRow() {
-			this.indices.push(this.getRowObject());
-		},
-		// 행삭제
-		delRow() {
-			this.indices = this.indices.filter((item) => item.chkYn === 'N');
-		},
-		// 주관부서 선택 팝업
-		openOrgPopup(row) {
-			this.orgPopupRow = row;
-			this.isOpenOrgPopup = true;
-		},
-		closeOrgPopup() {
-			this.isOpenOrgPopup = false;
-		},
-		selectOrg() {
-			this.orgPopupRow.orgId = this.selectedOrgs[0].orgId;
-			this.orgPopupRow.orgNm = this.selectedOrgs[0].orgNm;
-			this.closeOrgPopup();
 		},
 	},
 };
@@ -368,48 +219,24 @@ export default {
 				<!--					<template #end></template>-->
 				<!--				</Toolbar>-->
 
-				<div class="header_btns" style="text-align: right">
-					<a class="table_icons" @click="addRow()"
-						><i class="pi pi-plus"></i
-					></a>
-					<a class="table_icons" @click="delRow()"
-						><i class="pi pi-minus"></i
-					></a>
-				</div>
-
 				<div class="list_area">
-					<DataTable :value="indices">
+					<DataTable :value="list">
 						<!-- <Column field="categorySeq" header="번호"></Column>-->
 						<Column field="categoryNm" header="카테고리"></Column>
 						<Column field="keyIssueNm" header="키 이슈"></Column>
-						<Column field="indexNm" header="인덱스">
+						<Column field="indexNm" header="인덱스" />
+						<!-- <Column field="indexDesc" header="Index 정의 및 참고사항" />-->
+						<Column field="unitCodeNm" header="단위" />
+						<Column field="dataType" header="데이터 형식">
 							<template #body="row">
-								<InputText
-									v-model="row.data.indexNm"
-									class="p-inputtext-sm"
-									type="text"
-									maxlength="100"
-								/>
-							</template>
-						</Column>
-						<Column field="indexDesc" header="Index 정의 및 참고사항">
-							<template #body="row">
-								<Textarea
-									v-model="row.data.indexDesc"
-									:autoResize="true"
-									rows="1"
-									cols="30"
-									maxlength="1000"
-								/>
-							</template>
-						</Column>
-						<Column field="unitCodeCd" header="단위" />
-						<Column field="dataType" header="데이터 타입">
-							<template #body="row">
-								<InputText
+								<Dropdown
 									v-model="row.data.dataType"
 									class="p-inputtext-sm"
-									type="text"
+									:options="SELECT_OPTIONS.INDEX_DATA_TYPE"
+									option-value="value"
+									option-label="text"
+									placeholder="선택"
+									style="width: 6em"
 								/>
 							</template>
 						</Column>
@@ -420,7 +247,27 @@ export default {
 							:key="col.field"
 						>
 							<template #body="row">
-								<InputText class="p-inputtext-sm" type="text" />
+								<InputText
+									class="p-inputtext-sm"
+									v-model="row.data[col.field]"
+									type="text"
+									v-if="row.data.dataType === 'TXT'"
+								/>
+								<InputNumber
+									class="p-inputtext-sm"
+									v-model="row.data[col.field]"
+									mode="decimal"
+									:minFractionDigits="0"
+									:maxFractionDigits="20"
+									v-if="row.data.dataType === 'NUM'"
+								/>
+								<Checkbox
+									v-model="row.data[col.field]"
+									:binary="true"
+									true-value="Y"
+									false-value="N"
+									v-else-if="row.data.dataType === 'CHK'"
+								/>
 							</template>
 						</Column>
 						<Column field="file" header="파일" />

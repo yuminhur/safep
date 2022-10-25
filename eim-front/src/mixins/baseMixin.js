@@ -42,6 +42,24 @@ const baseMixin = {
 						codeNm: '아니오',
 					},
 				],
+				INDEX_DATA_TYPE: [
+					{
+						text: '텍스트',
+						value: 'TXT',
+					},
+					{
+						text: '숫자',
+						value: 'NUM',
+					},
+					{
+						text: '체크박스',
+						value: 'CHK',
+					},
+					{
+						text: '값 없음',
+						value: 'NON',
+					},
+				],
 			};
 		},
 
