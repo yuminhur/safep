@@ -54,7 +54,6 @@ export default {
 				);
 			},
 			set: function (b) {
-				console.log(b);
 				this.newList.forEach((o) => (o.chkYn = b ? 'Y' : 'N'));
 			},
 		},
@@ -199,7 +198,7 @@ export default {
 				<DataTable :value="categories" @rowReorder="onRowReorder">
 					<ColumnGroup type="header">
 						<Row>
-							<Column />
+							<Column style="width: 3rem" />
 							<Column style="width: 7%">
 								<template #header>
 									<Checkbox
@@ -215,11 +214,7 @@ export default {
 							<Column header="수정자" />
 						</Row>
 					</ColumnGroup>
-					<Column
-						:row-reorder="true"
-						header-style="width: 3rem"
-						:reorderable-column="false"
-					/>
+					<Column :row-reorder="true" :reorderable-column="false" />
 					<Column>
 						<template #body="row">
 							<Checkbox

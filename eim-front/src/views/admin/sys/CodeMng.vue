@@ -75,6 +75,23 @@ export default {
 			],
 		};
 	},
+	computed: {
+		newList() {
+			return this.gridDetl.filter((o) => o.crud === 'I');
+		},
+		allChecked: {
+			get: function () {
+				return (
+					this.newList.length &&
+					this.newList.length ===
+						this.newList.filter((o) => o.chkYn === 'Y').length
+				);
+			},
+			set: function (b) {
+				this.newList.forEach((o) => (o.chkYn = b ? 'Y' : 'N'));
+			},
+		},
+	},
 	mounted() {
 		this.init();
 	},
@@ -221,6 +238,11 @@ export default {
 			if (!(await this.chkDupSaveDetl())) {
 				return false;
 			}
+
+			this.gridDetl.forEach((o, i) => {
+				o.orderNo = i + 1;
+				if (o.crud === 'U') o.updateId = this.userId;
+			});
 
 			await this.doPost('/sys/code/saveCmonCdSpecList.eim', this.gridDetl).then(
 				(response) => {
@@ -378,7 +400,7 @@ export default {
 			}
 		},
 		// 상위 코드 행 추가
-		addRowBase() {
+		addRow() {
 			this.gridBase.push({
 				crud: 'I',
 				chkYn: 'N',
@@ -413,7 +435,7 @@ export default {
 				});
 			}
 		},
-		delRowBase() {
+		delRow() {
 			let gridBaseTemp = this.gridBase;
 
 			if (this.chkDelAble(gridBaseTemp)) {
@@ -445,6 +467,10 @@ export default {
 		enterKey() {
 			this.getParentCodeList();
 		},
+		// row 드래그 시
+		onRowReorder(event) {
+			this.gridDetl = event.value;
+		},
 	},
 };
 </script>
@@ -470,10 +496,10 @@ export default {
 
 				<div class="border_box">
 					<div class="header_btns" style="text-align: right">
-						<a class="table_icons" @click="addRowBase()"
+						<a class="table_icons" @click="addRow()"
 							><i class="pi pi-plus"></i
 						></a>
-						<a class="table_icons" @click="delRowBase()"
+						<a class="table_icons" @click="delRow()"
 							><i class="pi pi-minus"></i
 						></a>
 					</div>
@@ -587,17 +613,16 @@ export default {
 					></a>
 				</div>
 				<div class="list_area_r">
-					<DataTable :value="gridDetl">
+					<DataTable :value="gridDetl" @rowReorder="onRowReorder">
 						<ColumnGroup type="header">
 							<Row>
-								<Column style="width: 7%">
+								<Column style="width: 3rem" />
+								<Column style="width: 3rem">
 									<template #header>
 										<Checkbox
-											v-model="chkAllDetl"
+											v-model="allChecked"
 											:binary="true"
-											true-value="Y"
-											false-value="N"
-											@change="chkAllHdDetl()"
+											:disabled="!newList.length"
 										/>
 									</template>
 								</Column>
@@ -609,11 +634,11 @@ export default {
 								<Column header="값2" />
 								<Column header="값3" />
 								<Column header="정렬순서" />
-								<Column header="사용여부" />
 								<Column header="등록자" />
 								<Column header="수정자" />
 							</Row>
 						</ColumnGroup>
+						<Column :row-reorder="true" :reorderable-column="false" />
 						<Column>
 							<template #body="row">
 								<Checkbox
@@ -692,22 +717,12 @@ export default {
 								/>
 							</template>
 						</Column>
-						<Column field="orderNo">
-							<template #body="row">
-								<InputNumber
-									v-model="row.data.orderNo"
-									class="p-inputtext-sm"
-									:min="1"
-									:max="99999"
-								/>
-							</template>
-						</Column>
 						<Column field="useYn">
 							<template #body="row">
 								<Dropdown
-									v-model="row.data.useYn"
-									class="p-inputtext-sm"
 									type="text"
+									class="p-inputtext-sm"
+									v-model="row.data.useYn"
 									:options="ynCdList"
 									option-value="key"
 									option-label="val"

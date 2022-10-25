@@ -4,7 +4,7 @@
 export default [
 	{
 		path: '/public/eimGuide',
-		name: 'public/eimGuide',
+		name: 'eimGuide',
 		component: () => import('@/views/public/eimGuide.vue'),
 		meta: {
 			layout: 'Public',
@@ -13,11 +13,12 @@ export default [
 	},
 	{
 		path: '/public/esgDataSheet',
-		name: 'public/esgDataSheet',
+		name: 'esgDataSheet',
 		component: () => import('@/views/public/esgDataSheet.vue'),
 		meta: {
 			layout: 'Public',
 			requiresAuth: false,
+			popup: {},
 		},
 	},
 ];

@@ -12,7 +12,7 @@ export default {
 	},
 	computed: {
 		menuList() {
-			console.log(SessionUtil.getMenuAuthList());
+			// console.log(SessionUtil.getMenuAuthList());
 			return SessionUtil.getMenuAuthList();
 		},
 		gnbList() {
@@ -29,35 +29,26 @@ export default {
 		getUserNm() {
 			return this.$store.getters.userNm;
 		},
-		isOper() {
-			return (
-				this.$store.getters.roleCd === 'SYS' ||
-				this.$store.getters.roleCd === 'OPER'
-			);
-		},
-		isSys() {
-			return this.$store.getters.roleCd === 'SYS';
-		},
-		isDevlop() {
-			return (
-				this.$store.getters.userId === 'jaehyun.kim.ptn' ||
-				this.$store.getters.userId === 'chiwon.jang.ptn' ||
-				this.$store.getters.userId === 'hyesu.jung.ptn'
-			);
-		},
 	},
 	mounted() {
-		console.log(SessionUtil.getMenuAuthList());
+		// console.log(SessionUtil.getMenuAuthList());
 	},
 	methods: {
-		onMouseEnter: function (e) {
+		onMouseEnter(e) {
 			$($(e.target).children('.sub_menu')[0]).stop().slideDown();
 		},
-		onMouseLeave: function (e) {
+		onMouseLeave(e) {
 			$($(e.target).children('.sub_menu')[0]).stop().slideUp(3);
 		},
-		logout: function () {
+		logout() {
 			ComUtil.logout();
+		},
+		onMenuClick(lnb) {
+			if (lnb.menuCd === 'I600') {
+				window.open(lnb.menuUrl);
+			} else {
+				this.$router.push(lnb.menuUrl);
+			}
 		},
 	},
 };
@@ -100,12 +91,13 @@ export default {
 						<a href="#">{{ gnb.menuNm }}</a>
 						<div class="sub_menu">
 							<template v-for="lnb in lnbList" :key="lnb.menuCd">
-								<router-link
-									:to="lnb.menuUrl"
+								<a
 									v-if="lnb.parentMenuCd === gnb.menuCd"
+									href="#none"
+									@click.prevent="onMenuClick(lnb)"
 								>
 									{{ lnb.menuNm }}
-								</router-link>
+								</a>
 							</template>
 						</div>
 					</li>
