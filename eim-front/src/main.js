@@ -14,6 +14,8 @@ import locale from '@/utils/locales.js';
 
 import baseMixin from '@/mixins/baseMixin';
 
+import DialogService from 'primevue/dialogservice';
+
 /**
  * vue3-cookies
  * npm install vue-cookies
@@ -95,6 +97,7 @@ app.component('PubLayout', PubLayout);
 app.use(router);
 app.use(store);
 app.use(PrimeVue, locale);
+app.use(DialogService);
 // app.use(emitter);
 // app.use(VueCookies, {
 //     // expireTimes: 60 * 60 * 24 * 30, // 1달

@@ -3,6 +3,7 @@
  * 관리자 > ESG 지표관리 > 인텍스 관리
  */
 import { WebUtil } from '@/utils/webUtil.js';
+import { h } from 'vue';
 
 import InputText from 'primevue/inputtext';
 import Dropdown from 'primevue/dropdown';
@@ -17,6 +18,9 @@ import InputNumber from 'primevue/inputnumber';
 import Toolbar from 'primevue/toolbar';
 import Button from 'primevue/button';
 import Textarea from 'primevue/textarea';
+import DynamicDialog from 'primevue/dynamicdialog';
+import Dialog from 'primevue/dialog';
+import OrgTree from '@/components/common/popup/OrgTree';
 
 export default {
 	components: {
@@ -31,6 +35,9 @@ export default {
 		Toolbar,
 		Button,
 		Textarea,
+		OrgTree,
+		DynamicDialog,
+		Dialog,
 	},
 	data() {
 		return {
@@ -43,7 +50,13 @@ export default {
 			keyIssueSeq: null,
 			indices: [],
 			noDataBase: '',
-			unitCodeCds: [], // 단위
+			// 단위
+			unitCodeCds: [],
+			// 주관부서 팝업
+			orgList: [],
+			isOpenOrgPopup: false,
+			orgPopupRow: null,
+			selectedOrgs: null,
 			ynCdList: [
 				{
 					key: 'Y',
@@ -85,7 +98,7 @@ export default {
 		categorySeq() {
 			this.getKeyIssues();
 		},
-		keyIssueSeq(v) {
+		keyIssueSeq() {
 			this.getIndices();
 		},
 	},
@@ -95,6 +108,7 @@ export default {
 	methods: {
 		async init() {
 			this.unitCodeCds = await this.getCommonCodes('UNIT');
+			await this.getOrgTree();
 			this.getCategories();
 			this.initData();
 		},
@@ -126,6 +140,17 @@ export default {
 				},
 			);
 		},
+		// 부서 목록 조회
+		async getOrgTree() {
+			this.doPost('/common/getOrgTree.eim', {}).then(
+				(response) => {
+					this.orgList = response.data.rtnData;
+				},
+				(error) => {
+					console.log(error);
+				},
+			);
+		},
 		getRowObject() {
 			return {
 				crud: 'I',
@@ -139,6 +164,8 @@ export default {
 				indexDesc: '',
 				unitCodeCd: 'NONE',
 				orderNo: null,
+				orgId: null,
+				orgNm: '',
 				useYn: 'Y',
 				delYn: 'N',
 				createId: this.userId,
@@ -151,7 +178,7 @@ export default {
 				useYn: 'Y',
 				delYn: 'N',
 			};
-			await this.doPost('/api/esg/getCategories.eim', p).then(
+			await this.doPost('/esg/getCategories.eim', p).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						const list = response.data.rtnData.list;
@@ -173,7 +200,7 @@ export default {
 				useYn: 'Y',
 				delYn: 'N',
 			};
-			await this.doPost('/api/esg/getKeyIssues.eim', p).then(
+			await this.doPost('/esg/getKeyIssues.eim', p).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						const list = response.data.rtnData.list;
@@ -195,7 +222,7 @@ export default {
 				indexNm: this.searchParam.indexNm,
 				delYn: 'N',
 			};
-			await this.doPost('/api/esg/getIndices.eim', p).then(
+			await this.doPost('/esg/getIndices.eim', p).then(
 				(response) => {
 					this.initData();
 					this.noDataBase = '';
@@ -206,6 +233,8 @@ export default {
 							list.forEach((item) => {
 								item.crud = 'U';
 								item.chkYn = 'N';
+								item.orgNm =
+									this.orgList.find((o) => o.orgId === item.orgId)?.orgNm ?? '';
 							});
 							this.indices = list;
 						} else {
@@ -232,7 +261,7 @@ export default {
 				if (o.crud === 'U') o.updateId = this.userId;
 			});
 
-			await this.doPost('/api/esg/saveIndices.eim', this.indices).then(
+			await this.doPost('/esg/saveIndices.eim', this.indices).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						this.alert('저장되었습니다.');
@@ -268,6 +297,19 @@ export default {
 		onRowReorder(event) {
 			// console.log(event);
 			this.indices = event.value;
+		},
+		// 주관부서 선택 팝업
+		openOrgPopup(row) {
+			this.orgPopupRow = row;
+			this.isOpenOrgPopup = true;
+		},
+		closeOrgPopup() {
+			this.isOpenOrgPopup = false;
+		},
+		selectOrg() {
+			this.orgPopupRow.orgId = this.selectedOrgs[0].orgId;
+			this.orgPopupRow.orgNm = this.selectedOrgs[0].orgNm;
+			this.closeOrgPopup();
 		},
 	},
 };
@@ -336,7 +378,7 @@ export default {
 						<ColumnGroup type="header">
 							<Row>
 								<Column />
-								<Column style="width: 7%">
+								<Column>
 									<template #header>
 										<Checkbox
 											v-model="allChecked"
@@ -350,6 +392,7 @@ export default {
 								<Column header="인덱스명" />
 								<Column header="Index 정의 및 참고사항" />
 								<Column header="단위" />
+								<Column header="주관부서" />
 								<Column header="사용여부" />
 								<Column header="등록자" />
 								<Column header="수정자" />
@@ -408,6 +451,22 @@ export default {
 								/>
 							</template>
 						</Column>
+						<Column :exportable="false">
+							<template #body="row">
+								<Button
+									label="선택"
+									class="p-button-sm p-button-secondary p-button-outlined"
+									@click="openOrgPopup(row.data)"
+								/>
+								<InputText
+									v-model="row.data.orgNm"
+									class="p-inputtext-sm"
+									type="text"
+									disabled
+									style="width: 12em"
+								/>
+							</template>
+						</Column>
 						<Column field="useYn">
 							<template #body="row">
 								<Dropdown
@@ -436,4 +495,18 @@ export default {
 			</div>
 		</div>
 	</div>
+
+	<!--	<DynamicDialog></DynamicDialog>-->
+	<Dialog v-model:visible="isOpenOrgPopup" header="주관부서 선택" :modal="true">
+		<OrgTree v-model="selectedOrgs" />
+		<template #footer>
+			<Button label="선택" icon="pi pi-check" @click="selectOrg" />
+			<Button
+				label="닫기"
+				icon="pi pi-times"
+				class="p-button-text"
+				@click="closeOrgPopup"
+			/>
+		</template>
+	</Dialog>
 </template>

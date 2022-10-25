@@ -100,7 +100,7 @@ export default {
 			};
 		},
 		async getList() {
-			await this.doPost('/api/esg/getCategories.eim', this.searchParam).then(
+			await this.doPost('/esg/getCategories.eim', this.searchParam).then(
 				(response) => {
 					this.initData();
 					this.noDataBase = '';
@@ -137,7 +137,7 @@ export default {
 				if (o.crud === 'U') o.updateId = this.userId;
 			});
 
-			await this.doPost('/api/esg/saveCategories.eim', this.categories).then(
+			await this.doPost('/esg/saveCategories.eim', this.categories).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						this.alert('저장되었습니다.');

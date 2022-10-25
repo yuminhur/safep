@@ -2,7 +2,7 @@ import { WebUtil } from '@/utils/webUtil.js';
 import { SessionUtil } from '@/utils/sessionUtil.js';
 import { DateUtil } from '@/utils/dateUtil.js';
 import moment from 'moment';
-import { AjaxUtil } from '@/utils/ajaxUtil.js';
+// import { AjaxUtil } from '@/utils/ajaxUtil.js';
 import axios from '@/utils/axiosUtil.js';
 import store from '@/store';
 import * as types from '@/store/mutation-types';
@@ -775,7 +775,7 @@ export const ComUtil = {
 	// logout : function() {
 	//     let $this = this;
 	//     AjaxUtil.post({
-	//         url: '/eim/logout.eim',
+	//         url: '/logout.eim',
 	//         loadYn : false,
 	//         reqType: "json",
 	//         success: function(response) {
@@ -807,7 +807,7 @@ export const ComUtil = {
 			}
 		}
 
-		axios.post('/eim/login.eim', params).then(
+		axios.post('/login.eim', params).then(
 			function (response) {
 				if (response.data.rtnCd == '00') {
 					SessionUtil.setUserInfo(response.data.rtnData.userInfo);
@@ -819,7 +819,7 @@ export const ComUtil = {
 					// console.log(SessionUtil.getUserInfo());
 					// console.log(SessionUtil.getMenuAuthList());
 					// console.log(SessionUtil.getSrvyTrgtList());
-					router.replace({ name: 'home' });
+					router.replace({ name: '/esg/dataMng' });
 				} else {
 					WebUtil.alert(response.data.rtnMsg);
 				}
@@ -834,7 +834,7 @@ export const ComUtil = {
 
 	logout: function () {
 		let $this = this;
-		axios.post('/eim/logout.eim').then(
+		axios.post('/logout.eim').then(
 			function (response) {
 				$this.clearSession();
 				router.replace({ name: 'login' });

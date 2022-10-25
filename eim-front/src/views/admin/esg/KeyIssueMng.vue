@@ -111,7 +111,7 @@ export default {
 				useYn: 'Y',
 				delYn: 'N',
 			};
-			await this.doPost('/api/esg/getCategories.eim', p).then(
+			await this.doPost('/esg/getCategories.eim', p).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						const list = response.data.rtnData.list;
@@ -132,7 +132,7 @@ export default {
 				categorySeq: this.categorySeq,
 				delYn: 'N',
 			};
-			await this.doPost('/api/esg/getKeyIssues.eim', p).then(
+			await this.doPost('/esg/getKeyIssues.eim', p).then(
 				(response) => {
 					this.initData();
 					this.noDataBase = '';
@@ -170,7 +170,7 @@ export default {
 				if (o.crud === 'U') o.updateId = this.userId;
 			});
 
-			await this.doPost('/api/esg/saveKeyIssues.eim', this.keyIssues).then(
+			await this.doPost('/esg/saveKeyIssues.eim', this.keyIssues).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						this.alert('저장되었습니다.');
