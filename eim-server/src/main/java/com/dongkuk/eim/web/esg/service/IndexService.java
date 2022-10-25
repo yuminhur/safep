@@ -11,4 +11,6 @@ public interface IndexService {
 
 	public void saveIndices(List<Map<String, Object>> params) throws BizException;
 
+	public List<Map<String, Object>> getIndexYears(Map<String, Object> params) throws BizException;
+
 }

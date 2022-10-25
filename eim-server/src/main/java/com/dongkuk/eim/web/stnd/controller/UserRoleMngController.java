@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping("common./sys")
+@RequestMapping("/sys")
 public class UserRoleMngController {
 
 	private final Logger log = LogManager.getLogger(this.getClass());

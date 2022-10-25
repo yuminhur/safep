@@ -37,4 +37,9 @@ public class IndexServiceImpl implements IndexService {
 		}
 	}
 
+	@Override
+	public List<Map<String, Object>> getIndexYears(Map<String, Object> params) throws BizException {
+		return dao.selectList("esg.index.getIndexYears", params);
+	}
+
 }

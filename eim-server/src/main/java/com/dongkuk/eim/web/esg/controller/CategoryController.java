@@ -18,7 +18,7 @@ import java.util.Map;
  * ESG 지표 관리 API
  */
 @RestController
-@RequestMapping("common./api/esg")
+@RequestMapping("/esg")
 public class CategoryController {
 
 	private final Logger log = LogManager.getLogger(this.getClass());

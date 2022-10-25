@@ -3,7 +3,6 @@ package com.dongkuk.eim.web.esg.controller;
 import com.dongkuk.eim.api.domain.RtnMsg;
 import com.dongkuk.eim.exception.BizException;
 import com.dongkuk.eim.web.esg.service.IndexService;
-import com.dongkuk.eim.web.esg.service.KeyIssueService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,7 +18,7 @@ import java.util.Map;
  * ESG 지표 관리 API > 인덱스
  */
 @RestController
-@RequestMapping("common./api/esg")
+@RequestMapping("/esg")
 public class IndexController {
 
 	private final Logger log = LogManager.getLogger(this.getClass());
@@ -31,13 +30,10 @@ public class IndexController {
 	@RequestMapping("/getIndices.eim")
 	public RtnMsg<Map<String, Object>> getIndices(@RequestBody Map<String, Object> params) throws BizException {
 		List<Map<String, Object>> list = service.getIndices(params);
-
 		Map<String, Object> rtnMap = new HashMap<>();
 		rtnMap.put("list", list);
-
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
 		rtnMsg.setRtnData(rtnMap);
-
 		return rtnMsg;
 	}
 
@@ -46,6 +42,17 @@ public class IndexController {
 	public RtnMsg<Map<String, Object>> saveIndices(@RequestBody List<Map<String, Object>> params) throws BizException {
 		service.saveIndices(params);
 		return new RtnMsg<>();
+	}
+
+	// 인덱스 > 목록 조회
+	@RequestMapping("/getIndexYears.eim")
+	public RtnMsg<Map<String, Object>> getIndexYears(@RequestBody Map<String, Object> params) throws BizException {
+		List<Map<String, Object>> list = service.getIndexYears(params);
+		Map<String, Object> rtnMap = new HashMap<>();
+		rtnMap.put("list", list);
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
+		rtnMsg.setRtnData(rtnMap);
+		return rtnMsg;
 	}
 
 }

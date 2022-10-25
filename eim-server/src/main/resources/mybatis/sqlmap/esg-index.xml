@@ -16,8 +16,10 @@
 				FROM CMM_CODE
 				WHERE PARENT_CODE_ID = 'UNIT'
 				  AND CODE_CD = I.UNIT_CODE_CD) AS UNIT_CODE_NM,
+			   I.DATA_TYPE,
 			   I.LINK_URL,
 			   I.ORDER_NO,
+			   I.ORG_ID,
 			   I.APPROVAL_YN,
 			   I.USE_YN,
 			   I.DEL_YN,
@@ -69,4 +71,26 @@
 			UPDATE_ID    = #{updateId}
 		WHERE INDEX_SEQ = #{indexSeq}
 	</update>
+
+	<!-- 지표별 연도 데이터 -->
+	<select id="getIndexYears" resultType="MybatisMap">
+		SELECT Y.INDEX_SEQ,
+			   Y.YEAR,
+			   Y.DATA_TEXT,
+			   Y.CREATE_ID,
+			   Y.UPDATE_ID
+		FROM SHEM_EIM.ESG_INDEX_YEAR Y
+		<where>
+			<if test="indexSeq != null">
+				Y.INDEX_SEQ = #{indexSeq}
+			</if>
+			<if test="indexSeqs != null">
+				<foreach item="item" index="index" collection="indexSeqs"
+						 open="AND Y.INDEX_SEQ IN (" separator="," close=")">
+					#{item}
+				</foreach>
+			</if>
+		</where>
+		ORDER BY Y.INDEX_SEQ, Y.YEAR
+	</select>
 </mapper>

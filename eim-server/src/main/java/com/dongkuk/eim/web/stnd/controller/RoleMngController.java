@@ -16,7 +16,7 @@ import com.dongkuk.eim.exception.BizException;
 import com.dongkuk.eim.web.stnd.service.RoleMngService;
 
 @RestController
-@RequestMapping("common./sys")
+@RequestMapping("/sys")
 public class RoleMngController {
 
 	private final Logger log = LogManager.getLogger(this.getClass());
