@@ -819,7 +819,7 @@ export const ComUtil = {
 					// console.log(SessionUtil.getUserInfo());
 					// console.log(SessionUtil.getMenuAuthList());
 					// console.log(SessionUtil.getSrvyTrgtList());
-					router.replace({ name: '/esg/dataMng' });
+					router.replace('/esg/dataMng');
 				} else {
 					WebUtil.alert(response.data.rtnMsg);
 				}
