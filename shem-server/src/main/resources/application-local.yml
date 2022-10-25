@@ -53,7 +53,7 @@ mail:
       
 upload:
   path:
-    absolute: C:\HBBL\project\dongkuk\workspace\shem-front\dist\files
-    temp: C:\temp
+    absolute: C:\HBBL\project\dongkuk\workspace\shem-front\dist\files\
+    temp: temp\
   
       
