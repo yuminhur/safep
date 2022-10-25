@@ -3,7 +3,6 @@
  * 관리자 > ESG 지표관리 > 인텍스 관리
  */
 import { WebUtil } from '@/utils/webUtil.js';
-import { h } from 'vue';
 
 import InputText from 'primevue/inputtext';
 import Dropdown from 'primevue/dropdown';
@@ -12,31 +11,23 @@ import Row from 'primevue/row';
 import ColumnGroup from 'primevue/columngroup';
 import Column from 'primevue/column';
 import Checkbox from 'primevue/checkbox';
-// import { SessionUtil } from '@/utils/sessionUtil';
-import InputNumber from 'primevue/inputnumber';
-
-import Toolbar from 'primevue/toolbar';
 import Button from 'primevue/button';
 import Textarea from 'primevue/textarea';
-import DynamicDialog from 'primevue/dynamicdialog';
 import Dialog from 'primevue/dialog';
 import OrgTree from '@/components/common/popup/OrgTree';
 
 export default {
 	components: {
 		InputText,
-		InputNumber,
 		Dropdown,
 		DataTable,
 		Row,
 		ColumnGroup,
 		Column,
 		Checkbox,
-		Toolbar,
 		Button,
 		Textarea,
 		OrgTree,
-		DynamicDialog,
 		Dialog,
 	},
 	data() {
@@ -107,10 +98,10 @@ export default {
 	},
 	methods: {
 		async init() {
+			this.initData();
 			this.unitCodeCds = await this.getCommonCodes('UNIT');
 			await this.getOrgTree();
-			this.getCategories();
-			this.initData();
+			await this.getCategories();
 		},
 		initData() {
 			this.indices = [];
@@ -316,207 +307,157 @@ export default {
 </script>
 
 <template>
-	<div class="w1800 center cont">
-		<div class="tit_a">인덱스 관리</div>
-		<br /><br />
-		<div class="box_wrap">
-			<div class="border_box">
-				<div class="input_lg">
-					<span class="dot_text">카테고리</span>
-					<Dropdown
-						id="search-category-seq"
-						v-model="categorySeq"
-						class="p-inputtext-sm mr-2"
-						type="text"
-						:options="categories"
-						option-value="categorySeq"
-						option-label="categoryNm"
-						placeholder="선택해 주세요."
-						style="width: 12em"
-					/>
-					<span class="dot_text">키 이슈</span>
-					<Dropdown
-						id="search-key-issue-seq"
-						v-model="keyIssueSeq"
-						class="p-inputtext-sm"
-						type="text"
-						:options="keyIssues"
-						option-value="keyIssueSeq"
-						option-label="keyIssueNm"
-						placeholder="선택해 주세요."
-						style="width: 20em"
-					/>
-					<!--					<span class="dot_text">인덱스명</span>-->
-					<!--					<InputText-->
-					<!--						v-model="searchParam.indexNm"-->
-					<!--						class="p-inputtext-sm"-->
-					<!--						type="text"-->
-					<!--						placeholder="메뉴번호 또는 메뉴명 검색"-->
-					<!--						@keyup.enter="getKeyIssues()"-->
-					<!--					/>-->
-					<!--					<a href="#none" @click.prevent="getKeyIssues()">검색</a>-->
-				</div>
-				<div class="line"></div>
-
-				<!--				<Toolbar class="mb-4">-->
-				<!--					<template #start>-->
-				<!--						<label for="search-category-seq">카테고리:</label>-->
-				<!--						<Dropdown-->
-				<!--							id="search-category-seq"-->
-				<!--							v-model="categorySeq"-->
-				<!--							class="p-inputtext-sm mr-2"-->
-				<!--							type="text"-->
-				<!--							:options="categories"-->
-				<!--							option-value="categorySeq"-->
-				<!--							option-label="categoryNm"-->
-				<!--							placeholder="선택해 주세요."-->
-				<!--							style="width: 12em"-->
-				<!--						/>-->
-				<!--						<label for="search-key-issue-seq">키 이슈:</label>-->
-				<!--						<Dropdown-->
-				<!--							id="search-key-issue-seq"-->
-				<!--							v-model="keyIssueSeq"-->
-				<!--							class="p-inputtext-sm ml-2"-->
-				<!--							type="text"-->
-				<!--							:options="keyIssues"-->
-				<!--							option-value="keyIssueSeq"-->
-				<!--							option-label="keyIssueNm"-->
-				<!--							placeholder="선택해 주세요."-->
-				<!--							style="width: 20em"-->
-				<!--						/>-->
-				<!--					</template>-->
-				<!--					<template #end></template>-->
-				<!--				</Toolbar>-->
-
-				<div class="header_btns" style="text-align: right">
-					<a class="table_icons" @click="addRow()"
-						><i class="pi pi-plus"></i
-					></a>
-					<a class="table_icons" @click="delRow()"
-						><i class="pi pi-minus"></i
-					></a>
-				</div>
-
-				<div class="list_area">
-					<DataTable :value="indices" @rowReorder="onRowReorder">
-						<ColumnGroup type="header">
-							<Row>
-								<Column />
-								<Column>
-									<template #header>
-										<Checkbox
-											v-model="allChecked"
-											:binary="true"
-											:disabled="!newList.length"
-										/>
-									</template>
-								</Column>
-								<Column header="카테고리명" />
-								<Column header="키 이슈명" />
-								<Column header="인덱스명" />
-								<Column header="Index 정의 및 참고사항" />
-								<Column header="단위" />
-								<Column header="주관부서" />
-								<Column header="사용여부" />
-								<Column header="등록자" />
-								<Column header="수정자" />
-							</Row>
-						</ColumnGroup>
-						<Column
-							:row-reorder="true"
-							header-style="width: 3rem"
-							:reorderable-column="false"
-						/>
-						<Column>
-							<template #body="row">
-								<Checkbox
-									v-model="row.data.chkYn"
-									true-value="Y"
-									false-value="N"
-									:binary="true"
-									v-if="row.data.crud == 'I'"
-								/>
-							</template>
-						</Column>
-						<!-- <Column field="categorySeq" header="번호"></Column>-->
-						<Column field="categoryNm"></Column>
-						<Column field="keyIssueNm"></Column>
-						<Column field="indexNm">
-							<template #body="row">
-								<InputText
-									v-model="row.data.indexNm"
-									class="p-inputtext-sm"
-									type="text"
-									maxlength="100"
-								/>
-							</template>
-						</Column>
-						<Column field="indexDesc">
-							<template #body="row">
-								<Textarea
-									v-model="row.data.indexDesc"
-									:autoResize="true"
-									rows="1"
-									cols="30"
-									maxlength="1000"
-								/>
-							</template>
-						</Column>
-						<Column field="unitCodeCd">
-							<template #body="row">
-								<Dropdown
-									v-model="row.data.unitCodeCd"
-									class="p-inputtext-sm"
-									type="text"
-									:options="unitCodeCds"
-									option-value="codeCd"
-									option-label="codeNm"
-									placeholder="선택"
-								/>
-							</template>
-						</Column>
-						<Column :exportable="false">
-							<template #body="row">
-								<Button
-									label="선택"
-									class="p-button-sm p-button-secondary p-button-outlined"
-									@click="openOrgPopup(row.data)"
-								/>
-								<InputText
-									v-model="row.data.orgNm"
-									class="p-inputtext-sm"
-									type="text"
-									disabled
-									style="width: 12em"
-								/>
-							</template>
-						</Column>
-						<Column field="useYn">
-							<template #body="row">
-								<Dropdown
-									v-model="row.data.useYn"
-									class="p-inputtext-sm"
-									type="text"
-									:options="ynCdList"
-									option-value="key"
-									option-label="val"
-								/>
-							</template>
-						</Column>
-						<Column field="createId" />
-						<Column field="updateId" />
-						<template #empty>
-							{{ noDataBase }}
-						</template>
-					</DataTable>
-				</div>
-				<a
-					href="#none"
-					class="btn_next_m center"
-					@click.prevent="saveKeyIssues()"
-					>저장</a
-				>
+	<div class="w1800 center">
+		<div class="border_box_n">
+			<div class="tit_d">인덱스 관리</div>
+			<div class="input_lg">
+				<span class="dot_text">카테고리</span>
+				<Dropdown
+					type="text"
+					class="p-inputtext-sm mr-2"
+					v-model="categorySeq"
+					:options="categories"
+					option-value="categorySeq"
+					option-label="categoryNm"
+					style="width: 14em"
+				/>
+				<span class="dot_text">키 이슈</span>
+				<Dropdown
+					type="text"
+					class="p-inputtext-sm"
+					v-model="keyIssueSeq"
+					:options="keyIssues"
+					option-value="keyIssueSeq"
+					option-label="keyIssueNm"
+					style="width: 16em"
+				/>
 			</div>
+		</div>
+
+		<div class="border_box" style="height: calc(100vh - 345px)">
+			<div class="header_btns" style="text-align: right">
+				<a href="#none" class="table_icons" @click.prevent="addRow()"
+					><i class="pi pi-plus"></i
+				></a>
+				<a href="#none" class="table_icons" @click.prevent="delRow()"
+					><i class="pi pi-minus"></i
+				></a>
+			</div>
+
+			<div class="list_area">
+				<DataTable :value="indices" @rowReorder="onRowReorder">
+					<ColumnGroup type="header">
+						<Row>
+							<Column />
+							<Column>
+								<template #header>
+									<Checkbox
+										v-model="allChecked"
+										:binary="true"
+										:disabled="!newList.length"
+									/>
+								</template>
+							</Column>
+							<Column header="카테고리명" />
+							<Column header="키 이슈명" />
+							<Column header="인덱스명" />
+							<Column header="Index 정의 및 참고사항" />
+							<Column header="단위" />
+							<Column header="주관부서" />
+							<Column header="사용여부" />
+							<Column header="등록자" />
+							<Column header="수정자" />
+						</Row>
+					</ColumnGroup>
+					<Column
+						:row-reorder="true"
+						header-style="width: 3rem"
+						:reorderable-column="false"
+					/>
+					<Column>
+						<template #body="row">
+							<Checkbox
+								v-model="row.data.chkYn"
+								true-value="Y"
+								false-value="N"
+								:binary="true"
+								v-if="row.data.crud == 'I'"
+							/>
+						</template>
+					</Column>
+					<!-- <Column field="categorySeq" header="번호"></Column>-->
+					<Column field="categoryNm" />
+					<Column field="keyIssueNm" />
+					<Column field="indexNm">
+						<template #body="row">
+							<InputText
+								v-model="row.data.indexNm"
+								class="p-inputtext-sm"
+								type="text"
+								maxlength="100"
+							/>
+						</template>
+					</Column>
+					<Column field="indexDesc">
+						<template #body="row">
+							<Textarea
+								v-model="row.data.indexDesc"
+								:autoResize="true"
+								rows="1"
+								cols="30"
+								maxlength="1000"
+							/>
+						</template>
+					</Column>
+					<Column field="unitCodeCd">
+						<template #body="row">
+							<Dropdown
+								v-model="row.data.unitCodeCd"
+								class="p-inputtext-sm"
+								type="text"
+								:options="unitCodeCds"
+								option-value="codeCd"
+								option-label="codeNm"
+								placeholder="선택"
+							/>
+						</template>
+					</Column>
+					<Column :exportable="false">
+						<template #body="row">
+							<Button
+								label="선택"
+								class="p-button-sm p-button-secondary p-button-outlined"
+								@click="openOrgPopup(row.data)"
+							/>
+							<InputText
+								v-model="row.data.orgNm"
+								class="p-inputtext-sm"
+								type="text"
+								disabled
+								style="width: 12em"
+							/>
+						</template>
+					</Column>
+					<Column field="useYn">
+						<template #body="row">
+							<Dropdown
+								v-model="row.data.useYn"
+								class="p-inputtext-sm"
+								type="text"
+								:options="ynCdList"
+								option-value="key"
+								option-label="val"
+							/>
+						</template>
+					</Column>
+					<Column field="createId" />
+					<Column field="updateId" />
+					<template #empty>
+						{{ noDataBase }}
+					</template>
+				</DataTable>
+			</div>
+			<a href="#none" class="btn_save" @click.prevent="saveKeyIssues()">저장</a>
 		</div>
 	</div>
 

@@ -190,6 +190,7 @@ export default {
 								type="text"
 								placeholder="메뉴번호"
 								@keyup.enter="searchMenuBaseList()"
+								style="width: 165px; margin-right: 10px"
 							/>
 						</li>
 						<li>
@@ -200,10 +201,11 @@ export default {
 								type="text"
 								placeholder="메뉴명"
 								@keyup.enter="searchMenuBaseList()"
+								style="width: 165px"
 							/>
 						</li>
 						<li>
-							<a @click="searchMenuBaseList()">검색</a>
+							<a href="#none" @click.prevent="searchMenuBaseList()">검색</a>
 						</li>
 					</ul>
 				</div>
@@ -303,7 +305,7 @@ export default {
 					</DataTable>
 				</div>
 				<div class="center">
-					<a href="#none" class="btn_next center" @click="saveMenuRoleList()"
+					<a href="#none" class="btn_save" @click.prevent="saveMenuRoleList()"
 						>저장</a
 					>
 				</div>

@@ -450,118 +450,122 @@ export default {
 </script>
 
 <template>
-	<div class="w1800 center cont">
-		<div class="tit_a">공통 코드 관리</div>
-		<br /><br />
+	<div class="w1800 center">
 		<div class="box_wrap">
-			<div class="left border_box">
-				<div class="input_lg">
-					<span class="dot_text">코드그룹</span>
-					<InputText
-						v-model="srchCdGrp"
-						class="p-inputtext-sm"
-						type="text"
-						placeholder="코드그룹 또는 코드그룹명 검색"
-						@keyup.enter="enterKey()"
-					/>
-					<a @click="getParentCodeList()">검색</a>
+			<div class="left">
+				<div class="border_box_n">
+					<div class="tit_d">공통 코드 관리</div>
+					<div class="input_lg">
+						<span class="dot_text">코드그룹</span>
+						<InputText
+							type="text"
+							class="p-inputtext-sm"
+							v-model="srchCdGrp"
+							placeholder="코드그룹 또는 코드그룹명 검색"
+							@keyup.enter="enterKey()"
+						/>
+						<a href="#none" @click.prevent="getParentCodeList()">검색</a>
+					</div>
 				</div>
-				<div class="line"></div>
-				<div class="header_btns" style="text-align: right">
-					<a class="table_icons" @click="addRowBase()"
-						><i class="pi pi-plus"></i
-					></a>
-					<a class="table_icons" @click="delRowBase()"
-						><i class="pi pi-minus"></i
-					></a>
+
+				<div class="border_box">
+					<div class="header_btns" style="text-align: right">
+						<a class="table_icons" @click="addRowBase()"
+							><i class="pi pi-plus"></i
+						></a>
+						<a class="table_icons" @click="delRowBase()"
+							><i class="pi pi-minus"></i
+						></a>
+					</div>
+
+					<div class="list_area">
+						<DataTable
+							:value="gridBase"
+							selection-mode="single"
+							@row-select="getCodeListAll"
+						>
+							<ColumnGroup type="header">
+								<Row>
+									<Column style="width: 7%">
+										<template #header>
+											<Checkbox
+												v-model="chkAllBase"
+												:binary="true"
+												true-value="Y"
+												false-value="N"
+												@change="chkAllHdBase()"
+											/>
+										</template>
+									</Column>
+									<Column header="코드그룹" />
+									<Column header="코드그룹명" />
+									<Column header="사용여부" />
+									<Column header="등록자" />
+									<Column header="수정자" />
+								</Row>
+							</ColumnGroup>
+							<Column>
+								<template #body="row">
+									<Checkbox
+										v-model="row.data.chkYn"
+										:disabled="row.data.crud === 'U'"
+										:binary="true"
+										true-value="Y"
+										false-value="N"
+									/>
+								</template>
+							</Column>
+							<Column field="codeId">
+								<template #body="row">
+									<InputText
+										v-if="row.data.crud === 'I'"
+										v-model="row.data.codeId"
+										class="p-inputtext-sm"
+										type="text"
+										maxlength="20"
+									/>
+									<template v-else>{{ row.data.codeId }}</template>
+								</template>
+							</Column>
+							<Column field="codeNm">
+								<template #body="row">
+									<InputText
+										v-model="row.data.codeNm"
+										class="p-inputtext-sm"
+										type="text"
+										maxlength="60"
+									/>
+								</template>
+							</Column>
+							<Column field="useYn">
+								<template #body="row">
+									<Dropdown
+										v-model="row.data.useYn"
+										:options="ynCdList"
+										option-value="key"
+										option-label="val"
+									/>
+								</template>
+							</Column>
+							<Column field="createId">
+								<template #body="row">
+									{{ row.data.createId }}
+								</template>
+							</Column>
+							<Column field="updateId">
+								<template #body="row">
+									{{ row.data.updateId }}
+								</template>
+							</Column>
+							<template #empty>
+								{{ noDataBase }}
+							</template>
+						</DataTable>
+					</div>
+					<a class="btn_save" @click="saveParentCode()">저장</a>
 				</div>
-				<div class="list_area">
-					<DataTable
-						:value="gridBase"
-						selection-mode="single"
-						@row-select="getCodeListAll"
-					>
-						<ColumnGroup type="header">
-							<Row>
-								<Column style="width: 7%">
-									<template #header>
-										<Checkbox
-											v-model="chkAllBase"
-											:binary="true"
-											true-value="Y"
-											false-value="N"
-											@change="chkAllHdBase()"
-										/>
-									</template>
-								</Column>
-								<Column header="코드그룹" />
-								<Column header="코드그룹명" />
-								<Column header="사용여부" />
-								<Column header="등록자" />
-								<Column header="수정자" />
-							</Row>
-						</ColumnGroup>
-						<Column>
-							<template #body="row">
-								<Checkbox
-									v-model="row.data.chkYn"
-									:disabled="row.data.crud === 'U'"
-									:binary="true"
-									true-value="Y"
-									false-value="N"
-								/>
-							</template>
-						</Column>
-						<Column field="codeId">
-							<template #body="row">
-								<InputText
-									v-if="row.data.crud === 'I'"
-									v-model="row.data.codeId"
-									class="p-inputtext-sm"
-									type="text"
-									maxlength="20"
-								/>
-								<template v-else>{{ row.data.codeId }}</template>
-							</template>
-						</Column>
-						<Column field="codeNm">
-							<template #body="row">
-								<InputText
-									v-model="row.data.codeNm"
-									class="p-inputtext-sm"
-									type="text"
-									maxlength="60"
-								/>
-							</template>
-						</Column>
-						<Column field="useYn">
-							<template #body="row">
-								<Dropdown
-									v-model="row.data.useYn"
-									:options="ynCdList"
-									option-value="key"
-									option-label="val"
-								/>
-							</template>
-						</Column>
-						<Column field="createId">
-							<template #body="row">
-								{{ row.data.createId }}
-							</template>
-						</Column>
-						<Column field="updateId">
-							<template #body="row">
-								{{ row.data.updateId }}
-							</template>
-						</Column>
-						<template #empty>
-							{{ noDataBase }}
-						</template>
-					</DataTable>
-				</div>
-				<a class="btn_next_m center" @click="saveParentCode()">저장</a>
 			</div>
-			<div></div>
+
 			<div class="right border_box">
 				<div class="input_lg">
 					<span class="dot_text">코드그룹명</span>
@@ -726,7 +730,7 @@ export default {
 					</DataTable>
 				</div>
 				<div class="center">
-					<a class="btn_next center" @click="saveDetailCodeList()">저장</a>
+					<a class="btn_save" @click="saveDetailCodeList()">저장</a>
 				</div>
 			</div>
 		</div>

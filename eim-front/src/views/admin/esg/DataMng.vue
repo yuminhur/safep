@@ -7,15 +7,10 @@ import { WebUtil } from '@/utils/webUtil.js';
 import InputText from 'primevue/inputtext';
 import Dropdown from 'primevue/dropdown';
 import DataTable from 'primevue/datatable';
-import Row from 'primevue/row';
-import ColumnGroup from 'primevue/columngroup';
 import Column from 'primevue/column';
 import Checkbox from 'primevue/checkbox';
 import InputNumber from 'primevue/inputnumber';
-
-import Toolbar from 'primevue/toolbar';
 import Button from 'primevue/button';
-import Textarea from 'primevue/textarea';
 import Dialog from 'primevue/dialog';
 
 export default {
@@ -24,28 +19,25 @@ export default {
 		InputNumber,
 		Dropdown,
 		DataTable,
-		Row,
-		ColumnGroup,
 		Column,
 		Checkbox,
-		Toolbar,
 		Button,
-		Textarea,
 		Dialog,
 	},
 	data() {
 		return {
+			years: ['2019', '2020', '2021'],
 			YEARS: [
 				{
-					field: 'data2019',
+					field: 'data_2019',
 					header: '2019',
 				},
 				{
-					field: 'data2020',
+					field: 'data_2020',
 					header: '2020',
 				},
 				{
-					field: 'data2021',
+					field: 'data_2021',
 					header: '2021',
 				},
 			],
@@ -73,7 +65,7 @@ export default {
 		async init() {
 			this.initData();
 			this.unitCodeCds = await this.getCommonCodes('UNIT');
-			await this.getIndices();
+			await this.getList();
 		},
 		initData() {
 			if (WebUtil.isNotNull(this.userId)) {
@@ -82,6 +74,11 @@ export default {
 				alert('로그인 사용자 정보 입수 실패');
 				return false;
 			}
+		},
+		// 목록 조회
+		async getList() {
+			await this.getIndices();
+			await this.getIndexYears();
 		},
 		// 단위 공통코드 조회
 		async getUnitCodeCds() {
@@ -117,6 +114,9 @@ export default {
 							const list = response.data.rtnData.list;
 							list.forEach((item) => {
 								item.crud = 'U';
+								this.years.forEach((year) => {
+									item['data_' + year] = null;
+								});
 							});
 							this.list = list;
 						} else {
@@ -131,22 +131,52 @@ export default {
 				},
 			);
 		},
+		// 연도별 데이터 조회
+		async getIndexYears() {
+			const p = {
+				indexSeqs: this.list.map((o) => o.indexSeq),
+				years: this.years,
+			};
+			await this.doPost('/esg/getIndexYears.eim', p).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						const yearList = response.data.rtnData.list;
+						this.list.forEach((o) => {
+							const list2 = yearList.filter((y) => y.indexSeq === o.indexSeq);
+							this.years.forEach((year) => {
+								const data = list2.find((y) => y.year === year);
+								o['data_' + year] = data?.dataText ?? '';
+							});
+						});
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+				(error) => {
+					alert(error.response.data.rtnMsg);
+				},
+			);
+		},
 		// 저장
-		async saveKeyIssues() {
-			const b = this.validateForm();
-			if (!b) {
-				return false;
-			}
+		async saveIndexData() {
+			// const b = this.validateForm();
+			// if (!b) {
+			// 	return false;
+			// }
 
-			this.list.forEach((o, i) => {
-				if (o.crud === 'U') o.updateId = this.userId;
+			this.list.forEach((o) => {
+				if (o.crud === 'U') o.userId = this.userId;
 			});
 
-			await this.doPost('/esg/saveIndices.eim', this.list).then(
+			const param = {
+				list: this.list,
+				years: this.years,
+			};
+			await this.doPost('/esg/saveIndexData.eim', param).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						this.alert('저장되었습니다.');
-						this.getIndices();
+						this.getList();
 					} else {
 						this.alert(response.data.rtnMsg);
 					}
@@ -166,135 +196,151 @@ export default {
 			});
 			return !b;
 		},
+		onChangeDataType(row) {
+			this.years.forEach((y) => {
+				switch (row.data.dataType) {
+					case 'TXT':
+						row.data['data_' + y] = '';
+						break;
+					case 'NUM':
+						row.data['data_' + y] = null;
+						break;
+					case 'CHK':
+						row.data['data_' + y] = 'N';
+						break;
+					case 'NON':
+						row.data['data_' + y] = null;
+						break;
+				}
+			});
+		},
 	},
 };
 </script>
 
 <template>
-	<div class="w1800 center cont">
-		<div class="tit_a">인덱스별 데이터 관리</div>
-		<br /><br />
-		<div class="box_wrap">
-			<div class="border_box">
-				<!--				<div class="input_lg">-->
-				<!--					<span class="dot_text">인덱스</span>-->
-				<!--					<InputText-->
-				<!--						v-model="searchParam.indexNm"-->
-				<!--						class="p-inputtext-sm"-->
-				<!--						type="text"-->
-				<!--						placeholder="메뉴번호 또는 메뉴명 검색"-->
-				<!--						@keyup.enter="getKeyIssues()"-->
-				<!--					/>-->
-				<!--					<a href="#none" @click.prevent="getKeyIssues()">검색</a>-->
-				<!--				</div>-->
-				<!--				<div class="line"></div>-->
+	<div class="w1800 center">
+		<div class="border_box_n">
+			<div class="tit_d">인덱스별 데이터 관리</div>
 
-				<!--				<Toolbar class="mb-4">-->
-				<!--					<template #start>-->
-				<!--						<label for="search-category-seq">카테고리:</label>-->
-				<!--						<Dropdown-->
-				<!--							id="search-category-seq"-->
-				<!--							v-model="categorySeq"-->
-				<!--							class="p-inputtext-sm mr-2"-->
-				<!--							type="text"-->
-				<!--							:options="categories"-->
-				<!--							option-value="categorySeq"-->
-				<!--							option-label="categoryNm"-->
-				<!--							placeholder="선택해 주세요."-->
-				<!--							style="width: 12em"-->
-				<!--						/>-->
-				<!--						<label for="search-key-issue-seq">키 이슈:</label>-->
-				<!--						<Dropdown-->
-				<!--							id="search-key-issue-seq"-->
-				<!--							v-model="keyIssueSeq"-->
-				<!--							class="p-inputtext-sm ml-2"-->
-				<!--							type="text"-->
-				<!--							:options="keyIssues"-->
-				<!--							option-value="keyIssueSeq"-->
-				<!--							option-label="keyIssueNm"-->
-				<!--							placeholder="선택해 주세요."-->
-				<!--							style="width: 20em"-->
-				<!--						/>-->
-				<!--					</template>-->
-				<!--					<template #end></template>-->
-				<!--				</Toolbar>-->
+			<!--				<div class="input_lg">-->
+			<!--					<span class="dot_text">인덱스</span>-->
+			<!--					<InputText-->
+			<!--						v-model="searchParam.indexNm"-->
+			<!--						class="p-inputtext-sm"-->
+			<!--						type="text"-->
+			<!--						placeholder="메뉴번호 또는 메뉴명 검색"-->
+			<!--						@keyup.enter="getKeyIssues()"-->
+			<!--					/>-->
+			<!--					<a href="#none" @click.prevent="getKeyIssues()">검색</a>-->
+			<!--				</div>-->
+			<!--				<div class="line"></div>-->
 
-				<div class="list_area">
-					<DataTable :value="list">
-						<!-- <Column field="categorySeq" header="번호"></Column>-->
-						<Column field="categoryNm" header="카테고리"></Column>
-						<Column field="keyIssueNm" header="키 이슈"></Column>
-						<Column field="indexNm" header="인덱스" />
-						<!-- <Column field="indexDesc" header="Index 정의 및 참고사항" />-->
-						<Column field="unitCodeNm" header="단위" />
-						<Column field="dataType" header="데이터 형식">
-							<template #body="row">
-								<Dropdown
-									v-model="row.data.dataType"
-									class="p-inputtext-sm"
-									:options="SELECT_OPTIONS.INDEX_DATA_TYPE"
-									option-value="value"
-									option-label="text"
-									placeholder="선택"
-									style="width: 6em"
-								/>
-							</template>
-						</Column>
-						<Column
-							v-for="col of YEARS"
-							:field="col.field"
-							:header="col.header"
-							:key="col.field"
-						>
-							<template #body="row">
-								<InputText
-									class="p-inputtext-sm"
-									v-model="row.data[col.field]"
-									type="text"
-									v-if="row.data.dataType === 'TXT'"
-								/>
-								<InputNumber
-									class="p-inputtext-sm"
-									v-model="row.data[col.field]"
-									mode="decimal"
-									:minFractionDigits="0"
-									:maxFractionDigits="20"
-									v-if="row.data.dataType === 'NUM'"
-								/>
-								<Checkbox
-									v-model="row.data[col.field]"
-									:binary="true"
-									true-value="Y"
-									false-value="N"
-									v-else-if="row.data.dataType === 'CHK'"
-								/>
-							</template>
-						</Column>
-						<Column field="file" header="파일" />
-						<Column field="linkUrl" header="링크">
-							<template #body="row">
-								<InputText
-									v-model="row.data.linkUrl"
-									class="p-inputtext-sm"
-									type="text"
-									maxlength="400"
-								/>
-							</template>
-						</Column>
-						<Column field="createId" header="등록자" />
-						<Column field="updateId" header="수정자" />
-						<template #empty>
-							{{ noDataBase }}
+			<!--				<Toolbar class="mb-4">-->
+			<!--					<template #start>-->
+			<!--						<label for="search-category-seq">카테고리:</label>-->
+			<!--						<Dropdown-->
+			<!--							id="search-category-seq"-->
+			<!--							v-model="categorySeq"-->
+			<!--							class="p-inputtext-sm mr-2"-->
+			<!--							type="text"-->
+			<!--							:options="categories"-->
+			<!--							option-value="categorySeq"-->
+			<!--							option-label="categoryNm"-->
+			<!--							placeholder="선택해 주세요."-->
+			<!--							style="width: 12em"-->
+			<!--						/>-->
+			<!--						<label for="search-key-issue-seq">키 이슈:</label>-->
+			<!--						<Dropdown-->
+			<!--							id="search-key-issue-seq"-->
+			<!--							v-model="keyIssueSeq"-->
+			<!--							class="p-inputtext-sm ml-2"-->
+			<!--							type="text"-->
+			<!--							:options="keyIssues"-->
+			<!--							option-value="keyIssueSeq"-->
+			<!--							option-label="keyIssueNm"-->
+			<!--							placeholder="선택해 주세요."-->
+			<!--							style="width: 20em"-->
+			<!--						/>-->
+			<!--					</template>-->
+			<!--					<template #end></template>-->
+			<!--				</Toolbar>-->
+		</div>
+
+		<div class="border_box" style="height: calc(100vh - 345px)">
+			<div class="list_area">
+				<DataTable :value="list">
+					<!-- <Column field="categorySeq" header="번호"></Column>-->
+					<Column field="categoryNm" header="카테고리"></Column>
+					<Column field="keyIssueNm" header="키 이슈"></Column>
+					<Column field="indexNm" header="인덱스" />
+					<!-- <Column field="indexDesc" header="Index 정의 및 참고사항" />-->
+					<Column field="unitCodeNm" header="단위" />
+					<Column field="dataType" header="데이터 형식">
+						<template #body="row">
+							<Dropdown
+								v-model="row.data.dataType"
+								class="p-inputtext-sm"
+								:options="SELECT_OPTIONS.INDEX_DATA_TYPE"
+								option-value="value"
+								option-label="text"
+								placeholder="선택"
+								style="width: 6em"
+								@change="onChangeDataType(row)"
+							/>
 						</template>
-					</DataTable>
-				</div>
-				<a
-					href="#none"
-					class="btn_next_m center"
-					@click.prevent="saveKeyIssues()"
-					>저장</a
-				>
+					</Column>
+					<Column
+						v-for="col of YEARS"
+						:field="col.field"
+						:header="col.header"
+						:key="col.field"
+					>
+						<template #body="row">
+							<InputText
+								class="p-inputtext-sm"
+								v-model="row.data[col.field]"
+								type="text"
+								v-if="row.data.dataType === 'TXT'"
+								style="width: 10em"
+							/>
+							<InputNumber
+								v-model="row.data[col.field]"
+								mode="decimal"
+								:minFractionDigits="0"
+								:maxFractionDigits="20"
+								v-if="row.data.dataType === 'NUM'"
+								input-class="p-inputtext-sm"
+								input-style="width: 10em; text-align: right"
+							/>
+							<Checkbox
+								v-model="row.data[col.field]"
+								:binary="true"
+								true-value="Y"
+								false-value="N"
+								v-else-if="row.data.dataType === 'CHK'"
+							/>
+						</template>
+					</Column>
+					<Column field="file" header="파일" />
+					<Column field="linkUrl" header="링크">
+						<template #body="row">
+							<InputText
+								v-model="row.data.linkUrl"
+								class="p-inputtext-sm"
+								type="text"
+								maxlength="400"
+							/>
+						</template>
+					</Column>
+					<Column field="createId" header="등록자" />
+					<Column field="updateId" header="수정자" />
+					<template #empty>
+						{{ noDataBase }}
+					</template>
+				</DataTable>
 			</div>
+			<a href="#none" class="btn_save" @click.prevent="saveIndexData()">저장</a>
 		</div>
 	</div>
 </template>

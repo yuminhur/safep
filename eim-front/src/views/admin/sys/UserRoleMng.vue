@@ -242,6 +242,7 @@ export default {
 								type="text"
 								placeholder="소속 명"
 								@keyup.enter="searchUserBaseList()"
+								style="width: 165px; margin-right: 10px"
 							/>
 						</li>
 						<li>
@@ -252,6 +253,7 @@ export default {
 								type="text"
 								placeholder="사용자 명"
 								@keyup.enter="searchUserBaseList()"
+								style="width: 165px"
 							/>
 						</li>
 						<li>
@@ -369,7 +371,7 @@ export default {
 					</DataTable>
 				</div>
 				<div class="center">
-					<a hef="#" class="btn_next center" @click="saveUserRoleList()"
+					<a hef="#none" class="btn_save" @click.prevent="saveUserRoleList()"
 						>저장</a
 					>
 				</div>

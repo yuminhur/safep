@@ -285,113 +285,111 @@ export default {
 </script>
 
 <template>
-	<div class="w1800 center cont">
-		<div class="tit_a">역할 관리</div>
-		<br /><br />
-		<div class="box_wrap">
-			<div class="border_box">
-				<div class="input_lg">
-					<span class="dot_text">역할코드</span>
-					<InputText
-						v-model="srchRoleCd"
-						class="p-inputtext-sm"
-						type="text"
-						placeholder="역할코드 또는 역할코드명 검색"
-						@keyup.enter="enterKey()"
-					/>
-					<a @click="searchRoleBase()">검색</a>
-				</div>
-				<div class="line"></div>
-				<div class="header_btns" style="text-align: right">
-					<a class="table_icons" @click="addRowBase()"
-						><i class="pi pi-plus"></i
-					></a>
-					<a class="table_icons" @click="delRowBase()"
-						><i class="pi pi-minus"></i
-					></a>
-				</div>
-				<div class="list_area">
-					<DataTable :value="gridBase" selection-mode="single">
-						<ColumnGroup type="header">
-							<Row>
-								<Column style="width: 7%">
-									<template #header>
-										<Checkbox
-											v-model="chkAllBase"
-											:binary="true"
-											true-value="Y"
-											false-value="N"
-											@change="chkAllHdBase()"
-										/>
-									</template>
-								</Column>
-								<Column header="역할코드" />
-								<Column header="역할명" />
-								<Column header="비고" />
-								<Column header="등록자" />
-								<Column header="수정자" />
-							</Row>
-						</ColumnGroup>
-						<Column>
-							<template #body="row">
-								<Checkbox
-									v-model="row.data.chkYn"
-									:disabled="row.data.crud === 'U'"
-									:binary="true"
-									true-value="Y"
-									false-value="N"
-								/>
-							</template>
-						</Column>
-						<Column field="roleCd">
-							<template #body="row">
-								<InputText
-									v-if="row.data.crud === 'I'"
-									v-model="row.data.roleCd"
-									class="p-inputtext-sm"
-									type="text"
-									maxlength="20"
-								/>
-								<template v-else>{{ row.data.roleCd }}</template>
-							</template>
-						</Column>
-						<Column field="roleNm">
-							<template #body="row">
-								<InputText
-									v-model="row.data.roleNm"
-									class="p-inputtext-sm"
-									type="text"
-									maxlength="50"
-								/>
-							</template>
-						</Column>
-						<Column field="roleDesc">
-							<template #body="row">
-								<InputText
-									v-model="row.data.roleDesc"
-									class="p-inputtext-sm"
-									type="text"
-									maxlength="60"
-								/>
-							</template>
-						</Column>
-						<Column field="createId">
-							<template #body="row">
-								{{ row.data.createId }}
-							</template>
-						</Column>
-						<Column field="updateId">
-							<template #body="row">
-								{{ row.data.updateId }}
-							</template>
-						</Column>
-						<template #empty>
-							{{ noDataBase }}
-						</template>
-					</DataTable>
-				</div>
-				<a class="btn_next_m center" @click="saveRoleBase()">저장</a>
+	<div class="w1800 center">
+		<div class="border_box_n">
+			<div class="tit_d">역할 관리</div>
+			<div class="input_lg">
+				<span class="dot_text">역할코드</span>
+				<InputText
+					class="p-inputtext-sm"
+					type="text"
+					v-model="srchRoleCd"
+					placeholder="역할코드 또는 역할코드명 검색"
+					@keyup.enter="enterKey()"
+				/>
+				<a href="#none" @click.prevent="searchRoleBase()">검색</a>
 			</div>
+		</div>
+		<div class="border_box" style="height: calc(100vh - 345px)">
+			<div class="header_btns" style="text-align: right">
+				<a class="table_icons" @click="addRowBase()"
+					><i class="pi pi-plus"></i
+				></a>
+				<a class="table_icons" @click="delRowBase()"
+					><i class="pi pi-minus"></i
+				></a>
+			</div>
+			<div class="list_area">
+				<DataTable :value="gridBase" selection-mode="single">
+					<ColumnGroup type="header">
+						<Row>
+							<Column style="width: 7%">
+								<template #header>
+									<Checkbox
+										v-model="chkAllBase"
+										:binary="true"
+										true-value="Y"
+										false-value="N"
+										@change="chkAllHdBase()"
+									/>
+								</template>
+							</Column>
+							<Column header="역할코드" />
+							<Column header="역할명" />
+							<Column header="비고" />
+							<Column header="등록자" />
+							<Column header="수정자" />
+						</Row>
+					</ColumnGroup>
+					<Column>
+						<template #body="row">
+							<Checkbox
+								v-model="row.data.chkYn"
+								:disabled="row.data.crud === 'U'"
+								:binary="true"
+								true-value="Y"
+								false-value="N"
+							/>
+						</template>
+					</Column>
+					<Column field="roleCd">
+						<template #body="row">
+							<InputText
+								v-if="row.data.crud === 'I'"
+								v-model="row.data.roleCd"
+								class="p-inputtext-sm"
+								type="text"
+								maxlength="20"
+							/>
+							<template v-else>{{ row.data.roleCd }}</template>
+						</template>
+					</Column>
+					<Column field="roleNm">
+						<template #body="row">
+							<InputText
+								v-model="row.data.roleNm"
+								class="p-inputtext-sm"
+								type="text"
+								maxlength="50"
+							/>
+						</template>
+					</Column>
+					<Column field="roleDesc">
+						<template #body="row">
+							<InputText
+								v-model="row.data.roleDesc"
+								class="p-inputtext-sm"
+								type="text"
+								maxlength="60"
+							/>
+						</template>
+					</Column>
+					<Column field="createId">
+						<template #body="row">
+							{{ row.data.createId }}
+						</template>
+					</Column>
+					<Column field="updateId">
+						<template #body="row">
+							{{ row.data.updateId }}
+						</template>
+					</Column>
+					<template #empty>
+						{{ noDataBase }}
+					</template>
+				</DataTable>
+			</div>
+			<a class="btn_save" @click="saveRoleBase()">저장</a>
 		</div>
 	</div>
 </template>

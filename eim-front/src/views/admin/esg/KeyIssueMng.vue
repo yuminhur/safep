@@ -11,7 +11,6 @@ import Row from 'primevue/row';
 import ColumnGroup from 'primevue/columngroup';
 import Column from 'primevue/column';
 import Checkbox from 'primevue/checkbox';
-import Toolbar from 'primevue/toolbar';
 
 export default {
 	components: {
@@ -22,7 +21,6 @@ export default {
 		ColumnGroup,
 		Column,
 		Checkbox,
-		Toolbar,
 	},
 	data() {
 		return {
@@ -206,136 +204,102 @@ export default {
 </script>
 
 <template>
-	<div class="w1800 center cont">
-		<div class="tit_a">키 이슈 관리</div>
-		<br /><br />
-		<div class="box_wrap">
-			<div class="border_box">
-				<div class="input_lg">
-					<span class="dot_text">카테고리</span>
-					<Dropdown
-						v-model="categorySeq"
-						class="p-inputtext-sm ml-2"
-						type="text"
-						:options="categories"
-						option-value="categorySeq"
-						option-label="categoryNm"
-						placeholder="선택해 주세요."
-						style="width: 20em"
-					/>
-					<!--					<span class="dot_text">키 이슈명</span>-->
-					<!--					<InputText-->
-					<!--						v-model="searchParam.keyIssueNm"-->
-					<!--						class="p-inputtext-sm"-->
-					<!--						type="text"-->
-					<!--						placeholder="메뉴번호 또는 메뉴명 검색"-->
-					<!--						@keyup.enter="getKeyIssues()"-->
-					<!--					/>-->
-					<!--					<a href="#none" @click.prevent="getKeyIssues()">검색</a>-->
-				</div>
-				<div class="line"></div>
-
-				<!--				<Toolbar class="mb-4">-->
-				<!--					<template #start>-->
-				<!--						카테고리:-->
-				<!--						<Dropdown-->
-				<!--							v-model="categorySeq"-->
-				<!--							class="p-inputtext-sm ml-2"-->
-				<!--							type="text"-->
-				<!--							:options="categories"-->
-				<!--							option-value="categorySeq"-->
-				<!--							option-label="categoryNm"-->
-				<!--							placeholder="선택해 주세요."-->
-				<!--							style="width: 20em"-->
-				<!--						/>-->
-				<!--					</template>-->
-				<!--					<template #end></template>-->
-				<!--				</Toolbar>-->
-
-				<div class="header_btns" style="text-align: right">
-					<a class="table_icons" @click="addRow()"
-						><i class="pi pi-plus"></i
-					></a>
-					<a class="table_icons" @click="delRow()"
-						><i class="pi pi-minus"></i
-					></a>
-				</div>
-
-				<div class="list_area">
-					<DataTable :value="keyIssues" @rowReorder="onRowReorder">
-						<ColumnGroup type="header">
-							<Row>
-								<Column />
-								<Column style="width: 7%">
-									<template #header>
-										<Checkbox
-											v-model="allChecked"
-											:binary="true"
-											:disabled="!newList.length"
-										/>
-									</template>
-								</Column>
-								<Column header="카테고리명" />
-								<Column header="키 이슈명" />
-								<Column header="사용여부" />
-								<Column header="등록자" />
-								<Column header="수정자" />
-							</Row>
-						</ColumnGroup>
-						<Column
-							:row-reorder="true"
-							header-style="width: 3rem"
-							:reorderable-column="false"
-						/>
-						<Column>
-							<template #body="row">
-								<Checkbox
-									v-model="row.data.chkYn"
-									true-value="Y"
-									false-value="N"
-									:binary="true"
-									v-if="row.data.crud == 'I'"
-								/>
-							</template>
-						</Column>
-						<!-- <Column field="categorySeq" header="번호"></Column>-->
-						<Column field="categoryNm"></Column>
-						<Column field="keyIssueNm">
-							<template #body="row">
-								<InputText
-									v-model="row.data.keyIssueNm"
-									class="p-inputtext-sm"
-									type="text"
-									maxlength="80"
-								/>
-							</template>
-						</Column>
-						<Column field="useYn">
-							<template #body="row">
-								<Dropdown
-									v-model="row.data.useYn"
-									class="p-inputtext-sm"
-									type="text"
-									:options="ynCdList"
-									option-value="key"
-									option-label="val"
-								/>
-							</template>
-						</Column>
-						<Column field="createId" />
-						<Column field="updateId" />
-						<template #empty>
-							{{ noDataBase }}
-						</template>
-					</DataTable>
-				</div>
-				<a
-					href="#none"
-					class="btn_next_m center"
-					@click.prevent="saveKeyIssues()"
-					>저장</a
-				>
+	<div class="w1800 center">
+		<div class="border_box_n">
+			<div class="tit_d">키 이슈 관리</div>
+			<div class="input_lg">
+				<span class="dot_text">카테고리</span>
+				<Dropdown
+					type="text"
+					class="p-inputtext-sm"
+					v-model="categorySeq"
+					:options="categories"
+					option-value="categorySeq"
+					option-label="categoryNm"
+					style="width: 20em"
+				/>
 			</div>
+		</div>
+
+		<div class="border_box" style="height: calc(100vh - 345px)">
+			<div class="header_btns" style="text-align: right">
+				<a href="#none" class="table_icons" @click.prevent="addRow()"
+					><i class="pi pi-plus"></i
+				></a>
+				<a href="#none" class="table_icons" @click.prevent="delRow()"
+					><i class="pi pi-minus"></i
+				></a>
+			</div>
+
+			<div class="list_area">
+				<DataTable :value="keyIssues" @rowReorder="onRowReorder">
+					<ColumnGroup type="header">
+						<Row>
+							<Column />
+							<Column style="width: 7%">
+								<template #header>
+									<Checkbox
+										v-model="allChecked"
+										:binary="true"
+										:disabled="!newList.length"
+									/>
+								</template>
+							</Column>
+							<Column header="카테고리명" />
+							<Column header="키 이슈명" />
+							<Column header="사용여부" />
+							<Column header="등록자" />
+							<Column header="수정자" />
+						</Row>
+					</ColumnGroup>
+					<Column
+						:row-reorder="true"
+						header-style="width: 3rem"
+						:reorderable-column="false"
+					/>
+					<Column>
+						<template #body="row">
+							<Checkbox
+								v-model="row.data.chkYn"
+								true-value="Y"
+								false-value="N"
+								:binary="true"
+								v-if="row.data.crud == 'I'"
+							/>
+						</template>
+					</Column>
+					<!-- <Column field="categorySeq" header="번호"></Column>-->
+					<Column field="categoryNm"></Column>
+					<Column field="keyIssueNm">
+						<template #body="row">
+							<InputText
+								v-model="row.data.keyIssueNm"
+								class="p-inputtext-sm"
+								type="text"
+								maxlength="80"
+							/>
+						</template>
+					</Column>
+					<Column field="useYn">
+						<template #body="row">
+							<Dropdown
+								v-model="row.data.useYn"
+								class="p-inputtext-sm"
+								type="text"
+								:options="ynCdList"
+								option-value="key"
+								option-label="val"
+							/>
+						</template>
+					</Column>
+					<Column field="createId" />
+					<Column field="updateId" />
+					<template #empty>
+						{{ noDataBase }}
+					</template>
+				</DataTable>
+			</div>
+			<a href="#none" class="btn_save" @click.prevent="saveKeyIssues()">저장</a>
 		</div>
 	</div>
 </template>

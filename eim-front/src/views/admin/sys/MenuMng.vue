@@ -371,164 +371,164 @@ export default {
 </script>
 
 <template>
-	<div class="w1800 center cont">
-		<div class="tit_a">메뉴 관리</div>
-		<br /><br />
-		<div class="box_wrap">
-			<div class="border_box">
-				<div class="input_lg">
-					<span class="dot_text">메뉴번호</span>
-					<InputText
-						v-model="srchMenuNo"
-						class="p-inputtext-sm"
-						type="text"
-						placeholder="메뉴번호 또는 메뉴명 검색"
-						@keyup.enter="enterKey()"
-					/>
-					<a @click="searchMenuBase()">검색</a>
-				</div>
-				<div class="line"></div>
-				<div class="header_btns" style="text-align: right">
-					<a class="table_icons" @click="addRowBase()"
-						><i class="pi pi-plus"></i
-					></a>
-					<a class="table_icons" @click="delRowBase()"
-						><i class="pi pi-minus"></i
-					></a>
-				</div>
-				<div class="list_area">
-					<DataTable
-						:value="gridBase"
-						selection-mode="single"
-						@rowSelect="rowSelected"
-					>
-						<ColumnGroup type="header">
-							<Row>
-								<Column style="width: 7%">
-									<template #header>
-										<Checkbox
-											v-model="chkAllBase"
-											:binary="true"
-											true-value="Y"
-											false-value="N"
-											@change="chkAllHdBase()"
-										/>
-									</template>
-								</Column>
-								<Column header="메뉴번호" />
-								<Column header="상위메뉴번호" />
-								<Column header="메뉴URL" />
-								<Column header="메뉴명" />
-								<Column header="비고" />
-								<Column header="정렬순서" />
-								<Column header="사용여부" />
-								<Column header="등록자" />
-								<Column header="수정자" />
-							</Row>
-						</ColumnGroup>
-						<Column>
-							<template #body="row">
-								<Checkbox
-									v-model="row.data.chkYn"
-									:disabled="row.data.crud === 'U'"
-									true-value="Y"
-									false-value="N"
-								/>
-							</template>
-						</Column>
-						<Column field="menuCd">
-							<template #body="row">
-								<InputText
-									v-if="row.data.crud === 'I'"
-									v-model="row.data.menuCd"
-									class="p-inputtext-sm"
-									type="text"
-									maxlength="20"
-								/>
-								<template v-else>{{ row.data.menuCd }}</template>
-							</template>
-						</Column>
-						<Column field="parentMenuCd">
-							<template #body="row">
-								<InputText
-									v-if="row.data.crud == 'I'"
-									v-model="row.data.parentMenuCd"
-									class="p-inputtext-sm"
-									type="text"
-									maxlength="20"
-								/>
-								<template v-else>{{ row.data.parentMenuCd }}</template>
-							</template>
-						</Column>
-						<Column field="menuUrl">
-							<template #body="row">
-								<InputText
-									v-model="row.data.menuUrl"
-									class="p-inputtext-sm"
-									type="text"
-									maxlength="50"
-								/>
-							</template>
-						</Column>
-						<Column field="menuNm">
-							<template #body="row">
-								<InputText
-									v-model="row.data.menuNm"
-									class="p-inputtext-sm"
-									type="text"
-									maxlength="50"
-								/>
-							</template>
-						</Column>
-						<Column field="menuDesc">
-							<template #body="row">
-								<InputText
-									v-model="row.data.menuDesc"
-									class="p-inputtext-sm"
-									type="text"
-									maxlength="60"
-								/>
-							</template>
-						</Column>
-						<Column field="orderNo">
-							<template #body="row">
-								<InputText
-									v-model="row.data.orderNo"
-									class="p-inputtext-sm"
-									type="text"
-									maxlength="60"
-								/>
-							</template>
-						</Column>
-						<Column field="useYn">
-							<template #body="row">
-								<Dropdown
-									v-model="row.data.useYn"
-									class="p-inputtext-sm"
-									type="text"
-									:options="ynCdList"
-									option-value="key"
-									option-label="val"
-								/>
-							</template>
-						</Column>
-						<Column field="createId">
-							<template #body="row">
-								{{ row.data.createId }}
-							</template>
-						</Column>
-						<Column field="updateId">
-							<template #body="row">
-								{{ row.data.updateId }}
-							</template>
-						</Column>
-						<template #empty>
-							{{ noDataBase }}
-						</template>
-					</DataTable>
-				</div>
-				<a class="btn_next_m center" @click="saveMenuBase()">저장</a>
+	<div class="w1800 center">
+		<div class="border_box_n">
+			<div class="tit_d">메뉴 관리</div>
+			<div class="input_lg">
+				<span class="dot_text">메뉴번호</span>
+				<InputText
+					type="text"
+					class="p-inputtext-sm"
+					v-model="srchMenuNo"
+					placeholder="메뉴번호 또는 메뉴명 검색"
+					@keyup.enter="enterKey()"
+				/>
+				<a href="#none" @click.prevent="searchMenuBase()">검색</a>
 			</div>
+		</div>
+
+		<div class="border_box" style="height: calc(100vh - 345px)">
+			<div class="header_btns" style="text-align: right">
+				<a class="table_icons" @click="addRowBase()"
+					><i class="pi pi-plus"></i
+				></a>
+				<a class="table_icons" @click="delRowBase()"
+					><i class="pi pi-minus"></i
+				></a>
+			</div>
+
+			<div class="list_area">
+				<DataTable
+					:value="gridBase"
+					selection-mode="single"
+					@rowSelect="rowSelected"
+				>
+					<ColumnGroup type="header">
+						<Row>
+							<Column style="width: 7%">
+								<template #header>
+									<Checkbox
+										v-model="chkAllBase"
+										:binary="true"
+										true-value="Y"
+										false-value="N"
+										@change="chkAllHdBase()"
+									/>
+								</template>
+							</Column>
+							<Column header="메뉴번호" />
+							<Column header="상위메뉴번호" />
+							<Column header="메뉴URL" />
+							<Column header="메뉴명" />
+							<Column header="비고" />
+							<Column header="정렬순서" />
+							<Column header="사용여부" />
+							<Column header="등록자" />
+							<Column header="수정자" />
+						</Row>
+					</ColumnGroup>
+					<Column>
+						<template #body="row">
+							<Checkbox
+								v-model="row.data.chkYn"
+								:disabled="row.data.crud === 'U'"
+								true-value="Y"
+								false-value="N"
+							/>
+						</template>
+					</Column>
+					<Column field="menuCd">
+						<template #body="row">
+							<InputText
+								v-if="row.data.crud === 'I'"
+								v-model="row.data.menuCd"
+								class="p-inputtext-sm"
+								type="text"
+								maxlength="20"
+							/>
+							<template v-else>{{ row.data.menuCd }}</template>
+						</template>
+					</Column>
+					<Column field="parentMenuCd">
+						<template #body="row">
+							<InputText
+								v-if="row.data.crud == 'I'"
+								v-model="row.data.parentMenuCd"
+								class="p-inputtext-sm"
+								type="text"
+								maxlength="20"
+							/>
+							<template v-else>{{ row.data.parentMenuCd }}</template>
+						</template>
+					</Column>
+					<Column field="menuUrl">
+						<template #body="row">
+							<InputText
+								v-model="row.data.menuUrl"
+								class="p-inputtext-sm"
+								type="text"
+								maxlength="50"
+							/>
+						</template>
+					</Column>
+					<Column field="menuNm">
+						<template #body="row">
+							<InputText
+								v-model="row.data.menuNm"
+								class="p-inputtext-sm"
+								type="text"
+								maxlength="50"
+							/>
+						</template>
+					</Column>
+					<Column field="menuDesc">
+						<template #body="row">
+							<InputText
+								v-model="row.data.menuDesc"
+								class="p-inputtext-sm"
+								type="text"
+								maxlength="60"
+							/>
+						</template>
+					</Column>
+					<Column field="orderNo">
+						<template #body="row">
+							<InputText
+								v-model="row.data.orderNo"
+								class="p-inputtext-sm"
+								type="text"
+								maxlength="60"
+							/>
+						</template>
+					</Column>
+					<Column field="useYn">
+						<template #body="row">
+							<Dropdown
+								v-model="row.data.useYn"
+								class="p-inputtext-sm"
+								type="text"
+								:options="ynCdList"
+								option-value="key"
+								option-label="val"
+							/>
+						</template>
+					</Column>
+					<Column field="createId">
+						<template #body="row">
+							{{ row.data.createId }}
+						</template>
+					</Column>
+					<Column field="updateId">
+						<template #body="row">
+							{{ row.data.updateId }}
+						</template>
+					</Column>
+					<template #empty>
+						{{ noDataBase }}
+					</template>
+				</DataTable>
+			</div>
+			<a href="#none" class="btn_save" @click.prevent="saveMenuBase()">저장</a>
 		</div>
 	</div>
 </template>
