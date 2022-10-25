@@ -7,6 +7,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -40,6 +41,24 @@ public class FileServiceImpl implements FileService
    private String IMG_TYPE_CD = "";
    private String SYS_DIV_CD  = "";
    private String SUB_DIV     = "";  
+   
+   
+   public List<Map<String, Object>> searchFile(List<String> filesNo) throws BizException{
+	  
+	  List<Map<String, Object>> fileInfo = new ArrayList(); 
+	  Map<String, Object> result = new HashMap<>();
+	  
+	  for(String fileNo : filesNo) {
+		  result = this.fileInfo(fileNo);
+		  fileInfo.add(result);
+	  }
+	   return fileInfo;
+   }
+   public Map<String, Object> searchFile(String fileNo) throws BizException{
+	   
+	   Map<String, Object> fileInfo = this.fileInfo(fileNo);
+       return fileInfo;
+   }
    
    public void deleteFile(List<String> files) throws BizException{
       

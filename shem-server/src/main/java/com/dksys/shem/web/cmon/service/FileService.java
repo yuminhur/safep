@@ -6,7 +6,6 @@ import java.util.Map;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.dksys.shem.exception.BizException;
-import com.dksys.shem.web.cmon.vo.FileVO;
 
 public interface FileService
 {
@@ -24,4 +23,8 @@ public interface FileService
    void deleteFile(String fileNo)  throws BizException;
    
    void deleteFile(List<String> filesNo) throws BizException;
+   
+   Map<String, Object> searchFile (String fileNo) throws BizException;
+   
+   List<Map<String, Object>> searchFile (List<String> filesNo) throws BizException;
 }

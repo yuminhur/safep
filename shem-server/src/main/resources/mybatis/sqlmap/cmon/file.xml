@@ -47,4 +47,17 @@
     AND    FILE_NO = #{fileNo}
     </delete>
     
+    <select id ="searchFileInfo" resultType="MybatisMap">
+       SELECT FILE_NO
+		    , SYS_DIV_CD
+		    , FILE_ROUT
+		    , PHGI_FILE_NM
+		    , LOGI_FILE_NM
+		    , EXT_NM 
+	   FROM   SHEM_MAIN.TB_SHEM_FILE
+	   WHERE  1=1
+	   AND    DEL_YN = 'N'
+	   AND    FILE_NO = #{fileNo}
+    </select>
+    
 </mapper>
