@@ -7,6 +7,7 @@ import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -40,6 +41,21 @@ public class IndexServiceImpl implements IndexService {
 	@Override
 	public List<Map<String, Object>> getIndexYears(Map<String, Object> params) throws BizException {
 		return dao.selectList("esg.index.getIndexYears", params);
+	}
+
+	@Override
+	public void saveIndexData(List<Map<String, Object>> list, List<String> years) throws BizException {
+		for (Map<String, Object> map : list) {
+			dao.selectList("esg.index.updateIndexForIndexData", map);
+			for (String year : years) {
+				Map<String, Object> yearMap = new HashMap<>();
+				yearMap.put("indexSeq", map.get("indexSeq"));
+				yearMap.put("year", year);
+				yearMap.put("dataText", map.get("data_" + year));
+				yearMap.put("userId", map.get("userId"));
+				dao.selectList("esg.index.saveIndexYear", yearMap);
+			}
+		}
 	}
 
 }

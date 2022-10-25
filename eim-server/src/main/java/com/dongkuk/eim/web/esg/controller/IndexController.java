@@ -44,7 +44,7 @@ public class IndexController {
 		return new RtnMsg<>();
 	}
 
-	// 인덱스 > 목록 조회
+	// 인덱스 > 연도별 데이터 조회
 	@RequestMapping("/getIndexYears.eim")
 	public RtnMsg<Map<String, Object>> getIndexYears(@RequestBody Map<String, Object> params) throws BizException {
 		List<Map<String, Object>> list = service.getIndexYears(params);
@@ -53,6 +53,13 @@ public class IndexController {
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
 		rtnMsg.setRtnData(rtnMap);
 		return rtnMsg;
+	}
+
+	// 인덱스 > 목록 저장
+	@RequestMapping("/saveIndexData.eim")
+	public RtnMsg<Map<String, Object>> saveIndexData(@RequestBody Map<String, Object> params) throws BizException {
+		service.saveIndexData((List<Map<String, Object>>) params.get("list"), (List<String>) params.get("years"));
+		return new RtnMsg<>();
 	}
 
 }

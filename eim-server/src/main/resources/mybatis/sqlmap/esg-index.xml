@@ -51,18 +51,20 @@
 	</select>
 
 	<insert id="insertIndex">
-		INSERT INTO SHEM_EIM.ESG_INDEX (INDEX_SEQ, KEY_ISSUE_SEQ, INDEX_NM, INDEX_DESC, UNIT_CODE_CD, LINK_URL,
-										ORDER_NO, ORG_ID, USE_YN, CREATE_ID)
-		VALUES (SEQ_ESG_INDEX_INDEX_SEQ.NEXTVAL, #{keyIssueSeq}, #{indexNm}, #{indexDesc}, #{unitCodeCd}, #{linkUrl},
-				#{orderNo}, #{orgId}, 'Y', #{createId})
+		INSERT INTO SHEM_EIM.ESG_INDEX (INDEX_SEQ, KEY_ISSUE_SEQ, INDEX_NM, INDEX_DESC,
+										UNIT_CODE_CD, LINK_URL, ORDER_NO, ORG_ID,
+										USE_YN, CREATE_ID)
+		VALUES (SEQ_ESG_INDEX_INDEX_SEQ.NEXTVAL, #{keyIssueSeq}, TRIM(#{indexNm}), TRIM(#{indexDesc}),
+				#{unitCodeCd}, TRIM(#{linkUrl}), #{orderNo}, #{orgId},
+				'Y', #{createId})
 	</insert>
 
 	<update id="updateIndex">
 		UPDATE SHEM_EIM.ESG_INDEX
 		SET INDEX_NM     = TRIM(#{indexNm}),
-			INDEX_DESC   = #{indexDesc},
+			INDEX_DESC   = TRIM(#{indexDesc}),
 			UNIT_CODE_CD = #{unitCodeCd},
-			LINK_URL     = #{linkUrl},
+			LINK_URL     = TRIM(#{linkUrl}),
 			ORDER_NO     = #{orderNo},
 			ORG_ID       = #{orgId},
 			USE_YN       = #{useYn},
@@ -72,7 +74,17 @@
 		WHERE INDEX_SEQ = #{indexSeq}
 	</update>
 
-	<!-- 지표별 연도 데이터 -->
+	<!-- 인덱스별 데이터 관리 > 데이터 타입 수정 -->
+	<update id="updateIndexForIndexData">
+		UPDATE SHEM_EIM.ESG_INDEX
+		SET DATA_TYPE = #{dataType},
+			LINK_URL  = TRIM(#{linkUrl}),
+			UPDATE_DT = CURRENT_TIMESTAMP,
+			UPDATE_ID = #{userId}
+		WHERE INDEX_SEQ = #{indexSeq}
+	</update>
+
+	<!-- 지표별 연도별 데이터 조회 -->
 	<select id="getIndexYears" resultType="MybatisMap">
 		SELECT Y.INDEX_SEQ,
 			   Y.YEAR,
@@ -90,7 +102,42 @@
 					#{item}
 				</foreach>
 			</if>
+			<if test="years != null">
+				<foreach item="item" index="index" collection="years"
+						 open="AND Y.YEAR IN (" separator="," close=")">
+					#{item}
+				</foreach>
+			</if>
 		</where>
 		ORDER BY Y.INDEX_SEQ, Y.YEAR
 	</select>
+
+	<insert id="insertIndexYear">
+		INSERT INTO SHEM_EIM.ESG_INDEX_YEAR (INDEX_SEQ, YEAR, DATA_TEXT, CREATE_ID)
+		VALUES (#{indexSeq}, #{year}, TRIM(#{dataText}), #{userId})
+	</insert>
+
+	<update id="updateIndexYear">
+		UPDATE SHEM_EIM.ESG_INDEX_YEAR
+		SET DATA_TEXT = TRIM(#{dataText}),
+			UPDATE_DT = CURRENT_TIMESTAMP,
+			UPDATE_ID = #{userId}
+		WHERE INDEX_SEQ = #{indexSeq}
+		  AND YEAR = #{year}
+	</update>
+
+	<update id="saveIndexYear">
+		MERGE
+		INTO SHEM_EIM.ESG_INDEX_YEAR Y
+		USING DUAL
+		ON (Y.INDEX_SEQ = #{indexSeq} AND Y.YEAR = #{year})
+		WHEN MATCHED THEN
+			UPDATE
+			SET Y.DATA_TEXT = TRIM(#{dataText}),
+				Y.UPDATE_DT = CURRENT_TIMESTAMP,
+				Y.UPDATE_ID = #{userId}
+		WHEN NOT MATCHED THEN
+			INSERT (Y.INDEX_SEQ, Y.YEAR, Y.DATA_TEXT, Y.CREATE_ID)
+			VALUES (#{indexSeq}, #{year}, TRIM(#{dataText}), #{userId})
+	</update>
 </mapper>
