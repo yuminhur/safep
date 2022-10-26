@@ -1,32 +1,211 @@
 <script>
 /**
- * 동국제강 ESG Data Sheet
+ * 동국제강 홈페이지 > ESG Data Sheet
  */
 
-// import InputText from 'primevue/inputtext';
-// import Dropdown from 'primevue/dropdown';
-// import Checkbox from 'primevue/checkbox';
-// import DataTable from 'primevue/datatable';
-// import Row from 'primevue/row';
-// import ColumnGroup from 'primevue/columngroup';
-// import Column from 'primevue/column';
-// import Button from 'primevue/button';
+import InputText from 'primevue/inputtext';
+import Dropdown from 'primevue/dropdown';
+import Checkbox from 'primevue/checkbox';
+import DataTable from 'primevue/datatable';
+import Row from 'primevue/row';
+import ColumnGroup from 'primevue/columngroup';
+import Column from 'primevue/column';
+import Button from 'primevue/button';
 import Panel from 'primevue/panel';
+import { WebUtil } from '@/utils/webUtil';
 
 export default {
 	components: {
-		// InputText,
-		// Dropdown,
-		// DataTable,
-		// Column,
-		// Button,
-		// ColumnGroup,
-		// Row,
-		// Checkbox,
+		InputText,
+		Dropdown,
+		DataTable,
+		Column,
+		Button,
+		ColumnGroup,
+		Row,
+		Checkbox,
 		Panel,
 	},
 	data() {
-		return {};
+		return {
+			years: ['2019', '2020', '2021'],
+			YEARS: [
+				{
+					field: 'data_2019',
+					header: '2019',
+				},
+				{
+					field: 'data_2020',
+					header: '2020',
+				},
+				{
+					field: 'data_2021',
+					header: '2021',
+				},
+			],
+			searchParam: {
+				indexNm: '',
+			},
+			categories: [],
+			categorySeq: null,
+			keyIssues: [],
+			keyIssueSeq: null,
+			list: [],
+			noDataBase: '',
+		};
+	},
+	computed: {
+		newList() {
+			return this.list.filter((o) => o.crud === 'I');
+		},
+	},
+	watch: {},
+	mounted() {
+		this.init();
+	},
+	methods: {
+		async init() {
+			this.unitCodeCds = await this.getCommonCodes('UNIT');
+			await this.getList();
+		},
+		// 목록 조회
+		async getList() {
+			await this.getIndices();
+			await this.getIndexYears();
+		},
+		// 단위 공통코드 조회
+		async getUnitCodeCds() {
+			const p = {
+				parentCodeId: 'UNIT',
+			};
+			await this.doPost('/sys/code/getCodeList.eim', p).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						this.unitCodeCds = response.data.rtnData.list;
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+				(error) => {
+					alert(error.response.data.rtnMsg);
+				},
+			);
+		},
+		// 인덱스 목록 조회
+		async getIndices() {
+			const p = {
+				userYn: 'Y',
+				delYn: 'N',
+			};
+			await this.doPost('/esg/getIndices.eim', p).then(
+				(response) => {
+					this.noDataBase = '';
+
+					if (response.data.rtnCd === '00') {
+						if (response.data.rtnData.list.length) {
+							const list = response.data.rtnData.list;
+							list.forEach((item) => {
+								item.crud = 'U';
+								this.years.forEach((year) => {
+									item['data_' + year] = null;
+								});
+							});
+							this.list = list;
+						} else {
+							this.noDataBase = '조회된 데이터가 없습니다.';
+						}
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+				(error) => {
+					alert(error.response.data.rtnMsg);
+				},
+			);
+		},
+		// 연도별 데이터 조회
+		async getIndexYears() {
+			const p = {
+				indexSeqs: this.list.map((o) => o.indexSeq),
+				years: this.years,
+			};
+			await this.doPost('/esg/getIndexYears.eim', p).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						const yearList = response.data.rtnData.list;
+						this.list.forEach((o) => {
+							const list2 = yearList.filter((y) => y.indexSeq === o.indexSeq);
+							this.years.forEach((year) => {
+								const data = list2.find((y) => y.year === year);
+								o['data_' + year] = data?.dataText ?? '';
+							});
+						});
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+				(error) => {
+					alert(error.response.data.rtnMsg);
+				},
+			);
+		},
+		// 저장
+		async saveIndexData() {
+			// const b = this.validateForm();
+			// if (!b) {
+			// 	return false;
+			// }
+
+			this.list.forEach((o) => {
+				if (o.crud === 'U') o.userId = this.userId;
+			});
+
+			const param = {
+				list: this.list,
+				years: this.years,
+			};
+			await this.doPost('/esg/saveIndexData.eim', param).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						this.alert('저장되었습니다.');
+						this.getList();
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+				(error) => {
+					this.alert(error.response.data.rtnMsg);
+				},
+			);
+		},
+		// 유효성 체크
+		validateForm() {
+			const b = this.list.some((row, i) => {
+				if (row.indexNm.trim() === '') {
+					this.alert(i + 1 + ' 번째 행 인덱스명을 입력해 주세요.');
+					return true;
+				}
+			});
+			return !b;
+		},
+		onChangeDataType(row) {
+			this.years.forEach((y) => {
+				switch (row.data.dataType) {
+					case 'TXT':
+						row.data['data_' + y] = '';
+						break;
+					case 'NUM':
+						row.data['data_' + y] = null;
+						break;
+					case 'CHK':
+						row.data['data_' + y] = 'N';
+						break;
+					case 'NON':
+						row.data['data_' + y] = null;
+						break;
+				}
+			});
+		},
 	},
 };
 </script>
@@ -39,7 +218,7 @@ export default {
 				ESG Data는 ESG 평가기관 등에서 기업에 공개할 것을 권고하는 기업의 ESG
 				경영에 대한 현황 정보이며,<br />기업 ESG 경영의 성과는 객관적인 Data로
 				입증해야 합니다.<br />체계적이고 투명한 동국제강 ESG Data 관리를 위해
-				ESG Data Sheet 시스템을 시작합니다.
+				ESG Data 시스템을 시작합니다.
 			</p>
 		</div>
 
@@ -47,7 +226,7 @@ export default {
 			<!-- 일반 -->
 			<Panel header="일반" :toggleable="true" :collapsed="true">
 				<template #icons>
-					<button class="hide_btn">보기</button>
+					<!-- <button class="hide_btn">보기</button>-->
 				</template>
 				<div class="table_scroll">
 					<table>
@@ -66,9 +245,7 @@ export default {
 							<tr>
 								<th class="align_left">Key Issue</th>
 								<th class="align_left">Index</th>
-								<th class="align_left index_btn_minus">
-									Index 정의 및 참고사항
-								</th>
+								<th class="align_left">Index 정의 및 참고사항</th>
 								<th class="align_center">단위</th>
 								<th class="align_right">2019</th>
 								<th class="align_right">2020</th>
