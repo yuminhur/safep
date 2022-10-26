@@ -169,7 +169,6 @@ export default {
             }
             this.messages = [];
             this.files = this.files || [];
-            console.log(event.target.files);
             let files = event.dataTransfer ? event.dataTransfer.files : event.target.files;
             for (let file of files) {
                 if (!this.isFileSelected(file)) {
@@ -449,6 +448,11 @@ export default {
             return this.cancelLabel || this.$primevue.config.locale.cancel;
         }
         
+    },
+    watch:{
+        tmpFiles(newVal){
+            this.files = newVal;
+        }  
     },
     mounted(){
         let $this = this;

@@ -44,9 +44,6 @@ export default {
         },
         getFiles(files){
             let $this = this;
-            console.log('prpsCnt임');
-            console.log(files);
-
             $this.$emit('update:prpsCntnFileList',files);           
         }
     },
