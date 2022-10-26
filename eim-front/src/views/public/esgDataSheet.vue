@@ -30,6 +30,7 @@ export default {
 	},
 	data() {
 		return {
+			checked2: true,
 			years: ['2019', '2020', '2021'],
 			YEARS: [
 				{
