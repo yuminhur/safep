@@ -65,7 +65,7 @@ export default {
 	},
 	methods: {
 		async init() {
-			this.unitCodeCds = await this.getCommonCodes('UNIT');
+			this.unitCodeCds = await this.getPublicCommonCodes('UNIT');
 			await this.getList();
 		},
 		// 목록 조회
@@ -73,31 +73,13 @@ export default {
 			await this.getIndices();
 			await this.getIndexYears();
 		},
-		// 단위 공통코드 조회
-		async getUnitCodeCds() {
-			const p = {
-				parentCodeId: 'UNIT',
-			};
-			await this.doPost('/sys/code/getCodeList.eim', p).then(
-				(response) => {
-					if (response.data.rtnCd === '00') {
-						this.unitCodeCds = response.data.rtnData.list;
-					} else {
-						this.alert(response.data.rtnMsg);
-					}
-				},
-				(error) => {
-					alert(error.response.data.rtnMsg);
-				},
-			);
-		},
 		// 인덱스 목록 조회
 		async getIndices() {
 			const p = {
 				userYn: 'Y',
 				delYn: 'N',
 			};
-			await this.doPost('/esg/getIndices.eim', p).then(
+			await this.doPost('/esg/api/public/getIndices.eim', p).then(
 				(response) => {
 					this.noDataBase = '';
 
@@ -119,7 +101,7 @@ export default {
 					}
 				},
 				(error) => {
-					alert(error.response.data.rtnMsg);
+					this.alert(error.response.data.rtnMsg);
 				},
 			);
 		},
@@ -129,7 +111,7 @@ export default {
 				indexSeqs: this.list.map((o) => o.indexSeq),
 				years: this.years,
 			};
-			await this.doPost('/esg/getIndexYears.eim', p).then(
+			await this.doPost('/esg/api/public/getIndexYears.eim', p).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						const yearList = response.data.rtnData.list;
@@ -145,7 +127,7 @@ export default {
 					}
 				},
 				(error) => {
-					alert(error.response.data.rtnMsg);
+					this.alert(error.response.data.rtnMsg);
 				},
 			);
 		},
@@ -187,24 +169,6 @@ export default {
 				}
 			});
 			return !b;
-		},
-		onChangeDataType(row) {
-			this.years.forEach((y) => {
-				switch (row.data.dataType) {
-					case 'TXT':
-						row.data['data_' + y] = '';
-						break;
-					case 'NUM':
-						row.data['data_' + y] = null;
-						break;
-					case 'CHK':
-						row.data['data_' + y] = 'N';
-						break;
-					case 'NON':
-						row.data['data_' + y] = null;
-						break;
-				}
-			});
 		},
 	},
 };

@@ -13,9 +13,7 @@ export default {
 		PublicMain,
 		PublicFooter,
 	},
-	mounted() {
-		console.log('test', this.$layout.hasHeader);
-	},
+	mounted() {},
 };
 </script>
 

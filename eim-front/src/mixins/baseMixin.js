@@ -109,6 +109,27 @@ const baseMixin = {
 				},
 			);
 		},
+		// 공통코드 조회(public)
+		async getPublicCommonCodes(parentCodeId) {
+			const p = {
+				parentCodeId,
+			};
+			return this.doPost('/sys/api/public/getCodeList.eim', p).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						const list = response.data.rtnData.list;
+						return list;
+					} else {
+						this.alert(response.data.rtnMsg);
+						return null;
+					}
+				},
+				(error) => {
+					this.alert(error.response.data.rtnMsg);
+					return null;
+				},
+			);
+		},
 		// 이미지 경로
 		imgSrc() {
 			return require('@/static/img/custom/h_logo.png');
