@@ -41,7 +41,7 @@
                         <Column field= "srvyPerTo"    header="설문 기한"  bodyStyle="text-align: center"/>
                         <!-- <Column field= "remdProd"     header="남은 일자"  bodyStyle="text-align: center"/> -->
                         <Column field= "workAreaNm"   header="대상"       bodyStyle="text-align: center"/>
-                        <Column field= "trgtUserCnt"  header="전체"     bodyStyle="text-align: center"/>
+                        <Column field= "trgtUserCnt"  header="대상자"     bodyStyle="text-align: center"/>
                         <Column field= "cplUserCnt"   header="실시자"     bodyStyle="text-align: center"/>
                         <Column field= "incplUserCnt" header="미실시자 "  bodyStyle="text-align: center"/>
                         <Column field= "cplPer"       header="참여율(%)"  bodyStyle="text-align: center"/>
@@ -162,6 +162,11 @@ export default {
             $this.codes.evlExecStatList = [];
             await $this.doPost("/ses/stnd/evlExecStat/searchEvlExecStat.ss", params).then(function(response)
             {
+                //직무구분코드 값 세팅
+                let jobDivCd = '전체';
+                if(!!params.jobDivCd ){
+                    jobDivCd = params.jobDivCd == 'DKSM' ? '관리직' : '기능직';
+                }
                 if ( response.data.rtnCd === '00' ){
                     _.forEach(response.data.rtnData.evlExecStatList, function(item){
                         if(item.sendDt){
@@ -184,7 +189,7 @@ export default {
                               , srvyNo        : item.srvyNo      
                               , srvyPerTo     : DateUtil.getDate(item.srvyPerTo)
                               , trgtUserCnt   : item.trgtUserCnt 
-                              , workAreaNm    : item.workAreaNm
+                              , workAreaNm    : jobDivCd
                               , workArea      : item.workArea
 
                             }
@@ -258,14 +263,7 @@ export default {
       , selectSrvyDivCd(){
             let $this = this;
             $this.filterSrvyNm();
-        }
-        //설문명 선택
-      , selectSrvyNo(){
-            let $this = this;
-            //설문_구분_역선택
-            let _srvyDivCd = $this.codes.srvyNmList.filter(item=> item.srvyNo == $this.params.srvyNo);
-            $this.params.srvyDivCd = _srvyDivCd[0].srvyDivCd
-        }
+        }  
         //알림 전송 
       , async sendAlim (node){
 
@@ -341,12 +339,6 @@ export default {
                     //$this.alert(response.data.rtnMsg);    
                 }
             });
-        }
-        //설문명 필터
-      , filterSrvyNm(){
-            let $this = this;
-            $this.codes.filterSrvyNmList = $this.codes.srvyNmList.filter(item => item.srvyDivCd == $this.params.srvyDivCd || item.srvyNo == '');
-            $this.params.srvyNo = $this.codes.filterSrvyNmList[0].srvyNo;
         }
       , onPage(event) {
             this.params.currentIndex = event.page;
