@@ -180,7 +180,7 @@ export default {
 					}
 				},
 				(error) => {
-					alert(error.response.data.rtnMsg);
+					this.alert(error.response.data.rtnMsg);
 				},
 			);
 		},
@@ -465,7 +465,12 @@ export default {
 	<Dialog v-model:visible="isOpenOrgPopup" header="주관부서 선택" :modal="true">
 		<OrgTree v-model="selectedOrgs" />
 		<template #footer>
-			<Button label="선택" icon="pi pi-check" @click="selectOrg" class="p-btn-color-s" />
+			<Button
+				label="선택"
+				icon="pi pi-check"
+				@click="selectOrg"
+				class="p-btn-color-s"
+			/>
 			<Button
 				label="닫기"
 				icon="pi pi-times"
