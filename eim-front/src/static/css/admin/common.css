@@ -3,7 +3,7 @@
 body {
 	margin: 0px;
 	color: #383737;
-	background: #fafafa;
+	background: #fafafa !important;
 	font-size: 15px;
 	font-family: 'Noto Sans KR', sans-serif;
 }
@@ -367,7 +367,7 @@ header nav .menu li .sub_menu {
 	background-color: #fff;
 	box-shadow: 0 8px 16px rgb(14 42 71 / 10%);
 	left: 50%;
-	top: 61px;
+	top: 57px;
 	transform: translate(-50%);
 	position: absolute;
 	left: 50%;
@@ -1162,6 +1162,9 @@ table tr td {
 	font-size: 14px;
 	color: #6c757d;
 }
+.header_btns{
+	margin-top: 10px;
+}
 .header_btns .table_icons {
 	padding: 4px 8px !important;
 	margin-bottom: 10px;
@@ -1240,6 +1243,7 @@ table tr td {
 .input_lg .p-dropdown {
 	width: 155px;
 	float: left;
+	margin-right: 20px;
 }
 .input_lg .p-dropdown span {
 	margin: 0;
