@@ -31,6 +31,7 @@
                                 <div class="search_area">
                                     <Dropdown v-model="params.srvyDivCd" :options="codes.srvyDivCdList" optionLabel="cdNm" optionValue="cdVal" v-on:change="selectSrvyDivCd" />
                                     <InputText v-model="params.srvyNm" v-on:keyup.enter="searchEvlExecStat(true)" placeholder="설문명"/>
+                                    <Dropdown v-model="params.jobDivCd"  :options="codes.jobDivCdList"  optionLabel="cdNm" optionValue="cdVal" v-on:change="searchEvlExecStat(true)"/>
                                     <Button label="검색" class="p-button-sm" v-on:click="searchEvlExecStat(true)" ></Button>
                                 </div>
                             </div>
@@ -112,6 +113,7 @@ export default {
               , todayDt         : '' 
               , expandedKeys    : {}
               , stat            : 'stat'
+              , jobDivCd        : '' //직무_구분_코드
             },
             codes: {
                 evlExecStatList   : [] //평가_실시_현황_리스트
@@ -120,6 +122,7 @@ export default {
               , srvyNmList        : [] //설문_명_리스트
               , filterSrvyNmList  : [] //설문_명_필터_리스트
               , notiDivCdList     : []
+              , jobDivCdList      : [] //직무_구분_코드_리스트
             }
         }
     },
@@ -142,6 +145,7 @@ export default {
             let $this = this;
             $this.getCmonCdList("SRVY_DIV_CD", $this.codes.srvyDivCdList, null, 'Y');
             $this.getCmonCdList("NOTI_TYPE_CD", $this.codes.notiDivCdList);
+            $this.getCmonCdList("JOB_DIV_CD", $this.codes.jobDivCdList, null, 'Y');
             $this.searchSrvyNm();
         }
         //평가실시현황 조회
@@ -218,7 +222,8 @@ export default {
       , searchEvlExecDetl(srvyNo){
             let $this = this;
         
-            let params = {srvyNo : srvyNo};
+            let params = { srvyNo : srvyNo
+                        , jobDivCd :$this.params.jobDivCd};
             $this.doPost("/ses/stnd/evlExecStat/searchEvlExecDetl.ss", params).then(function(response)
             {
                 let idx = $this.codes.evlExecStatList.findIndex(item => item.key == srvyNo);
@@ -240,7 +245,7 @@ export default {
                                     , sendDt       : item.sendDt    
                                     , sendUserId   : item.sendUserId               
                                     , trgtUserCnt  : item.trgtUserCnt                
-                                    , workArea     : item.workArea      
+                                    , workArea     : item.workAreaCd      
                                     , srvyNo       : item.srvyNo    
                             }
                         }
@@ -302,7 +307,7 @@ export default {
         //알림전송일자 체크
       , sendDtCheck(node){
             let $this = this;
-            
+
             let parent = $this.codes.evlExecStatList.filter(item => item.data.srvyNo == node.data.srvyNo &&(item.data.mailSendAvailYn == 'N' || item.data.srvyEndYn == 'Y'));
             if ( node.data.workArea === '00') {
                 if(node.data.mailSendAvailYn == 'N' ||node.data.srvyEndYn == 'Y'){
@@ -352,16 +357,15 @@ export default {
         {
             let $this  = this;
             let excelFileNm  = '평가실시현황및이력_'+$this.params.todayDt+'.xls';
-            let params       = {'stat' :'stat'}
+            let params       = {'stat' :'stat', 'jobDivCd': $this.params.jobDivCd}
 
             if(data != null){
                 excelFileNm = '평가실시대상자_'+($this.codes.evlExecStatList.find(item => item.key == data.key)).data.srvyNm+'_'+data.data.workAreaNm+'_'+$this.params.todayDt +'.xls'
                 params      =  { 'stat' : data.data['stat'] = 'trgt'
                               ,  'srvyNo'     : data.key 
-                              ,  'workArea'   : data.data.workArea }
+                              ,  'workArea'   : data.data.workArea 
+                              ,  'jobDivCd'    : $this.params.jobDivCd}
             }
-            console.log(params);
-
             this.doDownExcel('/ses/stnd/evlExecStat/evlExecStatExcelDownload/excel.ss', params, excelFileNm);
         },
     } 
