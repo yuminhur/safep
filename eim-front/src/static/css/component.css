@@ -136,8 +136,8 @@
 }
 
 .conts02 .main_title p{
-    font-size: 14px;
-    line-height: 20px;
+    font-size: 16px;
+    line-height: 24px;
     color: #787878;
     margin-top: 20px;
     margin-bottom: 0;
@@ -195,6 +195,7 @@
 
 .pn_border_box .p-panel.p-panel-toggleable .p-panel-header{
     padding: 15px 20px;
+    cursor: pointer;
 }
 .pn_border_box .p-panel .p-panel-header .p-panel-title{
     font-size: 16px;
@@ -279,7 +280,7 @@
     border-top: none;
     border-bottom: 2px solid #002452;
     background-color: transparent;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
     color: #333333;
     position: relative;
@@ -288,7 +289,7 @@
 /* 테이블 목록(td)서식 */
 .pn_border_box .p-panel .table_scroll table tbody td{
     padding: 8px 10px;
-    font-size: 14px;
+    font-size: 15px;
     color: #333333;
     border-left: none;
     border-right: none;
@@ -326,3 +327,35 @@
     color: #002452;
 }
 
+/* 전체 펼치고 닫기 버튼 */
+.allview_btn{
+    text-align: right;
+    margin-bottom: 10px;
+}
+
+.allview_btn .p-togglebutton.p-button.p-highlight{
+    background-color: #002452;
+    border-color: #002452;
+}
+
+.allview_btn .p-togglebutton.p-button{
+    border: 1px solid #002452;
+}
+
+.allview_btn .p-togglebutton.p-button .pi-arrow-up{
+    color: #002452;
+}
+
+.allview_btn .p-togglebutton.p-button:not(.p-disabled):not(.p-highlight) .p-button-label{
+    color: #002452;
+}
+
+.allview_btn .p-togglebutton.p-button:not(.p-disabled):not(.p-highlight):hover{
+    border: 1px solid #002452;
+    background-color: none;
+    color: #002452;
+}
+
+.allview_btn .p-togglebutton.p-button:not(.p-disabled):not(.p-highlight):hover .pi-arrow-up{
+    color: #002452;
+}

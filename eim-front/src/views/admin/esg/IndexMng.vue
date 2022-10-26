@@ -424,17 +424,17 @@ export default {
 					</Column>
 					<Column :exportable="false">
 						<template #body="row">
+							<InputText
+								v-model="row.data.orgNm"
+								class="p-inputtext-sm txtbx-margin"
+								type="text"
+								disabled
+								style="width: 12em"
+							/>
 							<Button
 								label="선택"
 								class="p-button-sm p-button-secondary p-button-outlined"
 								@click="openOrgPopup(row.data)"
-							/>
-							<InputText
-								v-model="row.data.orgNm"
-								class="p-inputtext-sm"
-								type="text"
-								disabled
-								style="width: 12em"
 							/>
 						</template>
 					</Column>
@@ -465,11 +465,11 @@ export default {
 	<Dialog v-model:visible="isOpenOrgPopup" header="주관부서 선택" :modal="true">
 		<OrgTree v-model="selectedOrgs" />
 		<template #footer>
-			<Button label="선택" icon="pi pi-check" @click="selectOrg" />
+			<Button label="선택" icon="pi pi-check" @click="selectOrg" class="p-btn-color-s" />
 			<Button
 				label="닫기"
 				icon="pi pi-times"
-				class="p-button-text"
+				class="p-button-text p-btn-color-c"
 				@click="closeOrgPopup"
 			/>
 		</template>

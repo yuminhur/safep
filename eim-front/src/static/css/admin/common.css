@@ -1471,6 +1471,26 @@ table tr td {
 	overflow: hidden;
 }
 
+.txtbx-margin{
+	margin-right: 10px;
+}
+
+.p-btn-color-s{
+	background-color: #002452;
+}
+.p-btn-color-s:enabled:hover{
+	border: 1px solid #002452 !important;
+}
+
+.p-button-text.p-btn-color-c{
+	border: 1px solid #002452;
+	color: #002452;
+}
+.p-button.p-button-text:enabled:hover{
+	border: 1px solid #002452;
+	color: #002452;
+}
+
 .wrap .wrap_cont .p-datatable .p-datatable-tbody > tr > td {
 	border: 0px;
 	border-right: 1px solid #e3e3e3;
