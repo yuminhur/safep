@@ -12,6 +12,7 @@ import ColumnGroup from 'primevue/columngroup';
 import Column from 'primevue/column';
 import Button from 'primevue/button';
 import Panel from 'primevue/panel';
+import ToggleButton from 'primevue/togglebutton';
 import { WebUtil } from '@/utils/webUtil';
 
 export default {
@@ -25,6 +26,7 @@ export default {
 		Row,
 		Checkbox,
 		Panel,
+		ToggleButton,
 	},
 	data() {
 		return {
@@ -160,16 +162,6 @@ export default {
 				},
 			);
 		},
-		// 유효성 체크
-		validateForm() {
-			const b = this.list.some((row, i) => {
-				if (row.indexNm.trim() === '') {
-					this.alert(i + 1 + ' 번째 행 인덱스명을 입력해 주세요.');
-					return true;
-				}
-			});
-			return !b;
-		},
 	},
 };
 </script>
@@ -186,12 +178,24 @@ export default {
 			</p>
 		</div>
 
+		<div class="allview_btn">
+			<ToggleButton
+				v-model="checked2"
+				onLabel="전체 펼치기"
+				offLabel="전체 닫기"
+				onIcon="pi pi-arrow-down"
+				offIcon="pi pi-arrow-up"
+				class="w-full sm:w-10rem"
+				aria-label="do you confirm"
+			/>
+		</div>
+
 		<div class="pn_border_box">
 			<!-- 일반 -->
 			<Panel header="일반" :toggleable="true" :collapsed="true">
-				<template #icons>
-					<!-- <button class="hide_btn">보기</button>-->
-				</template>
+				<!-- <template #icons>-->
+				<!-- <button class="hide_btn">보기</button>-->
+				<!-- </template>-->
 				<div class="table_scroll">
 					<table>
 						<colgroup>
