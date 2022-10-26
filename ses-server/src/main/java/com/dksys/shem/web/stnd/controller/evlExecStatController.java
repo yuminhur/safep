@@ -98,9 +98,9 @@ public class evlExecStatController {
   		log.debug("params얌"+params);
   		
   		String stat = params.get("stat");
-  		List<Map<String, String>> result = stat.equals("stat")? dao.selectList("stnd.evlExecStat.excelDownLoadEvlStatExecStatList", params) : dao.selectList("stnd.evlExecStat.excelDownLoadEvlTrgtExecStatList", params) ;
+  		List<Map<String, String>> result = "stat".equals(stat)? dao.selectList("stnd.evlExecStat.excelDownLoadEvlStatExecStatList", params) : dao.selectList("stnd.evlExecStat.excelDownLoadEvlTrgtExecStatList", params) ;
 
-  		return new ModelAndView("excelXlsView", stat.equals("stat")? getExcelMap(result) : getTrgtExcelMap(result) );
+  		return new ModelAndView("excelXlsView", "stat".equals(stat)? getExcelMap(result) : getTrgtExcelMap(result) );
   	}
   	private Map<String, Object> getExcelMap(List<Map<String, String>> list) {
   		String[] arrHeader = {   "설문 명"            
