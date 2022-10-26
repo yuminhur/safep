@@ -1,7 +1,7 @@
 module.exports = {
 	outputDir: 'dist',
-	assetsDir: 'dist',
-	indexPath: './index.html',
+	assetsDir: 'dist/dist',
+	indexPath: 'index.html',
 	lintOnSave: false,
 	pages: {
 		index: {
