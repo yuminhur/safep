@@ -4,7 +4,7 @@
 <mapper namespace="code">
 	
 	<!-- 공통코드 조회 -->
-	<select id="selectCodeList" resultType="MybatisMap">
+	<select id="getCodeList" resultType="MybatisMap">
 		SELECT CODE_CD,
 			   CODE_NM,
 			   LINK_URL,

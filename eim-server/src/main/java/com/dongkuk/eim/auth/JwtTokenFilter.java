@@ -56,7 +56,7 @@ public class JwtTokenFilter extends GenericFilterBean {
 		} else {
 			log.debug("token is not null:{}", token);
 			// 토큰 검증실패
-			if (!this.jwtTokenProvider.validateToken(token) ) {
+			if (!this.jwtTokenProvider.validateToken(token)) {
 				if (isSkipAuth) {
 //					log.debug("skip url:{}",isSkipAuth);
 					chain.doFilter(request, response);

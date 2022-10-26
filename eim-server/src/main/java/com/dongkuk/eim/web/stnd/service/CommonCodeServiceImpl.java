@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Map;
 
 @Service
-public class CmonCdMngServiceImpl implements CmonCdMngService {
+public class CommonCodeServiceImpl implements CommonCodeService {
 
 	private final Logger log = LogManager.getLogger(this.getClass());
 
@@ -27,7 +27,7 @@ public class CmonCdMngServiceImpl implements CmonCdMngService {
 	// 공통코드 > 코드 목록 조회(사용 중만)
 	@Override
 	public List<Map<String, Object>> getCodeList(Map<String, Object> params) throws BizException {
-		return dao.selectList("code.selectCodeList", params);
+		return dao.selectList("code.getCodeList", params);
 	}
 
 	// 공통코드 > 코드 목록 조회(상세정보/미사용 포함)

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="esg.year">
+	<!-- ESG 카테고리 조회 -->
+	<select id="getYears" resultType="MybatisMap">
+		SELECT YEAR,
+			   ANNOUNCE_YN,
+			   USE_YN,
+			   CREATE_ID,
+			   UPDATE_ID
+		FROM SHEM_EIM.ESG_YEAR
+		<where>
+			<if test="year != null">
+				YEAR = #{year}
+			</if>
+			<if test="announceYn != null">
+				AND ANNOUNCE_YN = #{announceYn}
+			</if>
+			<if test="useYn != null">
+				AND USE_YN = #{useYn}
+			</if>
+		</where>
+		ORDER BY YEAR
+	</select>
+
+	<insert id="insertCategory" parameterType="MybatisMap">
+		INSERT INTO SHEM_EIM.ESG_CATEGORY (CATEGORY_SEQ, CATEGORY_NM, ORDER_NO, USE_YN, CREATE_ID)
+		VALUES (SEQ_ESG_CATEGORY_CATEGORY_SEQ.NEXTVAL, #{categoryNm}, #{orderNo}, #{useYn}, #{createId})
+	</insert>
+
+	<update id="updateCategory" parameterType="MybatisMap">
+		UPDATE SHEM_EIM.ESG_CATEGORY
+		SET CATEGORY_NM = TRIM(#{categoryNm}),
+			ORDER_NO    = #{orderNo},
+			USE_YN      = #{useYn},
+			DEL_YN      = #{delYn},
+			UPDATE_DT   = CURRENT_TIMESTAMP,
+			UPDATE_ID   = #{updateId}
+		WHERE CATEGORY_SEQ = #{categorySeq}
+	</update>
+</mapper>

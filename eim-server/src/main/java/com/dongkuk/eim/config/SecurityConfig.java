@@ -22,6 +22,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 	public static String[] AUTH_SKIP_URIS = new String[]{
 			"/common/v1/heartbeat",
 			"/login.eim",    // 로그인
+			"/**/api/public/**/*", // 공개 api
 	};
 
 	@Autowired
@@ -45,9 +46,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 				.anyRequest().authenticated()
 				.and()
 				.logout()
-				.invalidateHttpSession(true)
-		;
-
+				.invalidateHttpSession(true);
 	}
 
 	@Bean

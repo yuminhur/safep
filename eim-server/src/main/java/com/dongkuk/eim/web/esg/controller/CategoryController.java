@@ -27,7 +27,7 @@ public class CategoryController {
 	private CategoryService service;
 
 	// 카테고리 목록 조회
-	@RequestMapping("/getCategories.eim")
+	@RequestMapping(value = {"/getCategories.eim", "/api/public/getCategories.eim"})
 	public RtnMsg<Map<String, Object>> getCategories(@RequestBody Map<String, Object> params) throws BizException {
 		List<Map<String, Object>> list = service.getCategories(params);
 

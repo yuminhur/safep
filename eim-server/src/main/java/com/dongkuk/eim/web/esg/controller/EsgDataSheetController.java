@@ -1,0 +1,83 @@
+package com.dongkuk.eim.web.esg.controller;
+
+import com.dongkuk.eim.api.domain.RtnMsg;
+import com.dongkuk.eim.exception.BizException;
+import com.dongkuk.eim.web.esg.service.CategoryService;
+import com.dongkuk.eim.web.esg.service.IndexService;
+import com.dongkuk.eim.web.esg.service.YearService;
+import com.dongkuk.eim.web.stnd.service.CommonCodeService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+/**
+ * ESG Data Sheet (공시 화면)
+ */
+@RestController
+@RequestMapping("/esg")
+public class EsgDataSheetController {
+
+	private final Logger log = LogManager.getLogger(this.getClass());
+
+	@Autowired
+	private YearService yearService;
+
+	@Autowired
+	private CategoryService categoryService;
+
+	@Autowired
+	private IndexService indexService;
+
+	@Autowired
+	private CommonCodeService commonCodeService;
+
+	@RequestMapping("/api/public/getDataSheetInfo.eim")
+	public RtnMsg<Map<String, Object>> getDataSheetInfo(@RequestBody Map<String, Object> params) throws BizException {
+		Map<String, Object> paramMap = new HashMap<>();
+
+		paramMap.put("announceYn", "Y");
+		paramMap.put("useYn", "Y");
+		List<Map<String, Object>> years = yearService.getYears(paramMap);
+
+		paramMap = new HashMap<>();
+		paramMap.put("useYn", "Y");
+		paramMap.put("delYn", "N");
+		List<Map<String, Object>> categories = categoryService.getCategories(paramMap);
+
+		paramMap = new HashMap<>();
+		paramMap.put("parentCodeId", "UNIT");
+		List<Map<String, Object>> unitCodes = commonCodeService.getCodeList(paramMap);
+
+		paramMap = new HashMap<>();
+		paramMap.put("useYn", "Y");
+		paramMap.put("delYn", "N");
+		List<Map<String, Object>> indices = indexService.getIndices(paramMap);
+
+		paramMap = new HashMap<>();
+		List<Integer> paramIndexSeq = indices.stream().map(m -> Integer.valueOf(m.get("indexSeq").toString())).collect(Collectors.toList());
+		List<String> paramYears = years.stream().map(m -> (String) m.get("year")).collect(Collectors.toList());
+		paramMap.put("indexSeqs", paramIndexSeq);
+		paramMap.put("years", paramYears);
+		List<Map<String, Object>> indexYears = indexService.getIndexYears(paramMap);
+
+		Map<String, Object> rtnMap = new HashMap<>();
+		rtnMap.put("years", years);
+		rtnMap.put("categories", categories);
+		rtnMap.put("indices", indices);
+		rtnMap.put("indexYears", indexYears);
+		rtnMap.put("unitCodes", unitCodes);
+
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
+		rtnMsg.setRtnData(rtnMap);
+		return rtnMsg;
+	}
+
+}

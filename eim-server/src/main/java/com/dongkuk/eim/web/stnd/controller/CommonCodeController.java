@@ -2,7 +2,7 @@ package com.dongkuk.eim.web.stnd.controller;
 
 import com.dongkuk.eim.api.domain.RtnMsg;
 import com.dongkuk.eim.exception.BizException;
-import com.dongkuk.eim.web.stnd.service.CmonCdMngService;
+import com.dongkuk.eim.web.stnd.service.CommonCodeService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,7 +24,7 @@ public class CommonCodeController {
 	private final Logger log = LogManager.getLogger(this.getClass());
 
 	@Autowired
-	private CmonCdMngService service;
+	private CommonCodeService service;
 
 	// 공통코드 > 코드그룹 조회
 	@RequestMapping("/code/getParentCodeList.eim")
@@ -44,10 +44,8 @@ public class CommonCodeController {
 	@RequestMapping("/code/getCodeList.eim")
 	public RtnMsg<Map<String, Object>> getCodeList(@RequestBody Map<String, Object> params) throws BizException {
 		List<Map<String, Object>> list = service.getCodeList(params);
-
 		Map<String, Object> rtnMap = new HashMap<>();
 		rtnMap.put("list", list);
-
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
 		rtnMsg.setRtnData(rtnMap);
 		return rtnMsg;
@@ -57,10 +55,8 @@ public class CommonCodeController {
 	@RequestMapping("/code/getCodeListAll.eim")
 	public RtnMsg<Map<String, Object>> getCodeListAll(@RequestBody Map<String, Object> params) throws BizException {
 		List<Map<String, Object>> list = service.getCodeListAll(params);
-
 		Map<String, Object> rtnMap = new HashMap<>();
 		rtnMap.put("list", list);
-
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
 		rtnMsg.setRtnData(rtnMap);
 		return rtnMsg;

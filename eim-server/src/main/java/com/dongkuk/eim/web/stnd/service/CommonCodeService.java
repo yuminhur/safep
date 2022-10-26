@@ -5,7 +5,7 @@ import com.dongkuk.eim.exception.BizException;
 import java.util.List;
 import java.util.Map;
 
-public interface CmonCdMngService {
+public interface CommonCodeService {
 
 	public List<Map<String, Object>> getParentCodeList(Map<String, Object> params) throws BizException;
 
