@@ -10,23 +10,61 @@
 	WHERE       PRPS_NO = ${prpsNo}
     </selectKey>    
 	INSERT INTO SHEM_SAFETY.TB_SPS_IMG_FILE
-            (
-            PRPS_NO,
-            SEQ,
-            IMG_TYPE_CD,
-            FILE_NO,
-            CREAT_USER_ID,
-            UPDATE_USER_ID
-            )
-            VALUES
-            (
-            ${prpsNo},
-            ${seq},
-            #{imgTypeCd},
-            ${fileNo},
-            #{creatUserId},
-            #{updateUserId}            
-            ) 
+	            (
+	            PRPS_NO,
+	            SEQ,
+	            IMG_TYPE_CD,
+	            FILE_NO,
+	            CREAT_USER_ID,
+	            UPDATE_USER_ID
+	            )
+	            VALUES
+	            (
+	            ${prpsNo},
+	            ${seq},
+	            #{imgTypeCd},
+	            ${fileNo},
+	            #{creatUserId},
+	            #{updateUserId}            
+	            ) 
     </insert>
+    
+    <insert id="insertTbSpsAtchFile" parameterType="MybatisMap">
+	<selectKey keyProperty="seq" resultType="int" order="BEFORE">
+    SELECT      NVL(MAX(SEQ), 0)+1 AS SEQ
+	FROM        SHEM_SAFETY.TB_SPS_IMG_FILE
+	WHERE       PRPS_NO = ${prpsNo}
+    </selectKey>    
+	INSERT INTO SHEM_SAFETY.TB_SPS_ATCH_FILE
+	            (
+	            PRPS_NO,
+	            SEQ,
+	            FILE_NO,
+	            CREAT_USER_ID,
+	            UPDATE_USER_ID
+	            )
+	            VALUES
+	            (
+	            ${prpsNo},
+	            ${seq},
+	            ${fileNo},
+	            #{creatUserId},
+	            #{updateUserId}            
+	            ) 
+    </insert>
+    
+    <select id="searchFilesInfo" resultType="MybatisMap">
+    SELECT      PRPS_NO, IMG_TYPE_CD, FILE_NO
+	FROM        SHEM_SAFETY.TB_SPS_IMG_FILE
+	WHERE       1=1
+	AND         PRPS_NO = 1
+	AND         DEL_YN = 'N'
+	UNION ALL
+	SELECT      PRPS_NO, 'ATCH', FILE_NO
+	FROM        SHEM_SAFETY.TB_SPS_ATCH_FILE
+	WHERE       1=1
+	AND         PRPS_NO = 1
+	AND         DEL_YN = 'N'
+    </select>
     
 </mapper>

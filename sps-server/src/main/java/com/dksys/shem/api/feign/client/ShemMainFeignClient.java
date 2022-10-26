@@ -1,6 +1,7 @@
 package com.dksys.shem.api.feign.client;
 
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.http.MediaType;
@@ -20,10 +21,13 @@ import com.dksys.shem.web.cmon.vo.FileVO;
 public interface ShemMainFeignClient {
 	
 	@RequestMapping(method = RequestMethod.POST, value = "/V1/filesUpload.sm", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-	RtnMsg<List<String>> filesUpload(@RequestPart MultipartFile[] cntnFiles													  
+	RtnMsg<List<String>> filesUpload(@RequestPart MultipartFile[] files													  
 								  , @RequestParam String sysDivCd
 								  , @RequestParam String subDiv
 								 	) throws BizException;
+	
+	@RequestMapping(method = RequestMethod.POST, value = "/V1/searchFile.sm")
+	RtnMsg<Map<String, Object>> searchFile(@RequestParam List<String> filesNo) throws BizException;
 	
 //	@RequestMapping(method = RequestMethod.POST, value = "/V1/filesUpload.sm", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
 //	RtnMsg<List<String>> filesUploadTest(@ModelAttribute FileVO files) throws BizException;

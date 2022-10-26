@@ -27,15 +27,32 @@ public class ShemMainFeignService {
 		log.info("filesUpload Service");
 		log.debug("shemMainFeignService(files얌)"+files);
 		
-		RtnMsg<List<String>> rtnFilesNo = new RtnMsg<>();
+		RtnMsg<List<String>> rtnMsg = new RtnMsg<>();
 		
 		if(files.length != 0) {
-			rtnFilesNo = shemMainfeignClient.filesUpload(files, "SPS", subDiv);
+			rtnMsg = shemMainfeignClient.filesUpload(files, "SPS", subDiv);
 		}
 		
-		log.info("reuslt :: {} ", rtnFilesNo.getRtnData());
+		log.info("reuslt :: {} ", rtnMsg.getRtnData());
 		
-		return rtnFilesNo;
+		return rtnMsg;
+	}
+	
+	public RtnMsg<Map<String, Object>> searchFile(List<String> filesNo) throws BizException {
+		
+		log.info("filesUpload Service");
+		log.debug("shemMainFeignService(filesNo얌)"+filesNo);
+		
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+		
+		if(filesNo.size() != 0) {
+			log.info("jcw searchFile FS if ");
+			rtnMsg = shemMainfeignClient.searchFile(filesNo);
+		}
+		
+		log.info("jcw searchFile FS reuslt :: {} ", rtnMsg.getRtnData());
+		
+		return rtnMsg;
 	}
 	
 //	public RtnMsg<List<String>> filesUploadTest(FileVO files) throws BizException {
