@@ -290,8 +290,6 @@
              return DateUtil.getDate(data);
        } 
         , getSafeGradNm(cdVal) {
-            console.log(cdVal);
-            console.log(this.codes.safeGradList);
            return _.filter(this.codes.safeGradList, function(item) { return item.cdVal === cdVal; })[0].cdNm;
        }
 
