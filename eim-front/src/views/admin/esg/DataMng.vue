@@ -171,7 +171,7 @@ export default {
 
 			const updateList = this.list.filter((o) => 'CUD'.includes(o.crud));
 			updateList.forEach((o) => {
-				if (o.crud === 'C' || o.crud === 'U') o.userId = this.userId;
+				o.userId = this.userId;
 			});
 
 			const param = {
@@ -222,7 +222,7 @@ export default {
 		},
 		// 데이터 변경 시 행 상태 변경
 		changeRowState(row) {
-			if (row.crud === '') row.crud = 'U';
+			if (row.crud === 'R') row.crud = 'U';
 		},
 		// 데이터 타입 변경
 		onChangeDataType(item) {
