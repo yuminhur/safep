@@ -273,7 +273,7 @@ export default {
 					<!-- <Column field="categorySeq" header="번호"></Column>-->
 					<Column field="categoryNm" header="카테고리"></Column>
 					<Column field="keyIssueNm" header="키 이슈"></Column>
-					<Column field="indexNm" header="인덱스" />
+					<Column field="indexNm" header="인덱스" bodyStyle="text-align:left" />
 					<!-- <Column field="indexDesc" header="Index 정의 및 참고사항" />-->
 					<Column field="unitCodeNm" header="단위" />
 					<Column field="dataType" header="데이터 형식">
@@ -308,7 +308,7 @@ export default {
 								v-model="row.data[col.field]"
 								mode="decimal"
 								:minFractionDigits="0"
-								:maxFractionDigits="20"
+								:maxFractionDigits="3"
 								v-if="row.data.dataType === 'NUM'"
 								input-class="p-inputtext-sm"
 								input-style="width: 10em; text-align: right"
@@ -322,8 +322,8 @@ export default {
 							/>
 						</template>
 					</Column>
-					<Column field="file" header="파일" />
-					<Column field="linkUrl" header="링크">
+					<Column field="file" header="파일" headerStyle="width: 6rem" />
+					<Column field="linkUrl" header="링크" headerStyle="min-width: 6rem">
 						<template #body="row">
 							<InputText
 								v-model="row.data.linkUrl"
@@ -333,8 +333,8 @@ export default {
 							/>
 						</template>
 					</Column>
-					<Column field="createId" header="등록자" />
-					<Column field="updateId" header="수정자" />
+					<!--					<Column field="createId" header="등록자" headerStyle="width: 8rem" />-->
+					<Column field="updateId" header="수정자" headerStyle="width: 8rem" />
 					<template #empty>
 						{{ noDataBase }}
 					</template>
