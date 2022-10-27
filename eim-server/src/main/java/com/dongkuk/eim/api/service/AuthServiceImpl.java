@@ -86,15 +86,16 @@ public class AuthServiceImpl implements AuthService {
 
 		// 사용자정보 확인
 		AccountVO userInfo = userDao.selectOne("user.searchUserInfo", params);
-		// 역할 조회
-		String roleCd = dao.selectOne("role.selectRoleCdByUserId", params.getUserId());
-		userInfo.setRoleCd(roleCd);
 
 		if (userInfo == null) {
 			throw new BizException("ECOM007"); // 사용자 또는 Password가 일치하지 않습니다
 		} else {
+			// 역할 조회
+			String roleCd = dao.selectOne("role.selectRoleCdByUserId", params.getUserId());
+			userInfo.setRoleCd(roleCd);
+
 			if (roleCd == null || "".equals(userInfo.getRoleCd())) {
-				throw new BizException("ECOM999", new String[]{"사용자의 역할이 할당되지 않았습니다.\n시스템관리자에게 문의바랍니다."});
+				throw new BizException("ECOM999", new String[]{"사용자의 역할이 할당되지 않았습니다.\n시스템 관리자에게 문의바랍니다."});
 			}
 
 			try {
