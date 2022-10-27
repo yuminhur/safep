@@ -46,7 +46,8 @@ export default {
     props: {
         prpsParams: Object,
         prpsInfo: Object,
-        disableYn: Boolean
+        disableYn: Boolean,
+        visibleYn: Boolean
     },
     emits: ['update:prpsInfo'],
     data: function() {

@@ -14,7 +14,8 @@
                     <!-- 사용자정보 -->
                     <UserInfo 
                         v-model:prpsInfo="prpsInfo"
-                        :disableYn="panel.disable.userInfo">
+                        :disableYn="panel.disable.userInfo"
+                        :visibleYn="panel.visible.userInfo">
                     </UserInfo>
                 </div>
                 <div>
@@ -22,21 +23,26 @@
                     <PrpsClas 
                         :prps-params="params"
                         v-model:prpsInfo="prpsInfo"
-                        :disableYn="panel.disable.prpsClas"></PrpsClas>
+                        :disableYn="panel.disable.prpsClas"
+                        :visibleYn="panel.visible.prpsClas">
+                    </PrpsClas>
                 </div>
                 <div>
                     <!-- 제목 및 내용 -->
                     <PrpsCntn
                         v-model:prpsInfo="prpsInfo"
                         v-model:prpsCntnFileList="prpsCntnFileList"
-                        :disableYn="panel.disable.prpsCntn">
+                        v-model:delFileList="delFileList"
+                        :disableYn="panel.disable.prpsCntn"
+                        :visibleYn="panel.visible.prpsCntn">
                     </PrpsCntn>
                 </div>
                 <div>
                     <!-- 담당자 및 날짜정보 -->
                     <ChrgInfo
                         v-model:prpsInfo="prpsInfo"
-                        :disableYn="panel.disable.chrgInfo">
+                        :disableYn="panel.disable.chrgInfo"
+                        :visibleYn="panel.visible.chrgInfo">
                     </ChrgInfo>
                 </div>
                 <div>
@@ -44,7 +50,9 @@
                     <ImprBefr
                         v-model:prpsInfo="prpsInfo"
                         v-model:imprBefrFileList="imprBefrFileList"
-                        :disableYn="panel.disable.imprBefr">
+                        v-model:delFileList="delFileList"
+                        :disableYn="panel.disable.imprBefr"
+                        :visibleYn="panel.visible.imprBefr">
                     </ImprBefr>
                 </div>
                 <div>
@@ -52,14 +60,18 @@
                     <ImprAftr
                         v-model:prpsInfo="prpsInfo"
                         v-model:imprAftrFileList="imprAftrFileList"
-                        :disableYn="panel.disable.imprAftr">
+                        v-model:delFileList="delFileList"
+                        :disableYn="panel.disable.imprAftr"
+                        :visibleYn="panel.visible.imprAftr">
                     </ImprAftr>
                 </div>
                 <div>
                     <!-- 첨부파일 -->
                     <AtchFile 
                         v-model:atchFileList="atchFileList"
-                        :disableYn="panel.disable.atchFile">
+                        v-model:delFileList="delFileList"
+                        :disableYn="panel.disable.atchFile"
+                        :visibleYn="panel.visible.atchFile">
                     </AtchFile>
                 </div>
 
@@ -67,11 +79,10 @@
                 <div>
                     <InputText type="number" v-model="params.prpsNo" placeholder="제안번호"></InputText>
                     <Button @click="searchPrpsRegInfo()" label="임시 조회 버튼"/>
-                    {{prpsInfo}}
                 </div>
-                <div>
+                <!-- <div>
                     <Button @click="tempBtn()"    label="임시 버튼"/>
-                </div>
+                </div> -->
 
                 <div v-if="panel.disable.btnArea">
                     <Button class="authority_btn p-button-sm" @click="openPopup('aprvHist')"    label="승인이력"/>
@@ -183,22 +194,24 @@ export default {
                 gradChngSeq     : '',
                 aprvSeq         : '',
                 altnSeq         : '',
+                delFileList     : [],
             },
             curDate             : '',
             prpsCntnFileList    : [],
             imprBefrFileList    : [],
             imprAftrFileList    : [],
             atchFileList        : [],
+            delFileList         : [],
             panel: {
                 visible: {
-                    userInfo : false,
-                    prpsClas : false,
-                    prpsCntn : false,
+                    userInfo : true,
+                    prpsClas : true,
+                    prpsCntn : true,
                     chrgInfo : false,
                     imprBefr : false,
                     imprAftr : false,
-                    atchFile : false,
-                    btnArea  : false,
+                    atchFile : true,
+                    btnArea  : true,
                     tmpSave  : false,
                 },
                 disable: {
@@ -227,7 +240,7 @@ export default {
         },
         initData() {
             let $this = this;
-            console.log("jcw initData :: ", $this.params);
+            
             $this.curDate = DateUtil.getCurrDate('YYYY-MM-DD');  
 
             const params = WebUtil.getStorageData("PRPS_REG");
@@ -238,6 +251,7 @@ export default {
                 $this.searchPrpsRegInfo();
             } else {
                 const userInfo = SessionUtil.getUserInfo();
+                console.log('jcw userInfo :: ', userInfo);
                 $this.prpsInfo.prprDvsnOrgId    = userInfo.orgId;
                 $this.prpsInfo.prprDvsnOrgNm    = userInfo.orgNm;
                 $this.prpsInfo.prprMailAddr     = userInfo.email;
@@ -261,26 +275,28 @@ export default {
             const params = _.cloneDeep($this.params);
             
             // jcw 임시
+            if(!$this.params.prpsNo) {
+                $this.params.prpsNo = 1;
+            }
             params.prpsNo = $this.params.prpsNo;
+            
+            $this.prpsCntnFileList      = [];
+            $this.imprBefrFileList      = [];
+            $this.imprAftrFileList      = [];
+            $this.atchFileList          = [];
+            $this.delFileList           = [];
 
-            console.log("jcw searchPrpsRegInfo :: ", params);
             $this.doPost('/sps/prps/prpsReg/searchPrpsRegInfo.sp', params).then(function(response) {
-                console.log("jcw 조회 후 response :: ", response);
                 if ( response.data.rtnCd === '00' )
                 {
-                    $this.prpsInfo          = response.data.rtnData.prpsRegInfo;
+                    $this.prpsInfo          = response.data.rtnData.prpsRegInfo.prpsInfo;
                     $this.prpsInfo.prpsRegDt= DateUtil.getFormatDate($this.prpsInfo['prpsRegDt'], 'YYYY-MM-DD');
-
-                    $this.prpsCntnFileList  = response.data.prpsCntnFileList;
-                    $this.imprBefrFileList  = response.data.imprBefrFileList;
-                    $this.imprAftrFileList  = response.data.imprAftrFileList;
-                    $this.atchFileList      = response.data.atchFileList;
+                    $this.resultSetFile(response.data.rtnData.prpsRegInfo);
                 }
                 else {
                     $this.alert(response.data.rtnMsg);
                 }
                 $this.controlVisiblePanel();
-                console.log("jcw 조회 후 prpsRegInfo :: ", $this.prpsInfo);
             });
         },
         savePrpsRegInfo(prpsPrcsStatCd) {
@@ -288,9 +304,9 @@ export default {
             let $this = this;
 
             // validation
-            // if(!$this.chkVald()) {
-            //     return false;
-            // }
+            if(!$this.chkVald()) {
+                return false;
+            }
             
             if(!$this.prpsInfo.prpsNo) {
                 $this.setPrevSeq(); 
@@ -300,23 +316,20 @@ export default {
                 $this.clearImprData();
             }
 
-            $this.prpsInfo.prpsPrcsStatCd = prpsPrcsStatCd;
+            $this.deleteFile();
             
+            return false;
+
             const formData = new FormData();
             $this.prpsCntnFileList.forEach(item => formData.append("cntnFiles", item)); 
             $this.imprBefrFileList.forEach(item => formData.append("befrFiles", item));
             $this.imprAftrFileList.forEach(item => formData.append("aftrFiles", item));
             $this.atchFileList.forEach(item => formData.append("atchFiles", item));
-        
-            console.log('jcw $this.prpsCntnFileList :: ', $this.prpsCntnFileList);
-            console.log('jcw formData :: ', formData);
-            console.log('jcw formData :: ', formData.cntnFiles);
 
+            $this.prpsInfo.prpsPrcsStatCd = prpsPrcsStatCd;
             $this.prpsInfo.prpsRegDt = DateUtil.getFormatDate($this.prpsInfo.prpsRegDt, 'YYYYMMDD');
             
             formData.append("params", new Blob([JSON.stringify($this.prpsInfo)] , {type: "application/json"}));
-
-            //console.log("jcw savePrpsRegInfo params :: ", params);
                 
             $this.doPost('/sps/prps/prpsReg/savePrpsRegInfo.sp', formData).then(function(response) {
                 if ( response.data.rtnCd === '00' ) {
@@ -342,7 +355,7 @@ export default {
                 if ( response.data.rtnCd === '00' ) {
                     $this.alert("삭제되었습니다.");
                 } else {
-                    $this.alert(response.data.rtnMsg);   
+                    $this.alert(response.data.rtnMsg);
                 }
             });
         },
@@ -364,7 +377,6 @@ export default {
                 alert("제안 유형 정보가 없습니다.");
                 rtn = false;
             }
-            // jcw :: 장소는 null 허용이고 세부장소는 not null?
             else if(WebUtil.isNull(chkPrpsInfo.workAreaCd)) {
                 alert("장소 정보가 없습니다.");
                 rtn = false;
@@ -400,7 +412,7 @@ export default {
             // $this.prpsCntnFileList      = [];
             $this.imprBefrFileList      = [];
             $this.imprAftrFileList      = [];
-            $this.atchFileList          = [];
+            // $this.atchFileList          = [];
 
         },
         setPrevSeq() {
@@ -410,6 +422,51 @@ export default {
             $this.prpsInfo.altnSeq      = 0;
             $this.prpsInfo.prcsStatSeq  = 0;
             $this.prpsInfo.gradChngSeq  = 0;
+        },
+        resultSetFile(resultFile) {
+            let $this = this;
+
+            $.each(resultFile.filesList, function(index, item) {
+                _.filter(resultFile.filesNo, function (fileNo) {
+                    if(fileNo.fileNo == item.fileNo && fileNo.imgTypeCd == 'CNTN') {
+                        $this.prpsCntnFileList.push({
+                            fileNo      : fileNo.fileNo,
+                            name        : item.logiFileNm,
+                            objectURL   : item.fileRout + item.phgiFileNm,
+                            type        : item.extNm
+                        });
+                    } else if(fileNo.fileNo == item.fileNo && fileNo.imgTypeCd == 'BEFR') {                        
+                        $this.imprBefrFileList.push({
+                            fileNo      : fileNo.fileNo,
+                            name        : item.logiFileNm,
+                            objectURL   : item.fileRout + item.phgiFileNm,
+                            type        : item.extNm
+                        });
+                    } else if(fileNo.fileNo == item.fileNo && fileNo.imgTypeCd == 'AFTR') {
+                        $this.imprAftrFileList.push({
+                            fileNo      : fileNo.fileNo,
+                            name        : item.logiFileNm,
+                            objectURL   : item.fileRout + item.phgiFileNm,
+                            type        : item.extNm
+                        });
+                    } else if(fileNo.fileNo == item.fileNo && fileNo.imgTypeCd == 'ATCH') {
+                        $this.atchFileList.push({
+                            fileNo      : fileNo.fileNo,
+                            name        : item.logiFileNm,
+                            objectURL   : item.fileRout + item.phgiFileNm,
+                            type        : item.extNm
+                        });
+                    }
+                });
+            });
+        },
+        deleteFile() {
+            let $this = this;
+
+            $this.prpsInfo.delFileList = $this.delFileList;
+            console.log('jcw deleteFile $this.delFileList :: ', $this.delFileList);
+            console.log('jcw deleteFile $this.prpsInfo :: ', $this.prpsInfo);
+            console.log('jcw deleteFile $this.prpsInfo.delFileList :: ', $this.prpsInfo.delFileList);
         },
         controlVisiblePanel() {
             let $this = this;
@@ -439,13 +496,22 @@ export default {
             if($this.prpsInfo.myImprYn == 'Y') {                
                 this.panel.disable.imprBefr = false;
                 this.panel.disable.imprAftr = false;
+
+                this.panel.visible.chrgInfo = true;
+                this.panel.visible.imprBefr = true;
+                this.panel.visible.imprAftr = true;
             } else {
                 this.panel.disable.imprBefr = true;
                 this.panel.disable.imprAftr = true;
+
+                this.panel.visible.chrgInfo = false;
+                this.panel.visible.imprBefr = false;
+                this.panel.visible.imprAftr = false;
             }
             this.panel.disable.atchFile = false;
 
-            this.panel.visible.tmpSave  = true;            
+            this.panel.visible.tmpSave  = true;
+            this.panel.visible.atchFile = true;
         },
         prcsStat010() {
             let $this = this;
@@ -458,9 +524,17 @@ export default {
             if($this.prpsInfo.myImprYn == 'Y') {                
                 this.panel.disable.imprBefr = false;
                 this.panel.disable.imprAftr = false;
+
+                this.panel.visible.chrgInfo = true;
+                this.panel.visible.imprBefr = true;
+                this.panel.visible.imprAftr = true;
             } else {
                 this.panel.disable.imprBefr = true;
                 this.panel.disable.imprAftr = true;
+
+                this.panel.visible.chrgInfo = false;
+                this.panel.visible.imprBefr = false;
+                this.panel.visible.imprAftr = false;
             }
             this.panel.disable.atchFile = false;
 
@@ -477,9 +551,17 @@ export default {
             if($this.prpsInfo.myImprYn == 'Y') {                
                 this.panel.disable.imprBefr = false;
                 this.panel.disable.imprAftr = false;
+                
+                this.panel.visible.chrgInfo = true;
+                this.panel.visible.imprBefr = true;
+                this.panel.visible.imprAftr = true;
             } else {
                 this.panel.disable.imprBefr = true;
                 this.panel.disable.imprAftr = true;
+
+                this.panel.visible.chrgInfo = false;
+                this.panel.visible.imprBefr = false;
+                this.panel.visible.imprAftr = false;
             }
             this.panel.disable.atchFile = false;
 
@@ -496,6 +578,9 @@ export default {
             this.panel.disable.atchFile = false;
 
             this.panel.visible.tmpSave  = false;
+            this.panel.visible.chrgInfo = true;
+            this.panel.visible.imprBefr = true;
+            this.panel.visible.imprAftr = true;
         },
         prcsStat040() {
             console.log('jcw 040');
@@ -508,6 +593,9 @@ export default {
             this.panel.disable.atchFile = false;
 
             this.panel.visible.tmpSave  = false;
+            this.panel.visible.chrgInfo = true;
+            this.panel.visible.imprBefr = true;
+            this.panel.visible.imprAftr = true;
         },
         prcsStat050() {
             console.log('jcw 050');
@@ -520,6 +608,9 @@ export default {
             this.panel.disable.atchFile = false;
 
             this.panel.visible.tmpSave  = false;
+            this.panel.visible.chrgInfo = true;
+            this.panel.visible.imprBefr = true;
+            this.panel.visible.imprAftr = true;
         },
         prcsStat060() {
             console.log('jcw 060');
@@ -532,6 +623,9 @@ export default {
             this.panel.disable.atchFile = false;
 
             this.panel.visible.tmpSave  = false;
+            this.panel.visible.chrgInfo = true;
+            this.panel.visible.imprBefr = true;
+            this.panel.visible.imprAftr = true;
         },
         prcsStat070() {
             console.log('jcw 070');
@@ -544,6 +638,9 @@ export default {
             this.panel.disable.atchFile = false;
 
             this.panel.visible.tmpSave  = false;
+            this.panel.visible.chrgInfo = true;
+            this.panel.visible.imprBefr = true;
+            this.panel.visible.imprAftr = true;
         },
         prcsStat080() {
             console.log('jcw 080');
@@ -556,6 +653,9 @@ export default {
             this.panel.disable.atchFile = false;
 
             this.panel.visible.tmpSave  = false;
+            this.panel.visible.chrgInfo = true;
+            this.panel.visible.imprBefr = true;
+            this.panel.visible.imprAftr = true;
         },
         prcsStat090() {
             console.log('jcw 090');
@@ -568,6 +668,9 @@ export default {
             this.panel.disable.atchFile = false;
 
             this.panel.visible.tmpSave  = false;
+            this.panel.visible.chrgInfo = true;
+            this.panel.visible.imprBefr = true;
+            this.panel.visible.imprAftr = true;
         },
         prcsStat900() {
             console.log('jcw 900');
@@ -580,6 +683,9 @@ export default {
             this.panel.disable.atchFile = true;
 
             this.panel.visible.tmpSave  = false;
+            this.panel.visible.chrgInfo = true;
+            this.panel.visible.imprBefr = true;
+            this.panel.visible.imprAftr = true;
         },
         clickMyImprYn() {
             let $this = this;
@@ -622,6 +728,9 @@ export default {
         // 'prpsInfo.prpsClas.myImprYn'(nv, ov) {
         //     console.log(nv, ov);
         // }
+        'prpsCntnFileList'(nv, ov) {
+            console.log('jcw :: nv = ', nv, ' ov = ', ov);
+        }
     },
     mounted: function() {
         let $this = this;

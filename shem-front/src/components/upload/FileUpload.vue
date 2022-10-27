@@ -349,6 +349,7 @@ export default {
             let removedFile = this.files.splice(index, 1)[0];
             this.files = [...this.files];
             this.$emit('select', this.files);
+            this.$emit('remove', removedFile);
         },
         removeUploadedFile(index) {
             let removedFile = this.uploadedFiles.splice(index, 1)[0];

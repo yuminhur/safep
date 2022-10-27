@@ -1,13 +1,31 @@
 <template>
-    <div class="left_wrap">
+    <div v-show="visibleYn" class="left_wrap">
         <!--<h1>개선 전 imprBefr</h1>-->
         <div class="left">
             <span class="dot_text">개선 전</span>
+            <br>
             <Textarea   :disabled="disableYn" v-model="imprBefrCntn"></Textarea>
         </div>
         <div class="right2">
             <span class="dot_text">개선 전 사진</span>
-            <FileUpload :disabled="disableYn" @select="getFiles" v-model:tmpFiles="imprBefrFileList" accept="video/*,image/*"></FileUpload >
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <FileUpload 
+                :disabled="disableYn" 
+                @select="getFiles" 
+                v-model:tmpFiles="imprBefrFileList"
+                @remove="getRemoveFiles"
+                :maxFileSize="1000000" 
+                :fileLimit="10"
+                accept="video/*,image/*">
+            </FileUpload >
         </div>
     </div>
 </template>
@@ -25,9 +43,11 @@ export default {
          , FileUpload
         }
   , props     : {
-        imprBefrCntn: Object
-      , imprBefrFileList : Object  
-      , disableYn: Boolean
+        imprBefrCntn: Object,
+        imprBefrFileList : Object,
+        delFileList: Object,
+        disableYn: Boolean,
+        visibleYn: Boolean
   }
   , emits: [
         'imprBefrCntn'
@@ -47,6 +67,13 @@ export default {
         getFiles(files){
             let $this = this;
             $this.$emit('update:imprBefrFileList',files);
+        },
+        getRemoveFiles(files) {
+            let $this = this;
+            console.log('jcw remove imprBefr', files);
+            if(!!files.fileNo) {
+                $this.delFileList.push(files.fileNo);
+            }            
         }
     },
     mounted() {

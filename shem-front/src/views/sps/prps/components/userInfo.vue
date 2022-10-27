@@ -46,7 +46,8 @@ export default {
     components: {InputText, Calendar},
     props: {
         prpsInfo: Object,
-        disableYn: Boolean
+        disableYn: Boolean,
+        visibleYn: Boolean
     },
     data: function() {
 		return {
