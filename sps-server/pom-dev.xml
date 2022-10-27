@@ -14,7 +14,6 @@
 	<packaging>war</packaging>
 	<name>sps-server</name>
 	<description>Safety Proposal System Server</description>
-	
 	<properties>
 		<java.version>11</java.version>
 		<project.lib.path>${project.basedir}/lib</project.lib.path>
@@ -43,12 +42,11 @@
 			</exclusions>
 		</dependency>
 		
-		<!-- jcw 주석 -->
-		<!-- <dependency>
+		<dependency>
 			<groupId>javax.servlet</groupId>
 			<artifactId>javax.servlet-api</artifactId>
 			<scope>provided</scope>
-		</dependency> -->
+		</dependency>
 		
 		<!-- JEUS JNDI -->
 		<dependency>
@@ -95,19 +93,10 @@
 		    <version>2.17.1</version>
 		</dependency>
 		
-		<!-- jcw 주석 -->
 		<!-- Aop -->
-		<!-- <dependency>
+		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-aop</artifactId>
-		</dependency> -->
-		
-		<!-- jcw 추가 -->
-		<!-- https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-aop -->
-		<dependency>
-		    <groupId>org.springframework.boot</groupId>
-		    <artifactId>spring-boot-starter-aop</artifactId>
-		    <version>2.7.3</version>
 		</dependency>
 		
 		<!-- Mybatis -->
@@ -123,37 +112,18 @@
 			<artifactId>spring-boot-starter-security</artifactId>
 		</dependency>
 		
-		<!-- jcw 주석 -->
 		<!-- JwtToken -->
-		<!-- <dependency>
+		<dependency>
 			<groupId>com.auth0</groupId>
 			<artifactId>java-jwt</artifactId>
 			<version>3.10.0</version>
-		</dependency> -->
-		
-		<!-- jcw 추가 -->
-		<!-- https://mvnrepository.com/artifact/com.auth0/java-jwt -->
-		<dependency>
-		    <groupId>com.auth0</groupId>
-		    <artifactId>java-jwt</artifactId>
-		    <version>3.19.2</version>
 		</dependency>
 
-		<!-- jcw 주석 -->
-		<!-- <dependency>
+		<dependency>
 			<groupId>org.projectlombok</groupId>
 			<artifactId>lombok</artifactId>
 			<version>1.18.24</version>
 			<optional>true</optional>
-		</dependency> -->
-		
-		<!-- jcw 추가 -->
-		<!-- https://mvnrepository.com/artifact/org.projectlombok/lombok -->
-		<dependency>
-		    <groupId>org.projectlombok</groupId>
-		    <artifactId>lombok</artifactId>
-		    <version>1.18.24</version>
-		    <scope>provided</scope>
 		</dependency>
 		
 		<!-- MybatisMap -->
@@ -163,20 +133,11 @@
 			<version>4.4</version>
 		</dependency>
 
-		<!-- jcw 주석 -->
 		<!-- MybatisMap -->
-		<!-- <dependency>
+		<dependency>
 			<groupId>com.google.guava</groupId>
 			<artifactId>guava</artifactId>
 			<version>28.2-jre</version>
-		</dependency> -->
-		
-		<!-- jcw 추가 -->
-		<!-- https://mvnrepository.com/artifact/com.google.guava/guava -->
-		<dependency>
-		    <groupId>com.google.guava</groupId>
-		    <artifactId>guava</artifactId>
-		    <version>31.0.1-jre</version>
 		</dependency>
 
 		<!-- RFC 적용 -->
@@ -207,7 +168,21 @@
 		    <groupId>me.saro</groupId>
 		    <artifactId>commons</artifactId>
 		    <version>4.0.4</version>
-		</dependency>		
+		</dependency>
+		
+		<!-- Excel -->
+		<dependency>
+			<groupId>org.apache.poi</groupId>
+			<artifactId>poi</artifactId>
+			<version>4.1.2</version>
+		</dependency>
+		
+		<!-- Excel -->
+		<dependency>
+			<groupId>org.apache.poi</groupId>
+			<artifactId>poi-ooxml</artifactId>
+			<version>4.1.2</version>
+		</dependency>
 		
 		<!-- TEST -->
 		<dependency>
@@ -228,19 +203,11 @@
 		    <artifactId>spring-cloud-starter-openfeign</artifactId>
 		    <version>2.2.6.RELEASE</version>
 		</dependency>
-		
-		<!-- https://mvnrepository.com/artifact/commons-codec/commons-codec -->
-		<dependency>
-		    <groupId>commons-codec</groupId>
-		    <artifactId>commons-codec</artifactId>
-		    <version>1.15</version>
-		</dependency>
 
 	</dependencies>
 	
+	<build>
 	
-	<!-- jcw 주석 -->
-	<build>	
  		<plugins>
  			<plugin>
             	<groupId>org.apache.maven.plugins</groupId>
@@ -258,6 +225,5 @@
          	</plugin>
 		</plugins>
 	</build>
-	
 
 </project>
