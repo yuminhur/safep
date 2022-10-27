@@ -33,7 +33,7 @@ sap:
     passwd: 123456
     
 feign: 
-  url: http://localhost:8300
+  url: http://172.31.1.6:8300
   client: 
     config: 
       shem-server: # http://localhost:8300 
