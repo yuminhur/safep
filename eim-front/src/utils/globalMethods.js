@@ -1,14 +1,14 @@
 const methods = {
-    console_log(str) {
-        console.log(str);
-    }
-}
+	console_log(str) {
+		console.log(str);
+	},
+};
 
 export default {
-    install(Vue) {
-        Vue.config.globalProperties.$log = methods.console_log;
-    }
-}
+	install(Vue) {
+		Vue.config.globalProperties.$log = methods.console_log;
+	},
+};
 
 // 등록
 // import globalMethods from "./globalMethods"//생성한 파일

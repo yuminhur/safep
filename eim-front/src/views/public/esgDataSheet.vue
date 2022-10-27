@@ -21,7 +21,6 @@ export default {
 			categories: [],
 			keyIssues: [],
 			indices: [],
-			indexYears: [],
 			noDataBase: '',
 		};
 	},
@@ -39,11 +38,23 @@ export default {
 			await this.doPost('/esg/api/public/getDataSheetInfo.eim', {}).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
-						this.years = response.data.rtnData.years;
+						const years = response.data.rtnData.years;
+						const indices = response.data.rtnData.indices;
+						const indexYears = response.data.rtnData.indexYears;
+
+						indices.forEach((row) => {
+							years.forEach((y) => {
+								const data = indexYears.find(
+									(iy) => iy.indexSeq === row.indexSeq && iy.year === y.year,
+								);
+								row['data_' + y.year] = data?.dataText ?? null;
+							});
+						});
+
+						this.years = years;
 						this.categories = response.data.rtnData.categories;
 						this.keyIssues = response.data.rtnData.keyIssues;
-						this.indices = response.data.rtnData.indices;
-						this.indexYears = response.data.rtnData.indexYears;
+						this.indices = indices;
 					} else {
 						this.alert(response.data.rtnMsg);
 					}
@@ -52,6 +63,28 @@ export default {
 					this.alert(error.response.data.rtnMsg);
 				},
 			);
+		},
+		getUnitCodeNm(row) {
+			return row.unitCodeCd === 'NONE' ? '' : row.unitCodeNm;
+		},
+		getIndexYearText(item, year) {
+			const data = item['data_' + year];
+			let r;
+			switch (item.dataType) {
+				case 'TXT':
+					r = data;
+					break;
+				case 'NUM':
+					r = this.$numeral(data).format('0,0[.][000]');
+					break;
+				case 'CHK':
+					r = data === 'Y' ? '✓' : '';
+					break;
+				case 'NON':
+					r = '';
+					break;
+			}
+			return r;
 		},
 	},
 };
@@ -111,23 +144,28 @@ export default {
 								<th class="align_left">Index</th>
 								<th class="align_left">Index 정의 및 참고사항</th>
 								<th class="align_center">단위</th>
-								<th class="align_right">2019</th>
-								<th class="align_right">2020</th>
-								<th class="align_right">2021</th>
+								<th class="align_center" v-for="y of years" :key="y.year">
+									{{ y.year }}
+								</th>
 								<th class="align_center">Files</th>
 								<th class="align_center">Link</th>
 							</tr>
 						</thead>
 						<tbody>
-							<template v-for="i in indices">
-								<tr v-if="i.categorySeq === c.categorySeq" :key="i.indexSeq">
-									<td class="align_left">{{ i.keyIssueNm }}</td>
-									<td class="align_left">{{ i.indexNm }}</td>
-									<td class="align_left">{{ i.indexDesc }}</td>
-									<td class="align_center">{{ i.unitCodeNm }}</td>
-									<td class="align_right">1234567</td>
-									<td class="align_right">1234567</td>
-									<td class="align_right">1234567</td>
+							<template v-for="item in indices">
+								<tr
+									v-if="item.categorySeq === c.categorySeq"
+									:key="item.indexSeq"
+								>
+									<td class="align_left">{{ item.keyIssueNm }}</td>
+									<td class="align_left">{{ item.indexNm }}</td>
+									<td class="align_left">{{ item.indexDesc }}</td>
+									<td class="align_center">
+										{{ getUnitCodeNm(item) }}
+									</td>
+									<td class="align_right" v-for="y of years" :key="y.year">
+										{{ getIndexYearText(item, y.year) }}
+									</td>
 									<td class="align_center files_btn">
 										<a href="#" title="파일다운로드">
 											<i class="pi pi-file"></i>
@@ -135,8 +173,8 @@ export default {
 									</td>
 									<td class="align_center link_btn">
 										<a
-											v-if="i.linkUrl"
-											:href="i.linkUrl"
+											v-if="item.linkUrl"
+											:href="item.linkUrl"
 											target="_blank"
 											title="링크 바로가기"
 										>

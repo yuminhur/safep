@@ -21,6 +21,7 @@
 		"mitt": "^3.0.0",
 		"moment": "^2.29.4",
 		"node-sass": "^7.0.3",
+		"numeral": "^2.0.6",
 		"primeicons": "^5.0.0",
 		"primevue": "^3.17.0",
 		"sass-loader": "^13.1.0",

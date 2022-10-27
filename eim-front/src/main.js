@@ -16,6 +16,9 @@ import baseMixin from '@/mixins/baseMixin';
 
 import DialogService from 'primevue/dialogservice';
 
+// Util
+import numeral from 'numeral';
+
 /**
  * vue3-cookies
  * npm install vue-cookies
@@ -80,6 +83,7 @@ app.config.globalProperties.$store = store;
 app.config.globalProperties._ = _;
 // app.config.globalProperties.emitter = emitter;
 app.config.globalProperties.WebUtil = WebUtil;
+app.config.globalProperties.$numeral = numeral;
 
 app.mixin(baseMixin);
 
