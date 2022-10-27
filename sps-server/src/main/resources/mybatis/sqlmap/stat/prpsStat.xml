@@ -60,10 +60,12 @@
     	AND      AH.CHRG_ORG_NM LIKE '%'||#{chrgOrgNm}||'%'              </if>      
    	<if test =" prpsRegDtFr    != null and prpsRegDtFr    != '' ">
    		AND      SP.PRPS_REG_DT BETWEEN #{prpsRegDtFr} AND #{prpsRegDtTo}</if>
-   	<if test =' myRegChkYn     =="Y" '>
-    	AND      SP.PRPS_USER_ID = #{userId}                             </if>      
-   	<if test =' myChkYn        =="Y" '>
-    	AND      AH.CHRG_USER_ID = #{userId}                             </if>
+   	<if test =' myRegChkYn =="Y" and myChkYn == "Y" '>
+    	AND     SP.PRPS_USER_ID = #{userId} OR AH.CHRG_USER_ID = #{userId}</if>
+   	<if test =' myRegChkYn =="Y"'>
+   	    AND     SP.PRPS_USER_ID = #{userId} </if>
+	<if test =' myChkYn =="Y"'>
+   	    AND     AH.CHRG_USER_ID = #{userId} </if>   	
         ORDER BY DECODE(SP.PRPS_PRCS_STAT_CD, '010',1)
                , SP.PRPS_NO DESC    
           
