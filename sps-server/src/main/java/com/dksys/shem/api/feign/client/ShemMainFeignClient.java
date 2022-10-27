@@ -29,6 +29,9 @@ public interface ShemMainFeignClient {
 	@RequestMapping(method = RequestMethod.POST, value = "/V1/searchFile.sm")
 	RtnMsg<Map<String, Object>> searchFile(@RequestParam List<String> filesNo) throws BizException;
 	
+	@RequestMapping(method = RequestMethod.POST, value = "/V1/deleteFiles.sm")
+	RtnMsg<Map<String, Object>> deleteFiles(@RequestParam List<String> filesNo) throws BizException;
+	
 //	@RequestMapping(method = RequestMethod.POST, value = "/V1/filesUpload.sm", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
 //	RtnMsg<List<String>> filesUploadTest(@ModelAttribute FileVO files) throws BizException;
 

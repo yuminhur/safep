@@ -67,4 +67,24 @@
 	AND         DEL_YN = 'N'
     </select>
     
+    <update id="deleteTbSpsImgFile">
+    UPDATE      SHEM_SAFETY.TB_SPS_IMG_FILE
+	SET         DEL_YN = 'Y',
+	            UPDATE_DT = SYSDATE,
+	            UPDATE_USER_ID = #{updateUserId}
+	WHERE       1=1
+	AND         PRPS_NO = ${prpsNo}
+	AND         FILE_NO = ${fileNo}
+    </update>
+    
+    <update id="deleteTbSpsAtchFile">
+    UPDATE      SHEM_SAFETY.TB_SPS_ATCH_FILE
+	SET         DEL_YN = 'Y',
+	            UPDATE_DT = SYSDATE,
+	            UPDATE_USER_ID = #{updateUserId}
+	WHERE       1=1
+	AND         PRPS_NO = ${prpsNo}
+	AND         FILE_NO = ${fileNo}
+    </update>
+    
 </mapper>

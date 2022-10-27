@@ -123,6 +123,24 @@ public class PrpsRegServiceImpl implements PrpsRegService {
 //		fileVo3.setSysDivCd("SPS");
 //		
 //		shemMainFeignService.filesUploadTest(fileVo 리스트로);
+		
+		
+		
+		int cnt = 0;
+		
+		if(XUtil.isEmpty(String.valueOf(params.get("prpsNo")))) {
+			
+			cnt = dao.insert("prps.prpsReg.insertPrpsRegInfo", params);
+			
+		} else {
+			
+			cnt = dao.update("prps.prpsReg.updatePrpsRegInfo", params);
+			
+		}
+		
+		if(cnt != 1) {
+			throw new BizException("ECOM999", new String[] {"제안 저장 처리 중 오류가 발생하였습니다."});
+		}
 
 		String subDiv = "PRPS";
 
@@ -133,7 +151,9 @@ public class PrpsRegServiceImpl implements PrpsRegService {
 			rtnMsg = shemMainFeignService.filesUpload(cntnFiles, subDiv);
 
 			if (!"00".equals(rtnMsg.getRtnCd())) {
-				// rollback
+
+				throw new BizException("ECOM999", new String[] {"파일 업로드 처리 중 에러가 발생하였습니다."});
+				
 			} else {
 				// TB_SPS_IMG_FILE 저장 처리
 				params.put("imgTypeCd", "CNTN");
@@ -147,14 +167,15 @@ public class PrpsRegServiceImpl implements PrpsRegService {
 		}
 
 		if (befrFiles.length != 0) {
-//			shemMainFeignService.filesUpload(befrFiles, subDiv);
 
 			RtnMsg<List<String>> rtnMsg = new RtnMsg<>();
 
 			rtnMsg = shemMainFeignService.filesUpload(befrFiles, subDiv);
 
 			if (!"00".equals(rtnMsg.getRtnCd())) {
-				// rollback
+				
+				throw new BizException("ECOM999", new String[] {"파일 업로드 처리 중 에러가 발생하였습니다."});
+				
 			} else {
 				// TB_SPS_IMG_FILE 저장 처리
 				params.put("imgTypeCd", "BEFR");
@@ -169,14 +190,15 @@ public class PrpsRegServiceImpl implements PrpsRegService {
 		}
 
 		if (aftrFiles.length != 0) {
-//			shemMainFeignService.filesUpload(aftrFiles, subDiv);
 
 			RtnMsg<List<String>> rtnMsg = new RtnMsg<>();
 
 			rtnMsg = shemMainFeignService.filesUpload(aftrFiles, subDiv);
 
 			if (!"00".equals(rtnMsg.getRtnCd())) {
-				// rollback
+				
+				throw new BizException("ECOM999", new String[] {"파일 업로드 처리 중 에러가 발생하였습니다."});
+				
 			} else {
 				// TB_SPS_IMG_FILE 저장 처리
 				params.put("imgTypeCd", "AFTR");
@@ -190,14 +212,15 @@ public class PrpsRegServiceImpl implements PrpsRegService {
 		}
 
 		if (atchFiles.length != 0) {
-//			shemMainFeignService.filesUpload(atchFiles, subDiv);
 
 			RtnMsg<List<String>> rtnMsg = new RtnMsg<>();
 
 			rtnMsg = shemMainFeignService.filesUpload(atchFiles, subDiv);
 
 			if (!"00".equals(rtnMsg.getRtnCd())) {
-				// rollback
+				
+				throw new BizException("ECOM999", new String[] {"파일 업로드 처리 중 에러가 발생하였습니다."});
+				
 			} else {
 				// TB_SPS_ATCH_FILE 저장 처리
 //				params.put("imgTypeCd", "ATCH");
@@ -212,13 +235,26 @@ public class PrpsRegServiceImpl implements PrpsRegService {
 
 		List<String> delFilesNo = (List<String>) params.get("delFileList");
 
-//		log.info("jcw delFilesNo :: {} ", delFile);
-
-		int cnt = 0;
-		cnt = dao.insert("prps.prpsReg.insertPrpsRegInfo", params);
+		log.info("jcw delFilesNo :: {} ", delFilesNo);
 		
-		if(cnt != 1) {
-			throw new BizException("ECOM999", new String[] {"제안 저장 처리 중 오류가 발생하였습니다."});
+		if(delFilesNo.size() > 0) {
+			RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+			rtnMsg = shemMainFeignService.deleteFiles(delFilesNo);
+			
+			if (!"00".equals(rtnMsg.getRtnCd())) {
+				
+				throw new BizException("ECOM999", new String[] {"파일삭제 처리 중 에러가 발생하였습니다."});
+				
+			} else {
+				
+				// TB_SPS_IMG_FILE, TB_SPS_ATCH_FILE DEL_YN = 'Y' 처리
+				log.info("jcw for 전 params :: {} ", params);
+				for (String fileNo : delFilesNo) {
+					params.put("fileNo", fileNo);
+					dao.update("file.deleteTbSpsImgFile", params);
+					dao.update("file.deleteTbSpsAtchFile", params);
+				}
+			}
 		}
 	}
 }

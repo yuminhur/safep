@@ -55,6 +55,23 @@ public class ShemMainFeignService {
 		return rtnMsg;
 	}
 	
+	public RtnMsg<Map<String, Object>> deleteFiles(List<String> filesNo) throws BizException {
+		
+		log.info("deleteFiles Service");
+		log.debug("shemMainFeignService(filesNo얌)"+filesNo);
+		
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+		
+		if(filesNo.size() != 0) {
+			log.info("jcw deleteFiles FS if ");
+			rtnMsg = shemMainfeignClient.deleteFiles(filesNo);
+		}
+		
+		log.info("jcw deleteFiles FS reuslt :: {} ", rtnMsg.getRtnData());
+		
+		return rtnMsg;
+	}
+	
 //	public RtnMsg<List<String>> filesUploadTest(FileVO files) throws BizException {
 //		
 //		log.info("filesUpload Service TEST");
