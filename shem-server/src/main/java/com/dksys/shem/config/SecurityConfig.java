@@ -42,6 +42,8 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter
 //			.authorizeRequests()							// 요청 권한관리 시작점
 //				.antMatchers(AUTH_SKIP_URIS).permitAll();	// 해당 URL은 공개
 		
+		log.info("jcw SecurityConfig configure AUTH_SKIP_URIS :: {} ", AUTH_SKIP_URIS);
+		
 		http.headers().frameOptions().disable()
 			.and()
 			.csrf().disable()

@@ -44,7 +44,7 @@ public class JwtTokenFilter extends GenericFilterBean
 		HttpServletResponse servletResponse = (HttpServletResponse) response;
 		
 		String uri = servletRequest.getRequestURI();
-		
+		log.info("jcw JwtTokenFilter doFilter AUTH_SKIP_URIS :: {} ", SecurityConfig.AUTH_SKIP_URIS);
 		boolean isSkipAuth = false;
 		if ( GEUtil.antmachers(uri, SecurityConfig.AUTH_SKIP_URIS) )
 		{
@@ -66,21 +66,24 @@ public class JwtTokenFilter extends GenericFilterBean
 			// 토큰 검증실패
 			if ( this.jwtTokenProvider.validateToken(token) == false )
 			{
+				log.info("jcw JwtTokenFilter doFilter validateToken 1 :: {} ", this.jwtTokenProvider.validateToken(token));
 				if ( isSkipAuth == true )
 				{
+					log.info("jcw JwtTokenFilter doFilter validateToken 2 if");
 //					log.debug("skip url:{}",isSkipAuth);
 					chain.doFilter(request, response);
 					return;
 				}
 				else
 				{
+					log.info("jcw JwtTokenFilter doFilter validateToken 3 else");
 					servletResponse.setStatus(HttpStatus.FORBIDDEN.value());
 				}
 			}
 			else
 			{
 				DecodedJWT jwt = this.jwtTokenProvider.decodeToken(token);
-			
+				log.info("jcw JwtTokenFilter doFilter validateToken else 11 :: {} ", this.jwtTokenProvider.validateToken(token));
 				String userId   = jwt.getClaim("userId").asString();
 				String clientId = jwt.getClaim("clientId").asString();
 				String[] roles  = jwt.getClaim("roles").asArray(String.class);
