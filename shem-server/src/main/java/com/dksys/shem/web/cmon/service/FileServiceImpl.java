@@ -40,8 +40,7 @@ public class FileServiceImpl implements FileService
 
    private String IMG_TYPE_CD = "";
    private String SYS_DIV_CD  = "";
-   private String SUB_DIV     = "";  
-   
+   private String SUB_DIV     = "";     
    
    public List<Map<String, Object>> searchFile(List<String> filesNo) throws BizException{
 	  
@@ -52,8 +51,9 @@ public class FileServiceImpl implements FileService
 		  result = this.fileInfo(fileNo);
 		  fileInfo.add(result);
 	  }
-	   return fileInfo;
+	  return fileInfo;
    }
+   
    public Map<String, Object> searchFile(String fileNo) throws BizException{
 	   
 	   Map<String, Object> fileInfo = this.fileInfo(fileNo);
