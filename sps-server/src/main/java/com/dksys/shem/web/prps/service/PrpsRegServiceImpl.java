@@ -28,38 +28,38 @@ public class PrpsRegServiceImpl implements PrpsRegService {
 	
 	@Resource(name = "sqlSessionTemplate")
 	private SqlSessionTemplate dao;
-	
+
 	@Autowired
 	private ShemMainFeignService shemMainFeignService;
 
-	public Map<String, Object> searchPrpsRegInfo(Map<String, Object> params) throws BizException {		
-		
+	public Map<String, Object> searchPrpsRegInfo(Map<String, Object> params) throws BizException {
+
 		List<Map<String, Object>> filesInfo = dao.selectList("file.searchFilesInfo", params);
 
 		List<String> filesNo = new ArrayList<>();
-		
+
 //		for(int i = 0; i < filesInfo.size(); i++) {
 //			filesNo.add(String.valueOf(filesInfo.get(i).get("fileNo")));
 //		}
-		
-		Iterator<Map<String, Object>> it = filesInfo.iterator();		
-		
-		while(it.hasNext()) {
+
+		Iterator<Map<String, Object>> it = filesInfo.iterator();
+
+		while (it.hasNext()) {
 			filesNo.add(String.valueOf(it.next().get("fileNo")));
-		};
-		
-		
-		log.info("jcw filesNo :: {} ", filesNo );
-		
-		RtnMsg<Map<String, Object>> rtnMsg = shemMainFeignService.searchFile(filesNo);
-		
-		List<Map<String, Object>> filesList = new ArrayList<>(); 
-		log.info("jcw filesNo rtnMsg :: {} ", rtnMsg );
-		if("00".equals(rtnMsg.getRtnCd()) && null != rtnMsg.getRtnData()) {
-			log.info("jcw filesNo if rtnMsg.getRtnData() :: {} ", rtnMsg.getRtnData());
-			filesList = (List)rtnMsg.getRtnData().get("filesList");	
 		}
-		if(rtnMsg.getRtnCd() == "00" ) {
+		;
+
+		log.info("jcw filesNo :: {} ", filesNo);
+
+		RtnMsg<Map<String, Object>> rtnMsg = shemMainFeignService.searchFile(filesNo);
+
+		List<Map<String, Object>> filesList = new ArrayList<>();
+		log.info("jcw filesNo rtnMsg :: {} ", rtnMsg);
+		if ("00".equals(rtnMsg.getRtnCd()) && null != rtnMsg.getRtnData()) {
+			log.info("jcw filesNo if rtnMsg.getRtnData() :: {} ", rtnMsg.getRtnData());
+			filesList = (List) rtnMsg.getRtnData().get("filesList");
+		}
+		if (rtnMsg.getRtnCd() == "00") {
 			log.info("jcw filesNo if rtnMsg == 00 ");
 		}
 
@@ -67,36 +67,33 @@ public class PrpsRegServiceImpl implements PrpsRegService {
 		prpsRegInfo.put("filesList", filesList);
 		prpsRegInfo.put("filesNo", filesInfo);
 		prpsRegInfo.put("prpsInfo", dao.selectOne("prps.prpsReg.searchPrpsRegInfo", params));
-		
-		log.info("jcw prpsRegInfo :: {} ", prpsRegInfo );
-		
+
+		log.info("jcw prpsRegInfo :: {} ", prpsRegInfo);
+
 		return prpsRegInfo;
-		
+
 	}
-	
+
 	public void deletePrpsRegInfo(Map<String, Object> params) throws BizException {
-		
-		int cnt = 0;		
+
+		int cnt = 0;
 		cnt = dao.update("prps.prpsReg.deletePrpsRegInfo", params);
-		
-		if(cnt != 1) {
-			throw new BizException("ECOM999", new String[] {"제안 삭제 처리 중 오류가 발생하였습니다."});
+
+		if (cnt != 1) {
+			throw new BizException("ECOM999", new String[] { "제안 삭제 처리 중 오류가 발생하였습니다." });
 		}
-		
+
 	}
-	
-	public void savePrpsRegInfo(MultipartFile[] cntnFiles,
-								  MultipartFile[] befrFiles, 
-								  MultipartFile[] aftrFiles, 
-								  MultipartFile[] atchFiles,
-								  Map<String, Object> params) throws BizException {
-		
-		log.debug("prpsRegServiceImpl(cntnFiles얌):"+cntnFiles.length);
-		log.debug("prpsRegServiceImpl(befrFiles얌):"+befrFiles.length);
-		log.debug("prpsRegServiceImpl(aftrFiles얌):"+aftrFiles.length);
-		log.debug("prpsRegServiceImpl(atchFiles얌):"+atchFiles.length);
-		log.debug("prpsRegServiceImpl(params얌):"+params);
-		
+
+	public void savePrpsRegInfo(MultipartFile[] cntnFiles, MultipartFile[] befrFiles, MultipartFile[] aftrFiles,
+			MultipartFile[] atchFiles, Map<String, Object> params) throws BizException {
+
+		log.debug("prpsRegServiceImpl(cntnFiles얌):" + cntnFiles.length);
+		log.debug("prpsRegServiceImpl(befrFiles얌):" + befrFiles.length);
+		log.debug("prpsRegServiceImpl(aftrFiles얌):" + aftrFiles.length);
+		log.debug("prpsRegServiceImpl(atchFiles얌):" + atchFiles.length);
+		log.debug("prpsRegServiceImpl(params얌):" + params);
+
 //		FileVO fileVo = new FileVO();
 //		
 //		fileVo.setFiles(cntnFiles);
@@ -126,100 +123,102 @@ public class PrpsRegServiceImpl implements PrpsRegService {
 //		fileVo3.setSysDivCd("SPS");
 //		
 //		shemMainFeignService.filesUploadTest(fileVo 리스트로);
-		
-		
+
 		String subDiv = "PRPS";
-		
-		if(cntnFiles.length != 0) {		
-			
+
+		if (cntnFiles.length != 0) {
+
 			RtnMsg<List<String>> rtnMsg = new RtnMsg<>();
-			
+
 			rtnMsg = shemMainFeignService.filesUpload(cntnFiles, subDiv);
-					
-			if(!"00".equals(rtnMsg.getRtnCd())) {
+
+			if (!"00".equals(rtnMsg.getRtnCd())) {
 				// rollback
 			} else {
 				// TB_SPS_IMG_FILE 저장 처리
 				params.put("imgTypeCd", "CNTN");
 
 				log.info("jcw for 전 params :: {} ", params);
-				for(String fileNo : rtnMsg.getRtnData()) {
+				for (String fileNo : rtnMsg.getRtnData()) {
 					params.put("fileNo", fileNo);
 					dao.insert("file.insertTbSpsImgFile", params);
 				}
-			}			
+			}
 		}
-		
-		if(befrFiles.length != 0) {
+
+		if (befrFiles.length != 0) {
 //			shemMainFeignService.filesUpload(befrFiles, subDiv);
-			
+
 			RtnMsg<List<String>> rtnMsg = new RtnMsg<>();
-			
+
 			rtnMsg = shemMainFeignService.filesUpload(befrFiles, subDiv);
-			
-			if(!"00".equals(rtnMsg.getRtnCd())) {
+
+			if (!"00".equals(rtnMsg.getRtnCd())) {
 				// rollback
 			} else {
 				// TB_SPS_IMG_FILE 저장 처리
 				params.put("imgTypeCd", "BEFR");
 
 				log.info("jcw for 전 params :: {} ", params);
-				for(String fileNo : rtnMsg.getRtnData()) {
+				for (String fileNo : rtnMsg.getRtnData()) {
 					params.put("fileNo", fileNo);
 					dao.insert("file.insertTbSpsImgFile", params);
 				}
 			}
-			
+
 		}
-		
-		if(aftrFiles.length != 0) {
+
+		if (aftrFiles.length != 0) {
 //			shemMainFeignService.filesUpload(aftrFiles, subDiv);
-			
+
 			RtnMsg<List<String>> rtnMsg = new RtnMsg<>();
-			
+
 			rtnMsg = shemMainFeignService.filesUpload(aftrFiles, subDiv);
-			
-			if(!"00".equals(rtnMsg.getRtnCd())) {
+
+			if (!"00".equals(rtnMsg.getRtnCd())) {
 				// rollback
 			} else {
 				// TB_SPS_IMG_FILE 저장 처리
 				params.put("imgTypeCd", "AFTR");
 
 				log.info("jcw for 전 params :: {} ", params);
-				for(String fileNo : rtnMsg.getRtnData()) {
+				for (String fileNo : rtnMsg.getRtnData()) {
 					params.put("fileNo", fileNo);
 					dao.insert("file.insertTbSpsImgFile", params);
 				}
 			}
 		}
-		
-		if(atchFiles.length != 0) {
+
+		if (atchFiles.length != 0) {
 //			shemMainFeignService.filesUpload(atchFiles, subDiv);
-			
+
 			RtnMsg<List<String>> rtnMsg = new RtnMsg<>();
-			
+
 			rtnMsg = shemMainFeignService.filesUpload(atchFiles, subDiv);
-			
-			if(!"00".equals(rtnMsg.getRtnCd())) {
+
+			if (!"00".equals(rtnMsg.getRtnCd())) {
 				// rollback
 			} else {
 				// TB_SPS_ATCH_FILE 저장 처리
 //				params.put("imgTypeCd", "ATCH");
 
 				log.info("jcw for 전 params :: {} ", params);
-				for(String fileNo : rtnMsg.getRtnData()) {
+				for (String fileNo : rtnMsg.getRtnData()) {
 					params.put("fileNo", fileNo);
 					dao.insert("file.insertTbSpsAtchFile", params);
 				}
 			}
 		}
+
+		List<String> delFilesNo = (List<String>) params.get("delFileList");
+
+//		log.info("jcw delFilesNo :: {} ", delFile);
+
+		int cnt = 0;
+		cnt = dao.insert("prps.prpsReg.insertPrpsRegInfo", params);
 		
-//		int cnt = 0;
-//		cnt = dao.insert("prps.prpsReg.insertPrpsRegInfo", params);
-//		
-//		if(cnt != 1) {
-//			throw new BizException("ECOM999", new String[] {"제안 저장 처리 중 오류가 발생하였습니다."});
-//		}
+		if(cnt != 1) {
+			throw new BizException("ECOM999", new String[] {"제안 저장 처리 중 오류가 발생하였습니다."});
+		}
 	}
 }
-
