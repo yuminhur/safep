@@ -1,16 +1,7 @@
 <template>
-    <div v-show="true">
+    <div v-show="true" class="report_form">
         <!--<h1>첨부파일 atchFile</h1>-->
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <span class="dot_text">첨부파일</span>
+        <div class="dot_text tit_bottom">첨부파일</div>
         <FileUpload 
             @select="getFiles" 
             v-model:tmpFiles="atchFileList" 

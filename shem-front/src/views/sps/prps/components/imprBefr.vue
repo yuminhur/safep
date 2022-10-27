@@ -1,22 +1,12 @@
 <template>
-    <div v-show="visibleYn" class="left_wrap">
+    <div v-show="visibleYn" class="left_wrap report_form">
         <!--<h1>개선 전 imprBefr</h1>-->
         <div class="left">
-            <span class="dot_text">개선 전</span>
-            <br>
+            <div class="dot_text">개선 전</div>
             <Textarea   :disabled="disableYn" v-model="imprBefrCntn"></Textarea>
         </div>
         <div class="right2">
-            <span class="dot_text">개선 전 사진</span>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
+            <div class="dot_text">개선 전 사진</div>
             <FileUpload 
                 :disabled="disableYn" 
                 @select="getFiles" 

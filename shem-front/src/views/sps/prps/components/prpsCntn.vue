@@ -1,26 +1,28 @@
 <template>
-    <div>
-        <span class="dot_text">제목</span>
-        <InputText  :disabled="disableYn" placeholder="제목" v-model="prpsInfo.prpsTitl"/>
+    <div class="report_form">
+        <div class="report_tit">
+            <div class="dot_text">제목</div>
+            <InputText  :disabled="disableYn" placeholder="제목" v-model="prpsInfo.prpsTitl"/>
+        </div>
+        <div class="line"></div>
+        <div class="left">
+            <span class="dot_text tit_bottom">제안 내용</span>
+            <Textarea :disabled="disableYn" placeholder="제안 내용" v-model="prpsInfo.prpsCntn"></Textarea>
+        </div>
+        <div class="right">
+            <div class="dot_text tit_bottom">사진</div>
+            <FileUpload
+                :multiple="true"
+                :disabled="disableYn"
+                 v-model:tmpFiles="prpsCntnFileList"
+                @select="getFiles"
+                @remove="getRemoveFiles"
+                :maxFileSize="1000000"
+                :fileLimit="10"
+                accept="video/*,image/*"></FileUpload >
+        </div>
     </div>
-    <div class="left">
-        <span class="dot_text">제안 내용</span>
-        <Textarea   :disabled="disableYn" placeholder="제안 내용" v-model="prpsInfo.prpsCntn"></Textarea>
-    </div>
-    <div class="right">
-        <span class="dot_text">사진</span>
-        <br>
-        <FileUpload 
-            :multiple="true"
-            :disabled="disableYn"  
-            v-model:tmpFiles="prpsCntnFileList"
-            @select="getFiles" 
-            @remove="getRemoveFiles"
-            :maxFileSize="1000000" 
-            :fileLimit="10"
-            accept="video/*,image/*">
-        </FileUpload >
-    </div>
+    <div class="line" style="margin-bottom:20px"></div>
 </template>
 
 <script>

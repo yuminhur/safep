@@ -2,15 +2,7 @@
     <div v-show="visibleYn" class="report_form">
         <!--<h1>담당자 정보 chrgInfo</h1>-->
         <!-- <Button     :disabled="disableYn" class="authority_btn p-button-sm" @click="openTree()"    label="배정"/>   -->
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
+        <div class="line"></div>
         <ul class="form2">
             <li>
                 <span class="dot_text">담당부서</span>

@@ -403,6 +403,7 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .prpsstat li:last-child {margin-top:29px;min-width:52.5px;}
 
 /*안전신문고*/
+.report_form:after {clear:both;content:'';display:block;}
 .report_form ul {display:flex;justify-content:space-between;}
 .report_form ul li {width:31%;display:flex;align-items:center;justify-content:space-between;}
 .report_form ul li .p-calendar {width:265px;}
@@ -412,15 +413,25 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .report_form .myimpr .dot_text {margin-right:10px}
 .report_form .line {margin-bottom:20px;margin-top:20px;}
 .report_form .dot_text {font-weight: bold;font-size:14px;}
+.report_form .tit_bottom {margin-bottom:10px !important;}
+.report_tit {display:flex;align-items: center;justify-content: space-between;}
+.report_tit .p-inputtext {width:93%;}
 .report_form .form2 {display:flex;justify-content:flex-start !important;}
-.report_form .form2 li {width:49%;}
+.report_form .form2 li {width:49%;display:flex;justify-content: space-between;}
 .report_form .form2 li .p-calendar {width:430px;}
 .report_form .form2 li .p-inputtext {width:430px;}
 .report_form .form2 li .p-dropdown {width:430px;}
-
+.report_place > div {width:80px;}
+.report_place {justify-content: flex-start !important;}
 .report_form .form2 li:first-child {margin-right:35px;}
 .form_tit {display: flex;align-items: center;}
 .form_tit span {width:75px;}
 .form_cont {display: flex;justify-content:space-between;;}
 .form_cont > div {width:49%;}
 .form_cont > div .dot_text {margin-bottom:10px;}
+.num_search {width:315px;display:flex;margin-top:20px;}
+.num_search .p-inputtext {width:200px;display: block;margin-right:25px;}
+.num_search .p-button-sm {background-color:#666;}
+.num_search .p-button-sm:hover {background-color: #333 !important;filter: brightness(1) !important;}
+.report_btns {margin-top:20px;display:flex;justify-content:center;}
+.report_btns .p-button-sm {margin:0px 2px;}

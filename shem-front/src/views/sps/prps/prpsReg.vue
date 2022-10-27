@@ -74,25 +74,19 @@
                         :visibleYn="panel.visible.atchFile">
                     </AtchFile>
                 </div>
-
-                <!-- jcw 임시 조회 버튼 -->
-                <div>
-                    <InputText type="number" v-model="params.prpsNo" placeholder="제안번호"></InputText>
-                    <Button @click="searchPrpsRegInfo()" label="임시 조회 버튼"/>
-                </div>
+    
                 <!-- <div>
                     <Button @click="tempBtn()"    label="임시 버튼"/>
                 </div> -->
-
-                <div v-if="panel.disable.btnArea">
-                    <Button class="authority_btn p-button-sm" @click="openPopup('aprvHist')"    label="승인이력"/>
-                    <Button class="authority_btn p-button-sm" @click="openPopup('prcsHist')"    label="진행상태이력"/>
-                    <Button class="authority_btn p-button-sm" @click="openPopup('grdeHist')"    label="안전등급이력"/>
-                    <Button class="authority_btn p-button-sm" @click="openPopup('altnHist')"    label="담당자배정이력"/>
-                    <Button class="authority_btn p-button-sm" @click="savePrpsRegInfo('010')"   label="임시저장" v-show="panel.visible.tmpSave"/>
-                    <Button class="authority_btn p-button-sm" @click="savePrpsRegInfo('020')"   label="저장"/>
-                    <Button class="authority_btn p-button-sm" @click="deletePrpsInfo"           label="삭제"/>
-                </div>
+                <div class="report_btns" v-if="panel.disable.btnArea">
+                <!--<Button class="authority_btn p-button-sm" @click="openPopup('aprvHist')"    label="승인이력"/>-->
+                <!--<Button class="authority_btn p-button-sm" @click="openPopup('prcsHist')"    label="진행상태이력"/>-->
+                <!--<Button class="authority_btn p-button-sm" @click="openPopup('grdeHist')"    label="안전등급이력"/>-->
+                <!--<Button class="authority_btn p-button-sm" @click="openPopup('altnHist')"    label="담당자배정이력"/>-->
+                <Button class="authority_btn p-button-sm" @click="savePrpsRegInfo('010')"   label="임시저장" v-show="panel.visible.tmpSave"/>
+                <Button class="authority_btn p-button-sm" @click="savePrpsRegInfo('020')"   label="저장"/>
+                <Button class="authority_btn p-button-sm" @click="deletePrpsInfo"           label="삭제"/>
+            </div>
             </div>
 
         <!-- 팝업 -->
@@ -119,6 +113,11 @@
                 <!-- 담당자배정이력[팝업] -->
                 <AltnHist ref="altnHist"></AltnHist>
             </div>
+        </div>
+        <!-- jcw 임시 조회 버튼 -->
+        <div class="num_search">
+            <InputText type="number" v-model="params.prpsNo" placeholder="제안번호"></InputText>
+            <Button class="authority_btn p-button-sm" @click="searchPrpsRegInfo()" label="임시 조회버튼"/>
         </div>
     </div>
 </div>
