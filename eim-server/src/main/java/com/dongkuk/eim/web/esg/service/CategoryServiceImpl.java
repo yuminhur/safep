@@ -27,7 +27,7 @@ public class CategoryServiceImpl implements CategoryService {
 	public void saveCategories(List<Map<String, Object>> params) throws BizException {
 		for (Map<String, Object> map : params) {
 			switch (String.valueOf(map.get("crud"))) {
-				case "I":
+				case "C":
 					dao.selectList("esg.category.insertCategory", map);
 					break;
 				case "U":

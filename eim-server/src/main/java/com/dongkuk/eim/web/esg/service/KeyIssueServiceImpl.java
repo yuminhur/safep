@@ -27,7 +27,7 @@ public class KeyIssueServiceImpl implements KeyIssueService {
 	public void saveKeyIssues(List<Map<String, Object>> params) throws BizException {
 		for (Map<String, Object> map : params) {
 			switch (String.valueOf(map.get("crud"))) {
-				case "I":
+				case "C":
 					dao.selectList("esg.keyIssue.insertKeyIssue", map);
 					break;
 				case "U":

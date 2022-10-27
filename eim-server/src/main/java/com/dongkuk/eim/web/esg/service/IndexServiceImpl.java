@@ -28,7 +28,7 @@ public class IndexServiceImpl implements IndexService {
 	public void saveIndices(List<Map<String, Object>> params) throws BizException {
 		for (Map<String, Object> map : params) {
 			switch (String.valueOf(map.get("crud"))) {
-				case "I":
+				case "C":
 					dao.selectList("esg.index.insertIndex", map);
 					break;
 				case "U":

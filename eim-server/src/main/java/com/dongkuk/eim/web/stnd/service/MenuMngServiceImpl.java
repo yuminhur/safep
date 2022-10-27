@@ -32,7 +32,7 @@ public class MenuMngServiceImpl implements MenuMngService {
 	public void saveMenuBaseList(List<Map<String, Object>> params) throws BizException {
 		for (int i = 0; i < params.size(); i++) {
 			switch (String.valueOf(params.get(i).get("crud"))) {
-				case "I":
+				case "C":
 					this.insertMenuBaseList(params.get(i));
 					break;
 				case "U":
