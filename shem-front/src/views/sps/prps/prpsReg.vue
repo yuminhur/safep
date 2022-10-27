@@ -318,7 +318,7 @@ export default {
 
             $this.deleteFile();
             
-            return false;
+            // return false;
 
             const formData = new FormData();
             $this.prpsCntnFileList.forEach(item => formData.append("cntnFiles", item)); 
@@ -552,20 +552,19 @@ export default {
                 this.panel.disable.imprBefr = false;
                 this.panel.disable.imprAftr = false;
                 
-                this.panel.visible.chrgInfo = true;
                 this.panel.visible.imprBefr = true;
                 this.panel.visible.imprAftr = true;
             } else {
                 this.panel.disable.imprBefr = true;
                 this.panel.disable.imprAftr = true;
 
-                this.panel.visible.chrgInfo = false;
                 this.panel.visible.imprBefr = false;
                 this.panel.visible.imprAftr = false;
             }
             this.panel.disable.atchFile = false;
 
             this.panel.visible.tmpSave  = false;
+            this.panel.visible.chrgInfo = true;
         },
         prcsStat030() {
             console.log('jcw 030');
