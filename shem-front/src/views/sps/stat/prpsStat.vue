@@ -52,13 +52,13 @@
                 </li>
                 <li class="checkbox_list"> 
                     <div class="checkbox_wrap">
-                        <div class="p-field-checkbox" @click="searchPrpsStat(true)">                            
-                            <Checkbox v-model="params.myRegChkYn" :binary="true" value="Y" true-value="Y" false-value="N" />
-                            <label for="chkPrgsSchd">본인 작성</label>
+                        <div class="p-field-checkbox" >                            
+                            <Checkbox id="chkMyPrps" v-model="params.myRegChkYn" :binary="true" value="Y" true-value="Y" false-value="N" @change="searchPrpsStat(true)"/>
+                            <label for="chkMyPrps">본인 작성</label>
                         </div>
-                        <div class="p-field-checkbox" @click="searchPrpsStat(true)">
-                            <Checkbox v-model="params.myChkYn"    :binary="true" value="Y" true-value="Y" false-value="N" />
-                            <label for="chkPrgsIng">본인 담당</label>
+                        <div class="p-field-checkbox">
+                            <Checkbox id="chkMyChrg" v-model="params.myChkYn"    :binary="true" value="Y" true-value="Y" false-value="N"  @change="searchPrpsStat(true)"/>
+                            <label for="chkMyChrg">본인 담당</label>
                         </div>
                     </div>
                 </li>
@@ -129,9 +129,9 @@
 
                  </Column>
                  <Column field="workAreaCdNm"     style="width:5.95%"/> 
-                 <Column field="detlPlac"         style="width:13.9%"/> 
-                 <Column style="width:23.95%;font-weight:bold;text-decoration:underline;">
-                     <template  #body="{data}" >
+                 <Column field="detlPlac"         style="width:13.9%; align-items: baseline;"/> 
+                 <Column style="width:23.95%;font-weight:bold;text-decoration:underline; align-items: baseline;">
+                     <template  #body="{data}">
                          <div @click="pageReDirection(data)">
                              <a>{{data.prpsTitl}}</a>   
                          </div>
@@ -139,7 +139,7 @@
                  </Column> 
                  <Column field="chrgOrgNm"        style="width:8.25%"/> 
                  <Column field="chrgUserNm"       style="width:5.91%"/>
-                 <Column style="width:6.93%">
+                 <Column style="width:6.93%;  " >
                      <template #body="{data}">
                          <div>
                              <span>{{formatDt(data.realCplDt)}}</span>
@@ -201,8 +201,8 @@
                , prpsPrcsStatCd  : ''   //제안_진행_상태_코드
                , prpsRegDtFr     : null //제안_등록_일자_FR
                , prpsRegDtTo     : null //제안_등록_일자_TO
-               , myRegChkYn      : 'N'  //나의_등록_체크_여부
-               , myChkYn         : 'N'  //나의_담당_체크_여부
+               , myRegChkYn      : 'Y'  //나의_등록_체크_여부
+               , myChkYn         : 'Y'  //나의_담당_체크_여부
                , todayDt         : null 
  
              }
