@@ -65,7 +65,7 @@
    	<if test =' myChkYn        =="Y" '>
     	AND      AH.CHRG_USER_ID = #{userId}                             </if>
         ORDER BY DECODE(SP.PRPS_PRCS_STAT_CD, '010',1)
-               , SP.PRPS_NO     
+               , SP.PRPS_NO DESC    
           
     )
 	</sql>
