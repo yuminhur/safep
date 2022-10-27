@@ -9,16 +9,25 @@
     </div>
     <div class="right">
         <span class="dot_text">사진</span>
-        <FileUpload :disabled="disableYn" @select="getFiles" v-model:tmpFiles="prpsCntnFileList" accept="video/*,image/*">
+        <br>
+        <FileUpload 
+            :multiple="true"
+            :disabled="disableYn"  
+            v-model:tmpFiles="prpsCntnFileList"
+            @select="getFiles" 
+            @remove="getRemoveFiles"
+            :maxFileSize="1000000" 
+            :fileLimit="10"
+            accept="video/*,image/*">
         </FileUpload >
     </div>
 </template>
 
 <script>
-import baseMixins  from '@/views/mixins/baseMixins.vue'
-import InputText   from 'primevue/inputtext' 
-import Textarea    from 'primevue/textarea'
-import FileUpload from  '@/components/upload/FileUpload.vue'
+import baseMixins       from '@/views/mixins/baseMixins.vue'
+import InputText        from 'primevue/inputtext' 
+import Textarea         from 'primevue/textarea'
+import FileUpload       from '@/components/upload/FileUpload.vue'
 
 export default {
     mixins: [baseMixins]
@@ -27,9 +36,12 @@ export default {
       , Textarea 
       , FileUpload }
   , props : {
-        prpsInfo: Object
-      , prpsCntnFileList: Object 
-      , disableYn: Boolean } 
+        prpsInfo: Object,
+        prpsCntnFileList: Object,
+        delFileList: Object,
+        disableYn: Boolean,
+        visibleYn: Boolean
+        } 
   , emits: ['update:prpsCntnFileList', 'prpsCntnFileList']
   , data() {
 		return {
@@ -44,12 +56,20 @@ export default {
         },
         getFiles(files){
             let $this = this;
+
             $this.$emit('update:prpsCntnFileList',files);           
+        },
+        getRemoveFiles(files) {
+            let $this = this;
+            console.log('jcw remove prpsCntn', files);
+            if(!!files.fileNo) {
+                $this.delFileList.push(files.fileNo);
+            }            
         }
     },
     mounted() {
         this.init();
-    }   
+    }
 }
 </script>
 <style scoped>
