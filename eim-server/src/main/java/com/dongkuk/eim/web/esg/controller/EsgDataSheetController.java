@@ -75,7 +75,7 @@ public class EsgDataSheetController {
 		rtnMap.put("indexYears", indexYears);
 		rtnMap.put("unitCodes", unitCodes);
 
-		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
 		rtnMsg.setRtnData(rtnMap);
 		return rtnMsg;
 	}

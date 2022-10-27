@@ -3,9 +3,12 @@ spring:
     activate: 
       on-profile: prd
   datasource:
-    primary:
+    eim:
       jndi-name: SHEM_EIM
-      expected-type: javax.sql.DataSource 
+      expected-type: javax.sql.DataSource
+    main:
+      jndi-name: SHEM_MAIN
+      expected-type: javax.sql.DataSource
     secondary: 
       jndi-name: INSA
       expected-type: javax.sql.DataSource 
