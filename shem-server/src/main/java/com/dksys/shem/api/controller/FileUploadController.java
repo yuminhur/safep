@@ -1,7 +1,9 @@
 package com.dksys.shem.api.controller;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -48,6 +50,33 @@ public class FileUploadController {
 			log.info("jcw shem-server result :: {} ", result);
 			
 			rtnMsg.setRtnData(result);
+	
+		return rtnMsg;
+	}
+	
+	@RequestMapping("/V1/searchFile.sm")
+	public RtnMsg<Map<String, Object>> searchFile(@RequestParam List<String> filesNo) {
+		
+		log.info("shem-server searchFile filesNo ::  " + filesNo);
+		
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();		
+		List<Map<String, Object>> result = new ArrayList<>();
+			
+			try {
+				
+				result = fileService.searchFile(filesNo);
+				
+			} catch ( BizException e ) {
+				rtnMsg.setRtnCd("ECOM999");
+				rtnMsg.setRtnMsg("오류임");
+			}
+
+			Map<String, Object> rtnMap = new HashMap<>();
+			rtnMap.put("filesList", result);
+			
+			log.info("jcw shem-server result :: {} ", result);
+			
+			rtnMsg.setRtnData(rtnMap);
 	
 		return rtnMsg;
 	}

@@ -23,6 +23,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter
 	
 	public static String[] AUTH_SKIP_URIS = new String[] {
 			"/V1/filesUpload.sm",
+			"/V1/searchFile.sm",
 			"/testFeign.sm",
 			"/testFeign2.sm",
 			"/common/v1/heartbeat",
