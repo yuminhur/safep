@@ -57,13 +57,13 @@
     SELECT      PRPS_NO, IMG_TYPE_CD, FILE_NO
 	FROM        SHEM_SAFETY.TB_SPS_IMG_FILE
 	WHERE       1=1
-	AND         PRPS_NO = 1
+	AND         PRPS_NO = ${prpsNo}
 	AND         DEL_YN = 'N'
 	UNION ALL
 	SELECT      PRPS_NO, 'ATCH', FILE_NO
 	FROM        SHEM_SAFETY.TB_SPS_ATCH_FILE
 	WHERE       1=1
-	AND         PRPS_NO = 1
+	AND         PRPS_NO = ${prpsNo}
 	AND         DEL_YN = 'N'
     </select>
     
