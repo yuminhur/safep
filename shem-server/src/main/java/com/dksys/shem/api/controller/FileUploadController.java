@@ -9,6 +9,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RequestPart;
@@ -55,7 +56,7 @@ public class FileUploadController {
 	}
 	
 	@RequestMapping("/V1/searchFile.sm")
-	public RtnMsg<Map<String, Object>> searchFile(@RequestParam List<String> filesNo) {
+	public RtnMsg<Map<String, Object>> searchFile(@RequestBody List<String> filesNo) {
 		
 		log.info("shem-server searchFile filesNo ::  " + filesNo);
 		
