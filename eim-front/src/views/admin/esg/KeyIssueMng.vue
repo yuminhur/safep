@@ -45,7 +45,7 @@ export default {
 	},
 	computed: {
 		newList() {
-			return this.keyIssues.filter((o) => o.crud === 'I');
+			return this.keyIssues.filter((o) => o.crud === 'C');
 		},
 		allChecked: {
 			get: function () {
@@ -85,7 +85,7 @@ export default {
 		},
 		getRowObject() {
 			return {
-				crud: 'I',
+				crud: 'C',
 				chkYn: 'N',
 				keyIssueSeq: null,
 				categorySeq: null,
@@ -264,7 +264,7 @@ export default {
 								true-value="Y"
 								false-value="N"
 								:binary="true"
-								v-if="row.data.crud == 'I'"
+								v-if="row.data.crud == 'C'"
 							/>
 						</template>
 					</Column>

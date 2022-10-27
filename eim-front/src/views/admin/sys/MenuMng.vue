@@ -148,7 +148,7 @@ export default {
 		},
 		async chkDupSaveBase() {
 			let rtn = true;
-			let paramBase = this.gridBase.filter((item) => item.crud == 'I');
+			let paramBase = this.gridBase.filter((item) => item.crud == 'C');
 			if (paramBase.length < 1) {
 				return true;
 			}
@@ -251,7 +251,7 @@ export default {
 					menuUrlTemp = this.gridBase[i].menuUrl.trim();
 					menuNmTemp = this.gridBase[i].menuNm.trim();
 
-					if (this.gridBase[i].crud == 'I') {
+					if (this.gridBase[i].crud == 'C') {
 						if ((await this.getByteB(menuNoTemp)) > 20) {
 							alert(
 								i +
@@ -316,7 +316,7 @@ export default {
 			let chkAllBase = this.chkAllBase;
 			if (chkAllBase == 'Y') {
 				$.each(this.gridBase, (index, item) => {
-					if (item.crud == 'I') {
+					if (item.crud == 'C') {
 						item.chkYn = 'Y';
 					}
 				});
@@ -329,7 +329,7 @@ export default {
 		chkDelAble(gridData) {
 			let rtn = true;
 			$.each(gridData, (index, item) => {
-				if (item.crud != 'I' && item.chkYn == 'Y') {
+				if (item.crud != 'C' && item.chkYn == 'Y') {
 					return (rtn = false);
 				}
 			});
@@ -341,7 +341,7 @@ export default {
 		},
 		addRowBase() {
 			this.gridBase.push({
-				crud: 'I',
+				crud: 'C',
 				chkYn: 'N',
 				menuCd: '',
 				parentMenuCd: this.seltMenuNo,
@@ -440,7 +440,7 @@ export default {
 					<Column field="menuCd">
 						<template #body="row">
 							<InputText
-								v-if="row.data.crud === 'I'"
+								v-if="row.data.crud === 'C'"
 								v-model="row.data.menuCd"
 								class="p-inputtext-sm"
 								type="text"
@@ -452,7 +452,7 @@ export default {
 					<Column field="parentMenuCd">
 						<template #body="row">
 							<InputText
-								v-if="row.data.crud == 'I'"
+								v-if="row.data.crud == 'C'"
 								v-model="row.data.parentMenuCd"
 								class="p-inputtext-sm"
 								type="text"

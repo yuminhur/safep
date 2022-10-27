@@ -52,12 +52,17 @@ export default {
 			noDataBase: '',
 		};
 	},
-	computed: {
-		newList() {
-			return this.list.filter((o) => o.crud === 'I');
-		},
-	},
-	watch: {},
+	computed: {},
+	// watch: {
+	// 	list: {
+	// 		handler(val, oldVal) {
+	// 			console.log('book list changed');
+	// 			console.log(val);
+	// 			console.log(oldVal);
+	// 		},
+	// 		deep: true,
+	// 	},
+	// },
 	mounted() {
 		this.init();
 	},
@@ -113,7 +118,7 @@ export default {
 						if (response.data.rtnData.list.length) {
 							const list = response.data.rtnData.list;
 							list.forEach((item) => {
-								item.crud = 'U';
+								item.crud = 'R';
 								this.years.forEach((year) => {
 									item['data_' + year] = null;
 								});
@@ -164,12 +169,13 @@ export default {
 			// 	return false;
 			// }
 
-			this.list.forEach((o) => {
-				if (o.crud === 'U') o.userId = this.userId;
+			const updateList = this.list.filter((o) => 'CUD'.includes(o.crud));
+			updateList.forEach((o) => {
+				if (o.crud === 'C' || o.crud === 'U') o.userId = this.userId;
 			});
 
 			const param = {
-				list: this.list,
+				list: updateList,
 				years: this.years,
 			};
 			await this.doPost('/esg/saveIndexData.eim', param).then(
@@ -196,20 +202,43 @@ export default {
 			});
 			return !b;
 		},
-		onChangeDataType(row) {
+		// 상태 텍스트
+		getStateText(item) {
+			let t = '';
+			switch (item.crud) {
+				case 'C':
+					t = '신규';
+					break;
+				case 'R':
+					break;
+				case 'U':
+					t = '수정';
+					break;
+				case 'D':
+					t = '삭제';
+					break;
+			}
+			return t;
+		},
+		// 데이터 변경 시 행 상태 변경
+		changeRowState(row) {
+			if (row.crud === '') row.crud = 'U';
+		},
+		// 데이터 타입 변경
+		onChangeDataType(item) {
 			this.years.forEach((y) => {
-				switch (row.data.dataType) {
+				switch (item.dataType) {
 					case 'TXT':
-						row.data['data_' + y] = '';
+						item['data_' + y] = '';
 						break;
 					case 'NUM':
-						row.data['data_' + y] = null;
+						item['data_' + y] = null;
 						break;
 					case 'CHK':
-						row.data['data_' + y] = 'N';
+						item['data_' + y] = 'N';
 						break;
 					case 'NON':
-						row.data['data_' + y] = null;
+						item['data_' + y] = null;
 						break;
 				}
 			});
@@ -270,7 +299,16 @@ export default {
 		<div class="border_box" style="height: calc(100vh - 345px)">
 			<div class="list_area">
 				<DataTable :value="list">
-					<!-- <Column field="categorySeq" header="번호"></Column>-->
+					<Column
+						field="crud"
+						header="상태"
+						headerStyle="width: 4rem"
+						bodyStyle="color: red"
+					>
+						<template #body="row">
+							{{ getStateText(row.data) }}
+						</template>
+					</Column>
 					<Column field="categoryNm" header="카테고리"></Column>
 					<Column field="keyIssueNm" header="키 이슈"></Column>
 					<Column field="indexNm" header="인덱스" bodyStyle="text-align:left" />
@@ -286,7 +324,10 @@ export default {
 								option-label="text"
 								placeholder="선택"
 								style="width: 6em"
-								@change="onChangeDataType(row)"
+								@change="
+									onChangeDataType(row.data);
+									changeRowState(row.data);
+								"
 							/>
 						</template>
 					</Column>
@@ -299,26 +340,29 @@ export default {
 						<template #body="row">
 							<InputText
 								class="p-inputtext-sm"
+								v-if="row.data.dataType === 'TXT'"
 								v-model="row.data[col.field]"
 								type="text"
-								v-if="row.data.dataType === 'TXT'"
 								style="width: 10em"
+								@change="changeRowState(row.data)"
 							/>
 							<InputNumber
+								v-if="row.data.dataType === 'NUM'"
 								v-model="row.data[col.field]"
 								mode="decimal"
-								:minFractionDigits="0"
-								:maxFractionDigits="3"
-								v-if="row.data.dataType === 'NUM'"
+								:min-fraction-digits="0"
+								:max-fraction-digits="3"
 								input-class="p-inputtext-sm"
 								input-style="width: 10em; text-align: right"
+								@input="changeRowState(row.data)"
 							/>
 							<Checkbox
+								v-else-if="row.data.dataType === 'CHK'"
 								v-model="row.data[col.field]"
 								:binary="true"
 								true-value="Y"
 								false-value="N"
-								v-else-if="row.data.dataType === 'CHK'"
+								@change="changeRowState(row.data)"
 							/>
 						</template>
 					</Column>
@@ -330,6 +374,7 @@ export default {
 								class="p-inputtext-sm"
 								type="text"
 								maxlength="400"
+								@change="changeRowState(row.data)"
 							/>
 						</template>
 					</Column>

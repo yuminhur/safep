@@ -131,7 +131,7 @@ export default {
 		},
 		async chkDupSaveBase() {
 			let rtn = true;
-			let paramBase = this.gridBase.filter((item) => item.crud === 'I');
+			let paramBase = this.gridBase.filter((item) => item.crud === 'C');
 			if (paramBase.length < 1) {
 				return true;
 			}
@@ -197,7 +197,7 @@ export default {
 				) {
 					roleCdTemp = this.gridBase[i].roleCd.trim().toUpperCase();
 					roleNmTemp = this.gridBase[i].roleNm.trim();
-					if (this.gridBase[i].crud === 'I') {
+					if (this.gridBase[i].crud === 'C') {
 						if ((await this.getByteB(roleCdTemp)) > 20) {
 							alert(
 								i +
@@ -238,7 +238,7 @@ export default {
 			let chkAllBase = this.chkAllBase;
 			if (chkAllBase === 'Y') {
 				$.each(this.gridBase, function (index, item) {
-					if (item.crud === 'I') {
+					if (item.crud === 'C') {
 						item.chkYn = 'Y';
 					}
 				});
@@ -251,7 +251,7 @@ export default {
 		chkDelAble(gridData) {
 			let rtn = true;
 			$.each(gridData, function (index, item) {
-				if (item.crud != 'I' && item.chkYn == 'Y') {
+				if (item.crud != 'C' && item.chkYn == 'Y') {
 					return (rtn = false);
 				}
 			});
@@ -259,7 +259,7 @@ export default {
 		},
 		addRowBase() {
 			this.gridBase.push({
-				crud: 'I',
+				crud: 'C',
 				chkYn: 'N',
 				roleCd: '',
 				roleNm: '',
@@ -345,7 +345,7 @@ export default {
 					<Column field="roleCd">
 						<template #body="row">
 							<InputText
-								v-if="row.data.crud === 'I'"
+								v-if="row.data.crud === 'C'"
 								v-model="row.data.roleCd"
 								class="p-inputtext-sm"
 								type="text"

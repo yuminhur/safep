@@ -43,7 +43,7 @@ export default {
 	},
 	computed: {
 		newList() {
-			return this.categories.filter((o) => o.crud === 'I');
+			return this.categories.filter((o) => o.crud === 'C');
 		},
 		allChecked: {
 			get: function () {
@@ -79,7 +79,7 @@ export default {
 		},
 		getRowObject() {
 			return {
-				crud: 'I',
+				crud: 'C',
 				chkYn: 'N',
 				categorySeq: null,
 				categoryNm: '',
@@ -222,7 +222,7 @@ export default {
 								true-value="Y"
 								false-value="N"
 								:binary="true"
-								v-if="row.data.crud == 'I'"
+								v-if="row.data.crud == 'C'"
 							/>
 						</template>
 					</Column>

@@ -77,7 +77,7 @@ export default {
 	},
 	computed: {
 		newList() {
-			return this.gridDetl.filter((o) => o.crud === 'I');
+			return this.gridDetl.filter((o) => o.crud === 'C');
 		},
 		allChecked: {
 			get: function () {
@@ -261,7 +261,7 @@ export default {
 		// 상위 코드 신규 생성 데이터 중복 체크
 		async chkDupSaveBase() {
 			let rtn = true;
-			let paramBase = this.gridBase.filter((item) => item.crud === 'I');
+			let paramBase = this.gridBase.filter((item) => item.crud === 'C');
 			if (!paramBase.length) {
 				return true;
 			}
@@ -297,7 +297,7 @@ export default {
 		// 하위 코드 신규 생성 데이터 중복 체크
 		async chkDupSaveDetl() {
 			let rtn = true;
-			let paramDetl = this.gridDetl.filter((item) => item.crud === 'I');
+			let paramDetl = this.gridDetl.filter((item) => item.crud === 'C');
 			if (!paramDetl.length) {
 				return true;
 			}
@@ -374,7 +374,7 @@ export default {
 
 			if (chkAllBase === 'Y') {
 				$.each(this.gridBase, (index, item) => {
-					if (item.crud === 'I') {
+					if (item.crud === 'C') {
 						item.chkYn = 'Y';
 					}
 				});
@@ -389,7 +389,7 @@ export default {
 
 			if (chkAllDetl === 'Y') {
 				$.each(this.gridDetl, (index, item) => {
-					if (item.crud === 'I') {
+					if (item.crud === 'C') {
 						item.chkYn = 'Y';
 					}
 				});
@@ -402,7 +402,7 @@ export default {
 		// 상위 코드 행 추가
 		addRow() {
 			this.gridBase.push({
-				crud: 'I',
+				crud: 'C',
 				chkYn: 'N',
 				codeId: '',
 				codeNm: '',
@@ -419,7 +419,7 @@ export default {
 				return false;
 			} else {
 				this.gridDetl.push({
-					crud: 'I',
+					crud: 'C',
 					chkYn: 'N',
 					codeId: '',
 					parentCodeId: this.seltCdGrp,
@@ -458,7 +458,7 @@ export default {
 		chkDelAble(gridData) {
 			let rtn = true;
 			$.each(gridData, (index, item) => {
-				if (item.crud !== 'I' && item.chkYn === 'Y') {
+				if (item.crud !== 'C' && item.chkYn === 'Y') {
 					return (rtn = false);
 				}
 			});
@@ -544,7 +544,7 @@ export default {
 							<Column field="codeId">
 								<template #body="row">
 									<InputText
-										v-if="row.data.crud === 'I'"
+										v-if="row.data.crud === 'C'"
 										v-model="row.data.codeId"
 										class="p-inputtext-sm"
 										type="text"
@@ -658,7 +658,7 @@ export default {
 						<Column field="codeCd">
 							<template #body="row">
 								<InputText
-									v-if="row.data.crud === 'I'"
+									v-if="row.data.crud === 'C'"
 									v-model="row.data.codeCd"
 									class="p-inputtext-sm"
 									type="text"

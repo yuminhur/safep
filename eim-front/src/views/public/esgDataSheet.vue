@@ -14,7 +14,7 @@ export default {
 	data() {
 		return {
 			ui: {
-				checked2: true,
+				pannelCollapsed: {},
 			},
 			// data
 			years: [],
@@ -39,6 +39,7 @@ export default {
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						const years = response.data.rtnData.years;
+						const categories = response.data.rtnData.categories;
 						const indices = response.data.rtnData.indices;
 						const indexYears = response.data.rtnData.indexYears;
 
@@ -51,8 +52,14 @@ export default {
 							});
 						});
 
+						const obj = {};
+						categories.map((c) => {
+							obj['c' + c.categorySeq] = false;
+						});
+						this.ui.pannelCollapsed = obj;
+
 						this.years = years;
-						this.categories = response.data.rtnData.categories;
+						this.categories = categories;
 						this.keyIssues = response.data.rtnData.keyIssues;
 						this.indices = indices;
 					} else {
@@ -104,7 +111,7 @@ export default {
 
 		<div class="allview_btn">
 			<ToggleButton
-				v-model="ui.checked2"
+				v-model="ui.collapsed"
 				class="w-full sm:w-10rem"
 				on-label="전체 펼치기"
 				off-label="전체 닫기"
@@ -120,8 +127,9 @@ export default {
 				:key="c.categorySeq"
 				:header="c.categoryNm"
 				:toggleable="true"
-				:collapsed="false"
+				v-model:collapsed="ui.pannelCollapsed['c' + c.categorySeq]"
 			>
+				<!--				:collapsed="false"-->
 				<!-- <template #icons>-->
 				<!-- <button class="hide_btn">보기</button>-->
 				<!-- </template>-->
@@ -159,7 +167,9 @@ export default {
 								>
 									<td class="align_left">{{ item.keyIssueNm }}</td>
 									<td class="align_left">{{ item.indexNm }}</td>
-									<td class="align_left">{{ item.indexDesc }}</td>
+									<td class="align_left" style="white-space: pre">
+										{{ item.indexDesc }}
+									</td>
 									<td class="align_center">
 										{{ getUnitCodeNm(item) }}
 									</td>
