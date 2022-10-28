@@ -14,7 +14,7 @@ import com.dksys.shem.api.feign.client.ShemMainFeignClient;
 import com.dksys.shem.exception.BizException;
 import com.dksys.shem.web.cmon.vo.FileVO;
 
-@Service("PrpsRegServiceImpl")
+@Service
 public class ShemMainFeignService {
 	
 	private final Logger log = LogManager.getLogger(this.getClass());	
