@@ -21,16 +21,16 @@ import com.dksys.shem.web.cmon.vo.FileVO;
 @FeignClient(name="shem-server", url="${feign.url}")
 public interface ShemMainFeignClient {
 	
-	@RequestMapping(method = RequestMethod.POST, value = "/V1/filesUpload.sm", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+	@RequestMapping(method = RequestMethod.POST, path = "/V1/filesUpload.sm", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
 	RtnMsg<List<String>> filesUpload(@RequestPart MultipartFile[] files													  
 								  , @RequestParam String sysDivCd
 								  , @RequestParam String subDiv
 								 	) throws BizException;
 	
-	@RequestMapping(method = RequestMethod.POST, value = "/V1/searchFile.sm")
+	@RequestMapping(method = RequestMethod.POST, path = "/V1/searchFile.sm")
 	RtnMsg<Map<String, Object>> searchFile(@RequestParam List<String> filesNo) throws BizException;
 	
-	@RequestMapping(method = RequestMethod.POST, value = "/V1/deleteFiles.sm")
+	@RequestMapping(method = RequestMethod.POST, path = "/V1/deleteFiles.sm")
 	RtnMsg<Map<String, Object>> deleteFiles(@RequestParam List<String> filesNo) throws BizException;
 	
 //	@RequestMapping(method = RequestMethod.POST, value = "/V1/filesUpload.sm", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
