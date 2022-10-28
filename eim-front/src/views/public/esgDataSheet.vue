@@ -141,8 +141,8 @@ export default {
 				<div class="table_scroll">
 					<table>
 						<colgroup>
-							<col style="width: 160px" />
-							<col style="width: 240px" />
+							<col style="width: 170px" />
+							<col style="width: 270px" />
 							<col style="min-width: 230px" />
 							<col style="width: 90px" />
 							<col style="width: 103px" />
