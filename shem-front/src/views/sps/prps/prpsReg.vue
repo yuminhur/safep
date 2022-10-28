@@ -118,6 +118,7 @@
         <div class="num_search">
             <InputText type="number" v-model="params.prpsNo" placeholder="제안번호"></InputText>
             <Button class="authority_btn p-button-sm" @click="searchPrpsRegInfo()" label="임시 조회버튼"/>
+            <Button class="authority_btn p-button-sm" @click="searchTest()" label="shem 직접 조회"/>
         </div>
     </div>
 </div>
@@ -267,6 +268,19 @@ export default {
         // jcw 임시
         tempBtn() {
             this.panel.disable.prpsClas = !this.panel.disable.prpsClas;
+        },
+        searchTest() {
+            let $this = this;
+
+            let filesNo = [];
+
+            filesNo.push("25");
+            filesNo.push("26");
+
+            $this.doPost('/V1/searchFile.sm', filesNo).then(function(response) {
+                alert(response);
+            });
+
         },
         searchPrpsRegInfo() {
 
