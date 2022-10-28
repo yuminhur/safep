@@ -421,15 +421,17 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .report_form .form2 li .p-calendar {width:430px;}
 .report_form .form2 li .p-inputtext {width:430px;}
 .report_form .form2 li .p-dropdown {width:430px;}
+/*
 .report_place > div {width:80px;}
 .report_place {justify-content: flex-start !important;}
+*/
 .report_form .form2 li:first-child {margin-right:35px;}
 .form_tit {display: flex;align-items: center;}
 .form_tit span {width:75px;}
-.form_cont {display: flex;justify-content:space-between;;}
+.form_cont {display: flex;justify-content:space-between;}
 .form_cont > div {width:49%;}
 .form_cont > div .dot_text {margin-bottom:10px;}
-.num_search {width:315px;display:flex;margin-top:20px;}
+.num_search {display:flex;margin-top:20px;}
 .num_search .p-inputtext {width:200px;display: block;margin-right:25px;}
 .num_search .p-button-sm {background-color:#666;}
 .num_search .p-button-sm:hover {background-color: #333 !important;filter: brightness(1) !important;}

@@ -16,8 +16,6 @@
                                 ></div>
                                 <div style=" width:100%; display:inline-block; text-align:left;margin-left:8px;">{{getSafeGradNm(slotProps.value)}}</div>
                             </div>
-                            <div v-else>
-                            </div>
                         </template>
                         <template #option="slotProps">
                                 <div style="width:12px; height:12px; display:inline-block; border-radius:20px;"
@@ -33,9 +31,13 @@
             </li>
         </ul>
         <div class="line"></div>
-        <ul class="form2">
-            <li class="report_place">
+        <ul>
+            <li>
                 <div class="dot_text">장소</div>
+                <Dropdown   :disabled="disableYn" v-model="prpsInfo.workAreaCd" :options="workAreaCdList" optionValue="cdVal" optionLabel="cdNm" placeholder="장소 선택" />
+            </li>
+            <li>
+                <div class="dot_text">라인?</div>
                 <Dropdown   :disabled="disableYn" v-model="prpsInfo.workAreaCd" :options="workAreaCdList" optionValue="cdVal" optionLabel="cdNm" placeholder="장소 선택" />
             </li>
             <li>
@@ -100,10 +102,6 @@ export default {
             let $this = this;
             $this.$parent.clickMyImprYn();
         },
-        getSafeGradNm(cdVal) {
-            let $this = this;
-            return( _.filter($this.safeGradCdList, function(item) { return item.cdVal === cdVal; })[0].cdNm);
-        }
     },
     watch: {
         'prpsParams.prpsNo'(nv, ov) {
