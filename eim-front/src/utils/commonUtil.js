@@ -222,17 +222,17 @@ export const ComUtil = {
 		return valueStr.value;
 	},
 
-	onlyNumCheck: function (valueStr) {
-		var re = /^[0-9\r\n]+$/;
-		if (!re.test(valueStr)) {
-			valueStr = String(valueStr).replace(/[^0-9]/g, '');
-		}
-
-		// if(valueStr == '') {
-		//     valueStr = 0;
-		// }
-		return valueStr;
-	},
+	// onlyNumCheck: function (valueStr) {
+	// 	var re = /^[0-9\r\n]+$/;
+	// 	if (!re.test(valueStr)) {
+	// 		valueStr = String(valueStr).replace(/[^0-9]/g, '');
+	// 	}
+	//
+	// 	// if(valueStr == '') {
+	// 	//     valueStr = 0;
+	// 	// }
+	// 	return valueStr;
+	// },
 
 	onlyNumCheck: function (valueStr, option) {
 		var re = /^[0-9\r\n]+$/;

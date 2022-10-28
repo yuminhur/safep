@@ -4,7 +4,7 @@
  */
 
 import Panel from 'primevue/panel';
-import ToggleButton from 'primevue/togglebutton';
+// import ToggleButton from 'primevue/togglebutton';
 
 export default {
 	components: {
@@ -178,7 +178,7 @@ export default {
 									<td class="align_center">
 										{{ getUnitCodeNm(item) }}
 									</td>
-									<td class="align_right" v-for="y of years" :key="y.year">
+									<td class="align_right" v-for="y in years" :key="y.year">
 										{{ getIndexYearText(item, y.year) }}
 									</td>
 									<td class="align_center files_btn">
