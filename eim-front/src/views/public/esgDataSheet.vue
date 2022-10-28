@@ -142,13 +142,13 @@ export default {
 						<colgroup>
 							<col style="width: 170px" />
 							<col style="width: 270px" />
-							<col style="min-width: 230px" />
+							<col style="min-width: 400px" />
 							<col style="width: 90px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
-							<col style="width: 60px" />
-							<col style="width: 60px" />
+							<col style="width: 50px" />
+							<col style="width: 50px" />
 						</colgroup>
 						<thead>
 							<tr>

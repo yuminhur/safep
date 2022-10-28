@@ -1819,3 +1819,7 @@ table tr td {
 .form_cont > div .dot_text {
 	margin-bottom: 10px;
 }
+
+.p-inputtext-sm .p-inputtext{
+	font-size: 12px;
+}
