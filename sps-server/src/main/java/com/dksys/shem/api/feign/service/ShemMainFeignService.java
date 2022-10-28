@@ -6,15 +6,12 @@ import java.util.Map;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.cloud.openfeign.EnableFeignClients;
-import org.springframework.context.annotation.Configuration;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.dksys.shem.api.domain.RtnMsg;
 import com.dksys.shem.api.feign.client.ShemMainFeignClient;
 import com.dksys.shem.exception.BizException;
-import com.dksys.shem.web.cmon.vo.FileVO;
 
 /*@Configuration
 @EnableFeignClients(basePackages = "com.dksys.shem.api.feign.client")*/

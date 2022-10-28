@@ -3,12 +3,8 @@ package com.dksys.shem.api.feign.client;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.cloud.openfeign.EnableFeignClients;
 import org.springframework.cloud.openfeign.FeignClient;
-import org.springframework.context.annotation.Configuration;
 import org.springframework.http.MediaType;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -17,7 +13,6 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.dksys.shem.api.domain.RtnMsg;
 import com.dksys.shem.exception.BizException;
-import com.dksys.shem.web.cmon.vo.FileVO;
 
 import feign.Headers;
 
