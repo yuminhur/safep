@@ -141,7 +141,7 @@ export default {
 					<table>
 						<colgroup>
 							<col style="width: 170px" />
-							<col style="width: 270px" />
+							<col style="width: 275px" />
 							<col style="min-width: 400px" />
 							<col style="width: 90px" />
 							<col style="width: 103px" />
