@@ -12,6 +12,16 @@ export default [
 		},
 	},
 	{
+		path: '/public/eimGuide/:userId?',
+		name: 'eimGuideUserId',
+		component: () => import('@/views/public/eimGuide.vue'),
+		props: true,
+		meta: {
+			layout: 'Public',
+			requiresAuth: false,
+		},
+	},
+	{
 		path: '/public/esgDataSheet',
 		name: 'esgDataSheet',
 		component: () => import('@/views/public/esgDataSheet.vue'),

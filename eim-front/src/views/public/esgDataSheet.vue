@@ -181,9 +181,9 @@ export default {
 										{{ getIndexYearText(item, y.year) }}
 									</td>
 									<td class="align_center files_btn">
-										<a href="#" title="파일다운로드">
-											<i class="pi pi-file"></i>
-										</a>
+										<!--										<a href="#href" title="파일 다운로드">-->
+										<!--											<i class="pi pi-file"></i>-->
+										<!--										</a>-->
 									</td>
 									<td class="align_center link_btn">
 										<a
