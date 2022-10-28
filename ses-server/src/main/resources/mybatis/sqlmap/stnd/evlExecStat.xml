@@ -549,6 +549,10 @@
 			       , CPL_PER
 			       , NOTI_TYPE_NM
 			       , SEND_USER_ID
+			UNION ALL
+			SELECT   *
+			FROM     RESULT_TMP
+			ORDER BY SRVY_NO
 		)
 		SELECT   SRVY_NO
 		       , SRVY_ENFC_YY
