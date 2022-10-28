@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>2.2.2.RELEASE</version>
+		<relativePath/> <!-- lookup parent from repository -->
+	</parent>
+	<groupId>com.dksys.shem</groupId>
+	<artifactId>sps-server</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<packaging>war</packaging>
+	<name>sps-server</name>
+	<description>Safety Proposal System</description>
+	
+	<properties>
+		<java.version>11</java.version>
+		<project.lib.path>${project.basedir}/lib</project.lib.path>
+		<log4j2.version>2.17.1</log4j2.version>
+	</properties>
+	
+	<dependencies>
+	
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+			<!-- Embeded tomcat -->
+			<exclusions>
+			    <exclusion>
+					<groupId>org.springframework.boot</groupId>
+			      	<artifactId>spring-boot-starter-tomcat</artifactId>
+			    </exclusion>
+			    <exclusion>
+					<groupId>org.springframework.boot</groupId>
+					<artifactId>spring-boot-starter-logging</artifactId>
+				</exclusion>
+				<exclusion>
+					<groupId>org.springframework.boot</groupId>
+					<artifactId>spring-boot-starter-log4j2</artifactId>
+				</exclusion>
+			</exclusions>
+		</dependency>
+		
+		<!-- 로컬 -->
+		<!-- <dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-tomcat</artifactId>
+			<scope>provided</scope>
+		</dependency> -->
+		
+		<!-- JEUS JNDI -->
+		<dependency>
+			<groupId>org.apache.commons</groupId>
+			<artifactId>commons-dbcp2</artifactId>
+		</dependency>
+		
+		<!-- USED JEUS -->
+		<dependency>
+		    <groupId>org.apache.tomcat</groupId>
+		    <artifactId>tomcat-juli</artifactId>
+		    <version>10.0.22</version>
+		</dependency>
+		
+		<!-- JEUS USED -->
+		<dependency>
+		    <groupId>org.apache.tomcat</groupId>
+		    <artifactId>tomcat-util</artifactId>
+		    <version>10.0.0-M10</version>
+		</dependency>
+		
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		
+		<!-- MessageConfig -->
+		<dependency>
+		    <groupId>org.springframework.boot</groupId>
+		    <artifactId>spring-boot-starter-validation</artifactId>
+		</dependency>
+
+		<!-- Log4j -->		
+		<dependency>
+		    <groupId>org.apache.logging.log4j</groupId>
+		    <artifactId>log4j-api</artifactId>
+		    <version>2.17.1</version>
+		</dependency>
+		
+		<dependency>
+		    <groupId>org.apache.logging.log4j</groupId>
+		    <artifactId>log4j-slf4j-impl</artifactId>
+		    <version>2.17.1</version>
+		</dependency>
+		
+		<dependency>
+		    <groupId>org.apache.logging.log4j</groupId>
+		    <artifactId>log4j-core</artifactId>
+		    <version>2.17.1</version>
+		</dependency>
+		
+		<!-- https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-log4j2 -->
+		<!-- <dependency>
+		    <groupId>org.springframework.boot</groupId>
+		    <artifactId>spring-boot-starter-log4j2</artifactId>
+		    <version>2.7.1</version>
+		</dependency> -->
+		
+		<!-- https://mvnrepository.com/artifact/org.bgee.log4jdbc-log4j2/log4jdbc-log4j2-jdbc4.1 -->
+		<!-- <dependency>
+		    <groupId>org.bgee.log4jdbc-log4j2</groupId>
+		    <artifactId>log4jdbc-log4j2-jdbc4.1</artifactId>
+		    <version>1.16</version>
+		</dependency> -->
+		
+		<!-- tibero 6 -->
+		<dependency>
+			<groupId>com.tmax.tibero</groupId>
+			<artifactId>tibero-jdbc</artifactId>
+			<version>6</version>
+			<scope>system</scope>
+			<systemPath>${project.lib.path}/tibero6-jdbc.jar</systemPath>
+		</dependency>
+		
+		<!-- tibero 6 -->
+		<!-- <dependency>
+			<groupId>com.tmax.tibero</groupId>
+			<artifactId>tibero-jdbc</artifactId>
+			<version>6</version>
+		</dependency> -->
+		
+		<!-- https://mvnrepository.com/artifact/org.projectlombok/lombok -->
+		<dependency>
+		    <groupId>org.projectlombok</groupId>
+		    <artifactId>lombok</artifactId>
+		    <version>1.18.24</version>
+		    <scope>provided</scope>
+		</dependency>
+		
+		<!-- https://mvnrepository.com/artifact/org.mybatis.spring.boot/mybatis-spring-boot-starter -->
+		<dependency>
+		    <groupId>org.mybatis.spring.boot</groupId>
+		    <artifactId>mybatis-spring-boot-starter</artifactId>
+		    <version>2.2.2</version>
+		</dependency>
+		
+		<!-- https://mvnrepository.com/artifact/com.google.guava/guava -->
+		<dependency>
+		    <groupId>com.google.guava</groupId>
+		    <artifactId>guava</artifactId>
+		    <version>31.0.1-jre</version>
+		</dependency>
+		
+		<!-- https://mvnrepository.com/artifact/org.apache.commons/commons-collections4 -->
+		<dependency>
+		    <groupId>org.apache.commons</groupId>
+		    <artifactId>commons-collections4</artifactId>
+		    <version>4.4</version>
+		</dependency>
+				
+		<!-- https://mvnrepository.com/artifact/com.auth0/java-jwt -->
+		<dependency>
+		    <groupId>com.auth0</groupId>
+		    <artifactId>java-jwt</artifactId>
+		    <version>3.19.2</version>
+		</dependency>
+
+		<!-- https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-security -->
+		<dependency>
+		    <groupId>org.springframework.boot</groupId>
+		    <artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
+				
+		<!-- https://mvnrepository.com/artifact/commons-codec/commons-codec -->
+		<dependency>
+		    <groupId>commons-codec</groupId>
+		    <artifactId>commons-codec</artifactId>
+		    <version>1.15</version>
+		</dependency>
+		
+		<!-- https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-aop -->
+		<dependency>
+		    <groupId>org.springframework.boot</groupId>
+		    <artifactId>spring-boot-starter-aop</artifactId>
+		    <version>2.7.3</version>
+		</dependency>
+		
+		<!-- https://mvnrepository.com/artifact/org.springframework.cloud/spring-cloud-starter-openfeign -->
+		<dependency>
+		    <groupId>org.springframework.cloud</groupId>
+		    <artifactId>spring-cloud-starter-openfeign</artifactId>
+		    <version>2.2.6.RELEASE</version>
+		</dependency>			
+		
+		<!-- <dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jdbc</artifactId>
+		</dependency> -->
+		
+		<!-- TEST -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+			<!-- <exclusions>
+				<exclusion>
+					<groupId>org.junit.vintage</groupId>
+					<artifactId>junit-vintage-engine</artifactId>
+				</exclusion>
+			</exclusions> -->
+		</dependency>
+		
+		<!-- <dependency>
+		    <groupId>com.zaxxer</groupId>
+		    <artifactId>HikariCP</artifactId>
+		    <version>4.0.3</version>
+		</dependency> -->
+		
+		<!-- RFC 적용 -->
+		<dependency>
+			<groupId>com.sap.conn.jco.sapjco3.jar</groupId>
+			<artifactId>sapjco3</artifactId>
+			<version>3.0.14</version>
+			<scope>system</scope>
+			<systemPath>${project.lib.path}/sapjco3.jar</systemPath>
+		</dependency>
+		
+		<!-- RFC 적용 -->
+		<dependency>
+		    <groupId>me.saro</groupId>
+		    <artifactId>sap-jco-manager</artifactId>
+		    <version>3.0.14.6</version>
+		</dependency>
+		
+		<!-- RFC 적용 -->
+		<dependency>
+		    <groupId>me.saro</groupId>
+		    <artifactId>kit</artifactId>
+		    <version>0.0.7</version>
+		</dependency>
+		
+		<!-- RFC 적용 -->
+		<dependency>
+		    <groupId>me.saro</groupId>
+		    <artifactId>commons</artifactId>
+		    <version>4.0.4</version>
+		</dependency>
+		
+	</dependencies>
+
+
+ 	<build>	
+ 		<plugins>
+ 			<plugin>
+            	<groupId>org.apache.maven.plugins</groupId>
+             	<artifactId>maven-war-plugin</artifactId>
+             	<version>3.2.0</version>
+             	<configuration>
+	                <failOnMissingWebXml>false</failOnMissingWebXml>
+    	            <webResources>
+        	           <resource>
+            	          <directory>${basedir}/lib</directory>
+                	      <targetPath>WEB-INF/lib</targetPath>
+                   	</resource>
+                	</webResources>
+             	</configuration>
+         	</plugin>
+		</plugins>
+	</build>
+	
+	<!-- <build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+	                <failOnMissingWebXml>false</failOnMissingWebXml>
+    	            <webResources>
+        	           <resource>
+            	          <directory>${basedir}/lib</directory>
+                	      <targetPath>WEB-INF/lib</targetPath>
+                   	</resource>
+                	</webResources>
+             	</configuration>
+			</plugin>
+		</plugins> -->
+		<!-- <resources>
+			<resource>
+			    <directory>src/main/resources</directory>
+			    The resource root directory excludes the configuration of each environment to prevent redundant directories in the generated directory
+			    <filtering>true</filtering>
+			    <excludes>
+			        <exclude>application*.yml</exclude>
+			    </excludes>
+			</resource>
+			<resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering>
+                <includes>
+                    <include>application.yml</include>
+                    <include>application-${profiles.active}.yml</include>
+                </includes>
+            </resource>
+		</resources> -->
+	<!-- </build> -->
+	<!-- <build>
+ 		<plugins>
+ 			<plugin>
+            	<groupId>org.apache.maven.plugins</groupId>
+             	<artifactId>maven-war-plugin</artifactId>
+             	<version>3.2.0</version>
+             	<configuration>
+	                <failOnMissingWebXml>false</failOnMissingWebXml>
+    	            <webResources>
+        	           <resource>
+            	          <directory>${basedir}/lib</directory>
+                	      <targetPath>WEB-INF/lib</targetPath>
+                   	</resource>
+                	</webResources>
+             	</configuration>
+         	</plugin>
+		</plugins>
+	</build> -->
+</project>
