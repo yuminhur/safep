@@ -251,7 +251,7 @@
 	</dependencies>
 
 
-<!-- 	<build>	
+ 	<build>	
  		<plugins>
  			<plugin>
             	<groupId>org.apache.maven.plugins</groupId>
@@ -268,9 +268,9 @@
              	</configuration>
          	</plugin>
 		</plugins>
-	</build> -->
+	</build>
 	
-	<build>
+	<!-- <build>
 		<plugins>
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
@@ -285,7 +285,7 @@
                 	</webResources>
              	</configuration>
 			</plugin>
-		</plugins>
+		</plugins> -->
 		<!-- <resources>
 			<resource>
 			    <directory>src/main/resources</directory>
@@ -304,7 +304,7 @@
                 </includes>
             </resource>
 		</resources> -->
-	</build>
+	<!-- </build> -->
 	<!-- <build>
  		<plugins>
  			<plugin>
