@@ -9,7 +9,7 @@ import ToggleButton from 'primevue/togglebutton';
 export default {
 	components: {
 		Panel,
-		ToggleButton,
+		// ToggleButton,
 	},
 	data() {
 		return {
