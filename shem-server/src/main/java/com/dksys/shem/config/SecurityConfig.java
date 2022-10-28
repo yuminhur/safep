@@ -22,6 +22,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter
 	private final Logger log = LogManager.getLogger(this.getClass());
 	
 	public static String[] AUTH_SKIP_URIS = new String[] {
+			"/V1/**",
 			"/V1/filesUpload.sm",
 			"/V1/searchFile.sm",
 			"/V1/deleteFiles.sm",
