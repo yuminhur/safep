@@ -17,6 +17,8 @@ import com.dksys.shem.api.domain.RtnMsg;
 import com.dksys.shem.exception.BizException;
 import com.dksys.shem.web.cmon.vo.FileVO;
 
+import feign.Headers;
+
 //@FeignClient(name="${feign.name}", url="${feign.url}"/*, fallback=CustomFeignError.class*/ )
 @FeignClient(name="shem-server", url="${feign.url}")
 public interface ShemMainFeignClient {
@@ -30,6 +32,7 @@ public interface ShemMainFeignClient {
 	@RequestMapping(method = RequestMethod.POST, value = "/V1/searchFile.sm")
 	RtnMsg<Map<String, Object>> searchFile(@RequestParam List<String> filesNo) throws BizException;
 	
+	@Headers("Content-Type: application/json")
 	@RequestMapping(method = RequestMethod.POST, value = "/V1/searchFileTest.sm", consumes = MediaType.APPLICATION_JSON_VALUE)
 	RtnMsg<Map<String, Object>> searchFileTest(@RequestParam String filesNo) throws BizException;
 	
