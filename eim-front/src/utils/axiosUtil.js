@@ -27,7 +27,6 @@ instance.interceptors.request.use(
 		return config;
 	},
 	(error) => {
-		console.error(error);
 		return Promise.reject(error);
 	},
 );
@@ -38,11 +37,15 @@ instance.interceptors.response.use(
 		return response;
 	},
 	async (error) => {
-		const originalConfig = error.config;
-		if (originalConfig.url !== '/login.eim' && error.response) {
+		const config = error.config;
+		if (
+			config.url !== '/login.eim' &&
+			!config.url.includes('/api/public/') &&
+			error.response
+		) {
 			// Access Token was expired 재발급
-			if (error.response.status === 401 && !originalConfig._retry) {
-				originalConfig._retry = true;
+			if (error.response.status === 401 && !config._retry) {
+				config._retry = true;
 				try {
 					// const rs = await axiosInstance.post("/auth/refreshtoken", {
 					//     refreshToken: TokenService.getLocalRefreshToken(),
@@ -50,16 +53,16 @@ instance.interceptors.response.use(
 					// const { accessToken } = rs.data;
 					// store.dispatch('auth/refreshToken', accessToken);
 					// TokenService.updateLocalAccessToken(accessToken);
-					// return axiosInstance(originalConfig);
+					// return axiosInstance(config);
 				} catch (_error) {
 					return Promise.reject(_error);
 				}
 			} else if (error.response.status === 403) {
-				this.alert('세션이 종료되었습니다.\n다시 로그인 해주세요.');
+				alert('세션이 종료되었습니다.\n다시 로그인 해주세요.');
 				await router.replace({ name: 'login' });
 			} else {
-				if (originalConfig.url !== '/logout.eim') {
-					this.alert(
+				if (config.url !== '/logout.eim') {
+					alert(
 						'서버와 통신중 오류가 발생되었습니다.\n다시 시도해 주시기 바랍니다.',
 					);
 				}
