@@ -18,8 +18,8 @@ import com.dksys.shem.api.domain.RtnMsg;
 import com.dksys.shem.exception.BizException;
 import com.dksys.shem.web.prps.service.PrpsRegService;
 
-@Configuration
-@EnableFeignClients(basePackages = "com.dksys.shem.api.feign.client")
+/*@Configuration
+@EnableFeignClients(basePackages = "com.dksys.shem.api.feign.client")*/
 @RestController
 public class PrpsRegController {
 	private final Logger log = LogManager.getLogger(this.getClass());
