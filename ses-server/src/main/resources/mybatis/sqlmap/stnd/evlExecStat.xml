@@ -28,7 +28,7 @@
 			AND    OP.EMP_TYPE = 2       </if>
 			GROUP  BY ST.SRVY_NO
 		)
-		,_TMP AS
+		, _SRVY_TMP AS
 		(
 			SELECT SB.SRVY_NO                                                                                                            AS SRVY_NO     --설문_번호
 				  , SB.SRVY_NM                                                                                                           AS SRVY_NM     --설문_명
@@ -84,6 +84,40 @@
 			AND      SB.SRVY_NM LIKE '%'||#{srvyNm}||'%'</if>
 			ORDER BY CD.SORT_ORDR ,SB.SRVY_NO DESC
 		)
+		, _TMP AS
+		(
+			SELECT  SRVY_NO
+		           , SRVY_NM     
+			       , SRVY_PER_TO 
+				   , REMD_PROD 
+				   , WORK_AREA   
+				   , WORK_AREA_NM  
+				   , SRVY_END_YN   
+				   , TRGT_USER_CNT 
+			       , CPL_USER_CNT  
+		           , INCPL_USER_CNT
+			       , CPL_PER 
+			       , NOTI_TYPE_CD  
+			       , MAX(SEND_DT)          AS SEND_DT
+				   , SEND_USER_ID
+				   , MAIL_SEND_AVAIL_YN 
+	        FROM     _SRVY_TMP
+			WHERE    1=1
+			GROUP BY SRVY_NO
+			   	   , SRVY_NM     
+				   , SRVY_PER_TO 
+				   , REMD_PROD 
+  				   , WORK_AREA   
+  				   , WORK_AREA_NM  
+				   , SRVY_END_YN   
+				   , TRGT_USER_CNT 
+				   , CPL_USER_CNT  
+			       , INCPL_USER_CNT
+				   , CPL_PER 
+				   , NOTI_TYPE_CD   
+				   , SEND_USER_ID 
+				   , MAIL_SEND_AVAIL_YN 
+		  )
 	</sql>
 
 
