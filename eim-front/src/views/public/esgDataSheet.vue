@@ -14,7 +14,8 @@ export default {
 	data() {
 		return {
 			ui: {
-				pannelCollapsed: {},
+				isAllCollapsed: false,
+				collapsedList: {},
 			},
 			// data
 			years: [],
@@ -24,8 +25,12 @@ export default {
 			noDataBase: '',
 		};
 	},
-	computed: {},
-	watch: {},
+	// computed: {},
+	// watch: {
+	// 	'ui.isAllCollapsed'(b) {
+	// 		this.ui.collapsedList.fill(b);
+	// 	},
+	// },
 	mounted() {
 		this.init();
 	},
@@ -56,7 +61,7 @@ export default {
 						categories.map((c) => {
 							obj['c' + c.categorySeq] = false;
 						});
-						this.ui.pannelCollapsed = obj;
+						this.ui.collapsedList = obj;
 
 						this.years = years;
 						this.categories = categories;
@@ -109,25 +114,25 @@ export default {
 			</p>
 		</div>
 
-		<div class="allview_btn">
-			<ToggleButton
-				v-model="ui.collapsed"
-				class="w-full sm:w-10rem"
-				on-label="전체 펼치기"
-				off-label="전체 닫기"
-				on-icon="pi pi-arrow-down"
-				off-icon="pi pi-arrow-up"
-			/>
-		</div>
+		<!--		<div class="allview_btn">-->
+		<!--			<ToggleButton-->
+		<!--				v-model="ui.isAllCollapsed"-->
+		<!--				class="w-full sm:w-10rem"-->
+		<!--				on-label="전체 펼치기"-->
+		<!--				off-label="전체 닫기"-->
+		<!--				on-icon="pi pi-arrow-down"-->
+		<!--				off-icon="pi pi-arrow-up"-->
+		<!--			/>-->
+		<!--		</div>-->
 
 		<div class="pn_border_box">
 			<!-- 일반 -->
 			<Panel
 				v-for="c in categories"
 				:key="c.categorySeq"
+				v-model:collapsed="ui.collapsedList['c' + c.categorySeq]"
 				:header="c.categoryNm"
 				:toggleable="true"
-				v-model:collapsed="ui.pannelCollapsed['c' + c.categorySeq]"
 			>
 				<!--				:collapsed="false"-->
 				<!-- <template #icons>-->
@@ -152,7 +157,7 @@ export default {
 								<th class="align_left">Index</th>
 								<th class="align_left">Index 정의 및 참고사항</th>
 								<th class="align_center">단위</th>
-								<th class="align_center" v-for="y of years" :key="y.year">
+								<th v-for="y of years" :key="y.year" class="align_center">
 									{{ y.year }}
 								</th>
 								<th class="align_center">Files</th>
@@ -167,7 +172,7 @@ export default {
 								>
 									<td class="align_left">{{ item.keyIssueNm }}</td>
 									<td class="align_left">{{ item.indexNm }}</td>
-									<td class="align_left" style="white-space: pre">
+									<td class="align_left">
 										{{ item.indexDesc }}
 									</td>
 									<td class="align_center">
