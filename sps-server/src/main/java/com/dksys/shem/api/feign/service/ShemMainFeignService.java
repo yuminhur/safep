@@ -16,8 +16,8 @@ import com.dksys.shem.api.feign.client.ShemMainFeignClient;
 import com.dksys.shem.exception.BizException;
 import com.dksys.shem.web.cmon.vo.FileVO;
 
-@Configuration
-@EnableFeignClients(basePackages = "com.dksys.shem.api.feign.client")
+/*@Configuration
+@EnableFeignClients(basePackages = "com.dksys.shem.api.feign.client")*/
 @Service
 public class ShemMainFeignService {
 	
