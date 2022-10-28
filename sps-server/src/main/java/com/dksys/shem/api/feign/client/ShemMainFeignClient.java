@@ -3,7 +3,6 @@ package com.dksys.shem.api.feign.client;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.cloud.openfeign.EnableFeignClients;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -20,7 +19,7 @@ import com.dksys.shem.web.cmon.vo.FileVO;
 
 import feign.Headers;
 
-@EnableFeignClients
+
 //@FeignClient(name="${feign.name}", url="${feign.url}"/*, fallback=CustomFeignError.class*/ )
 @FeignClient(name="shem-server", url="${feign.url}")
 public interface ShemMainFeignClient {
