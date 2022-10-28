@@ -21,8 +21,8 @@ import com.dksys.shem.web.cmon.vo.FileVO;
 
 import feign.Headers;
 
-@Configuration
-@EnableFeignClients(basePackages = "com.dksys.shem.api.feign.client")
+/*@Configuration
+@EnableFeignClients(basePackages = "com.dksys.shem.api.feign.client")*/
 //@FeignClient(name="${feign.name}", url="${feign.url}"/*, fallback=CustomFeignError.class*/ )
 @FeignClient(name="shem-server", url="${feign.url}")
 public interface ShemMainFeignClient {
