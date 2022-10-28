@@ -4,18 +4,18 @@
  */
 
 import Panel from 'primevue/panel';
-// import ToggleButton from 'primevue/togglebutton';
+import ToggleButton from 'primevue/togglebutton';
 
 export default {
 	components: {
 		Panel,
-		// ToggleButton,
+		ToggleButton,
 	},
 	data() {
 		return {
 			ui: {
 				isAllCollapsed: false,
-				collapsedList: {},
+				isCollapsedList: [],
 			},
 			// data
 			years: [],
@@ -25,12 +25,12 @@ export default {
 			noDataBase: '',
 		};
 	},
-	// computed: {},
-	// watch: {
-	// 	'ui.isAllCollapsed'(b) {
-	// 		this.ui.collapsedList.fill(b);
-	// 	},
-	// },
+	computed: {},
+	watch: {
+		'ui.isAllCollapsed'(b) {
+			this.ui.isCollapsedList = this.categories.map(() => b);
+		},
+	},
 	mounted() {
 		this.init();
 	},
@@ -57,11 +57,9 @@ export default {
 							});
 						});
 
-						const obj = {};
-						categories.map((c) => {
-							obj['c' + c.categorySeq] = false;
+						categories.map(() => {
+							this.ui.isCollapsedList.push(false);
 						});
-						this.ui.collapsedList = obj;
 
 						this.years = years;
 						this.categories = categories;
@@ -114,23 +112,24 @@ export default {
 			</p>
 		</div>
 
-		<!--		<div class="allview_btn">-->
-		<!--			<ToggleButton-->
-		<!--				v-model="ui.isAllCollapsed"-->
-		<!--				class="w-full sm:w-10rem"-->
-		<!--				on-label="전체 펼치기"-->
-		<!--				off-label="전체 닫기"-->
-		<!--				on-icon="pi pi-arrow-down"-->
-		<!--				off-icon="pi pi-arrow-up"-->
-		<!--			/>-->
-		<!--		</div>-->
+		<div class="allview_btn">
+			<ToggleButton
+				v-model="ui.isAllCollapsed"
+				class="w-full sm:w-10rem"
+				on-label="전체 펼치기"
+				off-label="전체 닫기"
+				on-icon="pi pi-arrow-down"
+				off-icon="pi pi-arrow-up"
+				@click="ui.isAllCollapsed != ui.isAllCollapsed"
+			/>
+		</div>
 
 		<div class="pn_border_box">
 			<!-- 일반 -->
 			<Panel
-				v-for="c in categories"
+				v-for="(c, i) in categories"
 				:key="c.categorySeq"
-				v-model:collapsed="ui.collapsedList['c' + c.categorySeq]"
+				v-model:collapsed="ui.isCollapsedList[i]"
 				:header="c.categoryNm"
 				:toggleable="true"
 			>
