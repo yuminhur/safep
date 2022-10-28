@@ -27,8 +27,11 @@ public interface ShemMainFeignClient {
 								  , @RequestParam String subDiv
 								 	) throws BizException;
 	
-	@RequestMapping(method = RequestMethod.POST, value = "/V1/searchFile.sm", consumes = MediaType.APPLICATION_JSON_VALUE)
+	@RequestMapping(method = RequestMethod.POST, value = "/V1/searchFile.sm")
 	RtnMsg<Map<String, Object>> searchFile(@RequestParam List<String> filesNo) throws BizException;
+	
+	@RequestMapping(method = RequestMethod.POST, value = "/V1/searchFileTest.sm", consumes = MediaType.APPLICATION_JSON_VALUE)
+	RtnMsg<Map<String, Object>> searchFileTest(@RequestParam String filesNo) throws BizException;
 	
 	@RequestMapping(method = RequestMethod.POST, value = "/V1/deleteFiles.sm")
 	RtnMsg<Map<String, Object>> deleteFiles(@RequestParam List<String> filesNo) throws BizException;

@@ -38,6 +38,20 @@ public class ShemMainFeignService {
 		return rtnMsg;
 	}
 	
+	public RtnMsg<Map<String, Object>> searchFileTest(String filesNo) throws BizException {
+		
+		log.info("filesUpload Service");
+		log.debug("shemMainFeignService(filesNo얌)"+filesNo);
+		
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+		
+		rtnMsg = shemMainfeignClient.searchFileTest(filesNo);
+		
+		log.info("jcw searchFile FS reuslt :: {} ", rtnMsg.getRtnData());
+		
+		return rtnMsg;
+	}	
+	
 	public RtnMsg<Map<String, Object>> searchFile(List<String> filesNo) throws BizException {
 		
 		log.info("filesUpload Service");
