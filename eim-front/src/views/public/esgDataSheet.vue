@@ -157,7 +157,7 @@ export default {
 								<th class="align_left">Index</th>
 								<th class="align_left">Index 정의 및 참고사항</th>
 								<th class="align_center">단위</th>
-								<th v-for="y of years" :key="y.year" class="align_center">
+								<th v-for="y in years" :key="y.year" class="align_center">
 									{{ y.year }}
 								</th>
 								<th class="align_center">Files</th>

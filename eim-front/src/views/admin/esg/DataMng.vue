@@ -332,7 +332,7 @@ export default {
 						</template>
 					</Column>
 					<Column
-						v-for="col of YEARS"
+						v-for="col in YEARS"
 						:field="col.field"
 						:header="col.header"
 						:key="col.field"
