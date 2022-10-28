@@ -17,7 +17,7 @@
             <div class="t1200">
                 <ul class="menu">
                     <li v-if="isDevlop" @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
-                        <a href="#">안전신호등</a>
+                        <a href="#">안전신문고</a>
                         <div class="sub_menu">
                             <router-link to="/sps/prps/prpsReg">제안등록</router-link>
                             <router-link to="/sps/stat/prpsStat">제안현황</router-link>
