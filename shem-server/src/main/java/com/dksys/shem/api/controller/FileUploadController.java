@@ -82,6 +82,33 @@ public class FileUploadController {
 		return rtnMsg;
 	}
 	
+	@RequestMapping("/V1/searchFileTest.sm")
+	public RtnMsg<Map<String, Object>> searchFileTest(@RequestParam String filesNo) {
+		
+		log.info("shem-server searchFileTest filesNo ::  " + filesNo);
+		
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();		
+		List<Map<String, Object>> result = new ArrayList<>();
+//			
+//			try {
+//				
+//				result = fileService.searchFile(filesNo);
+//				
+//			} catch ( BizException e ) {
+//				rtnMsg.setRtnCd("ECOM999");
+//				rtnMsg.setRtnMsg("오류임");
+//			}
+
+			Map<String, Object> rtnMap = new HashMap<>();
+			rtnMap.put("filesList", result);
+			
+			log.info("jcw shem-server result :: {} ", result);
+			
+			rtnMsg.setRtnData(rtnMap);
+	
+		return rtnMsg;
+	}
+	
 	@RequestMapping("/V1/deleteFiles.sm")
 	public RtnMsg<Map<String, Object>> deleteFiles(@RequestParam List<String> filesNo) {
 		
