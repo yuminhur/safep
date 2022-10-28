@@ -533,13 +533,22 @@
 			       , INCPL_USER_CNT
 			       , CPL_PER
 			       , NOTI_TYPE_NM
-			       , SEND_DT
+			       , MAX(SEND_DT) AS SEND_DT
 			       , SEND_USER_ID
 			FROM     PARENT_TMP
-			UNION ALL
-			SELECT   *
-			FROM     RESULT_TMP
-			ORDER BY SRVY_NO
+			GROUP BY  SRVY_NO
+			       , SRVY_DIV_CD
+			       , SRVY_ENFC_YY
+			       , SRVY_NM
+			       , SRVY_PER_TO
+			       , WORK_AREA_CD
+			       , WORK_AREA_NM
+			       , TRGT_USER_CNT
+			       , CPL_USER_CNT
+			       , INCPL_USER_CNT
+			       , CPL_PER
+			       , NOTI_TYPE_NM
+			       , SEND_USER_ID
 		)
 		SELECT   SRVY_NO
 		       , SRVY_ENFC_YY
