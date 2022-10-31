@@ -10,7 +10,6 @@ import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.Resource;
 import java.io.File;
-import java.io.IOException;
 import java.util.*;
 
 @Service
@@ -58,8 +57,9 @@ public class FileServiceImpl implements FileService {
 				}
 
 				file.transferTo(new File(filePath));
-			} catch (IOException e) {
+			} catch (Exception e) {
 				e.printStackTrace();
+				log.error("파일 업로드 중 오류가 발생하였습니다.", e);
 				throw new BizException("ECOM999", new String[]{"파일 저장 중 오류가 발생하였습니다."});
 			}
 
