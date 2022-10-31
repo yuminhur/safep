@@ -8,7 +8,7 @@
             </li>
             <li>
                 <div class="dot_text">안전등급</div>
-                <Dropdown   :disabled="disableYn" v-model="prpsInfo.safeGradCd" :options="safeGradCdList" optionValue="cdVal" optionLabel="cdNm" placeholder="안전등급 선택">
+                <Dropdown  v-model="prpsInfo.safeGradCd" :options="safeGradCdList" optionValue="cdVal" optionLabel="cdNm">
                     <template #value="slotProps">
                             <div v-if="slotProps.value">
                                 <div style="width:12px; height:12px; display:inline-block; border-radius:20px;"
@@ -90,7 +90,6 @@ export default {
         },
         async initData() {
             let $this = this;
-
             await $this.searchCmonCdList();
         },
         async searchCmonCdList() {
@@ -106,7 +105,14 @@ export default {
         },
         getSafeGradNm(cdVal) {
             let $this = this;
-            return( _.filter($this.safeGradCdList, function(item) { return item.cdVal === cdVal; })[0].cdNm);
+            //return _.filter($this.safeGradCdList, function(item) { return item.cdVal === cdVal; })[0].cdNm;
+            if(cdVal!==null){
+                if ( !!$this.safeGradCdList && $this.safeGradCdList.length > 0 ) {
+                    return $this.safeGradCdList.filter(item => item.cdVal == cdVal)[0]['cdNm']; 
+                } else {
+                    return '';
+                }
+            }
         }
     },
     watch: {
