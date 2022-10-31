@@ -50,6 +50,8 @@ export default {
 			categorySeq: null,
 			keyIssues: [],
 			keyIssueSeq: null,
+
+			files: [],
 			list: [],
 			noDataBase: '',
 		};
@@ -71,7 +73,6 @@ export default {
 	methods: {
 		async init() {
 			this.initData();
-			this.unitCodeCds = await this.getCommonCodes('UNIT');
 			await this.getList();
 		},
 		initData() {
@@ -84,24 +85,27 @@ export default {
 		},
 		// 목록 조회
 		async getList() {
+			await this.getFiles();
 			await this.getIndices();
 			await this.getIndexYears();
 		},
-		// 단위 공통코드 조회
-		async getUnitCodeCds() {
+		// 첨부파일 조회
+		async getFiles() {
 			const p = {
-				parentCodeId: 'UNIT',
+				fileGroupCodeCd: 'ESG_INDEX',
+				useYn: 'Y',
+				delYn: 'N',
 			};
-			await this.doPost('/sys/code/getCodeList.eim', p).then(
+			await this.doPost('/common/getFiles.eim', p).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
-						this.unitCodeCds = response.data.rtnData.list;
+						this.files = response.data.rtnData.list;
 					} else {
 						this.alert(response.data.rtnMsg);
 					}
 				},
 				(error) => {
-					alert(error.response.data.rtnMsg);
+					this.alert(error.response.data.rtnMsg);
 				},
 			);
 		},
@@ -113,7 +117,6 @@ export default {
 			};
 			await this.doPost('/esg/getIndices.eim', p).then(
 				(response) => {
-					this.initData();
 					this.noDataBase = '';
 
 					if (response.data.rtnCd === '00') {
@@ -121,9 +124,16 @@ export default {
 							const list = response.data.rtnData.list;
 							list.forEach((item) => {
 								item.crud = 'R';
+								item.fileCrud = 'R';
 								this.years.forEach((year) => {
 									item['data_' + year] = null;
 								});
+
+								const file = this.files.find(
+									(o) => o.fileGroupKey == item.indexSeq,
+								);
+								item.fileSeq = file?.fileSeq ?? null;
+								item.fileNm = file?.originalFileNm ?? null;
 							});
 							this.list = list;
 						} else {
@@ -244,6 +254,33 @@ export default {
 						break;
 				}
 			});
+		},
+		myUploader(e, row) {
+			const formData = new FormData();
+
+			e.files.forEach((f) => {
+				formData.append('files', f);
+			});
+			formData.append('fileGroupCodeCd', 'ESG_INDEX');
+			formData.append('fileGroupKey', row.indexSeq);
+			formData.append('userId', this.userId);
+
+			this.doPostForm('/common/uploadFiles.eim', formData).then((response) => {
+				if (response.data.rtnCd === '00') {
+					row.crud = 'U';
+					row.fileCrud = row.fileSeq ? 'U' : 'C';
+					row.fileSeq = response.data.rtnData.list[0].fileSeq;
+					row.fileNm = response.data.rtnData.list[0].originalFileNm;
+				} else {
+					this.alert(response.data.rtnMsg);
+				}
+			});
+		},
+		deleteFile(row) {
+			row.crud = 'U';
+			row.fileCrud = 'D';
+			row.fileSeq = null;
+			row.fileNm = null;
 		},
 	},
 };
@@ -371,16 +408,25 @@ export default {
 					<Column field="file" header="파일" headerStyle="width: 16rem">
 						<template #body="row">
 							<div class="f_upload_btn">
-								<span class="f_name">선택된 파일 없음</span>
-								<Button icon="pi pi-times" class="p-button-rounded p-button-danger p-button-text" />
+								<span class="f_name">{{
+									row.data.fileNm ?? '선택된 파일 없음'
+								}}</span>
+								<!-- 삭제 버튼 -->
+								<Button
+									class="p-button-rounded p-button-danger p-button-text"
+									icon="pi pi-times"
+									v-if="row.data.fileSeq"
+									@click="deleteFile(row.data)"
+								/>
 								<FileUpload
-								mode="basic"
-								name="demo[]"
-								url="./upload.php"
-								:max-file-size="1000000"
-								@upload="onUpload"
-								:auto="true"
-								choose-label="파일선택"
+									mode="basic"
+									name="demo[]"
+									:multiple="false"
+									:auto="true"
+									:custom-upload="true"
+									:max-file-size="100000000"
+									@uploader="myUploader($event, row.data)"
+									choose-label="파일선택"
 								/>
 							</div>
 						</template>
