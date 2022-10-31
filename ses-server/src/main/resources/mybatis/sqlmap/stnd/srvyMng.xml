@@ -61,10 +61,11 @@
 	            SRVY_TRGT AS
 	            (
 	            SELECT      SRVY_NO, COUNT(1) AS TRGT_CNT
-	            FROM        TB_SES_SRVY_TRGT ST
-	            WHERE       1=1
-	            AND         DEL_YN = 'N'
-	            GROUP BY    SRVY_NO
+				FROM        TB_SES_SRVY_TRGT A
+				WHERE       1=1
+				AND         DEL_YN = 'N'
+				AND         SRVY_RD = (SELECT MAX(SRVY_RD) FROM TB_SES_SRVY_TRGT B WHERE A.SRVY_NO = B.SRVY_NO AND A.TRGT_USER_ID = B.TRGT_USER_ID)
+				GROUP BY    SRVY_NO
 	            ),
 	            SRCH_AUTH AS
 	            (
