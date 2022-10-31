@@ -4,7 +4,6 @@
  */
 
 import { ComUtil } from '@/utils/commonUtil.js';
-import { SessionUtil } from '@/utils/sessionUtil.js';
 
 export default {
 	data() {
@@ -12,8 +11,7 @@ export default {
 	},
 	computed: {
 		menuList() {
-			// console.log(SessionUtil.getMenuAuthList());
-			return SessionUtil.getMenuAuthList();
+			return this.$store.getters.menuList ?? [];
 		},
 		gnbList() {
 			return this.menuList.filter((o) => o.parentMenuCd === '0');
@@ -22,12 +20,6 @@ export default {
 			return this.menuList.filter(
 				(o) => o.parentMenuCd && o.parentMenuCd !== '0',
 			);
-		},
-		getUserId() {
-			return this.$store.getters.userId;
-		},
-		getUserNm() {
-			return this.$store.getters.userNm;
 		},
 	},
 	mounted() {
@@ -62,18 +54,18 @@ export default {
 			</router-link>
 			<div class="right">
 				<div class="user_info">
-					<img v-if="getUserId" :src="IMAGE_URL + getUserId" alt="사진" />
+					<img v-if="userId" :src="IMAGE_URL + userId" alt="사진" />
 					<div>
-						<span>{{ getUserNm }}</span>
+						<span>{{ userNm }}</span>
 						<router-link
-							v-show="!getUserNm"
+							v-show="!userNm"
 							to="/login"
 							class="navi_home"
 							style="color: #002452 !important"
 						>
 							로그인
 						</router-link>
-						<a><span v-show="getUserNm" @click="logout">로그아웃</span></a>
+						<a><span v-show="userNm" @click="logout">로그아웃</span></a>
 					</div>
 				</div>
 			</div>
