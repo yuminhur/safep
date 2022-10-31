@@ -8,7 +8,7 @@ import org.springframework.context.annotation.Configuration;
 import feign.okhttp.OkHttpClient;
 
 @Configuration
-@EnableFeignClients(basePackages = "com.dksys.shem.api.feign.client")
+//@EnableFeignClients(basePackages = "com.dksys.shem.api.feign.client")
 //@ComponentScan(basePackages = "com.dksys.shem.api.feign.client")
 public class FeignConfig
 {

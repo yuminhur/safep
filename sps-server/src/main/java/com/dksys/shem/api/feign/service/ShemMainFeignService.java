@@ -53,20 +53,6 @@ public class ShemMainFeignService {
 		return rtnMsg;
 	}
 	
-	public RtnMsg<Map<String, Object>> searchFileFeign(Map<String, Object> params) throws BizException {
-		
-		log.info("searchFileFeign Service");
-		log.debug("shemMainFeignService(params얌)"+params);
-		
-		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
-		
-		rtnMsg = shemMainfeignClient.searchFileFeign(params);
-		
-		log.info("jcw searchFileFeign FS reuslt :: {} ", rtnMsg.getRtnData());
-		
-		return rtnMsg;
-	}
-	
 	public RtnMsg<Map<String, Object>> searchFile(List<String> filesNo) throws BizException {
 		
 		log.info("searchFile Service");

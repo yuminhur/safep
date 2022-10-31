@@ -44,24 +44,6 @@ public class PrpsRegController {
 		
 	}
 	
-	@RequestMapping("/sps/prps/prpsReg/searchFileFeign.sp")
-	public RtnMsg<Map<String, Object>> searchFileFeign(@RequestBody Map<String, Object> params) throws BizException {
-		
-		Map<String, Object> rtnMap = new HashMap<>();		
-		
-//		log.info("jcw searchFileFeign controller :: 1");
-//		shemMainfeignClient.searchFileFeign(params);
-//		log.info("jcw searchFileFeign controller :: 1");
-		
-		rtnMap.put("prpsRegInfo", prpsRegService.searchFileFeign(params));
-		
-		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();		
-		rtnMsg.setRtnData(rtnMap);
-		
-		return rtnMsg;
-		
-	}
-	
 	@RequestMapping("/sps/prps/prpsReg/deletePrpsRegInfo.sp")
 	public RtnMsg<Map<String, Object>> deletePrpsRegInfo(@RequestBody Map<String, Object> params) throws BizException {
 		

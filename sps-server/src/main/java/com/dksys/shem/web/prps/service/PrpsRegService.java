@@ -10,8 +10,6 @@ public interface PrpsRegService {
 	
 	public Map<String, Object> searchPrpsRegInfo(Map<String, Object> params) throws BizException;
 	
-	public Map<String, Object> searchFileFeign(Map<String, Object> params) throws BizException;
-	
 	void deletePrpsRegInfo(Map<String, Object> params) throws BizException;
 	
 	void savePrpsRegInfo(MultipartFile[] cntnFiles,

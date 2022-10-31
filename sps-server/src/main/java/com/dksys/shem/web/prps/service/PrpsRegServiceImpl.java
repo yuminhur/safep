@@ -47,72 +47,17 @@ public class PrpsRegServiceImpl implements PrpsRegService {
 		while (it.hasNext()) {
 			filesNo.add(String.valueOf(it.next().get("fileNo")));
 		}
-		;
 
 		log.info("jcw filesNo :: {} ", filesNo);
-
+		
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
 		// 임시 주석
 		if ( filesNo != null && filesNo.size() > 0 ) {
-			RtnMsg<Map<String, Object>> rtnMsgTest = shemMainFeignService.searchFileInfo(filesNo.get(0));
+			rtnMsg = shemMainFeignService.searchFile(filesNo);
 		}
 		
 //		RtnMsg<Map<String, Object>> rtnMsg = shemMainFeignService.searchFile(filesNo);
 		
-		// jcw 임시
-//		String fileNo = "25";
-		RtnMsg<Map<String, Object>> rtnMsg = shemMainFeignService.searchFileTest(params);
-
-		List<Map<String, Object>> filesList = new ArrayList<>();
-		log.info("jcw filesNo rtnMsg :: {} ", rtnMsg);
-		if ("00".equals(rtnMsg.getRtnCd()) && null != rtnMsg.getRtnData()) {
-			log.info("jcw filesNo if rtnMsg.getRtnData() :: {} ", rtnMsg.getRtnData());
-			filesList = (List) rtnMsg.getRtnData().get("filesList");
-		}
-		if (rtnMsg.getRtnCd() == "00") {
-			log.info("jcw filesNo if rtnMsg == 00 ");
-		}
-
-		Map<String, Object> prpsRegInfo = new HashMap<>();
-		prpsRegInfo.put("filesList", filesList);
-		prpsRegInfo.put("filesNo", filesInfo);
-		prpsRegInfo.put("prpsInfo", dao.selectOne("prps.prpsReg.searchPrpsRegInfo", params));
-
-		log.info("jcw prpsRegInfo :: {} ", prpsRegInfo);
-
-		return prpsRegInfo;
-
-	}
-	
-	public Map<String, Object> searchFileFeign(Map<String, Object> params) throws BizException {
-
-		List<Map<String, Object>> filesInfo = dao.selectList("file.searchFilesInfo", params);
-
-		List<String> filesNo = new ArrayList<>();
-
-//		for(int i = 0; i < filesInfo.size(); i++) {
-//			filesNo.add(String.valueOf(filesInfo.get(i).get("fileNo")));
-//		}
-
-		Iterator<Map<String, Object>> it = filesInfo.iterator();
-
-		while (it.hasNext()) {
-			
-			filesNo.add(String.valueOf(it.next().get("fileNo")));
-
-			log.info("jcw it filesNo :: {} ", filesNo);
-		}
-		;
-
-		log.info("jcw filesNo :: {} ", filesNo);
-
-		// 임시 주석		
-//		RtnMsg<Map<String, Object>> rtnMsg = shemMainFeignService.searchFile(filesNo);
-		
-		// jcw 임시
-//		String fileNo = "25";
-		log.info("jcw prps Service Impl params :: {} ", params);
-		RtnMsg<Map<String, Object>> rtnMsg = shemMainFeignService.searchFileFeign(params);
-
 		List<Map<String, Object>> filesList = new ArrayList<>();
 		log.info("jcw filesNo rtnMsg :: {} ", rtnMsg);
 		if ("00".equals(rtnMsg.getRtnCd()) && null != rtnMsg.getRtnData()) {
