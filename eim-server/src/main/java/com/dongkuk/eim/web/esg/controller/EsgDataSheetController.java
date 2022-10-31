@@ -2,6 +2,7 @@ package com.dongkuk.eim.web.esg.controller;
 
 import com.dongkuk.eim.api.domain.RtnMsg;
 import com.dongkuk.eim.exception.BizException;
+import com.dongkuk.eim.web.common.service.FileService;
 import com.dongkuk.eim.web.esg.service.CategoryService;
 import com.dongkuk.eim.web.esg.service.IndexService;
 import com.dongkuk.eim.web.esg.service.YearService;
@@ -39,6 +40,9 @@ public class EsgDataSheetController {
 	@Autowired
 	private CommonCodeService commonCodeService;
 
+	@Autowired
+	private FileService fileService;
+
 	@RequestMapping("/api/public/getDataSheetInfo.eim")
 	public RtnMsg<Map<String, Object>> getDataSheetInfo(@RequestBody Map<String, Object> params) throws BizException {
 		Map<String, Object> paramMap = new HashMap<>();
@@ -68,12 +72,19 @@ public class EsgDataSheetController {
 		paramMap.put("years", paramYears);
 		List<Map<String, Object>> indexYears = indexService.getIndexYears(paramMap);
 
+		paramMap = new HashMap<>();
+		paramMap.put("fileGroupCodeCd", "ESG_INDEX");
+		paramMap.put("useYn", "Y");
+		paramMap.put("delYn", "N");
+		List<Map<String, Object>> files = fileService.getFiles(paramMap);
+
 		Map<String, Object> rtnMap = new HashMap<>();
 		rtnMap.put("years", years);
 		rtnMap.put("categories", categories);
 		rtnMap.put("indices", indices);
 		rtnMap.put("indexYears", indexYears);
 		rtnMap.put("unitCodes", unitCodes);
+		rtnMap.put("files", files);
 
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
 		rtnMsg.setRtnData(rtnMap);

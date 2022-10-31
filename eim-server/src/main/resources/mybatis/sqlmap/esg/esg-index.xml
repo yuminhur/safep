@@ -40,6 +40,9 @@
 			<if test="indexNm != null and indexNm != ''">
 				AND I.INDEX_NM LIKE '%' || #{indexNm} || '%'
 			</if>
+			<if test="roleCd != null and 'TEAM'.equals(roleCd)">
+				AND I.ORG_ID = #{orgId}
+			</if>
 			AND I.APPROVAL_YN = 'Y'
 			<if test="useYn != null">
 				AND I.USE_YN = #{useYn}
