@@ -46,7 +46,7 @@ public class FileServiceImpl implements FileService {
 				ext = orgName.substring(orgName.lastIndexOf(".") + 1);
 			}
 			// uuid와 확장자 결합
-			String fileNm = uuid;
+			String fileNm = uuid + "." + ext;
 			// 파일을 불러올 때 사용할 파일 경로
 			String filePath = ABSOLUTE_PATH + File.separator;
 
