@@ -5,12 +5,14 @@ import { DateUtil, YEAR_FORMAT } from '@/utils/dateUtil.js';
 // import { AjaxUtil } from '@/utils/ajaxUtil.js'
 import axios from '@/utils/axiosUtil.js';
 import moment from 'moment';
+import store from '@/store';
+import * as types from '@/store/mutation-types';
+import router from '@/router';
 
 // mixin 객체 생성
 const baseMixin = {
 	data() {
 		return {
-			userId: SessionUtil.getUserId(),
 			IMAGE_URL:
 				'https://band.dongkuk.com/service/getProfileImage.action?socialPerId=',
 			paging: {
@@ -23,6 +25,12 @@ const baseMixin = {
 		};
 	},
 	computed: {
+		userId() {
+			return this.$store.getters.userId;
+		},
+		userNm() {
+			return this.$store.getters.userNm;
+		},
 		contextPath() {
 			const base = process.env.BASE_URL;
 			return base.substring(0, base.length - 1);
@@ -69,6 +77,7 @@ const baseMixin = {
 		//     }
 		// },
 	},
+	mount() {},
 	methods: {
 		// 공통코드 조회
 		async getCommonCodes(parentCodeId) {

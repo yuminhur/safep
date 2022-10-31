@@ -1,14 +1,14 @@
-import mitt from 'mitt'
+import mitt from 'mitt';
 
 const state = {
-    emitter: mitt()
-}
+	emitter: mitt(),
+};
 
 const getters = {
-    emitter: state => state.emitter
-}
+	emitter: (state) => state.emitter,
+};
 
 export default {
-    state,
-    getters,
-}
+	state,
+	getters,
+};
