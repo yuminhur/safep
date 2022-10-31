@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.Map;
 
 import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -20,6 +22,7 @@ import feign.Headers;
 @Configuration*/
 //@FeignClient(name="${feign.name}", url="${feign.url}"/*, fallback=CustomFeignError.class*/ )
 @FeignClient(name="shem-server", url="${feign.url}")
+@ComponentScan
 public interface ShemMainFeignClient {
 	
 	@RequestMapping(method = RequestMethod.POST, value = "/V1/filesUpload.sm", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
@@ -31,6 +34,7 @@ public interface ShemMainFeignClient {
 	@RequestMapping(method = RequestMethod.POST, value = "/V1/searchFile.sm")
 	RtnMsg<Map<String, Object>> searchFile(@RequestParam List<String> filesNo) throws BizException;
 	
+	@Bean
 	@Headers("Content-Type: application/json")
 	@RequestMapping(method = RequestMethod.POST, value = "/V1/searchFileTest.sm", consumes = MediaType.APPLICATION_JSON_VALUE)
 	RtnMsg<Map<String, Object>> searchFileTest(@RequestParam String filesNo) throws BizException;
