@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.dksys.shem.api.domain.RtnMsg;
+import com.dksys.shem.api.feign.client.ShemMainFeignClient;
 import com.dksys.shem.exception.BizException;
 import com.dksys.shem.web.prps.service.PrpsRegService;
 
@@ -27,11 +28,32 @@ public class PrpsRegController {
 	@Autowired
 	private PrpsRegService prpsRegService; 
 	
+//	@Autowired
+//	private ShemMainFeignClient shemMainfeignClient;
+	
 	@RequestMapping("/sps/prps/prpsReg/searchPrpsRegInfo.sp")
 	public RtnMsg<Map<String, Object>> searchPrpsRegInfo(@RequestBody Map<String, Object> params) throws BizException {
 		
 		Map<String, Object> rtnMap = new HashMap<>();		
 		rtnMap.put("prpsRegInfo", prpsRegService.searchPrpsRegInfo(params));
+		
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();		
+		rtnMsg.setRtnData(rtnMap);
+		
+		return rtnMsg;
+		
+	}
+	
+	@RequestMapping("/sps/prps/prpsReg/searchFileFeign.sp")
+	public RtnMsg<Map<String, Object>> searchFileFeign(@RequestBody Map<String, Object> params) throws BizException {
+		
+		Map<String, Object> rtnMap = new HashMap<>();		
+		
+//		log.info("jcw searchFileFeign controller :: 1");
+//		shemMainfeignClient.searchFileFeign(params);
+//		log.info("jcw searchFileFeign controller :: 1");
+		
+		rtnMap.put("prpsRegInfo", prpsRegService.searchFileFeign(params));
 		
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();		
 		rtnMsg.setRtnData(rtnMap);

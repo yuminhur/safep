@@ -44,6 +44,9 @@ public interface ShemMainFeignClient {
 	@RequestMapping(method = RequestMethod.POST, value = "/V1/searchFileTest.sm", consumes = MediaType.APPLICATION_JSON_VALUE)
 	RtnMsg<Map<String, Object>> searchFileTest(@RequestBody Map<String, Object> params) throws BizException;
 	
+	@RequestMapping(method = RequestMethod.POST, value = "/V1/searchFileTest.sm", consumes = MediaType.APPLICATION_JSON_VALUE)
+	RtnMsg<Map<String, Object>> searchFileFeign(@RequestBody Map<String, Object> params) throws BizException;
+	
 	@RequestMapping(method = RequestMethod.POST, value = "/V1/deleteFiles.sm", consumes = MediaType.APPLICATION_JSON_VALUE)
 	RtnMsg<Map<String, Object>> deleteFiles(@RequestParam List<String> filesNo) throws BizException;
 	
