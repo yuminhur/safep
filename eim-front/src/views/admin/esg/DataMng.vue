@@ -13,6 +13,7 @@ import InputNumber from 'primevue/inputnumber';
 import Button from 'primevue/button';
 import Dialog from 'primevue/dialog';
 import FileUpload from 'primevue/fileupload';
+import { SessionUtil } from '@/utils/sessionUtil';
 
 export default {
 	components: {
@@ -72,6 +73,7 @@ export default {
 	},
 	methods: {
 		async init() {
+			console.log(SessionUtil.getUserInfo());
 			this.initData();
 			await this.getList();
 		},
@@ -111,9 +113,12 @@ export default {
 		},
 		// 인덱스 목록 조회
 		async getIndices() {
+			const userInfo = SessionUtil.getUserInfo();
 			const p = {
 				userYn: 'Y',
 				delYn: 'N',
+				roleCd: userInfo.roleCd,
+				orgId: userInfo.orgId,
 			};
 			await this.doPost('/esg/getIndices.eim', p).then(
 				(response) => {
@@ -144,7 +149,7 @@ export default {
 					}
 				},
 				(error) => {
-					alert(error.response.data.rtnMsg);
+					this.alert(error.response.data.rtnMsg);
 				},
 			);
 		},
@@ -162,7 +167,22 @@ export default {
 							const list2 = yearList.filter((y) => y.indexSeq === o.indexSeq);
 							this.years.forEach((year) => {
 								const data = list2.find((y) => y.year === year);
-								o['data_' + year] = data?.dataText ?? '';
+								let val;
+								switch (o.dataType) {
+									case 'TXT':
+										val = data?.dataText ?? '';
+										break;
+									case 'NUM':
+										val = data?.dataText != null ? Number(data.dataText) : null;
+										break;
+									case 'CHK':
+										val = data?.dataText ?? 'N';
+										break;
+									case 'NON':
+										val = null;
+										break;
+								}
+								o['data_' + year] = val;
 							});
 						});
 					} else {
@@ -290,49 +310,6 @@ export default {
 	<div class="w1800 center">
 		<div class="border_box_n">
 			<div class="tit_d">인덱스별 데이터 관리</div>
-
-			<!--				<div class="input_lg">-->
-			<!--					<span class="dot_text">인덱스</span>-->
-			<!--					<InputText-->
-			<!--						v-model="searchParam.indexNm"-->
-			<!--						class="p-inputtext-sm"-->
-			<!--						type="text"-->
-			<!--						placeholder="메뉴번호 또는 메뉴명 검색"-->
-			<!--						@keyup.enter="getKeyIssues()"-->
-			<!--					/>-->
-			<!--					<a href="#none" @click.prevent="getKeyIssues()">검색</a>-->
-			<!--				</div>-->
-			<!--				<div class="line"></div>-->
-
-			<!--				<Toolbar class="mb-4">-->
-			<!--					<template #start>-->
-			<!--						<label for="search-category-seq">카테고리:</label>-->
-			<!--						<Dropdown-->
-			<!--							id="search-category-seq"-->
-			<!--							v-model="categorySeq"-->
-			<!--							class="p-inputtext-sm mr-2"-->
-			<!--							type="text"-->
-			<!--							:options="categories"-->
-			<!--							option-value="categorySeq"-->
-			<!--							option-label="categoryNm"-->
-			<!--							placeholder="선택해 주세요."-->
-			<!--							style="width: 12em"-->
-			<!--						/>-->
-			<!--						<label for="search-key-issue-seq">키 이슈:</label>-->
-			<!--						<Dropdown-->
-			<!--							id="search-key-issue-seq"-->
-			<!--							v-model="keyIssueSeq"-->
-			<!--							class="p-inputtext-sm ml-2"-->
-			<!--							type="text"-->
-			<!--							:options="keyIssues"-->
-			<!--							option-value="keyIssueSeq"-->
-			<!--							option-label="keyIssueNm"-->
-			<!--							placeholder="선택해 주세요."-->
-			<!--							style="width: 20em"-->
-			<!--						/>-->
-			<!--					</template>-->
-			<!--					<template #end></template>-->
-			<!--				</Toolbar>-->
 		</div>
 
 		<div class="border_box" style="height: calc(100vh - 345px)">
