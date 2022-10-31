@@ -273,13 +273,18 @@ export default {
         searchFileTest() {
             let $this = this;
 
-            let filesNo = "";
-
-            filesNo = "26";
+            const params = _.cloneDeep($this.params);
             
-            console.log("jcw feign 직접호출 filesNo :: ", filesNo);
+            // jcw 임시
+            if(!$this.params.prpsNo) {
+                $this.params.prpsNo = 1;
+            }
+            params.prpsNo = $this.params.prpsNo;
 
-            $this.doPost('/V1/searchFileTest.sm', filesNo).then(function(response) {
+            
+            console.log("jcw feign 직접호출 params :: ", params);
+
+            $this.doPost('/V1/searchFileTest.sm', params).then(function(response) {
                 alert(response);
             });
 
