@@ -25,7 +25,7 @@
     
     <Loggers>
         <!-- 스프링 프레임워크에서 찍는건 level을 info로 설정 -->
-        <logger name="org.springframework" level="info" additivity="false" >
+        <logger name="org.springframework" level="debug" additivity="false" >
             <AppenderRef ref="console" />
             <AppenderRef ref="file" />
         </logger>
