@@ -4,7 +4,7 @@ spring:
   servlet:
     multipart:
       file-size-threshold: 1MB
-      location: /WEB/WEBTOB/webtob/docs_eim/files/temp
+#      location: /WEB/WEBTOB/webtob/docs_eim/files/temp
       max-file-size: 100MB
       max-request-size: 100MB
 
