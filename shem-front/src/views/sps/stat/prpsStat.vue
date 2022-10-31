@@ -97,13 +97,13 @@
                         <Column header="진행상태" style="width:5.3%"/>
                         <Column header="신고유형" style="width:5.3%"/>
                         <Column header="안전등급" style="width:7.6%"/>
+                        <Column header="작성자"   style="width:6%"/>
                         <Column header="장소"     style="width:6%"/>
                         <Column header="상세장소" style="width:14%"/>
                         <Column header="제목"     style="width:24%"/>
                         <Column header="담당부서" style="width:8.3%"/>
                         <Column header="담장자"   style="width:6%"/>
                         <Column header="완료일자" style="width:7%"/>
-                        <Column header="작성자"   style="width:6%"/>
                     </Row>
                 </ColumnGroup>
 
@@ -126,8 +126,8 @@
                             <span>{{data.safeGradCdNm}}</span>
                         </div>
                     </template>
-
                  </Column>
+                 <Column field="prpsUserNm"    style="width:5.9%"/> 
                  <Column field="workAreaCdNm"     style="width:5.95%"/> 
                  <Column field="detlPlac"         style="width:13.9%; align-items: baseline;"/> 
                  <Column style="width:23.95%;font-weight:bold;text-decoration:underline; align-items: baseline;">
@@ -146,7 +146,6 @@
                          </div>
                      </template>
                  </Column>
-                 <Column field="prpsUserNm"    style="width:5.9%"/> 
                  <template #empty>
                      <div class="nodata_alret" style="background-color:#fff;margin-top:20px">{{paging.noData}}</div>
                  </template>
