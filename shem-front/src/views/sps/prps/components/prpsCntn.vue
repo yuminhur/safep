@@ -24,7 +24,7 @@
                 @remove="getRemoveFiles"
                 :maxFileSize="1000000"
                 :fileLimit="10"
-                accept="video/*,image/*"></FileUpload >
+                accept="image/*"></FileUpload >
         </div>
     </div>
     <div class="line" style="margin-bottom:20px"></div>
