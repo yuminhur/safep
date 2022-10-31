@@ -68,10 +68,10 @@ import numeral from 'numeral';
  * https://github.com/raiblaze/vue3-html2pdf
  */
 
-import DefaultLayout from '@/layouts/default-layout';
-import PublicLayout from '@/layouts/public-layout';
-import AdminLayout from '@/layouts/admin-layout';
-import PubLayout from '@/layouts/pub-layout';
+import DefaultLayout from '@/layouts/DefaultLayout';
+import PublicLayout from '@/layouts/PublicLayout';
+import AdminLayout from '@/layouts/AdminLayout';
+import PubLayout from '@/layouts/PubLayout';
 
 window.$ = $;
 
@@ -87,7 +87,7 @@ app.config.globalProperties.$numeral = numeral;
 
 app.mixin(baseMixin);
 
-console.log('#### process.env', process.env);
+// console.log('#### process.env', process.env);
 
 /**
  * Component Registration
