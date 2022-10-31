@@ -8,6 +8,7 @@ import java.util.Map;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -74,6 +75,33 @@ public class FileUploadController {
 
 			Map<String, Object> rtnMap = new HashMap<>();
 			rtnMap.put("filesList", result);
+			
+			log.info("jcw shem-server result :: {} ", result);
+			
+			rtnMsg.setRtnData(rtnMap);
+	
+		return rtnMsg;
+	}
+	
+	@GetMapping("/V1/searchFileInfo.sm")
+	public RtnMsg<Map<String, Object>> searchFileInfo(@RequestParam String filesNo) {
+		
+		log.info("shem-server searchFile filesNo ::  " + filesNo);
+		
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();		
+		Map<String, Object> result = new HashMap<>();
+			
+			try {
+				
+				result = fileService.searchFile(filesNo);
+				
+			} catch ( BizException e ) {
+				rtnMsg.setRtnCd("ECOM999");
+				rtnMsg.setRtnMsg("오류임");
+			}
+
+			Map<String, Object> rtnMap = new HashMap<>();
+			rtnMap.put("filesInfo", result);
 			
 			log.info("jcw shem-server result :: {} ", result);
 			
