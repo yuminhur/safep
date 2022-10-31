@@ -27,10 +27,7 @@ spring:
         connection-test-query: SELECT 1 FROM DUAL
   servlet:
     multipart:
-      file-size-threshold: 1MB
       location: C:/eim-server-upload/temp
-      max-file-size: 100MB
-      max-request-size: 100MB
 
 logging:
   config: classpath:log4j2-local.xml

@@ -1,11 +1,11 @@
-spring: 
-  config: 
-    activate: 
+spring:
+  config:
+    activate:
       on-profile: dev
   datasource:
     eim:
       jndi-name: SHEM_EIM
-      expected-type: javax.sql.DataSource 
+      expected-type: javax.sql.DataSource
     main:
       jndi-name: SHEM_MAIN
       expected-type: javax.sql.DataSource
@@ -15,7 +15,7 @@ spring:
 
 logging:
   config: classpath:log4j2-dev.xml
-  
+
 sap:
   dks:
     host: 172.31.2.162
@@ -25,22 +25,16 @@ sap:
     user: NRPGWUSR
     passwd: 123456
 
-mail: 
-  smtp: 
+mail:
+  smtp:
     host: smtp.worksmobile.com
     port: 587
     auth: true
-    ssl: 
-      enable: true 
+    ssl:
+      enable: true
       trust: smtp.workmobile.com
     starttls: enable
-    sender: 
+    sender:
       id: she.cmn
       addr: she.cmn@dongkuk.com
       pswd: initpw1!
-
-upload:
-  path:
-    absolute: /WEB/WEBTOB/webtob/docs_eim/
-    temp: temp/
-
