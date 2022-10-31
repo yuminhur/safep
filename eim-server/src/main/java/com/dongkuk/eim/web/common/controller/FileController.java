@@ -50,6 +50,7 @@ public class FileController {
 		try {
 			list = service.uploadFiles(files, param);
 		} catch (BizException e) {
+			e.printStackTrace();
 			rtnMsg.setRtnCd("ECOM999");
 			rtnMsg.setRtnMsg("파일 업로드 중 오류가 발생하였습니다.");
 		}
