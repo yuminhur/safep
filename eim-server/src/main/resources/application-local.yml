@@ -1,6 +1,6 @@
-spring: 
+spring:
   config:
-    activate: 
+    activate:
       on-profile: local
   datasource:
     hikari:
@@ -14,19 +14,24 @@ spring:
       main:
         driver-class-name: com.tmax.tibero.jdbc.TbDriver
         jdbc-url: jdbc:tibero:thin:@172.31.1.25:5858:DASSET
-#        jdbc-url: jdbc:tibero:thin:@172.31.1.9:4848:ASSET
+        #        jdbc-url: jdbc:tibero:thin:@172.31.1.9:4848:ASSET
         username: SHEM_MAIN
         password: shem_dev
-#        password: shem_main_2022
+        #        password: shem_main_2022
         connection-test-query: SELECT 1 FROM DUAL
-      secondary: 
+      secondary:
         driver-class-name: com.tmax.tibero.jdbc.TbDriver
         jdbc-url: jdbc:tibero:thin:@10.92.28.6:8010:NIRIS
         username: EAI_USER
         password: eai_user2022
         connection-test-query: SELECT 1 FROM DUAL
+  servlet:
+    multipart:
+      file-size-threshold: 1MB
+      location: C:/eim-server-upload/temp
+      max-file-size: 100MB
+      max-request-size: 100MB
 
-        
 logging:
   config: classpath:log4j2-local.xml
 
@@ -38,17 +43,21 @@ sap:
     client: 100
     user: NRPGWUSR
     passwd: 123456
-  
-mail: 
-  smtp: 
+
+mail:
+  smtp:
     host: smtp.worksmobile.com
     port: 587
     auth: true
-    ssl: 
-      enable: true 
+    ssl:
+      enable: true
       trust: smtp.workmobile.com
     starttls: enable
-    sender: 
+    sender:
       id: she.cmn
       addr: she.cmn@dongkuk.com
       pswd: initpw1!
+
+upload:
+  path:
+    absolute: C:/eim-server-upload

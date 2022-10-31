@@ -1,44 +1,84 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="file">
-    
-    <insert id="insertTbShemFile">
-		<selectKey keyProperty="fileNo" resultType="int" order="BEFORE">
-		SELECT CASE WHEN MAX(FILE_NO) IS NULL THEN 1
-					ELSE MAX(FILE_NO) + 1
-			   END
-		FROM   SHEM_EIM.EIM_FILE
+<mapper namespace="common.file">
+	<!-- 파일 목록 조회 -->
+	<select id="getFiles" resultType="MybatisMap">
+		SELECT FILE_SEQ
+			 , FILE_GROUP_CODE_CD
+			 , FILE_GROUP_KEY
+			 , ORIGINAL_FILE_NM
+			 , SERVER_FILE_NM
+			 , SERVER_FILE_PATH
+			 , EXT_NM
+			 , USE_YN
+			 , DEL_YN
+			 , CREATE_ID
+			 , UPDATE_ID
+		FROM SHEM_EIM.CMM_FILE
+		<where>
+			<if test="fileSeq != null">
+				FILE_SEQ = #{fileSeq}
+			</if>
+			<if test="fileGroupCodeCd != null">
+				AND FILE_GROUP_CODE_CD = #{fileGroupCodeCd}
+			</if>
+			<if test="fileGroupKey != null">
+				AND FILE_GROUP_KEY = #{fileGroupKey}
+			</if>
+			<if test="useYn != null">
+				AND USE_YN = #{useYn}
+			</if>
+			<if test="delYn != null">
+				AND DEL_YN = #{delYn}
+			</if>
+		</where>
+		ORDER BY FILE_SEQ
+	</select>
+
+	<insert id="insertFile">
+		<selectKey keyProperty="fileSeq" resultType="int" order="BEFORE">
+			SELECT SHEM_EIM.SEQ_CMM_FILE_FILE_SEQ.NEXTVAL
+			FROM DUAL
 		</selectKey>
 
-	INSERT INTO SHEM_EIM.EIM_FILE
-	(
-		 FILE_NO
-		,SYS_DIV_CD
-		,FILE_ROUT
-		,PHGI_FILE_NM
-		,LOGI_FILE_NM
-		,EXT_NM
-		,DEL_YN
-		,CREAT_DT
-		,CREATE_ID
-		,UPDATE_DT
-		,UPDATE_ID
-	)
-	VALUES
-	(
-		 #{fileNo}
-		,#{sysDivCd}
-		,#{fileRout}
-		,#{phgiFileNm}
-		,#{logiFileNm}
-		,#{extNm}
-		,'N'
-		,SYSDATE
-		,#{createId}
-		,SYSDATE
-		,#{updateId}
-	)    
-    </insert>
-    
+		INSERT INTO SHEM_EIM.CMM_FILE
+		( FILE_SEQ
+		, FILE_GROUP_CODE_CD
+		, FILE_GROUP_KEY
+		, ORIGINAL_FILE_NM
+		, SERVER_FILE_NM
+		, SERVER_FILE_PATH
+		, EXT_NM
+		, USE_YN
+		, CREATE_ID)
+		VALUES ( #{fileSeq}
+			   , #{fileGroupCodeCd}
+			   , #{fileGroupKey}
+			   , #{originalFileNm}
+			   , #{serverFileNm}
+			   , #{serverFilePath}
+			   , #{extNm}
+			   , 'N'
+			   , #{userId})
+	</insert>
+
+	<update id="updateFile" parameterType="MybatisMap">
+		UPDATE SHEM_EIM.CMM_FILE
+		SET USE_YN    = #{useYn}
+		  , DEL_YN    = #{delYn}
+		  , UPDATE_DT = CURRENT_TIMESTAMP
+		  , UPDATE_ID = #{userId}
+		<where>
+			<if test="fileSeq != null">
+				FILE_SEQ = #{fileSeq}
+			</if>
+			<if test="fileGroupCodeCd != null">
+				AND FILE_GROUP_CODE_CD = #{fileGroupCodeCd}
+			</if>
+			<if test="fileGroupKey != null">
+				AND FILE_GROUP_KEY = #{fileGroupKey}
+			</if>
+		</where>
+	</update>
 </mapper>

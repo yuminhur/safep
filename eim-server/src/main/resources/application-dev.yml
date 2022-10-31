@@ -38,3 +38,9 @@ mail:
       id: she.cmn
       addr: she.cmn@dongkuk.com
       pswd: initpw1!
+
+upload:
+  path:
+    absolute: /WEB/WEBTOB/webtob/docs_eim/
+    temp: temp/
+
