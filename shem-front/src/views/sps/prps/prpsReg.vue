@@ -285,6 +285,7 @@ export default {
             console.log("jcw feign 직접호출 params :: ", params);
 
             $this.doPost('/V1/searchFileTest.sm', params).then(function(response) {
+                console.log('jcw searchFileTest response :: ', response);
                 alert(response);
             });
 
@@ -300,6 +301,7 @@ export default {
             console.log("jcw feign 직접호출 filesNo :: ", filesNo);
 
             $this.doPost('/V1/searchFile.sm', filesNo).then(function(response) {
+                console.log('jcw searchFile response :: ', response);
                 alert(response);
             });
 
