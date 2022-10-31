@@ -5,7 +5,7 @@ import org.springframework.boot.web.servlet.support.SpringBootServletInitializer
 import org.springframework.cloud.openfeign.EnableFeignClients;
 
 //@Configuration
-@EnableFeignClients(basePackages = "com.dksys.shem.api.feign")
+//@EnableFeignClients(basePackages = "com.dksys.shem.api.feign")
 public class ServletInitializer extends SpringBootServletInitializer {
 
 	@Override
