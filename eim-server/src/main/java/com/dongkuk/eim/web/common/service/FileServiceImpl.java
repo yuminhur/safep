@@ -34,57 +34,49 @@ public class FileServiceImpl implements FileService {
 
 	@Override
 	public List<Map<String, Object>> uploadFiles(MultipartFile[] files, Map<String, Object> param) throws BizException {
+		List<Map<String, Object>> list = new ArrayList<>();
 
-		File f1 = new File("/WEB/WEBTOB/webtob/docs_eim/files/temp");
-		f1.delete();
-		f1 = new File("/WEB/WEBTOB/webtob/docs_eim/files");
-		f1.delete();
-		return null;
+		for (MultipartFile file : files) {
+			// 원파일명
+			String orgName = file.getOriginalFilename();
+			// 저장 파일명
+			String uuid = UUID.randomUUID().toString();
+			// 확장자
+			String ext = null;
+			if (orgName.indexOf(".") != -1) {
+				ext = orgName.substring(orgName.lastIndexOf(".") + 1);
+			}
+			// uuid와 확장자 결합
+			String fileNm = uuid;
+			// 파일을 불러올 때 사용할 파일 경로
+			String filePath = ABSOLUTE_PATH + File.separator + fileNm;
 
-//
-//		List<Map<String, Object>> list = new ArrayList<>();
-//
-//		for (MultipartFile file : files) {
-//			// 원파일명
-//			String orgName = file.getOriginalFilename();
-//			// 저장 파일명
-//			String uuid = UUID.randomUUID().toString();
-//			// 확장자
-//			String ext = null;
-//			if (orgName.indexOf(".") != -1) {
-//				ext = orgName.substring(orgName.lastIndexOf(".") + 1);
-//			}
-//			// uuid와 확장자 결합
-//			String fileNm = uuid;
-//			// 파일을 불러올 때 사용할 파일 경로
-//			String filePath = ABSOLUTE_PATH + File.separator + fileNm;
-//
-//			try {
-//				File f = new File(filePath);
-//				if (!f.getParentFile().exists()) {
-//					f.getParentFile().mkdirs();
-//				}
-//
-//				file.transferTo(new File(filePath));
-//			} catch (IOException e) {
-//				e.printStackTrace();
-//				throw new BizException("ECOM999", new String[]{"파일 저장 중 오류가 발생하였습니다."});
-//			}
-//
-//			Map<String, Object> p = new HashMap<>();
-//			p.put("fileGroupCodeCd", param.get("fileGroupCodeCd"));
-//			p.put("fileGroupKey", param.get("fileGroupKey"));
-//			p.put("originalFileNm", orgName);
-//			p.put("serverFileNm", uuid);
-//			p.put("serverFilePath", ABSOLUTE_PATH);
-//			p.put("extNm", ext);
-//			p.put("userId", param.get("userId"));
-//			int seq = dao.insert("common.file.insertFile", p);
-//
-//			p.put("seq", seq);
-//			list.add(p);
-//		}
-//		return list;
+			try {
+				File f = new File(filePath);
+				if (!f.getParentFile().exists()) {
+					f.getParentFile().mkdirs();
+				}
+
+				file.transferTo(new File(filePath));
+			} catch (IOException e) {
+				e.printStackTrace();
+				throw new BizException("ECOM999", new String[]{"파일 저장 중 오류가 발생하였습니다."});
+			}
+
+			Map<String, Object> p = new HashMap<>();
+			p.put("fileGroupCodeCd", param.get("fileGroupCodeCd"));
+			p.put("fileGroupKey", param.get("fileGroupKey"));
+			p.put("originalFileNm", orgName);
+			p.put("serverFileNm", uuid);
+			p.put("serverFilePath", ABSOLUTE_PATH);
+			p.put("extNm", ext);
+			p.put("userId", param.get("userId"));
+			int seq = dao.insert("common.file.insertFile", p);
+
+			p.put("seq", seq);
+			list.add(p);
+		}
+		return list;
 	}
 
 	/*
