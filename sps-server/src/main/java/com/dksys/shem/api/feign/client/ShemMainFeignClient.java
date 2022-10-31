@@ -33,9 +33,8 @@ public interface ShemMainFeignClient {
 	
 	@RequestMapping(method = RequestMethod.POST, value = "/V1/searchFile.sm")
 	RtnMsg<Map<String, Object>> searchFile(@RequestParam List<String> filesNo) throws BizException;
-	
-	@Bean
-	@Headers("Content-Type: application/json")
+
+//	@Headers("Content-Type: application/json")
 	@RequestMapping(method = RequestMethod.POST, value = "/V1/searchFileTest.sm", consumes = MediaType.APPLICATION_JSON_VALUE)
 	RtnMsg<Map<String, Object>> searchFileTest(@RequestParam String filesNo) throws BizException;
 	
