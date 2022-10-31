@@ -117,8 +117,9 @@
         <!-- jcw 임시 조회 버튼 -->
         <div class="num_search">
             <InputText type="number" v-model="params.prpsNo" placeholder="제안번호"></InputText>
-            <Button class="authority_btn p-button-sm" @click="searchPrpsRegInfo()" label="임시 조회버튼"/>
-            <Button class="authority_btn p-button-sm" @click="searchTest()" label="shem 직접 조회"/>
+            <Button class="authority_btn p-button-sm" @click="searchPrpsRegInfo()" label="임시 조회"/>
+            <Button class="authority_btn p-button-sm" @click="searchFile()" label="shem 직접"/>
+            <Button class="authority_btn p-button-sm" @click="searchFileTest()" label="shem 직접Test"/>
         </div>
     </div>
 </div>
@@ -269,7 +270,21 @@ export default {
         tempBtn() {
             this.panel.disable.prpsClas = !this.panel.disable.prpsClas;
         },
-        searchTest() {
+        searchFileTest() {
+            let $this = this;
+
+            let filesNo = "";
+
+            filesNo = "26";
+            
+            console.log("jcw feign 직접호출 filesNo :: ", filesNo);
+
+            $this.doPost('/V1/searchFileTest.sm', filesNo).then(function(response) {
+                alert(response);
+            });
+
+        },
+        searchFile() {
             let $this = this;
 
             let filesNo = [];
