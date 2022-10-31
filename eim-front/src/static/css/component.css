@@ -373,16 +373,18 @@
     font-size: 12px;
     /* border-bottom: 1px solid #333333; */
     cursor: pointer;
+    margin-right: 4px;
 }
 
 .f_upload_btn .p-fileupload{
     display: inline-block;
 }
 
-.f_upload_btn .p-fileupload .p-button{
+.f_upload_btn .f_icon_bx .p-fileupload .p-button{
     background-color: #002452;
     border: none;
     border-radius: 0px 3px 3px 0px;
+    width: 96px;
 }
 
 .f_upload_btn .p-fileupload .p-button-label{
@@ -390,11 +392,34 @@
 }
 
 /* 파일삭제버튼 서식 */
-.f_upload_btn .p-button.p-button-icon-only.p-button-rounded{
+.f_upload_btn .f_txt_bx .pi-times{
+    background-color: #ffffff;
+    color: #C51F2A;
+}
+.f_upload_btn .f_txt_bx .p-button{
+    border: none;
     width: 25px;
     height: 25px;
+    display: flex;
+    justify-content: center;
+    padding: 8px 12px;
+}
+.f_upload_btn .f_txt_bx .p-button-label{
+    display: none;
 }
 
 .f_upload_btn .p-button.p-button-icon-only{
     padding: 0 !important;
 }
+
+
+
+/* 파일 이름 박스 서식 */
+.f_upload_btn .f_txt_bx{
+    text-align: right;
+    margin-right: 4px;
+    display: flex;
+    align-items: center;
+}
+
+/* 파일 업로드 박스 */

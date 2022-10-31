@@ -408,17 +408,19 @@ export default {
 					<Column field="file" header="파일" headerStyle="width: 16rem">
 						<template #body="row">
 							<div class="f_upload_btn">
-								<span class="f_name">{{
+								<div class="f_txt_bx">
+									<span class="f_name">{{
 									row.data.fileNm ?? '선택된 파일 없음'
-								}}</span>
+									}}</span>
 								<!-- 삭제 버튼 -->
-								<Button
-									class="p-button-rounded p-button-danger p-button-text"
-									icon="pi pi-times"
+									<Button
+									class="pi pi-times"
 									v-if="row.data.fileSeq"
 									@click="deleteFile(row.data)"
-								/>
-								<FileUpload
+									/>
+								</div>
+								<div class="f_icon_bx">
+									<FileUpload
 									mode="basic"
 									name="demo[]"
 									:multiple="false"
@@ -427,7 +429,8 @@ export default {
 									:max-file-size="100000000"
 									@uploader="myUploader($event, row.data)"
 									choose-label="파일선택"
-								/>
+									/>
+								</div>
 							</div>
 						</template>
 					</Column>
