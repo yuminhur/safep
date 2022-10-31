@@ -119,7 +119,8 @@
             <InputText type="number" v-model="params.prpsNo" placeholder="제안번호"></InputText>
             <Button class="authority_btn p-button-sm" @click="searchPrpsRegInfo()" label="임시 조회"/>
             <Button class="authority_btn p-button-sm" @click="searchFile()" label="shem 직접"/>
-            <Button class="authority_btn p-button-sm" @click="searchFileTest()" label="shem 직접Test"/>
+            <Button class="authority_btn p-button-sm" @click="searchFileTest()" label="shem 직접Test"/>            
+            <Button class="authority_btn p-button-sm" @click="searchFileFeign()" label="shem feign"/>
         </div>
     </div>
 </div>
@@ -303,6 +304,36 @@ export default {
             $this.doPost('/V1/searchFile.sm', filesNo).then(function(response) {
                 console.log('jcw searchFile response :: ', response);
                 alert(response);
+            });
+
+        },
+        searchFileFeign() {
+            let $this = this;
+            const params = _.cloneDeep($this.params);
+            
+            // jcw 임시
+            if(!$this.params.prpsNo) {
+                $this.params.prpsNo = 1;
+            }
+            params.prpsNo = $this.params.prpsNo;
+            
+            $this.prpsCntnFileList      = [];
+            $this.imprBefrFileList      = [];
+            $this.imprAftrFileList      = [];
+            $this.atchFileList          = [];
+            $this.delFileList           = [];
+
+            $this.doPost('/sps/prps/prpsReg/searchFileFeign.sp', params).then(function(response) {
+                if ( response.data.rtnCd === '00' )
+                {
+                    $this.prpsInfo          = response.data.rtnData.prpsRegInfo.prpsInfo;
+                    $this.prpsInfo.prpsRegDt= DateUtil.getFormatDate($this.prpsInfo['prpsRegDt'], 'YYYY-MM-DD');
+                    $this.resultSetFile(response.data.rtnData.prpsRegInfo);
+                }
+                else {
+                    $this.alert(response.data.rtnMsg);
+                }
+                $this.controlVisiblePanel();
             });
 
         },
