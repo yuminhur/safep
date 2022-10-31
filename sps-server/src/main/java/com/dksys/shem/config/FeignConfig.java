@@ -1,22 +1,11 @@
 package com.dksys.shem.config;
 
-import java.util.LinkedHashSet;
-
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cloud.openfeign.EnableFeignClients;
-import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
-import org.springframework.security.config.http.SessionCreationPolicy;
-import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-
-import com.dksys.shem.auth.JwtTokenFilter;
 
 @Configuration
 @EnableFeignClients(basePackages = "com.dksys.shem.api.feign.client")
-public class FeignConfig extends WebSecurityConfigurerAdapter
+public class FeignConfig
 {
 //	public static String[] AUTH_SKIP_URIS = new String[] {
 //		"/common/v1/heartbeat",
