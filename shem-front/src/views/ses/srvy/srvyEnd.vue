@@ -64,7 +64,7 @@ export default {
         {
             let $this = this;
             //조회_기간_여부
-            if(moment().isBetween($this.params.rsltSrchPerFr, $this.params.rsltSrchPerTo)){
+            if(DateUtil.isBetween($this.params.rsltSrchPerFr, $this.params.rsltSrchPerTo)){
                 if($this.params.srvyDivCd =='WORK_CHAR')
                 {
                     router.push({name:'ses/srvy/workCharEvlRsltSrch'});

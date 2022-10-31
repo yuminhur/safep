@@ -237,4 +237,27 @@ export const DateUtil = {
             'to': to
         }
     }
+    ,isBetween: function(frDt, toDt) {
+
+        if ( WebUtil.isNull(frDt) || WebUtil.isNull(toDt) ) {
+            return false;
+        }
+
+        let currDt = this.getCurrDate(DATE_FORMAT_WITHOUT_DELIMETER);
+        let _frDt  = frDt;
+        let _toDt  = toDt;
+        if ( frDt.length === 10 ) {
+            _frDt = this.convertDateFormat(frDt.trim());
+        }
+
+        if ( toDt.length === 10 ) {
+            _toDt = this.convertDateFormat(toDt.trim());
+        }
+
+        if ( currDt >= _frDt && currDt <= _toDt ) {
+            return true;
+        } else {
+            return false;
+        }
+    }
 }

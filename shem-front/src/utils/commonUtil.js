@@ -1,6 +1,6 @@
 import { WebUtil } from '@/utils/webUtil.js'
 import { SessionUtil } from '@/utils/sessionUtil.js'
-import { DateUtil } from '@/utils/dateUtil.js'
+import { DateUtil, DATE_FORMAT_WITHOUT_DELIMETER } from '@/utils/dateUtil.js'
 import moment from "moment";
 import { AjaxUtil } from '@/utils/ajaxUtil.js'
 import axios from '@/utils/axiosUtil.js'
@@ -811,7 +811,7 @@ export const ComUtil = {
     },
 
     validSrvyPrcs: function(srvyDivCd) {
-
+        
         const srvyInfo = _.find(SessionUtil.getSrvyTrgtList(), function(srvy) { return srvy.srvyDivCd === srvyDivCd; });
         if ( !srvyInfo )
         {
@@ -819,13 +819,13 @@ export const ComUtil = {
         }
         else
         {
-            if ( srvyInfo.srvyRd === 1 && moment().isBetween(srvyInfo.srvyPerFr, srvyInfo.srvyPerTo) )
+            if ( srvyInfo.srvyRd === 1 && DateUtil.isBetween(srvyInfo.srvyPerFr, srvyInfo.srvyPerTo) )
             {
                 return srvyInfo;
             }
             else
             {
-                if ( moment().isBetween(srvyInfo.retryPerFr, srvyInfo.retryPerTo) )
+                if ( DateUtil.isBetween(srvyInfo.retryPerFr, srvyInfo.retryPerTo) )
                 {
                     return srvyInfo;
                 }
@@ -847,13 +847,13 @@ export const ComUtil = {
         }
         else
         {
-            if ( srvyInfo.srvyRd === 1 && moment().isBetween(srvyInfo.srvyPerFr, srvyInfo.srvyPerTo) )
+            if ( srvyInfo.srvyRd === 1 && DateUtil.isBetween(srvyInfo.srvyPerFr, srvyInfo.srvyPerTo) )
             {
                 return srvyInfo;
             }
             else
             {
-                if ( moment().isBetween(srvyInfo.retryPerFr, srvyInfo.retryPerTo) )
+                if ( DateUtil.isBetween(srvyInfo.retryPerFr, srvyInfo.retryPerTo) )
                 {
                     return srvyInfo;
                 }
