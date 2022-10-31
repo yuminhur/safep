@@ -179,6 +179,10 @@
 							      AND OJ.USAGE_STATE   = 'A'            
 			WHERE    1 = 1
 			AND      ST.DEL_YN = 'N'
+			AND      ST.SRVY_RD = ( SELECT MAX(SRVY_RD)
+			                        FROM   SHEM_HEALTH.TB_SES_SRVY_TRGT X
+			                        WHERE  X.SRVY_NO      = ST.SRVY_NO
+			                        AND    X.TRGT_USER_ID = ST.TRGT_USER_ID)
 			AND      ST.SRVY_NO = #{srvyNo} 
 				<if test="trgtUserOrgFullNm != null and trgtUserOrgFullNm != '' ">
 					 AND OT.UNIT_FULL_NAME LIKE '%'||#{trgtUserOrgFullNm}||'%'                </if>
