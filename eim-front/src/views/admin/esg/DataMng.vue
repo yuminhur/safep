@@ -405,30 +405,44 @@ export default {
 							/>
 						</template>
 					</Column>
-					<Column field="file" header="파일" headerStyle="width: 16rem">
+					<Column field="file" header="파일" header-style="width: 16rem">
 						<template #body="row">
 							<div class="f_upload_btn">
 								<div class="f_txt_bx">
-									<span class="f_name">{{
-									row.data.fileNm ?? '선택된 파일 없음'
-									}}</span>
-								<!-- 삭제 버튼 -->
+									<a
+										class="f_name"
+										:href="`/common/api/public/downloadFile.eim?fileSeq=${row.data.fileSeq}`"
+										:download="row.data.fileNm"
+										v-if="row.data.fileSeq && row.data.fileCrud === 'R'"
+									>
+										{{ row.data.fileNm }}
+									</a>
+									<span
+										class="f_name"
+										v-else-if="
+											row.data.fileCrud === 'C' || row.data.fileCrud === 'U'
+										"
+									>
+										{{ row.data.fileNm }}
+									</span>
+									<span class="f_name" v-else>선택된 파일 없음</span>
+									<!-- 삭제 버튼 -->
 									<Button
-									class="pi pi-times"
-									v-if="row.data.fileSeq"
-									@click="deleteFile(row.data)"
+										class="pi pi-times"
+										v-if="row.data.fileSeq"
+										@click="deleteFile(row.data)"
 									/>
 								</div>
 								<div class="f_icon_bx">
 									<FileUpload
-									mode="basic"
-									name="demo[]"
-									:multiple="false"
-									:auto="true"
-									:custom-upload="true"
-									:max-file-size="100000000"
-									@uploader="myUploader($event, row.data)"
-									choose-label="파일선택"
+										mode="basic"
+										name="demo[]"
+										:multiple="false"
+										:auto="true"
+										:custom-upload="true"
+										:max-file-size="100000000"
+										@uploader="myUploader($event, row.data)"
+										choose-label="파일선택"
 									/>
 								</div>
 							</div>
