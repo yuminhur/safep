@@ -152,12 +152,6 @@ export const SessionUtil = {
 		this.removeLocalStorageData('MENU_AUTH_LIST');
 	},
 
-	setSrvyTrgtList(srvyTrgtList) {
-		this.setLocalStorageData('SRVY_TRGT_LIST', {
-			SRVY_TRGT_LIST: srvyTrgtList,
-		});
-	},
-
 	getSrvyTrgtList() {
 		const data = this.getLocalStorageData('SRVY_TRGT_LIST');
 		if (data) {
