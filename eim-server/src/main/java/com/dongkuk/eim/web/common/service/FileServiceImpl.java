@@ -48,18 +48,16 @@ public class FileServiceImpl implements FileService {
 			// uuid와 확장자 결합
 			String fileNm = uuid;
 			// 파일을 불러올 때 사용할 파일 경로
-			String filePath = ABSOLUTE_PATH + File.separator + fileNm;
+			String filePath = ABSOLUTE_PATH + File.separator;
 
 			try {
-				File f = new File(filePath);
+				File f = new File(filePath, fileNm);
 				if (!f.getParentFile().exists()) {
 					f.getParentFile().mkdirs();
 				}
-
-				file.transferTo(new File(filePath));
+				file.transferTo(f);
 			} catch (Exception e) {
-				e.printStackTrace();
-				log.error("파일 업로드 중 오류가 발생하였습니다.", e);
+				log.error("파일 저장 중 오류가 발생하였습니다.", e);
 				throw new BizException("ECOM999", new String[]{"파일 저장 중 오류가 발생하였습니다."});
 			}
 
