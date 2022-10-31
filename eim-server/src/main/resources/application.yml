@@ -25,4 +25,5 @@ enc:
 
 upload:
   path:
-    absolute: /WEB/WEBTOB/webtob/docs_eim/files
+    absolute: /WAS/JEUS/eim_files
+#    absolute: /WEB/WEBTOB/webtob/docs_eim/files
