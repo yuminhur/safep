@@ -6,10 +6,12 @@
         </div>
         <div class="line"></div>
         <div class="left">
-            <span class="dot_text tit_bottom">제안 내용</span>
-            <Quill :disableYn="disableYn"
+                <span class="dot_text tit_bottom">제안 내용</span>
+            <div  style="clear:both;">
+                <Quill :disableYn="disableYn"
                    v-model:cntn="prpsInfo.prpsCntn"
-            ></Quill>
+                ></Quill>
+            </div>
             <!-- <Textarea :disabled="disableYn" placeholder="제안 내용" v-model="prpsInfo.prpsCntn"></Textarea> -->
         </div>
         <div class="right">
@@ -84,4 +86,5 @@ span{float: left;}
 .left{width:49%;}
 .right{width:49%;}
 Textarea{resize:none; height:150px;}
+
 </style>
