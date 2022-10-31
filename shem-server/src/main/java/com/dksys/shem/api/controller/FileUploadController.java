@@ -83,9 +83,9 @@ public class FileUploadController {
 	}
 	
 	@RequestMapping("/V1/searchFileTest.sm")
-	public RtnMsg<Map<String, Object>> searchFileTest(@RequestParam String filesNo) {
+	public RtnMsg<Map<String, Object>> searchFileTest(@RequestBody Map<String, Object> params) {
 		
-		log.info("shem-server searchFileTest filesNo ::  " + filesNo);
+		log.info("shem-server searchFileTest params ::  " + params);
 		
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();		
 		List<Map<String, Object>> result = new ArrayList<>();
