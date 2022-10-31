@@ -21,7 +21,7 @@ public class ShemMainFeignService {
 	private final Logger log = LogManager.getLogger(this.getClass());	
 	
 	@Autowired
-	private ShemMainFeignClient shemMainfeignClient;	
+	private static ShemMainFeignClient shemMainfeignClient;	
 	
 	public RtnMsg<List<String>> filesUpload(MultipartFile[] files, String subDiv) throws BizException {
 		
