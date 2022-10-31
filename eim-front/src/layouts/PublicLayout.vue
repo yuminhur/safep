@@ -3,9 +3,9 @@
  * 공개 페이지 레이아웃
  */
 
-import PublicHeader from './public/public-header.vue';
-import PublicMain from './public/public-main';
-import PublicFooter from './public/public-footer';
+import PublicHeader from './public/PublicHeader.vue';
+import PublicMain from './public/PublicMain';
+import PublicFooter from './public/PublicFooter';
 
 export default {
 	components: {

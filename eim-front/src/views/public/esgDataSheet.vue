@@ -47,6 +47,7 @@ export default {
 						const categories = response.data.rtnData.categories;
 						const indices = response.data.rtnData.indices;
 						const indexYears = response.data.rtnData.indexYears;
+						const files = response.data.rtnData.files;
 
 						indices.forEach((row) => {
 							years.forEach((y) => {
@@ -55,6 +56,9 @@ export default {
 								);
 								row['data_' + y.year] = data?.dataText ?? null;
 							});
+							const file = files.find((o) => o.fileGroupKey == row.indexSeq);
+							row.fileSeq = file?.fileSeq ?? null;
+							row.fileNm = file?.originalFileNm ?? null;
 						});
 
 						categories.map(() => {
@@ -120,7 +124,7 @@ export default {
 				off-label="전체 닫기"
 				on-icon="pi pi-arrow-down"
 				off-icon="pi pi-arrow-up"
-				@click="ui.isAllCollapsed != ui.isAllCollapsed"
+				@click="ui.isAllCollapsed !== ui.isAllCollapsed"
 			/>
 		</div>
 
@@ -181,9 +185,15 @@ export default {
 										{{ getIndexYearText(item, y.year) }}
 									</td>
 									<td class="align_center files_btn">
-										<!--										<a href="#href" title="파일 다운로드">-->
-										<!--											<i class="pi pi-file"></i>-->
-										<!--										</a>-->
+										<a
+											:href="`/common/api/public/downloadFile.eim?fileSeq=${item.fileSeq}`"
+											class="f_name"
+											:title="item.fileNm"
+											:download="item.fileNm"
+											v-if="item.fileSeq"
+										>
+											<i class="pi pi-file"></i>
+										</a>
 									</td>
 									<td class="align_center link_btn">
 										<a

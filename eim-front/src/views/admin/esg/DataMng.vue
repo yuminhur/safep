@@ -318,8 +318,8 @@ export default {
 					<Column
 						field="crud"
 						header="상태"
-						headerStyle="width: 4rem"
-						bodyStyle="color: red"
+						header-style="width: 4rem"
+						body-style="color: red"
 					>
 						<template #body="row">
 							{{ getStateText(row.data) }}
@@ -327,9 +327,14 @@ export default {
 					</Column>
 					<Column field="categoryNm" header="카테고리"></Column>
 					<Column field="keyIssueNm" header="키 이슈"></Column>
-					<Column field="indexNm" header="인덱스" bodyStyle="text-align:left" />
+					<Column
+						field="indexNm"
+						header="인덱스"
+						body-style="text-align:left"
+						header-style="width: 16rem"
+					/>
 					<!-- <Column field="indexDesc" header="Index 정의 및 참고사항" />-->
-					<Column field="unitCodeNm" header="단위" />
+					<Column field="unitCodeNm" header="단위" header-style="width: 6rem" />
 					<Column field="dataType" header="데이터 형식">
 						<template #body="row">
 							<Dropdown
@@ -359,7 +364,7 @@ export default {
 								v-if="row.data.dataType === 'TXT'"
 								v-model="row.data[col.field]"
 								type="text"
-								style="width: 10em"
+								style="width: 8em"
 								@change="changeRowState(row.data)"
 							/>
 							<InputNumber
@@ -369,7 +374,7 @@ export default {
 								:min-fraction-digits="0"
 								:max-fraction-digits="3"
 								input-class="p-inputtext-sm"
-								input-style="width: 10em; text-align: right"
+								input-style="width: 8em; text-align: right"
 								@input="changeRowState(row.data)"
 							/>
 							<Checkbox
@@ -425,7 +430,11 @@ export default {
 							</div>
 						</template>
 					</Column>
-					<Column field="linkUrl" header="링크" headerStyle="min-width: 6rem">
+					<Column
+						field="linkUrl"
+						header="링크"
+						header-style="min-width: 6rem; width: 8rem;"
+					>
 						<template #body="row">
 							<InputText
 								v-model="row.data.linkUrl"
@@ -437,7 +446,7 @@ export default {
 						</template>
 					</Column>
 					<!--					<Column field="createId" header="등록자" headerStyle="width: 8rem" />-->
-					<Column field="updateId" header="수정자" headerStyle="width: 8rem" />
+					<Column field="updateId" header="수정자" header-style="width: 8rem" />
 					<template #empty>
 						{{ noDataBase }}
 					</template>

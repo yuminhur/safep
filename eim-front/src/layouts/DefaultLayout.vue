@@ -3,15 +3,15 @@
  * 기본 관리자 레이아웃
  */
 
-import AdminHeader from './admin/admin-header.vue';
-import AdminMain from './admin/admin-main';
-// import FooterSlot from '@/slot/footerSlot.vue';
+import AdminHeader from './admin/AdminHeader.vue';
+import AdminMain from './admin/AdminMain.vue';
+// import AdminFooter from './admin/AdminFooter.vue';
 
 export default {
 	components: {
 		AdminHeader,
 		AdminMain,
-		// FooterSlot
+		// AdminFooter
 	},
 };
 </script>

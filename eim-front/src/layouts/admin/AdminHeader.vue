@@ -80,7 +80,7 @@ export default {
 						v-for="gnb in gnbList"
 						:key="gnb.menuCd"
 					>
-						<a href="#">{{ gnb.menuNm }}</a>
+						<a href="#none" @click.prevent>{{ gnb.menuNm }}</a>
 						<div class="sub_menu">
 							<template v-for="lnb in lnbList" :key="lnb.menuCd">
 								<a

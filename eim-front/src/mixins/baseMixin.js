@@ -1,13 +1,8 @@
-// import * as types from '@/store/mutation-types'
 import { SessionUtil } from '@/utils/sessionUtil.js';
 import { WebUtil } from '@/utils/webUtil.js';
 import { DateUtil, YEAR_FORMAT } from '@/utils/dateUtil.js';
-// import { AjaxUtil } from '@/utils/ajaxUtil.js'
 import axios from '@/utils/axiosUtil.js';
 import moment from 'moment';
-import store from '@/store';
-import * as types from '@/store/mutation-types';
-import router from '@/router';
 
 // mixin 객체 생성
 const baseMixin = {
