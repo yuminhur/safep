@@ -16,6 +16,8 @@
                                 ></div>
                                 <div style=" width:100%; display:inline-block; text-align:left;margin-left:8px;">{{getSafeGradNm(slotProps.value)}}</div>
                             </div>
+                            <div v-else>
+                            </div>
                         </template>
                         <template #option="slotProps">
                                 <div style="width:12px; height:12px; display:inline-block; border-radius:20px;"
@@ -102,6 +104,10 @@ export default {
             let $this = this;
             $this.$parent.clickMyImprYn();
         },
+        getSafeGradNm(cdVal) {
+            let $this = this;
+            return( _.filter($this.safeGradCdList, function(item) { return item.cdVal === cdVal; })[0].cdNm);
+        }
     },
     watch: {
         'prpsParams.prpsNo'(nv, ov) {
