@@ -276,6 +276,8 @@ export default {
 
             filesNo.push("25");
             filesNo.push("26");
+            
+            console.log("jcw feign 직접호출 filesNo :: ", filesNo);
 
             $this.doPost('/V1/searchFile.sm', filesNo).then(function(response) {
                 alert(response);
