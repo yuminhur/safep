@@ -52,6 +52,10 @@ public class PrpsRegServiceImpl implements PrpsRegService {
 		log.info("jcw filesNo :: {} ", filesNo);
 
 		// 임시 주석
+		if ( filesNo != null && filesNo.size() > 0 ) {
+			RtnMsg<Map<String, Object>> rtnMsgTest = shemMainFeignService.searchFileInfo(filesNo.get(0));
+		}
+		
 //		RtnMsg<Map<String, Object>> rtnMsg = shemMainFeignService.searchFile(filesNo);
 		
 		// jcw 임시

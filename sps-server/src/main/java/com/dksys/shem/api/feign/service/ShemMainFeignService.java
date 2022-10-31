@@ -70,6 +70,18 @@ public class ShemMainFeignService {
 		return rtnMsg;
 	}
 	
+	public RtnMsg<Map<String, Object>> searchFileInfo(String filesNo) throws BizException {
+		
+		log.info("searchFileInfo Service");
+		log.debug("shemMainFeignService(filesNo얌)"+filesNo);
+		
+		RtnMsg<Map<String, Object>> rtnMsg = shemMainfeignClient.searchFileInfo(filesNo);
+		
+		log.info("jcw searchFileInfo FS reuslt :: {} ", rtnMsg.getRtnData());
+		
+		return rtnMsg;
+	}
+	
 	public RtnMsg<Map<String, Object>> deleteFiles(List<String> filesNo) throws BizException {
 		
 		log.info("deleteFiles Service");

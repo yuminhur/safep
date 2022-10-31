@@ -4,9 +4,9 @@ import java.util.List;
 import java.util.Map;
 
 import org.springframework.cloud.openfeign.FeignClient;
-import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -17,8 +17,6 @@ import org.springframework.web.multipart.MultipartFile;
 import com.dksys.shem.api.domain.RtnMsg;
 import com.dksys.shem.config.FeignConfig;
 import com.dksys.shem.exception.BizException;
-
-import feign.Headers;
 
 /*@EnableFeignClients(basePackages = "com.dksys.shem.api.feign.client")
 @Configuration*/
@@ -36,6 +34,9 @@ public interface ShemMainFeignClient {
 	@RequestMapping(method = RequestMethod.POST, value = "/V1/searchFile.sm")
 	RtnMsg<Map<String, Object>> searchFile(@RequestParam List<String> filesNo) throws BizException;
 
+	@GetMapping(value = "/V1/searchFileInfo.sm")
+	RtnMsg<Map<String, Object>> searchFileInfo(@RequestParam String filesNo) throws BizException;
+	
 //	@Headers("Content-Type: application/json")
 //	@RequestMapping(method = RequestMethod.POST, value = "/V1/searchFileTest.sm", consumes = MediaType.APPLICATION_JSON_VALUE)
 //	RtnMsg<Map<String, Object>> searchFileTest(@RequestParam String filesNo) throws BizException;
