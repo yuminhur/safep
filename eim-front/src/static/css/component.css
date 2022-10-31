@@ -359,3 +359,42 @@
 .allview_btn .p-togglebutton.p-button:not(.p-disabled):not(.p-highlight):hover .pi-arrow-up{
     color: #002452;
 }
+
+/* 파일선택 버튼 서식 */
+.f_upload_btn{
+    display: flex;
+    align-items: center;
+    justify-content: right;
+    border: 1px solid #e3e3e3;
+    border-radius: 4px;
+}
+
+.f_upload_btn span.f_name{
+    font-size: 12px;
+    /* border-bottom: 1px solid #333333; */
+    cursor: pointer;
+}
+
+.f_upload_btn .p-fileupload{
+    display: inline-block;
+}
+
+.f_upload_btn .p-fileupload .p-button{
+    background-color: #002452;
+    border: none;
+    border-radius: 0px 3px 3px 0px;
+}
+
+.f_upload_btn .p-fileupload .p-button-label{
+    font-size: 12px;
+}
+
+/* 파일삭제버튼 서식 */
+.f_upload_btn .p-button.p-button-icon-only.p-button-rounded{
+    width: 25px;
+    height: 25px;
+}
+
+.f_upload_btn .p-button.p-button-icon-only{
+    padding: 0 !important;
+}

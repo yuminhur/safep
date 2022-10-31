@@ -12,6 +12,7 @@ import Checkbox from 'primevue/checkbox';
 import InputNumber from 'primevue/inputnumber';
 import Button from 'primevue/button';
 import Dialog from 'primevue/dialog';
+import FileUpload from 'primevue/fileupload';
 
 export default {
 	components: {
@@ -23,6 +24,7 @@ export default {
 		Checkbox,
 		Button,
 		Dialog,
+		FileUpload,
 	},
 	data() {
 		return {
@@ -366,7 +368,23 @@ export default {
 							/>
 						</template>
 					</Column>
-					<Column field="file" header="파일" headerStyle="width: 6rem" />
+					<Column field="file" header="파일" headerStyle="width: 16rem">
+						<template #body="row">
+							<div class="f_upload_btn">
+								<span class="f_name">선택된 파일 없음</span>
+								<Button icon="pi pi-times" class="p-button-rounded p-button-danger p-button-text" />
+								<FileUpload
+								mode="basic"
+								name="demo[]"
+								url="./upload.php"
+								:max-file-size="1000000"
+								@upload="onUpload"
+								:auto="true"
+								choose-label="파일선택"
+								/>
+							</div>
+						</template>
+					</Column>
 					<Column field="linkUrl" header="링크" headerStyle="min-width: 6rem">
 						<template #body="row">
 							<InputText
