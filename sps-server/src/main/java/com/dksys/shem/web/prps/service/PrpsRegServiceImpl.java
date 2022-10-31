@@ -52,11 +52,11 @@ public class PrpsRegServiceImpl implements PrpsRegService {
 		log.info("jcw filesNo :: {} ", filesNo);
 
 		// 임시 주석
-		RtnMsg<Map<String, Object>> rtnMsg = shemMainFeignService.searchFile(filesNo);
+//		RtnMsg<Map<String, Object>> rtnMsg = shemMainFeignService.searchFile(filesNo);
 		
 		// jcw 임시
 //		String fileNo = "25";
-//		RtnMsg<Map<String, Object>> rtnMsg = shemMainFeignService.searchFileTest(fileNo);
+		RtnMsg<Map<String, Object>> rtnMsg = shemMainFeignService.searchFileTest(params);
 
 		List<Map<String, Object>> filesList = new ArrayList<>();
 		log.info("jcw filesNo rtnMsg :: {} ", rtnMsg);

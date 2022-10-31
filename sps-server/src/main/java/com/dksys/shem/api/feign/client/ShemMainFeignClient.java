@@ -7,6 +7,7 @@ import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -35,8 +36,11 @@ public interface ShemMainFeignClient {
 	RtnMsg<Map<String, Object>> searchFile(@RequestParam List<String> filesNo) throws BizException;
 
 //	@Headers("Content-Type: application/json")
+//	@RequestMapping(method = RequestMethod.POST, value = "/V1/searchFileTest.sm", consumes = MediaType.APPLICATION_JSON_VALUE)
+//	RtnMsg<Map<String, Object>> searchFileTest(@RequestParam String filesNo) throws BizException;
+	
 	@RequestMapping(method = RequestMethod.POST, value = "/V1/searchFileTest.sm", consumes = MediaType.APPLICATION_JSON_VALUE)
-	RtnMsg<Map<String, Object>> searchFileTest(@RequestParam String filesNo) throws BizException;
+	RtnMsg<Map<String, Object>> searchFileTest(@RequestBody Map<String, Object> params) throws BizException;
 	
 	@RequestMapping(method = RequestMethod.POST, value = "/V1/deleteFiles.sm")
 	RtnMsg<Map<String, Object>> deleteFiles(@RequestParam List<String> filesNo) throws BizException;

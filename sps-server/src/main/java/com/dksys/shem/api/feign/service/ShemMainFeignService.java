@@ -21,7 +21,7 @@ public class ShemMainFeignService {
 	private final Logger log = LogManager.getLogger(this.getClass());	
 	
 	@Autowired
-	private static ShemMainFeignClient shemMainfeignClient;	
+	private ShemMainFeignClient shemMainfeignClient;	
 	
 	public RtnMsg<List<String>> filesUpload(MultipartFile[] files, String subDiv) throws BizException {
 		
@@ -39,29 +39,29 @@ public class ShemMainFeignService {
 		return rtnMsg;
 	}
 	
-	public RtnMsg<Map<String, Object>> searchFileTest(String filesNo) throws BizException {
+	public RtnMsg<Map<String, Object>> searchFileTest(Map<String, Object> params) throws BizException {
 		
-		log.info("filesUpload Service");
-		log.debug("shemMainFeignService(filesNo얌)"+filesNo);
+		log.info("searchFileTest Service");
+		log.debug("shemMainFeignService(params얌)"+params);
 		
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
 		
-		rtnMsg = shemMainfeignClient.searchFileTest(filesNo);
+		rtnMsg = shemMainfeignClient.searchFileTest(params);
 		
-		log.info("jcw searchFile FS reuslt :: {} ", rtnMsg.getRtnData());
+		log.info("jcw searchFileTest FS reuslt :: {} ", rtnMsg.getRtnData());
 		
 		return rtnMsg;
 	}	
 	
 	public RtnMsg<Map<String, Object>> searchFile(List<String> filesNo) throws BizException {
 		
-		log.info("filesUpload Service");
+		log.info("searchFile Service");
 		log.debug("shemMainFeignService(filesNo얌)"+filesNo);
 		
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
 		
 		if(filesNo.size() != 0) {
-			log.info("jcw searchFile FS if ");
+			log.info("jcw searchFile FS if {} ", filesNo);
 			rtnMsg = shemMainfeignClient.searchFile(filesNo);
 		}
 		
