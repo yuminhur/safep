@@ -3,14 +3,18 @@
         <!--<h1>개선 전 imprBefr</h1>-->
         <div class="left">
             <div class="dot_text">개선 전</div>
-            <Textarea   :disabled="disableYn" v-model="imprBefrCntn"></Textarea>
+            <Quill :disableYn="disableYn"
+                   v-model:cntn="prpsInfo.imprBefrCntn"
+            ></Quill>
+            <!-- <Textarea   :disabled="disableYn" v-model="imprBefrCntn"></Textarea> -->
         </div>
-        <div class="right2">
+        <div class="right">
             <div class="dot_text">개선 전 사진</div>
             <FileUpload 
-                :disabled="disableYn" 
-                @select="getFiles" 
+                :multiple="true"
+                v-model:disabled="disableYn"
                 v-model:tmpFiles="imprBefrFileList"
+                @select="getFiles" 
                 @remove="getRemoveFiles"
                 :maxFileSize="1000000" 
                 :fileLimit="10"
@@ -25,15 +29,16 @@ import baseMixins from '@/views/mixins/baseMixins.vue'
 import { WebUtil } from '@/utils/webUtil.js'
 import Textarea    from 'primevue/textarea'
 import FileUpload  from '@/components/upload/FileUpload.vue'
+import Quill            from '@/components/editor/quill.vue'
 
 export default {
     mixins    : [baseMixins]
   , components: 
         {  Textarea
          , FileUpload
-        }
+         , Quill }
   , props     : {
-        imprBefrCntn: Object,
+        prpsInfo: Object,
         imprBefrFileList : Object,
         delFileList: Object,
         disableYn: Boolean,
@@ -72,9 +77,8 @@ export default {
 }
 </script>
 <style scoped>
-.left_wrap{width:50%;float: left;}
 span{float: left;}
-.left{width:98%;}
-.right2{width:98%;}
+.left{width:49%;}
+.right{width:49%;}
 Textarea{resize:none; height:150px;}
 </style>

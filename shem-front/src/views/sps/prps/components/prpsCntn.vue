@@ -2,18 +2,21 @@
     <div class="report_form">
         <div class="report_tit">
             <div class="dot_text">제목</div>
-            <InputText  :disabled="disableYn" placeholder="제목" v-model="prpsInfo.prpsTitl"/>
+            <InputText  :disabled="true" placeholder="제목" v-model="prpsInfo.prpsTitl"/>
         </div>
         <div class="line"></div>
         <div class="left">
             <span class="dot_text tit_bottom">제안 내용</span>
-            <Textarea :disabled="disableYn" placeholder="제안 내용" v-model="prpsInfo.prpsCntn"></Textarea>
+            <Quill :disableYn="disableYn"
+                   v-model:cntn="prpsInfo.prpsCntn"
+            ></Quill>
+            <!-- <Textarea :disabled="disableYn" placeholder="제안 내용" v-model="prpsInfo.prpsCntn"></Textarea> -->
         </div>
         <div class="right">
             <div class="dot_text tit_bottom">사진</div>
             <FileUpload
                 :multiple="true"
-                :disabled="disableYn"
+                v-model:disabled="disableYn"
                  v-model:tmpFiles="prpsCntnFileList"
                 @select="getFiles"
                 @remove="getRemoveFiles"
@@ -30,13 +33,15 @@ import baseMixins       from '@/views/mixins/baseMixins.vue'
 import InputText        from 'primevue/inputtext' 
 import Textarea         from 'primevue/textarea'
 import FileUpload       from '@/components/upload/FileUpload.vue'
+import Quill            from '@/components/editor/quill.vue'
 
 export default {
     mixins: [baseMixins]
   , components: {
         InputText
       , Textarea 
-      , FileUpload }
+      , FileUpload
+      , Quill }
   , props : {
         prpsInfo: Object,
         prpsCntnFileList: Object,
@@ -48,7 +53,7 @@ export default {
   , data() {
 		return {
             params: {
-                prpsNo: ''  
+                prpsNo: ''
             }
         }
     },
