@@ -10,7 +10,7 @@
             <!-- <Textarea   :disabled="disableYn" v-model="prpsInfo.imprAftrCntn"></Textarea> -->
         </div>
         <div class="right">
-            <div class="dot_text">개선 전 사진</div>
+            <div class="dot_text">개선 후 사진</div>
             <FileUpload 
                 :multiple="true"
                 v-model:disabled="disableYn"

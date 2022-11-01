@@ -332,17 +332,19 @@ export default {
             
             console.log('jcw savePrpsRegInfo 저장 전 prpsCntnFileList! :: ', $this.prpsCntnFileList);
             console.log('jcw savePrpsRegInfo 저장 전 prpsInfo! :: ', $this.prpsInfo);
+            console.log('jcw savePrpsRegInfo 저장 전 formData.getHeaders()! :: ', formData.getHeaders());
 
             formData.append("params", new Blob([JSON.stringify($this.prpsInfo)] , {type: "application/json"}));
                 
-            $this.doPostForm('/sps/prps/prpsReg/savePrpsRegInfo.sp', formData).then(function(response) {
+            $this.doPostForm('/sps/prps/prpsReg/savePrpsRegInfo.sp', formData,  {headers: formData.getHeaders()}).then(function(response) {
                 if ( response.data.rtnCd === '00' ) {
+                    console.log(response);  
                     $this.alert("저장되었습니다.");
                 } else {
                     console.log(response);
                     $this.alert(response.data.rtnMsg);
                 }
-            });
+            }); 
         },
         deletePrpsInfo() {
 
