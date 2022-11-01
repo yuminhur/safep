@@ -320,10 +320,10 @@ export default {
             // return false;
 
             const formData = new FormData();
-            $this.prpsCntnFileList.forEach(item => formData.append("cntnFiles", item)); 
-            $this.imprBefrFileList.forEach(item => formData.append("befrFiles", item));
-            $this.imprAftrFileList.forEach(item => formData.append("aftrFiles", item));
-            $this.atchFileList.forEach(item => formData.append("atchFiles", item));
+            $this.prpsCntnFileList.forEach(item => formData.append("cntnFiles", item, {headers: {'Content-Type': 'multipart/form-data'}})); 
+            $this.imprBefrFileList.forEach(item => formData.append("befrFiles", item, {headers: {'Content-Type': 'multipart/form-data'}}));
+            $this.imprAftrFileList.forEach(item => formData.append("aftrFiles", item, {headers: {'Content-Type': 'multipart/form-data'}}));
+            $this.atchFileList.forEach(item => formData.append("atchFiles", item, {headers: {'Content-Type': 'multipart/form-data'}}));
 
             $this.prpsInfo.prpsPrcsStatCd = prpsPrcsStatCd;
             $this.prpsInfo.prpsRegDt = DateUtil.getFormatDate($this.prpsInfo.prpsRegDt, 'YYYYMMDD');
@@ -335,7 +335,7 @@ export default {
 
             formData.append("params", new Blob([JSON.stringify($this.prpsInfo)] , {type: "application/json"}));
                 
-            $this.doPost('/sps/prps/prpsReg/savePrpsRegInfo.sp', formData, {headers: {'Content-Type': 'multipart/form-data'}}).then(function(response) {
+            $this.doPost('/sps/prps/prpsReg/savePrpsRegInfo.sp', formData).then(function(response) {
                 if ( response.data.rtnCd === '00' ) {
                     $this.alert("저장되었습니다.");
                 } else {
