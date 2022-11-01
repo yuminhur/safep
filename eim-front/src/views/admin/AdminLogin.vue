@@ -3,8 +3,6 @@
  * 관리자 > 로그인
  */
 
-import * as types from '@/store/mutation-types';
-import { SessionUtil } from '@/utils/sessionUtil';
 import { ComUtil } from '@/utils/commonUtil.js';
 
 export default {
@@ -18,7 +16,6 @@ export default {
 		};
 	},
 	mounted() {
-		console.log(this.$route);
 		this.init();
 	},
 	methods: {

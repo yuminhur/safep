@@ -217,7 +217,7 @@ const baseMixin = {
 		},
 
 		doPostForm(url, data) {
-			return axios.postForm(url, data, {
+			return axios.post(url, data, {
 				headers: {
 					'Content-Type': 'multipart/form-data',
 				},
