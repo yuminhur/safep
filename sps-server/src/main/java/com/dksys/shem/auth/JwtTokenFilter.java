@@ -2,6 +2,7 @@ package com.dksys.shem.auth;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Enumeration;
 import java.util.List;
 
 import javax.servlet.FilterChain;
@@ -43,11 +44,20 @@ public class JwtTokenFilter extends GenericFilterBean
 		HttpServletRequest  servletRequest  = (HttpServletRequest)  request;
 		HttpServletResponse servletResponse = (HttpServletResponse) response;
 		
-		log.info("jcw doFilter  request :: {} ", request);
+		log.info("jcw doFilter  request.getContentType :: {} ", request.getContentType());
 		log.info("jcw doFilter  response :: {} ", response);
 		log.info("jcw doFilter  chain :: {} ", chain);
 		
-		log.info("jcw doFilter  servletRequest :: {} ", servletRequest);
+		Enumeration enu = servletRequest.getAttributeNames();
+		while( enu.hasMoreElements() ) {
+			log.info("jcw doFilter  servletRequest :: {} ", servletRequest.getAttribute((String)enu.nextElement()));			
+		}
+		
+		Enumeration enu1 = servletRequest.getParameterNames();
+		while( enu1.hasMoreElements() ) {
+			log.info("jcw doFilter  servletRequest :: {} ", servletRequest.getParameter((String)enu1.nextElement()));			
+		}
+		
 		log.info("jcw doFilter  servletResponse :: {} ", servletResponse);
 		
 		String uri = servletRequest.getRequestURI();
