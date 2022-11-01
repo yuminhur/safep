@@ -1,12 +1,12 @@
 spring:
   application:
     name: eim-server
-#  servlet:
-#    multipart:
-#      file-size-threshold: 128K
-      #      location: /WEB/WEBTOB/webtob/docs_eim/files/temp
-#      max-file-size: 100MB
-#      max-request-size: 100MB
+  servlet:
+    multipart:
+      #file-size-threshold: 128K
+      #location: /WEB/WEBTOB/webtob/docs_eim/files/temp
+      max-file-size: 100MB
+      max-request-size: 100MB
 
 server:
   port: 8450
@@ -26,4 +26,3 @@ enc:
 upload:
   path:
     absolute: /WAS/JEUS/eim_files
-#    absolute: /WEB/WEBTOB/webtob/docs_eim/files
