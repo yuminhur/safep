@@ -1,10 +1,8 @@
-// const { defineConfig } = require('@vue/cli-service')
-// module.exports = defineConfig({
-//   transpileDependencies: true
-// })
-
-module.exports = {
-	// publicPath: '/eim/',
+// vue.config.js
+const { defineConfig } = require('@vue/cli-service');
+module.exports = defineConfig({
+	transpileDependencies: true,
+	// publicPath: process.env.NODE_ENV === "production" ? "/" : "/",
 	lintOnSave: false,
 	pages: {
 		index: {
@@ -12,6 +10,8 @@ module.exports = {
 			entry: 'src/main.js',
 		},
 	},
+
+	// 개발
 	devServer: {
 		client: {
 			// eslint 검사 오류 시 오버레이로 덮기
@@ -27,4 +27,11 @@ module.exports = {
 			},
 		},
 	},
-};
+
+	// 브라우저 js cache 방지
+	filenameHashing: true,
+	configureWebpack: (config) => {
+		config.output.filename = 'js/[name].[hash].js';
+		config.output.chunkFilename = 'js/[name].[hash].js';
+	},
+});
