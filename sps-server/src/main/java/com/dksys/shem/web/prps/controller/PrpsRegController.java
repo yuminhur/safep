@@ -10,7 +10,6 @@ import org.springframework.cloud.openfeign.EnableFeignClients;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
@@ -57,7 +56,7 @@ public class PrpsRegController {
 		
 	}
 
-	@RequestMapping(value ="/sps/prps/prpsReg/savePrpsRegInfo.sp", method = RequestMethod.POST)
+	@RequestMapping("/sps/prps/prpsReg/savePrpsRegInfo.sp")
 	public RtnMsg<Map<String, Object>> savePrpsRegInfo(@RequestPart(value="cntnFiles",required=false) MultipartFile[] cntnFiles
 													, @RequestPart(value="befrFiles",required=false) MultipartFile[] befrFiles
 													, @RequestPart(value="aftrFiles",required=false) MultipartFile[] aftrFiles
