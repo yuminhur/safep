@@ -197,8 +197,9 @@ export default {
                                 key : item.srvyNo               
                               , data: { workAreaNm   : ''  
                                       , cplUserCnt   : ''               
-                                      , incplUserCnt  : ''
-                                      , cplPer       : ''                                    
+                                      , incplUserCnt : ''
+                                      , cplPer       : ''
+                                      , srvyPerTo    : ''                                    
                                       , notiTypeCdNm : ''              
                                       , notiTypeCd   : ''              
                                       , sendDt       : ''          
@@ -252,6 +253,7 @@ export default {
                                     , trgtUserCnt  : item.trgtUserCnt                
                                     , workArea     : item.workAreaCd      
                                     , srvyNo       : item.srvyNo    
+                                    , srvyPerTo    : $this.codes.evlExecStatList[idx].data.srvyPerTo                                    
                             }
                         }
                         $this.codes.evlExecStatList[idx].children.push(childNode);
@@ -296,7 +298,7 @@ export default {
                     $this.params.expandedKeys = {};                    
                 }
                 else{
-                    //$this.alert(response.data.rtnMsg);    
+                    $this.alert(response.data.rtnMsg);    
                 }
             }, function() {
                 $this.process = false;
@@ -306,20 +308,33 @@ export default {
       , sendDtCheck(node){
             let $this = this;
 
-            let parent = $this.codes.evlExecStatList.filter(item => item.data.srvyNo == node.data.srvyNo &&(item.data.mailSendAvailYn == 'N' || item.data.srvyEndYn == 'Y'));
-            if ( node.data.workArea === '00') {
-                if(node.data.mailSendAvailYn == 'N' ||node.data.srvyEndYn == 'Y'){
-                    return true;
-                } else {
-                    return false;
-                }
-            } else {
-                if(parent.length > 0 || (node.data.notiTypeCd=='MAIL' && (node.data.sendDt != null && $this.params.todayDt == node.data.sendDt.substr(0,10).replaceAll('-','')))){  
-                    return true;
-                }else{
-                    return false;
-                }
+            if(node.data.srvyPerTo.substr(0,10).replaceAll('-','') < $this.params.todayDt){
+                return true
             }
+            // if((node.data.sendDt != null && node.data.sendDt != '') && node.data.sendDt.substr(0,10).replaceAll('-','') == $this.params.todayDt ){
+            //     return true
+            // }
+            // let parents = $this.codes.evlExecStatList.filter(item => item.key == node.key)[0];
+            
+            // if((parents.data.sendDt != null && parents.data.sendDt != '') && parents.data.sendDt.substr(0,10).replaceAll('-','') == $this.params.todayDt ){
+            //     return true
+            // }
+            //자식이 모두 비활성화면 부모도 비활성화
+            // console.log(node)
+            // let parent = $this.codes.evlExecStatList.filter(item => item.data.srvyNo == node.data.srvyNo &&(item.data.mailSendAvailYn == 'N' || item.data.srvyEndYn == 'Y'));
+            // if ( node.data.workArea === '00') {
+            //     if(node.data.mailSendAvailYn == 'N' ||node.data.srvyEndYn == 'Y'){
+            //         return true;
+            //     } else {
+            //         return false;
+            //     }
+            // } else {
+            //     if(parent.length > 0 || (node.data.notiTypeCd=='MAIL' && (node.data.sendDt != null && $this.params.todayDt == node.data.sendDt.substr(0,10).replaceAll('-','')))){  
+            //         return true;
+            //     }else{
+            //         return false;
+            //     }
+            // }
       }
         //설문명 검색
       , async searchSrvyNm(){
