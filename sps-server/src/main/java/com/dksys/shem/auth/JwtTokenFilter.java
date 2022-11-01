@@ -43,6 +43,13 @@ public class JwtTokenFilter extends GenericFilterBean
 		HttpServletRequest  servletRequest  = (HttpServletRequest)  request;
 		HttpServletResponse servletResponse = (HttpServletResponse) response;
 		
+		log.info("jcw doFilter  request :: {} ", request);
+		log.info("jcw doFilter  response :: {} ", response);
+		log.info("jcw doFilter  chain :: {} ", chain);
+		
+		log.info("jcw doFilter  servletRequest :: {} ", servletRequest);
+		log.info("jcw doFilter  servletResponse :: {} ", servletResponse);
+		
 		String uri = servletRequest.getRequestURI();
 		
 		boolean isSkipAuth = false;
