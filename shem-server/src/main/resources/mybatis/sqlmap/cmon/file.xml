@@ -57,7 +57,7 @@
 	   FROM   SHEM_MAIN.TB_SHEM_FILE
 	   WHERE  1=1
 	   AND    DEL_YN = 'N'
-	   AND    FILE_NO = #{fileNo}
+	   AND    FILE_NO = ${fileNo}
     </select>
     
 </mapper>
