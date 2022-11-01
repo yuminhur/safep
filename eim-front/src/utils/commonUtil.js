@@ -2,7 +2,6 @@ import { WebUtil } from '@/utils/webUtil.js';
 import { SessionUtil } from '@/utils/sessionUtil.js';
 import { DateUtil } from '@/utils/dateUtil.js';
 import moment from 'moment';
-// import { AjaxUtil } from '@/utils/ajaxUtil.js';
 import axios from '@/utils/axiosUtil.js';
 import store from '@/store';
 import * as types from '@/store/mutation-types';
@@ -421,7 +420,7 @@ export const ComUtil = {
 	isValidBizRegNo: function (val) {
 		var result = false;
 
-		if (onlyNumCheck(val).length == 10) result = true;
+		if (this.onlyNumCheck(val).length == 10) result = true;
 		return result;
 	},
 
@@ -431,13 +430,13 @@ export const ComUtil = {
 		if (WebUtil.isNotNull(val)) {
 			switch (type) {
 				case 'email':
-					return isValidEmail(val);
+					return this.isValidEmail(val);
 				case 'phone':
-					return isValidPhoneNumber(val);
+					return this.isValidPhoneNumber(val);
 				case 'bizno':
-					return isValidBizRegNo(val);
+					return this.isValidBizRegNo(val);
 				case 'mxlen':
-					if (size > 0) return val == limitCharSize(val, size);
+					if (size > 0) return val == this.limitCharSize(val, size);
 					break;
 				default:
 					break;
@@ -769,29 +768,6 @@ export const ComUtil = {
 		return WebUtil.isNotNull(SessionUtil.getUserId());
 	},
 
-	/**
-	 * AjaxUtil 사용 로그아웃
-	 **/
-	// logout : function() {
-	//     let $this = this;
-	//     AjaxUtil.post({
-	//         url: '/logout.eim',
-	//         loadYn : false,
-	//         reqType: "json",
-	//         success: function(response) {
-	//             if ( response.rtnCd === '00' ) {
-	//                 $this.clearSession();
-	//             }
-	//         },
-	//         error: function(errMsg, response) {
-
-	//         },
-	//         complete : function() {
-
-	//         }
-	//     });
-	// },
-
 	login: function (params) {
 		let $this = this;
 
@@ -816,9 +792,6 @@ export const ComUtil = {
 					store.commit(types.ROLE_CD, response.data.rtnData.userInfo.roleCd);
 					store.commit(types.USER_ID, response.data.rtnData.userInfo.userId);
 					store.commit(types.USER_NM, response.data.rtnData.userInfo.empNm);
-					// console.log(SessionUtil.getUserInfo());
-					// console.log(SessionUtil.getMenuAuthList());
-					// console.log(SessionUtil.getSrvyTrgtList());
 					router.replace('/esg/dataMng');
 				} else {
 					WebUtil.alert(response.data.rtnMsg);
@@ -852,38 +825,10 @@ export const ComUtil = {
 		store.commit(types.USER_ID, '');
 		store.commit(types.USER_NM, '');
 		store.commit(types.ROLE_CD, '');
+		store.commit(types.MENU_LIST, []);
 		SessionUtil.clearToken();
 		SessionUtil.clearUserInfo();
 		SessionUtil.clearMenuAuthList();
-		SessionUtil.clearSrvyTrgtList();
-	},
-
-	validSrvyPrcs: function (srvyDivCd) {
-		const srvyInfo = _.find(SessionUtil.getSrvyTrgtList(), function (srvy) {
-			return srvy.srvyDivCd === srvyDivCd;
-		});
-
-		if (!srvyInfo) {
-			return false;
-		} else {
-			const currDt = DateUtil.getCurrDate(
-				DateUtil.DATE_FORMAT_WITHOUT_DELIMETER,
-			);
-			if (
-				srvyInfo.srvyRd === 1 &&
-				moment(currDt).isBetween(srvyInfo.srvyPerFr, srvyInfo.srvyPerTo)
-			) {
-				return srvyInfo;
-			} else {
-				if (
-					moment(currDt).isBetween(srvyInfo.retryPerFr, srvyInfo.retryPerTo)
-				) {
-					return srvyInfo;
-				} else {
-					return false;
-				}
-			}
-		}
 	},
 
 	getSrvyInfo: function (srvyDivCd, srvyPrcsStatCd = 'INCPL') {

@@ -1,12 +1,46 @@
-const methods = {
-	console_log(str) {
-		console.log(str);
-	},
-};
+import { SessionUtil } from '@/utils/sessionUtil';
+import * as types from '@/store/mutation-types';
 
 export default {
-	install(Vue) {
-		Vue.config.globalProperties.$log = methods.console_log;
+	install(app, options) {
+		// 로그인
+		app.config.globalProperties.$login = function (param) {
+			if (param.userId === '') {
+				this.alert('아이디를 입력해 주세요.');
+				return false;
+			}
+			if (param.linkYn === 'N' && param.userPw === '') {
+				this.alert('비밀번호를 입력해 주세요.');
+				return false;
+			}
+
+			this.doPost('/login.eim', param).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						const userInfo = response.data.rtnData.userInfo;
+						const menuList = response.data.rtnData.menuAuthList;
+						this.userInfo = userInfo;
+						this.menuList = menuList;
+
+						SessionUtil.setUserInfo(userInfo);
+						SessionUtil.setMenuAuthList(menuList);
+						this.$store.commit(types.ROLE_CD, userInfo.roleCd);
+						this.$store.commit(types.USER_ID, userInfo.userId);
+						this.$store.commit(types.USER_NM, userInfo.empNm);
+						this.$store.commit(types.MENU_LIST, menuList);
+
+						this.$router.replace('/esg/dataMng');
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+				(error) => {
+					if (error.response.data.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
+				},
+			);
+		};
 	},
 };
 

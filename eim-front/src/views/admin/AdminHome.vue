@@ -1,7 +1,3 @@
-<template>
-	<div class="t1200 cont_s center"></div>
-</template>
-
 <script>
 import { ComUtil } from '@/utils/commonUtil.js';
 import router from '@/router';
@@ -37,3 +33,7 @@ export default {
 	},
 };
 </script>
+
+<template>
+	<div class="t1200 cont_s center"></div>
+</template>

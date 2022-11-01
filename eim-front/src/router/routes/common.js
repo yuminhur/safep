@@ -18,7 +18,7 @@ export default [
 	{
 		path: '/home/:userId?',
 		name: 'home',
-		component: () => import('@/views/common/home.vue'),
+		component: () => import('@/views/admin/AdminHome.vue'),
 		props: true,
 		meta: {
 			requiresAuth: false,
@@ -27,7 +27,7 @@ export default [
 	{
 		path: '/login',
 		name: 'login',
-		component: () => import('@/views/user/user-login.vue'),
+		component: () => import('@/views/admin/AdminLogin.vue'),
 		meta: {
 			layout: {
 				hasHeader: true,
