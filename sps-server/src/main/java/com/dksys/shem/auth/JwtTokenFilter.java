@@ -2,7 +2,9 @@ package com.dksys.shem.auth;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Enumeration;
+import java.util.Iterator;
 import java.util.List;
 
 import javax.servlet.FilterChain;
@@ -11,6 +13,7 @@ import javax.servlet.ServletRequest;
 import javax.servlet.ServletResponse;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.Part;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -50,13 +53,26 @@ public class JwtTokenFilter extends GenericFilterBean
 		
 		Enumeration enu = servletRequest.getAttributeNames();
 		while( enu.hasMoreElements() ) {
-			log.info("jcw doFilter  servletRequest :: {} ", servletRequest.getAttribute((String)enu.nextElement()));			
+			String key = (String)enu.nextElement();
+			log.info("jcw doFilter  attribute :: {}/{} ", key,servletRequest.getAttribute(key));			
 		}
 		
 		Enumeration enu1 = servletRequest.getParameterNames();
 		while( enu1.hasMoreElements() ) {
-			log.info("jcw doFilter  servletRequest :: {} ", servletRequest.getParameter((String)enu1.nextElement()));			
+			String key = (String)enu1.nextElement();
+			log.info("jcw doFilter  parameter:: {}/{} ", key,servletRequest.getParameter(key));			
 		}
+		
+		if ( "multipart/form-data".equals(servletRequest.getContentType()) ) {
+			Collection<Part> parts = servletRequest.getParts();
+			log.info("size {}",parts.size());
+			
+			for ( Part part : parts )
+			{
+				log.info("name/size:{}/{}", part.getName(), part.getSize());
+			}			
+		}
+		
 		
 		log.info("jcw doFilter  servletResponse :: {} ", servletResponse);
 		
