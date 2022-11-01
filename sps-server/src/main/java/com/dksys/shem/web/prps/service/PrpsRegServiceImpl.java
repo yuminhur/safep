@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import javax.annotation.Resource;
 import javax.swing.text.StyledEditorKit.ItalicAction;
@@ -237,9 +238,12 @@ public class PrpsRegServiceImpl implements PrpsRegService {
 				}
 			}
 		}
+		
+		
+		log.info("jcw delFileList :: {} ", params.get("delFileList"));
 
-		List<String> delFilesNo = (List<String>) params.get("delFileList");
-
+		List<String> delFilesNo = (List<String>) params.get("delFileList");		
+		
 		log.info("jcw delFilesNo :: {} ", delFilesNo);
 		
 		if(delFilesNo.size() > 0) {

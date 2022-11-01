@@ -39,16 +39,14 @@ public class ShemMainFeignService {
 		return rtnMsg;
 	}
 	
-	public RtnMsg<Map<String, Object>> searchFileTest(Map<String, Object> params) throws BizException {
+	public RtnMsg<Map<String, Object>> searchFileInfo(String filesNo) throws BizException {
 		
-		log.info("searchFileTest Service");
-		log.debug("shemMainFeignService(params얌)"+params);
+		log.info("searchFileInfo Service");
+		log.debug("shemMainFeignService(filesNo얌)"+filesNo);
 		
-		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+		RtnMsg<Map<String, Object>> rtnMsg = shemMainfeignClient.searchFileInfo(filesNo);
 		
-		rtnMsg = shemMainfeignClient.searchFileTest(params);
-		
-		log.info("jcw searchFileTest FS reuslt :: {} ", rtnMsg.getRtnData());
+		log.info("jcw searchFileInfo FS reuslt :: {} ", rtnMsg.getRtnData());
 		
 		return rtnMsg;
 	}
@@ -70,18 +68,6 @@ public class ShemMainFeignService {
 		return rtnMsg;
 	}
 	
-	public RtnMsg<Map<String, Object>> searchFileInfo(String filesNo) throws BizException {
-		
-		log.info("searchFileInfo Service");
-		log.debug("shemMainFeignService(filesNo얌)"+filesNo);
-		
-		RtnMsg<Map<String, Object>> rtnMsg = shemMainfeignClient.searchFileInfo(filesNo);
-		
-		log.info("jcw searchFileInfo FS reuslt :: {} ", rtnMsg.getRtnData());
-		
-		return rtnMsg;
-	}
-	
 	public RtnMsg<Map<String, Object>> deleteFiles(List<String> filesNo) throws BizException {
 		
 		log.info("deleteFiles Service");
@@ -98,19 +84,5 @@ public class ShemMainFeignService {
 		
 		return rtnMsg;
 	}
-	
-//	public RtnMsg<List<String>> filesUploadTest(FileVO files) throws BizException {
-//		
-//		log.info("filesUpload Service TEST");
-//		log.debug("shemMainFeignService(files얌)"+files);
-//		
-//		RtnMsg<List<String>> rtnFilesNo = new RtnMsg<>();
-//		
-//		shemMainfeignClient.filesUploadTest(files);
-//		
-//		log.info("reuslt :: {} ", rtnFilesNo.getRtnData());
-//		
-//		return rtnFilesNo;
-//	}
 
 }

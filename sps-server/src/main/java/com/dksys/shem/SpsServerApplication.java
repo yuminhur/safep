@@ -5,7 +5,6 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.openfeign.EnableFeignClients;
 
 @SpringBootApplication
-//@EnableFeignClients(basePackages = "com.dksys.shem.api.feign")
 @EnableFeignClients
 public class SpsServerApplication {
 
