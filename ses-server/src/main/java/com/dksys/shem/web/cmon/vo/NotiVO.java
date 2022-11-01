@@ -12,6 +12,7 @@ public class NotiVO
 	private String sysDivCd;	//SES/SPS
 	private String notiTypeCd;	//메일,봇,알림톡
 	private String trgtUserId;
+	private String jobDivCd;
 	private String trgtCntc;
 	private String notiDivCd;	//
 	private String tmplTitl;

@@ -30,6 +30,8 @@ public class NotiServiceImpl implements NotiService
 		
 		this.selectTmplInfo(notiVO);
 		
+		this.setTitle(notiVO);
+		
 		this.setContent(notiVO);
 		
 		this.saveTbShemNoti(notiVO);
@@ -86,6 +88,17 @@ public class NotiServiceImpl implements NotiService
 		}
 		
 		return mailTmpl;
+	}
+	
+	private void setTitle(NotiVO notiVO) throws BizException
+	{
+		String notiType = "MAIL";
+		String jobDivCd = "2";
+		
+		if ( NotiService.EVL_INCPL.equals(notiVO.getNotiDivCd()) && notiType.equals(notiVO.getNotiTypeCd()) && jobDivCd.equals(notiVO.getJobDivCd()) )
+		{
+			notiVO.setTmplTitl(notiVO.getTmplTitl() + " (기한 : 11월 04일 限) ");
+		}
 	}
 	
 	private void setContent(NotiVO notiVO) throws BizException
