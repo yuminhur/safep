@@ -330,6 +330,8 @@ export default {
             $this.prpsInfo.epctCplDt = DateUtil.getFormatDate($this.prpsInfo.epctCplDt, 'YYYYMMDD');
             $this.prpsInfo.realCplDt = DateUtil.getFormatDate($this.prpsInfo.realCplDt, 'YYYYMMDD');
             
+            console.log('jcw savePrpsRegInfo 저장 전 prpsInfo! :: ', $this.prpsInfo);
+
             formData.append("params", new Blob([JSON.stringify($this.prpsInfo)] , {type: "application/json"}));
                 
             $this.doPost('/sps/prps/prpsReg/savePrpsRegInfo.sp', formData).then(function(response) {
@@ -426,7 +428,7 @@ export default {
         },
         resultSetFile(resultFile) {
             let $this = this;
-
+            console.log('jcw resultFile :: ', resultFile);
             $.each(resultFile.filesList, function(index, item) {
                 _.filter(resultFile.filesNo, function (fileNo) {
                     if(fileNo.fileNo == item.fileNo && fileNo.imgTypeCd == 'CNTN') {
