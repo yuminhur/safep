@@ -72,7 +72,7 @@ export default {
             let $this = this;
             console.log('jcw remove prpsCntn', files);
             if(!!files.fileNo) {
-                $this.delFileList.push(files.fileNo);
+                $this.delFileList.push(files.fileNo.toString());
             }            
         }
     },
