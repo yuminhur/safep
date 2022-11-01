@@ -62,18 +62,18 @@ public class PrpsRegController {
 													, @RequestPart(value="befrFiles",required=false) MultipartFile[] befrFiles
 													, @RequestPart(value="aftrFiles",required=false) MultipartFile[] aftrFiles
 													, @RequestPart(value="atchFiles",required=false) MultipartFile[] atchFiles
-	    											, @RequestPart(value="params",required=false) Map<String, Object> params)throws BizException {
+	/* , @RequestPart(value="params",required=false) Map<String, Object> params */)throws BizException {
 		
 
 		log.debug("prpsRegController(cntnFiles얌):"+cntnFiles.length);
 		log.debug("prpsRegController(befrFiles얌):"+befrFiles.length);
 		log.debug("prpsRegController(aftrFiles얌):"+aftrFiles.length);
 		log.debug("prpsRegController(atchFiles얌):"+atchFiles.length);
-		log.debug("prpsRegController(params얌):"+params);
+//		log.debug("prpsRegController(params얌):"+params);
 
 //		prpsRegService.savePrpsRegInfo(cntnFiles, befrFiles, aftrFiles, atchFiles, params);
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
-		
+			
 		return rtnMsg;
 	}
 
