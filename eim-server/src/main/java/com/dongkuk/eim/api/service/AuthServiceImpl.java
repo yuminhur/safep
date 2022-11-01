@@ -47,7 +47,7 @@ public class AuthServiceImpl implements AuthService {
 
 	@Override
 	public AccountVO login(AccountVO params) throws BizException {
-		log.debug("params : {}/{}", params.getUserId(), params.getUserPw());
+		// log.debug("params : {}/{}", params.getUserId(), params.getUserPw());
 
 		if (ObjectUtils.isEmpty(params.getUserId())) {
 			throw new BizException("ECOM001", new String[]{"사용자ID"});
