@@ -335,7 +335,7 @@ export default {
 
             formData.append("params", new Blob([JSON.stringify($this.prpsInfo)] , {type: "application/json"}));
                 
-            $this.doPost('/sps/prps/prpsReg/savePrpsRegInfo.sp', {headers: {'Content-Type': 'multipart/form-data'}}).then(function(response) {
+            $this.doPost('/sps/prps/prpsReg/savePrpsRegInfo.sp', formData, {headers: {'Content-Type': 'multipart/form-data'}}).then(function(response) {
                 if ( response.data.rtnCd === '00' ) {
                     $this.alert("저장되었습니다.");
                 } else {
