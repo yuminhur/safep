@@ -118,9 +118,6 @@
         <div class="num_search">
             <InputText type="number" v-model="params.prpsNo" placeholder="제안번호"></InputText>
             <Button class="authority_btn p-button-sm" @click="searchPrpsRegInfo()" label="임시 조회"/>
-            <Button class="authority_btn p-button-sm" @click="searchFile()" label="shem 직접"/>
-            <Button class="authority_btn p-button-sm" @click="searchFileTest()" label="shem 직접Test"/>            
-            <Button class="authority_btn p-button-sm" @click="searchFileFeign()" label="shem feign"/>
         </div>
     </div>
 </div>
@@ -271,72 +268,6 @@ export default {
         tempBtn() {
             this.panel.disable.prpsClas = !this.panel.disable.prpsClas;
         },
-        searchFileTest() {
-            let $this = this;
-
-            const params = _.cloneDeep($this.params);
-            
-            // jcw 임시
-            if(!$this.params.prpsNo) {
-                $this.params.prpsNo = 1;
-            }
-            params.prpsNo = $this.params.prpsNo;
-
-            
-            console.log("jcw feign 직접호출 params :: ", params);
-
-            $this.doPost('/V1/searchFileTest.sm', params).then(function(response) {
-                console.log('jcw searchFileTest response :: ', response);
-                alert(response);
-            });
-
-        },
-        searchFile() {
-            let $this = this;
-
-            let filesNo = [];
-
-            filesNo.push("25");
-            filesNo.push("26");
-            
-            console.log("jcw feign 직접호출 filesNo :: ", filesNo);
-
-            $this.doPost('/V1/searchFile.sm', filesNo).then(function(response) {
-                console.log('jcw searchFile response :: ', response);
-                alert(response);
-            });
-
-        },
-        searchFileFeign() {
-            let $this = this;
-            const params = _.cloneDeep($this.params);
-            
-            // jcw 임시
-            if(!$this.params.prpsNo) {
-                $this.params.prpsNo = 1;
-            }
-            params.prpsNo = $this.params.prpsNo;
-            
-            $this.prpsCntnFileList      = [];
-            $this.imprBefrFileList      = [];
-            $this.imprAftrFileList      = [];
-            $this.atchFileList          = [];
-            $this.delFileList           = [];
-
-            $this.doPost('/sps/prps/prpsReg/searchFileFeign.sp', params).then(function(response) {
-                if ( response.data.rtnCd === '00' )
-                {
-                    $this.prpsInfo          = response.data.rtnData.prpsRegInfo.prpsInfo;
-                    $this.prpsInfo.prpsRegDt= DateUtil.getFormatDate($this.prpsInfo['prpsRegDt'], 'YYYY-MM-DD');
-                    $this.resultSetFile(response.data.rtnData.prpsRegInfo);
-                }
-                else {
-                    $this.alert(response.data.rtnMsg);
-                }
-                $this.controlVisiblePanel();
-            });
-
-        },
         searchPrpsRegInfo() {
 
             let $this = this;
@@ -396,6 +327,8 @@ export default {
 
             $this.prpsInfo.prpsPrcsStatCd = prpsPrcsStatCd;
             $this.prpsInfo.prpsRegDt = DateUtil.getFormatDate($this.prpsInfo.prpsRegDt, 'YYYYMMDD');
+            $this.prpsInfo.epctCplDt = DateUtil.getFormatDate($this.prpsInfo.epctCplDt, 'YYYYMMDD');
+            $this.prpsInfo.realCplDt = DateUtil.getFormatDate($this.prpsInfo.realCplDt, 'YYYYMMDD');
             
             formData.append("params", new Blob([JSON.stringify($this.prpsInfo)] , {type: "application/json"}));
                 
