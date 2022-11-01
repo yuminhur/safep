@@ -49,7 +49,9 @@ public class FileServiceImpl implements FileService
 	  
 	  for(String fileNo : filesNo) {
 		  result = this.fileInfo(fileNo);
-		  fileInfo.add(result);
+		  if(result != null) {
+			  fileInfo.add(result);
+		  }
 	  }
 	  return fileInfo;
    }
