@@ -56,6 +56,33 @@ public class FileUploadController {
 		return rtnMsg;
 	}
 	
+	@GetMapping("/V1/searchFileInfo.sm")
+	public RtnMsg<Map<String, Object>> searchFileInfo(@RequestParam String filesNo) {
+		
+		log.info("shem-server searchFile filesNo ::  " + filesNo);
+		
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();		
+		Map<String, Object> result = new HashMap<>();
+			
+			try {
+				
+				result = fileService.searchFile(filesNo);
+				
+			} catch ( BizException e ) {
+				rtnMsg.setRtnCd("ECOM999");
+				rtnMsg.setRtnMsg("오류임");
+			}
+
+			Map<String, Object> rtnMap = new HashMap<>();
+			rtnMap.put("filesInfo", result);
+			
+			log.info("jcw shem-server result :: {} ", result);
+			
+			rtnMsg.setRtnData(rtnMap);
+	
+		return rtnMsg;
+	}	
+	
 	@RequestMapping("/V1/searchFile.sm")
 	public RtnMsg<Map<String, Object>> searchFile(@RequestParam List<String> filesNo) {
 		
@@ -83,67 +110,13 @@ public class FileUploadController {
 		return rtnMsg;
 	}
 	
-	@GetMapping("/V1/searchFileInfo.sm")
-	public RtnMsg<Map<String, Object>> searchFileInfo(@RequestParam String filesNo) {
-		
-		log.info("shem-server searchFile filesNo ::  " + filesNo);
-		
-		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();		
-		Map<String, Object> result = new HashMap<>();
-			
-			try {
-				
-				result = fileService.searchFile(filesNo);
-				
-			} catch ( BizException e ) {
-				rtnMsg.setRtnCd("ECOM999");
-				rtnMsg.setRtnMsg("오류임");
-			}
-
-			Map<String, Object> rtnMap = new HashMap<>();
-			rtnMap.put("filesInfo", result);
-			
-			log.info("jcw shem-server result :: {} ", result);
-			
-			rtnMsg.setRtnData(rtnMap);
-	
-		return rtnMsg;
-	}
-	
-	@RequestMapping("/V1/searchFileTest.sm")
-	public RtnMsg<Map<String, Object>> searchFileTest(@RequestBody Map<String, Object> params) {
-		
-		log.info("shem-server searchFileTest params ::  " + params);
-		
-		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();		
-		List<Map<String, Object>> result = new ArrayList<>();
-//			
-//			try {
-//				
-//				result = fileService.searchFile(filesNo);
-//				
-//			} catch ( BizException e ) {
-//				rtnMsg.setRtnCd("ECOM999");
-//				rtnMsg.setRtnMsg("오류임");
-//			}
-
-			Map<String, Object> rtnMap = new HashMap<>();
-			rtnMap.put("filesList", result);
-			
-			log.info("jcw shem-server result :: {} ", result);
-			
-			rtnMsg.setRtnData(rtnMap);
-	
-		return rtnMsg;
-	}
-	
 	@RequestMapping("/V1/deleteFiles.sm")
 	public RtnMsg<Map<String, Object>> deleteFiles(@RequestParam List<String> filesNo) {
 		
 		log.info("shem-server deleteFile filesNo ::  " + filesNo);
 		
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();		
-		List<Map<String, Object>> result = new ArrayList<>();
+//		List<Map<String, Object>> result = new ArrayList<>();
 			
 			try {
 				
@@ -154,39 +127,14 @@ public class FileUploadController {
 				rtnMsg.setRtnMsg("오류임");
 			}
 
-			Map<String, Object> rtnMap = new HashMap<>();
-			rtnMap.put("filesList", result);
+//			Map<String, Object> rtnMap = new HashMap<>();
+//			rtnMap.put("filesList", result);
 			
-			log.info("jcw shem-server result :: {} ", result);
+//			log.info("jcw shem-server result :: {} ", result);
 			
-			rtnMsg.setRtnData(rtnMap);
+//			rtnMsg.setRtnData(rtnMap);
 	
 		return rtnMsg;
 	}
-	
-//	@RequestMapping("/V1/filesUpload.sm")
-//	public RtnMsg<List<String>> filesUploadTest(@ModelAttribute FileVO files) {
-//		
-//		log.info("shem-server filesUpload TEST files ::  " + files);
-//		
-//		RtnMsg<List<String>> rtnMsg = new RtnMsg<>();
-//		
-//		List<String> result = new ArrayList<>();
-//	
-////			try {
-////				
-////				result = fileService.uploadFile(files, sysDivCd, subDiv);
-////				
-////			} catch ( BizException e ) {
-////				rtnMsg.setRtnCd("ECOM999");
-////				rtnMsg.setRtnMsg("오류임");
-////			}
-//			
-//			log.info("jcw shem-server result :: {} ", result);
-//			
-//			rtnMsg.setRtnData(result);
-//	
-//		return rtnMsg;
-//	}
 
 }
