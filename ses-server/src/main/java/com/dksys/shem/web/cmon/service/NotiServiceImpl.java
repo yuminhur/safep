@@ -92,10 +92,7 @@ public class NotiServiceImpl implements NotiService
 	
 	private void setTitle(NotiVO notiVO) throws BizException
 	{
-		String notiType = "MAIL";
-		String jobDivCd = "2";
-		
-		if ( NotiService.EVL_INCPL.equals(notiVO.getNotiDivCd()) && notiType.equals(notiVO.getNotiTypeCd()) && jobDivCd.equals(notiVO.getJobDivCd()) )
+		if ( NotiService.EVL_INCPL.equals(notiVO.getNotiDivCd()) && "MAIL".equals(notiVO.getNotiTypeCd()) && ("0".equals(notiVO.getJobDivCd()) || "1".equals(notiVO.getJobDivCd())) )
 		{
 			notiVO.setTmplTitl(notiVO.getTmplTitl() + " (기한 : 11월 04일 限) ");
 		}
@@ -138,7 +135,7 @@ public class NotiServiceImpl implements NotiService
 					} catch ( Exception e ) {
 						e.printStackTrace();
 					}
-					val = "<a href=\"https://she.dongkuk.com/home/" + encUserId + "\">(설문하기)</a>";
+					val = "<a href=\"https://she.dongkuk.com/home/" + encUserId + "\">(설문 바로가기)</a>";
 				} else {
 					val = notiVO.getParams().get(key);
 				}

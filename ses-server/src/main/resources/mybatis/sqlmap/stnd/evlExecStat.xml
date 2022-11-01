@@ -251,6 +251,7 @@
 		     , OP.SOCIAL_PER_ID                            AS TRGT_USER_ID
 		     , 'INCPL'                                     AS SRVY_PRCS_STAT_CD
 		     , OP.EMP_TYPE                                 AS EMP_TYPE
+		     , SB.SRVY_ENFC_YY                             AS SRVY_ENFC_YY
 		     , CASE OP.WORK_AREA WHEN '01'   THEN '01'
 		                         WHEN '1100' THEN '01'
 		                         WHEN '1200' THEN '1200'
@@ -272,7 +273,8 @@
 		     , SB.SRVY_NM                                           AS SRVY_NM                                    
 		     , ST.TRGT_USER_ID                                      AS TRGT_USER_ID                               
 		     , ST.SRVY_PRCS_STAT_CD                                 AS SRVY_PRCS_STAT_CD     
-		     , OP.EMP_TYPE                                          AS EMP_TYPE                     
+		     , OP.EMP_TYPE                                          AS EMP_TYPE   
+		     , SB.SRVY_ENFC_YY                                      AS SRVY_ENFC_YY                  
 		     , CASE OP.WORK_AREA WHEN '01'   THEN '01'
 		                         WHEN '1100' THEN '01'
 		                         WHEN '1200' THEN '1200'

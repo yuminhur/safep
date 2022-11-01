@@ -63,16 +63,17 @@ public class EvlExecStatServiceImpl implements EvlExecStatService
        for(Map<String, String> map : trgtInfoList) {
     	   //서비스 호출
     	   Map<String, String> trgtInfo = new HashMap<>();
-    	   trgtInfo.put("USER_NM"     , map.get("displayName"));
-    	   trgtInfo.put("SRVY_PER_FR", this.dtFormat(map.get("srvyPerFr")));
-    	   trgtInfo.put("SRVY_PER_TO", this.dtFormat(map.get("srvyPerTo")));
-    	   trgtInfo.put("SRVY_NM"     , map.get("srvyNm"));
+    	   trgtInfo.put("USER_NM"      , map.get("displayName"));
+    	   trgtInfo.put("SRVY_PER_FR"  , this.dtFormat(map.get("srvyPerFr")));
+    	   trgtInfo.put("SRVY_PER_TO"  , this.dtFormat(map.get("srvyPerTo")));
+    	   trgtInfo.put("SRVY_NM"      , map.get("srvyNm"));
+    	   trgtInfo.put("SRVY_ENFC_YY" , this.dtFormat(map.get("srvyEnfcYy")));
     	   		
     	   NotiVO notiVO = new NotiVO();
     	   notiVO.setNotiDivCd(NotiService.EVL_INCPL);
     	   notiVO.setNotiTypeCd("MAIL");
     	   //notiVO.setTrgtUserId(map.get("trgtUserId"));
-    	   notiVO.setTrgtUserId(map.get("jaehyun.kim.ptn"));
+    	   notiVO.setTrgtUserId("jaehyun.kim.ptn");
     	   notiVO.setJobDivCd(map.get("empType"));
     	   notiVO.setCreatUserId(GEUtil.getSessionUserId());
     	   notiVO.setUpdateUserId(GEUtil.getSessionUserId());
@@ -89,7 +90,13 @@ public class EvlExecStatServiceImpl implements EvlExecStatService
    }   
    private String dtFormat(String sDate) throws BizException{   
 	   String sOutput = "";
-	   sOutput = sDate.substring(2,4)+"년 "+sDate.substring(4,6)+"월 "+sDate.substring(6,8)+"일";
+	   if(sDate.length()== 8) {
+		   sOutput = sDate.substring(2,4)+"년 "+sDate.substring(4,6)+"월 "+sDate.substring(6,8)+"일";
+	   }else if(sDate.length()== 4) {
+		   sOutput = sDate.substring(2,4)+"년 ";
+	   }else {
+		   return sDate;
+	   }
 	   return sOutput;
    }
 }
