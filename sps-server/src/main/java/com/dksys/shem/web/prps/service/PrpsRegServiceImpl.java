@@ -248,6 +248,9 @@ public class PrpsRegServiceImpl implements PrpsRegService {
 		
 		if(delFilesNo.size() > 0) {
 			RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+			
+			log.info("jcw null ? delFilesNo.size() :: {} ", delFilesNo.size());
+			
 			rtnMsg = shemMainFeignService.deleteFiles(delFilesNo);
 			
 			if (!"00".equals(rtnMsg.getRtnCd())) {
