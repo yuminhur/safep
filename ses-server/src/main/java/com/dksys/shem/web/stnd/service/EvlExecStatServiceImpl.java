@@ -72,8 +72,7 @@ public class EvlExecStatServiceImpl implements EvlExecStatService
     	   NotiVO notiVO = new NotiVO();
     	   notiVO.setNotiDivCd(NotiService.EVL_INCPL);
     	   notiVO.setNotiTypeCd("MAIL");
-    	   //notiVO.setTrgtUserId(map.get("trgtUserId"));
-    	   notiVO.setTrgtUserId("jaehyun.kim.ptn");
+    	   notiVO.setTrgtUserId(map.get("trgtUserId"));
     	   notiVO.setJobDivCd(map.get("empType"));
     	   notiVO.setCreatUserId(GEUtil.getSessionUserId());
     	   notiVO.setUpdateUserId(GEUtil.getSessionUserId());

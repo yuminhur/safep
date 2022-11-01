@@ -44,7 +44,6 @@
 				     AND    CG.USE_YN = 'Y'
 				     AND    CD.CD_GRP = 'WORK_AREA_CD'
 				     AND    CD.CD_VAL = '00')                                                                                            AS WORK_AREA_NM   --대상_구분_코드
-			       , CASE WHEN SB.SRVY_PER_TO &gt;= TO_CHAR(SYSDATE, 'YYYYMMDD') THEN 'N' ELSE 'Y'                                       END SRVY_END_YN    --설문_종료_여부
 			       , SRT.TRGT_USER                                                                                                        AS TRGT_USER_CNT  --대상자 수
 			       , SRT.CPL_USER                                                                                                         AS CPL_USER_CNT   --실시자 수
 			       , SRT.INCPL_USER                                                                                                       AS INCPL_USER_CNT --미실시자 수
@@ -62,11 +61,6 @@
 			       , NH.SEND_DT                                                                                                            AS SEND_DT --전송_일시
 			       , NH.SEND_USER_ID                                                                                                       AS SEND_USER_ID --전송자_ID
 			       , NH.NOTI_HIST_NO                                                                                                       AS NOTI_HIST_NO --알림_이력_번호
-			       , CASE WHEN (SELECT COUNT(1)
-			                     FROM  SHEM_HEALTH.TB_SES_NOTI_HIST
-			                    WHERE  SRVY_NO = SB.SRVY_NO
-			                      AND  NOTI_TYPE_CD = 'MAIL'
-			                      AND  TO_CHAR(SEND_DT,'YYYYMMDD') = TO_CHAR(SYSDATE, 'YYYYMMDD')) > 0 THEN 'N' ELSE 'Y' END               AS MAIL_SEND_AVAIL_YN
 	        FROM     SHEM_HEALTH.TB_SES_SRVY_BASE SB                                   --TB_SES_설문_기본
 	                 LEFT OUTER JOIN SRVY_RD_TEMP SRT                                  
 	                              ON SB.SRVY_NO = SRT.SRVY_NO                          --설문_번호
@@ -92,15 +86,13 @@
 				   , REMD_PROD 
 				   , WORK_AREA   
 				   , WORK_AREA_NM  
-				   , SRVY_END_YN   
 				   , TRGT_USER_CNT 
 			       , CPL_USER_CNT  
 		           , INCPL_USER_CNT
 			       , CPL_PER 
 			       , NOTI_TYPE_CD  
 			       , MAX(SEND_DT)          AS SEND_DT
-				   , SEND_USER_ID
-				   , MAIL_SEND_AVAIL_YN 
+				   , SEND_USER_ID 
 	        FROM     _SRVY_TMP
 			WHERE    1=1
 			GROUP BY SRVY_NO
@@ -109,14 +101,12 @@
 				   , REMD_PROD 
   				   , WORK_AREA   
   				   , WORK_AREA_NM  
-				   , SRVY_END_YN   
 				   , TRGT_USER_CNT 
 				   , CPL_USER_CNT  
 			       , INCPL_USER_CNT
 				   , CPL_PER 
 				   , NOTI_TYPE_CD   
 				   , SEND_USER_ID 
-				   , MAIL_SEND_AVAIL_YN 
 		  )
 	</sql>
 
