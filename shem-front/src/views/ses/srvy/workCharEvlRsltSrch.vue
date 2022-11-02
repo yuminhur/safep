@@ -519,6 +519,7 @@ export default {
             if ( node.div === 'ORG' ) {
                 $this.params.orgId = node.key;
             } else if ( node.div === 'EMP' ) {
+                $this.params.orgId  = node.orgId;
                 $this.params.userId = node.key;
             }
 
