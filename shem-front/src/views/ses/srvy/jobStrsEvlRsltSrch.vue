@@ -1,6 +1,6 @@
 <template>
     <div class="wrap">
-        <div class="wrap_cont">
+        <div class="wrap_cont jobstrs">
             <div class="group_tree_wrap left">
                 <div class="group_tree">
                     <OrgPersonTree
