@@ -32,10 +32,6 @@ public class FileUploadController {
 	@RequestMapping("/V1/filesUpload.sm")
 	public RtnMsg<List<String>> filesUpload(@RequestPart MultipartFile[] files, @RequestParam String sysDivCd, @RequestParam String subDiv) {
 		
-		log.info("shem-server filesUpload files ::  " + files);
-		log.info("shem-server filesUpload sysDivCd ::  " + sysDivCd);
-		log.info("shem-server filesUpload subDiv ::  " + subDiv);
-		
 		RtnMsg<List<String>> rtnMsg = new RtnMsg<>();
 		
 		List<String> result = new ArrayList<>();
@@ -49,8 +45,6 @@ public class FileUploadController {
 				rtnMsg.setRtnMsg("오류임");
 			}
 			
-			log.info("jcw shem-server result :: {} ", result);
-			
 			rtnMsg.setRtnData(result);
 	
 		return rtnMsg;
@@ -58,8 +52,6 @@ public class FileUploadController {
 	
 	@GetMapping("/V1/searchFileInfo.sm")
 	public RtnMsg<Map<String, Object>> searchFileInfo(@RequestParam String filesNo) {
-		
-		log.info("shem-server searchFile filesNo ::  " + filesNo);
 		
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();		
 		Map<String, Object> result = new HashMap<>();
@@ -75,8 +67,6 @@ public class FileUploadController {
 
 			Map<String, Object> rtnMap = new HashMap<>();
 			rtnMap.put("filesInfo", result);
-			
-			log.info("jcw shem-server result :: {} ", result);
 			
 			rtnMsg.setRtnData(rtnMap);
 	
@@ -102,8 +92,6 @@ public class FileUploadController {
 
 			Map<String, Object> rtnMap = new HashMap<>();
 			rtnMap.put("filesList", result);
-			
-			log.info("jcw shem-server result :: {} ", result);
 			
 			rtnMsg.setRtnData(rtnMap);
 	
