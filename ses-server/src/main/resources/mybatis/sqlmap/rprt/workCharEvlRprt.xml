@@ -5,7 +5,42 @@
 
    <!--안전특성평가리포트 조회-->
    <sql id = "search">
-   WITH _TMP AS
+   WITH EMP_INFO AS
+   (
+	   SELECT  ORG_ID
+	          ,SOCIAL_PER_ID
+	          ,SABUN
+	          ,DISPLAY_NAME
+	          ,COM_ORG_ID
+	          ,PSTN_CODE
+	          ,TITLE_CODE
+	          ,LEVEL_CODE
+	          ,PROMOTION_DT
+	          ,ENTER_DT
+	          ,BIRTH_DT
+	   FROM    SHEM_MAIN.ORG_PERSON A
+	   WHERE   1 = 1
+	   AND A.USAGE_STATE = 'A'
+	   AND A.SHARE_YN    = 'N'
+	   UNION ALL
+	   SELECT  A.UNIT_CODE
+	          ,B.SOCIAL_PER_ID
+	          ,B.SABUN
+	          ,B.DISPLAY_NAME
+	          ,B.COM_ORG_ID
+	          ,A.PSTN_CODE
+	          ,A.TITLE_CODE
+	          ,B.LEVEL_CODE
+	          ,B.PROMOTION_DT
+	          ,B.ENTER_DT
+	          ,B.BIRTH_DT
+	   FROM    SHEM_MAIN.ORG_ADDITIONALJOB A
+	           INNER JOIN SHEM_MAIN.ORG_PERSON B
+	           ON  B.SOCIAL_PER_ID = A.PERSON_CODE
+	   WHERE   1 = 1
+	   AND     A.PERSON_ID = 1
+   )
+   , _TMP AS
    (
        SELECT  SB.SRVY_NO                                          AS SRVY_NO                  --설문_번호
              , SB.SRVY_ENFC_YY                                     AS SRVY_ENFC_YY             --설문_시행_년
@@ -54,9 +89,9 @@
        FROM    SHEM_HEALTH.TB_SES_SRVY_TRGT ST
                INNER JOIN SHEM_HEALTH.TB_SES_SRVY_BASE SB
                        ON SB.SRVY_NO     = ST.SRVY_NO
-    	   	  	      AND SB.SRVY_DIV_CD = #{srvyDivCd}
+    	   	  	      AND SB.SRVY_DIV_CD = 'WORK_CHAR'
     	   	  	      AND SB.DEL_YN      = 'N'
-               INNER JOIN SHEM_MAIN.ORG_PERSON OP
+               INNER JOIN EMP_INFO OP
                        ON OP.SOCIAL_PER_ID = ST.TRGT_USER_ID
                INNER JOIN SHEM_MAIN.ORG_UNIT OU
                        ON OU.ORG_ID = OP.ORG_ID
@@ -65,17 +100,11 @@
     		              AND WCER.TRGT_USER_ID = ST.TRGT_USER_ID
     		              AND WCER.SRVY_RD = ST.SRVY_RD           
         WHERE   1 = 1
-        AND     ST.SRVY_RD = ( SELECT MAX(SRVY_RD)
-                               FROM   SHEM_HEALTH.TB_SES_SRVY_TRGT X
-     	                       WHERE  1 = 1
-     	                       AND    X.SRVY_NO      = ST.SRVY_NO
-                               AND    X.TRGT_USER_ID = ST.TRGT_USER_ID
-                               AND    X.SRVY_RD      = ST.SRVY_RD)
+        AND     SB.SRVY_NO = #{srvyNo}
+      <if test ="orgId     != null and orgId != '' ">
+        AND     OU.ORG_ID  = #{orgId} </if>
       <if test ="srvyEnfcYy     != null and srvyEnfcYy != '' ">
         AND     SB.SRVY_ENFC_YY = #{srvyEnfcYy}               </if>
-        AND     SB.SRVY_NO = #{srvyNo}
-      <if test ="orgId          != null and orgId != '' ">
-        AND     OP.ORG_ID = #{orgId}                          </if>
       <if test ="userId         != null and userId != '' ">
         AND     OP.SOCIAL_PER_ID = #{userId}	              </if>
       <if test ="srvyPrcsStatCd != null and srvyPrcsStatCd != '' ">
@@ -145,7 +174,43 @@
        </select>
        
    <select id ="excelDownLoadWorkCharRprtList" resultType="MybatisMap">
-       SELECT  SB.SRVY_ENFC_YY                                     AS SRVY_ENFC_YY             --설문_시행_년
+        WITH EMP_INFO AS
+   (
+	   SELECT  ORG_ID
+	          ,SOCIAL_PER_ID
+	          ,SABUN
+	          ,DISPLAY_NAME
+	          ,COM_ORG_ID
+	          ,PSTN_CODE
+	          ,TITLE_CODE
+	          ,LEVEL_CODE
+	          ,PROMOTION_DT
+	          ,ENTER_DT
+	          ,BIRTH_DT
+	   FROM    SHEM_MAIN.ORG_PERSON A
+	   WHERE   1 = 1
+	   AND A.USAGE_STATE = 'A'
+	   AND A.SHARE_YN    = 'N'
+	   UNION ALL
+	   SELECT  A.UNIT_CODE
+	          ,B.SOCIAL_PER_ID
+	          ,B.SABUN
+	          ,B.DISPLAY_NAME
+	          ,B.COM_ORG_ID
+	          ,A.PSTN_CODE
+	          ,A.TITLE_CODE
+	          ,B.LEVEL_CODE
+	          ,B.PROMOTION_DT
+	          ,B.ENTER_DT
+	          ,B.BIRTH_DT
+	   FROM    SHEM_MAIN.ORG_ADDITIONALJOB A
+	           INNER JOIN SHEM_MAIN.ORG_PERSON B
+	           ON  B.SOCIAL_PER_ID = A.PERSON_CODE
+	   WHERE   1 = 1
+	   AND     A.PERSON_ID = 1
+   )
+       SELECT  SB.SRVY_NO                                          AS SRVY_NO                  --설문_번호
+             , SB.SRVY_ENFC_YY                                     AS SRVY_ENFC_YY             --설문_시행_년
              , SB.SRVY_NM                                          AS SRVY_NM                  --설문_명
              , ST.SRVY_RD                                          AS SRVY_RD                  --설문_회차
              , OU.BLNG_ORG_NM_1                                    AS BLNG_ORG_NM_1            --소속_부서_명_1
@@ -173,25 +238,27 @@
              , WCER.SAFE_KNOW_VAL                                  AS SAFE_KNOW_VAL            --안전_지식_값
              , WCER.SAFE_BHVR_AVG_VAL                              AS SAFE_BHVR_AVG_VAL        --안전_행동_평균_값	
              , WCER.SAFE_BHVR_AVG_GRAD                             AS SAFE_BHVR_AVG_GRAD       --안전_행동_평균_등급          
-             , WCER.SAFE_BHVR_AVG_VAL||'/'||SAFE_BHVR_AVG_GRAD     AS SAFE_BHVR_AVG_VAL_GRAD   --안전_행동_평균_값/등급	             
+             , WCER.SAFE_BHVR_AVG_VAL||' / '||SAFE_BHVR_AVG_GRAD     AS SAFE_BHVR_AVG_VAL_GRAD   --안전_행동_평균_값/등급	             
              , WCER.MSTK_VAL                                       AS MSTK_VAL                 --실수_값	                            
              , WCER.OFNS_VAL                                       AS OFNS_VAL                 --위반_값	                            
              , WCER.MTAL_CONF_VAL                                  AS MTAL_CONF_VAL            --심적_갈등_값                           
              , WCER.HLTH_PRBL_VAL                                  AS HLTH_PRBL_VAL            --건강_문제_값                           
              , WCER.ISCR_BHVR_AVG_VAL                              AS ISCR_BHVR_AVG_VAL        --불안전_행동_평균_값                       
              , WCER.ISCR_BHVR_AVG_GRAD                             AS ISCR_BHVR_AVG_GRAD       --불안전_행동_평균_등급                  
-             , WCER.ISCR_BHVR_AVG_VAL||'/'||ISCR_BHVR_AVG_GRAD     AS ISCR_BHVR_AVG_VAL_GRAD   --불안전_행동_평균_값/등급	                    
+             , WCER.ISCR_BHVR_AVG_VAL||' / '||ISCR_BHVR_AVG_GRAD     AS ISCR_BHVR_AVG_VAL_GRAD   --불안전_행동_평균_값/등급	                    
              , WCER.BRK_BHVR_VAL                                   AS BRK_BHVR_VAL             --이탈_행동_값	                        
              , WCER.SAFE_KNLG_VAL                                  AS SAFE_KNLG_VAL            --안전_소양_값	                        
              , WCER.SAFE_KNLG_GRAD                                 AS SAFE_KNLG_GRAD           --안전_소양_등급                        
-             , WCER.SAFE_KNLG_VAL||'/'||SAFE_KNLG_GRAD             AS SAFE_KNLG_VAL_GRAD       --안전_소양_값/등급	 	                        
-             , WCER.ACDT_EXPR_DGR_VAL                              AS ACDT_EXPR_DGR_VAL        --사고_경험_정도_값	                        
+             , WCER.SAFE_KNLG_VAL||' / '||SAFE_KNLG_GRAD             AS SAFE_KNLG_VAL_GRAD       --안전_소양_값/등급	 	                        
+             , WCER.ACDT_EXPR_DGR_VAL                              AS ACDT_EXPR_DGR_VAL        --사고_경험_정도_값	 
+             , ST.TRGT_USER_ID                                As TRGT_USER_ID        --설문_대상_ID 
+             , CASE WHEN ST.SRVY_PRCS_STAT_CD = 'INCPL' THEN 'N' ELSE 'Y'END CPL_YN            --설문_완료_여부	                    
        FROM    SHEM_HEALTH.TB_SES_SRVY_TRGT ST
                INNER JOIN SHEM_HEALTH.TB_SES_SRVY_BASE SB
                        ON SB.SRVY_NO     = ST.SRVY_NO
-    	   	  	      AND SB.SRVY_DIV_CD = #{srvyDivCd}
+    	   	  	      AND SB.SRVY_DIV_CD = 'WORK_CHAR'
     	   	  	      AND SB.DEL_YN      = 'N'
-               INNER JOIN SHEM_MAIN.ORG_PERSON OP
+               INNER JOIN EMP_INFO OP
                        ON OP.SOCIAL_PER_ID = ST.TRGT_USER_ID
                INNER JOIN SHEM_MAIN.ORG_UNIT OU
                        ON OU.ORG_ID = OP.ORG_ID
@@ -200,17 +267,11 @@
     		              AND WCER.TRGT_USER_ID = ST.TRGT_USER_ID
     		              AND WCER.SRVY_RD = ST.SRVY_RD           
         WHERE   1 = 1
-        AND     ST.SRVY_RD = ( SELECT MAX(SRVY_RD)
-                               FROM   SHEM_HEALTH.TB_SES_SRVY_TRGT X
-     	                       WHERE  1 = 1
-     	                       AND    X.SRVY_NO      = ST.SRVY_NO
-                               AND    X.TRGT_USER_ID = ST.TRGT_USER_ID
-                               AND    X.SRVY_RD      = ST.SRVY_RD)
-      <if test ="srvyEnfcYy     != null and srvyEnfcYy != '' ">
-        AND     SB.SRVY_ENFC_YY = #{srvyEnfcYy}               </if>
         AND     SB.SRVY_NO = #{srvyNo}
       <if test ="orgId          != null and orgId != '' ">
         AND      OU.UNIT_FULL_ID LIKE '%'||#{orgId}||'%'      </if>
+      <if test ="srvyEnfcYy     != null and srvyEnfcYy != '' ">
+        AND     SB.SRVY_ENFC_YY = #{srvyEnfcYy}               </if>
       <if test ="userId         != null and userId != '' ">
         AND     OP.SOCIAL_PER_ID = #{userId}	              </if>
       <if test ="srvyPrcsStatCd != null and srvyPrcsStatCd != '' ">
