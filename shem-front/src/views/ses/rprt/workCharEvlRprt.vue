@@ -34,8 +34,9 @@
                         <template #header>
                             <div style="overflow: hidden;">
                                 <div class="excel_btn">
-                                    <span>정렬개수 : </span>
-                                    <Button label="Excel download" icon="pi pi-file-excel" v-on:click="downExcel"></Button>
+                                    <span >정렬개수 : </span>
+                                    <Button label="RowData" icon="pi pi-file-excel" v-on:click="downExcel(true)"></Button>
+                                    <Button label="Excel download" icon="pi pi-file-excel" v-on:click="downExcel(false)"></Button>
                                 </div>
                                 <div class="search_area">
                                     <!-- 시행 연도 제거 -->
@@ -208,7 +209,7 @@ export default {
         changeSrvyNm: function()
         {
             let $this = this;
-            $this.searchWorkCharRprtList(true);
+            //$this.searchWorkCharRprtList(true);
         },
         //설문_진행_상태 선택
         changeSrvyStatCd: function()
@@ -311,7 +312,7 @@ export default {
             return true;  
         },
         //엑셀다운로드
-        downExcel: function() 
+        downExcel: function(isSearch) 
         {
             let $this  = this;
 
@@ -319,11 +320,23 @@ export default {
             {
                 return false;
             }
-            let currDt = DateUtil.getCurrDate(DATE_FORMAT_WITHOUT_DELIMETER);
-            let excelFileNm = '근로자안전특성평가리포트_'+currDt+'.xls';
-            
-            let params = _.extend({}, $this.params);
-            this.doDownExcel('/ses/rprt/workCharEvlRprt/searchWorkCharRprtList/excel.ss', params, excelFileNm);
+
+            if(!isSearch){
+                let currDt = DateUtil.getCurrDate(DATE_FORMAT_WITHOUT_DELIMETER);
+                let excelFileNm = '근로자안전특성평가리포트_'+currDt+'.xls';
+                
+                let params = _.extend({}, $this.params);
+                this.doDownExcel('/ses/rprt/workCharEvlRprt/searchWorkCharRprtList/excel.ss', params, excelFileNm);
+            }else{
+                let currDt = DateUtil.getCurrDate(DATE_FORMAT_WITHOUT_DELIMETER);
+                let excelFileNm = '근로자안전특성평가리포트_원천데이터'+currDt+'.xls';
+                
+                let params = _.extend({}, $this.params);
+                this.doDownExcel('/ses/rprt/workCharEvlRprt/searchWorkCharRprtList/rowDataExcel.ss', params, excelFileNm);
+            }
+
+
+
         },
         onPage(event) {
             this.params.currentIndex = event.page;
