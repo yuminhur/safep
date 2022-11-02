@@ -286,7 +286,7 @@ export default {
 			formData.append('fileGroupKey', row.indexSeq);
 			formData.append('userId', this.userId);
 
-			this.doPost('/common/uploadFiles.eim', formData).then((response) => {
+			this.doPostForm('/common/uploadFiles.eim', formData).then((response) => {
 				if (response.data.rtnCd === '00') {
 					row.crud = 'U';
 					row.fileCrud = row.fileSeq ? 'U' : 'C';
