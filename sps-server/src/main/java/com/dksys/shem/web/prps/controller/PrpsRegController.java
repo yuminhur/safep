@@ -57,7 +57,7 @@ public class PrpsRegController {
 		
 	}
 
-	@RequestMapping(value="/sps/prps/prpsReg/savePrpsRegInfo.sp", method = RequestMethod.POST)
+	@RequestMapping(value="/sps/prps/prpsReg/savePrpsRegInfo.sp", method = RequestMethod.POST, consumes = {"multipart/form-data"})
 	public RtnMsg<Map<String, Object>> savePrpsRegInfo(@RequestPart(value="cntnFiles",required=false) MultipartFile[] cntnFiles
 													, @RequestPart(value="befrFiles",required=false) MultipartFile[] befrFiles
 													, @RequestPart(value="aftrFiles",required=false) MultipartFile[] aftrFiles
