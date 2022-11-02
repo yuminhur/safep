@@ -120,7 +120,6 @@ export default {
               , evlExecDetlList   : [] //평가_실시_현황_상세_리스트
               , srvyDivCdList     : [] //설문_구분_코드_리스트
               , srvyNmList        : [] //설문_명_리스트
-              , filterSrvyNmList  : [] //설문_명_필터_리스트
               , notiDivCdList     : []
               , jobDivCdList      : [] //직무_구분_코드_리스트
             }
@@ -146,7 +145,6 @@ export default {
             $this.getCmonCdList("SRVY_DIV_CD", $this.codes.srvyDivCdList, null, 'Y');
             $this.getCmonCdList("NOTI_TYPE_CD", $this.codes.notiDivCdList);
             $this.getCmonCdList("JOB_DIV_CD", $this.codes.jobDivCdList, null, 'Y');
-            $this.searchSrvyNm();
         }
         //평가실시현황 조회
       , async searchEvlExecStat(isSearch){
@@ -264,23 +262,22 @@ export default {
         //설문구분코드 선택
       , selectSrvyDivCd(){
             let $this = this;
-            $this.filterSrvyNm();
         }  
         //알림 전송 
       , async sendAlim (node){
 
             let $this = this;
-
             if ( $this.process ) {
                 $this.alert('전송 중입니다. 잠시후 다시 시도해 주시기 바랍니다.');
                 return false;
             }
-
             let params = {
                   srvyNo     : node.key 
                 , trgtDivCd  : node.data.workArea
                 , notiTypeCd : node.data.notiTypeCd
+                , empType    : $this.params.jobDivCd
             }
+            console.log(params);
             if(!confirm([node.data.workAreaNm + " 평가 대상자에게 "+ node.data.notiTypeCdNm+"을 전송 하시겠습니까?"])) {
                     return false;
             }	
@@ -336,25 +333,6 @@ export default {
             //     }
             // }
       }
-        //설문명 검색
-      , async searchSrvyNm(){
-            let $this  = this;
-            const params =  {  srvyDivCd  : $this.params.srvyDivCd }; //설문_구분_코드
-            $this.doPost("/ses/stnd/rsltSrchAuthMng/searchSrvyNm.ss", params).then(function(response)
-            {   
-                if ( response.data.rtnCd === '00' ){
-
-                    $this.codes.srvyNmList.push({srvyNm: '전체', srvyNo: '', srvyDivCd: ''});
-                    response.data.rtnData.srvyNmList.forEach(item => $this.codes.srvyNmList.push({srvyNm:item.srvyNm, srvyNo:item.srvyNo, srvyDivCd:item.srvyDivCd}))
-                    
-                    $this.codes.filterSrvyNmList.push({srvyNm: '전체', srvyNo: '', srvyDivCd: ''});
-                    response.data.rtnData.srvyNmList.forEach(item => $this.codes.filterSrvyNmList.push({srvyNm:item.srvyNm, srvyNo:item.srvyNo, srvyDivCd:item.srvyDivCd}))
-                }
-                else{
-                    //$this.alert(response.data.rtnMsg);    
-                }
-            });
-        }
       , onPage(event) {
             this.params.currentIndex = event.page;
             this.searchEvlExecStat(false);
