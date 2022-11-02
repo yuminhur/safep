@@ -2,7 +2,7 @@
     <div class="report_form">
         <div class="report_tit">
             <div class="dot_text">제목</div>
-            <InputText  :disabled="true" placeholder="제목" v-model="prpsInfo.prpsTitl"/>
+            <InputText  :disableYn="disableYn" placeholder="제목" v-model="prpsInfo.prpsTitl"/>
         </div>
         <div class="line"></div>
         <div class="left">
@@ -70,7 +70,6 @@ export default {
         },
         getRemoveFiles(files) {
             let $this = this;
-            console.log('jcw remove prpsCntn', files);
             if(!!files.fileNo) {
                 $this.delFileList.push(files.fileNo.toString());
             }            

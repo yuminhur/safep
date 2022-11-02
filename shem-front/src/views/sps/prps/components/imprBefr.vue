@@ -16,7 +16,7 @@
                 v-model:tmpFiles="imprBefrFileList"
                 @select="getFiles" 
                 @remove="getRemoveFiles"
-                :maxFileSize="1000000" 
+                :maxFileSize="100000000" 
                 :fileLimit="10"
                 accept="image/*">
             </FileUpload >
@@ -65,7 +65,6 @@ export default {
         },
         getRemoveFiles(files) {
             let $this = this;
-            console.log('jcw remove imprBefr', files);
             if(!!files.fileNo) {
                 $this.delFileList.push(files.fileNo.toString());
             }            

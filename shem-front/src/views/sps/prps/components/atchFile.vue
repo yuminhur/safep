@@ -6,7 +6,7 @@
             @select="getFiles" 
             v-model:tmpFiles="atchFileList" 
             @remove="getRemoveFiles"
-            :maxFileSize="1000000" 
+            :maxFileSize="100000000" 
             :fileLimit="10">
         </FileUpload >
     </div>
@@ -51,7 +51,6 @@ export default {
         },
         getRemoveFiles(files) {
             let $this = this;
-            console.log('jcw remove atchFile', files);
             if(!!files.fileNo) {
                 $this.delFileList.push(files.fileNo.toString());
             }            

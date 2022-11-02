@@ -75,9 +75,6 @@
                     </AtchFile>
                 </div>
     
-                <!-- <div>
-                    <Button @click="tempBtn()"    label="임시 버튼"/>
-                </div> -->
                 <div class="report_btns" v-if="panel.disable.btnArea">
                 <!--<Button class="authority_btn p-button-sm" @click="openPopup('aprvHist')"    label="승인이력"/>-->
                 <!--<Button class="authority_btn p-button-sm" @click="openPopup('prcsHist')"    label="진행상태이력"/>-->
@@ -123,10 +120,10 @@
             </div>
         </div>
         <!-- jcw 임시 조회 버튼 -->
-        <div class="num_search">
+        <!-- <div class="num_search">
             <InputText type="number" v-model="params.prpsNo" placeholder="제안번호"></InputText>
             <Button class="authority_btn p-button-sm" @click="searchPrpsRegInfo()" label="임시 조회"/>
-        </div>
+        </div> -->
     </div>
 </div>
 </template>
@@ -258,7 +255,7 @@ export default {
                 $this.searchPrpsRegInfo();
             } else {
                 const userInfo = SessionUtil.getUserInfo();
-                console.log('jcw userInfo :: ', userInfo);
+                
                 $this.prpsInfo.prprDvsnOrgId    = userInfo.orgId;
                 $this.prpsInfo.prprDvsnOrgNm    = userInfo.orgNm;
                 $this.prpsInfo.prprMailAddr     = userInfo.email;
@@ -327,31 +324,17 @@ export default {
             
             // return false;
 
-            // var frm = new FormData();
-            var cntnFiles = document.getElementById("cntnFiles");
-            // frm.append("photo", photoFile.files[0]);
-            console.log("jcw cntnFiles :: ", cntnFiles);
-            console.log("jcw cntnFiles.files[0] :: ", cntnFiles.files[0]);
-
             const formData = new FormData();
 
-            formData.append("cntnFiles", cntnFiles.files[0]);
-            // formData.append("befrFiles", cntnFiles.files[0]);
-            // formData.append("aftrFiles", cntnFiles.files[0]);
-            // formData.append("atchFiles", cntnFiles.files[0]);
-
-            // $this.prpsCntnFileList.forEach(item => formData.append("cntnFiles", cntnFiles.files[0])); 
-            // $this.imprBefrFileList.forEach(item => formData.append("befrFiles", cntnFiles.files[0]));
-            // $this.imprAftrFileList.forEach(item => formData.append("aftrFiles", cntnFiles.files[0]));
-            // $this.atchFileList.forEach(item => formData.append("atchFiles", cntnFiles.files[0]));
+            $this.prpsCntnFileList.forEach  (item => formData.append("cntnFiles", item)); 
+            $this.imprBefrFileList.forEach  (item => formData.append("befrFiles", item));
+            $this.imprAftrFileList.forEach  (item => formData.append("aftrFiles", item));
+            $this.atchFileList.forEach      (item => formData.append("atchFiles", item));
 
             $this.prpsInfo.prpsPrcsStatCd = prpsPrcsStatCd;
             $this.prpsInfo.prpsRegDt = DateUtil.getFormatDate($this.prpsInfo.prpsRegDt, 'YYYYMMDD');
             $this.prpsInfo.epctCplDt = DateUtil.getFormatDate($this.prpsInfo.epctCplDt, 'YYYYMMDD');
             $this.prpsInfo.realCplDt = DateUtil.getFormatDate($this.prpsInfo.realCplDt, 'YYYYMMDD');
-            
-            console.log('jcw savePrpsRegInfo 저장 전 prpsCntnFileList! :: ', $this.prpsCntnFileList);
-            console.log('jcw savePrpsRegInfo 저장 전 prpsInfo! :: ', $this.prpsInfo);
 
             formData.append("params", new Blob([JSON.stringify($this.prpsInfo)] , {type: "application/json"}));
                 
@@ -450,7 +433,7 @@ export default {
         },
         resultSetFile(resultFile) {
             let $this = this;
-            console.log('jcw resultFile :: ', resultFile);
+            
             $.each(resultFile.filesList, function(index, item) {
                 _.filter(resultFile.filesNo, function (fileNo) {
                     if(fileNo.fileNo == item.fileNo && fileNo.imgTypeCd == 'CNTN') {
@@ -489,9 +472,6 @@ export default {
             let $this = this;
 
             $this.prpsInfo.delFileList = $this.delFileList;
-            console.log('jcw deleteFile $this.delFileList :: ', $this.delFileList);
-            console.log('jcw deleteFile $this.prpsInfo :: ', $this.prpsInfo);
-            console.log('jcw deleteFile $this.prpsInfo.delFileList :: ', $this.prpsInfo.delFileList);
         },
         controlVisiblePanel() {
             let $this = this;
@@ -752,9 +732,9 @@ export default {
         // 'prpsInfo.prpsClas.myImprYn'(nv, ov) {
         //     console.log(nv, ov);
         // }
-        'prpsCntnFileList'(nv, ov) {
-            console.log('jcw :: nv = ', nv, ' ov = ', ov);
-        }
+        // 'prpsCntnFileList'(nv, ov) {
+        //     console.log('jcw :: nv = ', nv, ' ov = ', ov);
+        // }
     },
     mounted: function() {
         let $this = this;
