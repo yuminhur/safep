@@ -25,6 +25,8 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.GenericFilterBean;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.multipart.MultipartHttpServletRequest;
 
 import com.auth0.jwt.interfaces.DecodedJWT;
 import com.dksys.shem.config.SecurityConfig;
@@ -46,7 +48,6 @@ public class JwtTokenFilter extends GenericFilterBean
 	{
 		HttpServletRequest  servletRequest  = (HttpServletRequest)  request;
 		HttpServletResponse servletResponse = (HttpServletResponse) response;
-		
 		log.info("jcw doFilter  request.getContentType :: {} ", request.getContentType());
 		log.info("jcw doFilter  request.getContentLength :: {} ", request.getContentLength());
 		log.info("jcw doFilter  response :: {} ", response);
@@ -73,7 +74,6 @@ public class JwtTokenFilter extends GenericFilterBean
 				log.info("name/size:{}/{}", part.getName(), part.getSize());
 			}			
 		}
-		
 		
 		log.info("jcw doFilter  servletResponse :: {} ", servletResponse);
 		

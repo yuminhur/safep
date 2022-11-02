@@ -8,8 +8,8 @@ spring:
     multipart:
       file-size-threshold: 1MB
 #      location: C:/Temp
-      max-file-size: 20MB
-      max-request-size: 20MB
+      max-file-size: 100MB
+      max-request-size: 100MB
 
 logging:
   config: classpath:log4j2-dev.xml
