@@ -5,10 +5,8 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 import javax.annotation.Resource;
-import javax.swing.text.StyledEditorKit.ItalicAction;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -21,7 +19,6 @@ import com.dksys.shem.api.domain.RtnMsg;
 import com.dksys.shem.api.feign.service.ShemMainFeignService;
 import com.dksys.shem.exception.BizException;
 import com.dksys.shem.util.XUtil;
-import com.dksys.shem.web.cmon.vo.FileVO;
 
 @Service("prpsRegService")
 public class PrpsRegServiceImpl implements PrpsRegService {
@@ -38,19 +35,11 @@ public class PrpsRegServiceImpl implements PrpsRegService {
 		List<Map<String, Object>> filesInfo = dao.selectList("file.searchFilesInfo", params);
 
 		List<String> filesNo = new ArrayList<>();
-
-//		for(int i = 0; i < filesInfo.size(); i++) {
-//			filesNo.add(String.valueOf(filesInfo.get(i).get("fileNo")));
-//		}
-
 		Iterator<Map<String, Object>> it = filesInfo.iterator();
-
 		while (it.hasNext()) {
 			filesNo.add(String.valueOf(it.next().get("fileNo")));
 		}
 
-		log.info("jcw filesNo :: {} ", filesNo);
-		
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
 		// 임시 주석
 		if ( filesNo != null && filesNo.size() > 0 ) {
@@ -60,9 +49,7 @@ public class PrpsRegServiceImpl implements PrpsRegService {
 //		RtnMsg<Map<String, Object>> rtnMsg = shemMainFeignService.searchFile(filesNo);
 		
 		List<Map<String, Object>> filesList = new ArrayList<>();
-		log.info("jcw filesNo rtnMsg :: {} ", rtnMsg);
 		if ("00".equals(rtnMsg.getRtnCd()) && null != rtnMsg.getRtnData()) {
-			log.info("jcw filesNo if rtnMsg.getRtnData() :: {} ", rtnMsg.getRtnData());
 			filesList = (List) rtnMsg.getRtnData().get("filesList");
 		}
 		if (rtnMsg.getRtnCd() == "00") {
@@ -100,6 +87,7 @@ public class PrpsRegServiceImpl implements PrpsRegService {
 		log.debug("prpsRegServiceImpl(atchFiles얌):" + atchFiles.length);
 		log.debug("prpsRegServiceImpl(params얌):" + params);
 
+		// ShemMainFeignClient 에서 @ModelAttribute 사용 시 FileVo 형태로도 Multipart 와 Json 타입의 파라미터를 감싸서 보낼 수 있음. local에서 확인. 다만 feignClient 와 fileUpload 관련 인프라 이슈로 인해 마무리 못함.. ㅠㅠ
 //		FileVO fileVo = new FileVO();
 //		
 //		fileVo.setFiles(cntnFiles);
@@ -128,9 +116,7 @@ public class PrpsRegServiceImpl implements PrpsRegService {
 //		fileVo3.setSubDiv("PRPS");
 //		fileVo3.setSysDivCd("SPS");
 //		
-//		shemMainFeignService.filesUploadTest(fileVo 리스트로);
-		
-		
+//		shemMainFeignService.filesUploadTest(fileVo 리스트로 );
 		
 		int cnt = 0;
 		
@@ -163,8 +149,6 @@ public class PrpsRegServiceImpl implements PrpsRegService {
 			} else {
 				// TB_SPS_IMG_FILE 저장 처리
 				params.put("imgTypeCd", "CNTN");
-
-				log.info("jcw for 전 params :: {} ", params);
 				for (String fileNo : rtnMsg.getRtnData()) {
 					params.put("fileNo", fileNo);
 					dao.insert("file.insertTbSpsImgFile", params);
@@ -185,8 +169,6 @@ public class PrpsRegServiceImpl implements PrpsRegService {
 			} else {
 				// TB_SPS_IMG_FILE 저장 처리
 				params.put("imgTypeCd", "BEFR");
-
-				log.info("jcw for 전 params :: {} ", params);
 				for (String fileNo : rtnMsg.getRtnData()) {
 					params.put("fileNo", fileNo);
 					dao.insert("file.insertTbSpsImgFile", params);
@@ -208,8 +190,6 @@ public class PrpsRegServiceImpl implements PrpsRegService {
 			} else {
 				// TB_SPS_IMG_FILE 저장 처리
 				params.put("imgTypeCd", "AFTR");
-
-				log.info("jcw for 전 params :: {} ", params);
 				for (String fileNo : rtnMsg.getRtnData()) {
 					params.put("fileNo", fileNo);
 					dao.insert("file.insertTbSpsImgFile", params);
@@ -230,8 +210,6 @@ public class PrpsRegServiceImpl implements PrpsRegService {
 			} else {
 				// TB_SPS_ATCH_FILE 저장 처리
 //				params.put("imgTypeCd", "ATCH");
-
-				log.info("jcw for 전 params :: {} ", params);
 				for (String fileNo : rtnMsg.getRtnData()) {
 					params.put("fileNo", fileNo);
 					dao.insert("file.insertTbSpsAtchFile", params);
@@ -239,17 +217,10 @@ public class PrpsRegServiceImpl implements PrpsRegService {
 			}
 		}
 		
-		
-		log.info("jcw delFileList :: {} ", params.get("delFileList"));
-
-		List<String> delFilesNo = (List<String>) params.get("delFileList");		
-		
-		log.info("jcw delFilesNo :: {} ", delFilesNo);
+		List<String> delFilesNo = (List<String>) params.get("delFileList");
 		
 		if(delFilesNo.size() > 0) {
 			RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
-			
-			log.info("jcw null ? delFilesNo.size() :: {} ", delFilesNo.size());
 			
 			rtnMsg = shemMainFeignService.deleteFiles(delFilesNo);
 			
@@ -257,10 +228,8 @@ public class PrpsRegServiceImpl implements PrpsRegService {
 				
 				throw new BizException("ECOM999", new String[] {"파일삭제 처리 중 에러가 발생하였습니다."});
 				
-			} else {
-				
+			} else {				
 				// TB_SPS_IMG_FILE, TB_SPS_ATCH_FILE DEL_YN = 'Y' 처리
-				log.info("jcw for 전 params :: {} ", params);
 				for (String fileNo : delFilesNo) {
 					params.put("fileNo", fileNo);
 					dao.update("file.deleteTbSpsImgFile", params);

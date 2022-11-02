@@ -6,8 +6,6 @@ import java.util.Map;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.cloud.openfeign.EnableFeignClients;
-import org.springframework.context.annotation.Configuration;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -16,21 +14,15 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.dksys.shem.api.domain.RtnMsg;
-import com.dksys.shem.api.feign.client.ShemMainFeignClient;
 import com.dksys.shem.exception.BizException;
 import com.dksys.shem.web.prps.service.PrpsRegService;
 
-/*@Configuration
-@EnableFeignClients(basePackages = "com.dksys.shem.api.feign.client")*/
 @RestController
 public class PrpsRegController {
 	private final Logger log = LogManager.getLogger(this.getClass());
 	
 	@Autowired
-	private PrpsRegService prpsRegService; 
-	
-//	@Autowired
-//	private ShemMainFeignClient shemMainfeignClient;
+	private PrpsRegService prpsRegService;
 	
 	@RequestMapping("/sps/prps/prpsReg/searchPrpsRegInfo.sp")
 	public RtnMsg<Map<String, Object>> searchPrpsRegInfo(@RequestBody Map<String, Object> params) throws BizException {
@@ -71,7 +63,7 @@ public class PrpsRegController {
 		log.debug("prpsRegController(atchFiles얌):"+atchFiles.length);
 		log.debug("prpsRegController(params얌):"+params);
 
-//		prpsRegService.savePrpsRegInfo(cntnFiles, befrFiles, aftrFiles, atchFiles, params);
+		prpsRegService.savePrpsRegInfo(cntnFiles, befrFiles, aftrFiles, atchFiles, params);
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
 			
 		return rtnMsg;

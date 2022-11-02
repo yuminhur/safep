@@ -2,9 +2,6 @@ package com.dksys.shem.auth;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Enumeration;
-import java.util.Iterator;
 import java.util.List;
 
 import javax.servlet.FilterChain;
@@ -13,7 +10,6 @@ import javax.servlet.ServletRequest;
 import javax.servlet.ServletResponse;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.Part;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -25,8 +21,6 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.GenericFilterBean;
-import org.springframework.web.multipart.MultipartFile;
-import org.springframework.web.multipart.MultipartHttpServletRequest;
 
 import com.auth0.jwt.interfaces.DecodedJWT;
 import com.dksys.shem.config.SecurityConfig;
@@ -48,34 +42,6 @@ public class JwtTokenFilter extends GenericFilterBean
 	{
 		HttpServletRequest  servletRequest  = (HttpServletRequest)  request;
 		HttpServletResponse servletResponse = (HttpServletResponse) response;
-		log.info("jcw doFilter  request.getContentType :: {} ", request.getContentType());
-		log.info("jcw doFilter  request.getContentLength :: {} ", request.getContentLength());
-		log.info("jcw doFilter  response :: {} ", response);
-		log.info("jcw doFilter  chain :: {} ", chain);
-		
-		Enumeration enu = servletRequest.getAttributeNames();
-		while( enu.hasMoreElements() ) {
-			String key = (String)enu.nextElement();
-			log.info("jcw doFilter  attribute :: {}/{} ", key,servletRequest.getAttribute(key));			
-		}
-		
-		Enumeration enu1 = servletRequest.getParameterNames();
-		while( enu1.hasMoreElements() ) {
-			String key = (String)enu1.nextElement();
-			log.info("jcw doFilter  parameter:: {}/{} ", key,servletRequest.getParameter(key));			
-		}
-		
-		if ( "multipart/form-data".equals(servletRequest.getContentType()) ) {
-			Collection<Part> parts = servletRequest.getParts();
-			log.info("size {}",parts.size());
-			
-			for ( Part part : parts )
-			{
-				log.info("name/size:{}/{}", part.getName(), part.getSize());
-			}			
-		}
-		
-		log.info("jcw doFilter  servletResponse :: {} ", servletResponse);
 		
 		String uri = servletRequest.getRequestURI();
 		
