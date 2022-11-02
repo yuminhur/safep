@@ -22,7 +22,7 @@
                  v-model:tmpFiles="prpsCntnFileList"
                 @select="getFiles"
                 @remove="getRemoveFiles"
-                :maxFileSize="1000000"
+                :maxFileSize="100000000"
                 :fileLimit="10"
                 accept="image/*"></FileUpload >
         </div>
