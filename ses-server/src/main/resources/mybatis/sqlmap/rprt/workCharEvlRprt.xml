@@ -263,4 +263,245 @@
                 , OP.DISPLAY_NAME
    </select>
    
+   <select id ="excelDownLoadWorkCharRprtListRowData" resultType="MybatisMap">
+      WITH
+	  QUST_TMP  
+	  AS
+	  (
+		 SELECT SB.SRVY_NO 
+		      , ST.TRGT_USER_ORG_FULL_ID 
+		      , SB.SRVY_ENFC_YY 
+		      , SB.SRVY_NM
+		      , ST.SRVY_RD 
+		      , OU.UNIT_FULL_SORT_KEY 
+		      , OU.SORT_KEY 
+		      , OU.ORG_ID 
+		      , CASE WHEN OP.EMP_TYPE = '0' OR OP.EMP_TYPE = '1' THEN '관리직' 
+		             WHEN OP.EMP_TYPE = '2'                      THEN '기능직'
+		                                                         ELSE ''
+		                                                         END JOB_DIV_CD
+		      , OU.BLNG_ORG_NM_1                                                     
+		      , OU.BLNG_ORG_NM_2                                                     
+		      , OU.BLNG_ORG_NM_3       
+		      , OP.DISPLAY_NAME 
+		      , OJ.NAME
+		      , OP.SABUN 
+		      , OP.TITLE_CODE 
+		      , OP.COM_ORG_ID 
+		      , OP.PSTN_CODE 
+		      , OP.LEVEL_CODE 
+		      , OP.PROMOTION_DT 
+		      , OP.ENTER_DT 
+		      , TRUNC(MONTHS_BETWEEN(SYSTIMESTAMP, OP.ENTER_DT)/12) AS CNSV_PER           
+		      , TRUNC(MONTHS_BETWEEN(SYSTIMESTAMP, OP.BIRTH_DT)/12) AS AGE          
+		      , CASE WHEN WCER.SEX_CD = 'M' THEN '남성'
+		             WHEN WCER.SEX_CD = 'F' THEN '여성' ELSE '' END SEX_CD
+		      , MAX(CASE WHEN AH.QUST_NO = 1  THEN AH.INDC END) "준수1"
+		      , MAX(CASE WHEN AH.QUST_NO = 2  THEN AH.INDC END) "준수2" 
+		      , MAX(CASE WHEN AH.QUST_NO = 3  THEN AH.INDC END) "준수3" 
+		      , MAX(CASE WHEN AH.QUST_NO = 4  THEN AH.INDC END) "준수4" 
+		      , MAX(CASE WHEN AH.QUST_NO = 5  THEN AH.INDC END) "준수5" 
+		      , MAX(CASE WHEN AH.QUST_NO = 6  THEN AH.INDC END) "습관6" 
+		      , MAX(CASE WHEN AH.QUST_NO = 7  THEN AH.INDC END) "습관7" 
+		      , MAX(CASE WHEN AH.QUST_NO = 8  THEN AH.INDC END) "습관8" 
+		      , MAX(CASE WHEN AH.QUST_NO = 9  THEN AH.INDC END) "습관9" 
+		      , MAX(CASE WHEN AH.QUST_NO = 10 THEN AH.INDC END) "습관10" 
+		      , MAX(CASE WHEN AH.QUST_NO = 11 THEN AH.INDC END) "습관11" 
+		      , MAX(CASE WHEN AH.QUST_NO = 12 THEN AH.INDC END) "주의력12" 
+		      , MAX(CASE WHEN AH.QUST_NO = 13 THEN AH.INDC END) "주의력13" 
+		      , MAX(CASE WHEN AH.QUST_NO = 14 THEN AH.INDC END) "주의력14" 
+		      , MAX(CASE WHEN AH.QUST_NO = 15 THEN AH.INDC END) "주의력15" 
+		      , MAX(CASE WHEN AH.QUST_NO = 16 THEN AH.INDC END) "주의력16" 
+		      , MAX(CASE WHEN AH.QUST_NO = 17 THEN AH.INDC END) "주의력17" 
+		      , MAX(CASE WHEN AH.QUST_NO = 18 THEN AH.INDC END) "안전지식18" 
+		      , MAX(CASE WHEN AH.QUST_NO = 19 THEN AH.INDC END) "안전지식19" 
+		      , MAX(CASE WHEN AH.QUST_NO = 20 THEN AH.INDC END) "안전지식20" 
+		      , MAX(CASE WHEN AH.QUST_NO = 21 THEN AH.INDC END) "안전지식21" 
+		      , MAX(CASE WHEN AH.QUST_NO = 22 THEN AH.INDC END) "안전지식22"
+		      , MAX(CASE WHEN AH.QUST_NO = 23 THEN AH.INDC END) "안전지식23"      
+		      , MAX(CASE WHEN AH.QUST_NO = 24 THEN AH.INDC END) "실수24"      
+		      , MAX(CASE WHEN AH.QUST_NO = 25 THEN AH.INDC END) "실수25"      
+		      , MAX(CASE WHEN AH.QUST_NO = 26 THEN AH.INDC END) "실수26"      
+		      , MAX(CASE WHEN AH.QUST_NO = 27 THEN AH.INDC END) "실수27"      
+		      , MAX(CASE WHEN AH.QUST_NO = 28 THEN AH.INDC END) "실수28"      
+		      , MAX(CASE WHEN AH.QUST_NO = 29 THEN AH.INDC END) "위반29"      
+		      , MAX(CASE WHEN AH.QUST_NO = 30 THEN AH.INDC END) "위반30"      
+		      , MAX(CASE WHEN AH.QUST_NO = 31 THEN AH.INDC END) "위반31"      
+		      , MAX(CASE WHEN AH.QUST_NO = 32 THEN AH.INDC END) "위반32"      
+		      , MAX(CASE WHEN AH.QUST_NO = 33 THEN AH.INDC END) "위반33"      
+		      , MAX(CASE WHEN AH.QUST_NO = 34 THEN AH.INDC END) "심적갈등34"      
+		      , MAX(CASE WHEN AH.QUST_NO = 35 THEN AH.INDC END) "심적갈등35"  
+		      , MAX(CASE WHEN AH.QUST_NO = 36 THEN AH.INDC END) "심적갈등36"      
+		      , MAX(CASE WHEN AH.QUST_NO = 37 THEN AH.INDC END) "심적갈등37"      
+		      , MAX(CASE WHEN AH.QUST_NO = 38 THEN AH.INDC END) "심적갈등38"      
+		      , MAX(CASE WHEN AH.QUST_NO = 39 THEN AH.INDC END) "건강문제39"      
+		      , MAX(CASE WHEN AH.QUST_NO = 40 THEN AH.INDC END) "건강문제40"      
+		      , MAX(CASE WHEN AH.QUST_NO = 41 THEN AH.INDC END) "건강문제41"      
+		      , MAX(CASE WHEN AH.QUST_NO = 42 THEN AH.INDC END) "건강문제42"      
+		      , MAX(CASE WHEN AH.QUST_NO = 43 THEN AH.INDC END) "건강문제43"      
+		      , MAX(CASE WHEN AH.QUST_NO = 44 THEN AH.INDC END) "사고경험44" 
+		      , MAX(CASE WHEN AH.QUST_NO = 45 THEN AH.INDC END) "사고경험45" 
+		      , MAX(CASE WHEN AH.QUST_NO = 46 THEN AH.INDC END) "사고경험46"      
+		      , MAX(CASE WHEN AH.QUST_NO = 47 THEN AH.INDC END) "사고경험47"      
+		      , MAX(CASE WHEN AH.QUST_NO = 48 THEN AH.INDC END) "사고경험48"   
+		 FROM   SHEM_HEALTH.TB_SES_SRVY_TRGT ST
+		        LEFT OUTER JOIN SHEM_HEALTH.TB_SES_ANSR_HIST AH
+		                     ON ST.SRVY_NO      = AH.SRVY_NO 
+		                    AND ST.TRGT_USER_ID = AH.TRGT_USER_ID 
+		                    AND ST.SRVY_RD      = AH.SRVY_RD
+		             INNER JOIN SHEM_HEALTH.TB_SES_SRVY_BASE SB
+		                     ON ST.SRVY_NO  = SB.SRVY_NO 
+		                    AND SB.DEL_YN   = 'N' 
+		        LEFT OUTER JOIN SHEM_MAIN.ORG_PERSON OP 
+		                     ON ST.TRGT_USER_ID = OP.SOCIAL_PER_ID 
+		                    AND OP.USAGE_STATE = 'A'
+		        LEFT OUTER JOIN SHEM_MAIN.ORG_UNIT OU 
+		                     ON OP.ORG_ID = OU.ORG_ID 
+		                    AND OU.USAGE_STATE = 'A'
+		        LEFT OUTER JOIN SHEM_MAIN.ORG_JOBTITLE OJ 
+		                     ON OP.TITLE_CODE = OJ.TITLE_CODE 
+		                    AND OJ.USAGE_STATE = 'A'
+		        LEFT OUTER JOIN SHEM_HEALTH.TB_SES_WORK_CHAR_EVL_RSLT WCER
+		                     ON ST.SRVY_NO      = WCER.SRVY_NO 
+		                    AND ST.TRGT_USER_ID = WCER.TRGT_USER_ID 
+		                    AND ST.SRVY_RD      = WCER.SRVY_RD 
+		 WHERE  1=1
+		 AND    ST.SRVY_RD = ( SELECT MAX(SRVY_RD)                    
+		                   FROM   SHEM_HEALTH.TB_SES_SRVY_TRGT X   
+		     	             WHERE  1 = 1                            
+		     	             AND    X.SRVY_NO      = ST.SRVY_NO         
+		                   AND    X.TRGT_USER_ID = ST.TRGT_USER_ID)
+		 AND    SB.SRVY_NO = #{srvyNo}
+		 GROUP BY ST.SRVY_NO 
+		      , ST.TRGT_USER_ORG_FULL_ID 
+		      , SB.SRVY_ENFC_YY 
+		      , SB.SRVY_NM
+		      , ST.SRVY_RD  
+		      , OU.UNIT_FULL_SORT_KEY 
+		      , OU.SORT_KEY 
+		      , OU.ORG_ID  
+		      , OP.COM_ORG_ID 
+		      , OP.PSTN_CODE 
+		      , OP.LEVEL_CODE 
+		      , OP.TITLE_CODE 
+		      , CASE WHEN OP.EMP_TYPE = '0' OR OP.EMP_TYPE = '1' THEN '관리직' 
+		             WHEN OP.EMP_TYPE = '2'                      THEN '기능직'
+		                                                         ELSE ''
+		                                                         END 
+		      , OU.BLNG_ORG_NM_1                                                     
+		      , OU.BLNG_ORG_NM_2                                                     
+		      , OU.BLNG_ORG_NM_3       
+		      , OP.DISPLAY_NAME 
+		      , OJ.NAME
+		      , OP.SABUN 
+		      , OP.PROMOTION_DT 
+		      , OP.ENTER_DT 
+		      , TRUNC(MONTHS_BETWEEN(SYSTIMESTAMP, OP.ENTER_DT)/12) 
+		      , CASE WHEN WCER.SEX_CD = 'M' THEN '남성'
+		             WHEN WCER.SEX_CD = 'F' THEN '여성' ELSE '' END
+		      , WCER.SEX_CD 
+		      , SB.SRVY_NO 
+		      , TRUNC(MONTHS_BETWEEN(SYSTIMESTAMP, OP.BIRTH_DT)/12)       
+		)
+		SELECT  SRVY_ENFC_YY 
+		      , SRVY_NM
+		      , SRVY_RD  
+		      , JOB_DIV_CD
+		      , BLNG_ORG_NM_1                                                     
+		      , BLNG_ORG_NM_2                                                     
+		      , BLNG_ORG_NM_3       
+		      , DISPLAY_NAME 
+		      , NAME
+		      , SABUN 
+		      , CNSV_PER
+		      , SEX_CD
+		      , AGE
+		      , 준수1    
+		      , 준수2    
+		      , 준수3    
+		      , 준수4    
+		      , 준수5    
+		      , 습관6    
+		      , 습관7    
+		      , 습관8    
+		      , 습관9    
+		      , 습관10   
+		      , 습관11   
+		      , 주의력12  
+		      , 주의력13  
+		      , 주의력14  
+		      , 주의력15  
+		      , 주의력16  
+		      , 주의력17  
+		      , 안전지식18  
+		      , 안전지식19  
+		      , 안전지식20  
+		      , 안전지식21  
+		      , 안전지식22  
+		      , 안전지식23  
+		      , 실수24   
+		      , 실수25   
+		      , 실수26   
+		      , 실수27   
+		      , 실수28   
+		      , 위반29   
+		      , 위반30   
+		      , 위반31   
+		      , 위반32   
+		      , 위반33   
+		      , 심적갈등34  
+		      , 심적갈등35  
+		      , 심적갈등36  
+		      , 심적갈등37  
+		      , 심적갈등38  
+		      , 건강문제39  
+		      , 건강문제40  
+		      , 건강문제41  
+		      , 건강문제42  
+		      , 건강문제43  
+		      , 사고경험44  
+		      , 사고경험45  
+		      , 사고경험46  
+		      , 사고경험47  
+		      , 사고경험48  
+		FROM   QUST_TMP
+		WHERE  1=1
+        <if test ="orgId  != null and orgId != '' ">
+		AND    TRGT_USER_ORG_FULL_ID LIKE '%'||#{orgId}||'%' </if>
+		ORDER BY TO_NUMBER(SUBSTR(UNIT_FULL_SORT_KEY||'\', 1, INSTR(UNIT_FULL_SORT_KEY||'\', '\', 1)-1))
+					, TO_NUMBER(NVL(SUBSTR(UNIT_FULL_SORT_KEY||'\', INSTR(UNIT_FULL_SORT_KEY||'\', '\', 1, 1)+1, (INSTR(UNIT_FULL_SORT_KEY||'\', '\', 1, 2)-INSTR(UNIT_FULL_SORT_KEY||'\', '\', 1, 1))-1), 0))
+					, TO_NUMBER(NVL(SUBSTR(UNIT_FULL_SORT_KEY||'\', INSTR(UNIT_FULL_SORT_KEY||'\', '\', 1, 2)+1, (INSTR(UNIT_FULL_SORT_KEY||'\', '\', 1, 3)-INSTR(UNIT_FULL_SORT_KEY||'\', '\', 1, 2))-1), 0))
+					, TO_NUMBER(NVL(SUBSTR(UNIT_FULL_SORT_KEY||'\', INSTR(UNIT_FULL_SORT_KEY||'\', '\', 1, 3)+1, (INSTR(UNIT_FULL_SORT_KEY||'\', '\', 1, 4)-INSTR(UNIT_FULL_SORT_KEY||'\', '\', 1, 3))-1), 0))
+					, TO_NUMBER(NVL(SUBSTR(UNIT_FULL_SORT_KEY||'\', INSTR(UNIT_FULL_SORT_KEY||'\', '\', 1, 4)+1, (INSTR(UNIT_FULL_SORT_KEY||'\', '\', 1, 5)-INSTR(UNIT_FULL_SORT_KEY||'\', '\', 1, 4))-1), 0))
+					, TO_NUMBER(NVL(SUBSTR(UNIT_FULL_SORT_KEY||'\', INSTR(UNIT_FULL_SORT_KEY||'\', '\', 1, 5)+1, (INSTR(UNIT_FULL_SORT_KEY||'\', '\', 1, 6)-INSTR(UNIT_FULL_SORT_KEY||'\', '\', 1, 5))-1), 0))
+					, TO_NUMBER(NVL(SUBSTR(UNIT_FULL_SORT_KEY||'\', INSTR(UNIT_FULL_SORT_KEY||'\', '\', 1, 6)+1, (INSTR(UNIT_FULL_SORT_KEY||'\', '\', 1, 7)-INSTR(UNIT_FULL_SORT_KEY||'\', '\', 1, 6))-1), 0))
+					, TO_NUMBER(NVL(SUBSTR(UNIT_FULL_SORT_KEY||'\', INSTR(UNIT_FULL_SORT_KEY||'\', '\', 1, 7)+1, (INSTR(UNIT_FULL_SORT_KEY||'\', '\', 1, 8)-INSTR(UNIT_FULL_SORT_KEY||'\', '\', 1, 7))-1), 0))
+					, SORT_KEY
+					, ORG_ID
+					, CASE WHEN ( SELECT COUNT(*)
+						          FROM   SHEM_MAIN.ORG_JOBTITLE_SORT_MAPPING A
+						          WHERE  A.USE_YN = 'Y'
+						          AND    A.TITLE_CODE = TITLE_CODE) > 0 THEN ( SELECT A.MAPPING_CODE
+																			      FROM   SHEM_MAIN.ORG_JOBTITLE_SORT_MAPPING A
+																			      WHERE  A.USE_YN     = 'Y'
+																			      AND    A.TITLE_CODE = TITLE_CODE
+																			      AND    ROWNUM = 1 ) ELSE TITLE_CODE   END
+					, PSTN_CODE
+					, CASE WHEN COM_ORG_ID = 'DKS'
+					AND ( SELECT COUNT(*)
+						  FROM   SHEM_MAIN.ORG_JOBLEVEL_SORT_MAPPING B
+						  WHERE  B.USE_YN = 'Y'
+						  AND    B.LEVEL_CODE = LEVEL_CODE ) > 0 THEN ( SELECT SUBSTR(B.MAPPING_CODE, 4)
+							                                               FROM   SHEM_MAIN.ORG_JOBLEVEL_SORT_MAPPING B
+							                                               WHERE  B.USE_YN = 'Y'
+							                                               AND    B.LEVEL_CODE = LEVEL_CODE
+							                                               AND    ROWNUM = 1 ) ELSE SUBSTR(LEVEL_CODE , 4)     END DESC
+					, CASE WHEN COM_ORG_ID = 'ITG' THEN ''                        END
+					, CASE WHEN COM_ORG_ID = 'UNC' THEN SUBSTR(LEVEL_CODE , 4) END DESC
+					, CASE WHEN COM_ORG_ID = 'FEI' THEN ''                        END
+					, PROMOTION_DT
+					, ENTER_DT
+					, DISPLAY_NAME
+   </select>
+   
 </mapper>
