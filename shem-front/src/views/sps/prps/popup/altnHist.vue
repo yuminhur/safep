@@ -44,6 +44,14 @@
                             </div>
                         </template>
                     </Column>
+                    <Column style="width:6.95%">
+                        <template #body="{data}">
+                            <div>
+                                <span>{{formatDt(data.creatDt)}}</span>
+                            </div>
+                        </template>
+                    </Column>
+                    <Column field="creatUserId"></Column>
                 </DataTable>
             </div>
         </div>
@@ -51,8 +59,9 @@
 </template>
 
 <script>
-import baseMixins from '@/views/mixins/baseMixins.vue'
-import { WebUtil } from '@/utils/webUtil.js'
+import baseMixins   from '@/views/mixins/baseMixins.vue'
+import { WebUtil }  from '@/utils/webUtil.js'
+import { DateUtil } from '@/utils/dateUtil.js'
 
 import DataTable       from 'primevue/datatable'            
 import Row             from 'primevue/row'
@@ -95,6 +104,9 @@ export default {
                     $this.alert(response.data.rtnMsg);
                 }
             });
+        },
+        formatDt(data){
+            return DateUtil.getFormatDate(data);
         },
         closePopup() {
             this.$parent.closePopup('altnHist');
