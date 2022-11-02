@@ -336,9 +336,9 @@ export default {
             const formData = new FormData();
 
             formData.append("cntnFiles", cntnFiles.files[0]);
-            formData.append("befrFiles", cntnFiles.files[0]);
-            formData.append("aftrFiles", cntnFiles.files[0]);
-            formData.append("atchFiles", cntnFiles.files[0]);
+            formData.append("befrFiles", null);
+            formData.append("aftrFiles", null);
+            formData.append("atchFiles", null);
 
             // $this.prpsCntnFileList.forEach(item => formData.append("cntnFiles", cntnFiles.files[0])); 
             // $this.imprBefrFileList.forEach(item => formData.append("befrFiles", cntnFiles.files[0]));
