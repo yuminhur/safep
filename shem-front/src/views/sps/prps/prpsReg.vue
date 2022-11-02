@@ -87,7 +87,11 @@
                 <Button class="authority_btn p-button-sm" @click="savePrpsRegInfo('020')"   label="저장"/>
                 <Button class="authority_btn p-button-sm" @click="deletePrpsInfo"           label="삭제"/>
             </div>
-            </div>
+        </div>
+
+        <form>
+            <input type="file" name="cntnFiles" id="cntnFiles" />
+        </form>
 
         <!-- 팝업 -->
         <div>                        
@@ -319,11 +323,16 @@ export default {
             
             // return false;
 
+            // var frm = new FormData();
+            var cntnFiles = document.getElementById("cntnFiles");
+            // frm.append("photo", photoFile.files[0]);
+
+
             const formData = new FormData();
-            $this.prpsCntnFileList.forEach(item => formData.append("cntnFiles", item)); 
-            $this.imprBefrFileList.forEach(item => formData.append("befrFiles", item));
-            $this.imprAftrFileList.forEach(item => formData.append("aftrFiles", item));
-            $this.atchFileList.forEach(item => formData.append("atchFiles", item));
+            $this.prpsCntnFileList.forEach(item => formData.append("cntnFiles", cntnFiles.files[0])); 
+            $this.imprBefrFileList.forEach(item => formData.append("befrFiles", cntnFiles.files[0]));
+            $this.imprAftrFileList.forEach(item => formData.append("aftrFiles", cntnFiles.files[0]));
+            $this.atchFileList.forEach(item => formData.append("atchFiles", cntnFiles.files[0]));
 
             $this.prpsInfo.prpsPrcsStatCd = prpsPrcsStatCd;
             $this.prpsInfo.prpsRegDt = DateUtil.getFormatDate($this.prpsInfo.prpsRegDt, 'YYYYMMDD');
