@@ -89,7 +89,11 @@
             </div>
         </div>
 
-        <form>
+        <!-- <form>
+            <input type="file" name="cntnFiles" id="cntnFiles" />
+        </form> -->
+
+        <form method="post" action="reg" enctype="multipart/form-data">
             <input type="file" name="cntnFiles" id="cntnFiles" />
         </form>
 
@@ -326,13 +330,20 @@ export default {
             // var frm = new FormData();
             var cntnFiles = document.getElementById("cntnFiles");
             // frm.append("photo", photoFile.files[0]);
-
+            console.log("jcw cntnFiles :: ", cntnFiles);
+            console.log("jcw cntnFiles.files[0] :: ", cntnFiles.files[0]);
 
             const formData = new FormData();
-            $this.prpsCntnFileList.forEach(item => formData.append("cntnFiles", cntnFiles.files[0])); 
-            $this.imprBefrFileList.forEach(item => formData.append("befrFiles", cntnFiles.files[0]));
-            $this.imprAftrFileList.forEach(item => formData.append("aftrFiles", cntnFiles.files[0]));
-            $this.atchFileList.forEach(item => formData.append("atchFiles", cntnFiles.files[0]));
+
+            formData.append("cntnFiles", cntnFiles.files[0]);
+            formData.append("befrFiles", cntnFiles.files[0]);
+            formData.append("aftrFiles", cntnFiles.files[0]);
+            formData.append("atchFiles", cntnFiles.files[0]);
+
+            // $this.prpsCntnFileList.forEach(item => formData.append("cntnFiles", cntnFiles.files[0])); 
+            // $this.imprBefrFileList.forEach(item => formData.append("befrFiles", cntnFiles.files[0]));
+            // $this.imprAftrFileList.forEach(item => formData.append("aftrFiles", cntnFiles.files[0]));
+            // $this.atchFileList.forEach(item => formData.append("atchFiles", cntnFiles.files[0]));
 
             $this.prpsInfo.prpsPrcsStatCd = prpsPrcsStatCd;
             $this.prpsInfo.prpsRegDt = DateUtil.getFormatDate($this.prpsInfo.prpsRegDt, 'YYYYMMDD');
