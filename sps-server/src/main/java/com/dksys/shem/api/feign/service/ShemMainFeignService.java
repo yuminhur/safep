@@ -13,8 +13,6 @@ import com.dksys.shem.api.domain.RtnMsg;
 import com.dksys.shem.api.feign.client.ShemMainFeignClient;
 import com.dksys.shem.exception.BizException;
 
-/*@Configuration
-@EnableFeignClients(basePackages = "com.dksys.shem.api.feign.client")*/
 @Service
 public class ShemMainFeignService {
 	
