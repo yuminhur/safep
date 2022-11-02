@@ -54,8 +54,9 @@ instance.interceptors.response.use(
 					// store.dispatch('auth/refreshToken', accessToken);
 					// TokenService.updateLocalAccessToken(accessToken);
 					// return axiosInstance(config);
-				} catch (_error) {
-					return Promise.reject(_error);
+				} catch (e) {
+					console.error(e);
+					return Promise.reject(e);
 				}
 			} else if (error.response.status === 403) {
 				alert('세션이 종료되었습니다.\n다시 로그인 해주세요.');

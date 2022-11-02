@@ -10,7 +10,7 @@
 	},
 	"dependencies": {
 		"@j-t-mcc/vue3-chartjs": "^1.3.0",
-		"axios": "^1.1.0",
+		"axios": "^1.1.3",
 		"chart.js": "^3.9.1",
 		"chartjs-plugin-datalabels": "^2.1.0",
 		"chartjs-plugin-doughnutlabel-v3": "^1.2.0",
