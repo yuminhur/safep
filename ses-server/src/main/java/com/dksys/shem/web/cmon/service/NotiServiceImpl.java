@@ -30,8 +30,6 @@ public class NotiServiceImpl implements NotiService
 		
 		this.selectTmplInfo(notiVO);
 		
-		this.setTitle(notiVO);
-		
 		this.setContent(notiVO);
 		
 		this.saveTbShemNoti(notiVO);
@@ -72,7 +70,9 @@ public class NotiServiceImpl implements NotiService
 			if ( XUtil.isEmpty(mailTmpl.get("tmplCntn")) ) {
 				throw new BizException("ECOM999", new String[] {"알림유형코드가 없습니다."});
 			} else {
-				notiVO.setTmplTitl(mailTmpl.get("tmplTitl"));
+				if ( XUtil.isEmpty(notiVO.getTmplTitl()) ) {
+					notiVO.setTmplTitl(mailTmpl.get("tmplTitl"));
+				}
 				notiVO.setTmplCntn(mailTmpl.get("tmplCntn"));
 				
 				if ( "MAIL".equals(notiVO.getNotiTypeCd()) ) {
@@ -88,14 +88,6 @@ public class NotiServiceImpl implements NotiService
 		}
 		
 		return mailTmpl;
-	}
-	
-	private void setTitle(NotiVO notiVO) throws BizException
-	{
-		if ( NotiService.EVL_INCPL.equals(notiVO.getNotiDivCd()) && "MAIL".equals(notiVO.getNotiTypeCd()) && ("0".equals(notiVO.getJobDivCd()) || "1".equals(notiVO.getJobDivCd())) )
-		{
-			notiVO.setTmplTitl(notiVO.getTmplTitl() + " (기한 : 11월 04일 限) ");
-		}
 	}
 	
 	private void setContent(NotiVO notiVO) throws BizException

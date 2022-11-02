@@ -238,6 +238,12 @@
 		     , SB.SRVY_PER_FR                              AS SRVY_PER_FR 
 		     , SB.SRVY_PER_TO                              AS SRVY_PER_TO 
 		     , SB.SRVY_NM                                  AS SRVY_NM     
+   		     , (SELECT CD.CD_NM
+		        FROM   SHEM_MAIN.TB_SHEM_CD_DETL CD
+		        WHERE  1=1
+		        AND    CD.USE_YN = 'Y'
+		        AND    CD.CD_GRP = 'SRVY_DIV_CD'
+		        AND    CD.CD_VAL = SB.SRVY_DIV_CD)         AS SRVY_DIV_CD_NM
 		     , OP.SOCIAL_PER_ID                            AS TRGT_USER_ID
 		     , 'INCPL'                                     AS SRVY_PRCS_STAT_CD
 		     , OP.EMP_TYPE                                 AS EMP_TYPE
@@ -260,7 +266,13 @@
 		SELECT OP.DISPLAY_NAME                                      AS DISPLAY_NAME                               
 		     , SB.SRVY_PER_FR                                       AS SRVY_PER_FR                                
 		     , SB.SRVY_PER_TO                                       AS SRVY_PER_TO                                
-		     , SB.SRVY_NM                                           AS SRVY_NM                                    
+		     , SB.SRVY_NM                                           AS SRVY_NM       
+   		     , (SELECT CD.CD_NM
+		        FROM   SHEM_MAIN.TB_SHEM_CD_DETL CD
+		        WHERE  1=1
+		        AND    CD.USE_YN = 'Y'
+		        AND    CD.CD_GRP = 'SRVY_DIV_CD'
+		        AND    CD.CD_VAL = SB.SRVY_DIV_CD)                  AS SRVY_DIV_CD_NM                             
 		     , ST.TRGT_USER_ID                                      AS TRGT_USER_ID                               
 		     , ST.SRVY_PRCS_STAT_CD                                 AS SRVY_PRCS_STAT_CD     
 		     , OP.EMP_TYPE                                          AS EMP_TYPE   

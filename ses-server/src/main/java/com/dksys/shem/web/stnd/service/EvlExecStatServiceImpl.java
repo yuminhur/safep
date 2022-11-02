@@ -65,19 +65,45 @@ public class EvlExecStatServiceImpl implements EvlExecStatService
     	   Map<String, String> trgtInfo = new HashMap<>();
     	   trgtInfo.put("USER_NM"      , map.get("displayName"));
     	   trgtInfo.put("SRVY_PER_FR"  , this.dtFormat(map.get("srvyPerFr")));
-    	   trgtInfo.put("SRVY_PER_TO"  , this.dtFormat(map.get("srvyPerTo")));
     	   trgtInfo.put("SRVY_NM"      , map.get("srvyNm"));
+    	   trgtInfo.put("SRVY_DIV_CD_NM" , map.get("srvyDivCdNm"));
+    	   trgtInfo.put("SRVY_PER_TO"  , this.dtFormat(map.get("srvyPerTo")));
+    	   
+    	   if("0".equals(map.get("empType")) || "1".equals(map.get("empType"))) 
+    	   {
+    		   trgtInfo.put("SRVY_PER_TO"  , "22년 11월 04일");
+    	   }
+    	   if("2".equals(map.get("empType"))) 
+    	   {
+    		   trgtInfo.put("SRVY_PER_FR"  , "22년 11월 01일");
+    	   }
+    	   
     	   trgtInfo.put("SRVY_ENFC_YY" , this.dtFormat(map.get("srvyEnfcYy")));
     	   		
     	   NotiVO notiVO = new NotiVO();
     	   notiVO.setNotiDivCd(NotiService.EVL_INCPL);
     	   notiVO.setNotiTypeCd("MAIL");
-    	   notiVO.setTrgtUserId(map.get("trgtUserId"));
+    	   //notiVO.setTrgtUserId(map.get("trgtUserId"));
+    	   notiVO.setTrgtUserId("jaehyun.kim.ptn");
     	   notiVO.setJobDivCd(map.get("empType"));
     	   notiVO.setCreatUserId(GEUtil.getSessionUserId());
     	   notiVO.setUpdateUserId(GEUtil.getSessionUserId());
     	   notiVO.setParams(trgtInfo);
     		
+    	   //관리직
+		   if ( NotiService.EVL_INCPL.equals(notiVO.getNotiDivCd()) && "MAIL".equals(notiVO.getNotiTypeCd()) && ("0".equals(notiVO.getJobDivCd()) || "1".equals(notiVO.getJobDivCd())) )
+		   {
+				notiVO.setTmplTitl(map.get("srvyDivCdNm")+" 평가 설문참여" + " (기한 : 11월 04일 限)");
+		   }
+		   else if ( NotiService.EVL_INCPL.equals(notiVO.getNotiDivCd()) && "MAIL".equals(notiVO.getNotiTypeCd()) && ("2".equals(notiVO.getJobDivCd())))
+		   {
+				notiVO.setTmplTitl(map.get("srvyDivCdNm")+" 평가 설문참여");			   
+		   }else {
+			   
+			   notiVO.setTmplTitl(map.get("srvyDivCdNm")+" 평가 설문참여");
+		   }
+    		
+    	   
     	   notiService.sendMail(notiVO);
     	   
     	   params.put("notiNo", notiVO.getNotiNo());
