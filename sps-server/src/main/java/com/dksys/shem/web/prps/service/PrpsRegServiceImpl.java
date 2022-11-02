@@ -140,6 +140,8 @@ public class PrpsRegServiceImpl implements PrpsRegService {
 
 			RtnMsg<List<String>> rtnMsg = new RtnMsg<>();
 
+			
+			log.info("jcw 서비수임플 :: {} ",  cntnFiles.length);
 			rtnMsg = shemMainFeignService.filesUpload(cntnFiles, subDiv);
 
 			if (!"00".equals(rtnMsg.getRtnCd())) {
