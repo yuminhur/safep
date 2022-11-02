@@ -359,6 +359,7 @@ export default {
             }
             else if ( node.div === 'EMP' ) 
             {
+                $this.params.orgId  = node.orgId;
                 $this.params.userId = node.key;
             }
             $this.searchWorkCharRprtList(true);
