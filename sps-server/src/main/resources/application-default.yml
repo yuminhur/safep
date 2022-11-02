@@ -13,12 +13,12 @@ spring:
       password: shem_sdev
 #      password: shem_health_2022
       connection-test-query: SELECT 1 FROM DUAL
-  servlet:
-    multipart:
-      file-size-threshold: 1MB
-#      location: C:/Temp
-      max-file-size: 100MB
-      max-request-size: 100MB
+#  servlet:
+#    multipart:
+#      file-size-threshold: 1MB
+##      location: C:/Temp
+#      max-file-size: 100MB
+#      max-request-size: 100MB
 
 logging:
   config: classpath:log4j2-default.xml
