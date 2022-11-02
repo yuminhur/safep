@@ -298,6 +298,10 @@
 		                     AND    X.TRGT_USER_ID = ST.TRGT_USER_ID)
 		AND ST.SRVY_PRCS_STAT_CD = 'INCPL'
 		AND ST.SRVY_NO = #{srvyNo}
+	<if test='empType == "DKSM"'>
+	    AND OP.EMP_TYPE  IN (0,1)</if>
+	<if test='empType == "DKSC"'>
+	    AND OP.EMP_TYPE = 2</if>
 	<if test="trgtDivCd != '00' and trgtDivCd != '9900' ">
 		AND OP.WORK_AREA = #{trgtDivCd}              </if>
 	<if test="trgtDivCd == '9900' ">
