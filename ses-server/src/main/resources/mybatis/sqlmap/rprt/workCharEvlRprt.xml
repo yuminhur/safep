@@ -366,11 +366,6 @@
 		                    AND ST.TRGT_USER_ID = WCER.TRGT_USER_ID 
 		                    AND ST.SRVY_RD      = WCER.SRVY_RD 
 		 WHERE  1=1
-		 AND    ST.SRVY_RD = ( SELECT MAX(SRVY_RD)                    
-		                   FROM   SHEM_HEALTH.TB_SES_SRVY_TRGT X   
-		     	             WHERE  1 = 1                            
-		     	             AND    X.SRVY_NO      = ST.SRVY_NO         
-		                   AND    X.TRGT_USER_ID = ST.TRGT_USER_ID)
 		 AND    SB.SRVY_NO = #{srvyNo}
 		 GROUP BY ST.SRVY_NO 
 		      , ST.TRGT_USER_ORG_FULL_ID 
