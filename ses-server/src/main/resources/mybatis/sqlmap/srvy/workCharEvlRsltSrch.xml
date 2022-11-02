@@ -41,14 +41,45 @@
 	
 	<!-- 근로자_특성_평가_결과 조회 query OBJ-->
 	<sql id ="workCharEvlRslt">
-	WITH        USER_INFO AS
-	            (
-	            SELECT      OP.SOCIAL_PER_ID    AS TRGT_USER_ID, 
+                WITH EMP_INFO AS
+                (
+                SELECT  ORG_ID
+                       ,SOCIAL_PER_ID
+                       ,DISPLAY_NAME
+                       ,COM_ORG_ID
+                       ,PSTN_CODE
+                       ,TITLE_CODE
+                       ,LEVEL_CODE
+                       ,PROMOTION_DT
+                       ,ENTER_DT
+                FROM    SHEM_MAIN.ORG_PERSON A
+                WHERE   1 = 1
+                AND A.USAGE_STATE = 'A'
+                AND A.SHARE_YN    = 'N'
+                UNION ALL
+                SELECT  A.UNIT_CODE
+                       ,B.SOCIAL_PER_ID
+                       ,B.DISPLAY_NAME
+                       ,B.COM_ORG_ID
+                       ,A.PSTN_CODE
+                       ,A.TITLE_CODE
+                       ,B.LEVEL_CODE
+                       ,B.PROMOTION_DT
+                       ,B.ENTER_DT
+                FROM    SHEM_MAIN.ORG_ADDITIONALJOB A
+                        INNER JOIN SHEM_MAIN.ORG_PERSON B
+                        ON  B.SOCIAL_PER_ID = A.PERSON_CODE
+                WHERE   1 = 1
+                AND     A.PERSON_ID = 1
+                )
+                , USER_INFO AS
+                (
+                SELECT      OP.SOCIAL_PER_ID    AS TRGT_USER_ID, 
 	                        OP.SABUN            AS EMP_NO, 
-	                        OP.LEVEL_CODE       AS LEVEL_NM,
-	                        OP.LEVEL_CODE,
-	                        OP.TITLE_CODE,
-	                        OP.PSTN_CODE,
+                            EI.LEVEL_CODE       AS LEVEL_NM,
+                            EI.LEVEL_CODE,
+                            EI.TITLE_CODE,
+                            EI.PSTN_CODE,
 	                        OP.COM_ORG_ID,
 	                        OP.PROMOTION_DT,
 	                        OP.ENTER_DT,
@@ -63,19 +94,22 @@
 	                        OU.BLNG_ORG_NM_2,
 	                        OU.BLNG_ORG_NM_3,
 	                        OU.UNIT_FULL_NAME,
-	                        OU2.ORG_NM || ' &gt; '  ||  OU.ORG_NM AS BLNG_ORG,
+	                        OU2.ORG_NM || ' &gt; '  ||  OU.ORG_NM               AS BLNG_ORG,
 	                        TRUNC(MONTHS_BETWEEN(SYSTIMESTAMP, OP.ENTER_DT)/12) AS CNSV_PER,
 	                        TRUNC(MONTHS_BETWEEN(SYSTIMESTAMP, OP.BIRTH_DT)/12) AS AGE,
-	                        SUBSTR(OU.UNIT_FULL_ID, 9, 4) AS JOB_DIV_CD,
+	                        SUBSTR(OU.UNIT_FULL_ID, 9, 4)                       AS JOB_DIV_CD,
 	                        (SELECT      X.CD_NM
 	                        FROM        SHEM_MAIN.TB_SHEM_CD_DETL X
 	                        WHERE       1=1
 	                        AND         X.CD_GRP = 'JOB_DIV_CD'
 	                        AND         X.CD_VAL = SUBSTR(OU.UNIT_FULL_ID, 9, 4)) AS JOB_DIV_NM
-	            FROM        SHEM_MAIN.ORG_PERSON                OP
+	            FROM        EMP_INFO EI
+	                        INNER JOIN
+	                        SHEM_MAIN.ORG_PERSON                OP
+	                        ON  EI.SOCIAL_PER_ID = OP.SOCIAL_PER_ID
 	                        INNER JOIN
 	                        SHEM_MAIN.ORG_UNIT                  OU
-	                        ON  OP.ORG_ID     = OU.ORG_ID
+	                        ON  EI.ORG_ID     = OU.ORG_ID
 	                        INNER JOIN
 	                        SHEM_MAIN.ORG_UNIT                  OU2
 	                        ON  OU.UP_ORG_ID  = OU2.ORG_ID
@@ -102,109 +136,111 @@
 	            <if test=' roleCd != "SYS" and roleCd != "OPER" and srchAuthYn != "Y" '>
 	            TRGT_USER AS
 	            (
-	            SELECT      TRGT_USER_ID
-	            FROM        (
-	                        SELECT      #{loginUserId} AS TRGT_USER_ID /* 로그인한 본인 */
-	                        FROM        DUAL
-	                        UNION ALL
-	                        SELECT      RSA.TRGT_USER_ID
-	                        FROM        SHEM_HEALTH.TB_SES_SRVY_TRGT ST
-	                                    INNER JOIN
-	                                    SHEM_HEALTH.TB_SES_RSLT_SRCH_AUTH RSA
-	                                    ON  ST.SRVY_NO = RSA.SRVY_NO
-	                                    AND ST.TRGT_USER_ID = RSA.TRGT_USER_ID
-	                        WHERE       1=1
-	                        AND         RSA.DEL_YN          = 'N'
-	                        AND         RSA.SRCH_USER_ID    = #{loginUserId} /* 로그인한 본인의 조회 권한 범위 */
-                            UNION ALL
-                            SELECT      B.SOCIAL_PER_ID AS TRGT_USER_ID
-							FROM        SHEM_MAIN.ORG_UNIT A
-							            LEFT OUTER JOIN
-							            SHEM_MAIN.ORG_PERSON B
-							            ON  B.ORG_ID = A.ORG_ID
-							WHERE       1 = 1
-							AND         A.COM_ORG_ID    = 'DKS'
-							AND         A.UNIT_TYPE_CD  = 'EMP'
-							AND         B.SHARE_YN      = 'N'
-							START WITH  A.ORG_ID        =   (
-							                                SELECT      CASE WHEN Y.FILT_VAL_2 IS NOT NULL THEN Y.FILT_VAL_2 ELSE Z.FILT_VAL_2 END 
-							                                FROM        SHEM_MAIN.ORG_PERSON X
-							                                            LEFT OUTER JOIN SHEM_MAIN.TB_SHEM_CD_DETL Y
-							                                            ON  Y.CD_VAL        = X.ORG_ID
-							                                            AND Y.CD_GRP        = 'SOPER'
-							                                            AND Y.FILT_VAL_1    = 'ORG'
-							                                            LEFT OUTER JOIN SHEM_MAIN.TB_SHEM_CD_DETL Z
-							                                            ON  Z.CD_VAL        = X.SOCIAL_PER_ID
-							                                            AND Z.CD_GRP        = 'SOPER'
-							                                            AND Z.FILT_VAL_1    = 'USER'
-							                                WHERE       1 = 1
-							                                AND         X.SOCIAL_PER_ID     = #{loginUserId}
-							                                )
-							CONNECT BY PRIOR A.ORG_ID = A.UP_ORG_ID
-							UNION ALL
-							SELECT      B.SOCIAL_PER_ID AS TRGT_USER_ID
-							FROM        SHEM_MAIN.ORG_UNIT A
-							            LEFT OUTER JOIN
-							            SHEM_MAIN.ORG_PERSON B
-							            ON  A.ORG_ID = B.ORG_ID
-							WHERE       1 = 1
-							AND         A.COM_ORG_ID    = 'DKS'
-							AND         A.UNIT_TYPE_CD  = 'EMP'
-							AND         B.SHARE_YN      = 'N'
-							START WITH  A.ORG_ID        =   (
-							                                SELECT      CASE WHEN Y.FILT_VAL_3 IS NOT NULL THEN Y.FILT_VAL_3 ELSE Z.FILT_VAL_3 END
-							                                FROM        SHEM_MAIN.ORG_PERSON X
-							                                            LEFT OUTER JOIN SHEM_MAIN.TB_SHEM_CD_DETL Y
-							                                            ON  Y.CD_VAL        = X.ORG_ID
-							                                            AND Y.CD_GRP        = 'SOPER'
-							                                            AND Y.FILT_VAL_1    = 'ORG'
-							                                            LEFT OUTER JOIN SHEM_MAIN.TB_SHEM_CD_DETL Z
-							                                            ON  X.SOCIAL_PER_ID        = Z.CD_VAL
-							                                            AND Z.CD_GRP        = 'SOPER'
-							                                            AND Z.FILT_VAL_1    = 'USER'
-							                                WHERE       1 = 1
-							                                AND         X.SOCIAL_PER_ID     = #{loginUserId}
-							                                )
-							CONNECT BY PRIOR A.ORG_ID = A.UP_ORG_ID
-	                        <if test ='cheifYn != null and cheifYn != "" and cheifYn == "Y" and loginOrgId != null and loginOrgId != ""'>
-	                        UNION ALL
-	                        SELECT      OP.SOCIAL_PER_ID
-	                        FROM        SHEM_MAIN.ORG_UNIT A
-	                                    INNER JOIN SHEM_MAIN.ORG_UNIT B
-	                                    ON  B.ORG_ID = A.UP_ORG_ID
-	                                    LEFT OUTER JOIN SHEM_MAIN.ORG_PERSON OP
-	                                    ON  A.ORG_ID = OP.ORG_ID
-	                        WHERE       1 = 1
-	                        --AND         OP.USAGE_STATE  = 'A'
-	                        --AND         A.USAGE_STATE   = 'A' 
-	                        AND         A.COM_ORG_ID    = 'DKS'
-	                        AND         A.UNIT_TYPE_CD  = 'EMP'
-	                        START WITH	A.ORG_ID		= #{loginOrgId} /* 로그인한 사람이 팀장일 경우 본인 부서 */
-	                        CONNECT BY PRIOR A.ORG_ID   = A.UP_ORG_ID
-	                        UNION ALL                        
-	                        SELECT      B.SOCIAL_PER_ID AS TRGT_USER_ID
-	                        FROM        SHEM_MAIN.ORG_UNIT A
-	                                    LEFT OUTER JOIN SHEM_MAIN.ORG_PERSON B
-	                                    ON  B.ORG_ID = A.ORG_ID
-	                        WHERE       1 = 1
-	                        AND         B.USAGE_STATE   	= 'A'
-	                        AND         B.SHARE_YN      	= 'N'
-	                        AND         A.USAGE_STATE       = 'A' 
-	                        AND         A.COM_ORG_ID        = 'DKS'
-	                        AND         A.UNIT_TYPE_CD      = 'EMP'
-	                        START WITH 	A.ORG_ID = ( SELECT     CASE WHEN A.SOCIAL_PER_ID = B.MANAGER_PER_ID THEN 'DKSC' || SUBSTR(A.ORG_ID, 4) ELSE '' END
-	                                                FROM        SHEM_MAIN.ORG_PERSON A
-	                                                            INNER JOIN SHEM_MAIN.ORG_UNIT B
-	                                                            ON  B.ORG_ID = A.ORG_ID
-	                                                WHERE       1 = 1
-	                                                AND         A.SOCIAL_PER_ID = #{loginUserId})
-	                        CONNECT BY PRIOR A.ORG_ID = A.UP_ORG_ID
-	                        </if>                                       
-	                        )
-	            WHERE       1=1
-	            GROUP BY    TRGT_USER_ID                           
+           			/* 로그인한 본인 */
+                    SELECT      #{loginUserId} AS TRGT_USER_ID
+                    FROM        DUAL
+                    UNION
+                    /* 로그인한 본인의 조회 권한 범위 */
+                    SELECT      RSA.TRGT_USER_ID
+                    FROM        SHEM_HEALTH.TB_SES_SRVY_TRGT ST
+                                INNER JOIN
+                                SHEM_HEALTH.TB_SES_RSLT_SRCH_AUTH RSA
+                                ON  ST.SRVY_NO = RSA.SRVY_NO
+                                AND ST.TRGT_USER_ID = RSA.TRGT_USER_ID
+                    WHERE       1=1
+                    AND         RSA.DEL_YN          = 'N'
+                    AND         RSA.SRCH_USER_ID    = #{loginUserId}
+                    UNION
+                    /**사업장 운영관리자 */
+                    SELECT      B.SOCIAL_PER_ID AS TRGT_USER_ID
+					FROM        SHEM_MAIN.ORG_UNIT A
+				    	        LEFT OUTER JOIN
+				            	SHEM_MAIN.ORG_PERSON B
+				            	ON  B.ORG_ID = A.ORG_ID
+					WHERE       1 = 1
+					AND         A.COM_ORG_ID    = 'DKS'
+					AND         A.UNIT_TYPE_CD  = 'EMP'
+					AND         B.SHARE_YN      = 'N'
+					START WITH  A.ORG_ID        =   (
+				    	                            SELECT      CASE WHEN Y.FILT_VAL_2 IS NOT NULL THEN Y.FILT_VAL_2 ELSE Z.FILT_VAL_2 END 
+				        	                        FROM        SHEM_MAIN.ORG_PERSON X
+				            	                                LEFT OUTER JOIN SHEM_MAIN.TB_SHEM_CD_DETL Y
+				                	                            ON  Y.CD_VAL        = X.ORG_ID
+				                    	                        AND Y.CD_GRP        = 'SOPER'
+				                        	                    AND Y.FILT_VAL_1    = 'ORG'
+				                            	                LEFT OUTER JOIN SHEM_MAIN.TB_SHEM_CD_DETL Z
+				                                	            ON  Z.CD_VAL        = X.SOCIAL_PER_ID
+				                                    	        AND Z.CD_GRP        = 'SOPER'
+					                                            AND Z.FILT_VAL_1    = 'USER'
+					                                WHERE       1 = 1
+				                                	AND         X.SOCIAL_PER_ID     = #{loginUserId}
+				                                	)
+					CONNECT BY PRIOR A.ORG_ID = A.UP_ORG_ID
+					UNION
+					/**사업장 운영관리자 */
+					SELECT      B.SOCIAL_PER_ID AS TRGT_USER_ID
+					FROM        SHEM_MAIN.ORG_UNIT A
+					            LEFT OUTER JOIN
+					            SHEM_MAIN.ORG_PERSON B
+					            ON  A.ORG_ID = B.ORG_ID
+					WHERE       1 = 1
+					AND         A.COM_ORG_ID    = 'DKS'
+					AND         A.UNIT_TYPE_CD  = 'EMP'
+					AND         B.SHARE_YN      = 'N'
+					START WITH  A.ORG_ID        =   (
+					                                SELECT      CASE WHEN Y.FILT_VAL_3 IS NOT NULL THEN Y.FILT_VAL_3 ELSE Z.FILT_VAL_3 END
+					                                FROM        SHEM_MAIN.ORG_PERSON X
+					                                            LEFT OUTER JOIN SHEM_MAIN.TB_SHEM_CD_DETL Y
+					                                            ON  Y.CD_VAL        = X.ORG_ID
+					                                            AND Y.CD_GRP        = 'SOPER'
+					                                            AND Y.FILT_VAL_1    = 'ORG'
+					                                            LEFT OUTER JOIN SHEM_MAIN.TB_SHEM_CD_DETL Z
+					                                            ON  X.SOCIAL_PER_ID        = Z.CD_VAL
+					                                            AND Z.CD_GRP        = 'SOPER'
+					                                            AND Z.FILT_VAL_1    = 'USER'
+					                                WHERE       1 = 1
+					                                AND         X.SOCIAL_PER_ID     = #{loginUserId}
+					                                )
+					CONNECT BY PRIOR A.ORG_ID = A.UP_ORG_ID
+                    <if test ='cheifYn != null and cheifYn != "" and cheifYn == "Y" and loginOrgId != null and loginOrgId != ""'>
+                    UNION
+                    /** 팀장 */
+                    SELECT      OP.SOCIAL_PER_ID
+                    FROM        SHEM_MAIN.ORG_UNIT A
+                                INNER JOIN SHEM_MAIN.ORG_UNIT B
+                                ON  B.ORG_ID = A.UP_ORG_ID
+                                LEFT OUTER JOIN SHEM_MAIN.ORG_PERSON OP
+                                ON  A.ORG_ID = OP.ORG_ID
+                    WHERE       1 = 1
+                    --AND         OP.USAGE_STATE  = 'A'
+                    --AND         A.USAGE_STATE   = 'A' 
+                    AND         A.COM_ORG_ID    = 'DKS'
+                    AND         A.UNIT_TYPE_CD  = 'EMP'
+                    START WITH	A.ORG_ID		= #{loginOrgId} /* 로그인한 사람이 팀장일 경우 본인 부서 */
+                    CONNECT BY PRIOR A.ORG_ID   = A.UP_ORG_ID
+                    UNION
+                    /** 본사관리직 조직장인 경우 생산현장의 소속 조직원에 대한 권한 */                        
+                    SELECT      B.SOCIAL_PER_ID AS TRGT_USER_ID
+                    FROM        SHEM_MAIN.ORG_UNIT A
+                                LEFT OUTER JOIN SHEM_MAIN.ORG_PERSON B
+                                ON  B.ORG_ID = A.ORG_ID
+                    WHERE       1 = 1
+                    AND         B.USAGE_STATE   	= 'A'
+                    AND         B.SHARE_YN      	= 'N'
+                    AND         A.USAGE_STATE       = 'A' 
+                    AND         A.COM_ORG_ID        = 'DKS'
+                    AND         A.UNIT_TYPE_CD      = 'EMP'
+                    START WITH 	A.ORG_ID = ( SELECT     CASE WHEN A.SOCIAL_PER_ID = B.MANAGER_PER_ID THEN 'DKSC' || SUBSTR(A.ORG_ID, 4) ELSE '' END
+                                             FROM        SHEM_MAIN.ORG_PERSON A
+                                                         INNER JOIN SHEM_MAIN.ORG_UNIT B
+                                                         ON  B.ORG_ID = A.ORG_ID
+                                             WHERE       1 = 1
+                                             AND         A.SOCIAL_PER_ID = #{loginUserId})
+                    CONNECT BY PRIOR A.ORG_ID = A.UP_ORG_ID
+                    </if>   
 	            ),
 	            </if>
+	            /** 전체 대상자 정보 */
 	            TRGT_INFO AS
 	            (
 	            SELECT      ST.SRVY_NO, ST.TRGT_USER_ID, ST.SRVY_RD, SRVY_PRCS_STAT_CD, TRGT_USER_ORG_FULL_NM, SB.SRVY_ENFC_YY, SB.SRVY_NM,
@@ -223,6 +259,7 @@
 	            WHERE       1=1
 	            AND         ST.DEL_YN   = 'N'
 	            AND         TO_CHAR(SYSDATE, 'YYYYMMDD') BETWEEN SB.RSLT_SRCH_PER_FR AND SB.RSLT_SRCH_PER_TO
+	            AND         SB.SRVY_NO  = ${srvyNo}
 	            AND         ST.SRVY_RD  =
 	                                    (
 	                                    SELECT      MAX(SRVY_RD)
@@ -232,6 +269,7 @@
 	                                    AND         X.TRGT_USER_ID  = ST.TRGT_USER_ID
 	                                    )               
 	            ),
+	            /** 설문결과 정보 */
 	            SRVY_INFO AS
 	            (
 	            SELECT      WCER.SRVY_NO, 
@@ -252,6 +290,7 @@
 	                        ON  SB.SRVY_NO = WCER.SRVY_NO
 	                        AND SB.SRVY_DIV_CD = 'WORK_CHAR'
 	            WHERE       1=1
+	            AND         SB.SRVY_NO  = ${srvyNo}
 	            AND         SB.DEL_YN   = 'N'
 	            <if test=' trgtUserId != null and trgtUserId != "" '>
 	            AND         JSER.TRGT_USER_ID = #{trgtUserId} 
@@ -420,14 +459,45 @@
 	</insert>
 	
 	<select id="excel" resultType="MybatisMap">
-	WITH        USER_INFO AS
+	WITH        EMP_INFO AS
+                (
+                SELECT  ORG_ID
+                       ,SOCIAL_PER_ID
+                       ,DISPLAY_NAME
+                       ,COM_ORG_ID
+                       ,PSTN_CODE
+                       ,TITLE_CODE
+                       ,LEVEL_CODE
+                       ,PROMOTION_DT
+                       ,ENTER_DT
+                FROM    SHEM_MAIN.ORG_PERSON A
+                WHERE   1 = 1
+                AND A.USAGE_STATE = 'A'
+                AND A.SHARE_YN    = 'N'
+                UNION ALL
+                SELECT  A.UNIT_CODE
+                       ,B.SOCIAL_PER_ID
+                       ,B.DISPLAY_NAME
+                       ,B.COM_ORG_ID
+                       ,A.PSTN_CODE
+                       ,A.TITLE_CODE
+                       ,B.LEVEL_CODE
+                       ,B.PROMOTION_DT
+                       ,B.ENTER_DT
+                FROM    SHEM_MAIN.ORG_ADDITIONALJOB A
+                        INNER JOIN SHEM_MAIN.ORG_PERSON B
+                        ON  B.SOCIAL_PER_ID = A.PERSON_CODE
+                WHERE   1 = 1
+                AND     A.PERSON_ID = 1
+                )
+                , USER_INFO AS
 	            (
 	            SELECT      OP.SOCIAL_PER_ID    AS TRGT_USER_ID, 
 	                        OP.SABUN            AS EMP_NO, 
-	                        OP.LEVEL_CODE       AS LEVEL_NM,
-	                        OP.LEVEL_CODE,
-	                        OP.TITLE_CODE,
-	                        OP.PSTN_CODE,
+                            EI.LEVEL_CODE       AS LEVEL_NM,
+                            EI.LEVEL_CODE,
+                            EI.TITLE_CODE,
+                            EI.PSTN_CODE,
 	                        OP.COM_ORG_ID,
 	                        OP.PROMOTION_DT,
 	                        OP.ENTER_DT,
@@ -454,10 +524,13 @@
 	                        WHERE       1=1
 	                        AND         X.CD_GRP = 'JOB_DIV_CD'
 	                        AND         X.CD_VAL = SUBSTR(OU.UNIT_FULL_ID, 9, 4)) AS JOB_DIV_NM
-	            FROM        SHEM_MAIN.ORG_PERSON                OP
+	            FROM        EMP_INFO EI
+	                        INNER JOIN
+	                        SHEM_MAIN.ORG_PERSON                OP
+	                        ON  EI.SOCIAL_PER_ID = OP.SOCIAL_PER_ID
 	                        INNER JOIN
 	                        SHEM_MAIN.ORG_UNIT                  OU
-	                        ON  OP.ORG_ID     = OU.ORG_ID
+	                        ON  EI.ORG_ID     = OU.ORG_ID
 	                        INNER JOIN
 	                        SHEM_MAIN.ORG_UNIT                  OU2
 	                        ON  OU.UP_ORG_ID  = OU2.ORG_ID
@@ -474,15 +547,13 @@
 	            <if test=' trgtUserId != null and trgtUserId != "" '>
 	            AND         OP.SOCIAL_PER_ID = #{trgtUserId}
 	            </if>
-	            ),
+	            )
 	            <if test=' roleCd != "SYS" and roleCd != "OPER" and srchAuthYn != "Y" '>
-	            TRGT_USER AS
+	            , TRGT_USER AS
 	            (
-	            SELECT      TRGT_USER_ID
-	            FROM        (
 	                        SELECT      #{loginUserId} AS TRGT_USER_ID /* 로그인한 본인 */
 	                        FROM        DUAL
-	                        UNION ALL
+	                        UNION
 	                        SELECT      RSA.TRGT_USER_ID
 	                        FROM        SHEM_HEALTH.TB_SES_SRVY_TRGT ST
 	                                    INNER JOIN
@@ -492,7 +563,7 @@
 	                        WHERE       1=1
 	                        AND         RSA.DEL_YN          = 'N'
 	                        AND         RSA.SRCH_USER_ID    = #{loginUserId} /* 로그인한 본인의 조회 권한 범위 */
-                            UNION ALL
+                            UNION
                             SELECT      B.SOCIAL_PER_ID AS TRGT_USER_ID
 							FROM        SHEM_MAIN.ORG_UNIT A
 							            LEFT OUTER JOIN
@@ -517,7 +588,7 @@
 							                                AND         X.SOCIAL_PER_ID     = #{loginUserId}
 							                                )
 							CONNECT BY PRIOR A.ORG_ID = A.UP_ORG_ID
-							UNION ALL
+							UNION
 							SELECT      B.SOCIAL_PER_ID AS TRGT_USER_ID
 							FROM        SHEM_MAIN.ORG_UNIT A
 							            LEFT OUTER JOIN
@@ -543,7 +614,7 @@
 							                                )
 							CONNECT BY PRIOR A.ORG_ID = A.UP_ORG_ID
 	                        <if test ='cheifYn != null and cheifYn != "" and cheifYn == "Y" and loginOrgId != null and loginOrgId != ""'>
-	                        UNION ALL
+	                        UNION
 	                        SELECT      OP.SOCIAL_PER_ID
 	                        FROM        SHEM_MAIN.ORG_UNIT A
 	                                    INNER JOIN SHEM_MAIN.ORG_UNIT B
@@ -557,7 +628,7 @@
 	                        AND         A.UNIT_TYPE_CD  = 'EMP'
 	                        START WITH  A.ORG_ID        = #{loginOrgId} /* 로그인한 사람이 팀장일 경우 본인 부서 */
 	                        CONNECT BY PRIOR A.ORG_ID   = A.UP_ORG_ID
-	                        UNION ALL                        
+	                        UNION                        
 	                        SELECT      B.SOCIAL_PER_ID AS TRGT_USER_ID
 	                        FROM        SHEM_MAIN.ORG_UNIT A
 	                                    LEFT OUTER JOIN SHEM_MAIN.ORG_PERSON B
@@ -576,12 +647,8 @@
 	                                                AND         A.SOCIAL_PER_ID = #{loginUserId})
 	                        CONNECT BY PRIOR A.ORG_ID = A.UP_ORG_ID
 	                        </if>                                       
-	                        )
-	            WHERE       1=1
-	            GROUP BY    TRGT_USER_ID                           
-	            ),
 	            </if>
-	            TRGT_INFO AS
+	            , TRGT_INFO AS
 	            (
 	            SELECT      ST.SRVY_NO, ST.TRGT_USER_ID, ST.SRVY_RD, SRVY_PRCS_STAT_CD, TRGT_USER_ORG_FULL_NM, SB.SRVY_ENFC_YY, SB.SRVY_NM,
 	                        CASE
@@ -598,6 +665,8 @@
 	                        AND SB.SRVY_DIV_CD  = 'WORK_CHAR'
 	            WHERE       1=1
 	            AND         ST.DEL_YN   = 'N'
+                AND         SB.SRVY_NO  = ${srvyNo}
+                AND         TO_CHAR(SYSDATE, 'YYYYMMDD') BETWEEN SB.RSLT_SRCH_PER_FR AND SB.RSLT_SRCH_PER_TO
 	            AND         ST.SRVY_RD  =
 	                                    (
 	                                    SELECT      MAX(SRVY_RD)
@@ -606,8 +675,8 @@
 	                                    AND         X.SRVY_NO       = ST.SRVY_NO
 	                                    AND         X.TRGT_USER_ID  = ST.TRGT_USER_ID
 	                                    )               
-	            ),
-	            SRVY_INFO AS
+	            )
+	            , SRVY_INFO AS
 	            (
 	            SELECT      WCER.SRVY_NO, 
 	                        WCER.TRGT_USER_ID, 
@@ -629,7 +698,7 @@
 	                        AND SB.SRVY_DIV_CD = 'WORK_CHAR'
 	            WHERE       1=1
 	            AND         SB.DEL_YN   = 'N'
-	            AND         TO_CHAR(SYSDATE, 'YYYYMMDD') BETWEEN SB.RSLT_SRCH_PER_FR AND SB.RSLT_SRCH_PER_TO
+	            AND         SB.SRVY_NO  = ${srvyNo}
 	            <if test=' trgtUserId != null and trgtUserId != "" '>
 	            AND         JSER.TRGT_USER_ID = #{trgtUserId} 
 	            </if>

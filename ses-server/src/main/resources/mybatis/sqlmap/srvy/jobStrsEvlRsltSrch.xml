@@ -42,14 +42,45 @@
 	
 	<!-- 직무_스트레스_평가_결과 조회 query OBJ-->
 	<sql id ="jobStrsEvlRslt">
-	WITH        USER_INFO AS
+                WITH EMP_INFO AS
+                (
+                SELECT  ORG_ID
+                       ,SOCIAL_PER_ID
+                       ,DISPLAY_NAME
+                       ,COM_ORG_ID
+                       ,PSTN_CODE
+                       ,TITLE_CODE
+                       ,LEVEL_CODE
+                       ,PROMOTION_DT
+                       ,ENTER_DT
+                FROM    SHEM_MAIN.ORG_PERSON A
+                WHERE   1 = 1
+                AND A.USAGE_STATE = 'A'
+                AND A.SHARE_YN    = 'N'
+                UNION ALL
+                SELECT  A.UNIT_CODE
+                       ,B.SOCIAL_PER_ID
+                       ,B.DISPLAY_NAME
+                       ,B.COM_ORG_ID
+                       ,A.PSTN_CODE
+                       ,A.TITLE_CODE
+                       ,B.LEVEL_CODE
+                       ,B.PROMOTION_DT
+                       ,B.ENTER_DT
+                FROM    SHEM_MAIN.ORG_ADDITIONALJOB A
+                        INNER JOIN SHEM_MAIN.ORG_PERSON B
+                        ON  B.SOCIAL_PER_ID = A.PERSON_CODE
+                WHERE   1 = 1
+                AND     A.PERSON_ID = 1
+                )
+                , USER_INFO AS
                 (
                 SELECT      OP.SOCIAL_PER_ID    AS TRGT_USER_ID, 
                             OP.SABUN            AS EMP_NO, 
-                            OP.LEVEL_CODE       AS LEVEL_NM,
-                            OP.LEVEL_CODE,
-                            OP.TITLE_CODE,
-                            OP.PSTN_CODE,
+                            EI.LEVEL_CODE       AS LEVEL_NM,
+                            EI.LEVEL_CODE,
+                            EI.TITLE_CODE,
+                            EI.PSTN_CODE,
                             OP.COM_ORG_ID,
                             OP.PROMOTION_DT,
                             OP.ENTER_DT,
@@ -73,11 +104,14 @@
                             WHERE       1=1
                             AND         X.CD_GRP = 'JOB_DIV_CD'
                             AND         X.CD_VAL = SUBSTR(OU.UNIT_FULL_ID, 9, 4)) AS JOB_DIV_NM
-                FROM        SHEM_MAIN.ORG_PERSON                OP
-                            INNER JOIN
-                            SHEM_MAIN.ORG_UNIT                  OU
-                            ON  OP.ORG_ID     = OU.ORG_ID
-                            INNER JOIN
+                FROM        EMP_INFO EI
+	                        INNER JOIN
+	                        SHEM_MAIN.ORG_PERSON                OP
+	                        ON  EI.SOCIAL_PER_ID = OP.SOCIAL_PER_ID
+	                        INNER JOIN
+	                        SHEM_MAIN.ORG_UNIT                  OU
+	                        ON  EI.ORG_ID     = OU.ORG_ID
+	                        INNER JOIN
                             SHEM_MAIN.ORG_UNIT                  OU2
                             ON  OU.UP_ORG_ID  = OU2.ORG_ID
                             INNER JOIN
@@ -138,6 +172,7 @@
                             AND JSER.SEX_CD         = RD.SEX_CD
                             AND RD.QUST_TYPE_CD     = 'TOTAL'
                 WHERE       1=1
+                AND         SB.SRVY_NO  = ${srvyNo}
                 <if test=' trgtUserId != null and trgtUserId != "" '>
                 AND         JSER.TRGT_USER_ID = #{trgtUserId} 
                 </if>
@@ -146,11 +181,9 @@
                 <if test=' roleCd != "SYS" and roleCd != "OPER" and srchAuthYn != "Y" '>
                 TRGT_USER AS
                 (
-                SELECT      TRGT_USER_ID
-                FROM        (
                             SELECT      #{loginUserId} AS TRGT_USER_ID /* 로그인한 본인 */
                             FROM        DUAL
-                            UNION ALL
+                            UNION
                             SELECT      RSA.TRGT_USER_ID
                             FROM        SHEM_HEALTH.TB_SES_SRVY_TRGT ST
                                         INNER JOIN
@@ -160,7 +193,7 @@
                             WHERE       1=1
                             AND         RSA.DEL_YN          = 'N'
                             AND         RSA.SRCH_USER_ID    = #{loginUserId} /* 로그인한 본인의 조회 권한 범위 */
-                            UNION ALL
+                            UNION
                             SELECT      B.SOCIAL_PER_ID AS TRGT_USER_ID
 							FROM        SHEM_MAIN.ORG_UNIT A
 							            LEFT OUTER JOIN
@@ -185,7 +218,7 @@
 							                                AND         X.SOCIAL_PER_ID     = #{loginUserId}
 							                                )
 							CONNECT BY PRIOR A.ORG_ID = A.UP_ORG_ID
-							UNION ALL
+							UNION
 							SELECT      B.SOCIAL_PER_ID AS TRGT_USER_ID
 							FROM        SHEM_MAIN.ORG_UNIT A
 							            LEFT OUTER JOIN
@@ -211,7 +244,7 @@
 							                                )
 							CONNECT BY PRIOR A.ORG_ID = A.UP_ORG_ID
                             <if test ='cheifYn != null and cheifYn != "" and cheifYn == "Y" and loginOrgId != null and loginOrgId != ""'>
-                            UNION ALL
+                            UNION
                             SELECT      OP.SOCIAL_PER_ID
                             FROM        SHEM_MAIN.ORG_UNIT A
                                         INNER JOIN SHEM_MAIN.ORG_UNIT B
@@ -225,7 +258,7 @@
                             AND         A.UNIT_TYPE_CD  = 'EMP'
                             START WITH 	A.ORG_ID         = #{loginOrgId} /* 로그인한 사람이 팀장일 경우 본인 부서 */
                             CONNECT BY PRIOR A.ORG_ID   = A.UP_ORG_ID							
-							UNION ALL                        
+							UNION                        
 	                        SELECT      B.SOCIAL_PER_ID AS TRGT_USER_ID
 	                        FROM        SHEM_MAIN.ORG_UNIT A
 	                                    LEFT OUTER JOIN SHEM_MAIN.ORG_PERSON B
@@ -244,9 +277,6 @@
 	                                                AND         A.SOCIAL_PER_ID = #{loginUserId})
 	                        CONNECT BY PRIOR A.ORG_ID = A.UP_ORG_ID
                             </if>                                       
-                            )
-                WHERE       1=1
-                GROUP BY    TRGT_USER_ID                           
                 ),
                 </if>
                 TRGT_INFO AS
@@ -266,6 +296,7 @@
                             AND SB.SRVY_DIV_CD  = 'JOB_STRS'
                 WHERE       1=1
                 AND         ST.DEL_YN   = 'N'
+	            AND         SB.SRVY_NO  = ${srvyNo}
                 <if test=' srvyPrcsStatCd != "" and srvyPrcsStatCd != null '>
                 AND         ST.SRVY_PRCS_STAT_CD = #{srvyPrcsStatCd}
                 </if>
@@ -444,14 +475,45 @@
 	</insert>
 	
 	<select id="excel" resultType="MybatisMap">
-	WITH        USER_INFO AS
+	WITH        EMP_INFO AS
+                (
+                SELECT  ORG_ID
+                       ,SOCIAL_PER_ID
+                       ,DISPLAY_NAME
+                       ,COM_ORG_ID
+                       ,PSTN_CODE
+                       ,TITLE_CODE
+                       ,LEVEL_CODE
+                       ,PROMOTION_DT
+                       ,ENTER_DT
+                FROM    SHEM_MAIN.ORG_PERSON A
+                WHERE   1 = 1
+                AND A.USAGE_STATE = 'A'
+                AND A.SHARE_YN    = 'N'
+                UNION ALL
+                SELECT  A.UNIT_CODE
+                       ,B.SOCIAL_PER_ID
+                       ,B.DISPLAY_NAME
+                       ,B.COM_ORG_ID
+                       ,A.PSTN_CODE
+                       ,A.TITLE_CODE
+                       ,B.LEVEL_CODE
+                       ,B.PROMOTION_DT
+                       ,B.ENTER_DT
+                FROM    SHEM_MAIN.ORG_ADDITIONALJOB A
+                        INNER JOIN SHEM_MAIN.ORG_PERSON B
+                        ON  B.SOCIAL_PER_ID = A.PERSON_CODE
+                WHERE   1 = 1
+                AND     A.PERSON_ID = 1
+                )
+                , USER_INFO AS
 	            (
 	            SELECT      OP.SOCIAL_PER_ID  AS TRGT_USER_ID, 
 	                        OP.SABUN          AS EMP_NO, 
-	                        OP.LEVEL_CODE     AS LEVEL_NM,
-	                        OP.LEVEL_CODE,
-	                        OP.TITLE_CODE,
-	                        OP.PSTN_CODE,
+                            EI.LEVEL_CODE       AS LEVEL_NM,
+                            EI.LEVEL_CODE,
+                            EI.TITLE_CODE,
+                            EI.PSTN_CODE,
 	                        OP.COM_ORG_ID,
 	                        OP.PROMOTION_DT,
 	                        OP.ENTER_DT,
@@ -478,10 +540,13 @@
 	                        WHERE       1=1
 	                        AND         X.CD_GRP = 'JOB_DIV_CD'
 	                        AND         X.CD_VAL = SUBSTR(OU.UNIT_FULL_ID, 9, 4)) AS JOB_DIV_NM
-	            FROM        SHEM_MAIN.ORG_PERSON                OP
+	            FROM        EMP_INFO EI
+	                        INNER JOIN
+	                        SHEM_MAIN.ORG_PERSON                OP
+	                        ON  EI.SOCIAL_PER_ID = OP.SOCIAL_PER_ID
 	                        INNER JOIN
 	                        SHEM_MAIN.ORG_UNIT                  OU
-	                        ON  OP.ORG_ID     = OU.ORG_ID
+	                        ON  EI.ORG_ID     = OU.ORG_ID
 	                        INNER JOIN
 	                        SHEM_MAIN.ORG_UNIT                  OU2
 	                        ON  OU.UP_ORG_ID  = OU2.ORG_ID
@@ -546,11 +611,9 @@
 	            <if test=' roleCd != "SYS" and roleCd != "OPER" and srchAuthYn != "Y" '>
 	            TRGT_USER AS
 	            (
-	            SELECT      TRGT_USER_ID
-	            FROM        (
 	                        SELECT      #{loginUserId} AS TRGT_USER_ID /* 로그인한 본인 */
 	                        FROM        DUAL
-	                        UNION ALL
+	                        UNION
 	                        SELECT      RSA.TRGT_USER_ID
 	                        FROM        SHEM_HEALTH.TB_SES_SRVY_TRGT ST
 	                                    INNER JOIN
@@ -560,7 +623,7 @@
 	                        WHERE       1=1
 	                        AND         RSA.DEL_YN          = 'N'
 	                        AND         RSA.SRCH_USER_ID    = #{loginUserId} /* 로그인한 본인의 조회 권한 범위 */
-                            UNION ALL
+                            UNION
                             SELECT      B.SOCIAL_PER_ID AS TRGT_USER_ID
 							FROM        SHEM_MAIN.ORG_UNIT A
 							            LEFT OUTER JOIN
@@ -585,7 +648,7 @@
 							                                AND         X.SOCIAL_PER_ID     = #{loginUserId}
 							                                )
 							CONNECT BY PRIOR A.ORG_ID = A.UP_ORG_ID
-							UNION ALL
+							UNION
 							SELECT      B.SOCIAL_PER_ID AS TRGT_USER_ID
 							FROM        SHEM_MAIN.ORG_UNIT A
 							            LEFT OUTER JOIN
@@ -611,7 +674,7 @@
 							                                )
 							CONNECT BY PRIOR A.ORG_ID = A.UP_ORG_ID
 	                        <if test ='cheifYn != null and cheifYn != "" and cheifYn == "Y" and loginOrgId != null and loginOrgId != ""'>
-	                        UNION ALL
+	                        UNION
 	                        SELECT      OP.SOCIAL_PER_ID
 	                        FROM        SHEM_MAIN.ORG_UNIT A
 	                                    INNER JOIN SHEM_MAIN.ORG_UNIT B
@@ -625,7 +688,7 @@
 	                        AND         A.UNIT_TYPE_CD  = 'EMP'
 	                        START WITH A.ORG_ID         = #{loginOrgId} /* 로그인한 사람이 팀장일 경우 본인 부서 */
 	                        CONNECT BY PRIOR A.ORG_ID   = A.UP_ORG_ID
-	                        UNION ALL                        
+	                        UNION                        
 	                        SELECT      B.SOCIAL_PER_ID AS TRGT_USER_ID
 	                        FROM        SHEM_MAIN.ORG_UNIT A
 	                                    LEFT OUTER JOIN SHEM_MAIN.ORG_PERSON B
@@ -644,9 +707,6 @@
 	                                                AND         A.SOCIAL_PER_ID = #{loginUserId})
 	                        CONNECT BY PRIOR A.ORG_ID = A.UP_ORG_ID
 	                        </if>                                       
-	                        )
-	            WHERE       1=1
-	            GROUP BY    TRGT_USER_ID                           
 	            ),
 	            </if>
 	            TRGT_INFO AS
@@ -666,6 +726,7 @@
 	                        AND SB.SRVY_DIV_CD  = 'JOB_STRS'
 	            WHERE       1=1
 	            AND         ST.DEL_YN   = 'N'
+                AND         SB.SRVY_NO  = ${srvyNo}
 	            <if test=' srvyPrcsStatCd != "" and srvyPrcsStatCd != null '>
 	            AND         ST.SRVY_PRCS_STAT_CD = #{srvyPrcsStatCd}
 	            </if>
