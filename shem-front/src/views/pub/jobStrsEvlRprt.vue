@@ -226,6 +226,8 @@ export default {
         {
             let $this = this;     
 
+            console.log('?');
+            return false
             if($this.valid()==false)
             {
                 return false;
@@ -238,6 +240,7 @@ export default {
             }
 
             let params = _.extend({}, $this.paging,$this.params);
+            console.log(params);
             $this.doPost("/ses/rprt/jobStrsEvlRprt/searchJobStrsRprtList.ss", params).then(function(response)
             { 
                 if ( response.data.rtnCd === '00' )
