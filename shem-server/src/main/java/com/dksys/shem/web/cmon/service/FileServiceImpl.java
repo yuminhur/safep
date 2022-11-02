@@ -115,7 +115,7 @@ public class FileServiceImpl implements FileService
    public List<String> uploadFile( MultipartFile[] files, String sysDivCd, String subDiv) throws BizException
    {
       List<String> list = new ArrayList<>() ;
-      
+      log.info("jcw uploadFile 시작 sysDivCd :: {} ", sysDivCd);
       SYS_DIV_CD = sysDivCd;
       SUB_DIV    = subDiv;
       
@@ -179,6 +179,7 @@ public class FileServiceImpl implements FileService
    
    private void moveFile(Map<String,Object> fileInfoMap) throws BizException
    {
+	   log.info("jcw moveFile 시작 fileRout :: {} ", fileInfoMap.get("fileRout"));
       try {
          Path tempPath = Paths.get(ABSOLUTE_PATH + TEMP_PATH + fileInfoMap.get("phgiFileNm"));
          Path realPath = Paths.get(ABSOLUTE_PATH + fileInfoMap.get("fileRout")+String.valueOf(fileInfoMap.get("phgiFileNm")));
