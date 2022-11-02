@@ -48,6 +48,7 @@ public class JwtTokenFilter extends GenericFilterBean
 		HttpServletResponse servletResponse = (HttpServletResponse) response;
 		
 		log.info("jcw doFilter  request.getContentType :: {} ", request.getContentType());
+		log.info("jcw doFilter  request.getContentLength :: {} ", request.getContentLength());
 		log.info("jcw doFilter  response :: {} ", response);
 		log.info("jcw doFilter  chain :: {} ", chain);
 		
