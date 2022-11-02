@@ -353,6 +353,7 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .tree_search_wrap {background-color:#fff;position: sticky;top:0;z-index: 100;}
 .tree_search {width:100%;background-color: #fff;}
 .wrap .wrap_cont .p-paginator .p-dropdown {position:absolute;top:11.5px;right:172px;height:2rem;z-index:300;}
+.wrap .wrap_cont .workrprt .p-paginator .p-dropdown {right:305px !important;}
 .wrap .wrap_cont .excel_btn {float:right;}
 .wrap .wrap_cont .excel_btn > span {font-size:14px;position:absolute;top:18px;right:268px;color:#585858;font-weight:400;}
 .wrap .wrap_cont .search_area {float:left;}

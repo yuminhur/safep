@@ -11,7 +11,7 @@
             </div>
             <div class="w1600 border_box left">
                 <div class="tit_d">근로자 안전특성 평가 리포트</div>
-                <div class="wrap_chart" style="height: calc(100vh - 143px)">
+                <div class="wrap_chart workrprt" style="height: calc(100vh - 143px)">
                     <DataTable 
                     ref="dt"
                     dataKey="id"
@@ -34,8 +34,8 @@
                         <template #header>
                             <div style="overflow: hidden;">
                                 <div class="excel_btn">
-                                    <span >정렬개수 : </span>
-                                    <Button label="RowData" icon="pi pi-file-excel" v-on:click="downExcel(true)"></Button>
+                                    <span style="right:400px !important">정렬개수 : </span>
+                                    <Button label="RowData" style="margin-right:10px" icon="pi pi-file-excel" v-on:click="downExcel(true)"></Button>
                                     <Button label="Excel download" icon="pi pi-file-excel" v-on:click="downExcel(false)"></Button>
                                 </div>
                                 <div class="search_area">
