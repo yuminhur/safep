@@ -114,6 +114,7 @@ export default {
 		// 인덱스 목록 조회
 		async getIndices() {
 			const userInfo = SessionUtil.getUserInfo();
+			console.log('userInfo.roleCd', userInfo.roleCd);
 			const p = {
 				userYn: 'Y',
 				delYn: 'N',
@@ -275,17 +276,17 @@ export default {
 				}
 			});
 		},
-		myUploader(e, row) {
+		myUploader(event, row) {
 			const formData = new FormData();
 
-			e.files.forEach((f) => {
+			event.files.forEach((f) => {
 				formData.append('files', f);
 			});
 			formData.append('fileGroupCodeCd', 'ESG_INDEX');
 			formData.append('fileGroupKey', row.indexSeq);
 			formData.append('userId', this.userId);
 
-			this.doPostForm('/common/uploadFiles.eim', formData).then((response) => {
+			this.doPost('/common/uploadFiles.eim', formData).then((response) => {
 				if (response.data.rtnCd === '00') {
 					row.crud = 'U';
 					row.fileCrud = row.fileSeq ? 'U' : 'C';
