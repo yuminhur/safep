@@ -90,10 +90,6 @@
             <input type="file" name="cntnFiles" id="cntnFiles" />
         </form> -->
 
-        <form method="post" action="reg" enctype="multipart/form-data">
-            <input type="file" name="cntnFiles" id="cntnFiles" />
-        </form>
-
         <!-- 팝업 -->
         <div>                        
             <div v-show="popup.altnTree">
