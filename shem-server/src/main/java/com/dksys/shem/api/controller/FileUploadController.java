@@ -34,12 +34,13 @@ public class FileUploadController {
 		
 		RtnMsg<List<String>> rtnMsg = new RtnMsg<>();
 		
+		log.info("jcw filesUpload sysDivCd :: {} ", sysDivCd);
 		List<String> result = new ArrayList<>();
 	
 			try {
 				
 				result = fileService.uploadFile(files, sysDivCd, subDiv);
-				
+				log.info("jcw filesUpload result :: {} ", result);
 			} catch ( BizException e ) {
 				rtnMsg.setRtnCd("ECOM999");
 				rtnMsg.setRtnMsg("오류임");
