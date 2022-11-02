@@ -143,7 +143,9 @@ public class PrpsRegServiceImpl implements PrpsRegService {
 			
 			log.info("jcw 서비수임플 :: {} ",  cntnFiles.length);
 			rtnMsg = shemMainFeignService.filesUpload(cntnFiles, subDiv);
-
+			log.info("jcw 서비수임플 rtnMsg.getRtnCd() :: {} ", rtnMsg.getRtnCd());
+			log.info("jcw 서비수임플 rtnMsg.getRtnData() :: {} ", rtnMsg.getRtnData());
+			log.info("jcw 서비수임플 rtnMsg.getRtnMsg() :: {} ", rtnMsg.getRtnMsg());
 			if (!"00".equals(rtnMsg.getRtnCd())) {
 
 				throw new BizException("ECOM999", new String[] {"파일 업로드 처리 중 에러가 발생하였습니다."});
