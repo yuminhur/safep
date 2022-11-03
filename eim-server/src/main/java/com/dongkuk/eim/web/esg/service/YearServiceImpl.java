@@ -24,16 +24,9 @@ public class YearServiceImpl implements YearService {
 	}
 
 	@Override
-	public void saveCategories(List<Map<String, Object>> params) throws BizException {
-		for (Map<String, Object> map : params) {
-			switch (String.valueOf(map.get("crud"))) {
-				case "C":
-					dao.selectList("esg.category.insertCategory", map);
-					break;
-				case "U":
-					dao.selectList("esg.category.updateCategory", map);
-					break;
-			}
+	public void saveYears(List<Map<String, Object>> list) throws BizException {
+		for (Map<String, Object> map : list) {
+			dao.update("esg.year.saveYear", map);
 		}
 	}
 

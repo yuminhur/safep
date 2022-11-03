@@ -25,12 +25,12 @@ public class MenuMngController {
 	private MenuMngService menuMngService;
 
 	// 메뉴_관리 조회 : menuBase
-	@RequestMapping("/menuMng/searchMenuBaseList.eim")
-	public RtnMsg<Map<String, Object>> searchMenuBaseList(@RequestBody Map<String, Object> params) throws BizException {
-		List<Map<String, Object>> menuBaseList = menuMngService.searchMenuBaseList(params);
+	@RequestMapping("/menuMng/getMenuList.eim")
+	public RtnMsg<Map<String, Object>> getMenuList(@RequestBody Map<String, Object> params) throws BizException {
+		List<Map<String, Object>> list = menuMngService.getMenuList(params);
 
 		Map<String, Object> rtnMap = new HashMap<>();
-		rtnMap.put("menuBaseList", menuBaseList);
+		rtnMap.put("list", list);
 
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
 		rtnMsg.setRtnData(rtnMap);

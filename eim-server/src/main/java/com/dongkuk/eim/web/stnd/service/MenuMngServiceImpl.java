@@ -19,8 +19,8 @@ public class MenuMngServiceImpl implements MenuMngService {
 	private SqlSessionTemplate dao;
 
 	// 메뉴_관리 조회 : menuBase
-	public List<Map<String, Object>> searchMenuBaseList(Map<String, Object> params) throws BizException {
-		return dao.selectList("menu.searchMenuBaseList", params);
+	public List<Map<String, Object>> getMenuList(Map<String, Object> params) throws BizException {
+		return dao.selectList("menu.getMenuList", params);
 	}
 
 	// 메뉴_관리 중복 체크 : menuBase

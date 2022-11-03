@@ -8,7 +8,7 @@ import com.dongkuk.eim.exception.BizException;
 public interface MenuMngService
 {
 	// 메뉴_관리 조회 : menuBase
-	List<Map<String, Object>> searchMenuBaseList(Map<String, Object> params) throws BizException;
+	List<Map<String, Object>> getMenuList(Map<String, Object> params) throws BizException;
 	
 	// 메뉴_관리 중복 체크 : menuBase
 	int chkDupSaveBase(Map<String, Object> params) throws BizException;

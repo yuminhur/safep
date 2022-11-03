@@ -7,8 +7,8 @@ import java.util.Map;
 
 public interface YearService {
 
-	public List<Map<String, Object>> getYears(Map<String, Object> params) throws BizException;
+	List<Map<String, Object>> getYears(Map<String, Object> params) throws BizException;
 
-	public void saveCategories(List<Map<String, Object>> params) throws BizException;
+	void saveYears(List<Map<String, Object>> list) throws BizException;
 
 }

@@ -21,8 +21,8 @@ public class MenuRoleMngServiceImpl implements MenuRoleMngService {
 	private SqlSessionTemplate dao;
 
 	//메뉴기본목록 조회
-	public List<Map<String, Object>> searchMenuBaseList(Map<String, Object> params) throws BizException {
-		return dao.selectList("roleMenu.searchMenuBaseList", params);
+	public List<Map<String, Object>> getMenuList(Map<String, Object> params) throws BizException {
+		return dao.selectList("roleMenu.getMenuList", params);
 	}
 
 	//메뉴역할목록 조회

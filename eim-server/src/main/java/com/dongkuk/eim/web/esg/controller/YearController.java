@@ -39,8 +39,8 @@ public class YearController {
 
 	// 카테고리 목록 저장
 	@RequestMapping("/saveYears.eim")
-	public RtnMsg<Map<String, Object>> saveYears(@RequestBody List<Map<String, Object>> params) throws BizException {
-		service.saveCategories(params);
+	public RtnMsg<Map<String, Object>> saveYears(@RequestBody List<Map<String, Object>> list) throws BizException {
+		service.saveYears(list);
 		return new RtnMsg<>();
 	}
 

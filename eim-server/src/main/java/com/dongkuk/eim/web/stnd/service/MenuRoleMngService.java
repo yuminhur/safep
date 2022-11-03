@@ -8,7 +8,7 @@ import com.dongkuk.eim.exception.BizException;
 public interface MenuRoleMngService
 {
 	//메뉴기본목록 조회
-	List<Map<String, Object>> searchMenuBaseList(Map<String, Object> params) throws BizException;
+	List<Map<String, Object>> getMenuList(Map<String, Object> params) throws BizException;
 
 	//메뉴역할목록 조회
 	List<Map<String, Object>> searchMenuRoleList(Map<String, Object> params) throws BizException;
