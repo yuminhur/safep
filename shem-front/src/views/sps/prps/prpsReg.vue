@@ -80,15 +80,13 @@
                 <!--<Button class="authority_btn p-button-sm" @click="openPopup('prcsHist')"    label="진행상태이력"/>-->
                 <!--<Button class="authority_btn p-button-sm" @click="openPopup('grdeHist')"    label="안전등급이력"/>-->
                 <!--<Button class="authority_btn p-button-sm" @click="openPopup('altnHist')"    label="담당자배정이력"/>-->
-                <Button class="authority_btn p-button-sm" @click="savePrpsRegInfo('010')"   label="임시저장" v-show="panel.visible.tmpSave"/>
-                <Button class="authority_btn p-button-sm" @click="savePrpsRegInfo('020')"   label="저장"/>
-                <Button class="authority_btn p-button-sm" @click="deletePrpsInfo"           label="삭제"/>
+                <Button class="authority_btn p-button-sm" @click="dropPrpsRegInfo()"    label="DROP"        v-show="panel.visible.btnDrop"/>
+                <Button class="authority_btn p-button-sm" @click="tempPrpsRegInfo()"    label="임시저장"    v-show="panel.visible.tmpSave"/>
+                <Button class="authority_btn p-button-sm" @click="regiPrpsRegInfo()"    label="저장"        v-show="panel.visible.btnSave"/>
+                <Button class="authority_btn p-button-sm" @click="aprvPrpsRegInfo()"    label="승인"        v-show="panel.visible.btnAprv"/>
+                <Button class="authority_btn p-button-sm" @click="deletePrpsInfo"       label="삭제"/>
             </div>
         </div>
-
-        <!-- <form>
-            <input type="file" name="cntnFiles" id="cntnFiles" />
-        </form> -->
 
         <!-- 팝업 -->
         <div>                        
@@ -116,10 +114,10 @@
             </div>
         </div>
         <!-- jcw 임시 조회 버튼 -->
-        <!-- <div class="num_search">
+        <div class="num_search">
             <InputText type="number" v-model="params.prpsNo" placeholder="제안번호"></InputText>
             <Button class="authority_btn p-button-sm" @click="searchPrpsRegInfo()" label="임시 조회"/>
-        </div> -->
+        </div>
     </div>
 </div>
 </template>
@@ -189,6 +187,7 @@ export default {
                 chrgUserId      : '',
                 chrgUserNm      : '',
                 altnDt          : '',
+                aprvYn          : 'N',
 
                 prcsStatSeq     : '',
                 gradChngSeq     : '',
@@ -212,7 +211,10 @@ export default {
                     imprAftr : false,
                     atchFile : true,
                     btnArea  : true,
+                    btnDrop  : false,
                     tmpSave  : false,
+                    btnSave  : false,
+                    btnAprv  : false,
                 },
                 disable: {
                     userInfo : true,
@@ -296,15 +298,43 @@ export default {
                 else {
                     $this.alert(response.data.rtnMsg);
                 }
+                console.log('jcw 조회 후 $this.prpsInfo :: ', $this.prpsInfo)
                 $this.controlVisiblePanel();
             });
         },
-        savePrpsRegInfo(prpsPrcsStatCd) {
+        dropPrpsRegInfo() {
+            let $this = this;
+            
+            $this.prpsInfo.prpsPrcsStatCd = '900';
+            $this.savePrpsRegInfo($this.prpsInfo.prpsPrcsStatCd);
+        },
+        tempPrpsRegInfo() {
+            let $this = this;
+
+            $this.prpsInfo.prpsPrcsStatCd = '010';
+            $this.savePrpsRegInfo($this.prpsInfo.prpsPrcsStatCd);
+        },
+        aprvPrpsRegInfo() {
+            let $this = this;
+
+            $this.prpsInfo.aprvYn = 'Y';
+            $this.savePrpsRegInfo($this.prpsInfo.prpsPrcsStatCd);
+        },
+        regiPrpsRegInfo() {
+            let $this = this;
+
+            if($this.prpsInfo.prpsPrcsStatCd == '010' || $this.prpsInfo.prpsPrcsStatCd == '020') {
+                $this.prpsInfo.prpsPrcsStatCd = '020';
+            }
+
+            $this.savePrpsRegInfo($this.prpsInfo.prpsPrcsStatCd);
+        },
+        async savePrpsRegInfo(prpsPrcsStatCd) {
 
             let $this = this;
 
             // validation
-            if(!$this.chkVald()) {
+            if(!$this.chkVald(prpsPrcsStatCd)) {
                 return false;
             }
             
@@ -313,7 +343,9 @@ export default {
             }
 
             if((prpsPrcsStatCd == '010' || prpsPrcsStatCd == '020') && $this.prpsInfo.myImprYn == 'N') {
-                $this.clearImprData();
+                if('해당공장 안전환경팀이 저장한게 아닐경우 clearImprData 실행'=='안전환경팀이 저장') {
+                    $this.clearImprData();
+                }
             }
 
             $this.deleteFile();
@@ -327,14 +359,16 @@ export default {
             $this.imprAftrFileList.forEach  (item => formData.append("aftrFiles", item));
             $this.atchFileList.forEach      (item => formData.append("atchFiles", item));
 
-            $this.prpsInfo.prpsPrcsStatCd = prpsPrcsStatCd;
+            // $this.prpsInfo.prpsPrcsStatCd = prpsPrcsStatCd;
             $this.prpsInfo.prpsRegDt = DateUtil.getFormatDate($this.prpsInfo.prpsRegDt, 'YYYYMMDD');
             $this.prpsInfo.epctCplDt = DateUtil.getFormatDate($this.prpsInfo.epctCplDt, 'YYYYMMDD');
             $this.prpsInfo.realCplDt = DateUtil.getFormatDate($this.prpsInfo.realCplDt, 'YYYYMMDD');
 
             formData.append("params", new Blob([JSON.stringify($this.prpsInfo)] , {type: "application/json"}));
+
+            console.log('jcw 저장 전 $this.prpsInfo :: ', $this.prpsInfo);
                 
-            $this.doPostForm('/sps/prps/prpsReg/savePrpsRegInfo.sp', formData,  {headers: { "Content-Type": "multipart/form-data" }}).then(function(response) {
+            await $this.doPostForm('/sps/prps/prpsReg/savePrpsRegInfo.sp', formData,  {headers: { "Content-Type": "multipart/form-data" }}).then(function(response) {
                 if ( response.data.rtnCd === '00' ) {
                     console.log(response);  
                     $this.alert("저장되었습니다.");
@@ -342,7 +376,8 @@ export default {
                     console.log(response);
                     $this.alert(response.data.rtnMsg);
                 }
-            }); 
+            });
+            $this.searchPrpsRegInfo();
         },
         deletePrpsInfo() {
 
@@ -363,8 +398,10 @@ export default {
                 }
             });
         },
-        chkVald() {
+        chkVald(prpsPrcsStatCd) {
             let $this = this;
+
+            console.log('jcw chkVald prpsPrcsStatCd :: ', prpsPrcsStatCd);
 
             let chkPrpsInfo = $this.prpsInfo;
             let rtn = true;
@@ -396,6 +433,13 @@ export default {
             else if(WebUtil.isNull(chkPrpsInfo.safeGradCd)) {
                 alert("안정등급 정보가 없습니다.");
                 rtn = false;
+            }
+
+            if(chkPrpsInfo.myImprYn == 'Y' && prpsPrcsStatCd != '010') {
+                if(!chkPrpsInfo.imprBefrCntn || !chkPrpsInfo.imprAftrCntn) {
+                    alert("본인개선 여부 선택 시 개선 전/후 내용 입력은 필수입니다.");
+                    rtn = false;
+                }
             }
 
             return rtn;
@@ -512,6 +556,9 @@ export default {
             this.panel.disable.atchFile = false;
 
             this.panel.visible.tmpSave  = true;
+            this.panel.visible.btnSave  = true;
+            this.panel.visible.btnAprv  = false;
+            this.panel.visible.btnDrop  = false;  
             this.panel.visible.atchFile = true;
         },
         prcsStat010() {
@@ -540,6 +587,9 @@ export default {
             this.panel.disable.atchFile = false;
 
             this.panel.visible.tmpSave  = true;
+            this.panel.visible.btnSave  = true;
+            this.panel.visible.btnAprv  = false;
+            this.panel.visible.btnDrop  = false;            
         },
         prcsStat020() {
             let $this = this;
@@ -565,6 +615,14 @@ export default {
             this.panel.disable.atchFile = false;
 
             this.panel.visible.tmpSave  = false;
+            this.panel.visible.btnSave  = true;
+            this.panel.visible.btnAprv  = false;
+            if(true) { // todo :: Drop 권한자일 경우로 코딩 (안전환경팀)
+                this.panel.visible.btnDrop  = true; 
+            } else {
+                this.panel.visible.btnDrop  = false; 
+            }
+            this.panel.visible.btnDrop  = false; 
             this.panel.visible.chrgInfo = true;
         },
         prcsStat030() {
@@ -578,6 +636,9 @@ export default {
             this.panel.disable.atchFile = false;
 
             this.panel.visible.tmpSave  = false;
+            this.panel.visible.btnSave  = true;
+            this.panel.visible.btnAprv  = false;
+            this.panel.visible.btnDrop  = false; 
             this.panel.visible.chrgInfo = true;
             this.panel.visible.imprBefr = true;
             this.panel.visible.imprAftr = true;
@@ -593,6 +654,9 @@ export default {
             this.panel.disable.atchFile = false;
 
             this.panel.visible.tmpSave  = false;
+            this.panel.visible.btnSave  = true;
+            this.panel.visible.btnAprv  = false;
+            this.panel.visible.btnDrop  = false; 
             this.panel.visible.chrgInfo = true;
             this.panel.visible.imprBefr = true;
             this.panel.visible.imprAftr = true;
@@ -608,6 +672,17 @@ export default {
             this.panel.disable.atchFile = false;
 
             this.panel.visible.tmpSave  = false;
+            this.panel.visible.btnSave  = true;
+            if(true) { // todo :: 승인 권한자일 경우로 코딩 (담당부서 팀장)
+                this.panel.visible.btnAprv  = true;
+            } else {
+                this.panel.visible.btnAprv  = false;
+            }
+            if(true) { // todo :: Drop 권한자일 경우로 코딩 (담당부서 팀장)
+                this.panel.visible.btnDrop  = true; 
+            } else {
+                this.panel.visible.btnDrop  = false; 
+            }
             this.panel.visible.chrgInfo = true;
             this.panel.visible.imprBefr = true;
             this.panel.visible.imprAftr = true;
@@ -623,6 +698,9 @@ export default {
             this.panel.disable.atchFile = false;
 
             this.panel.visible.tmpSave  = false;
+            this.panel.visible.btnSave  = true;
+            this.panel.visible.btnAprv  = false;
+            this.panel.visible.btnDrop  = false; 
             this.panel.visible.chrgInfo = true;
             this.panel.visible.imprBefr = true;
             this.panel.visible.imprAftr = true;
@@ -638,6 +716,13 @@ export default {
             this.panel.disable.atchFile = false;
 
             this.panel.visible.tmpSave  = false;
+            this.panel.visible.btnSave  = true;
+            if(true) { // todo :: 승인 권한자일 경우로 코딩 (안전환경기획팀)
+                this.panel.visible.btnAprv  = true;
+            } else {
+                this.panel.visible.btnAprv  = false;
+            }
+            this.panel.visible.btnDrop  = false; 
             this.panel.visible.chrgInfo = true;
             this.panel.visible.imprBefr = true;
             this.panel.visible.imprAftr = true;
@@ -653,6 +738,13 @@ export default {
             this.panel.disable.atchFile = false;
 
             this.panel.visible.tmpSave  = false;
+            this.panel.visible.btnSave  = false;
+            if(true) { // todo :: 승인 권한자일 경우로 코딩 (담당부서 팀장)
+                this.panel.visible.btnAprv  = true;
+            } else {
+                this.panel.visible.btnAprv  = false;
+            }
+            this.panel.visible.btnDrop  = false; 
             this.panel.visible.chrgInfo = true;
             this.panel.visible.imprBefr = true;
             this.panel.visible.imprAftr = true;
@@ -668,6 +760,9 @@ export default {
             this.panel.disable.atchFile = false;
 
             this.panel.visible.tmpSave  = false;
+            this.panel.visible.btnSave  = false;
+            this.panel.visible.btnAprv  = false;
+            this.panel.visible.btnDrop  = false; 
             this.panel.visible.chrgInfo = true;
             this.panel.visible.imprBefr = true;
             this.panel.visible.imprAftr = true;
@@ -683,6 +778,9 @@ export default {
             this.panel.disable.atchFile = true;
 
             this.panel.visible.tmpSave  = false;
+            this.panel.visible.btnSave  = false;
+            this.panel.visible.btnAprv  = false;
+            this.panel.visible.btnDrop  = false; 
             this.panel.visible.chrgInfo = true;
             this.panel.visible.imprBefr = true;
             this.panel.visible.imprAftr = true;
@@ -691,11 +789,19 @@ export default {
             let $this = this;
              
             if($this.prpsInfo.myImprYn == 'Y') {
-                $this.prpsInfo.epctCplDt = $this.curDate;
-                $this.prpsInfo.realCplDt = $this.curDate;
+                $this.prpsInfo.epctCplDt    = $this.curDate;
+                $this.prpsInfo.realCplDt    = $this.curDate;
+                $this.prpsInfo.chrgOrgId    = $this.prpsInfo.prprDvsnOrgId;
+                $this.prpsInfo.chrgOrgNm    = $this.prpsInfo.prprDvsnOrgNm;
+                $this.prpsInfo.chrgUserId   = $this.prpsInfo.prpsUserId;
+                $this.prpsInfo.chrgUserNm   = $this.prpsInfo.prpsUserNm;
             } else {
-                $this.prpsInfo.epctCplDt = '';
-                $this.prpsInfo.realCplDt = '';
+                $this.prpsInfo.epctCplDt    = '';
+                $this.prpsInfo.realCplDt    = '';
+                $this.prpsInfo.chrgOrgId    = '';
+                $this.prpsInfo.chrgOrgNm    = '';
+                $this.prpsInfo.chrgUserId   = '';
+                $this.prpsInfo.chrgUserNm   = '';
             }
             $this.controlVisiblePanel();
         },
