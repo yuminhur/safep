@@ -91,14 +91,14 @@ public class EvlExecStatServiceImpl implements EvlExecStatService
      	   //관리직
  		   if ( NotiService.EVL_INCPL.equals(notiVO.getNotiDivCd()) && "MAIL".equals(notiVO.getNotiTypeCd()) && ("0".equals(notiVO.getJobDivCd()) || "1".equals(notiVO.getJobDivCd())) )
  		   {
- 				notiVO.setTmplTitl(map.get("srvyDivCdNm")+" 평가 설문참여" + " (기한 : 11월 04일 限)");
+ 				notiVO.setTmplTitl("[필수] "+map.get("srvyDivCdNm")+" 평가 설문참여" + " (기한 : 11월 04일 限)");
  		   }
  		   else if ( NotiService.EVL_INCPL.equals(notiVO.getNotiDivCd()) && "MAIL".equals(notiVO.getNotiTypeCd()) && ("2".equals(notiVO.getJobDivCd())))
  		   {
- 				notiVO.setTmplTitl(map.get("srvyDivCdNm")+" 평가 설문참여");			   
+ 				notiVO.setTmplTitl("[필수] "+map.get("srvyDivCdNm")+" 평가 설문참여");			   
  		   }else {
  			   
- 			   notiVO.setTmplTitl(map.get("srvyDivCdNm")+" 평가 설문참여");
+ 			   notiVO.setTmplTitl("[필수] "+map.get("srvyDivCdNm")+" 평가 설문참여");
  		   }
      		
      	   
