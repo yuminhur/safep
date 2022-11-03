@@ -1,28 +1,29 @@
 <template>
-    <div v-show="visibleYn"  class="left_wrap report_form">
-        <!--<h1>개선 후 imprAftr</h1>-->
-        <div class="left">
-            <span class="dot_text">개선 후</span>
-            <br>
-            <Quill :disableYn="false"
-                   v-model:cntn="prpsInfo.imprAftrCntn"
-            ></Quill>
-            <!-- <Textarea   :disabled="disableYn" v-model="prpsInfo.imprAftrCntn"></Textarea> -->
+        <div v-show="visibleYn">
+            <div class="left_wrap">
+                <div>
+                    <div class="dot_text">개선 후</div>
+                    <Quill :disableYn="false"
+                        v-model:cntn="prpsInfo.imprAftrCntn"
+                    ></Quill>
+                    <!-- <Textarea   :disabled="disableYn" v-model="prpsInfo.imprAftrCntn"></Textarea> -->
+                </div>
+                <div>
+                    <div class="dot_text">개선 후 사진</div>
+                    <FileUpload 
+                        :multiple="true"
+                        v-model:disabled="disableYn"
+                        v-model:tmpFiles="imprAftrFileList"
+                        @select="getFiles" 
+                        @remove="getRemoveFiles"
+                        :maxFileSize="100000000" 
+                        :fileLimit="10"
+                        accept="image/*">
+                    </FileUpload >
+                </div>
+            </div>
+            <div class="line" style="margin:20px 0px"></div>
         </div>
-        <div class="right">
-            <div class="dot_text">개선 후 사진</div>
-            <FileUpload 
-                :multiple="true"
-                v-model:disabled="disableYn"
-                v-model:tmpFiles="imprAftrFileList"
-                @select="getFiles" 
-                @remove="getRemoveFiles"
-                :maxFileSize="100000000" 
-                :fileLimit="10"
-                accept="image/*">
-            </FileUpload >
-        </div>
-    </div>
 </template>
 
 <script>

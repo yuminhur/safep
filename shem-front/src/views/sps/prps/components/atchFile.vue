@@ -1,6 +1,5 @@
 <template>
     <div v-show="true" class="report_form">
-        <!--<h1>첨부파일 atchFile</h1>-->
         <div class="dot_text tit_bottom">첨부파일</div>
         <FileUpload 
             @select="getFiles" 

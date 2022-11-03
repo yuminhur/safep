@@ -27,7 +27,7 @@
                 accept="image/*"></FileUpload >
         </div>
     </div>
-    <div class="line" style="margin-bottom:20px"></div>
+    <div class="line" style="margin:20px 0px;"></div>
 </template>
 
 <script>

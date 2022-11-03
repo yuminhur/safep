@@ -1,14 +1,15 @@
 <template>
-    <div v-show="visibleYn" class="left_wrap report_form">
+    <div v-show="visibleYn">
+        <div class="left_wrap">
         <!--<h1>개선 전 imprBefr</h1>-->
-        <div class="left">
+        <div>
             <div class="dot_text">개선 전</div>
             <Quill :disableYn="disableYn"
                    v-model:cntn="prpsInfo.imprBefrCntn"
             ></Quill>
             <!-- <Textarea   :disabled="disableYn" v-model="imprBefrCntn"></Textarea> -->
         </div>
-        <div class="right">
+        <div>
             <div class="dot_text">개선 전 사진</div>
             <FileUpload 
                 :multiple="true"
@@ -21,6 +22,8 @@
                 accept="image/*">
             </FileUpload >
         </div>
+    </div>
+    <div class="line" style="margin:20px 0px"></div>
     </div>
 </template>
 
