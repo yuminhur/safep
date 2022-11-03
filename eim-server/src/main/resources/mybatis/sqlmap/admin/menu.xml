@@ -2,81 +2,79 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <mapper namespace="menu">
+	<!-- 사용자 메뉴 조회 -->
+	<select id="selectUserMenuByUserId" resultType="MybatisMap">
+		SELECT C.MENU_CD,
+			   C.MENU_NM,
+			   C.PARENT_MENU_CD,
+			   C.MENU_URL
+		FROM SHEM_EIM.USR_USER_ROLE A
+				 INNER JOIN SHEM_EIM.CMM_ROLE_MENU B ON B.ROLE_CD = A.ROLE_CD
+				 INNER JOIN SHEM_EIM.CMM_MENU C ON C.MENU_CD = B.MENU_CD AND C.USE_YN = 'Y'
+		WHERE A.USER_ID = #{userId}
+		ORDER BY C.ORDER_NO
+	</select>
 
-    <!-- 사용자 메뉴 조회 -->
-    <select id="selectUserMenuByUserId" resultType="MybatisMap">
-        SELECT C.MENU_CD,
-               C.MENU_NM,
-               C.PARENT_MENU_CD,
-               C.MENU_URL
-        FROM SHEM_EIM.USR_USER_ROLE A
-                 INNER JOIN SHEM_EIM.CMM_ROLE_MENU B ON B.ROLE_CD = A.ROLE_CD
-                 INNER JOIN SHEM_EIM.CMM_MENU C ON C.MENU_CD = B.MENU_CD AND C.USE_YN = 'Y'
-        WHERE A.USER_ID = #{userId}
-        ORDER BY C.ORDER_NO
-    </select>
+	<!-- 메뉴_관리 조회 : menuBase -->
+	<select id="getMenuList" resultType="MybatisMap">
+		SELECT M.MENU_CD,
+			   M.MENU_NM,
+			   M.PARENT_MENU_CD,
+			   M.MENU_URL,
+			   M.MENU_DESC,
+			   M.ORDER_NO,
+			   M.USE_YN,
+			   M.CREATE_ID,
+			   M.UPDATE_ID
+		FROM SHEM_EIM.CMM_MENU M
+		<where>
+			<if test="menuCd != null and menuCd != ''">
+				(M.MENU_CD LIKE UPPER('%' || #{menuCd} || '%') OR M.MENU_CD LIKE LOWER('%' || #{menuCd} || '%')
+					OR M.MENU_NM LIKE UPPER('%' || #{menuCd} || '%') OR M.MENU_NM LIKE LOWER('%' || #{menuCd} || '%'))
+			</if>
+		</where>
+		ORDER BY M.ORDER_NO, M.MENU_CD
+	</select>
 
-    <!-- 메뉴_관리 조회 : menuBase -->
-    <select id="searchMenuBaseList" resultType="MybatisMap">
-        SELECT M.MENU_CD,
-        M.MENU_NM,
-        M.PARENT_MENU_CD,
-        M.MENU_URL,
-        M.MENU_DESC,
-        M.ORDER_NO,
-        M.USE_YN,
-        M.CREATE_ID,
-        M.UPDATE_ID
-        FROM SHEM_EIM.CMM_MENU M
-        <where>
-            <if test="menuCd != '' and menuCd != null">
-                (M.MENU_CD LIKE UPPER('%'||#{menuCd}||'%') OR M.MENU_CD LIKE LOWER('%'||#{menuCd}||'%')
-                OR M.MENU_NM LIKE UPPER('%'||#{menuCd}||'%') OR M.MENU_NM LIKE LOWER('%'||#{menuCd}||'%'))
-            </if>
-        </where>
-        ORDER BY M.MENU_CD, M.PARENT_MENU_CD, M.ORDER_NO, M.MENU_NM
-    </select>
+	<!-- 메뉴_관리 중복 체크 : menuBase -->
+	<select id="chkDupSaveBase" resultType="int">
+		SELECT COUNT(*)
+		FROM SHEM_EIM.CMM_MENU
+		WHERE MENU_CD = #{menuCd}
+	</select>
 
-    <!-- 메뉴_관리 중복 체크 : menuBase -->
-    <select id="chkDupSaveBase" resultType="int">
-        SELECT COUNT(*)
-        FROM SHEM_EIM.CMM_MENU
-        WHERE MENU_CD = #{menuCd}
-    </select>
+	<insert id="insertMenuBaseList" parameterType="MybatisMap">
+		INSERT INTO SHEM_EIM.CMM_MENU
+		(MENU_CD,
+		 MENU_NM,
+		 PARENT_MENU_CD,
+		 MENU_URL,
+		 MENU_DESC,
+		 ORDER_NO,
+		 USE_YN,
+		 CREATE_ID)
+		VALUES (UPPER(TRIM(#{menuCd})),
+				TRIM(#{menuNm}),
+				UPPER(TRIM(#{parentMenuCd})),
+				TRIM(#{menuUrl}),
+				#{menuDesc},
+				#{orderNo},
+				#{useYn},
+				#{createId})
+	</insert>
 
-    <insert id="insertMenuBaseList" parameterType="MybatisMap">
-        INSERT INTO SHEM_EIM.CMM_MENU
-        (MENU_CD,
-         MENU_NM,
-         PARENT_MENU_CD,
-         MENU_URL,
-         MENU_DESC,
-         ORDER_NO,
-         USE_YN,
-         CREATE_ID)
-        VALUES (UPPER(TRIM(#{menuCd})),
-                TRIM(#{menuNm}),
-                UPPER(TRIM(#{parentMenuCd})),
-                TRIM(#{menuUrl}),
-                #{menuDesc},
-                #{orderNo},
-                #{useYn},
-                #{createId})
-    </insert>
+	<update id="updateMenuBaseList" parameterType="MybatisMap">
+		UPDATE SHEM_EIM.CMM_MENU
+		SET MENU_URL  = TRIM(#{menuUrl}),
+			MENU_NM   = TRIM(#{menuNm}),
+			MENU_DESC = #{menuDesc},
+			ORDER_NO  = #{orderNo},
+			USE_YN    = #{useYn},
+			UPDATE_DT = CURRENT_TIMESTAMP,
+			UPDATE_ID = #{updateId}
+		WHERE MENU_CD = #{menuCd}
+	</update>
 
-    <update id="updateMenuBaseList" parameterType="MybatisMap">
-        UPDATE SHEM_EIM.CMM_MENU
-        SET MENU_URL  = TRIM(#{menuUrl}),
-            MENU_NM   = TRIM(#{menuNm}),
-            MENU_DESC = #{menuDesc},
-            ORDER_NO  = #{orderNo},
-            USE_YN    = #{useYn},
-            UPDATE_DT = CURRENT_TIMESTAMP,
-            UPDATE_ID = #{updateId}
-        WHERE MENU_CD = #{menuCd}
-    </update>
-
-    <update id="deleteMenuBaseList" parameterType="MybatisMap">
-    </update>
-
+	<update id="deleteMenuBaseList" parameterType="MybatisMap">
+	</update>
 </mapper>

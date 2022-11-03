@@ -30,12 +30,15 @@
 							ON K.CATEGORY_SEQ = C.CATEGORY_SEQ AND K.USE_YN = 'Y' AND K.DEL_YN = 'N'
 				 INNER JOIN SHEM_EIM.ESG_INDEX I ON I.KEY_ISSUE_SEQ = K.KEY_ISSUE_SEQ
 		<where>
-			(C.USE_YN = 'Y' AND C.DEL_YN = 'N')
-			<if test="indexSeq != null">
-				AND I.INDEX_SEQ = #{indexSeq}
+			<if test="categorySeq != null">
+				C.CATEGORY_SEQ = #{categorySeq}
 			</if>
+			AND (C.USE_YN = 'Y' AND C.DEL_YN = 'N')
 			<if test="keyIssueSeq != null">
 				AND K.KEY_ISSUE_SEQ = #{keyIssueSeq}
+			</if>
+			<if test="indexSeq != null">
+				AND I.INDEX_SEQ = #{indexSeq}
 			</if>
 			<if test="indexNm != null and indexNm != ''">
 				AND I.INDEX_NM LIKE '%' || #{indexNm} || '%'

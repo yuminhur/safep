@@ -15,7 +15,7 @@
 			 , DEL_YN
 			 , CREATE_ID
 			 , UPDATE_ID
-		FROM SHEM_EIM.CMM_FILE
+		FROM SHEM_EIM.CMM_FILE F
 		<where>
 			<if test="fileSeq != null">
 				FILE_SEQ = #{fileSeq}
@@ -25,6 +25,12 @@
 			</if>
 			<if test="fileGroupKey != null">
 				AND FILE_GROUP_KEY = #{fileGroupKey}
+			</if>
+			<if test="fileGroupKeys != null">
+				<foreach item="item" index="index" collection="fileGroupKeys"
+						 open="AND F.FILE_GROUP_KEY IN (" separator="," close=")">
+					#{item}
+				</foreach>
 			</if>
 			<if test="useYn != null">
 				AND USE_YN = #{useYn}

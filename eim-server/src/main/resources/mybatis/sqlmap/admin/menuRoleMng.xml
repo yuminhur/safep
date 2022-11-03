@@ -4,7 +4,7 @@
 <mapper namespace="roleMenu">
 
     <!-- 메뉴기본목록 조회 -->
-    <select id="searchMenuBaseList" resultType="MybatisMap">
+    <select id="getMenuList" resultType="MybatisMap">
         SELECT LEVEL--레벨
         , MB.MENU_CD AS MENU_CD --메뉴_번호
         , MB.MENU_NM AS MENU_NM --메뉴_명

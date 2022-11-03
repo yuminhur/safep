@@ -4,32 +4,34 @@
 <mapper namespace="esg.category">
 	<!-- ESG 카테고리 조회 -->
 	<select id="getCategories" resultType="MybatisMap">
-		SELECT CATEGORY_SEQ,
-			   CATEGORY_NM,
-			   ORDER_NO,
-			   USE_YN,
-			   DEL_YN,
-			   CREATE_ID,
-			   UPDATE_ID
-		FROM SHEM_EIM.ESG_CATEGORY
+		SELECT C.CATEGORY_SEQ
+			 , C.CATEGORY_NM
+			 , C.ORDER_NO
+			 , C.USE_YN
+			 , C.DEL_YN
+			 , C.CREATE_ID
+			 , C.UPDATE_ID
+		FROM SHEM_EIM.ESG_CATEGORY C
 		<where>
 			<if test="categorySeq != null">
-				CATEGORY_SEQ = #{categorySeq}
+				C.CATEGORY_SEQ = #{categorySeq}
 			</if>
 			<if test="categoryNm != null and categoryNm != ''">
-				AND CATEGORY_NM LIKE '%' || #{categoryNm} || '%'
+				AND C.CATEGORY_NM LIKE '%' || #{categoryNm} || '%'
 			</if>
 			<if test="useYn != null">
-				AND USE_YN = #{useYn}
+				AND C.USE_YN = #{useYn}
 			</if>
-			AND DEL_YN = NVL(#{delYn}, 'N')
+			<if test="delYn != null">
+			AND C.DEL_YN = #{delYn}
+			</if>
 		</where>
-		ORDER BY ORDER_NO, CATEGORY_NM
+		ORDER BY C.ORDER_NO, C.CATEGORY_NM
 	</select>
 
 	<insert id="insertCategory" parameterType="MybatisMap">
 		INSERT INTO SHEM_EIM.ESG_CATEGORY (CATEGORY_SEQ, CATEGORY_NM, ORDER_NO, USE_YN, CREATE_ID)
-		VALUES (SEQ_ESG_CATEGORY_CATEGORY_SEQ.NEXTVAL, #{categoryNm}, #{orderNo}, #{useYn}, #{createId})
+		VALUES (SHEM_EIM.SEQ_ESG_CATEGORY_CATEGORY_SEQ.NEXTVAL, #{categoryNm}, #{orderNo}, #{useYn}, #{createId})
 	</insert>
 
 	<update id="updateCategory" parameterType="MybatisMap">

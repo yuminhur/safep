@@ -24,19 +24,19 @@
 		ORDER BY YEAR
 	</select>
 
-	<insert id="insertCategory" parameterType="MybatisMap">
-		INSERT INTO SHEM_EIM.ESG_CATEGORY (CATEGORY_SEQ, CATEGORY_NM, ORDER_NO, USE_YN, CREATE_ID)
-		VALUES (SEQ_ESG_CATEGORY_CATEGORY_SEQ.NEXTVAL, #{categoryNm}, #{orderNo}, #{useYn}, #{createId})
-	</insert>
-
-	<update id="updateCategory" parameterType="MybatisMap">
-		UPDATE SHEM_EIM.ESG_CATEGORY
-		SET CATEGORY_NM = TRIM(#{categoryNm}),
-			ORDER_NO    = #{orderNo},
-			USE_YN      = #{useYn},
-			DEL_YN      = #{delYn},
-			UPDATE_DT   = CURRENT_TIMESTAMP,
-			UPDATE_ID   = #{updateId}
-		WHERE CATEGORY_SEQ = #{categorySeq}
+	<update id="saveYear">
+		MERGE
+		INTO SHEM_EIM.ESG_YEAR Y
+		USING DUAL
+		ON (Y.YEAR = #{year})
+		WHEN MATCHED THEN
+			UPDATE
+			SET Y.ANNOUNCE_YN = #{announceYn}
+			  , Y.USE_YN      = #{useYn}
+			  , Y.UPDATE_DT   = CURRENT_TIMESTAMP
+			  , Y.UPDATE_ID   = #{userId}
+		WHEN NOT MATCHED THEN
+			INSERT (Y.YEAR, Y.ANNOUNCE_YN, Y.USE_YN, Y.CREATE_ID)
+			VALUES (#{year}, #{announceYn}, #{useYn}, #{userId})
 	</update>
 </mapper>
