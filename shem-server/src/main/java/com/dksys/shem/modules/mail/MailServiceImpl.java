@@ -261,19 +261,45 @@ public class MailServiceImpl implements MailService
 	//네이버웍스 SMTP 인증
 	private Session getSession(Properties props)
 	{
-		return  Session.getDefaultInstance(props, new Authenticator() {
-			@Override
-			protected PasswordAuthentication getPasswordAuthentication()
-			{
-				try {
-//					String id  = "iris.admin@dongkuksystems.com"; 	//발신주소와 일치 해야함
-//					String pwd = "initpw1!";						// 고정
-					return new PasswordAuthentication(SENDER_ADDR, SENDER_PSWD);
-				} catch(Exception e) {
-					return null;
+		Session session = null;
+		try {
+			session = Session.getDefaultInstance(props, new Authenticator() {
+				@Override
+				protected PasswordAuthentication getPasswordAuthentication()
+				{
+					try {
+						return new PasswordAuthentication(SENDER_ADDR, SENDER_PSWD);
+					} catch(Exception e) {
+						log.error("getDefaultInstance PasswordAuthentication ERROR");
+						e.printStackTrace();
+						return null;
+					}
 				}
-			}
-		});
+			});
+		} catch ( SecurityException e ) {
+			
+			e.printStackTrace();
+			
+			session = Session.getInstance(props, new Authenticator() {
+				@Override
+				protected PasswordAuthentication getPasswordAuthentication()
+				{
+					try {
+						return new PasswordAuthentication(SENDER_ADDR, SENDER_PSWD);
+					} catch(Exception e) {
+						log.error("getInstance PasswordAuthentication ERROR");
+						return null;
+					}
+				}
+			});
+			
+		}
+		
+		if ( session == null ) {
+			log.error("session nothing");
+		}
+		
+		return session;
 	}
 	
 
