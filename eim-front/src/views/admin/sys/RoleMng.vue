@@ -76,21 +76,18 @@ export default {
 					this.noDataBase = '';
 
 					if (response.data.rtnCd === '00') {
-						if (response.data['rtnData']['roleBaseList'].length) {
-							$.each(
-								response.data['rtnData']['roleBaseList'],
-								(index, item) => {
-									this.gridBase.push({
-										crud: 'U',
-										chkYn: 'N',
-										roleCd: item.roleCd,
-										roleNm: item.roleNm,
-										roleDesc: item.roleDesc,
-										createId: item.createId,
-										updateId: item.updateId,
-									});
-								},
-							);
+						if (response.data.rtnData['roleBaseList'].length) {
+							$.each(response.data.rtnData['roleBaseList'], (index, item) => {
+								this.gridBase.push({
+									crud: 'U',
+									chkYn: 'N',
+									roleCd: item.roleCd,
+									roleNm: item.roleNm,
+									roleDesc: item.roleDesc,
+									createId: item.createId,
+									updateId: item.updateId,
+								});
+							});
 						} else {
 							this.noDataBase = '조회된 데이터가 없습니다.';
 						}
@@ -149,7 +146,7 @@ export default {
 			await this.doPost('/sys/roleMng/chkDupSaveBase.eim', paramBase).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
-						if (response.data['rtnData']['dupCnt'] > 0) {
+						if (response.data.rtnData['dupCnt'] > 0) {
 							this.alert('이미 등록된 코드가 존재합니다.');
 							return (rtn = false);
 						} else {

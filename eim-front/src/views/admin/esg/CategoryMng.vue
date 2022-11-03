@@ -26,6 +26,7 @@ export default {
 		return {
 			searchParam: {
 				categoryNm: '',
+				delYn: 'N',
 			},
 			categories: [],
 			noDataBase: '',
@@ -161,7 +162,6 @@ export default {
 		},
 		// row 드래그 시
 		onRowReorder(event) {
-			// console.log(event);
 			this.categories = event.value;
 		},
 	},
@@ -195,7 +195,7 @@ export default {
 			</div>
 
 			<div class="list_area">
-				<DataTable :value="categories" @rowReorder="onRowReorder">
+				<DataTable :value="categories" @row-reorder="onRowReorder">
 					<ColumnGroup type="header">
 						<Row>
 							<Column style="width: 3rem" />

@@ -1,0 +1,133 @@
+<script>
+/**
+ * 관리자 > ESG 지표관리 > 연도 관리
+ */
+
+import Dropdown from 'primevue/dropdown';
+import DataTable from 'primevue/datatable';
+import Column from 'primevue/column';
+
+export default {
+	components: {
+		Dropdown,
+		DataTable,
+		Column,
+	},
+	data() {
+		return {
+			years: [],
+			noDataBase: '',
+			ynCdList: [
+				{
+					key: 'Y',
+					val: '예',
+				},
+				{
+					key: 'N',
+					val: '아니오',
+				},
+			],
+		};
+	},
+	computed: {},
+	watch: {},
+	mounted() {
+		this.init();
+	},
+	methods: {
+		init() {
+			this.getYears();
+		},
+		async getYears() {
+			await this.doPost('/esg/getYears.eim', {}).then(
+				(response) => {
+					this.noDataBase = '';
+
+					if (response.data.rtnCd === '00') {
+						if (response.data.rtnData.list.length) {
+							const list = response.data.rtnData.list;
+							list.forEach((o) => {
+								o.userId = this.userId;
+							});
+							this.years = list;
+						} else {
+							this.noDataBase = '조회된 데이터가 없습니다.';
+						}
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+				(error) => {
+					this.alert(error.response.data.rtnMsg);
+				},
+			);
+		},
+		// 저장
+		async saveList() {
+			await this.doPost('/esg/saveYears.eim', this.years).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						this.alert('저장되었습니다.');
+						this.getYears();
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+				(error) => {
+					this.alert(error.response.data.rtnMsg);
+				},
+			);
+		},
+	},
+};
+</script>
+
+<template>
+	<div class="w1800 center">
+		<div class="border_box_n">
+			<div class="tit_d">연도 관리</div>
+		</div>
+
+		<div class="border_box" style="height: calc(100vh - 345px)">
+			<div class="list_area" style="display: flex; justify-content: center">
+				<DataTable :value="years" style="width: 800px">
+					<Column field="year" header="연도" body-style="font-weight: bold" />
+					<Column
+						field="announceYn"
+						header="공시여부"
+						header-style="width: 18%"
+					>
+						<template #body="row">
+							<Dropdown
+								v-model="row.data.announceYn"
+								class="p-inputtext-sm"
+								type="text"
+								:options="ynCdList"
+								option-value="key"
+								option-label="val"
+							/>
+						</template>
+					</Column>
+					<Column field="useYn" header="사용여부" header-style="width: 18%">
+						<template #body="row">
+							<Dropdown
+								v-model="row.data.useYn"
+								class="p-inputtext-sm"
+								type="text"
+								:options="ynCdList"
+								option-value="key"
+								option-label="val"
+							/>
+						</template>
+					</Column>
+					<Column field="createId" header="등록자" header-style="width: 20%" />
+					<Column field="updateId" header="수정자" header-style="width: 20%" />
+					<template #empty>
+						{{ noDataBase }}
+					</template>
+				</DataTable>
+			</div>
+			<a href="#none" class="btn_save" @click.prevent="saveList()">저장</a>
+		</div>
+	</div>
+</template>

@@ -1,4 +1,8 @@
 <script>
+/**
+ * 관리자 > 시스템 > 카테고리 관리
+ */
+
 import { WebUtil } from '@/utils/webUtil.js';
 
 import InputText from 'primevue/inputtext';
@@ -8,7 +12,6 @@ import Row from 'primevue/row';
 import ColumnGroup from 'primevue/columngroup';
 import Column from 'primevue/column';
 import Checkbox from 'primevue/checkbox';
-import { SessionUtil } from '@/utils/sessionUtil';
 
 export default {
 	components: {
@@ -26,7 +29,7 @@ export default {
 				menuCd: '',
 				userId: '',
 			},
-			gridBase: [
+			menuList: [
 				{
 					crud: '',
 					chkYn: '',
@@ -58,7 +61,23 @@ export default {
 			],
 		};
 	},
-	computed: {},
+	computed: {
+		newList() {
+			return this.menuList.filter((o) => o.crud === 'C');
+		},
+		allChecked: {
+			get: function () {
+				return (
+					this.newList.length &&
+					this.newList.length ===
+						this.newList.filter((o) => o.chkYn === 'Y').length
+				);
+			},
+			set: function (b) {
+				this.newList.forEach((o) => (o.chkYn = b ? 'Y' : 'N'));
+			},
+		},
+	},
 	watch: {},
 	mounted() {
 		this.init();
@@ -66,38 +85,26 @@ export default {
 	methods: {
 		init() {
 			this.initData();
-			this.searchMenuBase();
+			this.getMenuList();
 		},
 		initData() {
-			// this.params            = {};
-			this.gridBase = [];
+			this.menuList = [];
 			this.seltMenuUrl = '';
 			this.seltMenuNo = '';
 			this.chkAllBase = 'N';
-
-			let userId = SessionUtil.getUserId();
-			if (WebUtil.isNotNull(userId)) {
-				this.params.userId = userId;
-			} else {
-				alert('로그인 사용자 정보 입수 실패');
-				return false;
-			}
 		},
-		async searchMenuBase() {
+		async getMenuList() {
 			this.params.menuCd = this.srchMenuNo;
 
-			await this.doPost(
-				'/sys/menuMng/searchMenuBaseList.eim',
-				this.params,
-			).then(
+			await this.doPost('/sys/menuMng/getMenuList.eim', this.params).then(
 				(response) => {
 					this.initData();
 					this.noDataBase = '';
 
 					if (response.data.rtnCd == '00') {
-						if (response.data['rtnData']['menuBaseList'].length) {
-							response.data['rtnData']['menuBaseList'].forEach((item) => {
-								this.gridBase.push({
+						if (response.data.rtnData.list.length) {
+							response.data.rtnData.list.forEach((item) => {
+								this.menuList.push({
 									crud: 'U',
 									chkYn: 'N',
 									menuCd: item.menuCd,
@@ -119,11 +126,12 @@ export default {
 					}
 				},
 				(error) => {
-					alert(error.response.data.rtnMsg);
+					this.alert(error.response.data.rtnMsg);
 				},
 			);
 		},
-		async saveMenuBase() {
+		// 저장
+		async saveList() {
 			if (!(await this.chkValidBase())) {
 				return false;
 			}
@@ -131,12 +139,19 @@ export default {
 				return false;
 			}
 
-			let paramBase = this.gridBase;
-			await this.doPost('/sys/menuMng/saveMenuBaseList.eim', paramBase).then(
+			this.menuList.forEach((o, i) => {
+				o.orderNo = i + 1;
+				o.userId = this.userId;
+			});
+
+			await this.doPost(
+				'/sys/menuMng/saveMenuBaseList.eim',
+				this.menuList,
+			).then(
 				(response) => {
 					if (response.data.rtnCd == '00') {
 						this.alert('저장되었습니다.');
-						this.searchMenuBase();
+						this.getMenuList();
 					} else {
 						this.alert(response.data.rtnMsg);
 					}
@@ -148,7 +163,7 @@ export default {
 		},
 		async chkDupSaveBase() {
 			let rtn = true;
-			let paramBase = this.gridBase.filter((item) => item.crud == 'C');
+			let paramBase = this.menuList.filter((item) => item.crud == 'C');
 			if (paramBase.length < 1) {
 				return true;
 			}
@@ -174,7 +189,7 @@ export default {
 			await this.doPost('/sys/menuMng/chkDupSaveBase.eim', paramBase).then(
 				(response) => {
 					if (response.data.rtnCd == '00') {
-						if (response.data['rtnData']['dupCnt'] > 0) {
+						if (response.data.rtnData['dupCnt'] > 0) {
 							this.alert('이미 등록된 코드가 존재합니다.');
 							return (rtn = false);
 						} else {
@@ -209,49 +224,49 @@ export default {
 			let menuUrlTemp = '';
 			let menuNmTemp = '';
 
-			for (let i = this.gridBase.length - 1; i >= 0; i--) {
-				if (WebUtil.isNull(this.gridBase[i].menuCd)) {
+			for (let i = this.menuList.length - 1; i >= 0; i--) {
+				if (WebUtil.isNull(this.menuList[i].menuCd)) {
 					alert(i + 1 + ' 번째 행 메뉴번호가 빈 값입니다.');
 					return false;
 				} else if (
-					WebUtil.isNull(this.gridBase[i].menuNm) &&
-					WebUtil.isNotNull(this.gridBase[i].menuCd)
+					WebUtil.isNull(this.menuList[i].menuNm) &&
+					WebUtil.isNotNull(this.menuList[i].menuCd)
 				) {
 					alert(i + 1 + ' 번째 행 메뉴명이 빈 값입니다.');
 					return false;
 				} else if (
-					WebUtil.isNull(this.gridBase[i].parentMenuCd) &&
-					WebUtil.isNotNull(this.gridBase[i].menuCd) &&
-					this.gridBase[i].menuCd != '0'
+					WebUtil.isNull(this.menuList[i].parentMenuCd) &&
+					WebUtil.isNotNull(this.menuList[i].menuCd) &&
+					this.menuList[i].menuCd != '0'
 				) {
 					alert(i + 1 + ' 번째 행 상위메뉴번호가 빈 값입니다.');
 					return false;
 				} else if (
-					WebUtil.isNull(this.gridBase[i].menuUrl) &&
-					WebUtil.isNotNull(this.gridBase[i].menuCd)
+					WebUtil.isNull(this.menuList[i].menuUrl) &&
+					WebUtil.isNotNull(this.menuList[i].menuCd)
 				) {
 					alert(i + 1 + ' 번째 행 메뉴URL이 빈 값입니다.');
 					return false;
 				} else if (
-					WebUtil.isNotNull(this.gridBase[i].menuCd) &&
-					WebUtil.isNotNull(this.gridBase[i].menuNm) &&
-					((WebUtil.isNotNull(this.gridBase[i].parentMenuCd) &&
-						this.gridBase[i].menuCd != '0') ||
-						(WebUtil.isNull(this.gridBase[i].parentMenuCd) &&
-							this.gridBase[i].menuCd == '0')) &&
-					WebUtil.isNotNull(this.gridBase[i].menuUrl)
+					WebUtil.isNotNull(this.menuList[i].menuCd) &&
+					WebUtil.isNotNull(this.menuList[i].menuNm) &&
+					((WebUtil.isNotNull(this.menuList[i].parentMenuCd) &&
+						this.menuList[i].menuCd != '0') ||
+						(WebUtil.isNull(this.menuList[i].parentMenuCd) &&
+							this.menuList[i].menuCd == '0')) &&
+					WebUtil.isNotNull(this.menuList[i].menuUrl)
 				) {
-					if (WebUtil.isNotNull(this.gridBase[i].parentMenuCd)) {
-						upprMenuNoTemp = this.gridBase[i].parentMenuCd.trim().toUpperCase();
+					if (WebUtil.isNotNull(this.menuList[i].parentMenuCd)) {
+						upprMenuNoTemp = this.menuList[i].parentMenuCd.trim().toUpperCase();
 					} else {
-						upprMenuNoTemp = this.gridBase[i].parentMenuCd;
+						upprMenuNoTemp = this.menuList[i].parentMenuCd;
 					}
 
-					menuNoTemp = this.gridBase[i].menuCd.trim().toUpperCase();
-					menuUrlTemp = this.gridBase[i].menuUrl.trim();
-					menuNmTemp = this.gridBase[i].menuNm.trim();
+					menuNoTemp = this.menuList[i].menuCd.trim().toUpperCase();
+					menuUrlTemp = this.menuList[i].menuUrl.trim();
+					menuNmTemp = this.menuList[i].menuNm.trim();
 
-					if (this.gridBase[i].crud == 'C') {
+					if (this.menuList[i].crud == 'C') {
 						if ((await this.getByteB(menuNoTemp)) > 20) {
 							alert(
 								i +
@@ -279,24 +294,24 @@ export default {
 					}
 
 					gridBaseTemp.push({
-						crud: this.gridBase[i].crud,
-						chkYn: this.gridBase[i].chkYn,
+						crud: this.menuList[i].crud,
+						chkYn: this.menuList[i].chkYn,
 						menuCd: menuNoTemp,
 						parentMenuCd: upprMenuNoTemp,
 						menuUrl: menuUrlTemp,
 						menuNm: menuNmTemp,
-						menuDesc: this.gridBase[i].menuDesc,
-						orderNo: this.gridBase[i].orderNo,
-						useYn: this.gridBase[i].useYn,
-						createId: this.gridBase[i].createId,
-						updateId: this.gridBase[i].updateId,
+						menuDesc: this.menuList[i].menuDesc,
+						orderNo: this.menuList[i].orderNo,
+						useYn: this.menuList[i].useYn,
+						createId: this.menuList[i].createId,
+						updateId: this.menuList[i].updateId,
 					});
 				}
 			}
-			// this.gridBase = gridBaseTemp;
-			this.gridBase = [];
+			// this.menuList = gridBaseTemp;
+			this.menuList = [];
 			for (let i = gridBaseTemp.length - 1; i >= 0; i--) {
-				this.gridBase.push({
+				this.menuList.push({
 					crud: gridBaseTemp[i].crud,
 					chkYn: gridBaseTemp[i].chkYn,
 					menuCd: gridBaseTemp[i].menuCd,
@@ -315,13 +330,13 @@ export default {
 		chkAllHdBase() {
 			let chkAllBase = this.chkAllBase;
 			if (chkAllBase == 'Y') {
-				$.each(this.gridBase, (index, item) => {
+				$.each(this.menuList, (index, item) => {
 					if (item.crud == 'C') {
 						item.chkYn = 'Y';
 					}
 				});
 			} else if (chkAllBase == 'N') {
-				$.each(this.gridBase, (index, item) => {
+				$.each(this.menuList, (index, item) => {
 					item.chkYn = 'N';
 				});
 			}
@@ -340,7 +355,7 @@ export default {
 			this.seltMenuUrl = row.data.menuUrl;
 		},
 		addRowBase() {
-			this.gridBase.push({
+			this.menuList.push({
 				crud: 'C',
 				chkYn: 'N',
 				menuCd: '',
@@ -355,16 +370,20 @@ export default {
 			});
 		},
 		delRowBase() {
-			let gridBaseTemp = this.gridBase;
+			let gridBaseTemp = this.menuList;
 			if (this.chkDelAble(gridBaseTemp)) {
-				this.gridBase = gridBaseTemp.filter((item) => item.chkYn == 'N');
+				this.menuList = gridBaseTemp.filter((item) => item.chkYn == 'N');
 			} else {
 				alert('이미 등록된 메뉴번호는 삭제할 수 없습니다.');
 				return false;
 			}
 		},
 		enterKey() {
-			this.searchMenuBase();
+			this.getMenuList();
+		},
+		// row 드래그 시
+		onRowReorder(event) {
+			this.menuList = event.value;
 		},
 	},
 };
@@ -383,7 +402,7 @@ export default {
 					placeholder="메뉴번호 또는 메뉴명 검색"
 					@keyup.enter="enterKey()"
 				/>
-				<a href="#none" @click.prevent="searchMenuBase()">검색</a>
+				<a href="#none" @click.prevent="getMenuList()">검색</a>
 			</div>
 		</div>
 
@@ -399,41 +418,42 @@ export default {
 
 			<div class="list_area">
 				<DataTable
-					:value="gridBase"
+					:value="menuList"
 					selection-mode="single"
-					@rowSelect="rowSelected"
+					@row-select="rowSelected"
+					@row-reorder="onRowReorder"
 				>
 					<ColumnGroup type="header">
 						<Row>
-							<Column style="width: 7%">
+							<Column style="width: 3rem" />
+							<Column style="width: 3rem">
 								<template #header>
 									<Checkbox
-										v-model="chkAllBase"
+										v-model="allChecked"
 										:binary="true"
-										true-value="Y"
-										false-value="N"
-										@change="chkAllHdBase()"
+										:disabled="!newList.length"
 									/>
 								</template>
 							</Column>
-							<Column header="메뉴번호" />
-							<Column header="상위메뉴번호" />
-							<Column header="메뉴URL" />
+							<Column header="메뉴번호" style="width: 8%" />
+							<Column header="상위메뉴번호" style="width: 8%" />
+							<Column header="메뉴URL" style="width: 14%" />
 							<Column header="메뉴명" />
-							<Column header="비고" />
-							<Column header="정렬순서" />
-							<Column header="사용여부" />
-							<Column header="등록자" />
-							<Column header="수정자" />
+							<Column header="비고" style="width: 16%" />
+							<Column header="사용여부" style="width: 8%" />
+							<Column header="등록자" style="width: 8%" />
+							<Column header="수정자" style="width: 8%" />
 						</Row>
 					</ColumnGroup>
+					<Column :row-reorder="true" :reorderable-column="false" />
 					<Column>
 						<template #body="row">
 							<Checkbox
 								v-model="row.data.chkYn"
-								:disabled="row.data.crud === 'U'"
 								true-value="Y"
 								false-value="N"
+								:binary="true"
+								v-if="row.data.crud == 'C'"
 							/>
 						</template>
 					</Column>
@@ -491,16 +511,6 @@ export default {
 							/>
 						</template>
 					</Column>
-					<Column field="orderNo">
-						<template #body="row">
-							<InputText
-								v-model="row.data.orderNo"
-								class="p-inputtext-sm"
-								type="text"
-								maxlength="60"
-							/>
-						</template>
-					</Column>
 					<Column field="useYn">
 						<template #body="row">
 							<Dropdown
@@ -528,7 +538,7 @@ export default {
 					</template>
 				</DataTable>
 			</div>
-			<a href="#none" class="btn_save" @click.prevent="saveMenuBase()">저장</a>
+			<a href="#none" class="btn_save" @click.prevent="saveList()">저장</a>
 		</div>
 	</div>
 </template>

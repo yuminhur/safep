@@ -2,7 +2,6 @@
 /**
  * 관리자 > ESG 지표관리 > 인덱스별 데이터 관리
  */
-import { WebUtil } from '@/utils/webUtil.js';
 
 import InputText from 'primevue/inputtext';
 import Dropdown from 'primevue/dropdown';
@@ -10,8 +9,7 @@ import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
 import Checkbox from 'primevue/checkbox';
 import InputNumber from 'primevue/inputnumber';
-import Button from 'primevue/button';
-import Dialog from 'primevue/dialog';
+import PButton from 'primevue/button';
 import FileUpload from 'primevue/fileupload';
 import { SessionUtil } from '@/utils/sessionUtil';
 
@@ -23,85 +21,147 @@ export default {
 		DataTable,
 		Column,
 		Checkbox,
-		Button,
-		Dialog,
+		PButton,
 		FileUpload,
 	},
 	data() {
 		return {
-			years: ['2019', '2020', '2021'],
-			YEARS: [
-				{
-					field: 'data_2019',
-					header: '2019',
-				},
-				{
-					field: 'data_2020',
-					header: '2020',
-				},
-				{
-					field: 'data_2021',
-					header: '2021',
-				},
-			],
-			searchParam: {
-				indexNm: '',
-			},
+			yearList: [],
 			categories: [],
 			categorySeq: null,
 			keyIssues: [],
+			filteredKeyIssues: [],
 			keyIssueSeq: null,
 
-			files: [],
-			list: [],
+			indices: [],
 			noDataBase: '',
 		};
 	},
-	computed: {},
-	// watch: {
-	// 	list: {
-	// 		handler(val, oldVal) {
-	// 			console.log('book list changed');
-	// 			console.log(val);
-	// 			console.log(oldVal);
-	// 		},
-	// 		deep: true,
-	// 	},
-	// },
+	computed: {
+		years() {
+			return this.yearList.map((o) => o.year);
+		},
+		modifiedIndices() {
+			return this.indices.filter((o) => 'CUD'.includes(o.crud));
+		},
+	},
+	watch: {
+		categorySeq(seq) {
+			this.filteredKeyIssues = this.keyIssues.filter(
+				(o) => o.categorySeq === seq,
+			);
+			this.keyIssueSeq = this.filteredKeyIssues[0].keyIssueSeq;
+		},
+		keyIssueSeq() {
+			this.getList();
+		},
+	},
 	mounted() {
 		this.init();
 	},
 	methods: {
 		async init() {
-			console.log(SessionUtil.getUserInfo());
-			this.initData();
-			await this.getList();
-		},
-		initData() {
-			if (WebUtil.isNotNull(this.userId)) {
-				this.searchParam.userId = this.userId;
-			} else {
-				alert('로그인 사용자 정보 입수 실패');
-				return false;
-			}
+			await Promise.all([this.getYears(), this.getInitData()]);
 		},
 		// 목록 조회
 		async getList() {
-			await this.getFiles();
 			await this.getIndices();
-			await this.getIndexYears();
+			await Promise.all([this.getFiles(), this.getIndexYears()]);
 		},
-		// 첨부파일 조회
-		async getFiles() {
-			const p = {
-				fileGroupCodeCd: 'ESG_INDEX',
+		// 카테고리 변경 시
+		onChangeCategory(event) {
+			const val = event.value;
+			const isModified = this.indices.some((o) => o.crud !== 'R');
+			if (isModified) {
+				const b = this.confirm(
+					'다른 카테고리를 선택하면 수정 사항이 사라집니다.\n진행하시겠습니까?',
+				);
+				if (!b) {
+					return;
+				}
+			}
+			this.categorySeq = val;
+		},
+		// 키 이슈 변경 시
+		onChangeKeyIssue(event) {
+			const val = event.value;
+			const isModified = this.indices.some((o) => o.crud !== 'R');
+			if (isModified) {
+				const b = this.confirm(
+					'다른 키 이슈를 선택하면 수정 사항이 사라집니다.\n진행하시겠습니까?',
+				);
+				if (!b) {
+					return;
+				}
+			}
+			this.keyIssueSeq = val;
+		},
+		// 연도 정보 조회
+		async getYears() {
+			await this.doPost('/esg/getYears.eim', {
 				useYn: 'Y',
-				delYn: 'N',
-			};
-			await this.doPost('/common/getFiles.eim', p).then(
+			}).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
-						this.files = response.data.rtnData.list;
+						if (response.data.rtnData.list.length) {
+							const list = response.data.rtnData.list;
+							this.yearList = list.map((o) => ({
+								year: o.year,
+								header: o.year,
+								field: 'data_' + o.year,
+							}));
+						}
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+				(error) => {
+					this.alert(error.response.data.rtnMsg);
+				},
+			);
+		},
+		// 인덱스 목록 조회
+		async getInitData() {
+			const userInfo = SessionUtil.getUserInfo();
+			const p = {
+				userYn: 'Y',
+				delYn: 'N',
+				roleCd: userInfo.roleCd,
+				orgId: userInfo.orgId,
+			};
+			await this.doPost('/esg/getIndices.eim', p).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						if (response.data.rtnData.list.length) {
+							let list = response.data.rtnData.list;
+
+							// 카테고리/키 이슈 추출
+							const tempArr = [],
+								tempArr2 = [],
+								categories = [],
+								keyIssues = [];
+							list.forEach((o) => {
+								if (!tempArr.includes(o.categorySeq)) {
+									tempArr.push(o.categorySeq);
+									categories.push({
+										categorySeq: o.categorySeq,
+										categoryNm: o.categoryNm,
+									});
+								}
+								if (!tempArr2.includes(o.keyIssueSeq)) {
+									tempArr2.push(o.keyIssueSeq);
+									keyIssues.push({
+										categorySeq: o.categorySeq,
+										keyIssueSeq: o.keyIssueSeq,
+										keyIssueNm: o.keyIssueNm,
+									});
+								}
+							});
+							this.categories = categories;
+							this.keyIssues = keyIssues;
+
+							this.categorySeq = categories[0].categorySeq;
+						}
 					} else {
 						this.alert(response.data.rtnMsg);
 					}
@@ -114,8 +174,9 @@ export default {
 		// 인덱스 목록 조회
 		async getIndices() {
 			const userInfo = SessionUtil.getUserInfo();
-			console.log('userInfo.roleCd', userInfo.roleCd);
 			const p = {
+				categorySeq: this.categorySeq,
+				keyIssueSeq: this.keyIssueSeq,
 				userYn: 'Y',
 				delYn: 'N',
 				roleCd: userInfo.roleCd,
@@ -127,21 +188,13 @@ export default {
 
 					if (response.data.rtnCd === '00') {
 						if (response.data.rtnData.list.length) {
-							const list = response.data.rtnData.list;
+							let list = response.data.rtnData.list;
 							list.forEach((item) => {
 								item.crud = 'R';
-								item.fileCrud = 'R';
-								this.years.forEach((year) => {
-									item['data_' + year] = null;
-								});
-
-								const file = this.files.find(
-									(o) => o.fileGroupKey == item.indexSeq,
-								);
-								item.fileSeq = file?.fileSeq ?? null;
-								item.fileNm = file?.originalFileNm ?? null;
+								item.userId = this.userId;
 							});
-							this.list = list;
+
+							this.indices = list;
 						} else {
 							this.noDataBase = '조회된 데이터가 없습니다.';
 						}
@@ -154,21 +207,51 @@ export default {
 				},
 			);
 		},
+		// 첨부파일 조회
+		async getFiles() {
+			const p = {
+				fileGroupCodeCd: 'ESG_INDEX',
+				fileGroupKeys: this.indices.map((o) => o.indexSeq),
+				useYn: 'Y',
+				delYn: 'N',
+			};
+			await this.doPost('/common/getFiles.eim', p).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						const files = response.data.rtnData.list;
+						this.indices.forEach((item) => {
+							item.fileCrud = 'R';
+							const file = files.find(
+								(o) => Number(o.fileGroupKey) === item.indexSeq,
+							);
+							item.fileSeq = file?.fileSeq ?? null;
+							item.fileNm = file?.originalFileNm ?? null;
+						});
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+				(error) => {
+					this.alert(error.response.data.rtnMsg);
+				},
+			);
+		},
 		// 연도별 데이터 조회
 		async getIndexYears() {
 			const p = {
-				indexSeqs: this.list.map((o) => o.indexSeq),
+				indexSeqs: this.indices.map((o) => o.indexSeq),
 				years: this.years,
 			};
 			await this.doPost('/esg/getIndexYears.eim', p).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
-						const yearList = response.data.rtnData.list;
-						this.list.forEach((o) => {
-							const list2 = yearList.filter((y) => y.indexSeq === o.indexSeq);
-							this.years.forEach((year) => {
-								const data = list2.find((y) => y.year === year);
-								let val;
+						const list = response.data.rtnData.list;
+						this.indices.forEach((o) => {
+							this.yearList.forEach((year) => {
+								const data = list.find(
+									(iy) => iy.indexSeq === o.indexSeq && iy.year === year.year,
+								);
+								let val = null;
 								switch (o.dataType) {
 									case 'TXT':
 										val = data?.dataText ?? '';
@@ -183,7 +266,7 @@ export default {
 										val = null;
 										break;
 								}
-								o['data_' + year] = val;
+								o[year.field] = val;
 							});
 						});
 					} else {
@@ -191,24 +274,19 @@ export default {
 					}
 				},
 				(error) => {
-					alert(error.response.data.rtnMsg);
+					this.alert(error.response.data.rtnMsg);
 				},
 			);
 		},
 		// 저장
 		async saveIndexData() {
-			// const b = this.validateForm();
-			// if (!b) {
-			// 	return false;
-			// }
-
-			const updateList = this.list.filter((o) => 'CUD'.includes(o.crud));
-			updateList.forEach((o) => {
-				o.userId = this.userId;
-			});
+			if (!this.modifiedIndices.length) {
+				this.alert('수정된 항목이 없습니다.');
+				return;
+			}
 
 			const param = {
-				list: updateList,
+				list: this.modifiedIndices,
 				years: this.years,
 			};
 			await this.doPost('/esg/saveIndexData.eim', param).then(
@@ -224,16 +302,6 @@ export default {
 					this.alert(error.response.data.rtnMsg);
 				},
 			);
-		},
-		// 유효성 체크
-		validateForm() {
-			const b = this.list.some((row, i) => {
-				if (row.indexNm.trim() === '') {
-					this.alert(i + 1 + ' 번째 행 인덱스명을 입력해 주세요.');
-					return true;
-				}
-			});
-			return !b;
 		},
 		// 상태 텍스트
 		getStateText(item) {
@@ -259,24 +327,27 @@ export default {
 		},
 		// 데이터 타입 변경
 		onChangeDataType(item) {
-			this.years.forEach((y) => {
+			this.yearList.forEach((year) => {
+				let val = null;
 				switch (item.dataType) {
 					case 'TXT':
-						item['data_' + y] = '';
+						val = '';
 						break;
 					case 'NUM':
-						item['data_' + y] = null;
+						val = null;
 						break;
 					case 'CHK':
-						item['data_' + y] = 'N';
+						val = 'N';
 						break;
 					case 'NON':
-						item['data_' + y] = null;
+						val = null;
 						break;
 				}
+				item[year.field] = val;
 			});
 		},
-		myUploader(event, row) {
+		// 파일 업로드(파일 선택 시 바로 업로드)
+		uploadFile(event, row) {
 			const formData = new FormData();
 
 			event.files.forEach((f) => {
@@ -297,6 +368,7 @@ export default {
 				}
 			});
 		},
+		// 파일 삭제
 		deleteFile(row) {
 			row.crud = 'U';
 			row.fileCrud = 'D';
@@ -311,11 +383,37 @@ export default {
 	<div class="w1800 center">
 		<div class="border_box_n">
 			<div class="tit_d">인덱스별 데이터 관리</div>
+			<div class="input_lg">
+				<span class="dot_text">카테고리</span>
+				<Dropdown
+					type="text"
+					class="p-inputtext-sm mr-2"
+					:model-value="categorySeq"
+					:options="categories"
+					option-value="categorySeq"
+					option-label="categoryNm"
+					scroll-height="300px"
+					style="width: 14em"
+					@change="onChangeCategory"
+				/>
+				<span class="dot_text">키 이슈</span>
+				<Dropdown
+					type="text"
+					class="p-inputtext-sm"
+					:model-value="keyIssueSeq"
+					:options="filteredKeyIssues"
+					option-value="keyIssueSeq"
+					option-label="keyIssueNm"
+					scroll-height="300px"
+					style="width: 16em"
+					@change="onChangeKeyIssue"
+				/>
+			</div>
 		</div>
 
 		<div class="border_box" style="height: calc(100vh - 345px)">
 			<div class="list_area">
-				<DataTable :value="list">
+				<DataTable :value="indices">
 					<Column
 						field="crud"
 						header="상태"
@@ -326,17 +424,29 @@ export default {
 							{{ getStateText(row.data) }}
 						</template>
 					</Column>
-					<Column field="categoryNm" header="카테고리"></Column>
-					<Column field="keyIssueNm" header="키 이슈"></Column>
+					<Column
+						field="categoryNm"
+						header="카테고리"
+						header-style="width: 8%"
+					/>
+					<Column
+						field="keyIssueNm"
+						header="키 이슈"
+						header-style="width: 8%"
+					/>
 					<Column
 						field="indexNm"
 						header="인덱스"
 						body-style="text-align:left"
-						header-style="width: 16rem"
+						header-style="width: 12%"
 					/>
 					<!-- <Column field="indexDesc" header="Index 정의 및 참고사항" />-->
-					<Column field="unitCodeNm" header="단위" header-style="width: 6rem" />
-					<Column field="dataType" header="데이터 형식">
+					<Column field="unitCodeNm" header="단위" header-style="width: 5%" />
+					<Column
+						field="dataType"
+						header="데이터 형식"
+						header-style="width: 7%"
+					>
 						<template #body="row">
 							<Dropdown
 								v-model="row.data.dataType"
@@ -345,7 +455,6 @@ export default {
 								option-value="value"
 								option-label="text"
 								placeholder="선택"
-								style="width: 6em"
 								@change="
 									onChangeDataType(row.data);
 									changeRowState(row.data);
@@ -354,18 +463,17 @@ export default {
 						</template>
 					</Column>
 					<Column
-						v-for="col in YEARS"
+						v-for="col in yearList"
 						:field="col.field"
 						:header="col.header"
 						:key="col.field"
 					>
 						<template #body="row">
 							<InputText
-								class="p-inputtext-sm"
 								v-if="row.data.dataType === 'TXT'"
 								v-model="row.data[col.field]"
+								class="p-inputtext-sm"
 								type="text"
-								style="width: 8em"
 								@change="changeRowState(row.data)"
 							/>
 							<InputNumber
@@ -375,7 +483,7 @@ export default {
 								:min-fraction-digits="0"
 								:max-fraction-digits="3"
 								input-class="p-inputtext-sm"
-								input-style="width: 8em; text-align: right"
+								input-style="text-align: right"
 								@input="changeRowState(row.data)"
 							/>
 							<Checkbox
@@ -388,31 +496,31 @@ export default {
 							/>
 						</template>
 					</Column>
-					<Column field="file" header="파일" header-style="width: 16rem">
+					<Column field="file" header="파일" header-style="width: 14%">
 						<template #body="row">
 							<div class="f_upload_btn">
 								<div class="f_txt_bx">
 									<a
+										v-if="row.data.fileSeq && row.data.fileCrud === 'R'"
 										class="f_name"
 										:href="`/common/api/public/downloadFile.eim?fileSeq=${row.data.fileSeq}`"
 										:download="row.data.fileNm"
-										v-if="row.data.fileSeq && row.data.fileCrud === 'R'"
 									>
 										{{ row.data.fileNm }}
 									</a>
 									<span
-										class="f_name"
 										v-else-if="
 											row.data.fileCrud === 'C' || row.data.fileCrud === 'U'
 										"
+										class="f_name"
 									>
 										{{ row.data.fileNm }}
 									</span>
-									<span class="f_name" v-else>선택된 파일 없음</span>
+									<span v-else class="f_name">선택된 파일 없음</span>
 									<!-- 삭제 버튼 -->
-									<Button
-										class="pi pi-times"
+									<PButton
 										v-if="row.data.fileSeq"
+										class="pi pi-times"
 										@click="deleteFile(row.data)"
 									/>
 								</div>
@@ -424,18 +532,14 @@ export default {
 										:auto="true"
 										:custom-upload="true"
 										:max-file-size="100000000"
-										@uploader="myUploader($event, row.data)"
 										choose-label="파일선택"
+										@uploader="uploadFile($event, row.data)"
 									/>
 								</div>
 							</div>
 						</template>
 					</Column>
-					<Column
-						field="linkUrl"
-						header="링크"
-						header-style="min-width: 6rem; width: 8rem;"
-					>
+					<Column field="linkUrl" header="링크">
 						<template #body="row">
 							<InputText
 								v-model="row.data.linkUrl"
@@ -447,7 +551,7 @@ export default {
 						</template>
 					</Column>
 					<!--					<Column field="createId" header="등록자" headerStyle="width: 8rem" />-->
-					<Column field="updateId" header="수정자" header-style="width: 8rem" />
+					<Column field="updateId" header="수정자" header-style="width: 7%" />
 					<template #empty>
 						{{ noDataBase }}
 					</template>

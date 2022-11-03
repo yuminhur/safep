@@ -282,7 +282,7 @@ const baseMixin = {
 			if (WebUtil.isNotNull(content)) {
 				WebUtil.alert(content, title);
 			} else {
-				console.log('내용을 넣어주세요.');
+				// console.log('내용을 넣어주세요.');
 			}
 		},
 		confirm(opt) {

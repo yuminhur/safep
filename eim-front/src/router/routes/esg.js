@@ -2,7 +2,16 @@
  * 관리자 > ESG 지표관리
  */
 export default [
-	// 카테고리 관리
+	{
+		path: '/esg/yearMng',
+		component: () => import('@/views/admin/esg/YearMng.vue'),
+		props: true,
+		meta: {
+			requiresAuth: true,
+			menuCd: 'I050',
+			menuNm: '연도 관리',
+		},
+	},
 	{
 		path: '/esg/categoryMng',
 		component: () => import('@/views/admin/esg/CategoryMng.vue'),
@@ -13,7 +22,6 @@ export default [
 			menuNm: '카테고리 관리',
 		},
 	},
-	// 키 이슈 관리
 	{
 		path: '/esg/keyIssueMng',
 		component: () => import('@/views/admin/esg/KeyIssueMng.vue'),
@@ -24,7 +32,6 @@ export default [
 			menuNm: '키 이슈 관리',
 		},
 	},
-	// 인덱스 관리
 	{
 		path: '/esg/indexMng',
 		component: () => import('@/views/admin/esg/IndexMng.vue'),
@@ -32,9 +39,9 @@ export default [
 		meta: {
 			requiresAuth: true,
 			menuCd: 'I300',
+			menuNm: '인덱스 관리',
 		},
 	},
-	// 인덱스별 데이터 관리
 	{
 		path: '/esg/dataMng',
 		component: () => import('@/views/admin/esg/DataMng.vue'),
@@ -42,6 +49,7 @@ export default [
 		meta: {
 			requiresAuth: true,
 			menuCd: 'I400',
+			menuNm: '인덱스별 데이터 관리',
 		},
 	},
 ];

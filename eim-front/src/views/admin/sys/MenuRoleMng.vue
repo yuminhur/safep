@@ -23,7 +23,7 @@ export default {
 				roleCd: '', //역할_코드
 			},
 			codes: {
-				menuBaseList: [], //메뉴_기본_목록
+				list: [], //메뉴_기본_목록
 				menuRoleList: [], //메뉴_역할_목록
 				roleCdList: [], //역할_코드_목록
 				selectMenuData: [], //선택_메뉴_데이터
@@ -40,16 +40,16 @@ export default {
 			this.initCodesList();
 		},
 		initCodesList() {
-			this.searchMenuBaseList(); //메뉴_기본_목록
+			this.getMenuList(); //메뉴_기본_목록
 			this.searchRoleCdList(); //역할_코드_목록
 		},
 		//메뉴기본목록 조회
-		searchMenuBaseList() {
-			this.doPost('/sys/menuRoleMng/searchMenuBaseList.eim', this.params).then(
+		getMenuList() {
+			this.doPost('/sys/menuRoleMng/getMenuList.eim', this.params).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
-						this.codes.menuBaseList = response.data.rtnData.resultList;
-						this.codes.menuBaseList.forEach((item) => {
+						this.codes.list = response.data.rtnData.resultList;
+						this.codes.list.forEach((item) => {
 							item['crud'] = 'C';
 						});
 					}
@@ -189,7 +189,7 @@ export default {
 								class="p-inputtext-sm"
 								type="text"
 								placeholder="메뉴번호"
-								@keyup.enter="searchMenuBaseList()"
+								@keyup.enter="getMenuList()"
 								style="width: 165px; margin-right: 10px"
 							/>
 						</li>
@@ -200,12 +200,12 @@ export default {
 								class="p-inputtext-sm"
 								type="text"
 								placeholder="메뉴명"
-								@keyup.enter="searchMenuBaseList()"
+								@keyup.enter="getMenuList()"
 								style="width: 165px"
 							/>
 						</li>
 						<li>
-							<a href="#none" @click.prevent="searchMenuBaseList()">검색</a>
+							<a href="#none" @click.prevent="getMenuList()">검색</a>
 						</li>
 					</ul>
 				</div>
@@ -218,7 +218,7 @@ export default {
 					<div class="list_area">
 						<DataTable
 							v-model:selection="codes.selectMenuData"
-							:value="codes.menuBaseList"
+							:value="codes.list"
 							responsive-layout="scroll"
 							scroll-height="flex"
 							:row-hover="true"

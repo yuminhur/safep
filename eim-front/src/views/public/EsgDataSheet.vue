@@ -56,7 +56,9 @@ export default {
 								);
 								row['data_' + y.year] = data?.dataText ?? null;
 							});
-							const file = files.find((o) => o.fileGroupKey == row.indexSeq);
+							const file = files.find(
+								(o) => Number(o.fileGroupKey) === row.indexSeq,
+							);
 							row.fileSeq = file?.fileSeq ?? null;
 							row.fileNm = file?.originalFileNm ?? null;
 						});
@@ -181,16 +183,16 @@ export default {
 									<td class="align_center">
 										{{ getUnitCodeNm(item) }}
 									</td>
-									<td class="align_right" v-for="y in years" :key="y.year">
+									<td v-for="y in years" :key="y.year" class="align_right">
 										{{ getIndexYearText(item, y.year) }}
 									</td>
 									<td class="align_center files_btn">
 										<a
+											v-if="item.fileSeq"
 											:href="`/common/api/public/downloadFile.eim?fileSeq=${item.fileSeq}`"
 											class="f_name"
 											:title="item.fileNm"
 											:download="item.fileNm"
-											v-if="item.fileSeq"
 										>
 											<i class="pi pi-file"></i>
 										</a>
