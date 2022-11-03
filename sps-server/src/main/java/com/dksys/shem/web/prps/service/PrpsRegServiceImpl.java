@@ -19,6 +19,11 @@ import com.dksys.shem.api.domain.RtnMsg;
 import com.dksys.shem.api.feign.service.ShemMainFeignService;
 import com.dksys.shem.exception.BizException;
 import com.dksys.shem.util.XUtil;
+import com.dksys.shem.web.prps.vo.SpsPrpsRegVO;
+import com.dksys.shem.web.prps.vo.TbSpsAltnHistVO;
+import com.dksys.shem.web.prps.vo.TbSpsAprvHistVO;
+import com.dksys.shem.web.prps.vo.TbSpsGradChngHistVO;
+import com.dksys.shem.web.prps.vo.TbSpsPrcsStatHistVO;
 
 @Service("prpsRegService")
 public class PrpsRegServiceImpl implements PrpsRegService {
@@ -29,6 +34,9 @@ public class PrpsRegServiceImpl implements PrpsRegService {
 
 	@Autowired
 	private ShemMainFeignService shemMainFeignService;
+	
+	@Autowired
+	private PrpsHistService prpsHistService;
 
 	public Map<String, Object> searchPrpsRegInfo(Map<String, Object> params) throws BizException {
 
@@ -60,8 +68,6 @@ public class PrpsRegServiceImpl implements PrpsRegService {
 		prpsRegInfo.put("filesList", filesList);
 		prpsRegInfo.put("filesNo", filesInfo);
 		prpsRegInfo.put("prpsInfo", dao.selectOne("prps.prpsReg.searchPrpsRegInfo", params));
-
-		log.info("jcw prpsRegInfo :: {} ", prpsRegInfo);
 
 		return prpsRegInfo;
 
@@ -118,6 +124,11 @@ public class PrpsRegServiceImpl implements PrpsRegService {
 //		
 //		shemMainFeignService.filesUploadTest(fileVo 리스트로 );
 		
+		log.info("jcw params 전 :: {} ", params);
+		String prevStatCd = String.valueOf(params.get("prpsPrcsStatCd"));
+		params.put("prpsPrcsStatCd", this.setPrpsPrcsStatCd(params));
+		log.info("jcw params 후 :: {} ", params);
+		
 		int cnt = 0;
 		
 		if(XUtil.isEmpty(String.valueOf(params.get("prpsNo")))) {
@@ -133,19 +144,27 @@ public class PrpsRegServiceImpl implements PrpsRegService {
 		if(cnt != 1) {
 			throw new BizException("ECOM999", new String[] {"제안 저장 처리 중 오류가 발생하였습니다."});
 		}
+		
+		prpsHistService.saveTbSpsPrcsStatHist(this.convertPrcsStatHistVO(params, prevStatCd));
+		prpsHistService.saveTbSpsGradChngHist(this.convertGradChngHistVO(params));
+		// 결재(승인) 처리 시에 승인 이력 쌓기..
+		if("Y".equals(params.get("aprvYn"))) {
+			prpsHistService.saveTbSpsAprvHist(this.convertAprvHistVO(params, prevStatCd));
+		}
+		
+		// 제안진행상태코드가 010인 아닌 것.. 추가적인 보완 필요
+		if(!"010".equals(params.get("prpsPrcsStatCd")) && !XUtil.isEmpty(String.valueOf(params.get("chrgOrgId")))) {
+			prpsHistService.saveTbSpsAltnHist(this.convertAltnHistVO(params));
+		}
 
 		String subDiv = "PRPS";
 
 		if (cntnFiles.length != 0) {
 
 			RtnMsg<List<String>> rtnMsg = new RtnMsg<>();
-
 			
-			log.info("jcw 서비수임플 :: {} ",  cntnFiles.length);
 			rtnMsg = shemMainFeignService.filesUpload(cntnFiles, subDiv);
-			log.info("jcw 서비수임플 rtnMsg.getRtnCd() :: {} ", rtnMsg.getRtnCd());
-			log.info("jcw 서비수임플 rtnMsg.getRtnData() :: {} ", rtnMsg.getRtnData());
-			log.info("jcw 서비수임플 rtnMsg.getRtnMsg() :: {} ", rtnMsg.getRtnMsg());
+			
 			if (!"00".equals(rtnMsg.getRtnCd())) {
 
 				throw new BizException("ECOM999", new String[] {"파일 업로드 처리 중 에러가 발생하였습니다."});
@@ -242,4 +261,195 @@ public class PrpsRegServiceImpl implements PrpsRegService {
 			}
 		}
 	}
+	
+	private String setPrpsPrcsStatCd(Map<String, Object> params) throws BizException {
+		
+		String rtnCd = null;		
+		String statCd = String.valueOf(params.get("prpsPrcsStatCd"));		
+		SpsPrpsRegVO vo = this.convertParamsToVO(params);
+		
+		log.info("jcw statCd :: {} ", statCd);
+		log.info("jcw params :: {} ", params);
+		
+		// 임시저장 상태(10)(화면에서 임시저장 버튼으로 전달 받은 값으로 세팅)
+		if("010".equals(statCd)) {
+			rtnCd = "010";
+		}
+		
+		// 접수등록 상태(20) -> 본인개선여부 Y = 개선완료등록(70) / 담당자까지 입력 = 배정완료(40) / 담당부서만 입력 = 배정진행(30)
+		else if("020".equals(statCd)) {
+			if("Y".equals(vo.getMyImprYn())) {
+				if(XUtil.isEmpty(vo.getImprBefrCntn()) || XUtil.isEmpty(vo.getImprAftrCntn())) {
+					throw new BizException("ECOM999", new String[] {"본인개선 여부 선택 시 개선 전/후 내용 입력은 필수입니다."});
+				}
+				rtnCd = "070";
+			} else if(!XUtil.isEmpty(vo.getChrgOrgId()) && !XUtil.isEmpty(vo.getChrgUserId())) {
+				rtnCd = "040";
+			} else if(!XUtil.isEmpty(vo.getChrgOrgId()) && XUtil.isEmpty(vo.getChrgUserId())) {
+				rtnCd = "030";
+			} else {
+				rtnCd = "020";
+			}
+		}
+		
+		// 배정진행 상태(30) -> 담당자까지 입력 = 배정완료(40)
+		else if("030".equals(statCd)) {
+			if(!XUtil.isEmpty(vo.getChrgOrgId()) && !XUtil.isEmpty(vo.getChrgUserId())) {
+				rtnCd = "040";
+			} else {
+				rtnCd = "030";
+			}
+		}
+		
+		// 배정완료 상태(40) -> 담당자가 개선전 내용 입력 = 개선계획작성중(50)
+		else if("040".equals(statCd)) {
+			if(!XUtil.isEmpty(vo.getImprBefrCntn())) {
+				rtnCd = "050";
+			} else {
+				rtnCd = "040";
+			}			
+		}
+		
+		// 개선계획작성중 상태(50) -> 담당부서 팀장이 승인 = 개선계획등록완료(60)
+		else if("050".equals(statCd)) {
+			if("Y".equals(vo.getAprvYn())) {
+				rtnCd = "060";
+			} else {
+				rtnCd = "050";				
+			}			
+		}
+		
+		// 개선계획등록완료 상태(60) -> 담당자가 개선후내용 입력 = 개선완료등록(70)
+		else if("060".equals(statCd)) {
+			if(!XUtil.isEmpty(vo.getImprAftrCntn())) {
+				rtnCd = "070";
+			} else {
+				rtnCd = "060";
+			}	
+		}
+		
+		// 개선완료등록 상태(70) -> 안전환경기획팀이 승인 = 개선완료확인중(80)
+		else if("070".equals(statCd)) {
+			if("Y".equals(vo.getAprvYn())) {
+				rtnCd = "080";
+			} else {
+				rtnCd = "070";				
+			}				
+		}
+		
+		// 개선완료확인중 상태(80) -> 담당부서 팀장이 최종 승인 = 개선완료(90)
+		else if("080".equals(statCd)) {
+			if("Y".equals(vo.getAprvYn())) {
+				rtnCd = "090";
+			} else {
+				rtnCd = "080";				
+			}
+		}
+		
+		// 개선완료 상태(90)(화면에서 담당부서 팀장이 최종 승인 버튼으로 전달 받은 값으로 세팅)
+		else if("090".equals(statCd)) {
+			rtnCd = "090";
+		}
+		
+		return rtnCd;
+	}
+	
+	private SpsPrpsRegVO convertParamsToVO(Map<String, Object> params) {
+		
+		SpsPrpsRegVO vo = new SpsPrpsRegVO();
+		
+		vo.setPrpsNo(String.valueOf(params.get("prpsNo")));
+		vo.setPrpsPrcsStatCd(String.valueOf(params.get("prpsPrcsStatCd")));
+		vo.setPrprDvsnOrgId(String.valueOf(params.get("prprDvsnOrgId")));
+		vo.setPrprDvsnOrgNm(String.valueOf(params.get("prprDvsnOrgNm")));
+		vo.setPrprMailAddr(String.valueOf(params.get("prprMailAddr")));
+		vo.setPrpsUserId(String.valueOf(params.get("prpsUserId")));
+		vo.setPrpsUserNm(String.valueOf(params.get("prpsUserNm")));
+		vo.setPrpsTypeCd(String.valueOf(params.get("prpsTypeCd")));
+		vo.setSafeGradCd(String.valueOf(params.get("safeGradCd")));
+		vo.setWorkAreaCd(String.valueOf(params.get("workAreaCd")));
+		vo.setDetlPlac(String.valueOf(params.get("detlPlac")));
+		vo.setMyImprYn(String.valueOf(params.get("myImprYn")));
+		vo.setPrpsTitl(String.valueOf(params.get("prpsTitl")));
+		vo.setPrpsCntn(String.valueOf(params.get("prpsCntn")));
+		vo.setImprPlan(String.valueOf(params.get("imprPlan")));
+		vo.setImprBefrCntn(String.valueOf(params.get("imprBefrCntn")));
+		vo.setImprAftrCntn(String.valueOf(params.get("imprAftrCntn")));
+		vo.setPrpsRegDt(String.valueOf(params.get("prpsRegDt")));
+		vo.setEpctCplDt(String.valueOf(params.get("epctCplDt")));
+		vo.setRealCplDt(String.valueOf(params.get("realCplDt")));
+		vo.setBlngOrgNm1(String.valueOf(params.get("blngOrgNm1")));
+		vo.setBlngOrgNm2(String.valueOf(params.get("blngOrgNm2")));
+		vo.setBlngOrgNm3(String.valueOf(params.get("blngOrgNm3")));
+		vo.setChrgOrgId(String.valueOf(params.get("chrgOrgId")));
+		vo.setChrgOrgNm(String.valueOf(params.get("chrgOrgNm")));
+		vo.setChrgUserId(String.valueOf(params.get("chrgUserId")));
+		vo.setChrgUserNm(String.valueOf(params.get("chrgUserNm")));
+		vo.setAltnDt(String.valueOf(params.get("altnDt")));
+		vo.setAprvYn(String.valueOf(params.get("aprvYn")));
+		
+		return vo;		
+	}
+	
+	private TbSpsPrcsStatHistVO convertPrcsStatHistVO(Map<String, Object> params, String prevStatCd) {
+		
+		TbSpsPrcsStatHistVO prcsStatHistVO = new TbSpsPrcsStatHistVO();
+		
+		prcsStatHistVO.setPrpsNo(String.valueOf(params.get("prpsNo")));
+		prcsStatHistVO.setPrevSeq(String.valueOf(params.get("prcsStatSeq")));
+		prcsStatHistVO.setPrevPrcsStatCd(prevStatCd);
+		prcsStatHistVO.setPrcsStatCd(String.valueOf(params.get("prpsPrcsStatCd")));
+		
+		return prcsStatHistVO ;
+		
+	}
+	
+	private TbSpsGradChngHistVO convertGradChngHistVO(Map<String, Object> params) {
+		
+		TbSpsGradChngHistVO gradChngHistVO = new TbSpsGradChngHistVO();
+		
+		gradChngHistVO.setPrpsNo(String.valueOf(params.get("prpsNo")));
+		gradChngHistVO.setPrevSeq(String.valueOf(params.get("gradChngSeq")));
+		gradChngHistVO.setSafeGradCd(String.valueOf(params.get("safeGradCd")));
+		
+		return gradChngHistVO;
+		
+	}
+
+	private TbSpsAprvHistVO convertAprvHistVO(Map<String, Object> params, String prevStatCd) {
+		
+		TbSpsAprvHistVO aprvHistVO = new TbSpsAprvHistVO();
+		
+		aprvHistVO.setPrpsNo(String.valueOf(params.get("prpsNo")));
+		aprvHistVO.setPrevSeq(String.valueOf(params.get("aprvSeq")));
+		aprvHistVO.setPrevPrcsStatCd(prevStatCd);
+		aprvHistVO.setPrcsStatCd(String.valueOf(params.get("PrpsPrcsStatCd")));
+		aprvHistVO.setPrcsStatNm(String.valueOf(params.get("prcsStatNm")));
+		aprvHistVO.setAprvStatCd(String.valueOf(params.get("aprvStatCd")));
+		aprvHistVO.setAprvStatNm(String.valueOf(params.get("aprvStatNm")));
+		aprvHistVO.setAprvStatNm(String.valueOf(params.get("aprvUserId")));
+		aprvHistVO.setAprvStatNm(String.valueOf(params.get("aprvUserNm")));
+		aprvHistVO.setAprvDt(String.valueOf(params.get("aprvDt")));
+		aprvHistVO.setResn(String.valueOf(params.get("resn")));
+		
+		return aprvHistVO;
+		
+	}
+	
+	private TbSpsAltnHistVO convertAltnHistVO(Map<String, Object> params) {
+		
+		TbSpsAltnHistVO altnHistVO = new TbSpsAltnHistVO();
+		
+		altnHistVO.setPrpsNo(String.valueOf(params.get("prpsNo")));
+		altnHistVO.setPrevSeq(String.valueOf(params.get("altnSeq")));
+		altnHistVO.setChrgOrgId(String.valueOf(params.get("chrgOrgId")));
+		altnHistVO.setChrgOrgNm(String.valueOf(params.get("chrgOrgNm")));
+		altnHistVO.setChrgUserId(String.valueOf(params.get("chrgUserId")));
+		altnHistVO.setChrgUserNm(String.valueOf(params.get("chrgUserNm")));
+		altnHistVO.setAltnDt(String.valueOf(params.get("altnDt")));
+		
+		return altnHistVO;
+		
+	}
+	
 }

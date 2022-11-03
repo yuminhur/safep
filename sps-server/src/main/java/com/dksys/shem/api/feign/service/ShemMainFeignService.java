@@ -44,8 +44,6 @@ public class ShemMainFeignService {
 		
 		RtnMsg<Map<String, Object>> rtnMsg = shemMainfeignClient.searchFileInfo(filesNo);
 		
-		log.info("jcw searchFileInfo FS reuslt :: {} ", rtnMsg.getRtnData());
-		
 		return rtnMsg;
 	}
 	
@@ -57,11 +55,8 @@ public class ShemMainFeignService {
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
 		
 		if(filesNo.size() != 0) {
-			log.info("jcw searchFile FS if {} ", filesNo);
 			rtnMsg = shemMainfeignClient.searchFile(filesNo);
 		}
-		
-		log.info("jcw searchFile FS reuslt :: {} ", rtnMsg.getRtnData());
 		
 		return rtnMsg;
 	}
@@ -74,11 +69,8 @@ public class ShemMainFeignService {
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
 		
 		if(filesNo.size() != 0) {
-			log.info("jcw deleteFiles FS if ");
 			rtnMsg = shemMainfeignClient.deleteFiles(filesNo);
 		}
-		
-		log.info("jcw deleteFiles FS reuslt :: {} ", rtnMsg.getRtnData());
 		
 		return rtnMsg;
 	}

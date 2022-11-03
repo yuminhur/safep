@@ -255,6 +255,7 @@
 	    ,#{chrgOrgNm}
 	    ,#{chrgUserId}
 	    ,#{chrgUserNm}
+	    ,#{altnDt}
 		,SYSDATE
 	    ,#{creatUserId}
 	    ,SYSDATE

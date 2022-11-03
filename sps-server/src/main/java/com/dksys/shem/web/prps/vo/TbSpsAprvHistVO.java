@@ -8,6 +8,7 @@ public class TbSpsAprvHistVO
 	private String prpsNo;
 	private int seq;
 	private String prevSeq;
+	private String prevPrcsStatCd;
 	private String prcsStatCd;
 	private String prcsStatNm;
 	private String aprvStatCd;

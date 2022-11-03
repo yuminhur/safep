@@ -86,7 +86,7 @@ public class PrpsHistServiceImpl implements PrpsHistService
 			saveYn = true;
 		} else {
 			if ( rslt.get("seq").equals(params.getPrevSeq()) ) {
-				if ( !rslt.get("prcsStatcd").equals(params.getPrcsStatCd()) ) {
+				if ( !rslt.get("prcsStatcd").equals(params.getPrevPrcsStatCd()) ) {
 					saveYn = true;
 				}
 			} else {
@@ -202,7 +202,7 @@ public class PrpsHistServiceImpl implements PrpsHistService
 			saveYn = true;
 		} else {
 			if ( rslt.get("seq").equals(params.getPrevSeq()) ) {
-				if ( !rslt.get("prcsStatcd").equals(params.getPrcsStatCd()) ) {
+				if ( !rslt.get("prcsStatcd").equals(params.getPrevPrcsStatCd()) ) {
 					saveYn = true;
 				}
 			} else {
