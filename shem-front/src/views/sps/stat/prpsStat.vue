@@ -1,6 +1,36 @@
 <template>
    
    <div class="w1800 center">
+        <ul class="progress_status">
+            <li>
+                <div><img :src="require('@/static/img/custom/accept.png')" /></div>
+                <div>
+                    <span>접수</span>
+                    <a><b>1</b>&nbsp;건</a>
+                </div>
+            </li>
+            <li>
+                <div><img :src="require('@/static/img/custom/register.png')" /></div>
+                <div>
+                    <span>등록</span>
+                    <a><b>2</b>&nbsp;건</a>
+                </div>
+            </li>
+            <li>
+                <div><img :src="require('@/static/img/custom/ongoing.png')" /></div>
+                <div>
+                    <span>진행</span>
+                    <a><b>3</b>&nbsp;건</a>
+                </div>
+            </li>
+            <li>
+                <div><img :src="require('@/static/img/custom/complete.png')" /></div>
+                <div>
+                    <span>완료</span>
+                    <a><b>5</b>&nbsp;건</a>
+                </div>
+            </li>
+        </ul>
         <div class="border_box_n">
             <div class="tit_d">제안현황</div>
             <ul class="search_list prpsstat">
@@ -50,6 +80,7 @@
                 <li>
                     <Calendar class="period" v-model="params.prpsRegDtTo" dateFormat="yy-mm-dd" :maxDate="params.todayDt" :minDate="params.prpsRegDtFr"   selectionMode="single" style="margin-top:29px"  placeholder="제안등록일자(To"/>
                 </li>
+                <!--
                 <li class="checkbox_list"> 
                     <div class="checkbox_wrap">
                         <div class="p-field-checkbox" >                            
@@ -62,10 +93,11 @@
                         </div>
                     </div>
                 </li>
+                -->
                 <li><Button label="검색" class="p-button-sm search_btn" @click="searchPrpsStat(true)"></Button></li>
             </ul>
         </div>
-        <div class="border_box test" style="height:calc(100vh - 380px);overflow-y:auto;">
+        <div class="border_box test" style="height:calc(100vh - 470px);overflow-y:auto;">
             <DataTable
                 ref="dt"
                 dataKey="id"
@@ -86,9 +118,11 @@
                 >
 
                 <template #header>
+                    <!--
                     <div style="text-align:right">
                         <Button label="제안등록" class="registration_btn p-button-sm" @click="regPrps" ></Button>
                     </div>
+                    -->
                 </template>
                 <ColumnGroup type="header">
                     <Row>

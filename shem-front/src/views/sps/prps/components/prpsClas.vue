@@ -39,7 +39,7 @@
                 <Dropdown   :disabled="disableYn" v-model="prpsInfo.workAreaCd" :options="workAreaCdList" optionValue="cdVal" optionLabel="cdNm" placeholder="장소 선택" />
             </li>
             <li>
-                <div class="dot_text">?라인?</div> <!-- 신규 요건. 고팀장님께서 정의해주기로 하셨음 -->
+                <div class="dot_text">라인</div> <!-- 신규 요건. 고팀장님께서 정의해주기로 하셨음 -->
                 <Dropdown   :disabled="disableYn" v-model="prpsInfo.workAreaCd" :options="workAreaCdList" optionValue="cdVal" optionLabel="cdNm" placeholder="장소 선택" />
             </li>
             <li>

@@ -10,14 +10,16 @@
                 <span class="dot_text">제보내용을 조사하는 과정에서 사실확인을 위한 구체적인 추가정보가 필요할 수 있습니다.</span>
             </div>
             <div class="border_box" style="padding:35px 45px;">
+                <!-- 사용자정보
                 <div>
-                    <!-- 사용자정보 -->
+                    
                     <UserInfo 
                         v-model:prpsInfo="prpsInfo"
                         :disableYn="panel.disable.userInfo"
                         :visibleYn="panel.visible.userInfo">
                     </UserInfo>
                 </div>
+                -->
                 <div>
                     <!-- 제안장소 및 안전등급 -->
                     <PrpsClas 

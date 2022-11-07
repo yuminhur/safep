@@ -434,3 +434,11 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .left_wrap {display:flex;justify-content: space-between;}
 .left_wrap > div {width:49%;}
 .left_wrap .dot_text {font-weight: bold;font-size:14px;margin-bottom:10px;}
+.progress_status {display:flex;margin:10px 0px 30px 0px;justify-content: center;}
+.progress_status li {padding:0px 50px 0px 40px;display:flex;align-items:center;border-right:1px solid #d9d9d9;}
+.progress_status li:last-child {border-right:0px;}
+.progress_status li > div:first-child {width:44px;margin-right:15px;} 
+.progress_status li > div:first-child img {width:100%;}
+.progress_status li > div:last-child span {color:#757575;font-size:14px;display:block;margin-bottom:-5px;}
+.progress_status li > div:last-child b {font-size:24px;}
+.progress_status li > div:last-child b:hover {text-decoration: underline;}
