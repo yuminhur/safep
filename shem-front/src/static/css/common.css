@@ -441,4 +441,4 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .progress_status li > div:first-child img {width:100%;}
 .progress_status li > div:last-child span {color:#757575;font-size:14px;display:block;margin-bottom:-5px;}
 .progress_status li > div:last-child b {font-size:24px;}
-.progress_status li > div:last-child b:hover {text-decoration: underline;}
+.progress_status li > div:last-child a:hover b {text-decoration: underline;}
