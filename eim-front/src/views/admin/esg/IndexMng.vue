@@ -118,7 +118,7 @@ export default {
 			const p = {
 				parentCodeId: 'UNIT',
 			};
-			await this.doPost('/sys/code/getCodeList.eim', p).then(
+			await this.doPostJson('/sys/code/getCodeList.eim', p).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						this.unitCodeCds = response.data.rtnData.list;
@@ -133,7 +133,7 @@ export default {
 		},
 		// 부서 목록 조회
 		async getOrgTree() {
-			this.doPost('/common/getOrgTree.eim', {}).then(
+			this.doPostJson('/common/getOrgTree.eim', {}).then(
 				(response) => {
 					this.orgList = response.data.rtnData;
 				},
@@ -169,7 +169,7 @@ export default {
 				useYn: 'Y',
 				delYn: 'N',
 			};
-			await this.doPost('/esg/getCategories.eim', p).then(
+			await this.doPostJson('/esg/getCategories.eim', p).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						const list = response.data.rtnData.list;
@@ -191,7 +191,7 @@ export default {
 				useYn: 'Y',
 				delYn: 'N',
 			};
-			await this.doPost('/esg/getKeyIssues.eim', p).then(
+			await this.doPostJson('/esg/getKeyIssues.eim', p).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						const list = response.data.rtnData.list;
@@ -213,7 +213,7 @@ export default {
 				indexNm: this.searchParam.indexNm,
 				delYn: 'N',
 			};
-			await this.doPost('/esg/getIndices.eim', p).then(
+			await this.doPostJson('/esg/getIndices.eim', p).then(
 				(response) => {
 					this.initData();
 					this.noDataBase = '';
@@ -255,7 +255,7 @@ export default {
 			const param = {
 				indexList: this.indexList,
 			};
-			await this.doPost('/esg/saveIndexList.eim', param).then(
+			await this.doPostJson('/esg/saveIndexList.eim', param).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						this.alert('저장되었습니다.');
