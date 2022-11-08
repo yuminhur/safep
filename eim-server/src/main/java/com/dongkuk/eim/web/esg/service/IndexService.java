@@ -7,7 +7,7 @@ import java.util.Map;
 
 public interface IndexService {
 
-	public List<Map<String, Object>> getIndices(Map<String, Object> param) throws BizException;
+	public List<Map<String, Object>> getIndexList(Map<String, Object> param) throws BizException;
 
 	public void saveIndexList(Map<String, Object> param) throws BizException;
 

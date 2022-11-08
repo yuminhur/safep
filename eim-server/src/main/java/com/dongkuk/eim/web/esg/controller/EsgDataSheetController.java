@@ -63,7 +63,7 @@ public class EsgDataSheetController {
 		paramMap = new HashMap<>();
 		paramMap.put("useYn", "Y");
 		paramMap.put("delYn", "N");
-		List<Map<String, Object>> indexList = indexService.getIndices(paramMap);
+		List<Map<String, Object>> indexList = indexService.getIndexList(paramMap);
 
 		paramMap = new HashMap<>();
 		List<Integer> paramIndexSeq = indexList.stream().map(m -> Integer.valueOf(m.get("indexSeq").toString())).collect(Collectors.toList());

@@ -27,9 +27,9 @@ public class IndexController {
 	private IndexService service;
 
 	// 인덱스 > 목록 조회
-	@RequestMapping("/getIndices.eim")
-	public RtnMsg<Map<String, Object>> getIndices(@RequestBody Map<String, Object> param) throws BizException {
-		List<Map<String, Object>> list = service.getIndices(param);
+	@RequestMapping("/getIndexList.eim")
+	public RtnMsg<Map<String, Object>> getIndexList(@RequestBody Map<String, Object> param) throws BizException {
+		List<Map<String, Object>> list = service.getIndexList(param);
 		Map<String, Object> rtnMap = new HashMap<>();
 		rtnMap.put("list", list);
 

@@ -20,8 +20,8 @@ public class IndexServiceImpl implements IndexService {
 	private SqlSessionTemplate dao;
 
 	@Override
-	public List<Map<String, Object>> getIndices(Map<String, Object> params) throws BizException {
-		return dao.selectList("esg.index.getIndices", params);
+	public List<Map<String, Object>> getIndexList(Map<String, Object> params) throws BizException {
+		return dao.selectList("esg.index.getIndexList", params);
 	}
 
 	@Override
