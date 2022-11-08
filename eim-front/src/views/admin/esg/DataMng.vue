@@ -100,7 +100,7 @@ export default {
 		},
 		// 연도 정보 조회
 		async getYears() {
-			await this.doPost('/esg/getYears.eim', {
+			await this.doPostJson('/esg/getYears.eim', {
 				useYn: 'Y',
 			}).then(
 				(response) => {
@@ -131,7 +131,7 @@ export default {
 				roleCd: userInfo.roleCd,
 				orgId: userInfo.orgId,
 			};
-			await this.doPost('/esg/getIndices.eim', p).then(
+			await this.doPostJson('/esg/getIndices.eim', p).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						if (response.data.rtnData.list.length) {
@@ -184,7 +184,7 @@ export default {
 				roleCd: userInfo.roleCd,
 				orgId: userInfo.orgId,
 			};
-			await this.doPost('/esg/getIndices.eim', p).then(
+			await this.doPostJson('/esg/getIndices.eim', p).then(
 				(response) => {
 					this.noDataBase = '';
 
@@ -217,7 +217,7 @@ export default {
 				useYn: 'Y',
 				delYn: 'N',
 			};
-			await this.doPost('/common/getFiles.eim', p).then(
+			await this.doPostJson('/common/getFiles.eim', p).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						const files = response.data.rtnData.list;
@@ -244,7 +244,7 @@ export default {
 				indexSeqs: this.indexList.map((o) => o.indexSeq),
 				years: this.years,
 			};
-			await this.doPost('/esg/getIndexYears.eim', p).then(
+			await this.doPostJson('/esg/getIndexYears.eim', p).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						const list = response.data.rtnData.list;
@@ -291,7 +291,7 @@ export default {
 				list: this.modifiedIndices,
 				years: this.years,
 			};
-			await this.doPost('/esg/saveIndexData.eim', param).then(
+			await this.doPostJson('/esg/saveIndexData.eim', param).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						this.alert('저장되었습니다.');
@@ -541,7 +541,7 @@ export default {
 		// 카테고리 목록 조회
 		async getDataSheetInfo() {
 			let indexList;
-			await this.doPost('/esg/api/public/getDataSheetInfo.eim', {}).then(
+			await this.doPostJson('/esg/api/public/getDataSheetInfo.eim', {}).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						const years = response.data.rtnData.years;
