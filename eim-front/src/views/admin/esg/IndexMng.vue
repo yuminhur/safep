@@ -84,13 +84,16 @@ export default {
 			return this.keyIssues.find((o) => o.keyIssueSeq === this.keyIssueSeq)
 				.keyIssueNm;
 		},
+		modifiedIndexList() {
+			return this.indexList.filter((o) => 'CUD'.includes(o.crud));
+		},
 	},
 	watch: {
 		categorySeq() {
 			this.getKeyIssues();
 		},
 		keyIssueSeq() {
-			this.getIndices();
+			this.getIndexList();
 		},
 	},
 	mounted() {
@@ -98,20 +101,9 @@ export default {
 	},
 	methods: {
 		async init() {
-			this.initData();
 			this.unitCodeCds = await this.getCommonCodes('UNIT');
 			await this.getOrgTree();
 			await this.getCategories();
-		},
-		initData() {
-			this.indexList = [];
-
-			if (WebUtil.isNotNull(this.userId)) {
-				this.searchParam.userId = this.userId;
-			} else {
-				alert('로그인 사용자 정보 입수 실패');
-				return false;
-			}
 		},
 		// 단위 공통코드 조회
 		async getUnitCodeCds() {
@@ -127,7 +119,9 @@ export default {
 					}
 				},
 				(error) => {
-					alert(error.response.data.rtnMsg);
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
 				},
 			);
 		},
@@ -180,7 +174,9 @@ export default {
 					}
 				},
 				(error) => {
-					this.alert(error.response.data.rtnMsg);
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
 				},
 			);
 		},
@@ -202,30 +198,32 @@ export default {
 					}
 				},
 				(error) => {
-					this.alert(error.response.data.rtnMsg);
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
 				},
 			);
 		},
 		// 인덱스 목록 조회
-		async getIndices() {
+		async getIndexList() {
 			const p = {
 				keyIssueSeq: this.keyIssueSeq,
 				indexNm: this.searchParam.indexNm,
 				delYn: 'N',
 			};
-			await this.doPostJson('/esg/getIndices.eim', p).then(
+			await this.doPostJson('/esg/getIndexList.eim', p).then(
 				(response) => {
-					this.initData();
 					this.noDataBase = '';
 
 					if (response.data.rtnCd === '00') {
 						if (response.data.rtnData.list.length) {
 							const list = response.data.rtnData.list;
 							list.forEach((item) => {
-								item.crud = 'U';
+								item.crud = 'R';
 								item.chkYn = 'N';
 								item.orgNm =
 									this.orgList.find((o) => o.orgId === item.orgId)?.orgNm ?? '';
+								item.userId = this.userId;
 							});
 							this.indexList = list;
 						} else {
@@ -240,8 +238,49 @@ export default {
 				},
 			);
 		},
+
+		/**
+		 * 검색
+		 */
+		// 카테고리 변경 시
+		onChangeCategory(event) {
+			const val = event.value;
+			const isModified = this.indexList.some((o) => o.crud !== 'R');
+			if (isModified) {
+				const b = this.confirm(
+					'다른 카테고리를 선택하면 수정 사항이 사라집니다.\n진행하시겠습니까?',
+				);
+				if (!b) {
+					return;
+				}
+			}
+			this.categorySeq = val;
+		},
+		// 키 이슈 변경 시
+		onChangeKeyIssue(event) {
+			const val = event.value;
+			const isModified = this.indexList.some((o) => o.crud !== 'R');
+			if (isModified) {
+				const b = this.confirm(
+					'다른 키 이슈를 선택하면 수정 사항이 사라집니다.\n진행하시겠습니까?',
+				);
+				if (!b) {
+					return;
+				}
+			}
+			this.keyIssueSeq = val;
+		},
+
+		/**
+		 * 저장
+		 */
 		// 저장
 		async saveIndexList() {
+			if (!this.modifiedIndexList.length) {
+				this.alert('수정된 항목이 없습니다.');
+				return;
+			}
+
 			const b = this.validateForm();
 			if (!b) {
 				return false;
@@ -249,23 +288,24 @@ export default {
 
 			this.indexList.forEach((o, i) => {
 				o.orderNo = i + 1;
-				if (o.crud === 'U') o.updateId = this.userId;
 			});
 
 			const param = {
-				indexList: this.indexList,
+				indexList: this.modifiedIndexList,
 			};
 			await this.doPostJson('/esg/saveIndexList.eim', param).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						this.alert('저장되었습니다.');
-						this.getIndices();
+						this.getIndexList();
 					} else {
 						this.alert(response.data.rtnMsg);
 					}
 				},
 				(error) => {
-					this.alert(error.response.data.rtnMsg);
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
 				},
 			);
 		},
@@ -279,6 +319,10 @@ export default {
 			});
 			return !b;
 		},
+
+		/**
+		 * 테이블
+		 */
 		// 행추가
 		addRow() {
 			this.indexList.push(this.getRowObject());
@@ -291,7 +335,41 @@ export default {
 		onRowReorder(event) {
 			// console.log(event);
 			this.indexList = event.value;
+			this.indexList.forEach((o, i) => {
+				o.orderNo = i + 1;
+				o.crud = 'U';
+			});
 		},
+
+		/**
+		 * 데이터 상태변경
+		 */
+		// 데이터 변경 시 행 상태 변경
+		changeRowState(row) {
+			if (row.crud === 'R') row.crud = 'U';
+		},
+		// 상태 텍스트
+		getStateText(item) {
+			let t = '';
+			switch (item.crud) {
+				case 'C':
+					t = '신규';
+					break;
+				case 'R':
+					break;
+				case 'U':
+					t = '수정';
+					break;
+				case 'D':
+					t = '삭제';
+					break;
+			}
+			return t;
+		},
+
+		/**
+		 * 팝업
+		 */
 		// 주관부서 선택 팝업
 		openOrgPopup(row) {
 			this.orgPopupRow = row;
@@ -301,6 +379,8 @@ export default {
 			this.isOpenOrgPopup = false;
 		},
 		selectOrg() {
+			this.changeRowState(this.orgPopupRow);
+
 			this.orgPopupRow.orgId = this.selectedOrgs[0].orgId;
 			this.orgPopupRow.orgNm = this.selectedOrgs[0].orgNm;
 			this.closeOrgPopup();
@@ -323,6 +403,7 @@ export default {
 					option-value="categorySeq"
 					option-label="categoryNm"
 					style="width: 14em"
+					@change="onChangeCategory"
 				/>
 				<span class="dot_text">키 이슈</span>
 				<Dropdown
@@ -333,6 +414,7 @@ export default {
 					option-value="keyIssueSeq"
 					option-label="keyIssueNm"
 					style="width: 16em"
+					@change="onChangeKeyIssue"
 				/>
 			</div>
 		</div>
@@ -361,6 +443,7 @@ export default {
 									/>
 								</template>
 							</Column>
+							<Column header="상태" style="width: 3%" />
 							<Column header="카테고리명" style="width: 8%" />
 							<Column header="키 이슈명" style="width: 8%" />
 							<Column header="인덱스명" style="width: 14%" />
@@ -388,6 +471,11 @@ export default {
 							/>
 						</template>
 					</Column>
+					<Column field="crud" style="color: red">
+						<template #body="row">
+							{{ getStateText(row.data) }}
+						</template>
+					</Column>
 					<!-- <Column field="categorySeq" header="번호"></Column>-->
 					<Column field="categoryNm" />
 					<Column field="keyIssueNm" />
@@ -398,6 +486,7 @@ export default {
 								class="p-inputtext-sm"
 								type="text"
 								maxlength="100"
+								@change="changeRowState(row.data)"
 							/>
 						</template>
 					</Column>
@@ -409,6 +498,7 @@ export default {
 								rows="1"
 								cols="30"
 								maxlength="1000"
+								@change="changeRowState(row.data)"
 							/>
 						</template>
 					</Column>
@@ -422,6 +512,7 @@ export default {
 								option-value="codeCd"
 								option-label="codeNm"
 								placeholder="선택"
+								@change="changeRowState(row.data)"
 							/>
 						</template>
 					</Column>
@@ -450,6 +541,7 @@ export default {
 								:options="ynCdList"
 								option-value="key"
 								option-label="val"
+								@change="changeRowState(row.data)"
 							/>
 						</template>
 					</Column>

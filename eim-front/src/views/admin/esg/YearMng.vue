@@ -58,7 +58,9 @@ export default {
 					}
 				},
 				(error) => {
-					this.alert(error.response.data.rtnMsg);
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
 				},
 			);
 		},
@@ -74,7 +76,9 @@ export default {
 					}
 				},
 				(error) => {
-					this.alert(error.response.data.rtnMsg);
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
 				},
 			);
 		},

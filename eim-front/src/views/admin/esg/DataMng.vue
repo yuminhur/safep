@@ -43,7 +43,7 @@ export default {
 		years() {
 			return this.yearList.map((o) => o.year);
 		},
-		modifiedIndices() {
+		modifiedIndexList() {
 			return this.indexList.filter((o) => 'CUD'.includes(o.crud));
 		},
 	},
@@ -67,7 +67,7 @@ export default {
 		},
 		// 목록 조회
 		async getList() {
-			await this.getIndices();
+			await this.getIndexList();
 			await Promise.all([this.getFiles(), this.getIndexYears()]);
 		},
 		// 카테고리 변경 시
@@ -118,7 +118,9 @@ export default {
 					}
 				},
 				(error) => {
-					this.alert(error.response.data.rtnMsg);
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
 				},
 			);
 		},
@@ -131,7 +133,7 @@ export default {
 				roleCd: userInfo.roleCd,
 				orgId: userInfo.orgId,
 			};
-			await this.doPostJson('/esg/getIndices.eim', p).then(
+			await this.doPostJson('/esg/getIndexList.eim', p).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						if (response.data.rtnData.list.length) {
@@ -169,12 +171,14 @@ export default {
 					}
 				},
 				(error) => {
-					this.alert(error.response.data.rtnMsg);
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
 				},
 			);
 		},
 		// 인덱스 목록 조회
-		async getIndices() {
+		async getIndexList() {
 			const userInfo = SessionUtil.getUserInfo();
 			const p = {
 				categorySeq: this.categorySeq,
@@ -184,7 +188,7 @@ export default {
 				roleCd: userInfo.roleCd,
 				orgId: userInfo.orgId,
 			};
-			await this.doPostJson('/esg/getIndices.eim', p).then(
+			await this.doPostJson('/esg/getIndexList.eim', p).then(
 				(response) => {
 					this.noDataBase = '';
 
@@ -195,7 +199,6 @@ export default {
 								item.crud = 'R';
 								item.userId = this.userId;
 							});
-
 							this.indexList = list;
 						} else {
 							this.noDataBase = '조회된 데이터가 없습니다.';
@@ -205,7 +208,9 @@ export default {
 					}
 				},
 				(error) => {
-					this.alert(error.response.data.rtnMsg);
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
 				},
 			);
 		},
@@ -234,7 +239,9 @@ export default {
 					}
 				},
 				(error) => {
-					this.alert(error.response.data.rtnMsg);
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
 				},
 			);
 		},
@@ -276,19 +283,21 @@ export default {
 					}
 				},
 				(error) => {
-					this.alert(error.response.data.rtnMsg);
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
 				},
 			);
 		},
 		// 저장
 		async saveIndexData() {
-			if (!this.modifiedIndices.length) {
+			if (!this.modifiedIndexList.length) {
 				this.alert('수정된 항목이 없습니다.');
 				return;
 			}
 
 			const param = {
-				list: this.modifiedIndices,
+				list: this.modifiedIndexList,
 				years: this.years,
 			};
 			await this.doPostJson('/esg/saveIndexData.eim', param).then(
@@ -301,7 +310,9 @@ export default {
 					}
 				},
 				(error) => {
-					this.alert(error.response.data.rtnMsg);
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
 				},
 			);
 		},
@@ -569,7 +580,9 @@ export default {
 					}
 				},
 				(error) => {
-					this.alert(error.response.data.rtnMsg);
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
 				},
 			);
 			console.log(indexList);
