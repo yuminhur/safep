@@ -32,6 +32,7 @@ public class IndexController {
 		List<Map<String, Object>> list = service.getIndices(param);
 		Map<String, Object> rtnMap = new HashMap<>();
 		rtnMap.put("list", list);
+
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
 		rtnMsg.setRtnData(rtnMap);
 		return rtnMsg;
@@ -40,8 +41,13 @@ public class IndexController {
 	// 인덱스 > 목록 저장
 	@RequestMapping("/saveIndexList.eim")
 	public RtnMsg<Map<String, Object>> saveIndexList(@RequestBody Map<String, Object> param) throws BizException {
+		Map<String, Object> rtnMap = new HashMap<>();
+
 		service.saveIndexList(param);
-		return new RtnMsg<>();
+
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
+		rtnMsg.setRtnData(rtnMap);
+		return rtnMsg;
 	}
 
 	// 인덱스 > 연도별 데이터 조회
@@ -50,6 +56,7 @@ public class IndexController {
 		List<Map<String, Object>> list = service.getIndexYears(params);
 		Map<String, Object> rtnMap = new HashMap<>();
 		rtnMap.put("list", list);
+
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
 		rtnMsg.setRtnData(rtnMap);
 		return rtnMsg;
@@ -58,8 +65,13 @@ public class IndexController {
 	// 인덱스 > 목록 저장
 	@RequestMapping("/saveIndexData.eim")
 	public RtnMsg<Map<String, Object>> saveIndexData(@RequestBody Map<String, Object> params) throws BizException {
+		Map<String, Object> rtnMap = new HashMap<>();
+
 		service.saveIndexData((List<Map<String, Object>>) params.get("list"), (List<String>) params.get("years"));
-		return new RtnMsg<>();
+
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
+		rtnMsg.setRtnData(rtnMap);
+		return rtnMsg;
 	}
 
 }
