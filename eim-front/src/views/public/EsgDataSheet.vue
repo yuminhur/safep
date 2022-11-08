@@ -40,7 +40,7 @@ export default {
 		},
 		// 카테고리 목록 조회
 		async getDataSheetInfo() {
-			await this.doPost('/esg/api/public/getDataSheetInfo.eim', {}).then(
+			await this.doPostJson('/esg/api/public/getDataSheetInfo.eim', {}).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						const years = response.data.rtnData.years;
