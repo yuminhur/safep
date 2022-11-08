@@ -14,7 +14,7 @@ export default {
 				return false;
 			}
 
-			this.doPost('/login.eim', param).then(
+			this.doPostJson('/login.eim', param).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						const userInfo = response.data.rtnData.userInfo;

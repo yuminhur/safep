@@ -67,7 +67,7 @@ export default {
 		},
 		async searchRoleBase() {
 			this.params.roleCd = this.srchRoleCd;
-			await this.doPost(
+			await this.doPostJson(
 				'/sys/roleMng/searchRoleBaseList.eim',
 				this.params,
 			).then(
@@ -114,7 +114,7 @@ export default {
 				...o,
 				updateId: o.crud === 'U' ? this.userId : o.updateId,
 			}));
-			await this.doPost('/sys/roleMng/saveRoleBaseList.eim', params).then(
+			await this.doPostJson('/sys/roleMng/saveRoleBaseList.eim', params).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						this.alert('저장되었습니다.');
@@ -147,7 +147,7 @@ export default {
 				return false;
 			}
 
-			await this.doPost('/sys/roleMng/chkDupSaveBase.eim', paramBase).then(
+			await this.doPostJson('/sys/roleMng/chkDupSaveBase.eim', paramBase).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						if (response.data.rtnData['dupCnt'] > 0) {

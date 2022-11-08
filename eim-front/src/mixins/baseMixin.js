@@ -91,7 +91,7 @@ const baseMixin = {
 			const p = {
 				parentCodeId,
 			};
-			return this.doPost('/sys/code/getCodeList.eim', p).then(
+			return this.doPostJson('/sys/code/getCodeList.eim', p).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						const list = response.data.rtnData.list;
@@ -120,7 +120,7 @@ const baseMixin = {
 			const p = {
 				parentCodeId,
 			};
-			return this.doPost('/sys/api/public/getCodeList.eim', p).then(
+			return this.doPostJson('/sys/api/public/getCodeList.eim', p).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						const list = response.data.rtnData.list;
@@ -173,7 +173,7 @@ const baseMixin = {
 			let params = {
 				parentCodeId: parentCodeId,
 			};
-			await this.doPost('/cmon/code/searchCmonCdList.ss', params).then(
+			await this.doPostJson('/cmon/code/searchCmonCdList.ss', params).then(
 				function (response) {
 					if (response.data.rtnCd === '00') {
 						var dataList = response.data.rtnData.result;

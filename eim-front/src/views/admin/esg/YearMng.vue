@@ -39,7 +39,7 @@ export default {
 			this.getYears();
 		},
 		async getYears() {
-			await this.doPost('/esg/getYears.eim', {}).then(
+			await this.doPostJson('/esg/getYears.eim', {}).then(
 				(response) => {
 					this.noDataBase = '';
 
@@ -66,7 +66,7 @@ export default {
 		},
 		// 저장
 		async saveList() {
-			await this.doPost('/esg/saveYears.eim', this.years).then(
+			await this.doPostJson('/esg/saveYears.eim', this.years).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						this.alert('저장되었습니다.');

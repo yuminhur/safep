@@ -121,7 +121,7 @@ export default {
 		getParentCodeList() {
 			this.params.codeId = this.srchCdGrp;
 
-			this.doPost('/sys/code/getParentCodeList.eim', this.params).then(
+			this.doPostJson('/sys/code/getParentCodeList.eim', this.params).then(
 				(response) => {
 					this.initData();
 					this.noDataBase = '';
@@ -168,7 +168,7 @@ export default {
 				return false;
 			}
 
-			this.doPost('/sys/code/getCodeListAll.eim', this.params).then(
+			this.doPostJson('/sys/code/getCodeListAll.eim', this.params).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						if (response.data.rtnData['list'].length) {
@@ -219,7 +219,7 @@ export default {
 				return false;
 			}
 
-			await this.doPost('/sys/code/saveParentCodeList.eim', this.gridBase).then(
+			await this.doPostJson('/sys/code/saveParentCodeList.eim', this.gridBase).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						this.alert('저장되었습니다.');
@@ -250,7 +250,7 @@ export default {
 				if (o.crud === 'U') o.updateId = this.userId;
 			});
 
-			await this.doPost('/sys/code/saveCmonCdSpecList.eim', this.gridDetl).then(
+			await this.doPostJson('/sys/code/saveCmonCdSpecList.eim', this.gridDetl).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						this.alert('저장되었습니다.');
@@ -281,7 +281,7 @@ export default {
 				return false;
 			}
 
-			await this.doPost('/sys/code/chkDupSaveBase.eim', paramBase).then(
+			await this.doPostJson('/sys/code/chkDupSaveBase.eim', paramBase).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						if (response.data.rtnData['dupCnt'] > 0) {
@@ -323,7 +323,7 @@ export default {
 				return false;
 			}
 
-			await this.doPost('/sys/code/chkDupSaveDetl.eim', paramDetl).then(
+			await this.doPostJson('/sys/code/chkDupSaveDetl.eim', paramDetl).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						if (response.data.rtnData['dupCnt'] > 0) {

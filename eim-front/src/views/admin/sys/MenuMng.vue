@@ -96,7 +96,7 @@ export default {
 		async getMenuList() {
 			this.params.menuCd = this.srchMenuNo;
 
-			await this.doPost('/sys/menuMng/getMenuList.eim', this.params).then(
+			await this.doPostJson('/sys/menuMng/getMenuList.eim', this.params).then(
 				(response) => {
 					this.initData();
 					this.noDataBase = '';
@@ -146,7 +146,7 @@ export default {
 				o.userId = this.userId;
 			});
 
-			await this.doPost(
+			await this.doPostJson(
 				'/sys/menuMng/saveMenuBaseList.eim',
 				this.menuList,
 			).then(
@@ -190,7 +190,7 @@ export default {
 				return false;
 			}
 
-			await this.doPost('/sys/menuMng/chkDupSaveBase.eim', paramBase).then(
+			await this.doPostJson('/sys/menuMng/chkDupSaveBase.eim', paramBase).then(
 				(response) => {
 					if (response.data.rtnCd == '00') {
 						if (response.data.rtnData['dupCnt'] > 0) {

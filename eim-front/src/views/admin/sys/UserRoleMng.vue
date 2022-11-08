@@ -66,7 +66,7 @@ export default {
 				orgNm: this.params.orgNm,
 				roleCd: this.params.roleCd,
 			};
-			this.doPost('/sys/userRoleMng/searchUserBaseList.eim', params).then(
+			this.doPostJson('/sys/userRoleMng/searchUserBaseList.eim', params).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						this.codes.userBaseList = response.data.rtnData.resultList;
@@ -98,7 +98,7 @@ export default {
 				orgNm: this.params.orgNm,
 				roleCd: this.params.roleCd,
 			};
-			await this.doPost('/sys/userRoleMng/searchUserRoleList.eim', params).then(
+			await this.doPostJson('/sys/userRoleMng/searchUserRoleList.eim', params).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						this.codes.userRoleList = response.data.rtnData.resultList;
@@ -114,7 +114,7 @@ export default {
 		},
 		//역할코드목록 조회
 		searchRoleCdList() {
-			this.doPost('/sys/userRoleMng/searchRoleCdList.eim', this.params).then(
+			this.doPostJson('/sys/userRoleMng/searchRoleCdList.eim', this.params).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						this.codes.roleCdList = response.data.rtnData.resultList;
@@ -199,7 +199,7 @@ export default {
 				roleCd: this.params.roleCd,
 				insertList: insertList,
 			};
-			this.doPost('/sys/userRoleMng/saveUserRoleList.eim', params).then(
+			this.doPostJson('/sys/userRoleMng/saveUserRoleList.eim', params).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						this.alert('저장 완료되었습니다');

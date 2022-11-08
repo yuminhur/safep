@@ -40,7 +40,7 @@ export default {
 		},
 		getOrgTree() {
 			const params = {};
-			this.doPost('/common/getOrgTree.eim', params).then(
+			this.doPostJson('/common/getOrgTree.eim', params).then(
 				(response) => {
 					this.orgList = response.data.rtnData;
 					this.setOrgs(this.orgList);

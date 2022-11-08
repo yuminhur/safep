@@ -45,7 +45,7 @@ export default {
 		},
 		//메뉴기본목록 조회
 		getMenuList() {
-			this.doPost('/sys/menuRoleMng/getMenuList.eim', this.params).then(
+			this.doPostJson('/sys/menuRoleMng/getMenuList.eim', this.params).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						this.codes.list = response.data.rtnData.resultList;
@@ -59,7 +59,7 @@ export default {
 		//메뉴역할목록 조회
 		async searchMenuRoleList() {
 			this.codes.selectRoleData = [];
-			await this.doPost(
+			await this.doPostJson(
 				'/sys/menuRoleMng/searchMenuRoleList.eim',
 				this.params,
 			).then((response) => {
@@ -73,7 +73,7 @@ export default {
 		},
 		// 역할코드 목록 조회
 		searchRoleCdList() {
-			this.doPost('/sys/menuRoleMng/searchRoleCdList.eim', this.params).then(
+			this.doPostJson('/sys/menuRoleMng/searchRoleCdList.eim', this.params).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						this.codes.roleCdList = response.data.rtnData.resultList;
@@ -155,7 +155,7 @@ export default {
 				roleCd: this.params.roleCd,
 				insertList: insertList,
 			};
-			this.doPost('/sys/menuRoleMng/saveMenuRoleList.eim', params).then(
+			this.doPostJson('/sys/menuRoleMng/saveMenuRoleList.eim', params).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						this.alert('저장 완료되었습니다');
