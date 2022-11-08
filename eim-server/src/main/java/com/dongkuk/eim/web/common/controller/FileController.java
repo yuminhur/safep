@@ -80,6 +80,8 @@ public class FileController {
 				resource = new FileUrlResource(file.get("serverFilePath") + File.separator + file.get("serverFileNm"));
 			} catch (MalformedURLException e) {
 				e.printStackTrace();
+				log.error("파일 다운로드 중 오류가 발생하였습니다.", e);
+				return ResponseEntity.notFound().build();
 			}
 
 			String encodedFileName = UriUtils.encode((String) file.get("originalFileNm"), StandardCharsets.UTF_8);

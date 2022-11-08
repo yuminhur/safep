@@ -63,10 +63,10 @@ public class EsgDataSheetController {
 		paramMap = new HashMap<>();
 		paramMap.put("useYn", "Y");
 		paramMap.put("delYn", "N");
-		List<Map<String, Object>> indices = indexService.getIndices(paramMap);
+		List<Map<String, Object>> indexList = indexService.getIndices(paramMap);
 
 		paramMap = new HashMap<>();
-		List<Integer> paramIndexSeq = indices.stream().map(m -> Integer.valueOf(m.get("indexSeq").toString())).collect(Collectors.toList());
+		List<Integer> paramIndexSeq = indexList.stream().map(m -> Integer.valueOf(m.get("indexSeq").toString())).collect(Collectors.toList());
 		List<String> paramYears = years.stream().map(m -> (String) m.get("year")).collect(Collectors.toList());
 		paramMap.put("indexSeqs", paramIndexSeq);
 		paramMap.put("years", paramYears);
@@ -81,7 +81,7 @@ public class EsgDataSheetController {
 		Map<String, Object> rtnMap = new HashMap<>();
 		rtnMap.put("years", years);
 		rtnMap.put("categories", categories);
-		rtnMap.put("indices", indices);
+		rtnMap.put("indexList", indexList);
 		rtnMap.put("indexYears", indexYears);
 		rtnMap.put("unitCodes", unitCodes);
 		rtnMap.put("files", files);

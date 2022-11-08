@@ -28,8 +28,8 @@ public class IndexController {
 
 	// 인덱스 > 목록 조회
 	@RequestMapping("/getIndices.eim")
-	public RtnMsg<Map<String, Object>> getIndices(@RequestBody Map<String, Object> params) throws BizException {
-		List<Map<String, Object>> list = service.getIndices(params);
+	public RtnMsg<Map<String, Object>> getIndices(@RequestBody Map<String, Object> param) throws BizException {
+		List<Map<String, Object>> list = service.getIndices(param);
 		Map<String, Object> rtnMap = new HashMap<>();
 		rtnMap.put("list", list);
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
@@ -38,9 +38,9 @@ public class IndexController {
 	}
 
 	// 인덱스 > 목록 저장
-	@RequestMapping("/saveIndices.eim")
-	public RtnMsg<Map<String, Object>> saveIndices(@RequestBody List<Map<String, Object>> params) throws BizException {
-		service.saveIndices(params);
+	@RequestMapping("/saveIndexList.eim")
+	public RtnMsg<Map<String, Object>> saveIndexList(@RequestBody Map<String, Object> param) throws BizException {
+		service.saveIndexList(param);
 		return new RtnMsg<>();
 	}
 
