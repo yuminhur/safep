@@ -83,19 +83,19 @@ export default {
 </script>
 
 <template>
-	<div class="w1800 center">
+	<div class="w800 center">
 		<div class="border_box_n">
 			<div class="tit_d">연도 관리</div>
 		</div>
 
 		<div class="border_box" style="height: calc(100vh - 345px)">
-			<div class="list_area" style="display: flex; justify-content: center">
-				<DataTable :value="years" style="width: 800px">
+			<div class="list_area">
+				<DataTable :value="years">
 					<Column field="year" header="연도" body-style="font-weight: bold" />
 					<Column
 						field="announceYn"
 						header="공시여부"
-						header-style="width: 18%"
+						header-style="width: 8rem"
 					>
 						<template #body="row">
 							<Dropdown
@@ -108,7 +108,7 @@ export default {
 							/>
 						</template>
 					</Column>
-					<Column field="useYn" header="사용여부" header-style="width: 18%">
+					<Column field="useYn" header="사용여부" header-style="width: 8rem">
 						<template #body="row">
 							<Dropdown
 								v-model="row.data.useYn"
@@ -120,8 +120,8 @@ export default {
 							/>
 						</template>
 					</Column>
-					<Column field="createId" header="등록자" header-style="width: 20%" />
-					<Column field="updateId" header="수정자" header-style="width: 20%" />
+					<Column field="createId" header="등록자" header-style="width: 8rem" />
+					<Column field="updateId" header="수정자" header-style="width: 8rem" />
 					<template #empty>
 						{{ noDataBase }}
 					</template>

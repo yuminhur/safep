@@ -11,9 +11,9 @@ import Row from 'primevue/row';
 import ColumnGroup from 'primevue/columngroup';
 import Column from 'primevue/column';
 import Checkbox from 'primevue/checkbox';
-import Button from 'primevue/button';
-import Textarea from 'primevue/textarea';
-import Dialog from 'primevue/dialog';
+import PButton from 'primevue/button';
+import PTextarea from 'primevue/textarea';
+import PDialog from 'primevue/dialog';
 import OrgTree from '@/components/common/popup/OrgTree';
 
 export default {
@@ -25,10 +25,10 @@ export default {
 		ColumnGroup,
 		Column,
 		Checkbox,
-		Button,
-		Textarea,
+		PButton,
+		PTextarea,
 		OrgTree,
-		Dialog,
+		PDialog,
 	},
 	data() {
 		return {
@@ -39,7 +39,7 @@ export default {
 			categorySeq: null,
 			keyIssues: [],
 			keyIssueSeq: null,
-			indices: [],
+			indexList: [],
 			noDataBase: '',
 			// 단위
 			unitCodeCds: [],
@@ -62,7 +62,7 @@ export default {
 	},
 	computed: {
 		newList() {
-			return this.indices.filter((o) => o.crud === 'C');
+			return this.indexList.filter((o) => o.crud === 'C');
 		},
 		allChecked: {
 			get: function () {
@@ -104,7 +104,7 @@ export default {
 			await this.getCategories();
 		},
 		initData() {
-			this.indices = [];
+			this.indexList = [];
 
 			if (WebUtil.isNotNull(this.userId)) {
 				this.searchParam.userId = this.userId;
@@ -227,7 +227,7 @@ export default {
 								item.orgNm =
 									this.orgList.find((o) => o.orgId === item.orgId)?.orgNm ?? '';
 							});
-							this.indices = list;
+							this.indexList = list;
 						} else {
 							this.noDataBase = '조회된 데이터가 없습니다.';
 						}
@@ -241,18 +241,21 @@ export default {
 			);
 		},
 		// 저장
-		async saveKeyIssues() {
+		async saveIndexList() {
 			const b = this.validateForm();
 			if (!b) {
 				return false;
 			}
 
-			this.indices.forEach((o, i) => {
+			this.indexList.forEach((o, i) => {
 				o.orderNo = i + 1;
 				if (o.crud === 'U') o.updateId = this.userId;
 			});
 
-			await this.doPost('/esg/saveIndices.eim', this.indices).then(
+			const param = {
+				indexList: this.indexList,
+			};
+			await this.doPost('/esg/saveIndexList.eim', param).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						this.alert('저장되었습니다.');
@@ -268,7 +271,7 @@ export default {
 		},
 		// 유효성 체크
 		validateForm() {
-			const b = this.indices.some((row, i) => {
+			const b = this.indexList.some((row, i) => {
 				if (row.indexNm.trim() === '') {
 					this.alert(i + 1 + ' 번째 행 인덱스명을 입력해 주세요.');
 					return true;
@@ -278,16 +281,16 @@ export default {
 		},
 		// 행추가
 		addRow() {
-			this.indices.push(this.getRowObject());
+			this.indexList.push(this.getRowObject());
 		},
 		// 행삭제
 		delRow() {
-			this.indices = this.indices.filter((item) => item.chkYn === 'N');
+			this.indexList = this.indexList.filter((item) => item.chkYn === 'N');
 		},
 		// row 드래그 시
 		onRowReorder(event) {
 			// console.log(event);
-			this.indices = event.value;
+			this.indexList = event.value;
 		},
 		// 주관부서 선택 팝업
 		openOrgPopup(row) {
@@ -313,9 +316,9 @@ export default {
 			<div class="input_lg">
 				<span class="dot_text">카테고리</span>
 				<Dropdown
+					v-model="categorySeq"
 					type="text"
 					class="p-inputtext-sm mr-2"
-					v-model="categorySeq"
 					:options="categories"
 					option-value="categorySeq"
 					option-label="categoryNm"
@@ -323,9 +326,9 @@ export default {
 				/>
 				<span class="dot_text">키 이슈</span>
 				<Dropdown
+					v-model="keyIssueSeq"
 					type="text"
 					class="p-inputtext-sm"
-					v-model="keyIssueSeq"
 					:options="keyIssues"
 					option-value="keyIssueSeq"
 					option-label="keyIssueNm"
@@ -345,11 +348,11 @@ export default {
 			</div>
 
 			<div class="list_area">
-				<DataTable :value="indices" @rowReorder="onRowReorder">
+				<DataTable :value="indexList" @row-reorder="onRowReorder">
 					<ColumnGroup type="header">
 						<Row>
-							<Column />
-							<Column>
+							<Column style="width: 3%" />
+							<Column style="width: 3%">
 								<template #header>
 									<Checkbox
 										v-model="allChecked"
@@ -358,15 +361,15 @@ export default {
 									/>
 								</template>
 							</Column>
-							<Column header="카테고리명" />
-							<Column header="키 이슈명" />
-							<Column header="인덱스명" />
-							<Column header="Index 정의 및 참고사항" />
-							<Column header="단위" />
-							<Column header="주관부서" />
-							<Column header="사용여부" />
-							<Column header="등록자" />
-							<Column header="수정자" />
+							<Column header="카테고리명" style="width: 8%" />
+							<Column header="키 이슈명" style="width: 8%" />
+							<Column header="인덱스명" style="width: 14%" />
+							<Column header="Index 정의 및 참고사항" style="width: 22%" />
+							<Column header="단위" style="width: 6%" />
+							<Column header="주관부서" style="width: 14%" />
+							<Column header="사용여부" style="width: 6%" />
+							<Column header="등록자" style="width: 8%" />
+							<Column header="수정자" style="width: 8%" />
 						</Row>
 					</ColumnGroup>
 					<Column
@@ -377,11 +380,11 @@ export default {
 					<Column>
 						<template #body="row">
 							<Checkbox
+								v-if="row.data.crud === 'C'"
 								v-model="row.data.chkYn"
 								true-value="Y"
 								false-value="N"
 								:binary="true"
-								v-if="row.data.crud == 'C'"
 							/>
 						</template>
 					</Column>
@@ -400,9 +403,9 @@ export default {
 					</Column>
 					<Column field="indexDesc">
 						<template #body="row">
-							<Textarea
+							<PTextarea
 								v-model="row.data.indexDesc"
-								:autoResize="true"
+								:auto-resize="true"
 								rows="1"
 								cols="30"
 								maxlength="1000"
@@ -431,7 +434,7 @@ export default {
 								disabled
 								style="width: 12em"
 							/>
-							<Button
+							<PButton
 								label="선택"
 								class="p-button-sm p-button-secondary p-button-outlined"
 								@click="openOrgPopup(row.data)"
@@ -457,26 +460,30 @@ export default {
 					</template>
 				</DataTable>
 			</div>
-			<a href="#none" class="btn_save" @click.prevent="saveKeyIssues()">저장</a>
+			<a href="#none" class="btn_save" @click.prevent="saveIndexList()">저장</a>
 		</div>
 	</div>
 
 	<!--	<DynamicDialog></DynamicDialog>-->
-	<Dialog v-model:visible="isOpenOrgPopup" header="주관부서 선택" :modal="true">
+	<PDialog
+		v-model:visible="isOpenOrgPopup"
+		header="주관부서 선택"
+		:modal="true"
+	>
 		<OrgTree v-model="selectedOrgs" />
 		<template #footer>
-			<Button
+			<PButton
 				label="선택"
 				icon="pi pi-check"
-				@click="selectOrg"
 				class="p-btn-color-s"
+				@click="selectOrg"
 			/>
-			<Button
+			<PButton
 				label="닫기"
 				icon="pi pi-times"
 				class="p-button-text p-btn-color-c"
 				@click="closeOrgPopup"
 			/>
 		</template>
-	</Dialog>
+	</PDialog>
 </template>

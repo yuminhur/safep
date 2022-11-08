@@ -65,18 +65,7 @@ export default {
 	},
 	methods: {
 		init() {
-			this.initData();
 			this.getList();
-		},
-		initData() {
-			this.categories = [];
-
-			if (WebUtil.isNotNull(this.userId)) {
-				this.searchParam.userId = this.userId;
-			} else {
-				alert('로그인 사용자 정보 입수 실패');
-				return false;
-			}
 		},
 		getRowObject() {
 			return {
@@ -94,7 +83,6 @@ export default {
 		async getList() {
 			await this.doPost('/esg/getCategories.eim', this.searchParam).then(
 				(response) => {
-					this.initData();
 					this.noDataBase = '';
 
 					if (response.data.rtnCd === '00') {
@@ -169,15 +157,15 @@ export default {
 </script>
 
 <template>
-	<div class="w1800 center">
+	<div class="w1000 center">
 		<div class="border_box_n">
 			<div class="tit_d">카테고리 관리</div>
 			<div class="input_lg">
 				<span class="dot_text">카테고리명</span>
 				<InputText
 					type="text"
-					class="p-inputtext-sm"
 					v-model="searchParam.categoryNm"
+					class="p-inputtext-sm"
 					@keyup.enter="getList()"
 				/>
 				<a href="#none" @click.prevent="getList()">검색</a>
@@ -198,8 +186,8 @@ export default {
 				<DataTable :value="categories" @row-reorder="onRowReorder">
 					<ColumnGroup type="header">
 						<Row>
-							<Column style="width: 3rem" />
-							<Column style="width: 7%">
+							<Column style="width: 4rem" />
+							<Column style="width: 4rem">
 								<template #header>
 									<Checkbox
 										v-model="allChecked"
@@ -209,9 +197,9 @@ export default {
 								</template>
 							</Column>
 							<Column header="카테고리명" />
-							<Column header="사용여부" />
-							<Column header="등록자" />
-							<Column header="수정자" />
+							<Column header="사용여부" style="width: 8rem" />
+							<Column header="등록자" style="width: 8rem" />
+							<Column header="수정자" style="width: 8rem" />
 						</Row>
 					</ColumnGroup>
 					<Column :row-reorder="true" :reorderable-column="false" />
@@ -221,8 +209,8 @@ export default {
 								v-model="row.data.chkYn"
 								true-value="Y"
 								false-value="N"
-								:binary="true"
 								v-if="row.data.crud == 'C'"
+								:binary="true"
 							/>
 						</template>
 					</Column>

@@ -27,7 +27,7 @@ export default {
 </script>
 
 <template>
-	<section>
+	<section class="admin-main">
 		<router-view></router-view>
 		<Loading />
 		<AlertDialog />

@@ -23,16 +23,25 @@ ul {
 table tr {
 	padding: 0;
 }
+.w1000 {
+	width: 1000px;
+	margin: auto;
+}
 .w1200 {
 	width: 1200px;
 	margin: auto;
+}
+.admin-main .w800,
+.admin-main .w1000,
+.admin-main .w1200 {
+	padding: 20px;
 }
 .w1800 {
 	width: 100%;
 	margin: auto;
 	padding: 20px;
 }
-.w1800 .tit_d {
+.admin-main .tit_d {
 	margin-bottom: 15px;
 }
 .w1600 {
@@ -1162,7 +1171,7 @@ table tr td {
 	font-size: 14px;
 	color: #6c757d;
 }
-.header_btns{
+.header_btns {
 	margin-top: 10px;
 }
 .header_btns .table_icons {
@@ -1471,22 +1480,22 @@ table tr td {
 	overflow: hidden;
 }
 
-.txtbx-margin{
+.txtbx-margin {
 	margin-right: 10px;
 }
 
-.p-btn-color-s{
+.p-btn-color-s {
 	background-color: #002452;
 }
-.p-btn-color-s:enabled:hover{
+.p-btn-color-s:enabled:hover {
 	border: 1px solid #002452 !important;
 }
 
-.p-button-text.p-btn-color-c{
+.p-button-text.p-btn-color-c {
 	border: 1px solid #002452;
 	color: #002452;
 }
-.p-button.p-button-text:enabled:hover{
+.p-button.p-button-text:enabled:hover {
 	border: 1px solid #002452;
 	color: #002452;
 }
@@ -1820,6 +1829,6 @@ table tr td {
 	margin-bottom: 10px;
 }
 
-.p-inputtext-sm .p-inputtext{
+.p-inputtext-sm .p-inputtext {
 	font-size: 12px;
 }

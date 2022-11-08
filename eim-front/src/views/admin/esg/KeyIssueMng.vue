@@ -204,7 +204,7 @@ export default {
 </script>
 
 <template>
-	<div class="w1800 center">
+	<div class="w1000 center">
 		<div class="border_box_n">
 			<div class="tit_d">키 이슈 관리</div>
 			<div class="input_lg">
@@ -216,7 +216,7 @@ export default {
 					:options="categories"
 					option-value="categorySeq"
 					option-label="categoryNm"
-					style="width: 20em"
+					style="width: 16em"
 				/>
 			</div>
 		</div>
@@ -232,11 +232,11 @@ export default {
 			</div>
 
 			<div class="list_area">
-				<DataTable :value="keyIssues" @rowReorder="onRowReorder">
+				<DataTable :value="keyIssues" @row-reorder="onRowReorder">
 					<ColumnGroup type="header">
 						<Row>
-							<Column />
-							<Column style="width: 7%">
+							<Column style="width: 4rem" />
+							<Column style="width: 4rem">
 								<template #header>
 									<Checkbox
 										v-model="allChecked"
@@ -245,11 +245,11 @@ export default {
 									/>
 								</template>
 							</Column>
-							<Column header="카테고리명" />
+							<Column header="카테고리명" style="width: 10rem" />
 							<Column header="키 이슈명" />
-							<Column header="사용여부" />
-							<Column header="등록자" />
-							<Column header="수정자" />
+							<Column header="사용여부" style="width: 8rem" />
+							<Column header="등록자" style="width: 8rem" />
+							<Column header="수정자" style="width: 8rem" />
 						</Row>
 					</ColumnGroup>
 					<Column

@@ -21,7 +21,7 @@ export default {
 			years: [],
 			categories: [],
 			keyIssues: [],
-			indices: [],
+			indexList: [],
 			noDataBase: '',
 		};
 	},
@@ -45,11 +45,11 @@ export default {
 					if (response.data.rtnCd === '00') {
 						const years = response.data.rtnData.years;
 						const categories = response.data.rtnData.categories;
-						const indices = response.data.rtnData.indices;
+						const indexList = response.data.rtnData.indexList;
 						const indexYears = response.data.rtnData.indexYears;
 						const files = response.data.rtnData.files;
 
-						indices.forEach((row) => {
+						indexList.forEach((row) => {
 							years.forEach((y) => {
 								const data = indexYears.find(
 									(iy) => iy.indexSeq === row.indexSeq && iy.year === y.year,
@@ -70,7 +70,7 @@ export default {
 						this.years = years;
 						this.categories = categories;
 						this.keyIssues = response.data.rtnData.keyIssues;
-						this.indices = indices;
+						this.indexList = indexList;
 					} else {
 						this.alert(response.data.rtnMsg);
 					}
@@ -170,7 +170,7 @@ export default {
 							</tr>
 						</thead>
 						<tbody>
-							<template v-for="item in indices">
+							<template v-for="item in indexList">
 								<tr
 									v-if="item.categorySeq === c.categorySeq"
 									:key="item.indexSeq"

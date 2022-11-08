@@ -613,7 +613,7 @@ export default {
 					></a>
 				</div>
 				<div class="list_area_r">
-					<DataTable :value="gridDetl" @rowReorder="onRowReorder">
+					<DataTable :value="gridDetl" @row-reorder="onRowReorder">
 						<ColumnGroup type="header">
 							<Row>
 								<Column style="width: 3rem" />
