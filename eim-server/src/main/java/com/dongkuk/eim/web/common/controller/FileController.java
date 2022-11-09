@@ -3,9 +3,7 @@ package com.dongkuk.eim.web.common.controller;
 import com.dongkuk.eim.api.domain.RtnMsg;
 import com.dongkuk.eim.exception.BizException;
 import com.dongkuk.eim.web.common.service.FileService;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.apache.poi.ss.formula.functions.T;
+import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.FileUrlResource;
 import org.springframework.core.io.Resource;
@@ -23,11 +21,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+@Log4j2
 @RestController
 @RequestMapping("/common")
 public class FileController {
-
-	private final Logger log = LogManager.getLogger(this.getClass());
 
 	@Autowired
 	private FileService service;
@@ -44,8 +41,7 @@ public class FileController {
 
 	@RequestMapping("/uploadFiles.eim")
 	public RtnMsg<Map<String, Object>> uploadFiles(@RequestPart MultipartFile[] files, @RequestParam Map<String, Object> param) throws BizException {
-
-		log.error("파일 업로드: {}", files);
+		log.info("파일 업로드: {}", files);
 
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
 		List<Map<String, Object>> list = null;

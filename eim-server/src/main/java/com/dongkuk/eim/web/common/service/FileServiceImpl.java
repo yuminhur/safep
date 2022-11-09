@@ -1,8 +1,7 @@
 package com.dongkuk.eim.web.common.service;
 
 import com.dongkuk.eim.exception.BizException;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+import lombok.extern.log4j.Log4j2;
 import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -11,17 +10,15 @@ import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.Resource;
-import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.*;
 
+@Log4j2
 @Service
 public class FileServiceImpl implements FileService {
-
-	private final Logger log = LogManager.getLogger(this.getClass());
 
 	@Resource(name = "sqlSessionTemplate")
 	private SqlSessionTemplate dao;
@@ -44,7 +41,7 @@ public class FileServiceImpl implements FileService {
 		// parent directory를 찾는다.
 		Path directory = Paths.get(ABSOLUTE_PATH).toAbsolutePath().normalize();
 		try {
-		// directory 해당 경로까지 디렉토리를 모두 만든다.
+			// directory 해당 경로까지 디렉토리를 모두 만든다.
 			Files.createDirectories(directory);
 		} catch (IOException e) {
 			log.error("파일 저장 중 오류가 발생하였습니다.", e);
@@ -81,7 +78,6 @@ public class FileServiceImpl implements FileService {
 //			// 파일을 불러올 때 사용할 파일 경로
 //			String filePath = ABSOLUTE_PATH + File.separator;
 //			Path path = Paths.get(filePath).toAbsolutePath();
-
 
 
 //			try {
