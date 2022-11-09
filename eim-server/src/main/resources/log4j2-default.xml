@@ -35,16 +35,7 @@
 			<AppenderRef ref="console"/>
 			<AppenderRef ref="file"/>
 		</Root>
-
-		<!-- 스프링 프레임워크에서 찍는건 level을 info로 설정 -->
-		<!--		<logger name="org.springframework" level="debug" additivity="false">-->
-		<!--			<AppenderRef ref="console"/>-->
-		<!--			<AppenderRef ref="file"/>-->
-		<!--		</logger>-->
-
-		<!-- rolling file에는 debug, console에는 info 분리하여 처리 가능하다. -->
-		<Logger name="com.dongkuk.eim" level="trace" />
-
+		<Logger name="com.dongkuk.eim" level="trace"/>
 	</Loggers>
 
 </Configuration>
