@@ -3,6 +3,7 @@ package com.dongkuk.eim.web.esg.controller;
 import com.dongkuk.eim.api.domain.RtnMsg;
 import com.dongkuk.eim.exception.BizException;
 import com.dongkuk.eim.web.esg.service.IndexService;
+import lombok.extern.log4j.Log4j2;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,10 +19,9 @@ import java.util.Map;
  * ESG 지표 관리 API > 인덱스
  */
 @RestController
+@Log4j2
 @RequestMapping("/esg")
 public class IndexController {
-
-	private final Logger log = LogManager.getLogger(this.getClass());
 
 	@Autowired
 	private IndexService service;

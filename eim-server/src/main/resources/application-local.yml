@@ -7,9 +7,10 @@ spring:
       eim:
         driver-class-name: com.tmax.tibero.jdbc.TbDriver
         jdbc-url: jdbc:tibero:thin:@172.31.1.25:5858:DASSET
-        #        jdbc-url: jdbc:tibero:thin:@172.31.1.9:4848:ASSET
+#        jdbc-url: jdbc:tibero:thin:@172.31.1.9:4848:ASSET
         username: SHEM_EIM
         password: SHEM_EIM_DEV
+#        password: shem_eim_2022
         connection-test-query: SELECT 1 FROM DUAL
       main:
         driver-class-name: com.tmax.tibero.jdbc.TbDriver
