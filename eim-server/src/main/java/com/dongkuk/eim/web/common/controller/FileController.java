@@ -40,7 +40,7 @@ public class FileController {
 	}
 
 	@RequestMapping("/uploadFiles.eim")
-	public RtnMsg<Map<String, Object>> uploadFiles(@RequestPart MultipartFile[] files, @RequestParam Map<String, Object> param) throws BizException {
+	public RtnMsg<Map<String, Object>> uploadFiles(@RequestParam MultipartFile[] files, @RequestParam Map<String, Object> param) throws BizException {
 		log.info("파일 업로드: {}", files);
 
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();

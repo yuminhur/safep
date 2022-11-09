@@ -17,7 +17,7 @@ import java.io.InputStream;
 import java.util.Arrays;
 import java.util.List;
 
-@Component
+// @Component
 @Log4j2
 public class LoggingFilter extends OncePerRequestFilter {
 
@@ -25,6 +25,7 @@ public class LoggingFilter extends OncePerRequestFilter {
 	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
 //		MDC.put("traceId", UUID.randomUUID().toString());
 		if (isAsyncDispatch(request)) {
+//		if (isAsyncDispatch(request) || request.getContentType().startsWith(MediaType.MULTIPART_FORM_DATA_VALUE)) {
 			filterChain.doFilter(request, response);
 		} else {
 			doFilterWrapped(new RequestWrapper(request), new ResponseWrapper(response), filterChain);
@@ -36,6 +37,8 @@ public class LoggingFilter extends OncePerRequestFilter {
 		try {
 			logRequest(request);
 			filterChain.doFilter(request, response);
+		} catch (Exception e) {
+			log.error("doFilterWrapped 오류", e);
 		} finally {
 			logResponse(response);
 			response.copyBodyToResponse();
