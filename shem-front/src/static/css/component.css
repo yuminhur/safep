@@ -186,16 +186,20 @@
 .p-tabview .p-tabview-panels {padding:1rem 0 0 0}
 
 /*fileupload*/
-.p-fileupload .p-fileupload-buttonbar .p-button {font-size:12px;margin-right:0;padding:0.4rem;background-color:#F4F4F4;color:#6C757D;border:1px solid #DEDEDE;margin-left:10px;margin-top:10px;}
+.p-fileupload .p-fileupload-buttonbar .p-button{font-size:12px;margin-right:0;padding:0.3rem;background-color:#F4F4F4;color:#6C757D;border:1px solid #DEDEDE;margin-right:10px;margin-top:10px;}
 .p-fileupload .p-fileupload-buttonbar .p-button:hover {background-color: #9B9B9B;color:#fff;}
-.p-fileupload .p-fileupload-buttonbar {background-color: #fff;padding:0px;border-color:#e3e3e3;}
-.p-fileupload .p-fileupload-content {height:110px;border-top:0px;border-color:#e3e3e3;overflow-y:auto;padding:0.8rem;}
-.p-fileupload .p-fileupload-content .card {width:52px;float:left;margin-right:10px;}
+.p-fileupload .p-fileupload-buttonbar {background-color: #fff;padding:0px;border-color:#e3e3e3;display:flex;justify-content: flex-end;}
+.atchfile .p-fileupload .p-fileupload-content {height:100px !important;}
+.p-fileupload .p-fileupload-content {height:300px;border-top:0px;border-color:#e3e3e3;overflow-y:auto;padding:0.8rem;}
+.p-fileupload .p-fileupload-content .card {width:252.5px;height:252.5px;float:left;margin-right:10px;}
+.p-fileupload .p-fileupload-content .card:last-child {margin-right:0px;}
+.p-fileupload .p-fileupload-content .card img {width:100%;height:252.5px;}
 .p-button.p-button-secondary.p-button-text .pi {font-size:10px;}
 .p-fileupload-content .p-progressbar[data-v-496e6a2b] {display:none;}
 .p-fileupload-content-body[data-v-df5a9a82] {display:none;}
 .p-badge.p-badge-warning {display:none;}
 .p-fileupload {position:relative;}
+.p-button .p-button-icon-left {margin-right:0.2rem;font-size:10px;}
 
 /*editor*/
 .ql-toolbar.ql-snow {border-radius:3px 3px 0px 0px;border:1px solid #e3e3e3 !important;}

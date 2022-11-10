@@ -14,7 +14,7 @@
             </div>
             <!-- <Textarea :disabled="disableYn" placeholder="제안 내용" v-model="prpsInfo.prpsCntn"></Textarea> -->
         </div>
-        <div class="right">
+        <div class="right" style="margin-bottom:20px;">
             <div class="dot_text tit_bottom">사진</div>
             <FileUpload
                 :multiple="true"
@@ -27,7 +27,6 @@
                 accept="image/*"></FileUpload >
         </div>
     </div>
-    <div class="line" style="margin:20px 0px;"></div>
 </template>
 
 <script>

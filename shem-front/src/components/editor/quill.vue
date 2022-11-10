@@ -1,7 +1,7 @@
 <template>
     <quillEditor 
-      style="  min-height: 110px !important;
-               max-height: 110px;
+      style="  min-height: 295px !important;
+               max-height: 295px;
                overflow: hidden;
                overflow-y: scroll;
                overflow-x: scroll;"
@@ -30,7 +30,7 @@
     setup() {
       const state = reactive({
         editorOption: {
-          placeholder: '이곳에 글을 작성해 주세요',
+          placeholder: '신고내용을 작성해주세요.',
           modules: {
             toolbar: [
             // ['bold', 'italic', 'underline', 'strike'],        // toggled buttons
