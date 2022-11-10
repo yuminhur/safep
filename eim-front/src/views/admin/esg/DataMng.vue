@@ -424,7 +424,12 @@ export default {
 
 			// create a sheet with the first row and column frozen
 			const worksheet = workbook.addWorksheet('My Sheet', {
-				views: [{ state: 'frozen', xSplit: 1 }],
+				views: [
+					{
+						state: 'frozen',
+						xSplit: 1,
+					},
+				],
 				headerFooter: {
 					firstHeader: 'Hello Exceljs',
 					firstFooter: 'Hello World',
@@ -432,10 +437,22 @@ export default {
 			});
 
 			const rawData = [
-				{ header: 'order_id', data: ['12345678', '12345679', '12345680'] },
-				{ header: 'store_id', data: ['storeA', 'storeB', 'storeC'] },
-				{ header: 'country_id', data: ['KR', 'KR', 'KR'] },
-				{ header: 'price', data: ['15000', '10000', '20000'] },
+				{
+					header: 'order_id',
+					data: ['12345678', '12345679', '12345680'],
+				},
+				{
+					header: 'store_id',
+					data: ['storeA', 'storeB', 'storeC'],
+				},
+				{
+					header: 'country_id',
+					data: ['KR', 'KR', 'KR'],
+				},
+				{
+					header: 'price',
+					data: ['15000', '10000', '20000'],
+				},
 			];
 
 			rawData.forEach((data, index) => {
@@ -453,84 +470,75 @@ export default {
 			try {
 				const list = await this.getDataSheetInfo();
 
-				// 엑셀 생성
+				/*
+				 * ExcelJS
+				 * https://github.com/exceljs/exceljs
+				 */
+
 				const workbook = new ExcelJS.Workbook();
-				// 생성자
 				workbook.creator = 'ESG 지표관리 시스템';
-				// 최종 수정자
 				workbook.lastModifiedBy = 'ESG 지표관리 시스템';
-				// 생성일(현재 일자로 처리)
-				workbook.created = new Date();
-				// 수정일(현재 일자로 처리)
-				workbook.modified = new Date();
+				const d = new Date();
+				workbook.created = d;
+				workbook.modified = d;
 
-				// addWorksheet() 함수를 사용하여 엑셀 시트를 추가한다.
-				// 엑셀 시트는 순차적으로 생성된다.
-				workbook.addWorksheet('ESG Data');
-				// workbook.addWorksheet('Sheet Two');
-				// workbook.addWorksheet('Sheet Three');
+				workbook.addWorksheet('ESG Data', {
+					views: [{ state: 'frozen', xSplit: 0, ySplit: 1 }],
+					properties: {
+						// outlineLevelCol: 2,
+						// outlineLevelRow: 2,
+					},
+				});
 
-				// 엑셀 시트를 접근하는 방법은 세 가지 방법이 존재한다.
-				// 1. getWorksheet() 함수에서 시트 명칭 전달
 				const sheetOne = workbook.getWorksheet('ESG Data');
-				// 2. getWorksheet() 함수에서 시트 인덱스 전달
-				// const sheetTwo = workbook.getWorksheet(1);
-				// 3. 대괄호 표기법
-				// const sheetThree = workbook.worksheets[2];
-				// removeWorksheet() 함수를 사용하여 엑셀 시트를 제거한다.
-				// workbook.removeWorksheet(sheetThree.id);
 
 				// 컬럼 설정
 				// header: 엑셀에 표기되는 이름
-				// key: 컬럼을 접근하기 위한 key
-				// hidden: 숨김 여부
-				// width: 컬럼 넓이
 				sheetOne.columns = [
-					{ header: '카테고리', key: 'categoryNm', width: 10 },
-					{ header: 'Key Issue', key: 'keyIssueNm', width: 10 },
-					{ header: 'Index', key: 'indexNm', width: 10 },
+					{
+						header: '카테고리',
+						key: 'categoryNm',
+						width: 16,
+					},
+					{
+						header: 'Key Issue',
+						key: 'keyIssueNm',
+						width: 20,
+					},
+					{
+						header: 'Index',
+						key: 'indexNm',
+						width: 30,
+					},
 					{
 						header: 'Index 정의 및 참고사항',
 						key: 'indexDesc',
-						width: 30,
-						// 스타일 설정
-						// style: {
-						// 	// Font 설정
-						// 	font: { name: 'Arial Black', size: 20 },
-						// 	// Borders 설정
-						// 	border: {
-						// 		top: { style: 'thin', color: { argb: 'FF00FF00' } },
-						// 		left: { style: 'thin', color: { argb: 'FF00FF00' } },
-						// 		bottom: { style: 'thin', color: { argb: 'FF00FF00' } },
-						// 		right: { style: 'thin', color: { argb: 'FF00FF00' } },
-						// 	},
-						// 	// Fills 설정
-						// 	fill: {
-						// 		type: 'pattern',
-						// 		fgColor: { argb: 'FFFFFF00' },
-						// 		bgColor: { argb: 'FF0000FF' },
-						// 	},
-						// },
+						width: 60,
 					},
-					{ header: '단위', key: 'unitCodeNm', width: 4 },
+					{
+						header: '단위',
+						key: 'unitCodeNm',
+						width: 10,
+					},
+					...this.yearList.map((y) => ({
+						header: y.header,
+						key: y.field,
+						width: 14,
+					})),
+					{
+						header: 'File',
+						key: 'fileNm',
+						width: 20,
+					},
+					{
+						header: 'Link',
+						key: 'linkUrl',
+						width: 40,
+					},
 				];
 
-				const borderStyle = {
-					top: { style: 'thin' },
-					left: { style: 'thin' },
-					bottom: { style: 'thin' },
-					right: { style: 'thin' },
-				};
-
-				list.forEach((item, index) => {
+				list.forEach((item) => {
 					sheetOne.addRow(item);
-
-					// // 추가된 행의 컬럼 설정(헤더와 style이 다를 경우)
-					// for (let loop = 1; loop <= 4; loop++) {
-					// 	const col = sheetOne.getRow(index + 2).getCell(loop);
-					// 	col.border = borderStyle;
-					// 	col.font = { name: 'Arial Black', size: 40 };
-					// }
 				});
 
 				workbook.xlsx.writeBuffer().then((data) => {
@@ -540,7 +548,7 @@ export default {
 					const url = window.URL.createObjectURL(blob);
 					const anchor = document.createElement('a');
 					anchor.href = url;
-					anchor.download = `테스트.xlsx`;
+					anchor.download = `ESG_Data_Sheet.xlsx`;
 					anchor.click();
 					window.URL.revokeObjectURL(url);
 				});
@@ -567,7 +575,10 @@ export default {
 									(iy) => iy.indexSeq === row.indexSeq && iy.year === y.year,
 								);
 								// row.unitNm = this.getUnitCodeNm(item);
-								row['data_' + y.year] = this.getIndexYearText(item);
+								row['data_' + y.year] = this.getIndexYearText(
+									row.dataType,
+									item,
+								);
 							});
 							const file = files.find(
 								(o) => Number(o.fileGroupKey) === row.indexSeq,
@@ -585,32 +596,36 @@ export default {
 					}
 				},
 			);
-			console.log(indexList);
 			return indexList;
 		},
 		getUnitCodeNm(item) {
 			return item.unitCodeCd === 'NONE' ? '' : item.unitCodeNm;
 		},
-		getIndexYearText(item, year) {
+		getIndexYearText(dataType, item) {
 			let r = '';
-			if (item) {
-				const data = item?.['data_' + year];
-				switch (item.dataType) {
-					case 'TXT':
-						r = data ?? '';
-						break;
-					case 'NUM':
-						r = data != null ? this.$numeral(data).format('0,0[.][000]') : null;
-						break;
-					case 'CHK':
-						r = data === 'Y' ? '✓' : '';
-						break;
-					case 'NON':
-						r = null;
-						break;
-				}
+			const data = item?.dataText;
+			switch (dataType) {
+				case 'TXT':
+					r = data ?? '';
+					break;
+				case 'NUM':
+					r = data != null ? this.$numeral(data).format('0,0[.][000]') : null;
+					break;
+				case 'CHK':
+					r = data === 'Y' ? '✓' : '';
+					break;
+				case 'NON':
+					r = null;
+					break;
 			}
 			return r;
+		},
+
+		/**
+		 * SAP 연동
+		 */
+		getDataFromSAP() {
+			alert('개발 중');
 		},
 	},
 };
@@ -647,7 +662,17 @@ export default {
 				/>
 			</div>
 			<div style="text-align: right">
-				<PButton @click="exportFile">ESG Data Sheet 엑셀 다운로드</PButton>
+				<PButton
+					class="p-button-sm p-button-success p-button-outlined"
+					@click="exportFile"
+					>ESG Data Sheet 엑셀 다운로드</PButton
+				>
+				<PButton
+					class="p-button-sm p-button-danger"
+					@click="getDataFromSAP"
+					style="margin-left: 0.4rem"
+					>SAP 연동</PButton
+				>
 			</div>
 		</div>
 
