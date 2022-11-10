@@ -28,8 +28,10 @@
                 </Dropdown>
             </li>
             <li class="myimpr">
+                <!--
                 <div class="dot_text">본인개선여부</div>
                 <Checkbox   :disabled="disableYn" v-model="prpsInfo.myImprYn" value="Y" :binary="true" true-value="Y" false-value="N" @change="changeMyImprYn()"/>
+                -->
             </li>
         </ul>
         <div class="line"></div>

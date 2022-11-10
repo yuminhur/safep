@@ -4,10 +4,10 @@
             <div class="tit_a center">신고 및 제보하기</div>
             <br>
             <div class="border_box_n" style="padding:40px;line-height:30px;">
-                <span class="dot_text">실명의 경우 처리결과 확인 및 회신을 위해서는 이름, 이메일, 연락처, 비밀번호가 필요합니다.</span><br>
-                <span class="dot_text">제보하신 내용은 철저히 보호되며 공명하게 처리하겠습니다.</span><br>
-                <span class="dot_text">자료가 부정하거나 사실에 근거하지 않은 비방글은 처리되지 않으니 구체적으로 작성하여 주시기 바랍니다.</span><br>
-                <span class="dot_text">제보내용을 조사하는 과정에서 사실확인을 위한 구체적인 추가정보가 필요할 수 있습니다.</span>
+                <span class="dot_text">안전신문고는 전 근로자를 대상으로 하는 동국제강의 안전보건에 관한 제보 공간으로, 제보사항은 안전보건의 목적으로만 활용됩니다.</span><br>
+                <span class="dot_text">근로자의 소중한 안전신고를 통해 동국제강의 안전보건 수준 향상에 활용하고자 하오니 적극적인 협조바랍니다.</span><br>
+                <span class="dot_text">제목과 내용은 접수 후 수정 등이 불가능하므로 다시 확인하시고 신청해 주시기 바랍니다.</span><br>
+                <span class="dot_text">자료가 부정하거나 사실에 근거하지 않은 내용은 처리되지 않으니 구체적으로 작성하여 주시기 바랍니다.</span>
             </div>
             <div class="border_box" style="padding:35px 45px;">
                 <!-- 사용자정보
