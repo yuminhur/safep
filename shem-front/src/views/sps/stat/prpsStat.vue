@@ -3,28 +3,28 @@
    <div class="w1800 center">
         <ul class="progress_status">
             <li>
-                <div><img :src="require('@/static/img/custom/accept.png')" /></div>
+                <div><img :src="require('@/static/img/custom/report.png')" /></div>
                 <div>
                     <span>신고</span>
                     <a><b>1</b>&nbsp;건</a>
                 </div>
             </li>
             <li>
-                <div><img :src="require('@/static/img/custom/register.png')" /></div>
+                <div><img :src="require('@/static/img/custom/accept.png')" /></div>
                 <div>
                     <span>접수</span>
                     <a><b>2</b>&nbsp;건</a>
                 </div>
             </li>
             <li>
-                <div><img :src="require('@/static/img/custom/ongoing.png')" /></div>
+                <div><img :src="require('@/static/img/custom/action.png')" /></div>
                 <div>
                     <span>진행</span>
                     <a><b>3</b>&nbsp;건</a>
                 </div>
             </li>
             <li>
-                <div><img :src="require('@/static/img/custom/complete.png')" /></div>
+                <div><img :src="require('@/static/img/custom/completion.png')" /></div>
                 <div>
                     <span>완료</span>
                     <a><b>5</b>&nbsp;건</a>
