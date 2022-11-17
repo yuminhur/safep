@@ -1,6 +1,6 @@
 <template>
     <div class="report_form">
-        <!--<h1>사용자 정보 userInfo</h1>-->
+        <!--
         <ul>
             <li>
                 <span class="dot_text">제안일자</span>
@@ -22,12 +22,28 @@
                 <InputText  :disabled="disableYn" v-model="prpsInfo.blngOrgNm1" type="text" />
             </li>        
             <li>   
-                <span class="dot_text">소속팀</span>
+                <span class="dot_text">소속</span>
                 <InputText  :disabled="disableYn" v-model="prpsInfo.blngOrgNm2" type="text" />
             </li>
             <li>
                 <span class="dot_text">소속파트</span>
                 <InputText  :disabled="disableYn" v-model="prpsInfo.blngOrgNm3" type="text" />
+            </li>
+        </ul>
+        -->
+         <ul>
+            <li>
+                <span class="dot_text">제안자</span>
+                <InputText  :disabled="disableYn" v-model="prpsInfo.prpsUserNm" type="text" />
+            </li>
+            <li>
+                <span class="dot_text">소속</span>
+                <InputText  :disabled="disableYn" v-model="prpsInfo.blngOrgNm2" type="text" />
+            </li>
+            <!--수정필요-->
+            <li>
+                <span class="dot_text">연락처</span>
+                <InputText  :disabled="disableYn" v-model="prpsInfo.blngOrgNm2" type="text" />
             </li>
         </ul>
         <div class="line"></div>

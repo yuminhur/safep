@@ -8,13 +8,15 @@
         <div class="left">
                 <span class="dot_text tit_bottom">제안 내용</span>
             <div  style="clear:both;">
+                <Textarea :disabled="disableYn" placeholder="신고 내용을 자세히 기재해 주세요." v-model="prpsInfo.prpsCntn" style="height:337px"></Textarea>
+                <!--
                 <Quill :disableYn="disableYn"
                    v-model:cntn="prpsInfo.prpsCntn"
                 ></Quill>
+                -->
             </div>
-            <!-- <Textarea :disabled="disableYn" placeholder="제안 내용" v-model="prpsInfo.prpsCntn"></Textarea> -->
         </div>
-        <div class="right" style="margin-bottom:20px;">
+        <div class="right">
             <div class="dot_text tit_bottom">사진</div>
             <FileUpload
                 :multiple="true"

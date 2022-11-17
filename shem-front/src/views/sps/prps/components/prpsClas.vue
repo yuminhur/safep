@@ -6,6 +6,7 @@
                 <div class="dot_text">제안유형</div>
                 <Dropdown   :disabled="disableYn" v-model="prpsInfo.prpsTypeCd" :options="prpsTypeCdList" optionValue="cdVal" optionLabel="cdNm" placeholder="제안유형 선택" />
             </li>
+            <!--
             <li>
                 <div class="dot_text">안전등급</div>
                 <Dropdown  v-model="prpsInfo.safeGradCd" :options="safeGradCdList" optionValue="cdVal" optionLabel="cdNm">
@@ -27,6 +28,7 @@
                         </template>
                 </Dropdown>
             </li>
+            -->
             <li class="myimpr">
                 <!--
                 <div class="dot_text">본인개선여부</div>

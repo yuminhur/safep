@@ -5,14 +5,14 @@
             <li>
                 <div><img :src="require('@/static/img/custom/accept.png')" /></div>
                 <div>
-                    <span>접수</span>
+                    <span>신고</span>
                     <a><b>1</b>&nbsp;건</a>
                 </div>
             </li>
             <li>
                 <div><img :src="require('@/static/img/custom/register.png')" /></div>
                 <div>
-                    <span>등록</span>
+                    <span>접수</span>
                     <a><b>2</b>&nbsp;건</a>
                 </div>
             </li>
@@ -32,7 +32,7 @@
             </li>
         </ul>
         <div class="border_box_n">
-            <div class="tit_d">제안현황</div>
+            <div class="tit_d">신고현황</div>
             <ul class="search_list prpsstat">
                 <li>
                     <span class="dot_text">장소</span><br>

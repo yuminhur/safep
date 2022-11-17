@@ -2,8 +2,8 @@
     <div class="cont_s">
         <div class="w1200 survey_end center">
             <div class="tit_b">
-                평가 제출이 완료되었습니다.<br>
-                <sapn class="sub_tit_b">평가에 응해주셔서 감사드립니다.</sapn>
+                평가 제출이 완료되었습니다.
+                <span class="sub_tit_b">평가에 응해주셔서 감사드립니다.</span>
             </div>
             <br>
             <a hef="#" class="btn_next_lg center">평가 결과보기</a>

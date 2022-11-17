@@ -83,8 +83,8 @@ export default {
           <li v-if="isDevlop" @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
             <a href="#">안전신문고</a>
             <div class="sub_menu">
-              <router-link to="/sps/prps/prpsReg">제안등록</router-link>
-              <router-link to="/sps/stat/prpsStat">제안현황</router-link>
+              <router-link to="/sps/prps/prpsReg">신고하기</router-link>
+              <router-link to="/sps/stat/prpsStat">신고현황</router-link>
               <router-link to="/sps/stat/factRprt">사업장리포트</router-link>
               <router-link to="/sps/stat/teamRprt">팀리포트</router-link>
               <router-link to="/sps/stat/evlStat">평가현황</router-link>

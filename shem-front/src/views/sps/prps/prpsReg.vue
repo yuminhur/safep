@@ -1,16 +1,16 @@
 <template>
     <div class="cont">
         <div class="w1200">
-            <div class="tit_a center">신고 및 제보하기</div>
+            <div class="tit_a center">신고하기</div>
             <br>
             <div class="border_box_n" style="padding:40px;line-height:30px;">
                 <span class="dot_text">안전신문고는 전 근로자를 대상으로 하는 동국제강의 안전보건에 관한 제보 공간으로, 제보사항은 안전보건의 목적으로만 활용됩니다.</span><br>
                 <span class="dot_text">근로자의 소중한 안전신고를 통해 동국제강의 안전보건 수준 향상에 활용하고자 하오니 적극적인 협조바랍니다.</span><br>
-                <span class="dot_text">제목과 내용은 접수 후 수정 등이 불가능하므로 다시 확인하시고 신청해 주시기 바랍니다.</span><br>
-                <span class="dot_text">자료가 부정하거나 사실에 근거하지 않은 내용은 처리되지 않으니 구체적으로 작성하여 주시기 바랍니다.</span>
+                <span class="dot_text">자료가 부정하거나 사실에 근거하지 않은 내용은 처리되지 않으니 구체적으로 작성하여 주시기 바랍니다.</span><br>
+                <span class="dot_text" style="color:#C51F2A">현업 담당자 배정 후에는 신고 철회가 불가하므로 다시 확인하시고 신청해 주시기 바랍니다.</span>
             </div>
             <div class="border_box" style="padding:35px 45px;">
-                <!-- 사용자정보
+                <!-- 사용자정보-->
                 <div>
                     
                     <UserInfo 
@@ -19,7 +19,7 @@
                         :visibleYn="panel.visible.userInfo">
                     </UserInfo>
                 </div>
-                -->
+                
                 <div>
                     <!-- 제안장소 및 안전등급 -->
                     <PrpsClas 
@@ -67,8 +67,9 @@
                         :visibleYn="panel.visible.imprAftr">
                     </ImprAftr>
                 </div>
+                <!--
                 <div>
-                    <!-- 첨부파일 -->
+                    첨부파일
                     <AtchFile 
                         v-model:atchFileList="atchFileList"
                         v-model:delFileList="delFileList"
@@ -76,18 +77,7 @@
                         :visibleYn="panel.visible.atchFile">
                     </AtchFile>
                 </div>
-    
-                <div class="report_btns" v-if="panel.disable.btnArea">
-                <!--<Button class="authority_btn p-button-sm" @click="openPopup('aprvHist')"    label="승인이력"/>-->
-                <!--<Button class="authority_btn p-button-sm" @click="openPopup('prcsHist')"    label="진행상태이력"/>-->
-                <!--<Button class="authority_btn p-button-sm" @click="openPopup('grdeHist')"    label="안전등급이력"/>-->
-                <!--<Button class="authority_btn p-button-sm" @click="openPopup('altnHist')"    label="담당자배정이력"/>-->
-                <Button class="authority_btn p-button-sm" @click="dropPrpsRegInfo()"    label="DROP"        v-show="panel.visible.btnDrop"/>
-                <Button class="authority_btn p-button-sm" @click="tempPrpsRegInfo()"    label="임시저장"    v-show="panel.visible.tmpSave"/>
-                <Button class="authority_btn p-button-sm" @click="regiPrpsRegInfo()"    label="저장"        v-show="panel.visible.btnSave"/>
-                <Button class="authority_btn p-button-sm" @click="aprvPrpsRegInfo()"    label="승인"        v-show="panel.visible.btnAprv"/>
-                <Button class="authority_btn p-button-sm" @click="deletePrpsInfo"       label="삭제"/>
-            </div>
+                 -->
         </div>
 
         <!-- 팝업 -->
@@ -115,10 +105,22 @@
                 <AltnHist ref="altnHist"></AltnHist>
             </div>
         </div>
-        <!-- jcw 임시 조회 버튼 -->
+        <!-- jcw 임시 조회 버튼 
         <div class="num_search">
             <InputText type="number" v-model="params.prpsNo" placeholder="제안번호"></InputText>
             <Button class="authority_btn p-button-sm" @click="searchPrpsRegInfo()" label="임시 조회"/>
+        </div>
+        -->
+        <div class="report_btns" v-if="panel.disable.btnArea">
+            <!--<Button class="authority_btn p-button-sm" @click="openPopup('aprvHist')"    label="승인이력"/>-->
+            <!--<Button class="authority_btn p-button-sm" @click="openPopup('prcsHist')"    label="진행상태이력"/>-->
+            <!--<Button class="authority_btn p-button-sm" @click="openPopup('grdeHist')"    label="안전등급이력"/>-->
+            <!--<Button class="authority_btn p-button-sm" @click="openPopup('altnHist')"    label="담당자배정이력"/>-->
+            <Button class="authority_btn p-button-sm" @click="dropPrpsRegInfo()"    label="DROP"        v-show="panel.visible.btnDrop"/>
+            <!--<Button class="authority_btn p-button-sm" @click="tempPrpsRegInfo()"    label="임시저장"    v-show="panel.visible.tmpSave"/>-->
+            <Button class="authority_btn p-button-sm" @click="regiPrpsRegInfo()"    label="완료"        v-show="panel.visible.btnSave"/>
+            <Button class="authority_btn p-button-sm" @click="aprvPrpsRegInfo()"    label="승인"        v-show="panel.visible.btnAprv"/>
+            <!--<Button class="authority_btn p-button-sm" @click="deletePrpsInfo"       label="삭제"/>-->
         </div>
     </div>
 </div>
