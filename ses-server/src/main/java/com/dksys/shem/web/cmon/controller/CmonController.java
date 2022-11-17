@@ -1,37 +1,33 @@
 package com.dksys.shem.web.cmon.controller;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
 import com.dksys.shem.api.domain.RtnMsg;
 import com.dksys.shem.exception.BizException;
 import com.dksys.shem.web.cmon.service.CmonService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+import java.util.Map;
 
 @RestController
-public class CmonController
-{
-	private final Logger log = LogManager.getLogger(this.getClass());
-	
-	@Autowired
-	private CmonService cmonService;
-	
-	@RequestMapping("/ses/cmon/searchOrgTree.ss")
-	public RtnMsg searchOrgTree(Map<String, String> params) throws BizException
-	{
-		List<Map<String, String>> orgTree = cmonService.searchOrgTree(params);
-		
-		RtnMsg vo = new RtnMsg();
-		vo.setRtnData(orgTree);
+public class CmonController {
 
-		return vo;
-	}
-	
+    private final Logger log = LogManager.getLogger(this.getClass());
+
+    @Autowired
+    private CmonService cmonService;
+
+    @RequestMapping("/ses/cmon/searchOrgTree.ss")
+    public RtnMsg searchOrgTree(Map<String, String> params) throws BizException {
+        List<Map<String, String>> orgTree = cmonService.searchOrgTree(params);
+
+        RtnMsg vo = new RtnMsg();
+        vo.setRtnData(orgTree);
+
+        return vo;
+    }
+
 }
