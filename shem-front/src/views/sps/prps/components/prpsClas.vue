@@ -62,12 +62,13 @@ import { WebUtil }      from '@/utils/webUtil.js'
 import Dropdown         from 'primevue/dropdown'
 import InputText        from 'primevue/inputtext'
 import Checkbox         from 'primevue/checkbox'
+import RadioButton from 'primevue/radiobutton';
 import { DateUtil }     from '@/utils/dateUtil'
 
 
 export default {
     mixins: [baseMixins],
-    components: {Dropdown, InputText, Checkbox},
+    components: {Dropdown, InputText, Checkbox, RadioButton},
     props: {
         prpsParams: Object,
         prpsInfo: Object,

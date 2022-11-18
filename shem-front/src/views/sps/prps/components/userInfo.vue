@@ -33,7 +33,7 @@
         -->
          <ul>
             <li>
-                <span class="dot_text">제안자</span>
+                <span class="dot_text">성명</span>
                 <InputText  :disabled="disableYn" v-model="prpsInfo.prpsUserNm" type="text" />
             </li>
             <li>

@@ -19,7 +19,7 @@
             <li>
                 <div><img :src="require('@/static/img/custom/action.png')" /></div>
                 <div>
-                    <span>진행</span>
+                    <span>조치</span>
                     <a><b>3</b>&nbsp;건</a>
                 </div>
             </li>
@@ -35,9 +35,14 @@
             <div class="tit_d">신고현황</div>
             <ul class="search_list prpsstat">
                 <li>
+                    <span class="dot_text">제목</span><br>
+                    <InputText placeholder="제목" />
+                </li>
+                <li>
                     <span class="dot_text">장소</span><br>
                     <Dropdown placeholder="장소"      v-model="params.workAreaCd"     :options="codes.workAreaList"     optionLabel="cdNm" optionValue="cdVal"/>
                 </li>
+                <!--
                 <li>
                     <span class="dot_text">안전등급</span><br>
                     <Dropdown v-model="params.safeGradCd" :options="codes.safeGradList" optionLabel="cdNm" optionValue="cdVal" >
@@ -61,6 +66,7 @@
                         </template>
                     </Dropdown>
                 </li>
+                -->
                 <li>
                     <span class="dot_text">진행상태</span><br>
                     <Dropdown  placeholder="진행상태" v-model="params.prpsPrcsStatCd" :options="codes.prpsPrcsStatList" optionLabel="cdNm" optionValue="cdVal"/>
@@ -80,20 +86,18 @@
                 <li>
                     <Calendar class="period" v-model="params.prpsRegDtTo" dateFormat="yy-mm-dd" :maxDate="params.todayDt" :minDate="params.prpsRegDtFr"   selectionMode="single" style="margin-top:29px"  placeholder="제안등록일자(To"/>
                 </li>
-                <!--
                 <li class="checkbox_list"> 
                     <div class="checkbox_wrap">
                         <div class="p-field-checkbox" >                            
                             <Checkbox id="chkMyPrps" v-model="params.myRegChkYn" :binary="true" value="Y" true-value="Y" false-value="N" @change="searchPrpsStat(true)"/>
-                            <label for="chkMyPrps">본인 작성</label>
+                            <label for="chkMyPrps">작성</label>
                         </div>
                         <div class="p-field-checkbox">
                             <Checkbox id="chkMyChrg" v-model="params.myChkYn"    :binary="true" value="Y" true-value="Y" false-value="N"  @change="searchPrpsStat(true)"/>
-                            <label for="chkMyChrg">본인 담당</label>
+                            <label for="chkMyChrg">담당</label>
                         </div>
                     </div>
                 </li>
-                -->
                 <li><Button label="검색" class="p-button-sm search_btn" @click="searchPrpsStat(true)"></Button></li>
             </ul>
         </div>
@@ -126,17 +130,17 @@
                 </template>
                 <ColumnGroup type="header">
                     <Row>
-                        <Column header="순번"     style="width:3.5%"/>
+                        <Column header=""     style="width:3.5%"/>
                         <Column header="등록일자" style="width:7%"/>
                         <Column header="진행상태" style="width:5.3%"/>
                         <Column header="신고유형" style="width:5.3%"/>
-                        <Column header="안전등급" style="width:7.6%"/>
-                        <Column header="작성자"   style="width:6%"/>
+                        <!--<Column header="안전등급" style="width:7.6%"/>-->
+                        <Column header="접수자"   style="width:6%"/>
                         <Column header="장소"     style="width:6%"/>
-                        <Column header="상세장소" style="width:14%"/>
-                        <Column header="제목"     style="width:24%"/>
-                        <Column header="담당부서" style="width:8.3%"/>
-                        <Column header="담장자"   style="width:6%"/>
+                        <Column header="상세장소" style="width:17%"/>
+                        <Column header="제목"     style="width:28.6%"/>
+                        <Column header="처리부서" style="width:8.3%"/>
+                        <Column header="처리"   style="width:6%"/>
                         <Column header="완료일자" style="width:7%"/>
                     </Row>
                 </ColumnGroup>
@@ -151,6 +155,7 @@
                  </Column>
                 <Column field="prpsPrcsStatCdNm" style="width:5.25%"></Column>
                 <Column field="prpsTypeCdNm" style="width:5.21%"></Column>
+                <!--
                 <Column style="width:7.53%">
                     <template #body="{data}">
                         <div>
@@ -161,10 +166,11 @@
                         </div>
                     </template>
                  </Column>
+                 -->
                  <Column field="prpsUserNm"    style="width:5.9%"/> 
                  <Column field="workAreaCdNm"     style="width:5.95%"/> 
-                 <Column field="detlPlac"         style="width:13.9%; align-items: baseline;"/> 
-                 <Column style="width:23.95%;font-weight:bold;text-decoration:underline; align-items: baseline;">
+                 <Column field="detlPlac"         style="width:16.9%; align-items: baseline;"/> 
+                 <Column style="width:28.48%;font-weight:bold;text-decoration:underline; align-items: baseline;">
                      <template  #body="{data}">
                          <div @click="pageReDirection(data)">
                              <a>{{data.prpsTitl}}</a>   
