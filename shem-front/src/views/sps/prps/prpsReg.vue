@@ -434,10 +434,6 @@ export default {
                 alert("본인개선 여부 정보가 없습니다.");
                 rtn = false;
             }
-            else if(WebUtil.isNull(chkPrpsInfo.safeGradCd)) {
-                alert("안정등급 정보가 없습니다.");
-                rtn = false;
-            }
 
             if(chkPrpsInfo.myImprYn == 'Y' && prpsPrcsStatCd != '010') {
                 if(!chkPrpsInfo.imprBefrCntn || !chkPrpsInfo.imprAftrCntn) {
