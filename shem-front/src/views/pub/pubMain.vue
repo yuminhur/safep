@@ -3,8 +3,12 @@
         <div>
             <h3>퍼블</h3>
         </div>
-        <div style="width: 600px; height: 500px; margin:0 auto">
-            <ul style="display:inline-block">
+        <div style="width:1200px;margin:0 auto;">
+            <ul style="display:block">
+                <li><router-link to="/pub/prpsStat">신고현황</router-link></li>
+            </ul>
+            <br><br>
+            <ul style="display:block">
                 <li><router-link to="/pub/srvyMng">설문관리</router-link></li>
                 <li><router-link to="/pub/qustTypeMng">질문유형관리</router-link></li>
                 <li><router-link to="/pub/examTypeMng">보기유형관리</router-link></li>
@@ -13,7 +17,8 @@
                 <li><router-link to="/pub/srvyTrgtMng">설문대상관리</router-link></li>
                 <li><router-link to="/pub/jobStrsEvlRefMng">직무스트레스평가 참고치관리</router-link></li>
             </ul>
-            <ul style="display:inline-block; float:right">
+            <br><br>
+            <ul style="display:block;">
                 <li><router-link to="/pub/srvyGuide">설문시작</router-link></li>
                 <li><router-link to="/pub/srvyPrcs">설문진행</router-link></li>
                 <li><router-link to="/pub/surveyEnd">설문종료</router-link></li>
