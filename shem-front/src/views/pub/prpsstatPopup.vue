@@ -36,7 +36,7 @@
                         </td>
                     </tr>
                     <tr>
-                        <th>첨부사진</th>
+                        <th>신고사진</th>
                         <td colspan="5" class="report_table" style="padding:10px;max-height:180px;overflow-y:auto;"><img :src="require('@/static/img/custom/test1.jpg')" /><!--첨부사진 최대2장--></td>
                     </tr>
                     <tr>
