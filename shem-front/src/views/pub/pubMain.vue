@@ -6,6 +6,10 @@
         <div style="width:1200px;margin:0 auto;">
             <ul style="display:block">
                 <li><router-link to="/pub/prpsStat">신고현황</router-link></li>
+                <li><router-link to="/pub/prpsstatPopup">신고내용</router-link></li>
+                <li><router-link to="/pub/prpsstatTreePopup">조직도 팝업</router-link></li>
+                <li><router-link to="/pub/prpsActionPopup">신고내용조치 팝업</router-link></li>
+                <li><router-link to="/pub/prpsEditPopup">신고내용조치 작성 팝업</router-link></li>
             </ul>
             <br><br>
             <ul style="display:block">

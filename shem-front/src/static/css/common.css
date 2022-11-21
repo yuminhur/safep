@@ -17,7 +17,7 @@ table tr {padding:0;}
 .tit_box {margin-bottom:80px;}
 .tit_a {font-size:28px;font-weight:700;color:#002452;}
 .tit_b {font-size:30px;font-weight:bold;color:#002452;}
-.tit_c {font-size:24px;font-weight:500;color:#002452;text-align:center;margin-bottom:15px;}
+.tit_c {font-size:22px;font-weight:500;color:#002452;text-align:center;margin-bottom:15px;}
 .tit_d {font-size:20px;font-weight:700;color:#002452;width:100%;text-align:left;border-bottom:1px solid #e3e3e3;padding-bottom:15px;}
 .sub_tit_a {font-size:16px;color:#737373;margin-top:10px;font-weight:500;}
 .sub_tit_b {font-size:16px;color:#737373;margin-top:10px;font-weight:500;}
@@ -181,19 +181,20 @@ footer .w1200 {border-top:1px solid #e3e3e3;padding:25px 0px;}
 
 /*팝업 공통*/
 .popup_wrap {top:0;left:0;background:rgba(0, 0, 0, 0.85);width:100%;height:100%;position:fixed;z-index:1000;overflow:auto;}
-.popup_wrap .popup_box {background:#fff;max-height:960px;border:1px solid #e3e3e3;border-radius:10px;position:absolute;padding:50px;top:50%;left:50%;transform:translate(-50%,-50%);overflow: hidden !important;box-shadow: 0px 0px 35px 35px rgb(0 0 0 / 30%);}
+.popup_wrap .popup_box {background:#fff;max-height:960px;border-radius:10px;position:absolute;padding:50px;top:50%;left:50%;transform:translate(-50%,-50%);overflow: hidden !important;box-shadow: 0px 0px 35px 35px rgb(0 0 0 / 30%);}
 .popup_wrap .popup_box .btn_next_lg {margin-top:10px !important;}
 .popup_wrap .popup_box .trees_wrap {overflow: hidden;width:782.5px;}
 .popup_wrap .popup_box .trees_wrap > div {float:left;}
 .popup_wrap .popup_box .trees_wrap > div:last-child {margin-left:20px;}
 .popup_wrap .popup_box .btn_next_sm {display:inline-block;margin-top:20px !important;}
-.popup_wrap .popup_box_s {width:600px;height:800px;background:#fff;border:1px solid #e3e3e3;border-radius:10px;position:absolute;padding:55px 0;top:50%;left:50%;transform:translate(-50%,-50%);}
-.popup_wrap .popup_box_lg {width:1400px !important;max-height:810px;background:#fff;border:1px solid #e3e3e3;border-radius:10px;position:absolute;padding:50px 50px;top:50%;left:50%;transform:translate(-50%,-50%);overflow-y:auto;}
+.popup_wrap .popup_box_s {width:600px;height:800px;background:#fff;border-radius:10px;position:absolute;padding:55px 0;top:50%;left:50%;transform:translate(-50%,-50%);}
+.popup_wrap .popup_box_lg {width:1400px !important;max-height:810px;background:#fff;border-radius:10px;position:absolute;padding:50px 50px;top:50%;left:50%;transform:translate(-50%,-50%);overflow-y:auto;}
 .popup_wrap .tree_wrap {width:380px;height:550px;border:1px solid #e3e3e3;border-radius:5px;margin:auto;margin-top:20px;padding:5px;}
 .popup_wrap .popup_box_s .tree_wrap {width:440px !important;}
 .popup_wrap .tree_wrap .p-tree {border:0px;padding:0.5rem;}
 .popup_wrap .popup_box .chart_wrap {width:800px;height:640px;overflow-y:auto;box-sizing: border-box;}
-.popup_wrap .popup_close {position: absolute;top:20px;right:20px;color:#7E7E7E;}
+.popup_wrap .popup_close {position: absolute;top:15px;right:15px;color:#7E7E7E;}
+.popup_close .pi-times {font-size:18px !important;}
 
 /*table 공통*/
 table, tr, td {border-collapse:collapse;padding:7px;box-sizing: border-box;}
@@ -440,8 +441,36 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .progress_status {display:flex;margin:10px 0px 30px 0px;justify-content: center;}
 .progress_status li {padding:0px 50px 0px 40px;display:flex;align-items:center;border-right:1px solid #d9d9d9;}
 .progress_status li:last-child {border-right:0px;}
-.progress_status li > div:first-child {width:44px;margin-right:15px;} 
-.progress_status li > div:first-child img {width:100%;}
+.progress_status li > div:first-child {margin-right:15px;} 
 .progress_status li > div:last-child span {color:#757575;font-size:14px;display:block;margin-bottom:-5px;}
 .progress_status li > div:last-child b {font-size:24px;}
-.progress_status li > div:last-child a:hover b {text-decoration: underline;}
+.progress_status li > div:last-child a:hover b {text-decoration:underline;}
+
+/*신고현황*/
+.prgrs_report {width:44px;height:44px;background-image: url(../img/custom/report.png);background-size: cover;}
+.prgrs_accept {width:44px;height:44px;background-image: url(../img/custom/accept.png);background-size: cover;}
+.prgrs_action {width:44px;height:44px;background-image: url(../img/custom/action.png);background-size: cover;}
+.prgrs_completion {width:44px;height:44px;background-image: url(../img/custom/completion.png);background-size: cover;}
+.prgrs_report:hover {background-image: url(../img/custom/report_on.png);transition:0.3s;}
+.prgrs_accept:hover {background-image: url(../img/custom/accept_on.png);transition:0.3s;}
+.prgrs_action:hover {background-image: url(../img/custom/action_on.png);transition:0.3s;}
+.prgrs_completion:hover {background-image: url(../img/custom/completion_on.png);transition:0.3s;}
+.report_table {text-align:left !important;padding-left:10px !important;}
+.report_table .p-inputtext {resize:none;height:221px;}
+.report_table .p-fileupload .p-fileupload-content {height:240px !important;}
+.report_table .p-fileupload .p-fileupload-content .card {width:180px !important;height:180px !important;}
+.report_table .p-fileupload .p-fileupload-content .card img {height:180px !important;}
+.report_table img {margin-right:10px;}
+.report_table img:last-child {margin-right:0px;}
+.prpspops .table_b tr td {padding:10px !important;}
+.report_cont {height:180px;}
+.stat_btn {margin-top:20px;}
+.tree_popup {top:0;left:0;width:100%;height:100%;position:fixed;z-index:1000;overflow:auto;}
+.tree_popup .group_tree {width:290px;}
+.tree_popup .group_tree .p-tree {border:none;padding:0;margin-top:10px;height:360px;overflow-y:auto;}
+.tree_popup .tit_c {font-size:18px !important;margin-top:10px;}
+.tree_popup .popup_box {background:#fff;max-height:960px;border-radius:10px;position:absolute;padding:30px 20px;top:50%;left:50%;transform:translate(-50%,-50%);overflow: hidden !important;box-shadow: 0px 0px 22px 22px rgb(0 0 0 / 2%);}
+.tree_popup .popup_close {position: absolute;top:15px;right:15px;color:#7E7E7E;}
+.action_wrap {display:flex;}
+.action_wrap > div {width:500px;}
+.action_wrap > div:last-child {margin-left:40px;}

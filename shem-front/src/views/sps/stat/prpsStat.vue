@@ -1,5 +1,4 @@
 <template>
-   
    <div class="w1800 center">
         <ul class="progress_status">
             <li>

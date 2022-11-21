@@ -1,30 +1,29 @@
 <template>
-   
     <div class="w1800 center">
-         <ul class="progress_status">
+         <ul class="progress_status"><!--각 상태값에 mouseover/click 시 이미지 변경-->
              <li>
-                 <div><img :src="require('@/static/img/custom/report.png')" /></div>
+                 <div class="prgrs_report"></div>
                  <div>
                      <span>신고</span>
                      <a><b>1</b>&nbsp;건</a>
                  </div>
              </li>
              <li>
-                 <div><img :src="require('@/static/img/custom/accept.png')" /></div>
+                 <div class="prgrs_accept"></div>
                  <div>
                      <span>접수</span>
                      <a><b>2</b>&nbsp;건</a>
                  </div>
              </li>
              <li>
-                 <div><img :src="require('@/static/img/custom/action.png')" /></div>
+                 <div class="prgrs_action"></div>
                  <div>
                      <span>조치</span>
                      <a><b>3</b>&nbsp;건</a>
                  </div>
              </li>
              <li>
-                 <div><img :src="require('@/static/img/custom/completion.png')" /></div>
+                 <div class="prgrs_completion"></div>
                  <div>
                      <span>완료</span>
                      <a><b>5</b>&nbsp;건</a>
@@ -42,31 +41,6 @@
                      <span class="dot_text">장소</span><br>
                      <Dropdown placeholder="장소"      v-model="params.workAreaCd"     :options="codes.workAreaList"     optionLabel="cdNm" optionValue="cdVal"/>
                  </li>
-                 <!--
-                 <li>
-                     <span class="dot_text">안전등급</span><br>
-                     <Dropdown v-model="params.safeGradCd" :options="codes.safeGradList" optionLabel="cdNm" optionValue="cdVal" >
-                         <template #value="slotProps">
-                             <div v-if="slotProps.value">
-                                 <div style="width:12px; height:12px; display:inline-block; border-radius:20px;"
-                                 :style="{backgroundColor:(slotProps.value=='BLUE'?'#19AC0C':(slotProps.value=='RED'?'#E80000':(slotProps.value=='YELO'?'#F6B100':'#B6B6B6')))}" 
-                                 ></div>
-                                 <div style=" width:100%; display:inline-block; text-align:left;margin-left:8px;">{{getSafeGradNm(slotProps.value)}}</div>
-                             </div>
-                             <div v-else>
-                                 <div style="width:12px; height:12px; display:inline-block; border-radius:20px; backgroundColor:#B6B6B6"></div>
-                                 <span style="width:100%; display:inline-block; text-align:left;margin-left:8px;">전체</span>
-                             </div>
-                         </template>
-                         <template #option="slotProps">
-                                 <div style="width:12px; height:12px; display:inline-block; border-radius:20px;"
-                                 :style="{backgroundColor:(slotProps.option.cdVal=='BLUE'?'#19AC0C':(slotProps.option.cdVal=='RED'?'#E80000':(slotProps.option.cdVal=='YELO'?'#F6B100':'#B6B6B6')))}" 
-                                 ></div>
-                                 <div style=" width:100%; display:inline-block; text-align:left;margin-left:8px;">{{slotProps.option.cdNm}}</div>
-                         </template>
-                     </Dropdown>
-                 </li>
-                 -->
                  <li>
                      <span class="dot_text">진행상태</span><br>
                      <Dropdown  placeholder="진행상태" v-model="params.prpsPrcsStatCd" :options="codes.prpsPrcsStatList" optionLabel="cdNm" optionValue="cdVal"/>
@@ -179,7 +153,7 @@
                   </Column> 
                   <Column field="chrgOrgNm"        style="width:8.25%"/> 
                   <Column field="chrgUserNm"       style="width:5.91%"/>
-                  <Column style="width:6.93%;  " >
+                  <Column style="width:6.93%;">
                       <template #body="{data}">
                           <div>
                               <span>{{formatDt(data.realCplDt)}}</span>

@@ -151,4 +151,49 @@ export default [
             requiresAuth: false
         }
     },
+    // 신고현황
+    {
+        path: '/pub/prpsStat',
+        name: 'pub/prpsStat',
+        component: () => import('@/views/pub/prpsStat.vue'),
+        meta: {
+            requiresAuth: false
+        }
+    },
+    // 신고현황_팝업
+    {
+        path: '/pub/prpsstatPopup',
+        name: 'pub/prpsstatPopup',
+        component: () => import('@/views/pub/prpsstatPopup.vue'),
+        meta: {
+            requiresAuth: false
+        }
+    },
+    // 신고현황_조직도팝업
+    {
+        path: '/pub/prpsstatTreePopup',
+        name: 'pub/prpsstatTreePopup',
+        component: () => import('@/views/pub/prpsstatTreePopup.vue'),
+        meta: {
+            requiresAuth: false
+        }
+    },
+    // 신고현황_신고내용조치팝업
+    {
+        path: '/pub/prpsActionPopup',
+        name: 'pub/prpsActionPopup',
+        component: () => import('@/views/pub/prpsActionPopup.vue'),
+        meta: {
+            requiresAuth: false
+        }
+    },
+    // 신고현황_신고내용조치팝업_작성
+    {
+        path: '/pub/prpsEditPopup',
+        name: 'pub/prpsEditPopup',
+        component: () => import('@/views/pub/prpsEditPopup.vue'),
+        meta: {
+            requiresAuth: false
+        }
+    },
 ]
