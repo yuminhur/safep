@@ -200,6 +200,7 @@
 .p-badge.p-badge-warning {display:none;}
 .p-fileupload {position:relative;}
 .p-button .p-button-icon-left {margin-right:0.2rem;font-size:10px;}
+.p-fileupload .align-self-center {text-align:left;}
 
 /*editor*/
 .ql-toolbar.ql-snow {border-radius:3px 3px 0px 0px;border:1px solid #e3e3e3 !important;}
