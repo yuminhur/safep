@@ -1,21 +1,22 @@
 package com.dksys.shem.web.stnd.service;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import javax.annotation.Resource;
-
+import com.dksys.shem.exception.BizException;
+import com.dksys.shem.util.GEUtil;
+import com.dksys.shem.web.cmon.service.NotiService;
+import com.dksys.shem.web.cmon.vo.NotiVO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.dksys.shem.exception.BizException;
-import com.dksys.shem.util.GEUtil;
-import com.dksys.shem.web.cmon.service.NotiService;
-import com.dksys.shem.web.cmon.vo.NotiVO;
+import javax.annotation.Resource;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 @Service("evlExecStatService")
 public class EvlExecStatServiceImpl implements EvlExecStatService {
@@ -64,9 +65,9 @@ public class EvlExecStatServiceImpl implements EvlExecStatService {
             trgtInfo.put("SRVY_DIV_CD_NM", map.get("srvyDivCdNm"));
             trgtInfo.put("SRVY_PER_TO", this.dtFormat(map.get("srvyPerTo")));
 
-            if ("0".equals(map.get("empType")) || "1".equals(map.get("empType"))) {
-                trgtInfo.put("SRVY_PER_TO", "22년 11월 04일");
-            }
+//            if ("0".equals(map.get("empType")) || "1".equals(map.get("empType"))) {
+//                trgtInfo.put("SRVY_PER_TO", "22년 11월 04일");
+//            }
             if ("2".equals(map.get("empType"))) {
                 trgtInfo.put("SRVY_PER_FR", "22년 11월 01일");
             }
@@ -82,15 +83,19 @@ public class EvlExecStatServiceImpl implements EvlExecStatService {
             notiVO.setUpdateUserId(GEUtil.getSessionUserId());
             notiVO.setParams(trgtInfo);
 
-            //관리직
-            if (NotiService.EVL_INCPL.equals(notiVO.getNotiDivCd()) && "MAIL".equals(notiVO.getNotiTypeCd()) && ("0".equals(notiVO.getJobDivCd()) || "1".equals(notiVO.getJobDivCd()))) {
-                notiVO.setTmplTitl("[필수] " + map.get("srvyDivCdNm") + " 평가 설문참여" + " (기한 : 11월 04일 限)");
-            } else if (NotiService.EVL_INCPL.equals(notiVO.getNotiDivCd()) && "MAIL".equals(notiVO.getNotiTypeCd()) && ("2".equals(notiVO.getJobDivCd()))) {
-                notiVO.setTmplTitl("[필수] " + map.get("srvyDivCdNm") + " 평가 설문참여");
-            } else {
-                notiVO.setTmplTitl("[필수] " + map.get("srvyDivCdNm") + " 평가 설문참여");
-            }
+//            //관리직
+//            if (NotiService.EVL_INCPL.equals(notiVO.getNotiDivCd()) && "MAIL".equals(notiVO.getNotiTypeCd()) && ("0".equals(notiVO.getJobDivCd()) || "1".equals(notiVO.getJobDivCd()))) {
+//                notiVO.setTmplTitl("[필수] " + map.get("srvyDivCdNm") + " 평가 설문참여" + " (기한 : 11월 04일 限)");
+//            } else if (NotiService.EVL_INCPL.equals(notiVO.getNotiDivCd()) && "MAIL".equals(notiVO.getNotiTypeCd()) && ("2".equals(notiVO.getJobDivCd()))) {
+//                notiVO.setTmplTitl("[필수] " + map.get("srvyDivCdNm") + " 평가 설문참여");
+//            } else {
+//                notiVO.setTmplTitl("[필수] " + map.get("srvyDivCdNm") + " 평가 설문참여");
+//            }
 
+            // 2022-11-18. 김민석 과장님 요청으로 아래와 같이 수정.
+            String endDt = (String) map.get("srvyPerTo");
+            String endDtTxt = "(" + endDt.substring(4, 6) + "/" + endDt.substring(6, 8) + " 限)";
+            notiVO.setTmplTitl("(필수참여) " + map.get("srvyDivCdNm") + " 평가 설문참여 " + endDtTxt);
 
             notiService.sendMail(notiVO);
 
