@@ -4,24 +4,24 @@
 		<li>
 			<span class="dot_text">소속</span>
 			<InputText
+				v-model.trim="params.unitFullName"
 				class="p-inputtext-sm"
 				style="border-color: #e3e3e3 !important"
 				type="text"
-				v-model.trim="params.unitFullName"
 				placeholder="소속"
-				v-on:keyup.enter="searchRsltSrchAuth(true)"
+				@keyup.enter="searchRsltSrchAuth(true)"
 			/>
 			<!-- <a class="tree_btn" v-on:click="showYn= true">검색</a> -->
 		</li>
 		<li>
 			<span class="dot_text">성명</span>
 			<InputText
+				v-model.trim="params.displayName"
 				class="p-inputtext-sm"
 				style="border-color: #e3e3e3 !important"
 				type="text"
-				v-model.trim="params.displayName"
 				placeholder="성명"
-				v-on:keyup.enter="searchRsltSrchAuth(true)"
+				@keyup.enter="searchRsltSrchAuth(true)"
 			/>
 		</li>
 		<!-- <li>
@@ -32,7 +32,7 @@
 			<Button
 				label="검색"
 				class="search_btn p-button-sm"
-				v-on:click="searchRsltSrchAuth(true)"
+				@click="searchRsltSrchAuth(true)"
 			/>
 		</li>
 	</ul>
@@ -40,17 +40,17 @@
 
 	<!-- 조회목록 -->
 	<DataTable
-		class="p-datatable-sm"
-		dataKey="id"
-		:value="srch.rsltList"
 		v-model:first="params.first"
 		v-model:rows="paging.rowCount"
+		class="p-datatable-sm"
+		data-key="id"
+		:value="srch.rsltList"
 		:lazy="true"
-		:rowHover="true"
+		:row-hover="true"
 		:paginator="true"
-		:rowsPerPageOptions="paging.rowsPerPageOptions"
+		:rows-per-page-options="paging.rowsPerPageOptions"
+		responsive-layout="scroll"
 		@page="onPage($event)"
-		responsiveLayout="scroll"
 	>
 		<template #header>
 			<span class="authority_list_tit">조회목록</span>
@@ -58,7 +58,7 @@
 				<Button
 					icon="pi pi-plus"
 					class="table_icons_s"
-					v-on:click="plusBtn('List', null)"
+					@click="plusBtn('List', null)"
 				></Button>
 			</div>
 		</template>
@@ -67,12 +67,12 @@
 				<Column style="width: 6%">
 					<template #header>
 						<Checkbox
+							v-model="srch.checkAll"
 							:binary="true"
 							value="N"
-							trueValue="Y"
-							falseValue="N"
-							v-model="srch.checkAll"
-							v-on:change="checkAll('srch')"
+							true-value="Y"
+							false-value="N"
+							@change="checkAll('srch')"
 						/>
 					</template>
 				</Column>
@@ -85,12 +85,12 @@
 		<Column>
 			<template #body="{ data }">
 				<Checkbox
+					v-model="data.checkYn"
 					:binary="true"
 					value="N"
-					trueValue="Y"
-					falseValue="N"
-					v-model="data.checkYn"
-					v-on:change="checkBoxSelect('srch')"
+					true-value="Y"
+					false-value="N"
+					@change="checkBoxSelect('srch')"
 				/>
 			</template>
 		</Column>
@@ -102,7 +102,7 @@
 				<Button
 					icon="pi pi-plus"
 					class="table_icons_s"
-					v-on:click="plusBtn('one', data)"
+					@click="plusBtn('one', data)"
 				></Button>
 			</template>
 		</Column>
@@ -112,10 +112,10 @@
 	<!-- 저장목록 -->
 	<DataTable
 		class="p-datatable-sm"
-		dataKey="id2"
-		responsiveLayout="scroll"
+		data-key="id2"
+		responsive-layout="scroll"
 		:value="insrt.rsltList"
-		:rowHover="true"
+		:row-hover="true"
 	>
 		<template #header>
 			<span class="authority_list_tit"> 저장목록</span>
@@ -124,7 +124,7 @@
 					icon="pi pi-minus"
 					class="table_icons_s"
 					style="background-color: #f5f5f5"
-					v-on:click="miusBtn('List', null)"
+					@click="miusBtn('List', null)"
 				></Button>
 			</div>
 		</template>
@@ -133,12 +133,12 @@
 				<Column style="width: 6%">
 					<template #header>
 						<Checkbox
+							v-model="insrt.checkAll"
 							:binary="true"
 							value="N"
-							trueValue="Y"
-							falseValue="N"
-							v-model="insrt.checkAll"
-							v-on:change="checkAll('insrt')"
+							true-value="Y"
+							false-value="N"
+							@change="checkAll('insrt')"
 						/>
 					</template>
 				</Column>
@@ -151,12 +151,12 @@
 		<Column field="result">
 			<template #body="{ data }">
 				<Checkbox
+					v-model="data.checkYn"
 					:binary="true"
 					value="N"
-					trueValue="Y"
-					falseValue="N"
-					v-model="data.checkYn"
-					v-on:change="checkBoxSelect('insrt')"
+					true-value="Y"
+					false-value="N"
+					@change="checkBoxSelect('insrt')"
 				/>
 			</template>
 		</Column>
@@ -169,7 +169,7 @@
 					icon="pi pi-minus"
 					class="table_icons_s"
 					:value="data"
-					v-on:click="miusBtn('one', data)"
+					@click="miusBtn('one', data)"
 				></Button>
 			</template>
 		</Column>
@@ -187,6 +187,15 @@ import Row from 'primevue/row';
 import Checkbox from 'primevue/checkbox';
 
 export default {
+	components: {
+		InputText,
+		Button,
+		DataTable,
+		ColumnGroup,
+		Column,
+		Row,
+		Checkbox,
+	},
 	mixins: [baseMixins],
 	props: {
 		srvyNo: {
@@ -200,15 +209,6 @@ export default {
 			default: 'srch',
 			required: true,
 		},
-	},
-	components: {
-		InputText,
-		Button,
-		DataTable,
-		ColumnGroup,
-		Column,
-		Row,
-		Checkbox,
 	},
 	data() {
 		return {
@@ -235,171 +235,152 @@ export default {
 			},
 		};
 	},
+	mounted() {
+		this.params.trgtType = this.trgtType;
+		this.init();
+	},
 	methods: {
 		init() {
-			let $this = this;
-			$this.initData();
+			this.initData();
 		},
-		initData() {
-			let $this = this;
-		},
+		initData() {},
 		initCodes() {},
 		searchRsltSrchAuth(isSearch) {
-			let $this = this;
-
-			$this.codes.srchRsltList = [];
+			this.codes.srchRsltList = [];
 
 			if (isSearch) {
-				$this.params.currentIndex = 0;
-				$this.params.first = 0;
+				this.params.currentIndex = 0;
+				this.params.first = 0;
 			}
 			let params = _.extend(
 				{},
-				$this.paging,
-				$this.params,
-				$this.srvyNo,
-				$this.srvyDivCd,
+				this.paging,
+				this.params,
+				this.srvyNo,
+				this.srvyDivCd,
 			);
-			$this
-				.doPost(
-					'/ses/stnd/rsltSrchAuthMng/searchRsltSrchAuthDetlList.ss',
-					params,
-				)
-				.then(function (response) {
-					if (response.data.rtnCd === '00') {
-						$this.srch.rsltList = response.data.rtnData.rsltSrchAuthList;
-						$this.params.totalCount = response.data.totalCount;
+			this.doPost(
+				'/ses/stnd/rsltSrchAuthMng/searchRsltSrchAuthDetlList.ss',
+				params,
+			).then((response) => {
+				if (response.data.rtnCd === '00') {
+					this.srch.rsltList = response.data.rtnData.rsltSrchAuthList;
+					this.params.totalCount = response.data.totalCount;
 
-						$this.srch.rsltList.forEach(function (item) {
-							item['checkYn'] = 'N';
-						});
-					} else {
-						$this.params.totalCount = 0;
-						//$this.alert(response.data.rtnMsg);
-					}
-				});
+					this.srch.rsltList.forEach((item) => {
+						item['checkYn'] = 'N';
+					});
+				} else {
+					this.params.totalCount = 0;
+					//this.alert(response.data.rtnMsg);
+				}
+			});
 		},
 		//체크박스_개별선택
 		checkBoxSelect(div) {
-			let $this = this;
 			//전체선택 해지 기능
-			// let checkYnCnt = $this[div].rsltList.filter(item => item.checkYn == 'N');
-
+			// let checkYnCnt = this[div].rsltList.filter(item => item.checkYn == 'N');
 			// if(checkYnCnt.length == 0){
-			//     $this[div].checkAll = 'Y'
+			//     this[div].checkAll = 'Y'
 			// }else{
-			//     $this[div].checkAll = 'N'
+			//     this[div].checkAll = 'N'
 			//}
 		},
 		//체크박스_전체선택
 		checkAll(div) {
-			let $this = this;
-			if ($this[div].checkAll == 'Y') {
-				$this[div].rsltList.forEach((item) => (item.checkYn = 'Y'));
+			if (this[div].checkAll === 'Y') {
+				this[div].rsltList.forEach((item) => (item.checkYn = 'Y'));
 			} else {
-				$this[div].rsltList.forEach((item) => (item.checkYn = 'N'));
+				this[div].rsltList.forEach((item) => (item.checkYn = 'N'));
 			}
 		},
 		plusBtn(div, data) {
-			let $this = this;
-
-			if (div == 'one') {
-				$this.srch.selectData = [];
-				$this.srch.selectData.push(_.cloneDeep(data));
+			if (div === 'one') {
+				this.srch.selectData = [];
+				this.srch.selectData.push(_.cloneDeep(data));
 			} else {
 				let selectData = [
 					...new Set([
-						...$this.insrt.rsltList,
-						...$this.srch.rsltList.filter((item) => item.checkYn == 'Y'),
+						...this.insrt.rsltList,
+						...this.srch.rsltList.filter((item) => item.checkYn === 'Y'),
 					]),
 				];
-				$this.srch.selectData = _.cloneDeep(selectData);
-				//$this.srch.checkAll   = 'N'
+				this.srch.selectData = _.cloneDeep(selectData);
+				//this.srch.checkAll   = 'N'
 			}
-			$this.srch.selectData.forEach(function (item) {
+			this.srch.selectData.forEach((item) => {
 				item.checkYn = 'N';
-				if (_.findIndex($this.insrt.rsltList, item) == -1) {
-					$this.insrt.rsltList.push(item);
+				if (_.findIndex(this.insrt.rsltList, item) === -1) {
+					this.insrt.rsltList.push(item);
 				}
 			});
 
 			//체크해지
-			if (div != 'one') {
-				$this.srch.checkAll = 'N';
+			if (div !== 'one') {
+				this.srch.checkAll = 'N';
 			}
-			$this.insrt.rsltList.forEach(function (insrtItem) {
-				$this.srch.rsltList.forEach(function (srchItem) {
-					if (srchItem.socialPerId == insrtItem.socialPerId) {
+			this.insrt.rsltList.forEach((insrtItem) => {
+				this.srch.rsltList.forEach((srchItem) => {
+					if (srchItem.socialPerId === insrtItem.socialPerId) {
 						srchItem.checkYn = 'N';
 					}
 				});
 			});
 		},
 		miusBtn(div, data) {
-			let $this = this;
-
-			if (div == 'one') {
-				$this.insrt.selectData = [];
-				$this.insrt.selectData.push(_.cloneDeep(data));
-				$this.insrt.rsltList[0].checkYn = 'N';
+			if (div === 'one') {
+				this.insrt.selectData = [];
+				this.insrt.selectData.push(_.cloneDeep(data));
+				this.insrt.rsltList[0].checkYn = 'N';
 			} else {
-				let selectData = $this.insrt.rsltList.filter(
-					(item) => item.checkYn == 'Y',
+				let selectData = this.insrt.rsltList.filter(
+					(item) => item.checkYn === 'Y',
 				);
-				$this.insrt.selectData = _.cloneDeep(selectData);
-				$this.insrt.checkAll = 'N';
+				this.insrt.selectData = _.cloneDeep(selectData);
+				this.insrt.checkAll = 'N';
 			}
-			$this.insrt.selectData.forEach(function (item) {
-				let idx = _.findIndex($this.insrt.rsltList, item);
-				$this.insrt.rsltList.splice(idx, 1);
+			this.insrt.selectData.forEach((item) => {
+				let idx = _.findIndex(this.insrt.rsltList, item);
+				this.insrt.rsltList.splice(idx, 1);
 			});
-			if ($this.insrt.rsltList.length == 0) {
-				$this.insrt.checkAll = 'N';
+			if (!this.insrt.rsltList.length) {
+				this.insrt.checkAll = 'N';
 			}
 		},
 		//insrt.rsltList 추가
 		rsltListAdd() {
-			let $this = this;
-
 			let rsltList = [
 				...new Set([
-					...$this.insrt.rsltList,
-					...$this.srch.rsltList.filter((item) => item.checkYn == 'Y'),
+					...this.insrt.rsltList,
+					...this.srch.rsltList.filter((item) => item.checkYn === 'Y'),
 				]),
 			];
 
-			$this.insrt.rsltList = _.cloneDeep(rsltList);
-			$this.srch.checkAll = 'N';
-			$this.insrt.checkAll = 'N';
-			$this.srch.rsltList.forEach((item) => (item.checkYn = 'N'));
-			$this.insrt.rsltList.forEach((item) => (item.checkYn = 'N'));
+			this.insrt.rsltList = _.cloneDeep(rsltList);
+			this.srch.checkAll = 'N';
+			this.insrt.checkAll = 'N';
+			this.srch.rsltList.forEach((item) => (item.checkYn = 'N'));
+			this.insrt.rsltList.forEach((item) => (item.checkYn = 'N'));
 		},
 		//더하기_개별
 		plusOne(data) {
-			let $this = this;
-			if (data.checkYn == 'Y') {
+			if (data.checkYn === 'Y') {
 				data.checkYn = 'N';
 			}
 			let selectData = [];
 			selectData.push(data);
 			let a = [];
-			a = [...new Set([...$this.insrt.rsltList, ...selectData])];
-			$this.insrt.rsltList = _.cloneDeep(a);
-			//$this.onEmit();
+			a = [...new Set([...this.insrt.rsltList, ...selectData])];
+			this.insrt.rsltList = _.cloneDeep(a);
+			//this.onEmit();
 		},
 		onPage(event) {
 			this.params.currentIndex = event.page;
 			this.searchRsltSrchAuth(false);
 		},
 		insrtListExtr() {
-			let $this = this;
-			return $this.insrt.rsltList;
+			return this.insrt.rsltList;
 		},
-	},
-	mounted() {
-		let $this = this;
-		$this.params.trgtType = this.trgtType;
-		$this.init();
 	},
 };
 </script>

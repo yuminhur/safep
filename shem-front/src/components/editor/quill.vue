@@ -1,22 +1,3 @@
-<template>
-	<quillEditor
-		style="
-			min-height: 295px !important;
-			max-height: 295px;
-			overflow: hidden;
-			overflow-y: scroll;
-			overflow-x: scroll;
-		"
-		:value="cntn"
-		:options="state.editorOption"
-		:disabled="disableYn"
-		@blur="onEditorBlur($event)"
-		@focus="onEditorFocus($event)"
-		@ready="onEditorReady($event)"
-		@change="onEditorChange($event)"
-	/>
-</template>
-
 <script>
 import { reactive } from 'vue';
 import { quillEditor } from 'vue3-quill';
@@ -90,15 +71,32 @@ export default {
 		return { state, onEditorBlur, onEditorFocus, onEditorReady };
 	},
 	mounted() {
-		let $this = this;
-		$this.init();
+		this.init();
 	},
 	methods: {
-		init() {
-		},
+		init() {},
 		onEditorChange({ quill, html, text }) {
 			this.$emit('update:cntn', html);
 		},
 	},
 };
 </script>
+
+<template>
+	<quillEditor
+		style="
+			min-height: 295px !important;
+			max-height: 295px;
+			overflow: hidden;
+			overflow-y: scroll;
+			overflow-x: scroll;
+		"
+		:modelValue="cntn"
+		:options="state.editorOption"
+		:disabled="disableYn"
+		@blur="onEditorBlur($event)"
+		@focus="onEditorFocus($event)"
+		@ready="onEditorReady($event)"
+		@change="onEditorChange($event)"
+	/>
+</template>
