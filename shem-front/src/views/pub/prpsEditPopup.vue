@@ -134,9 +134,18 @@ export default {
 									class="report_table"
 									style="padding: 10px; max-height: 180px; overflow-y: auto"
 								>
-									<img
+									<PImage
 										:src="require('@/static/img/custom/test1.jpg')"
-									/><!--첨부사진 최대2장-->
+										alt="사진"
+										width="195"
+										preview
+									/>
+									<PImage
+										:src="require('@/static/img/custom/test1.jpg')"
+										alt="사진"
+										width="195"
+										preview
+									/>
 								</td>
 							</tr>
 
