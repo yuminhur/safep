@@ -1,3 +1,88 @@
+<script>
+import PButton from 'primevue/button';
+import Textarea from 'primevue/textarea';
+import FileUpload from 'primevue/fileupload';
+import PImage from 'primevue/image';
+
+export default {
+	components: {
+		PButton,
+		Textarea,
+		FileUpload,
+		PImage,
+	},
+	data() {
+		return {
+			uploadedFiles: [],
+			files: [],
+			totalSize: 0,
+			totalSizePercent: 0,
+		};
+	},
+	methods: {
+		onRemoveTemplatingFile(file, onFileRemove, index) {
+			onFileRemove(index);
+			this.totalSize -= parseInt(this.formatSize(file.size));
+			this.totalSizePercent = this.totalSize / 10;
+		},
+		onClearTemplatingUpload(clear) {
+			clear();
+			this.totalSize = 0;
+			this.totalSizePercent = 0;
+		},
+		onSelectedFiles(event) {
+			this.files = event.files;
+			this.files.forEach((file) => {
+				this.totalSize += parseInt(this.formatSize(file.size));
+			});
+			console.log(this.files);
+		},
+		onAdvancedUpload() {
+			this.$toast.add({
+				severity: 'info',
+				summary: 'Success',
+				detail: 'File Uploaded',
+				life: 3000,
+			});
+		},
+		uploadEvent(callback) {
+			this.totalSizePercent = this.totalSize / 10;
+			callback();
+		},
+		onTemplatedUpload() {
+			this.totalSize = 0;
+			this.totalSizePercent = 0;
+			this.$toast.add({
+				severity: 'info',
+				summary: 'Success',
+				detail: 'File Uploaded',
+				life: 3000,
+			});
+		},
+		onUpload() {
+			this.$toast.add({
+				severity: 'info',
+				summary: 'Success',
+				detail: 'File Uploaded',
+				life: 3000,
+			});
+		},
+		formatSize(bytes) {
+			if (bytes === 0) {
+				return '0 B';
+			}
+
+			let k = 1000,
+				dm = 3,
+				sizes = ['B', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB'],
+				i = Math.floor(Math.log(bytes) / Math.log(k));
+
+			return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
+		},
+	},
+};
+</script>
+
 <template>
 	<div class="popup_wrap prpspops">
 		<div class="popup_box center">
@@ -142,6 +227,10 @@
 													width="100"
 													preview
 												/>
+												<PButton
+													class="p-button-text p-button-danger p-button-rounded"
+													icon="pi pi-times"
+												></PButton>
 											</div>
 										</template>
 										<template #empty>
@@ -157,92 +246,7 @@
 					</table>
 				</div>
 			</div>
-			<Button label="등록" class="p-button-sm search_btn stat_btn"></Button>
+			<PButton label="등록" class="p-button-sm search_btn stat_btn"></PButton>
 		</div>
 	</div>
 </template>
-
-<script>
-import Button from 'primevue/button';
-import Textarea from 'primevue/textarea';
-import FileUpload from 'primevue/fileupload';
-import PImage from 'primevue/image';
-
-export default {
-	components: {
-		Button,
-		Textarea,
-		FileUpload,
-		PImage,
-	},
-	data() {
-		return {
-			uploadedFiles: [],
-			files: [],
-			totalSize: 0,
-			totalSizePercent: 0,
-		};
-	},
-	methods: {
-		onRemoveTemplatingFile(file, onFileRemove, index) {
-			onFileRemove(index);
-			this.totalSize -= parseInt(this.formatSize(file.size));
-			this.totalSizePercent = this.totalSize / 10;
-		},
-		onClearTemplatingUpload(clear) {
-			clear();
-			this.totalSize = 0;
-			this.totalSizePercent = 0;
-		},
-		onSelectedFiles(event) {
-			this.files = event.files;
-			this.files.forEach((file) => {
-				this.totalSize += parseInt(this.formatSize(file.size));
-			});
-			console.log(this.files);
-		},
-		onAdvancedUpload() {
-			this.$toast.add({
-				severity: 'info',
-				summary: 'Success',
-				detail: 'File Uploaded',
-				life: 3000,
-			});
-		},
-		uploadEvent(callback) {
-			this.totalSizePercent = this.totalSize / 10;
-			callback();
-		},
-		onTemplatedUpload() {
-			this.totalSize = 0;
-			this.totalSizePercent = 0;
-			this.$toast.add({
-				severity: 'info',
-				summary: 'Success',
-				detail: 'File Uploaded',
-				life: 3000,
-			});
-		},
-		onUpload() {
-			this.$toast.add({
-				severity: 'info',
-				summary: 'Success',
-				detail: 'File Uploaded',
-				life: 3000,
-			});
-		},
-		formatSize(bytes) {
-			if (bytes === 0) {
-				return '0 B';
-			}
-
-			let k = 1000,
-				dm = 3,
-				sizes = ['B', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB'],
-				i = Math.floor(Math.log(bytes) / Math.log(k));
-
-			return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
-		},
-	},
-};
-</script>
