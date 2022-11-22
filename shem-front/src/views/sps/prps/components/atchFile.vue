@@ -1,65 +1,55 @@
-<template>
-    <div v-show="true" class="report_form atchfile">
-        <div class="dot_text tit_bottom">첨부파일</div>
-        <FileUpload 
-            @select="getFiles" 
-            v-model:tmpFiles="atchFileList" 
-            @remove="getRemoveFiles"
-            :maxFileSize="100000000" 
-            :fileLimit="10">
-        </FileUpload >
-    </div>
-</template>
-
 <script>
-import baseMixins from '@/views/mixins/baseMixins.vue'
-import { WebUtil } from '@/utils/webUtil.js'
-import FileUpload from  '@/components/upload/FileUpload.vue'
+import baseMixins from '@/views/mixins/baseMixins.vue';
+import FileUpload from '@/components/upload/FileUpload.vue';
 
 export default {
-    mixins: [baseMixins],
-    props : {
-        disableYn: Boolean,
-        visibleYn: Boolean
-    },
-    components:{
-        FileUpload
-    },
-    props : {
-        atchFileList:Object,
-        delFileList:Object
-    },
-    emits:[
-        'atchFileList'
-      , 'update:atchFileList'
-    ],
-    data: function() {
+	components: {
+		FileUpload,
+	},
+	mixins: [baseMixins],
+	props: {
+		disableYn: Boolean,
+		visibleYn: Boolean,
+
+		atchFileList: Object,
+		delFileList: Object,
+	},
+	emits: ['atchFileList', 'update:atchFileList'],
+	data: function () {
 		return {
-            params: {
-                prpsNo: ''
-            }
-        }
-    },
-    methods: {
-        init: function() {
-
-        },
-        getFiles(files){
-            let $this = this;
-            $this.$emit('update:atchFileList',files);           
-        },
-        getRemoveFiles(files) {
-            let $this = this;
-            if(!!files.fileNo) {
-                $this.delFileList.push(files.fileNo.toString());
-            }            
-        }
-    },
-    watch: {
-    
-    },
-    mounted: function() {
-
-    }   
-}
+			params: {
+				prpsNo: '',
+			},
+		};
+	},
+	watch: {},
+	mounted: function () {},
+	methods: {
+		init: function () {},
+		getFiles(files) {
+			let $this = this;
+			$this.$emit('update:atchFileList', files);
+		},
+		getRemoveFiles(files) {
+			let $this = this;
+			if (files.fileNo) {
+				$this.delFileList.push(files.fileNo.toString());
+			}
+		},
+	},
+};
 </script>
+
+<template>
+	<div v-show="true" class="report_form atchfile">
+		<div class="dot_text tit_bottom">첨부파일</div>
+		<FileUpload
+			:tmp-files="atchFileList"
+			:max-file-size="100000000"
+			:file-limit="10"
+			@select="getFiles"
+			@remove="getRemoveFiles"
+		>
+		</FileUpload>
+	</div>
+</template>

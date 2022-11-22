@@ -1,105 +1,104 @@
 <template>
-    <quillEditor 
-      style="  min-height: 295px !important;
-               max-height: 295px;
-               overflow: hidden;
-               overflow-y: scroll;
-               overflow-x: scroll;"
-      v-model:value="cntn"
-      :options="state.editorOption"
-      :disabled="disableYn"
-      @blur  ="onEditorBlur($event)"
-      @focus ="onEditorFocus($event)"
-      @ready ="onEditorReady($event)"
-      @change="onEditorChange($event)"
-    />
-  </template>
-  
-  <script>
-  import { reactive }    from 'vue'
-  import { quillEditor } from 'vue3-quill'
-  
-  export default {
-    components:{quillEditor},
-    name: 'App',
-    emits:['disableYn', 'cntn', 'update:cntn'],
-    props:{
-        cntn : String,
-        disableYn: Boolean,
-    },
-    setup() {
-      const state = reactive({
-        editorOption: {
-          placeholder: '신고내용을 작성해주세요.',
-          modules: {
-            toolbar: [
-            // ['bold', 'italic', 'underline', 'strike'],        // toggled buttons
-            // ['blockquote', 'code-block'],
+	<quillEditor
+		style="
+			min-height: 295px !important;
+			max-height: 295px;
+			overflow: hidden;
+			overflow-y: scroll;
+			overflow-x: scroll;
+		"
+		:value="cntn"
+		:options="state.editorOption"
+		:disabled="disableYn"
+		@blur="onEditorBlur($event)"
+		@focus="onEditorFocus($event)"
+		@ready="onEditorReady($event)"
+		@change="onEditorChange($event)"
+	/>
+</template>
 
-            // [{ 'header': 1 }, { 'header': 2 }],               // custom button values
-            // [{ 'list': 'ordered' }, { 'list': 'bullet' }],
-            // [{ 'script': 'sub' }, { 'script': 'super' }],     // superscript/subscript
-            // [{ 'indent': '-1' }, { 'indent': '+1' }],         // outdent/indent
-            // [{ 'direction': 'rtl' }],                         // text direction
+<script>
+import { reactive } from 'vue';
+import { quillEditor } from 'vue3-quill';
 
-            // [{ 'size': ['small', false, 'large', 'huge'] }],  // custom dropdown
-            // [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
+export default {
+	name: 'App',
+	components: { quillEditor },
+	props: {
+		cntn: String,
+		disableYn: Boolean,
+	},
+	emits: ['disableYn', 'cntn', 'update:cntn'],
+	setup() {
+		const state = reactive({
+			editorOption: {
+				placeholder: '신고내용을 작성해주세요.',
+				modules: {
+					toolbar: [
+						// ['bold', 'italic', 'underline', 'strike'],        // toggled buttons
+						// ['blockquote', 'code-block'],
 
-            // [{ 'color': [] }, { 'background': [] }],          // dropdown with defaults from theme
-            // [{ 'font': [] }],
-            // [{ 'align': [] }],
-            // ['link', 'video', 'image'],
-            // ['clean']  
-                ['bold', 'italic', 'underline', 'strike'],        // toggled buttons    
-                [{ 'size': ['small', false, 'large', 'huge'] }],  // custom dropdown
-                [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
-                [{ 'color': [] }, { 'background': [] }],          // dropdown with defaults from theme
-                [{ 'align': [] }],       
-                ['image'], 
-            ]
-             //toolbars: toolbarOptions
-              // custom toolbars options
-              // will override the default configuration
-            // ],
-            // other moudle options here
-            // otherMoudle: {}
-          },
-          // more options
-        },
-        disabled: false
-      })
-  
-      const onEditorBlur = (quill) => {
-        //console.log('editor blur!', quill)
-      }
-      const onEditorFocus = (quill) => {
-        //console.log('editor focus!', quill)
-      }
-      const onEditorReady = (quill) => {
-        //console.log('editor ready!', quill)
-      }
-    //   const onEditorChange = ({ quill, html, text }) => {      
-    //   }
-  
-    //   setTimeout(() => {
-    //     state.disabled = true
-    //   }, 2000)
-  
-      return { state, onEditorBlur, onEditorFocus, onEditorReady }
-    },
-    methods:{
-        init(){
-            let $this = this;
-        },
-        onEditorChange({ quill, html, text }){
-            this.$emit('update:cntn', html)
-            let $this=  this;
-        }
-    },
-    mounted(){
-        let $this = this;
-        $this.init();
-    }
+						// [{ 'header': 1 }, { 'header': 2 }],               // custom button values
+						// [{ 'list': 'ordered' }, { 'list': 'bullet' }],
+						// [{ 'script': 'sub' }, { 'script': 'super' }],     // superscript/subscript
+						// [{ 'indent': '-1' }, { 'indent': '+1' }],         // outdent/indent
+						// [{ 'direction': 'rtl' }],                         // text direction
 
-  }
-  </script>
+						// [{ 'size': ['small', false, 'large', 'huge'] }],  // custom dropdown
+						// [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
+
+						// [{ 'color': [] }, { 'background': [] }],          // dropdown with defaults from theme
+						// [{ 'font': [] }],
+						// [{ 'align': [] }],
+						// ['link', 'video', 'image'],
+						// ['clean']
+						['bold', 'italic', 'underline', 'strike'], // toggled buttons
+						[{ size: ['small', false, 'large', 'huge'] }], // custom dropdown
+						[{ header: [1, 2, 3, 4, 5, 6, false] }],
+						[{ color: [] }, { background: [] }], // dropdown with defaults from theme
+						[{ align: [] }],
+						['image'],
+					],
+					//toolbars: toolbarOptions
+					// custom toolbars options
+					// will override the default configuration
+					// ],
+					// other moudle options here
+					// otherMoudle: {}
+				},
+				// more options
+			},
+			disabled: false,
+		});
+
+		const onEditorBlur = (quill) => {
+			//console.log('editor blur!', quill)
+		};
+		const onEditorFocus = (quill) => {
+			//console.log('editor focus!', quill)
+		};
+		const onEditorReady = (quill) => {
+			//console.log('editor ready!', quill)
+		};
+		//   const onEditorChange = ({ quill, html, text }) => {
+		//   }
+
+		//   setTimeout(() => {
+		//     state.disabled = true
+		//   }, 2000)
+
+		return { state, onEditorBlur, onEditorFocus, onEditorReady };
+	},
+	mounted() {
+		let $this = this;
+		$this.init();
+	},
+	methods: {
+		init() {
+		},
+		onEditorChange({ quill, html, text }) {
+			this.$emit('update:cntn', html);
+		},
+	},
+};
+</script>
