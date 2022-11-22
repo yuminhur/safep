@@ -57,9 +57,6 @@
                      <span class="dot_text">등록일자</span><br>
                      <Calendar class="period" v-model="params.prpsRegDtFr" dateFormat="yy-mm-dd" :maxDate="params.todayDt" selectionMode="single" placeholder="제안등록일자(From)" />
                  </li>
-                 <li>
-                     <Calendar class="period" v-model="params.prpsRegDtTo" dateFormat="yy-mm-dd" :maxDate="params.todayDt" :minDate="params.prpsRegDtFr"   selectionMode="single" style="margin-top:29px"  placeholder="제안등록일자(To"/>
-                 </li>
                  <li class="checkbox_list"> 
                      <div class="checkbox_wrap">
                          <div class="p-field-checkbox" >                            
