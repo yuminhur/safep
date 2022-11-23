@@ -98,29 +98,31 @@ export default {
 				orgNm: this.params.orgNm,
 				roleCd: this.params.roleCd,
 			};
-			await this.doPostJson('/sys/userRoleMng/searchUserRoleList.eim', params).then(
-				(response) => {
-					if (response.data.rtnCd === '00') {
-						this.codes.userRoleList = response.data.rtnData.resultList;
-						this.codes.userRoleList.forEach((item) => {
-							item['crud'] = 'R';
-						});
-						this.params.totalCountRole = response.data.totalCount;
-					} else {
-						this.params.totalCountRole = 0;
-					}
-				},
-			);
+			await this.doPostJson(
+				'/sys/userRoleMng/searchUserRoleList.eim',
+				params,
+			).then((response) => {
+				if (response.data.rtnCd === '00') {
+					this.codes.userRoleList = response.data.rtnData.resultList;
+					this.codes.userRoleList.forEach((item) => {
+						item['crud'] = 'R';
+					});
+					this.params.totalCountRole = response.data.totalCount;
+				} else {
+					this.params.totalCountRole = 0;
+				}
+			});
 		},
 		//역할코드목록 조회
 		searchRoleCdList() {
-			this.doPostJson('/sys/userRoleMng/searchRoleCdList.eim', this.params).then(
-				(response) => {
-					if (response.data.rtnCd === '00') {
-						this.codes.roleCdList = response.data.rtnData.resultList;
-					}
-				},
-			);
+			this.doPostJson(
+				'/sys/userRoleMng/searchRoleCdList.eim',
+				this.params,
+			).then((response) => {
+				if (response.data.rtnCd === '00') {
+					this.codes.roleCdList = response.data.rtnData.resultList;
+				}
+			});
 		},
 		//사용자 추가
 		addRow() {
@@ -241,8 +243,8 @@ export default {
 								class="p-inputtext"
 								type="text"
 								placeholder="소속 명"
-								@keyup.enter="searchUserBaseList()"
 								style="width: 165px; margin-right: 10px"
+								@keyup.enter="searchUserBaseList()"
 							/>
 						</li>
 						<li>
@@ -252,8 +254,8 @@ export default {
 								class="p-inputtext-sm"
 								type="text"
 								placeholder="사용자 명"
-								@keyup.enter="searchUserBaseList()"
 								style="width: 165px"
+								@keyup.enter="searchUserBaseList()"
 							/>
 						</li>
 						<li>
@@ -271,12 +273,12 @@ export default {
 						<DataTable
 							v-model:rows="paging.rowCount"
 							v-model:first="params.firstBase"
+							v-model:selection="codes.selectUserData"
 							:paginator="true"
 							:rows-per-page-options="paging.rowsPerPageOptions"
 							:total-records="params.totalCountBase"
 							:lazy="true"
 							:value="codes.userBaseList"
-							v-model:selection="codes.selectUserData"
 							responsive-layout="scroll"
 							scroll-height="flex"
 							:row-hover="true"
@@ -332,12 +334,12 @@ export default {
 					<DataTable
 						v-model:rows="paging.rowCount"
 						v-model:first="params.firstRole"
+						v-model:selection="codes.selectRoleData"
 						:paginator="true"
 						:rows-per-page-options="paging.rowsPerPageOptions"
 						:total-records="params.totalCountRole"
 						:lazy="true"
 						:value="codes.userRoleList"
-						v-model:selection="codes.selectRoleData"
 						responsive-layout="scroll"
 						scroll-height="flex"
 						:row-hover="true"

@@ -1,20 +1,3 @@
-<template>
-	<CustomModal ref="baseModal" :is-open="isOpen" @close="closePopup">
-		<div class="tit_c">대상 등록</div>
-		<div class="tree_wrap">
-			<Tree
-				selectionMode="checkbox"
-				:value="orgList"
-				v-model:selectionKeys="selectedKeys"
-				@nodeSelect="onNodeSelect"
-				@nodeUnselect="onNodeUnselect"
-			>
-			</Tree>
-		</div>
-		<a class="btn_next_sm" @click="selectOrg">선택</a>
-	</CustomModal>
-</template>
-
 <script>
 import CustomModal from '@/components/dialog/customModal.vue';
 import Tree from 'primevue/tree';
@@ -91,3 +74,20 @@ export default {
 	},
 };
 </script>
+
+<template>
+	<CustomModal ref="baseModal" :is-open="isOpen" @close="closePopup">
+		<div class="tit_c">대상 등록</div>
+		<div class="tree_wrap">
+			<Tree
+				selectionMode="checkbox"
+				:value="orgList"
+				v-model:selectionKeys="selectedKeys"
+				@nodeSelect="onNodeSelect"
+				@nodeUnselect="onNodeUnselect"
+			>
+			</Tree>
+		</div>
+		<a class="btn_next_sm" @click="selectOrg">선택</a>
+	</CustomModal>
+</template>

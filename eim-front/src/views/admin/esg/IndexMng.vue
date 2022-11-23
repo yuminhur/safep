@@ -2,7 +2,6 @@
 /**
  * 관리자 > ESG 지표관리 > 인텍스 관리
  */
-import { WebUtil } from '@/utils/webUtil.js';
 
 import InputText from 'primevue/inputtext';
 import Dropdown from 'primevue/dropdown';

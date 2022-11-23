@@ -11,6 +11,8 @@ import Checkbox from 'primevue/checkbox';
 import InputNumber from 'primevue/inputnumber';
 import PButton from 'primevue/button';
 import FileUpload from 'primevue/fileupload';
+import PDialog from 'primevue/dialog';
+import Badge from 'primevue/badge';
 
 import ExcelJS from 'exceljs';
 import { SessionUtil } from '@/utils/sessionUtil';
@@ -25,6 +27,8 @@ export default {
 		Checkbox,
 		PButton,
 		FileUpload,
+		PDialog,
+		Badge,
 	},
 	data() {
 		return {
@@ -37,6 +41,13 @@ export default {
 
 			indexList: [],
 			noDataBase: '',
+
+			// 결재 예정 목록
+			approvalList: [],
+
+			ui: {
+				isOpenApprovalPopup: false,
+			},
 		};
 	},
 	computed: {
@@ -46,13 +57,19 @@ export default {
 		modifiedIndexList() {
 			return this.indexList.filter((o) => 'CUD'.includes(o.crud));
 		},
+		roleCd() {
+			return this.$store.getters.roleCd;
+		},
+		isOperRole() {
+			return this.roleCd === 'SYS' || this.roleCd === 'OPER';
+		},
 	},
 	watch: {
 		categorySeq(seq) {
 			this.filteredKeyIssues = this.keyIssues.filter(
 				(o) => o.categorySeq === seq,
 			);
-			this.keyIssueSeq = this.filteredKeyIssues[0].keyIssueSeq;
+			this.keyIssueSeq = this.filteredKeyIssues[0].value;
 		},
 		keyIssueSeq() {
 			this.getList();
@@ -148,23 +165,23 @@ export default {
 								if (!tempArr.includes(o.categorySeq)) {
 									tempArr.push(o.categorySeq);
 									categories.push({
-										categorySeq: o.categorySeq,
-										categoryNm: o.categoryNm,
+										text: o.categoryNm,
+										value: o.categorySeq,
 									});
 								}
 								if (!tempArr2.includes(o.keyIssueSeq)) {
 									tempArr2.push(o.keyIssueSeq);
 									keyIssues.push({
 										categorySeq: o.categorySeq,
-										keyIssueSeq: o.keyIssueSeq,
-										keyIssueNm: o.keyIssueNm,
+										value: o.keyIssueSeq,
+										text: o.keyIssueNm,
 									});
 								}
 							});
 							this.categories = categories;
 							this.keyIssues = keyIssues;
 
-							this.categorySeq = categories[0].categorySeq;
+							this.categorySeq = categories[0].value;
 						}
 					} else {
 						this.alert(response.data.rtnMsg);
@@ -385,17 +402,172 @@ export default {
 		deleteFile(row) {
 			row.crud = 'U';
 			row.fileCrud = 'D';
-			row.fileSeq = null;
+			// row.fileSeq = null;
 			row.fileNm = null;
 		},
-		// async downloadExcel() {
-		// 	const f = await (
-		// 		await fetch('https://sheetjs.com/pres.xlsx')
-		// 	).arrayBuffer();
-		// 	const wb = read(f);
-		// 	const data = utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
-		// 	console.log(data);
-		// },
+		// 결재 예정 목록에 추가
+		addApprovalRows() {
+			const newList = this.indexList.filter((o) => o.crud === 'U');
+			const newListSeqs = newList.map((o) => o.indexSeq);
+
+			const list = this.approvalList
+				.filter((o) => !newListSeqs.includes(o.indexSeq))
+				.concat(newList);
+
+			// eslint-disable-next-line no-undef
+			const approvalList = _.sortBy(list, [
+				'categoryOrderNo',
+				'keyIssueOrderNo',
+				'orderNo',
+			]);
+
+			this.approvalList = approvalList;
+		},
+
+		/**
+		 * 팝업
+		 */
+		// 결재 예정 목록 팝업 > 열기
+		openApprovalPopup() {
+			this.ui.isOpenApprovalPopup = true;
+		},
+		// 결재 예정 목록 팝업 > 닫기
+		closeApprovalPopup() {
+			this.ui.isOpenApprovalPopup = false;
+		},
+		// 결재 예정 목록 팝업 > 데이터 타입명
+		getDataTypeNm(cd) {
+			return this.SELECT_OPTION.INDEX_DATA_TYPES.find((o) => o.value === cd)
+				?.text;
+		},
+		// 결재 예정 목록 팝업 > 행 삭제
+		deleteApprovalRow(row) {
+			this.approvalList.splice(row.index, 1);
+		},
+		// 결재 예정 목록 팝업 > 결재하기 버튼
+		async doApproval() {
+			await this.saveApprovalData();
+			// this.openApprovalFormPopup();
+		},
+		// 결재 예정 목록 팝업 > 목록 저장
+		async saveApprovalData() {
+			if (!this.approvalList.length) {
+				this.alert('결재할 항목이 없습니다.');
+				return;
+			}
+
+			const param = {
+				years: this.years,
+				indexList: this.approvalList,
+			};
+			await this.doPostJson('/esg/saveApprovalData.eim', param).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						this.alert('저장되었습니다.');
+						this.getList();
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+				(error) => {
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
+				},
+			);
+		},
+		// 결재 예정 목록 팝업 > 결재 양식 팝업 열기
+		openApprovalFormPopup() {
+			const approvalForm = document.createElement('form');
+			const url = 'http://localhost:8080/approval/legacy/goFormLink.do';
+			// const url = "https://irisdev.dongkuk.com/approval/legacy/goFormLink.do";
+			// const url = 'https://iris.dongkuk.com/approval/legacy/goFormLink.do';
+			const legacyKey = document.createElement('input');
+			const mode = document.createElement('input');
+			const subject = document.createElement('input');
+			const empno = document.createElement('input');
+			const logonId = document.createElement('input');
+			const legacyFormID = document.createElement('input');
+			const dataType = document.createElement('input');
+			const bodyContext = document.createElement('input');
+			const lang = document.createElement('input');
+
+			approvalForm.action = url;
+			approvalForm.id = 'popForm';
+			approvalForm.name = 'popForm';
+			approvalForm.method = 'GET';
+			approvalForm.target = 'popForm';
+			document.body.appendChild(approvalForm);
+
+			window.open(
+				'',
+				'popForm',
+				'toolbar=no, width=1400, height=972, directories=no, status=no, scrollorbars=no, resizable=no',
+			);
+
+			//1. Legacy Key : 필수 X
+			legacyKey.value = '';
+			legacyKey.type = 'hidden';
+			legacyKey.name = 'key';
+			//myForm.appendChild(legacyKey);
+
+			//2. mode : 필수
+			mode.value = 'DRAFT';
+			mode.type = 'hidden';
+			mode.name = 'mode';
+			approvalForm.appendChild(mode);
+
+			//3. subject : 필수
+			subject.value = 'ESG 지표 데이터 변경';
+			subject.type = 'hidden';
+			subject.name = 'subject';
+			approvalForm.appendChild(subject);
+
+			//4. empNo : 필수 X
+			empno.value = '000001';
+			empno.type = 'hidden';
+			empno.name = 'empno';
+			//approvalForm.appendChild(empno);
+
+			//5. logonId : 로그인 ID 필수
+			logonId.value = this.userId;
+			logonId.type = 'hidden';
+			logonId.name = 'logonId';
+			approvalForm.appendChild(logonId);
+
+			//6. legacyFormID 통합결재 양식 키 : 필수
+			legacyFormID.value = 'ESG_EIM_INDEX_CHANGE_DATA';
+			legacyFormID.type = 'hidden';
+			legacyFormID.name = 'legacyFormID';
+			approvalForm.appendChild(legacyFormID);
+
+			//7. dataType(JSON/HTML) : 필수
+			dataType.value = 'JSON';
+			dataType.type = 'hidden';
+			dataType.name = 'dataType';
+			approvalForm.appendChild(dataType);
+
+			//8. BodyContext : 필수
+			const bodyJson = {
+				dataList: this.approvalList,
+			};
+
+			bodyContext.value = JSON.stringify(bodyJson);
+			bodyContext.type = 'hidden';
+			bodyContext.name = 'bodyContext';
+			console.log(bodyContext);
+			approvalForm.appendChild(bodyContext);
+
+			//9. 언어 코드(ko) : 필수
+			lang.value = 'ko';
+			lang.type = 'hidden';
+			lang.name = 'lang';
+			approvalForm.appendChild(lang);
+
+			approvalForm.submit();
+			approvalForm.remove();
+		},
+
 		async exportFile2() {
 			// const ws = utils.json_to_sheet(this.indexList);
 			// const wb = utils.book_new();
@@ -483,7 +655,13 @@ export default {
 				workbook.modified = d;
 
 				workbook.addWorksheet('ESG Data', {
-					views: [{ state: 'frozen', xSplit: 0, ySplit: 1 }],
+					views: [
+						{
+							state: 'frozen',
+							xSplit: 0,
+							ySplit: 1,
+						},
+					],
 					properties: {
 						// outlineLevelCol: 2,
 						// outlineLevelRow: 2,
@@ -577,7 +755,7 @@ export default {
 								// row.unitNm = this.getUnitCodeNm(item);
 								row['data_' + y.year] = this.getIndexYearText(
 									row.dataType,
-									item,
+									item?.dataText,
 								);
 							});
 							const file = files.find(
@@ -601,18 +779,17 @@ export default {
 		getUnitCodeNm(item) {
 			return item.unitCodeCd === 'NONE' ? '' : item.unitCodeNm;
 		},
-		getIndexYearText(dataType, item) {
+		getIndexYearText(dataType, txt) {
 			let r = '';
-			const data = item?.dataText;
 			switch (dataType) {
 				case 'TXT':
-					r = data ?? '';
+					r = txt ?? '';
 					break;
 				case 'NUM':
-					r = data != null ? this.$numeral(data).format('0,0[.][000]') : null;
+					r = txt != null ? this.$numeral(txt).format('0,0[.][000]') : null;
 					break;
 				case 'CHK':
-					r = data === 'Y' ? '✓' : '';
+					r = txt === 'Y' ? '✓' : '';
 					break;
 				case 'NON':
 					r = null;
@@ -642,8 +819,8 @@ export default {
 					class="p-inputtext-sm mr-2"
 					:model-value="categorySeq"
 					:options="categories"
-					option-value="categorySeq"
-					option-label="categoryNm"
+					option-value="value"
+					option-label="text"
 					scroll-height="300px"
 					style="width: 14em"
 					@change="onChangeCategory"
@@ -654,8 +831,8 @@ export default {
 					class="p-inputtext-sm"
 					:model-value="keyIssueSeq"
 					:options="filteredKeyIssues"
-					option-value="keyIssueSeq"
-					option-label="keyIssueNm"
+					option-value="value"
+					option-label="text"
 					scroll-height="300px"
 					style="width: 16em"
 					@change="onChangeKeyIssue"
@@ -663,22 +840,39 @@ export default {
 			</div>
 			<div style="text-align: right">
 				<PButton
+					type="button"
+					class="p-button-sm p-button-outlined"
+					:badge="'' + approvalList.length"
+					badge-class="p-badge-danger"
+					label="결재 예정 목록"
+					@click="openApprovalPopup"
+				/>
+				<PButton
+					type="button"
 					class="p-button-sm p-button-success p-button-outlined"
+					label="ESG Data Sheet 엑셀 다운로드"
+					style="margin-left: 0.4rem"
 					@click="exportFile"
-					>ESG Data Sheet 엑셀 다운로드</PButton
-				>
+				/>
 				<PButton
 					class="p-button-sm p-button-danger"
-					@click="getDataFromSAP"
+					label="SAP 연동"
 					style="margin-left: 0.4rem"
-					>SAP 연동</PButton
-				>
+					@click="getDataFromSAP"
+				/>
 			</div>
 		</div>
 
 		<div class="border_box" style="height: calc(100vh - 345px)">
 			<div class="list_area">
-				<DataTable :value="indexList">
+				<DataTable
+					:value="indexList"
+					responsive-layout="scroll"
+					scroll-height="flex"
+					:row-hover="true"
+					:resizable-columns="true"
+				>
+					<Column field="indexSeq" header="번호" header-style="width: 3%" />
 					<Column
 						field="crud"
 						header="상태"
@@ -710,13 +904,13 @@ export default {
 					<Column
 						field="dataType"
 						header="데이터 형식"
-						header-style="width: 8%"
+						header-style="width: 7%"
 					>
 						<template #body="row">
 							<Dropdown
 								v-model="row.data.dataType"
 								class="p-inputtext-sm"
-								:options="SELECT_OPTIONS.INDEX_DATA_TYPE"
+								:options="SELECT_OPTION.INDEX_DATA_TYPES"
 								option-value="value"
 								option-label="text"
 								placeholder="선택"
@@ -729,9 +923,9 @@ export default {
 					</Column>
 					<Column
 						v-for="col in yearList"
+						:key="col.field"
 						:field="col.field"
 						:header="col.header"
-						:key="col.field"
 						header-style="width: 7%"
 					>
 						<template #body="row">
@@ -805,7 +999,7 @@ export default {
 							</div>
 						</template>
 					</Column>
-					<Column field="linkUrl" header="링크" header-style="width: 12%">
+					<Column field="linkUrl" header="링크" header-style="width: 10%">
 						<template #body="row">
 							<InputText
 								v-model="row.data.linkUrl"
@@ -823,7 +1017,99 @@ export default {
 					</template>
 				</DataTable>
 			</div>
-			<a href="#none" class="btn_save" @click.prevent="saveIndexData()">저장</a>
+			<a
+				v-if="isOperRole"
+				href="#none"
+				class="btn_save"
+				@click.prevent="saveIndexData()"
+			>
+				저장
+			</a>
+			<a v-else href="#none" class="btn_save" @click.prevent="addApprovalRows">
+				결재 예정 목록에 추가
+			</a>
 		</div>
 	</div>
+
+	<PDialog
+		v-model:visible="ui.isOpenApprovalPopup"
+		header="결재 예정 목록"
+		:modal="true"
+	>
+		<div class="border_box" style="width: 80vw; height: 60vh">
+			<div class="list_area">
+				<DataTable
+					:value="approvalList"
+					responsive-layout="scroll"
+					scroll-height="flex"
+					:resizable-columns="true"
+				>
+					<Column field="indexSeq" header="번호" header-style="width: 3%" />
+					<Column
+						field="categoryNm"
+						header="카테고리"
+						header-style="width: 8%"
+					/>
+					<Column
+						field="keyIssueNm"
+						header="키 이슈"
+						header-style="width: 8%"
+					/>
+					<Column
+						field="indexNm"
+						header="인덱스"
+						body-style="text-align:left"
+						header-style="width: 12%"
+					/>
+					<Column field="unitCodeNm" header="단위" header-style="width: 6%" />
+					<Column
+						field="dataType"
+						header="데이터 형식"
+						header-style="width: 6%"
+					>
+						<template #body="row"
+							>{{ getDataTypeNm(row.data.dataType) }}
+						</template>
+					</Column>
+					<Column
+						v-for="col in yearList"
+						:key="col.field"
+						:field="col.field"
+						:header="col.header"
+						header-style="width: 7%"
+					>
+						<template #body="row">
+							{{ getIndexYearText(row.data.dataType, row.data[col.field]) }}
+						</template>
+					</Column>
+					<Column field="fileNm" header="파일" header-style="width: 10%" />
+					<Column field="linkUrl" header="링크" />
+					<Column field="linkUrl" header="삭제" header-style="width: 2%">
+						<template #body="row">
+							<PButton
+								icon="pi pi-times"
+								class="p-button-rounded p-button-danger p-button-text"
+								@click="deleteApprovalRow(row)"
+							/>
+						</template>
+					</Column>
+					<template #empty>결재할 항목이 없습니다.</template>
+				</DataTable>
+			</div>
+		</div>
+		<template #footer>
+			<PButton
+				label="결재하기"
+				icon="pi pi-check"
+				class="p-btn-color-s"
+				@click="doApproval"
+			/>
+			<PButton
+				label="닫기"
+				icon="pi pi-times"
+				class="p-button-text p-btn-color-c"
+				@click="closeApprovalPopup"
+			/>
+		</template>
+	</PDialog>
 </template>

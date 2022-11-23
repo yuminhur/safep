@@ -33,8 +33,16 @@ const baseMixin = {
 		$layout() {
 			return this.$route?.['meta']?.layout;
 		},
-		SELECT_OPTIONS() {
+		SELECT_OPTION() {
 			return {
+				DEFAULT_SELECT: {
+					text: '-- 선택하세요 --',
+					value: '',
+				},
+				DEFAULT_ALL: {
+					text: '전체',
+					value: 'ALL',
+				},
 				YN: [
 					{
 						codeCd: 'Y',
@@ -45,7 +53,7 @@ const baseMixin = {
 						codeNm: '아니오',
 					},
 				],
-				INDEX_DATA_TYPE: [
+				INDEX_DATA_TYPES: [
 					{
 						text: '텍스트',
 						value: 'TXT',
