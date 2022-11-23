@@ -19,13 +19,13 @@
                     </colgroup>
                     <tbody>
                         <tr>
-                            <th>제안자</th>
+                            <th>제안자 <b>*</b></th>
                             <td><InputText  :disabled="disableYn" type="text" /></td>
-                            <th>소속</th>
+                            <th>소속 <b>*</b></th>
                             <td><InputText  :disabled="disableYn" type="text" /></td>
                         </tr>
                         <tr>
-                            <th>연락처</th>
+                            <th>연락처 <b>*</b></th>
                             <td class="phone_num">
                                 <Dropdown   :disabled="disableYn" placeholder="010" />
                                 <span style="line-height:30px;">-</span>
@@ -33,7 +33,7 @@
                                 <span style="line-height:30px;">-</span>
                                 <InputText  :disabled="disableYn" type="text" />
                             </td>
-                            <th>신고유형</th>
+                            <th>신고유형 <b>*</b></th>
                             <td>
                                 <ul class="report_type">
                                     <li>
@@ -56,25 +56,25 @@
                             </td>
                         </tr>
                         <tr>
-                            <th>장소</th>
+                            <th>장소 <b>*</b></th>
                             <td><Dropdown   :disabled="disableYn" placeholder="장소 선택" /></td>
-                            <th>라인</th>
+                            <th>라인 <b>*</b></th>
                             <td><Dropdown   :disabled="disableYn" placeholder="라인 선택" /></td>
                         </tr>
                         <tr>
-                            <th>상세장소</th>
+                            <th>상세장소 <b>*</b></th>
                             <td colspan="3"><InputText  :disabled="disableYn" type="text" placeholder="상세 위치를 기입해주세요."/></td>
                         </tr>
                         <tr>
-                            <th>제목</th>
+                            <th>제목 <b>*</b></th>
                             <td colspan="3"><InputText  :disabled="disableYn" type="text" placeholder="제목을 기입해주세요."/></td>
                         </tr>
                         <tr>
-                            <th>신고내용</th>
+                            <th>신고내용 <b>*</b></th>
                             <td colspan="3"><Textarea  :disabled="disableYn" type="text" placeholder="신고내용을 상세히 작성해주세요."/></td>
                         </tr>
                         <tr>
-                            <th>신고사진</th>
+                            <th>신고사진 <b>*</b></th>
                             <td colspan="3">
                                 <FileUpload
 										name="demo[]"
