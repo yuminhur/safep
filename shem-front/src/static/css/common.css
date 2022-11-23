@@ -440,16 +440,18 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 
 /*신고하기 테이블*/
 .reportw_table {width:100%;}
-.reportw_table tr td {padding:15px;border:none !important;}
-.reportw_table tr th {border:none !important;background-color: #fff !important;text-align:left !important;color:#383737}
+.reportw_table tr td {padding:16px;border:none !important;}
+.reportw_table tr th {font-size:18px;border:none !important;background-color: #fff !important;text-align:left !important;color:#383737}
 .reportw_table .phone_num .p-dropdown {width:130px !important;}
 .reportw_table .phone_num .p-inputtext {width:130px !important;}
+.reportw_table .p-inputtext {height:36.5px !important;}
+.reportw_table .p-dropdown {height:36.5px !important;line-height:19px;}
 .reportw_table .phone_num {display:flex;justify-content:space-between;}
-.p-inputtextarea {resize:vertical;min-height:180px;}
+.reportw_table .p-inputtextarea {resize:vertical;min-height:180px;padding:0.8rem !important;}
 .report_type {display:flex;}
 .report_type li {margin-right:25px;}
 .report_type span {margin-left:5px;}
-.agreement {text-align:center;margin-top:50px;color:#989898;}
+.agreement {text-align:center;margin-top:50px;color:#8A8A8A;}
 .agreement ul {display:flex;margin-top:20px;;justify-content:center;}
 .agreement ul li:first-child {margin-right:30px;}
 .reportw_table .p-fileupload-content .p-image-preview-container img {height:240px !important;}
