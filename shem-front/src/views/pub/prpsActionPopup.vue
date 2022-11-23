@@ -39,7 +39,18 @@
                             </tr>
                             <tr>
                                 <th>신고사진</th>
-                                <td colspan="5" class="report_table" style="padding:10px;max-height:180px;overflow-y:auto;"><img :src="require('@/static/img/custom/test1.jpg')" /><!--첨부사진 최대2장--></td>
+                                <td colspan="5" class="report_table table_imgs" style="padding:10px;max-height:180px;overflow-y:auto;">
+                                    <PImage
+										:src="require('@/static/img/custom/test1.jpg')"
+										alt="사진"
+										preview
+									/>
+                                    <PImage
+										:src="require('@/static/img/custom/test2.jpg')"
+										alt="사진"
+										preview
+									/>
+                                </td>
                             </tr>
                             <tr>
                                 <th>신고자</th>
@@ -74,9 +85,12 @@
                             </tr>
                             <tr>
                                 <th>조치사진</th>
-                                <td colspan="5" class="report_table" style="padding:10px;max-height:180px;overflow-y:auto;">
-                                    <img :src="require('@/static/img/custom/test1.jpg')" /><!--첨부사진 최대2장-->
-                                    <img :src="require('@/static/img/custom/test1.jpg')" />
+                                <td colspan="5" class="report_table table_imgs" style="padding:10px;max-height:180px;overflow-y:auto;">
+                                    <PImage
+										:src="require('@/static/img/custom/test3.jpg')"
+										alt="사진"
+										preview
+									/>
                                 </td>
                             </tr>
                         </tbody>
@@ -93,10 +107,12 @@
 
 <script>
     import Button from 'primevue/button'
+    import PImage from 'primevue/image';
 
     export default {
         components: {
-            Button
+            Button,
+            PImage
         },
     }
 </script>

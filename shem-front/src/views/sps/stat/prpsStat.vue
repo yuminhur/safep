@@ -1,35 +1,35 @@
 <template>
    <div class="w1800 center">
-        <ul class="progress_status">
-            <li>
-                <div><img :src="require('@/static/img/custom/report.png')" /></div>
-                <div>
-                    <span>신고</span>
-                    <a><b>1</b>&nbsp;건</a>
-                </div>
-            </li>
-            <li>
-                <div><img :src="require('@/static/img/custom/accept.png')" /></div>
-                <div>
-                    <span>접수</span>
-                    <a><b>2</b>&nbsp;건</a>
-                </div>
-            </li>
-            <li>
-                <div><img :src="require('@/static/img/custom/action.png')" /></div>
-                <div>
-                    <span>조치</span>
-                    <a><b>3</b>&nbsp;건</a>
-                </div>
-            </li>
-            <li>
-                <div><img :src="require('@/static/img/custom/completion.png')" /></div>
-                <div>
-                    <span>완료</span>
-                    <a><b>5</b>&nbsp;건</a>
-                </div>
-            </li>
-        </ul>
+    <ul class="progress_status"><!--각 상태값에 mouseover/click 시 이미지 변경-->
+             <li>
+                 <div class="prgrs_report"></div>
+                 <div>
+                     <span>신고</span>
+                     <a><b>1</b>&nbsp;건</a>
+                 </div>
+             </li>
+             <li>
+                 <div class="prgrs_accept"></div>
+                 <div>
+                     <span>접수</span>
+                     <a><b>2</b>&nbsp;건</a>
+                 </div>
+             </li>
+             <li>
+                 <div class="prgrs_action"></div>
+                 <div>
+                     <span>조치</span>
+                     <a><b>3</b>&nbsp;건</a>
+                 </div>
+             </li>
+             <li>
+                 <div class="prgrs_completion"></div>
+                 <div>
+                     <span>완료</span>
+                     <a><b>5</b>&nbsp;건</a>
+                 </div>
+             </li>
+         </ul>
         <div class="border_box_n">
             <div class="tit_d">신고현황</div>
             <ul class="search_list prpsstat">

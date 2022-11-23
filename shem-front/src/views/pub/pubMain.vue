@@ -5,7 +5,9 @@
         </div>
         <div style="width:1200px;margin:0 auto;">
             <ul style="display:block">
-                <li><router-link to="/pub/prpsStat">신고현황</router-link></li>
+                <li><router-link to="/pub/prpsReg">신고하기_수정</router-link></li>
+                <li><router-link to="/pub/prpsEnd">신고하기 완료</router-link></li>
+                <li><router-link to="/pub/prpsStat">신고현황_수정</router-link></li>
                 <li><router-link to="/pub/prpsstatPopup">신고내용</router-link></li>
                 <li><router-link to="/pub/prpsstatTreePopup">조직도 팝업</router-link></li>
                 <li><router-link to="/pub/prpsActionPopup">신고내용조치 팝업</router-link></li>

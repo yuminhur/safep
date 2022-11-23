@@ -57,7 +57,7 @@
                         <Dropdown v-model="params.roleCd" :options="codes.roleCdList" optionLabel="cdNm" optionValue="cdVal" v-on:change="searchUserRoleList(true)"/>
                 </div>
                 <div class="line"></div>
-                <div class="header_btns" style="text-align:right">
+                <div class="header_btns" style="text-align:right;margin-top:10px;">
                     <a class="table_icons" v-on:click="delRow()"><i class="pi pi-minus"></i></a>
                 </div>
                 <div class="list_area_r">

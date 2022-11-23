@@ -151,6 +151,24 @@ export default [
             requiresAuth: false
         }
     },
+    // 신고하기
+    {
+        path: '/pub/prpsReg',
+        name: 'pub/prpsReg',
+        component: () => import('@/views/pub/prpsReg.vue'),
+        meta: {
+            requiresAuth: false
+        }
+    },
+    // 신고하기_완료화면
+    {
+        path: '/pub/prpsEnd',
+        name: 'pub/prpsEnd',
+        component: () => import('@/views/pub/prpsEnd.vue'),
+        meta: {
+            requiresAuth: false
+        }
+    },
     // 신고현황
     {
         path: '/pub/prpsStat',

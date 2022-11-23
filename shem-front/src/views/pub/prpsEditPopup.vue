@@ -131,36 +131,20 @@ export default {
 								<th>신고사진</th>
 								<td
 									colspan="5"
-									class="report_table"
-									style="padding: 10px; max-height: 180px; overflow-y: auto"
+									class="report_table table_imgs"
 								>
 									<PImage
 										:src="require('@/static/img/custom/test1.jpg')"
 										alt="사진"
-										width="195"
 										preview
 									/>
 									<PImage
-										:src="require('@/static/img/custom/test1.jpg')"
+										:src="require('@/static/img/custom/test2.jpg')"
 										alt="사진"
-										width="195"
 										preview
 									/>
 								</td>
 							</tr>
-
-							<!--
-  <tr>
-      <th>신고사진</th>
-      <td>
-          <Image :src="require('@/static/img/custom/test1.jpg')" alt="Image Text">
-              <template #indicator>
-                  Preview Content
-              </template>
-          </Image>
-      </td>
-  </tr>
-  -->
 							<tr>
 								<th>신고자</th>
 								<td colspan="5" class="report_table">
@@ -197,7 +181,7 @@ export default {
 							<tr>
 								<th>내용</th>
 								<td colspan="5" class="report_table">
-									<div>
+									<div style="height:268px;">
 										<Textarea
 											placeholder="신고 내용을 자세히 기재해 주세요."
 										></Textarea>
@@ -206,7 +190,7 @@ export default {
 							</tr>
 							<tr class="report_table">
 								<th>조치사진</th>
-								<td colspan="5">
+								<td colspan="5" class="report_table">
 									<!--                <FileUpload-->
 									<!--                    :multiple="true"-->
 									<!--                    v-model:disabled="disableYn"-->
@@ -222,32 +206,33 @@ export default {
 										:multiple="true"
 										accept="image/*"
 										:max-file-size="1000000"
-										:choose-label="'파일 선택'"
+										:choose-label="'파일선택'"
 										:show-upload-button="false"
 										:show-cancel-button="false"
 										@upload="onAdvancedUpload($event)"
 										@select="onSelectedFiles"
 									>
 										<template #content="{ files, uploadedFiles }">
-											<div v-for="file in files" :key="file">
+											<span v-for="file in files" :key="file">
 												<PImage
 													:src="file.objectURL"
 													:alt="file.name"
-													width="100"
 													preview
 												/>
 												<PButton
-													class="p-button-text p-button-danger p-button-rounded"
+													class="p-button-text p-button-secondary p-button-rounded"
 													icon="pi pi-times"
+													style="display:block"
 												></PButton>
-											</div>
+											</span>
 										</template>
+										<!--
 										<template #empty>
 											<p>
-												업로드할 사진을 선택하거나 이곳으로 드래그 앤
-												드롭하세요.
+												조치사진을 첨부해주세요.
 											</p>
 										</template>
+										-->
 									</FileUpload>
 								</td>
 							</tr>
