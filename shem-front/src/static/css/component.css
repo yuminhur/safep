@@ -208,4 +208,4 @@
 
 /*preview*/
 .p-component-overlay {background-color: rgba(0, 0, 0, 0.5) !important;}
-.p-image-preview {max-width:50vw !important;max-height:60vw !important;}
+.p-image-preview {max-width:50vw !important;max-height:50vw !important;}
