@@ -4,8 +4,6 @@ import com.dongkuk.eim.api.domain.RtnMsg;
 import com.dongkuk.eim.exception.BizException;
 import com.dongkuk.eim.web.esg.service.IndexService;
 import lombok.extern.log4j.Log4j2;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -18,60 +16,75 @@ import java.util.Map;
 /**
  * ESG 지표 관리 API > 인덱스
  */
-@RestController
 @Log4j2
+@RestController
 @RequestMapping("/esg")
 public class IndexController {
 
-	@Autowired
-	private IndexService service;
+    @Autowired
+    private IndexService service;
 
-	// 인덱스 > 목록 조회
-	@RequestMapping("/getIndexList.eim")
-	public RtnMsg<Map<String, Object>> getIndexList(@RequestBody Map<String, Object> param) throws BizException {
-		List<Map<String, Object>> list = service.getIndexList(param);
-		Map<String, Object> rtnMap = new HashMap<>();
-		rtnMap.put("list", list);
+    // 인덱스 > 목록 조회
+    @RequestMapping("/getIndexList.eim")
+    public RtnMsg<Map<String, Object>> getIndexList(@RequestBody Map<String, Object> param) throws BizException {
+        List<Map<String, Object>> list = service.getIndexList(param);
+        Map<String, Object> rtnMap = new HashMap<>();
+        rtnMap.put("list", list);
 
-		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
-		rtnMsg.setRtnData(rtnMap);
-		return rtnMsg;
-	}
+        RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+        rtnMsg.setRtnData(rtnMap);
+        return rtnMsg;
+    }
 
-	// 인덱스 > 목록 저장
-	@RequestMapping("/saveIndexList.eim")
-	public RtnMsg<Map<String, Object>> saveIndexList(@RequestBody Map<String, Object> param) throws BizException {
-		Map<String, Object> rtnMap = new HashMap<>();
+    // 인덱스 > 목록 저장
+    @RequestMapping("/saveIndexList.eim")
+    public RtnMsg<Map<String, Object>> saveIndexList(@RequestBody Map<String, Object> param) throws BizException {
+        Map<String, Object> rtnMap = new HashMap<>();
 
-		service.saveIndexList(param);
+        service.saveIndexList(param);
 
-		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
-		rtnMsg.setRtnData(rtnMap);
-		return rtnMsg;
-	}
+        RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+        rtnMsg.setRtnData(rtnMap);
+        return rtnMsg;
+    }
 
-	// 인덱스 > 연도별 데이터 조회
-	@RequestMapping("/getIndexYears.eim")
-	public RtnMsg<Map<String, Object>> getIndexYears(@RequestBody Map<String, Object> params) throws BizException {
-		List<Map<String, Object>> list = service.getIndexYears(params);
-		Map<String, Object> rtnMap = new HashMap<>();
-		rtnMap.put("list", list);
+    // 인덱스별 데이터 관리 > 연도별 데이터 조회
+    @RequestMapping("/getIndexYears.eim")
+    public RtnMsg<Map<String, Object>> getIndexYears(@RequestBody Map<String, Object> params) throws BizException {
+        List<Map<String, Object>> list = service.getIndexYears(params);
+        Map<String, Object> rtnMap = new HashMap<>();
+        rtnMap.put("list", list);
 
-		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
-		rtnMsg.setRtnData(rtnMap);
-		return rtnMsg;
-	}
+        RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+        rtnMsg.setRtnData(rtnMap);
+        return rtnMsg;
+    }
 
-	// 인덱스 > 목록 저장
-	@RequestMapping("/saveIndexData.eim")
-	public RtnMsg<Map<String, Object>> saveIndexData(@RequestBody Map<String, Object> params) throws BizException {
-		Map<String, Object> rtnMap = new HashMap<>();
+    // 인덱스별 데이터 관리 > 목록 저장
+    @RequestMapping("/saveIndexData.eim")
+    public RtnMsg<Map<String, Object>> saveIndexData(@RequestBody Map<String, Object> params) throws BizException {
+        Map<String, Object> rtnMap = new HashMap<>();
 
-		service.saveIndexData((List<Map<String, Object>>) params.get("list"), (List<String>) params.get("years"));
+        service.saveIndexData((List<Map<String, Object>>) params.get("list"), (List<String>) params.get("years"));
 
-		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
-		rtnMsg.setRtnData(rtnMap);
-		return rtnMsg;
-	}
+        RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+        rtnMsg.setRtnData(rtnMap);
+        return rtnMsg;
+    }
+
+    // 인덱스별 데이터 관리 > 결재 목록 저장
+    @RequestMapping("/saveApprovalData.eim")
+    public RtnMsg<Map<String, Object>> saveApprovalData(@RequestBody Map<String, Object> param) throws BizException {
+        Map<String, Object> rtnMap = new HashMap<>();
+
+        List<String> years = (List<String>) param.get("years");
+        List<Map<String, Object>> indexList = (List<Map<String, Object>>) param.get("indexList");
+
+        service.saveApprovalData(years, indexList);
+
+        RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
+        rtnMsg.setRtnData(rtnMap);
+        return rtnMsg;
+    }
 
 }

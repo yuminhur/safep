@@ -2,33 +2,36 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <mapper namespace="esg.index">
+
 	<!-- 인덱스 > 목록 조회 -->
 	<select id="getIndexList" resultType="MybatisMap">
-		SELECT I.INDEX_SEQ,
-			   C.CATEGORY_SEQ,
-			   C.CATEGORY_NM,
-			   K.KEY_ISSUE_SEQ,
-			   K.KEY_ISSUE_NM,
-			   I.INDEX_NM,
-			   I.INDEX_DESC,
-			   I.UNIT_CODE_CD,
-			   (SELECT CODE_NM
-				FROM CMM_CODE
-				WHERE PARENT_CODE_ID = 'UNIT'
-				  AND CODE_CD = I.UNIT_CODE_CD) AS UNIT_CODE_NM,
-			   I.DATA_TYPE,
-			   I.LINK_URL,
-			   I.ORDER_NO,
-			   I.ORG_ID,
-			   I.APPROVAL_YN,
-			   I.USE_YN,
-			   I.DEL_YN,
-			   I.CREATE_ID,
-			   I.UPDATE_ID
+		SELECT
+		C.CATEGORY_SEQ,
+		C.CATEGORY_NM,
+		C.ORDER_NO AS CATEGORY_ORDER_NO,
+		K.KEY_ISSUE_SEQ,
+		K.KEY_ISSUE_NM,
+		K.ORDER_NO AS KEY_ISSUE_ORDER_NO,
+		I.INDEX_SEQ,
+		I.INDEX_NM,
+		I.INDEX_DESC,
+		I.UNIT_CODE_CD,
+		(SELECT CODE_NM
+		FROM CMM_CODE
+		WHERE PARENT_CODE_ID = 'UNIT'
+		AND CODE_CD = I.UNIT_CODE_CD) AS UNIT_CODE_NM,
+		I.DATA_TYPE,
+		I.LINK_URL,
+		I.ORDER_NO,
+		I.ORG_ID,
+		I.APPROVAL_YN,
+		I.USE_YN,
+		I.DEL_YN,
+		I.CREATE_ID,
+		I.UPDATE_ID
 		FROM SHEM_EIM.ESG_CATEGORY C
-				 INNER JOIN SHEM_EIM.ESG_KEY_ISSUE K
-							ON K.CATEGORY_SEQ = C.CATEGORY_SEQ AND K.USE_YN = 'Y' AND K.DEL_YN = 'N'
-				 INNER JOIN SHEM_EIM.ESG_INDEX I ON I.KEY_ISSUE_SEQ = K.KEY_ISSUE_SEQ
+		INNER JOIN SHEM_EIM.ESG_KEY_ISSUE K ON K.CATEGORY_SEQ = C.CATEGORY_SEQ AND K.USE_YN = 'Y' AND K.DEL_YN = 'N'
+		INNER JOIN SHEM_EIM.ESG_INDEX I ON I.KEY_ISSUE_SEQ = K.KEY_ISSUE_SEQ
 		<where>
 			<if test="categorySeq != null">
 				C.CATEGORY_SEQ = #{categorySeq}
@@ -54,16 +57,22 @@
 				AND I.DEL_YN = #{delYn}
 			</if>
 		</where>
-		ORDER BY C.ORDER_NO, C.CATEGORY_NM, K.ORDER_NO, K.KEY_ISSUE_NM, I.ORDER_NO, I.INDEX_NM
+		ORDER BY C.ORDER_NO, K.ORDER_NO, I.ORDER_NO
 	</select>
 
-	<insert id="insertIndex">
-		INSERT INTO SHEM_EIM.ESG_INDEX (INDEX_SEQ, KEY_ISSUE_SEQ, INDEX_NM, INDEX_DESC,
-										UNIT_CODE_CD, LINK_URL, ORDER_NO, ORG_ID,
-										USE_YN, CREATE_ID)
-		VALUES (SEQ_ESG_INDEX_INDEX_SEQ.NEXTVAL, #{keyIssueSeq}, TRIM(#{indexNm}), TRIM(#{indexDesc}),
-				#{unitCodeCd}, TRIM(#{linkUrl}), #{orderNo}, #{orgId},
-				'Y', #{userId})
+	<insert id="insertIndex" parameterType="hashmap">
+		<selectKey keyProperty="indexSeq" resultType="int" order="BEFORE">
+			SELECT SHEM_EIM.SEQ_ESG_INDEX_INDEX_SEQ.NEXTVAL FROM DUAL
+		</selectKey>
+		INSERT INTO SHEM_EIM.ESG_INDEX (
+			INDEX_SEQ, KEY_ISSUE_SEQ, INDEX_NM, INDEX_DESC,
+			UNIT_CODE_CD, LINK_URL, ORDER_NO, ORG_ID,
+			APPROVAL_YN, USE_YN, CREATE_ID
+		) VALUES (
+			#{indexSeq}, #{keyIssueSeq}, TRIM(#{indexNm}), TRIM(#{indexDesc}),
+			#{unitCodeCd}, TRIM(#{linkUrl}), #{orderNo}, #{orgId},
+			#{approvalYn}, 'Y', #{userId}
+		)
 	</insert>
 
 	<update id="updateIndex">
@@ -94,10 +103,10 @@
 	<!-- 지표별 연도별 데이터 조회 -->
 	<select id="getIndexYears" resultType="MybatisMap">
 		SELECT Y.INDEX_SEQ,
-			   Y.YEAR,
-			   Y.DATA_TEXT,
-			   Y.CREATE_ID,
-			   Y.UPDATE_ID
+		Y.YEAR,
+		Y.DATA_TEXT,
+		Y.CREATE_ID,
+		Y.UPDATE_ID
 		FROM SHEM_EIM.ESG_INDEX_YEAR Y
 		<where>
 			<if test="indexSeq != null">

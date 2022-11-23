@@ -7,12 +7,14 @@ import java.util.Map;
 
 public interface IndexService {
 
-	public List<Map<String, Object>> getIndexList(Map<String, Object> param) throws BizException;
+    List<Map<String, Object>> getIndexList(Map<String, Object> param) throws BizException;
 
-	public void saveIndexList(Map<String, Object> param) throws BizException;
+    void saveIndexList(Map<String, Object> param) throws BizException;
 
-	public List<Map<String, Object>> getIndexYears(Map<String, Object> params) throws BizException;
+    List<Map<String, Object>> getIndexYears(Map<String, Object> params) throws BizException;
 
-	public void saveIndexData(List<Map<String, Object>> list, List<String> years) throws BizException;
+    void saveIndexData(List<Map<String, Object>> list, List<String> years) throws BizException;
+
+    void saveApprovalData(List<String> years, List<Map<String, Object>> indexList) throws BizException;
 
 }

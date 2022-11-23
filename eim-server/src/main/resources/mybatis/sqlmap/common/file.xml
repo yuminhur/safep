@@ -15,7 +15,7 @@
 			 , DEL_YN
 			 , CREATE_ID
 			 , UPDATE_ID
-		FROM SHEM_EIM.CMM_FILE F
+		  FROM SHEM_EIM.CMM_FILE F
 		<where>
 			<if test="fileSeq != null">
 				FILE_SEQ = #{fileSeq}
@@ -48,25 +48,26 @@
 			FROM DUAL
 		</selectKey>
 
-		INSERT INTO SHEM_EIM.CMM_FILE
-		( FILE_SEQ
-		, FILE_GROUP_CODE_CD
-		, FILE_GROUP_KEY
-		, ORIGINAL_FILE_NM
-		, SERVER_FILE_NM
-		, SERVER_FILE_PATH
-		, EXT_NM
-		, USE_YN
-		, CREATE_ID)
-		VALUES ( #{fileSeq}
-			   , #{fileGroupCodeCd}
-			   , #{fileGroupKey}
-			   , #{originalFileNm}
-			   , #{serverFileNm}
-			   , #{serverFilePath}
-			   , #{extNm}
-			   , 'N'
-			   , #{userId})
+		INSERT INTO SHEM_EIM.CMM_FILE (
+			  FILE_SEQ
+			, FILE_GROUP_CODE_CD
+			, FILE_GROUP_KEY
+			, ORIGINAL_FILE_NM
+			, SERVER_FILE_NM
+			, SERVER_FILE_PATH
+			, EXT_NM
+			, USE_YN
+			, CREATE_ID
+		) VALUES (
+		 	  #{fileSeq}
+			, #{fileGroupCodeCd}
+			, #{fileGroupKey}
+			, #{originalFileNm}
+			, #{serverFileNm}
+			, #{serverFilePath}
+			, #{extNm}
+			, 'N'
+			, #{userId})
 	</insert>
 
 	<update id="updateFile" parameterType="MybatisMap">
@@ -79,12 +80,38 @@
 			<if test="fileSeq != null">
 				FILE_SEQ = #{fileSeq}
 			</if>
-			<if test="fileGroupCodeCd != null">
-				AND FILE_GROUP_CODE_CD = #{fileGroupCodeCd}
-			</if>
-			<if test="fileGroupKey != null">
-				AND FILE_GROUP_KEY = #{fileGroupKey}
-			</if>
 		</where>
 	</update>
+
+	<insert id="copyFile">
+		<selectKey keyProperty="seq" resultType="int" order="BEFORE">
+			SELECT SHEM_EIM.SEQ_CMM_FILE_FILE_SEQ.NEXTVAL FROM DUAL
+		</selectKey>
+
+		INSERT INTO SHEM_EIM.CMM_FILE (
+			  FILE_SEQ
+			, FILE_GROUP_CODE_CD
+			, FILE_GROUP_KEY
+			, ORIGINAL_FILE_NM
+			, SERVER_FILE_NM
+			, SERVER_FILE_PATH
+			, EXT_NM
+			, USE_YN
+			, DEL_YN
+			, CREATE_ID
+		  )
+		SELECT #{seq}
+			, FILE_GROUP_CODE_CD
+			, #{fileGroupKey}
+			, ORIGINAL_FILE_NM
+			, SERVER_FILE_NM
+			, SERVER_FILE_PATH
+			, EXT_NM
+			, #{useYn}
+			, #{delYn}
+			, #{userId}
+		   FROM SHEM_EIM.CMM_FILE
+		  WHERE FILE_SEQ = #{fileSeq}
+	</insert>
+
 </mapper>
