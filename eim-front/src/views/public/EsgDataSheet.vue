@@ -21,7 +21,7 @@ export default {
 			years: [],
 			categories: [],
 			keyIssues: [],
-			indexList: [],
+			indices: [],
 			noDataBase: '',
 		};
 	},
@@ -40,27 +40,21 @@ export default {
 		},
 		// 카테고리 목록 조회
 		async getDataSheetInfo() {
-			await this.doPostJson('/esg/api/public/getDataSheetInfo.eim', {}).then(
+			await this.doPost('/esg/api/public/getDataSheetInfo.eim', {}).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						const years = response.data.rtnData.years;
 						const categories = response.data.rtnData.categories;
-						const indexList = response.data.rtnData.indexList;
+						const indices = response.data.rtnData.indices;
 						const indexYears = response.data.rtnData.indexYears;
-						const files = response.data.rtnData.files;
 
-						indexList.forEach((row) => {
+						indices.forEach((row) => {
 							years.forEach((y) => {
 								const data = indexYears.find(
 									(iy) => iy.indexSeq === row.indexSeq && iy.year === y.year,
 								);
 								row['data_' + y.year] = data?.dataText ?? null;
 							});
-							const file = files.find(
-								(o) => Number(o.fileGroupKey) === row.indexSeq,
-							);
-							row.fileSeq = file?.fileSeq ?? null;
-							row.fileNm = file?.originalFileNm ?? null;
 						});
 
 						categories.map(() => {
@@ -70,15 +64,13 @@ export default {
 						this.years = years;
 						this.categories = categories;
 						this.keyIssues = response.data.rtnData.keyIssues;
-						this.indexList = indexList;
+						this.indices = indices;
 					} else {
 						this.alert(response.data.rtnMsg);
 					}
 				},
 				(error) => {
-					if (error.response?.data?.rtnMsg) {
-						this.alert(error.response.data.rtnMsg);
-					}
+					this.alert(error.response.data.rtnMsg);
 				},
 			);
 		},
@@ -128,7 +120,7 @@ export default {
 				off-label="전체 닫기"
 				on-icon="pi pi-arrow-down"
 				off-icon="pi pi-arrow-up"
-				@click="ui.isAllCollapsed !== ui.isAllCollapsed"
+				@click="ui.isAllCollapsed != ui.isAllCollapsed"
 			/>
 		</div>
 
@@ -172,7 +164,7 @@ export default {
 							</tr>
 						</thead>
 						<tbody>
-							<template v-for="item in indexList">
+							<template v-for="item in indices">
 								<tr
 									v-if="item.categorySeq === c.categorySeq"
 									:key="item.indexSeq"
@@ -185,19 +177,13 @@ export default {
 									<td class="align_center">
 										{{ getUnitCodeNm(item) }}
 									</td>
-									<td v-for="y in years" :key="y.year" class="align_right">
+									<td class="align_right" v-for="y in years" :key="y.year">
 										{{ getIndexYearText(item, y.year) }}
 									</td>
 									<td class="align_center files_btn">
-										<a
-											v-if="item.fileSeq"
-											:href="`/common/api/public/downloadFile.eim?fileSeq=${item.fileSeq}`"
-											class="f_name"
-											:title="item.fileNm"
-											:download="item.fileNm"
-										>
-											<i class="pi pi-file"></i>
-										</a>
+										<!--										<a href="#href" title="파일 다운로드">-->
+										<!--											<i class="pi pi-file"></i>-->
+										<!--										</a>-->
 									</td>
 									<td class="align_center link_btn">
 										<a
