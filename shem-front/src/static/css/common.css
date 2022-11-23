@@ -451,7 +451,7 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .report_type {display:flex;}
 .report_type li {margin-right:25px;}
 .report_type span {margin-left:5px;}
-.agreement {text-align:center;margin-top:50px;color:#8A8A8A;}
+.agreement {text-align:center;margin-top:50px;color:#888;}
 .agreement ul {display:flex;margin-top:20px;;justify-content:center;}
 .agreement ul li:first-child {margin-right:30px;}
 .reportw_table .p-fileupload-content .p-image-preview-container img {height:240px !important;}
