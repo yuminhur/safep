@@ -1,12 +1,11 @@
 <script>
-import baseMixins from '@/views/mixins/baseMixins.vue';
 import FileUpload from '@/components/upload/FileUpload.vue';
 
 export default {
 	components: {
 		FileUpload,
 	},
-	mixins: [baseMixins],
+
 	props: {
 		disableYn: Boolean,
 		visibleYn: Boolean,
