@@ -37,20 +37,20 @@
                             <td>
                                 <ul class="report_type">
                                     <li>
-                                        <RadioButton name="list" value="none"  ></RadioButton>
-                                        <span>안전</span>
+                                        <RadioButton name="list" value="none"></RadioButton>
+                                        <label for="">&nbsp;안전</label>
                                     </li>
                                     <li>
                                         <RadioButton name="list" value="none"  ></RadioButton>
-                                        <span>보건</span>
+                                        <label for="">&nbsp;보건</label>
                                     </li>
                                     <li>
                                         <RadioButton name="list" value="none"  ></RadioButton>
-                                        <span>소방</span>
+                                        <label for="">&nbsp;소방</label>
                                     </li>
                                     <li>
                                         <RadioButton name="list" value="none"  ></RadioButton>
-                                        <span>환경</span>
+                                        <label for="">&nbsp;환경</label>
                                     </li>
                                 </ul>
                             </td>
@@ -116,11 +116,11 @@
                 <ul>
                     <li>
                         <RadioButton name="list" value="none"  ></RadioButton>
-                        <span>&nbsp;동의 (필수)</span>
+                        <label for="">&nbsp;동의(필수)</label>
                     </li>
                     <li>
                         <RadioButton name="list" value="none"  ></RadioButton>
-                        <span>&nbsp;동의 안함</span>
+                        <label for="">&nbsp;동의 안함</label>
                     </li>
                 </ul>
             </div>
