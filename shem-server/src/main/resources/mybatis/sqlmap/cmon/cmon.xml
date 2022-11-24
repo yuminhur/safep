@@ -157,8 +157,6 @@
 	WHERE    1=1
 	AND      CG.USE_YN = 'Y'
 	AND      CG.CD_GRP = #{cdGrp}
-<if test='cdGrp == "PRPS_PRCS_STAT_CD"'>
-	AND      CD.FILT_VAL_2 = 'LIST'</if>
 	ORDER BY CD.SORT_ORDR
     </select>
     
