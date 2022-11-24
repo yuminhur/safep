@@ -5,11 +5,13 @@
 
 import Panel from 'primevue/panel';
 import ToggleButton from 'primevue/togglebutton';
+import Checkbox from 'primevue/checkbox';
 
 export default {
 	components: {
 		Panel,
 		ToggleButton,
+		Checkbox,
 	},
 	data() {
 		return {
@@ -23,8 +25,15 @@ export default {
 			keyIssues: [],
 			indexList: [],
 			noDataBase: '',
+
+			checked: false,
+            cities: [],
+            categories: [{name: 'Accounting', key: 'A'}, {name: 'Marketing', key: 'M'}, {name: 'Production', key: 'P'}, {name: 'Research', key: 'R'}],
+            selectedCategories: []
 		};
 	},
+
+
 	computed: {},
 	watch: {
 		'ui.isAllCollapsed'(b) {
@@ -121,6 +130,21 @@ export default {
 		</div>
 
 		<div class="allview_btn">
+			<div class="esg_checkbx">
+				<div class="field-checkbox">
+            	<Checkbox inputId="city1" name="city" value="Chicago" v-model="cities" />
+            	<label for="city1">Environmental</label>
+        		</div>
+       			<div class="field-checkbox">
+            	<Checkbox inputId="city2" name="city" value="Los Angeles" 	v-model="cities" />
+            	<label for="city2">Social</label>
+        		</div>
+        		<div class="field-checkbox">
+            	<Checkbox inputId="city3" name="city" value="New York" 	v-model="cities" />
+            	<label for="city3">Governance</label>
+        		</div>
+			</div>
+
 			<ToggleButton
 				v-model="ui.isAllCollapsed"
 				class="w-full sm:w-10rem"

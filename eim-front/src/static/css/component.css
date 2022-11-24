@@ -124,7 +124,7 @@
 /* eimDataSheet 타이틀 및 내용 서식 */
 .conts02 .main_title{
     text-align: left;
-    margin-bottom: 30px;
+    margin-bottom: 50px;
 }
 
 .conts02 .main_title h3{
@@ -329,7 +329,9 @@
 
 /* 전체 펼치고 닫기 버튼 */
 .allview_btn{
-    text-align: right;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     margin-bottom: 10px;
 }
 
@@ -359,6 +361,38 @@
 .allview_btn .p-togglebutton.p-button:not(.p-disabled):not(.p-highlight):hover .pi-arrow-up{
     color: #002452;
 }
+
+/* 상단 esg 체크박스 서식 */
+.allview_btn .esg_checkbx{
+    display: inline-block;
+}
+
+.allview_btn .esg_checkbx div{
+    display: inline-block;
+    margin-right: 4px;
+}
+
+.allview_btn .esg_checkbx div label{
+    margin-right: 10px;
+    color: #787878;
+}
+
+.allview_btn .esg_checkbx div .p-checkbox .p-checkbox-box{
+    border: 1.5px solid #e6e6e6;
+}
+
+.allview_btn .esg_checkbx div .p-checkbox .p-checkbox-box .p-checkbox-icon{
+    font-size: 15px;
+}
+
+.allview_btn .esg_checkbx div .p-checkbox:not(.p-checkbox-disabled) .p-checkbox-box:hover{
+    border-color: #002452;
+}
+
+.allview_btn .esg_checkbx div .p-checkbox:not(.p-checkbox-disabled) .p-checkbox-box.p-focus{
+    border-color: #002452;
+}
+
 
 /* 파일선택 버튼 서식 */
 .f_upload_btn{
@@ -412,8 +446,6 @@
     padding: 0 !important;
 }
 
-
-
 /* 파일 이름 박스 서식 */
 .f_upload_btn .f_txt_bx{
     text-align: right;
@@ -422,4 +454,12 @@
     align-items: center;
 }
 
-/* 파일 업로드 박스 */
+/* 데이터형식 드롭다운 내 텍스트 크기 */
+.p-dropdown-items{
+    font-size: 13px;
+}
+
+
+.p-button.p-button-danger:enabled:hover, .p-buttonset.p-button-danger > .p-button:enabled:hover, .p-splitbutton.p-button-danger > .p-button:enabled:hover{
+    border:1px solid #D32F2F;
+}
