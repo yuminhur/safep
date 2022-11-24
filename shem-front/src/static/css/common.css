@@ -440,7 +440,7 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 
 /*신고하기 테이블*/
 .reportw_table {width:100%;}
-.reportw_table tr td {padding:16px;border:none !important;}
+.reportw_table tr td {padding:20px;border:none !important;}
 .reportw_table tr th {font-size:18px;border:none !important;background-color: #fff !important;text-align:left !important;color:#383737}
 .reportw_table .phone_num .p-dropdown {width:130px !important;}
 .reportw_table .phone_num .p-inputtext {width:130px !important;}
