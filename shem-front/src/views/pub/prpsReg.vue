@@ -28,9 +28,9 @@
                             <th>연락처 <b>*</b></th>
                             <td class="phone_num">
                                 <Dropdown   :disabled="disableYn" placeholder="010" />
-                                <span style="line-height:30px;">-</span>
+                                <span style="line-height:35px;">-</span>
                                 <InputText  :disabled="disableYn" type="text" />
-                                <span style="line-height:30px;">-</span>
+                                <span style="line-height:35px;">-</span>
                                 <InputText  :disabled="disableYn" type="text" />
                             </td>
                             <th>신고유형 <b>*</b></th>
