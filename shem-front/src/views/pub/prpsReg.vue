@@ -3,13 +3,13 @@
         <div class="w1200">
             <div class="tit_a center">신고하기</div>
             <br>
-            <div class="border_box_n" style="padding:40px;line-height:30px;">
-                <span class="dot_text">안전신문고는 전 근로자를 대상으로 하는 동국제강의 안전보건에 관한 제보 공간으로, 제보사항은 안전보건의 목적으로만 활용됩니다.</span><br>
-                <span class="dot_text">근로자의 소중한 안전신고를 통해 동국제강의 안전보건 수준 향상에 활용하고자 하오니 적극적인 협조바랍니다.</span><br>
-                <span class="dot_text">자료가 부정하거나 사실에 근거하지 않은 내용은 처리되지 않으니 구체적으로 작성하여 주시기 바랍니다.</span><br>
-                <span class="dot_text" style="color:#C51F2A">현업 담당자 배정 후에는 신고 철회가 불가하므로 다시 확인하시고 신청해 주시기 바랍니다.</span>
-            </div>
-            <div class="border_box" style="padding:35px 45px;">
+            <div class="border_box" style="padding:35px 45px 45px;">
+                <div class="report_caution">
+                    <span class="dot_text">안전신문고는 전 근로자를 대상으로 하는 동국제강의 안전보건에 관한 제보 공간으로, 제보사항은 안전보건의 목적으로만 활용됩니다.</span><br>
+                    <span class="dot_text">근로자의 소중한 안전신고를 통해 동국제강의 안전보건 수준 향상에 활용하고자 하오니 적극적인 협조바랍니다.</span><br>
+                    <span class="dot_text">자료가 부정하거나 사실에 근거하지 않은 내용은 처리되지 않으니 구체적으로 작성하여 주시기 바랍니다.</span><br>
+                    <span class="dot_text" style="color:#C51F2A">현업 담당자 배정 후에는 신고 철회가 불가하므로 다시 확인하시고 신청해 주시기 바랍니다.</span>
+                </div>
                 <table class="reportw_table">
                     <colgroup>
                         <col width="10%">

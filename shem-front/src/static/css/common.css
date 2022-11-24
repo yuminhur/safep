@@ -456,6 +456,7 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .agreement ul li:first-child {margin-right:30px;}
 .reportw_table .p-fileupload-content .p-image-preview-container img {height:240px !important;}
 .reportw_table b {color:#C51F2A;}
+.report_caution {background-color:#FBFBFB;line-height:30px;border-radius:3px;padding:35px 45px;margin-bottom:25px;}
 
 /*신고현황*/
 .progress_status {display:flex;margin:10px 0px 30px 0px;justify-content: center;}
