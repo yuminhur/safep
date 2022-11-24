@@ -29,149 +29,133 @@ import com.dksys.shem.util.GEUtil;
 import com.dksys.shem.util.XUtil;
 
 @Service("authService")
-public class AuthServiceImpl implements AuthService
-{
+public class AuthServiceImpl implements AuthService {
 	private final Logger log = LogManager.getLogger(this.getClass());
-	
-	@Autowired
-    private JwtTokenProvider jwtTokenProvider;
 
-    @Autowired
-    private CustomAuthenticationProvider authenticationProvider;
-	
-    @Autowired
-    private RFCService rfcService; 
-    
-	@Resource(name="sqlSessionTemplate")
+	@Autowired
+	private JwtTokenProvider jwtTokenProvider;
+
+	@Autowired
+	private CustomAuthenticationProvider authenticationProvider;
+
+	@Autowired
+	private RFCService rfcService;
+
+	@Resource(name = "sqlSessionTemplate")
 	private SqlSessionTemplate dao;
-	
+
 	@Override
-	public AccountVO login(AccountVO params) throws BizException
-	{
+	public AccountVO login(AccountVO params) throws BizException {
 		log.debug("params : {}/{}", params.getUserId(), params.getUserPw());
-		
-		if ( XUtil.isEmpty(params.getUserId()) ) {
-			throw new BizException("ECOM001", new String[] {"사용자ID"});
+
+		if (XUtil.isEmpty(params.getUserId())) {
+			throw new BizException("ECOM001", new String[]{"사용자ID"});
 		}
-		
-		if ( !XUtil.isEmpty(params.getLinkYn()) && "Y".equals(params.getLinkYn()) )
-		{
+
+		if (!XUtil.isEmpty(params.getLinkYn()) && "Y".equals(params.getLinkYn())) {
 			String decUserId = "";
-			
+
 			try {
 				decUserId = EncryptUtil.get3DESDecrypt(params.getUserId());
 				log.debug("decUserId {}", decUserId);
-			} catch ( Exception e ) {
+			} catch (Exception e) {
 				e.printStackTrace();
 			}
-			
+
 			params.setUserId(decUserId);
-		}
-		else
-		{
-			if ( XUtil.isEmpty(params.getUserPw()) ) {
-				throw new BizException("ECOM001", new String[] {"비밀번호"});
+		} else {
+			if (XUtil.isEmpty(params.getUserPw())) {
+				throw new BizException("ECOM001", new String[]{"비밀번호"});
 			}
-			
-			String encUserPw = ""; 
+
+			String encUserPw = "";
 			// password1234 / B9C950640E1B3740E98ACB93E669C65766F6670DD1609BA91FF41052BA48C6F3
 			try {
 //				encUserPw = EncryptUtil.getSHA256(params.getUserPw());
 				encUserPw = EncryptUtil.get3DESEncryptOldKey(params.getUserPw());
 //				log.debug("params.getUserPw()/encUserPw : {}/{}", params.getUserPw(), encUserPw);
-			} catch ( NoSuchAlgorithmException e ) {
+			} catch (NoSuchAlgorithmException e) {
 				e.printStackTrace();
-			} catch ( Exception e ) {
+			} catch (Exception e) {
 				e.printStackTrace();
 			}
-			
+
 			params.setEncUserPw(encUserPw);
 		}
-		
+
 		// 사용자정보 확인
 		AccountVO userInfo = this.searchUserInfo(params);
-		
-		if ( userInfo == null )
-        {
-            throw new BizException("ECOM007"); // 사용자 또는 Password가 일치하지 않습니다
-        }
-        else
-        {
-        	if ( "DKS".equals(userInfo.getComOrgId()) )
-        	{
-        		HrVO hrVO = rfcService.getHrInfo(userInfo.getEmpNo());
-            	
-            	if ( "S".equals(hrVO.getEmpSrchYn()) )
-            	{
-            		if ( !("".equals(hrVO.getBrthDt()) && "".equals(hrVO.getJoinDt())) )
-            		{
-            			this.updateUserInfo(hrVO);
-            		}            		
-            		
-            		userInfo = this.searchUserInfo(params);
-                	userInfo.setSexCd   (hrVO.getSexCd());
-                	userInfo.setSexNm   (hrVO.getSexNm());
-                	userInfo.setJobDivCd(hrVO.getJobDivCd());
-                	userInfo.setJobDivNm(hrVO.getJobDivNm());
-            	} else {
-            		log.warn("ERP 사원조회 실패");
-            	}
-        	}
 
-        	if ( userInfo.getRoleCd() == null || "".equals(userInfo.getRoleCd()) ) {
-        		throw new BizException("ECOM999", new String[] {"사용자의 역할이 할당되지 않았습니다.\n시스템관리자에게 문의바랍니다."});
-        	}
-        	
-        	try {
-	            List<GrantedAuthority> grantedAuths = new ArrayList<>();
-	            
-	            grantedAuths.add(new SimpleGrantedAuthority(userInfo.getRoleCd()));
-	            String[] roles = new String[] {userInfo.getRoleCd()};
-	
-	            UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(userInfo.getUserId(), userInfo.getUserId(), grantedAuths);
-	            SecurityContextHolder.getContext().setAuthentication(this.authenticationProvider.authenticate(authToken));
-	
-	            // token 발행
-	            String token = jwtTokenProvider.issueToken(userInfo.getUserId(), userInfo.getUserId(), roles);
-	
-	            userInfo.setTokn(token);
-	            
-        	} catch ( SysException e ) {
-        		e.printStackTrace();
-                throw new BizException("ECOM008");
-            }
-        }
-		
+		if (userInfo == null) {
+			throw new BizException("ECOM007"); // 사용자 또는 Password가 일치하지 않습니다
+		} else {
+			if ("DKS".equals(userInfo.getComOrgId())) {
+				HrVO hrVO = rfcService.getHrInfo(userInfo.getEmpNo());
+
+				if ("S".equals(hrVO.getEmpSrchYn())) {
+					if (!("".equals(hrVO.getBrthDt()) && "".equals(hrVO.getJoinDt()))) {
+						this.updateUserInfo(hrVO);
+					}
+
+					userInfo = this.searchUserInfo(params);
+					userInfo.setSexCd(hrVO.getSexCd());
+					userInfo.setSexNm(hrVO.getSexNm());
+					userInfo.setJobDivCd(hrVO.getJobDivCd());
+					userInfo.setJobDivNm(hrVO.getJobDivNm());
+				} else {
+					log.warn("ERP 사원조회 실패");
+				}
+			}
+
+			if (userInfo.getRoleCd() == null || "".equals(userInfo.getRoleCd())) {
+				throw new BizException("ECOM999", new String[]{"사용자의 역할이 할당되지 않았습니다.\n시스템관리자에게 문의바랍니다."});
+			}
+
+			try {
+				List<GrantedAuthority> grantedAuths = new ArrayList<>();
+
+				grantedAuths.add(new SimpleGrantedAuthority(userInfo.getRoleCd()));
+				String[] roles = new String[]{userInfo.getRoleCd()};
+
+				UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(userInfo.getUserId(), userInfo.getUserId(), grantedAuths);
+				SecurityContextHolder.getContext().setAuthentication(this.authenticationProvider.authenticate(authToken));
+
+				// token 발행
+				String token = jwtTokenProvider.issueToken(userInfo.getUserId(), userInfo.getUserId(), roles);
+
+				userInfo.setTokn(token);
+
+			} catch (SysException e) {
+				e.printStackTrace();
+				throw new BizException("ECOM008");
+			}
+		}
+
 		return userInfo;
 	}
-	
+
 	@Override
-	public List<Map<String, String>> searchMenuAuthList(AccountVO params)
-	{
+	public List<Map<String, String>> searchMenuAuthList(AccountVO params) {
 		return dao.selectList("auth.searchMenuAuthList", params);
 	}
-	
+
 	@Override
-	public List<Map<String, String>> searchSrvyTrgtList(AccountVO params)
-	{
+	public List<Map<String, String>> searchSrvyTrgtList(AccountVO params) {
 		return dao.selectList("auth.searchSrvyTrgtList", params);
 	}
-	
-	public void logout() throws BizException
-	{
+
+	public void logout() throws BizException {
 		SessionVO sessionVO = GEUtil.getSessionVO();
 		String userId = sessionVO.getUserId();
-		
+
 		jwtTokenProvider.removeToken(userId, userId);
 	}
-	
-	private AccountVO searchUserInfo(AccountVO params)
-	{
+
+	private AccountVO searchUserInfo(AccountVO params) {
 		return dao.selectOne("auth.searchUserInfo", params);
 	}
-	
-	private void updateUserInfo(HrVO hrVO)
-	{
+
+	private void updateUserInfo(HrVO hrVO) {
 		dao.update("auth.updateUserInfo", hrVO);
 	}
 }
