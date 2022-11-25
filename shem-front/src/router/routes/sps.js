@@ -11,9 +11,9 @@ export default [
 	},
 	// 신고현황
 	{
-		path: '/sps/stat/prpsList',
+		path: '/sps/stat/prpsStat',
 		name: 'prpsList',
-		component: () => import('@/views/sps/prps/prpsStat.vue'),
+		component: () => import('@/views/sps/stat/prpsStat.vue'),
 		meta: {
 			requiresAuth: true,
 			menuNo: 'P200010',

@@ -85,7 +85,31 @@ app.mixin(baseMixin);
 
 app.use(router);
 app.use(store);
+
 app.use(PrimeVue, locale);
+
+import PInputText from 'primevue/inputtext';
+import PCheckbox from 'primevue/checkbox';
+import PDropdown from 'primevue/dropdown';
+import PButton from 'primevue/button';
+import PCalendar from 'primevue/calendar';
+import PDataTable from 'primevue/datatable';
+import PColumnGroup from 'primevue/columngroup';
+import PRow from 'primevue/row';
+import PColumn from 'primevue/column';
+import PImage from 'primevue/image';
+
+app.component('PInputText', PInputText);
+app.component('PCheckbox', PCheckbox);
+app.component('PDropdown', PDropdown);
+app.component('PButton', PButton);
+app.component('PCalendar', PCalendar);
+app.component('PDataTable', PDataTable);
+app.component('PColumnGroup', PColumnGroup);
+app.component('PRow', PRow);
+app.component('PColumn', PColumn);
+app.component('PImage', PImage);
+
 // app.use(emitter);
 // app.use(VueCookies, {
 //     // expireTimes: 60 * 60 * 24 * 30, // 1달
