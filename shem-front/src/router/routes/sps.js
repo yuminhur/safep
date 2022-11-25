@@ -11,7 +11,7 @@ export default [
 	},
 	// 신고현황
 	{
-		path: '/sps/prps/prpsList',
+		path: '/sps/stat/prpsList',
 		name: 'prpsList',
 		component: () => import('@/views/sps/prps/prpsStat.vue'),
 		meta: {
