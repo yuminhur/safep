@@ -43,7 +43,6 @@
 </template>
 
 <script>
-import baseMixins from '@/views/mixins/baseMixins.vue';
 import InputText from 'primevue/inputtext';
 import Textarea from 'primevue/textarea';
 import FileUpload from '@/components/upload/FileUpload.vue';
@@ -56,7 +55,7 @@ export default {
 		FileUpload,
 		Quill,
 	},
-	mixins: [baseMixins],
+
 	props: {
 		prpsInfo: Object,
 		prpsCntnFileList: Object,
