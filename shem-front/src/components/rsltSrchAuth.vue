@@ -177,7 +177,6 @@
 </template>
 
 <script>
-import baseMixins from '@/views/mixins/baseMixins.vue';
 import InputText from 'primevue/inputtext';
 import Button from 'primevue/button';
 import DataTable from 'primevue/datatable';
@@ -196,7 +195,7 @@ export default {
 		Row,
 		Checkbox,
 	},
-	mixins: [baseMixins],
+
 	props: {
 		srvyNo: {
 			type: Number,

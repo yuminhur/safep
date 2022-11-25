@@ -193,14 +193,13 @@ import ColumnGroup from 'primevue/columngroup';
 import Row from 'primevue/row';
 import Button from 'primevue/button';
 import Checkbox from 'primevue/checkbox';
-import baseMixins from '@/views/mixins/baseMixins.vue';
+
 import { SessionUtil } from '@/utils/sessionUtil.js';
 
 import RsltSrchAuthDetl from '@/views/ses/stnd/rsltSrchAuthDetl.vue';
 import { WebUtil } from '@/utils/webUtil';
 
 export default {
-	mixins: [baseMixins],
 	components: {
 		InputText,
 		Dropdown,

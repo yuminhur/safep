@@ -61,7 +61,6 @@
 </template>
 
 <script>
-import baseMixins from '@/views/mixins/baseMixins.vue';
 import { SessionUtil } from '@/utils/sessionUtil';
 import Dropdown from 'primevue/dropdown';
 import RsltSrchAuth from '@/components/rsltSrchAuth.vue';
@@ -71,7 +70,7 @@ export default {
 		Dropdown,
 		RsltSrchAuth,
 	},
-	mixins: [baseMixins],
+
 	props: {
 		srvyNo: {
 			type: Number,
