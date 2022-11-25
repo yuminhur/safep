@@ -8,6 +8,14 @@ import moment from 'moment';
 // mixin 객체 생성
 const baseMixin = {
 	computed: {
+		PRPS_STEPS() {
+			return [
+				{ name: '신고', code: '10' },
+				{ name: '접수', code: '20' },
+				{ name: '조치', code: '30' },
+				{ name: '완료', code: '40' },
+			];
+		},
 		PRPS_TYPES() {
 			return [
 				{ name: '안전', code: '10' },
@@ -18,23 +26,23 @@ const baseMixin = {
 		},
 		PLACES_1() {
 			return [
-				{ name: '본사', code: '1' },
-				{ name: '인천공장', code: '2' },
-				{ name: '부산공장', code: '3' },
-				{ name: '당진공장', code: '4' },
-				{ name: '포항공장', code: '5' },
-				{ name: '신평공장', code: '6' },
-				{ name: '도성센터', code: '7' },
+				{ name: '본사', code: '0001' },
+				{ name: '인천공장', code: '1300' },
+				{ name: '부산공장', code: '1600' },
+				{ name: '당진공장', code: '1500' },
+				{ name: '포항공장', code: '1200' },
+				{ name: '신평공장', code: '1400' },
+				{ name: '도성센터', code: '1800' },
 			];
 		},
 		PLACES_2() {
 			return [
 				{
-					parentCode: '1',
+					parentCode: '0001',
 					list: [{ name: '공통(직접기입)', code: '1' }],
 				},
 				{
-					parentCode: '2',
+					parentCode: '1300',
 					list: [
 						{ name: '120톤 제강_용해/LF', code: '2' },
 						{ name: '120톤 제강_연주', code: '3' },
@@ -65,7 +73,7 @@ const baseMixin = {
 					],
 				},
 				{
-					parentCode: '3',
+					parentCode: '1600',
 					list: [
 						{ name: 'S1CCL', code: '28' },
 						{ name: '1EGL', code: '29' },
@@ -124,11 +132,11 @@ const baseMixin = {
 					],
 				},
 				{
-					parentCode: '4',
+					parentCode: '1500',
 					list: [{ name: '공통(직접기입)', code: '82' }],
 				},
 				{
-					parentCode: '5',
+					parentCode: '1200',
 					list: [
 						{ name: '제강공장', code: '83' },
 						{ name: '형강공장', code: '84' },
@@ -142,14 +150,14 @@ const baseMixin = {
 					],
 				},
 				{
-					parentCode: '6',
+					parentCode: '1400',
 					list: [
 						{ name: '복지동', code: '92' },
 						{ name: '기타장소(직접기입)', code: '93' },
 					],
 				},
 				{
-					parentCode: '7',
+					parentCode: '1800',
 					list: [
 						{ name: '건축동', code: '94' },
 						{ name: '방화문동', code: '95' },
