@@ -27,7 +27,6 @@
 </template>
 
 <script>
-import baseMixins from '@/views/mixins/baseMixins.vue';
 import FileUpload from '@/components/upload/FileUpload.vue';
 import Quill from '@/components/editor/quill.vue';
 
@@ -36,7 +35,7 @@ export default {
 		FileUpload,
 		Quill,
 	},
-	mixins: [baseMixins],
+
 	props: {
 		prpsInfo: Object,
 		imprBefrFileList: Object,
