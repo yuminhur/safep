@@ -1,13 +1,36 @@
+<!-- 신고내용 상세 팝업 -->
+
 <script>
+import PrpsstatTreePopup from '@/views/sps/prps/popup/prpsstatTreePopup.vue';
+
 export default {
-	components: {},
+	components: { PrpsstatTreePopup },
+	props: {
+		item: null,
+	},
+	data() {
+		return {
+			ui: {
+				isOrgPopupOpen: false,
+			},
+		};
+	},
+	emits: ['close'],
+	mounted() {
+		console.log(this.item);
+	},
+	methods: {
+		close() {
+			this.$emit('close');
+		},
+	},
 };
 </script>
 
 <template>
 	<div class="popup_wrap prpspops">
 		<div class="popup_box center">
-			<a class="popup_close">
+			<a href="#none" class="popup_close" @click.prevent="close">
 				<i class="pi pi-times" style="font-size: 24px"></i>
 			</a>
 			<div class="tit_c">신고내용</div>
@@ -70,23 +93,47 @@ export default {
 					<tr>
 						<th>처리부서</th>
 						<td colspan="5" class="report_table">
-							냉연도금생산팀<!--배정된 현업팀-->
-							/ 1EGL<!--배정된 현업팀 1EGL-->
+							<template v-if="item.prpsPrcsStatCd >= 2">
+								냉연도금생산팀<!--배정된 현업팀-->
+								/ 1EGL<!--배정된 현업팀 1EGL-->
+							</template>
 						</td>
 					</tr>
 					<tr>
 						<th>처리자</th>
 						<td colspan="5" class="report_table">
-							김동국<!--처리자-->&nbsp;&nbsp;<a class="report_view"
-								>담당자 변경</a
-							>
+							<template v-if="item.prpsPrcsStatCd >= 3">
+								김동국<!--처리자-->&nbsp;&nbsp;<a class="report_view"
+									>담당자 변경</a
+								>
+							</template>
 						</td>
 					</tr>
 				</tbody>
 			</table>
-			<PButton label="신고철회" class="p-button-sm search_btn stat_btn" />
-			<PButton label="담당팀 배정" class="p-button-sm search_btn stat_btn" />
-			<PButton label="처리자 배정" class="p-button-sm search_btn stat_btn" />
+			<PButton
+				label="신고철회"
+				class="p-button-sm search_btn stat_btn"
+				v-if="item.prpsPrcsStatCd === 0"
+			/>
+			<PButton
+				label="담당팀 배정"
+				class="p-button-sm search_btn stat_btn"
+				v-if="item.prpsPrcsStatCd === 1"
+				@click="ui.isOrgPopupOpen = true"
+			/>
+			<PButton
+				label="처리자 배정"
+				class="p-button-sm search_btn stat_btn"
+				v-if="item.prpsPrcsStatCd === 2"
+				@click="ui.isOrgPopupOpen = true"
+			/>
 		</div>
 	</div>
+
+	<!-- 상세 팝업 -->
+	<PrpsstatTreePopup
+		v-if="ui.isOrgPopupOpen"
+		@close="ui.isOrgPopupOpen = false"
+	/>
 </template>

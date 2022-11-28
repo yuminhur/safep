@@ -58,28 +58,32 @@
 
 							<th>제안자 <b>*</b></th>
 							<td>
-								<InputText v-model="prpsInfo.prpsUserNm" type="text" disabled />
+								<PInputText
+									v-model="prpsInfo.prpsUserNm"
+									type="text"
+									disabled
+								/>
 							</td>
 							<th>소속 <b>*</b></th>
 							<td>
-								<InputText v-model="prpsInfo.blngOrg" type="text" disabled />
+								<PInputText v-model="prpsInfo.blngOrg" type="text" disabled />
 							</td>
 						</tr>
 						<tr>
 							<th>연락처 <b>*</b></th>
 							<td class="phone_num">
-								<!--								<Dropdown :disabled="disableYn" placeholder="010" />-->
-								<InputText v-model="prpsInfo.tel1" type="text" />
+								<!--								<PDropdown :disabled="disableYn" placeholder="010" />-->
+								<PInputText v-model="prpsInfo.tel1" type="text" />
 								<span style="line-height: 30px">-</span>
-								<InputText v-model="prpsInfo.tel2" type="text" />
+								<PInputText v-model="prpsInfo.tel2" type="text" />
 								<span style="line-height: 30px">-</span>
-								<InputText v-model="prpsInfo.tel3" type="text" />
+								<PInputText v-model="prpsInfo.tel3" type="text" />
 							</td>
 							<th>신고유형 <b>*</b></th>
 							<td>
 								<ul class="report_type">
 									<li v-for="item in PRPS_TYPES" :key="item.code">
-										<RadioButton
+										<PRadioButton
 											v-model="prpsInfo.prpsTypeCd"
 											name="prpsTypeCd"
 											:value="item.code"
@@ -98,7 +102,7 @@
 						<tr>
 							<th>장소 <b>*</b></th>
 							<td>
-								<Dropdown
+								<PDropdown
 									v-model="prpsInfo.place1"
 									:options="PLACES_1"
 									option-label="name"
@@ -108,7 +112,7 @@
 							</td>
 							<th>라인 <b>*</b></th>
 							<td>
-								<Dropdown
+								<PDropdown
 									v-model="prpsInfo.place2"
 									:options="places2"
 									option-label="name"
@@ -120,7 +124,7 @@
 						<tr>
 							<th>상세장소 <b>*</b></th>
 							<td colspan="3">
-								<InputText
+								<PInputText
 									v-model="prpsInfo.place3"
 									type="text"
 									placeholder="상세 위치를 기입해주세요."
@@ -130,7 +134,7 @@
 						<tr>
 							<th>제목 <b>*</b></th>
 							<td colspan="3">
-								<InputText
+								<PInputText
 									v-model="prpsInfo.prpsTitl"
 									type="text"
 									placeholder="제목을 기입해주세요."
@@ -140,7 +144,7 @@
 						<tr>
 							<th>신고내용 <b>*</b></th>
 							<td colspan="3">
-								<Textarea
+								<PTextarea
 									v-model="prpsInfo.prpsCntn"
 									placeholder="신고내용을 상세히 작성해주세요."
 								/>
@@ -149,7 +153,7 @@
 						<tr>
 							<th>신고사진 <b>*</b></th>
 							<td colspan="3">
-								<FileUpload
+								<PFileUpload
 									name="demo[]"
 									url="https://www.primefaces.org/upload.php"
 									:multiple="true"
@@ -171,7 +175,7 @@
 											/>
 										</span>
 									</template>
-								</FileUpload>
+								</PFileUpload>
 							</td>
 						</tr>
 					</tbody>
@@ -188,7 +192,7 @@
 				</span>
 				<ul>
 					<li>
-						<RadioButton
+						<PRadioButton
 							v-model="prpsInfo.agreeYn"
 							name="agreeYn"
 							value="Y"
@@ -199,7 +203,7 @@
 						</label>
 					</li>
 					<li>
-						<RadioButton
+						<PRadioButton
 							v-model="prpsInfo.agreeYn"
 							name="agreeYn"
 							value="N"
@@ -221,29 +225,11 @@
 </template>
 
 <script>
-import PImage from 'primevue/image';
-import RadioButton from 'primevue/radiobutton';
-import InputText from 'primevue/inputtext';
-import Dropdown from 'primevue/dropdown';
-import Checkbox from 'primevue/checkbox';
-import Textarea from 'primevue/textarea';
-import FileUpload from 'primevue/fileupload';
-import PButton from 'primevue/button';
-
 import { SessionUtil } from '@/utils/sessionUtil.js';
 import { DateUtil } from '@/utils/dateUtil.js';
 
 export default {
-	components: {
-		PImage,
-		RadioButton,
-		InputText,
-		Dropdown,
-		Checkbox,
-		Textarea,
-		FileUpload,
-		PButton,
-	},
+	components: {},
 	data: function () {
 		return {
 			ui: {
@@ -595,9 +581,9 @@ export default {
 
 		onSelectedFiles(event) {
 			this.files = event.files;
-			this.files.forEach((file) => {
-				this.totalSize += parseInt(this.formatSize(file.size));
-			});
+			// this.files.forEach((file) => {
+			// 	this.totalSize += parseInt(this.formatSize(file.size));
+			// });
 			console.log(this.files);
 		},
 		onAdvancedUpload() {

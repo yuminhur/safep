@@ -89,7 +89,9 @@ app.use(store);
 app.use(PrimeVue, locale);
 
 import PInputText from 'primevue/inputtext';
+import PTextarea from 'primevue/textarea';
 import PCheckbox from 'primevue/checkbox';
+import PRadioButton from 'primevue/radiobutton';
 import PDropdown from 'primevue/dropdown';
 import PButton from 'primevue/button';
 import PCalendar from 'primevue/calendar';
@@ -98,9 +100,12 @@ import PColumnGroup from 'primevue/columngroup';
 import PRow from 'primevue/row';
 import PColumn from 'primevue/column';
 import PImage from 'primevue/image';
+import PFileUpload from 'primevue/fileupload';
 
 app.component('PInputText', PInputText);
+app.component('PTextarea', PTextarea);
 app.component('PCheckbox', PCheckbox);
+app.component('PRadioButton', PRadioButton);
 app.component('PDropdown', PDropdown);
 app.component('PButton', PButton);
 app.component('PCalendar', PCalendar);
@@ -109,6 +114,7 @@ app.component('PColumnGroup', PColumnGroup);
 app.component('PRow', PRow);
 app.component('PColumn', PColumn);
 app.component('PImage', PImage);
+app.component('PFileUpload', PFileUpload);
 
 // app.use(emitter);
 // app.use(VueCookies, {

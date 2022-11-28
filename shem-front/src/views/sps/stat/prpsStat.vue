@@ -1,12 +1,20 @@
 <script>
-import { WebUtil } from '@/utils/webUtil.js';
 import { SessionUtil } from '@/utils/sessionUtil.js';
 import { DateUtil } from '@/utils/dateUtil.js';
 
+import PrpsDetailPopup from '@/views/sps/prps/popup/prpsDetailPopup';
+import PrpsActionEditPopup from '@/views/sps/prps/popup/prpsActionEditPopup';
+import PrpsActionPopup from '@/views/sps/prps/popup/prpsActionPopup';
+
 export default {
-	components: {},
+	components: { PrpsDetailPopup, PrpsActionEditPopup, PrpsActionPopup },
 	data() {
 		return {
+			ui: {
+				isDetailPopupOpen: false,
+				isActionEditPopupOpen: false,
+				isActionPopupOpen: false,
+			},
 			params: {
 				paging: 'Y',
 				currentIndex: 0,
@@ -31,6 +39,7 @@ export default {
 				// workAreaList: [], //장소_리스트
 				prpsPrcsStatList: [], //제안_진행_상태_리스트
 			},
+			prpsDetailInfo: null,
 		};
 	},
 	watch: {
@@ -76,9 +85,20 @@ export default {
 			this.codes.prpsStatList = [];
 
 			for (let i = 0; i < 10; i++) {
+				let prpsPrcsStatCd = '020';
+				if (i === 1) {
+					prpsPrcsStatCd = '030';
+				} else if (i === 2) {
+					prpsPrcsStatCd = '040';
+				} else if (i === 3) {
+					prpsPrcsStatCd = '050';
+				} else if (i === 4) {
+					prpsPrcsStatCd = '060';
+				}
 				const obj = {
 					prpsNo: i + 1,
 					prpsRegDt: '2022-11-25',
+					prpsPrcsStatCd: i,
 					prpsPrcsStatCdNm: this.PRPS_STEPS.find(
 						(o) => o.code === '' + ((i % 4) * 10 + 10),
 					).name,
@@ -130,10 +150,6 @@ export default {
 					}
 				},
 			);
-		}, //페이지 이동(제목 클릭 시 )
-		pageReDirection(data) {
-			WebUtil.setStorageData('PRPS_REG', data);
-			this.$router.push({ name: 'sps/prps/prpsReg' });
 		},
 		//제안등록Btn
 		regPrps() {
@@ -149,9 +165,23 @@ export default {
 			return DateUtil.getDate(data);
 		},
 		getSafeGradNm(cdVal) {
-			return _.filter(this.codes.safeGradList, (item) => {
+			return this.codes.safeGradList.filter((item) => {
 				return item.cdVal === cdVal;
 			})[0].cdNm;
+		},
+
+		// 상세팝업 열기
+		openDetailPopup(row) {
+			console.log(row);
+			this.prpsDetailInfo = row;
+			const cd = row.prpsPrcsStatCd;
+			if (cd >= 6) {
+				this.ui.isActionPopupOpen = true;
+			} else if (cd === 5) {
+				this.ui.isActionEditPopupOpen = true;
+			} else {
+				this.ui.isDetailPopupOpen = true;
+			}
 		},
 	},
 };
@@ -386,8 +416,10 @@ export default {
 					"
 				>
 					<template #body="{ data }">
-						<div @click="pageReDirection(data)">
-							<a>{{ data.prpsTitl }}</a>
+						<div>
+							<a href="#none" @click.prevent="openDetailPopup(data)">
+								{{ data.prpsTitl }}
+							</a>
 						</div>
 					</template>
 				</PColumn>
@@ -411,4 +443,23 @@ export default {
 			</PDataTable>
 		</div>
 	</div>
+
+	<!-- 상세 팝업 -->
+	<PrpsDetailPopup
+		v-if="ui.isDetailPopupOpen"
+		:item="prpsDetailInfo"
+		@close="ui.isDetailPopupOpen = false"
+	/>
+	<!-- 조치 팝업 -->
+	<PrpsActionEditPopup
+		v-if="ui.isActionEditPopupOpen"
+		:item="prpsDetailInfo"
+		@close="ui.isActionEditPopupOpen = false"
+	/>
+	<!-- 조치 팝업 -->
+	<PrpsActionPopup
+		v-if="ui.isActionPopupOpen"
+		:item="prpsDetailInfo"
+		@close="ui.isActionPopupOpen = false"
+	/>
 </template>

@@ -2,7 +2,7 @@ export default [
 	// 신고하기
 	{
 		path: '/sps/prps/prpsReg',
-		name: 'prpsReg',
+		name: 'sps/prps/prpsReg',
 		component: () => import('@/views/sps/prps/prpsReg.vue'),
 		meta: {
 			requiresAuth: true,
@@ -12,7 +12,7 @@ export default [
 	// 신고현황
 	{
 		path: '/sps/stat/prpsStat',
-		name: 'prpsList',
+		name: 'sps/stat/prpsStat',
 		component: () => import('@/views/sps/stat/prpsStat.vue'),
 		meta: {
 			requiresAuth: true,
