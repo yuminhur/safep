@@ -152,7 +152,7 @@ export default {
 				style="margin-right: 5px; padding: 0.3rem 0.875rem"
 			/>
 			<PButton
-				v-if="item.prpsPrcsStatCd >= 7"
+				v-if="item.prpsPrcsStatCd >= 6"
 				label="승인요청"
 				class="p-button-sm search_btn stat_btn"
 			/>

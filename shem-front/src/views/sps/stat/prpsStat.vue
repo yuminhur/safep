@@ -110,7 +110,7 @@ export default {
 					detlPlac: '용융도금기계 / 상세장소_' + i,
 					prpsTitl: '라인 안전 조치가 필요하여 신고합니다_' + i,
 					chrgOrgNm: '조치부서',
-					chrgUserNm: '처리',
+					chrgUserNm: '홍길동',
 					realCplDt: '20221128',
 				};
 				this.codes.prpsStatList.push(obj);
