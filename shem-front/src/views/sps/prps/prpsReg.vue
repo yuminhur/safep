@@ -4,7 +4,7 @@
 		<div class="w1200 survey_end center">
 			<div class="tit_b">
 				신고 등록이 완료되었습니다.
-				<span class="sub_tit_b">신고해 주셔서 감사드립니다.</span>
+				<span class="sub_tit_b">안전한 작업장을 위한 소중한 신고 감사드립니다.</span>
 			</div>
 			<br />
 			<router-link to="/sps/stat/prpsStat" class="btn_next_lg center">
