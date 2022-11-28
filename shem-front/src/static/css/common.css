@@ -470,10 +470,11 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .prgrs_accept {width:44px;height:44px;background-image: url(../img/custom/accept.png);background-size: cover;}
 .prgrs_action {width:44px;height:44px;background-image: url(../img/custom/action.png);background-size: cover;}
 .prgrs_completion {width:44px;height:44px;background-image: url(../img/custom/completion.png);background-size: cover;}
-.prgrs_report:hover {background-image: url(../img/custom/report_on.png);transition:0.3s;}
-.prgrs_accept:hover {background-image: url(../img/custom/accept_on.png);transition:0.3s;}
-.prgrs_action:hover {background-image: url(../img/custom/action_on.png);transition:0.3s;}
-.prgrs_completion:hover {background-image: url(../img/custom/completion_on.png);transition:0.3s;}
+
+.progress_status li:hover .prgrs_report {background-image: url(../img/custom/report_on.png);transition:0.3s;}
+.progress_status li:hover .prgrs_accept {background-image: url(../img/custom/accept_on.png);transition:0.3s;}
+.progress_status li:hover .prgrs_action {background-image: url(../img/custom/action_on.png);transition:0.3s;}
+.progress_status li:hover .prgrs_completion {background-image: url(../img/custom/completion_on.png);transition:0.3s;}
 .report_table {text-align:left !important;padding-left:10px !important;}
 
 /*신고내용 조치 입력 페이지*/
@@ -504,7 +505,7 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .tree_popup .group_tree {width:290px;}
 .tree_popup .group_tree .p-tree {border:none;padding:0;margin-top:10px;height:360px;overflow-y:auto;}
 .tree_popup .tit_c {font-size:18px !important;margin-top:10px;}
-.tree_popup .popup_box {background:#fff;max-height:960px;border-radius:10px;position:absolute;padding:30px 20px;top:50%;left:50%;transform:translate(-50%,-50%);overflow: hidden !important;box-shadow: 0px 0px 22px 22px rgb(0 0 0 / 2%);}
+.tree_popup .popup_box {background:#fff;max-height:960px;border-radius:10px;position:absolute;padding:30px 20px;top:50%;left:50%;transform:translate(-50%,-50%);overflow: hidden !important;box-shadow: 0px 0px 22px 22px rgb(0 0 0 / 5%);}
 .tree_popup .popup_close {position: absolute;top:15px;right:15px;color:#7E7E7E;}
 
 /*이미지 프리뷰*/

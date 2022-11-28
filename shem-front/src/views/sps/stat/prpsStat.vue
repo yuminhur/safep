@@ -223,7 +223,7 @@ export default {
 		<div class="border_box_n">
 			<div class="tit_d">신고현황</div>
 			<ul class="search_list prpsstat">
-				<li>
+				<li style="width:250px;">
 					<span class="dot_text">제목</span><br />
 					<PInputText placeholder="제목" />
 				</li>
@@ -261,7 +261,6 @@ export default {
                         </template>
                     </Dropdown>
                 </li>
-                -->
 				<li>
 					<span class="dot_text">진행상태</span><br />
 					<PDropdown
@@ -272,6 +271,7 @@ export default {
 						option-value="code"
 					/>
 				</li>
+				-->
 				<li>
 					<span class="dot_text">신고유형</span><br />
 					<PDropdown
