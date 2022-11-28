@@ -109,7 +109,7 @@ export default {
 					workAreaCdNm: '부산공장',
 					detlPlac: '용융도금기계 / 상세장소_' + i,
 					prpsTitl: '라인 안전 조치가 필요하여 신고합니다_' + i,
-					chrgOrgNm: '처리부서',
+					chrgOrgNm: '조치부서',
 					chrgUserNm: '처리',
 					realCplDt: '20221128',
 				};
@@ -384,12 +384,12 @@ export default {
 						<PColumn header="등록일자" style="width: 7%" />
 						<PColumn header="진행상태" style="width: 5.3%" />
 						<PColumn header="신고유형" style="width: 5.3%" />
-						<PColumn header="접수자" style="width: 6%" />
+						<PColumn header="신고자" style="width: 6%" />
 						<PColumn header="장소" style="width: 6%" />
 						<PColumn header="라인/상세장소" style="width: 17%" />
 						<PColumn header="제목" style="width: 28.6%" />
-						<PColumn header="처리부서" style="width: 8.3%" />
-						<PColumn header="처리" style="width: 6%" />
+						<PColumn header="조치부서" style="width: 8.3%" />
+						<PColumn header="조치자" style="width: 6%" />
 						<PColumn header="완료일자" style="width: 7%" />
 					</PRow>
 				</PColumnGroup>

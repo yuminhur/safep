@@ -129,10 +129,7 @@ export default {
 							</tr>
 							<tr>
 								<th>신고사진</th>
-								<td
-									colspan="5"
-									class="report_table table_imgs"
-								>
+								<td colspan="5" class="report_table table_imgs">
 									<PImage
 										:src="require('@/static/img/custom/test1.jpg')"
 										alt="사진"
@@ -153,17 +150,17 @@ export default {
 								</td>
 							</tr>
 							<tr>
-								<th>처리부서</th>
+								<th>조치부서</th>
 								<td colspan="5" class="report_table">
 									냉연도금생산팀<!--배정된 현업팀-->
 									/ 1EGL<!--배정된 현업팀 1EGL-->
 								</td>
 							</tr>
 							<tr>
-								<th>처리자</th>
+								<th>조치자</th>
 								<td colspan="5" class="report_table">
-									김동국<!--처리자-->&nbsp;&nbsp;<a class="report_view"
-										>처리자 변경</a
+									김동국<!--조치자-->&nbsp;&nbsp;<a class="report_view"
+										>조치자 변경</a
 									>
 								</td>
 							</tr>
@@ -181,7 +178,7 @@ export default {
 							<tr>
 								<th>내용</th>
 								<td colspan="5" class="report_table">
-									<div style="height:268px;">
+									<div style="height: 268px">
 										<Textarea
 											placeholder="신고 내용을 자세히 기재해 주세요."
 										></Textarea>
@@ -222,7 +219,7 @@ export default {
 												<PButton
 													class="p-button-text p-button-secondary p-button-rounded"
 													icon="pi pi-times"
-													style="display:block"
+													style="display: block"
 												></PButton>
 											</span>
 										</template>

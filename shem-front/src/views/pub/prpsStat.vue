@@ -301,7 +301,7 @@ export default {
 						<PColumn header="장소" style="width: 6%" />
 						<PColumn header="상세장소" style="width: 17%" />
 						<PColumn header="제목" style="width: 28.6%" />
-						<PColumn header="처리부서" style="width: 8.3%" />
+						<PColumn header="조치부서" style="width: 8.3%" />
 						<PColumn header="처리" style="width: 6%" />
 						<PColumn header="완료일자" style="width: 7%" />
 					</PRow>

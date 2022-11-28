@@ -62,16 +62,16 @@
 						</td>
 					</tr>
 					<tr>
-						<th>처리부서</th>
+						<th>조치부서</th>
 						<td colspan="5" class="report_table">
 							냉연도금생산팀<!--배정된 현업팀-->
 							/ 1EGL<!--배정된 현업팀 1EGL-->
 						</td>
 					</tr>
 					<tr>
-						<th>처리자</th>
+						<th>조치자</th>
 						<td colspan="5" class="report_table">
-							김동국<!--처리자-->&nbsp;&nbsp;<a class="report_view"
+							김동국<!--조치자-->&nbsp;&nbsp;<a class="report_view"
 								>담당자 변경</a
 							>
 						</td>
@@ -84,7 +84,7 @@
 				class="p-button-sm search_btn stat_btn"
 			></Button>
 			<Button
-				label="처리자 배정"
+				label="조치자 배정"
 				class="p-button-sm search_btn stat_btn"
 			></Button>
 		</div>

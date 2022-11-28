@@ -53,6 +53,12 @@ export default {
 						<td>안전</td>
 					</tr>
 					<tr>
+						<th>제목</th>
+						<td colspan="5" class="report_table">
+							라인 안전 조치가 필요하여 신고합니다
+						</td>
+					</tr>
+					<tr>
 						<th>장소</th>
 						<td colspan="5" class="report_table">
 							부산공장<!--대분류-->
@@ -91,7 +97,7 @@ export default {
 						</td>
 					</tr>
 					<tr>
-						<th>처리부서</th>
+						<th>조치부서</th>
 						<td colspan="5" class="report_table">
 							<template v-if="item.prpsPrcsStatCd >= 2">
 								냉연도금생산팀<!--배정된 현업팀-->
@@ -100,10 +106,10 @@ export default {
 						</td>
 					</tr>
 					<tr>
-						<th>처리자</th>
+						<th>조치자</th>
 						<td colspan="5" class="report_table">
 							<template v-if="item.prpsPrcsStatCd >= 3">
-								김동국<!--처리자-->&nbsp;&nbsp;<a class="report_view"
+								김동국<!--조치자-->&nbsp;&nbsp;<a class="report_view"
 									>담당자 변경</a
 								>
 							</template>
@@ -123,7 +129,7 @@ export default {
 				@click="ui.isOrgPopupOpen = true"
 			/>
 			<PButton
-				label="처리자 배정"
+				label="조치자 배정"
 				class="p-button-sm search_btn stat_btn"
 				v-if="item.prpsPrcsStatCd === 2"
 				@click="ui.isOrgPopupOpen = true"

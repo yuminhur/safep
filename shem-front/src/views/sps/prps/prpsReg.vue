@@ -56,7 +56,7 @@
 							<!--              this.prpsInfo.blngOrgNm2 = userInfo.blngOrgNm2;-->
 							<!--              this.prpsInfo.blngOrgNm3 = userInfo.blngOrgNm3;-->
 
-							<th>제안자 <b>*</b></th>
+							<th>신고자 <b>*</b></th>
 							<td>
 								<PInputText
 									v-model="prpsInfo.prpsUserNm"

@@ -22,7 +22,6 @@ const baseMixin = {
 				{ name: '보건', code: '20' },
 				{ name: '소방', code: '30' },
 				{ name: '환경', code: '40' },
-				{ name: '기타', code: '50' },
 			];
 		},
 		PLACES_1() {
