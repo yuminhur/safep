@@ -20,6 +20,12 @@ export default {
 		console.log(this.item);
 	},
 	methods: {
+		// 신고 철회
+		withdraw() {
+			const b = confirm('해당 신고를 철회하시겠습니까?');
+			if (b) this.close();
+		},
+		// 팝업 닫기
 		close() {
 			this.$emit('close');
 		},
@@ -109,9 +115,8 @@ export default {
 						<th>조치자</th>
 						<td colspan="5" class="report_table">
 							<template v-if="item.prpsPrcsStatCd >= 3">
-								김동국<!--조치자-->&nbsp;&nbsp;<a class="report_view"
-									>담당자 변경</a
-								>
+								김동국
+								<!-- <a class="report_view">담당자 변경</a>-->
 							</template>
 						</td>
 					</tr>
@@ -121,6 +126,7 @@ export default {
 				label="신고철회"
 				class="p-button-sm search_btn stat_btn"
 				v-if="item.prpsPrcsStatCd === 0"
+				@click="withdraw"
 			/>
 			<PButton
 				label="담당팀 배정"

@@ -1,13 +1,18 @@
 <!-- 처리 내용 입력 팝업 -->
 
 <script>
+import PrpsstatTreePopup from '@/views/sps/prps/popup/prpsstatTreePopup.vue';
+
 export default {
-	components: {},
+	components: { PrpsstatTreePopup },
 	props: {
 		item: null,
 	},
 	data() {
 		return {
+			ui: {
+				isOrgPopupOpen: false,
+			},
 			uploadedFiles: [],
 			files: [],
 			totalSize: 0,
@@ -161,7 +166,11 @@ export default {
 							<tr>
 								<th>조치자</th>
 								<td colspan="5" class="report_table">
-									김동국<!--조치자-->&nbsp;&nbsp;<a class="report_view"
+									김동국
+									<a
+										class="report_view"
+										@click="ui.isOrgPopupOpen = true"
+										style="margin-left: 1rem"
 										>조치자 변경</a
 									>
 								</td>
@@ -226,12 +235,12 @@ export default {
 											</span>
 										</template>
 										<!--
-										<template #empty>
-											<p>
-												조치사진을 첨부해주세요.
-											</p>
-										</template>
-										-->
+                  <template #empty>
+                    <p>
+                      조치사진을 첨부해주세요.
+                    </p>
+                  </template>
+                  -->
 									</PFileUpload>
 								</td>
 							</tr>
@@ -246,4 +255,10 @@ export default {
 			/>
 		</div>
 	</div>
+
+	<!-- 상세 팝업 -->
+	<PrpsstatTreePopup
+		v-if="ui.isOrgPopupOpen"
+		@close="ui.isOrgPopupOpen = false"
+	/>
 </template>

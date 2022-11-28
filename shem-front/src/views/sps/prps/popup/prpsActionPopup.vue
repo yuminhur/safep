@@ -1,8 +1,17 @@
 <script>
+import PrpsstatTreePopup from '@/views/sps/prps/popup/prpsstatTreePopup.vue';
+
 export default {
-	components: {},
+	components: { PrpsstatTreePopup },
 	props: {
 		item: {},
+	},
+	data() {
+		return {
+			ui: {
+				isOrgPopupOpen: false,
+			},
+		};
 	},
 	emits: ['close'],
 	mounted() {
@@ -96,7 +105,12 @@ export default {
 							<tr>
 								<th>조치자</th>
 								<td colspan="5" class="report_table">
-									김동국<!--조치자-->&nbsp;&nbsp;<a class="report_view"
+									김동국
+									<a
+										v-if="item.prpsPrcsStatCd <= 7"
+										class="report_view"
+										@click="ui.isOrgPopupOpen = true"
+										style="margin-left: 1rem"
 										>조치자 변경</a
 									>
 								</td>
@@ -141,7 +155,7 @@ export default {
 			</div>
 
 			<PButton
-				v-if="item.prpsPrcsStatCd === 7"
+				v-if="item.prpsPrcsStatCd === 7 || item.prpsPrcsStatCd === 8"
 				label="승인"
 				class="p-button-sm search_btn stat_btn"
 			/>
@@ -158,4 +172,10 @@ export default {
 			/>
 		</div>
 	</div>
+
+	<!-- 상세 팝업 -->
+	<PrpsstatTreePopup
+		v-if="ui.isOrgPopupOpen"
+		@close="ui.isOrgPopupOpen = false"
+	/>
 </template>

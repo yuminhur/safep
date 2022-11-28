@@ -95,8 +95,9 @@ export default {
 				} else if (i === 4) {
 					prpsPrcsStatCd = '060';
 				}
+				const j = i + 1;
 				const obj = {
-					prpsNo: i + 1,
+					prpsNo: j,
 					prpsRegDt: '2022-11-25',
 					prpsPrcsStatCd: i,
 					prpsPrcsStatCdNm: this.PRPS_STEPS.find(
@@ -105,10 +106,10 @@ export default {
 					prpsTypeCdNm: this.PRPS_TYPES.find(
 						(o) => o.code === '' + ((i % 4) * 10 + 10),
 					).name,
-					prpsUserNm: '한세미' + i,
+					prpsUserNm: '한세미' + j,
 					workAreaCdNm: '부산공장',
-					detlPlac: '용융도금기계 / 상세장소_' + i,
-					prpsTitl: '라인 안전 조치가 필요하여 신고합니다_' + i,
+					detlPlac: '용융도금기계 / 상세장소_' + j,
+					prpsTitl: '라인 안전 조치가 필요하여 신고합니다_' + j,
 					chrgOrgNm: '조치부서',
 					chrgUserNm: '홍길동',
 					realCplDt: '20221128',
