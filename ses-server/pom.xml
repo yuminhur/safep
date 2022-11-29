@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 	<parent>
 		<groupId>org.springframework.boot</groupId>
@@ -21,12 +21,12 @@
 	</properties>
 
 	<dependencies>
-	
+
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-web</artifactId>
 			<exclusions>
-			    <exclusion>
+				<exclusion>
 					<groupId>org.springframework.boot</groupId>
 					<artifactId>spring-boot-starter-logging</artifactId>
 				</exclusion>
@@ -36,7 +36,14 @@
 				</exclusion>
 			</exclusions>
 		</dependency>
-		
+
+		<!-- tibero 6 -->
+		<!-- <dependency>
+			<groupId>com.tmax.tibero</groupId>
+			<artifactId>tibero-jdbc</artifactId>
+			<version>6</version>
+		</dependency> -->
+
 		<!-- tibero 6 -->
 		<dependency>
 			<groupId>com.tmax.tibero</groupId>
@@ -45,45 +52,50 @@
 			<scope>system</scope>
 			<systemPath>${project.lib.path}/tibero6-jdbc.jar</systemPath>
 		</dependency>
-		
+
 		<!-- Log4j -->
 		<dependency>
-		    <groupId>org.apache.logging.log4j</groupId>
-		    <artifactId>log4j-api</artifactId>
-		    <version>2.17.1</version>
+			<groupId>org.apache.logging.log4j</groupId>
+			<artifactId>log4j-api</artifactId>
+			<version>2.17.1</version>
 		</dependency>
-		
+
 		<dependency>
-		    <groupId>org.apache.logging.log4j</groupId>
-		    <artifactId>log4j-slf4j-impl</artifactId>
-		    <version>2.17.1</version>
+			<groupId>org.apache.logging.log4j</groupId>
+			<artifactId>log4j-slf4j-impl</artifactId>
+			<version>2.17.1</version>
 		</dependency>
-		
+
 		<dependency>
-		    <groupId>org.apache.logging.log4j</groupId>
-		    <artifactId>log4j-core</artifactId>
-		    <version>2.17.1</version>
+			<groupId>org.apache.logging.log4j</groupId>
+			<artifactId>log4j-core</artifactId>
+			<version>2.17.1</version>
 		</dependency>
-		
+
 		<!-- Aop -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-aop</artifactId>
 		</dependency>
-		
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jdbc</artifactId>
+		</dependency>
+
 		<!-- Mybatis -->
 		<dependency>
 			<groupId>org.mybatis.spring.boot</groupId>
 			<artifactId>mybatis-spring-boot-starter</artifactId>
 			<version>2.2.2</version>
 		</dependency>
-		
-		<!-- Security --> 
+
+		<!-- Security -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-security</artifactId>
 		</dependency>
-		
+
 		<!-- JwtToken -->
 		<dependency>
 			<groupId>com.auth0</groupId>
@@ -97,7 +109,7 @@
 			<version>1.18.24</version>
 			<optional>true</optional>
 		</dependency>
-		
+
 		<!-- MybatisMap -->
 		<dependency>
 			<groupId>org.apache.commons</groupId>
@@ -120,35 +132,35 @@
 			<scope>system</scope>
 			<systemPath>${project.lib.path}/sapjco3.jar</systemPath>
 		</dependency>
-		
+
 		<!-- RFC 적용 -->
 		<dependency>
-		    <groupId>me.saro</groupId>
-		    <artifactId>sap-jco-manager</artifactId>
-		    <version>3.0.14.6</version>
+			<groupId>me.saro</groupId>
+			<artifactId>sap-jco-manager</artifactId>
+			<version>3.0.14.6</version>
 		</dependency>
-		
+
 		<!-- RFC 적용 -->
 		<dependency>
-		    <groupId>me.saro</groupId>
-		    <artifactId>kit</artifactId>
-		    <version>0.0.7</version>
+			<groupId>me.saro</groupId>
+			<artifactId>kit</artifactId>
+			<version>0.0.7</version>
 		</dependency>
-		
+
 		<!-- RFC 적용 -->
 		<dependency>
-		    <groupId>me.saro</groupId>
-		    <artifactId>commons</artifactId>
-		    <version>4.0.4</version>
+			<groupId>me.saro</groupId>
+			<artifactId>commons</artifactId>
+			<version>4.0.4</version>
 		</dependency>
-		
+
 		<!-- Excel -->
 		<dependency>
 			<groupId>org.apache.poi</groupId>
 			<artifactId>poi</artifactId>
 			<version>4.1.2</version>
 		</dependency>
-		
+
 		<!-- Excel -->
 		<dependency>
 			<groupId>org.apache.poi</groupId>
@@ -156,13 +168,13 @@
 			<version>4.1.2</version>
 		</dependency>
 
-		<!--  -->		
+		<!--  -->
 		<dependency>
-		    <groupId>org.bgee.log4jdbc-log4j2</groupId>
-		    <artifactId>log4jdbc-log4j2-jdbc4.1</artifactId>
-		    <version>1.16</version>
+			<groupId>org.bgee.log4jdbc-log4j2</groupId>
+			<artifactId>log4jdbc-log4j2-jdbc4.1</artifactId>
+			<version>1.16</version>
 		</dependency>
-		
+
 		<!-- TEST -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -177,23 +189,23 @@
 		</dependency>
 
 	</dependencies>
-	
+
 	<build>
- 		<plugins>
- 			<plugin>
-            	<groupId>org.apache.maven.plugins</groupId>
-             	<artifactId>maven-war-plugin</artifactId>
-             	<version>3.2.0</version>
-             	<configuration>
-	                <failOnMissingWebXml>false</failOnMissingWebXml>
-    	            <webResources>
-        	           <resource>
-            	          <directory>${basedir}/lib</directory>
-                	      <targetPath>WEB-INF/lib</targetPath>
-                   	</resource>
-                	</webResources>
-             	</configuration>
-         	</plugin>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-war-plugin</artifactId>
+				<version>3.2.0</version>
+				<configuration>
+					<failOnMissingWebXml>false</failOnMissingWebXml>
+					<webResources>
+						<resource>
+							<directory>${basedir}/lib</directory>
+							<targetPath>WEB-INF/lib</targetPath>
+						</resource>
+					</webResources>
+				</configuration>
+			</plugin>
 		</plugins>
 	</build>
 
