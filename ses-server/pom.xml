@@ -38,13 +38,6 @@
 		</dependency>
 
 		<!-- tibero 6 -->
-		<!-- <dependency>
-			<groupId>com.tmax.tibero</groupId>
-			<artifactId>tibero-jdbc</artifactId>
-			<version>6</version>
-		</dependency> -->
-
-		<!-- tibero 6 -->
 		<dependency>
 			<groupId>com.tmax.tibero</groupId>
 			<artifactId>tibero-jdbc</artifactId>
@@ -76,11 +69,6 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-aop</artifactId>
-		</dependency>
-
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-data-jdbc</artifactId>
 		</dependency>
 
 		<!-- Mybatis -->
