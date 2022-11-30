@@ -17,7 +17,8 @@
 							WHERE X.SRVY_NO = ST.SRVY_NO
 							  AND X.TRGT_USER_ID = ST.TRGT_USER_ID)
 		  AND ST.SRVY_PRCS_STAT_CD = 'INCPL'
-		  AND ST.DEL_YN = 'N';
+		  AND ST.DEL_YN = 'N'
+		  AND OP.EMP_TYPE != 0
 	</select>
 
 </mapper>
