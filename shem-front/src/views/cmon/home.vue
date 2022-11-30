@@ -2,6 +2,17 @@
 	<div class="t1200 cont_s center">
 		<ul class="main_menu">
 			<li>
+				<div>안전신문고</div>
+				<div>작업환경 속 위험요인을 신고해주세요</div>
+                <img :src="require('@/static/img/custom/menu3.png')" class="logo"><br>
+                <router-link to="/sps/prps/prpsReg">
+                    <Button type="button" label="신고하기" class="p-button-primary prps_btns"></Button>
+                 </router-link> 
+				 <router-link to="/sps/stat/prpsStat">
+                    <Button type="button" label="신고현황" class="p-button-primary prps_btns"></Button>
+                 </router-link>
+            </li>
+			<li>
 				<div>근로자 안전특성 평가</div>
 				<div>{{ srvyTerm.workChar }}</div>
 				<img
@@ -29,14 +40,6 @@
 					>{{ btnText.jobStrs }}</Button
 				>
 			</li>
-			<!--
-            <li>
-                <img :src="require('@/static/img/custom/menu3.png')" class="logo"><br>
-                <router-link to="/pub/srvyGuide">
-                    <Button type="button" label="바로가기" class="p-button-primary" v-on:click="alert('현재 개발 중인 페이지입니다')"></Button>
-                 </router-link> 
-            </li>
-            -->
 		</ul>
 	</div>
 </template>

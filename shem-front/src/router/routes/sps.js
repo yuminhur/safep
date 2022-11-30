@@ -19,6 +19,16 @@ export default [
 			menuNo: 'P200010',
 		},
 	},
+	// 신고현황 리스트 (사업장 전체 확인 가능)
+	{
+		path: '/sps/stat/statRprt',
+		name: 'sps/stat/statRprt',
+		component: () => import('@/views/sps/stat/statRprt.vue'),
+		meta: {
+			requiresAuth: true,
+			menuNo: 'P200010',
+		},
+	},
 	// 사업장리포트
 	{
 		path: '/sps/stat/factRprt',

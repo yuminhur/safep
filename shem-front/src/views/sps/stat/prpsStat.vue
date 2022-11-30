@@ -229,7 +229,7 @@ export default {
 					<PInputText placeholder="제목" />
 				</li>
 				<li>
-					<span class="dot_text">장소</span><br />
+					<span class="dot_text">라인</span><br /><!--개인데이터 조회시엔 라인이..나을것 같은데..어떠세욥!?-->
 					<PDropdown
 						v-model="params.workAreaCd"
 						placeholder="장소"
@@ -238,41 +238,6 @@ export default {
 						option-value="code"
 					/>
 				</li>
-				<!--
-                <li>
-                    <span class="dot_text">안전등급</span><br>
-                    <PDropdown v-model="params.safeGradCd" :options="codes.safeGradList" optionLabel="cdNm" optionValue="cdVal" >
-                        <template #value="slotProps">
-                            <div v-if="slotProps.value">
-                                <div style="width:12px; height:12px; display:inline-block; border-radius:20px;"
-                                :style="{backgroundColor:(slotProps.value=='BLUE'?'#19AC0C':(slotProps.value=='RED'?'#E80000':(slotProps.value=='YELO'?'#F6B100':'#B6B6B6')))}"
-                                ></div>
-                                <div style=" width:100%; display:inline-block; text-align:left;margin-left:8px;">{{getSafeGradNm(slotProps.value)}}</div>
-                            </div>
-                            <div v-else>
-                                <div style="width:12px; height:12px; display:inline-block; border-radius:20px; backgroundColor:#B6B6B6"></div>
-                                <span style="width:100%; display:inline-block; text-align:left;margin-left:8px;">전체</span>
-                            </div>
-                        </template>
-                        <template #option="slotProps">
-                                <div style="width:12px; height:12px; display:inline-block; border-radius:20px;"
-                                :style="{backgroundColor:(slotProps.option.cdVal=='BLUE'?'#19AC0C':(slotProps.option.cdVal=='RED'?'#E80000':(slotProps.option.cdVal=='YELO'?'#F6B100':'#B6B6B6')))}"
-                                ></div>
-                                <div style=" width:100%; display:inline-block; text-align:left;margin-left:8px;">{{slotProps.option.cdNm}}</div>
-                        </template>
-                    </Dropdown>
-                </li>
-				<li>
-					<span class="dot_text">진행상태</span><br />
-					<PDropdown
-						v-model="params.prpsPrcsStatCd"
-						placeholder="진행상태"
-						:options="PRPS_STEPS"
-						option-label="name"
-						option-value="code"
-					/>
-				</li>
-				-->
 				<li>
 					<span class="dot_text">신고유형</span><br />
 					<PDropdown
