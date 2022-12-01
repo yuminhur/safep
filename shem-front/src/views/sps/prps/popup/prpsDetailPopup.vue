@@ -135,6 +135,12 @@ export default {
 				@click="ui.isOrgPopupOpen = true"
 			/>
 			<PButton
+				label="반려"
+				class="p-button-sm registration_btn"
+				style="margin-right: 5px; margin-left: 5px; padding: 0.3rem 0.875rem"
+				v-if="item.prpsPrcsStatCd === 1"
+			/>
+			<PButton
 				label="조치자 배정"
 				class="p-button-sm search_btn stat_btn"
 				v-if="item.prpsPrcsStatCd === 2"

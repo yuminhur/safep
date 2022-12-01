@@ -173,6 +173,12 @@ export default {
 				label="승인요청"
 				class="p-button-sm search_btn stat_btn"
 			/>
+			<PButton
+				label="반려"
+				class="p-button-sm registration_btn"
+				style="margin-right: 5px; margin-left: 5px; padding: 0.3rem 0.875rem"
+				v-if="item.prpsPrcsStatCd === 8"
+			/>
 		</div>
 	</div>
 
