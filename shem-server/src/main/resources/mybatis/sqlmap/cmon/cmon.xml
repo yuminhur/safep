@@ -11,7 +11,7 @@
 	       INNER JOIN SHEM_MAIN.ORG_UNIT B ON  B.ORG_ID = A.UP_ORG_ID
 	<where>
 		<if test ="keyword != null and keyword != ''">
-		A.ORG_NM LIKE '%' || #{keyword}
+		A.ORG_NM LIKE '%' || #{keyword} || '%'
 		</if>
 		AND    A.USAGE_STATE   = 'A'
 		AND    A.COM_ORG_ID    = 'DKS'
