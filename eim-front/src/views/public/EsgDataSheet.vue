@@ -130,7 +130,7 @@ export default {
 		</div>
 
 		<div class="allview_btn">
-			<div class="esg_checkbx">
+			<div class="esg_checkbx direction_checkbox">
 				<div class="field-checkbox">
 					<PCheckbox
 						v-model="ui.esgFilter"
@@ -139,7 +139,60 @@ export default {
 						value="E"
 					/>
 					<label for="esg-filter-e">환경</label>
+
+					<!-- 하위 체크박스 전체,인천,포항,당진,부산,신평-->
+					<div class="checkbx_color_red">
+					<PCheckbox
+						v-model="ui.esgFilter"
+						input-id="esg-filter-1"
+						name="esgFilter"
+						value="1"
+					/>
+					<label for="esg-filter-1">Total</label>
+
+					<PCheckbox
+						v-model="ui.esgFilter"
+						input-id="esg-filter-2"
+						name="esgFilter"
+						value="2"
+					/>
+					<label for="esg-filter-2">인천</label>
+
+					<PCheckbox
+						v-model="ui.esgFilter"
+						input-id="esg-filter-3"
+						name="esgFilter"
+						value="3"
+					/>
+					<label for="esg-filter-3">포항</label>
+
+					<PCheckbox
+						v-model="ui.esgFilter"
+						input-id="esg-filter-4"
+						name="esgFilter"
+						value="4"
+					/>
+					<label for="esg-filter-4">당진</label>
+
+					<PCheckbox
+						v-model="ui.esgFilter"
+						input-id="esg-filter-5"
+						name="esgFilter"
+						value="5"
+					/>
+					<label for="esg-filter-5">부산</label>
+
+					<PCheckbox
+						v-model="ui.esgFilter"
+						input-id="esg-filter-6"
+						name="esgFilter"
+						value="6"
+					/>
+					<label for="esg-filter-6">신평</label>
+					</div>
+				
 				</div>
+
 				<div class="field-checkbox">
 					<PCheckbox
 						v-model="ui.esgFilter"
@@ -149,6 +202,7 @@ export default {
 					/>
 					<label for="esg-filter-s">사회</label>
 				</div>
+
 				<div class="field-checkbox">
 					<PCheckbox
 						v-model="ui.esgFilter"

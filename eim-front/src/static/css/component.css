@@ -331,8 +331,8 @@
 .allview_btn{
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
+    align-items: flex-end;
+    margin-bottom: 15px;
 }
 
 .allview_btn .p-togglebutton.p-button.p-highlight{
@@ -462,4 +462,42 @@
 
 .p-button.p-button-danger:enabled:hover, .p-buttonset.p-button-danger > .p-button:enabled:hover, .p-splitbutton.p-button-danger > .p-button:enabled:hover{
     border:1px solid #D32F2F;
+}
+
+
+/* 체크박스 방향 번경 */
+.conts02 .allview_btn .esg_checkbx.direction_checkbox{
+    display: flex;
+    flex-direction: column;
+}
+
+.conts02 .allview_btn .esg_checkbx.direction_checkbox div{
+    margin-bottom: 10px;
+}
+
+.conts02 .allview_btn .esg_checkbx.direction_checkbox div:last-child{
+    margin-bottom: 0px;
+}
+
+.conts02 .allview_btn .esg_checkbx div .p-checkbox.p-component.p-checkbox-checked, .conts02 .allview_btn .esg_checkbx div .p-checkbox.p-component{
+    margin-bottom: 0px;
+}
+
+/* 하위 체크박스 색상변경 */
+
+.allview_btn .esg_checkbx div div .p-checkbox:not(.p-checkbox-disabled) .p-checkbox-box:hover{
+    border-color: #C51F2A;
+}
+
+.allview_btn .esg_checkbx div div .p-checkbox:not(.p-checkbox-disabled) .p-checkbox-box.p-focus{
+    border-color: #C51F2A;
+}
+
+.allview_btn .esg_checkbx div .checkbx_color_red{
+    margin-left: 20px;
+}
+
+.allview_btn .esg_checkbx div .checkbx_color_red .p-checkbox-box.p-highlight{
+    background-color: #C51F2A !important;
+    border-color: #C51F2A !important;
 }
