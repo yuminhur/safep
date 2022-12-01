@@ -100,14 +100,14 @@
 							</td>
 						</tr>
 						<tr>
-							<th>장소 <b>*</b></th>
+							<th>장소 <b>*</b></th><!--계정정보따라 자동으로 맵핑..될 수 있..?-->
 							<td>
 								<PDropdown
 									v-model="prpsInfo.place1"
 									:options="PLACES_1"
 									option-label="name"
 									option-value="code"
-									placeholder="장소 선택"
+									placeholder="사업장 선택"
 								/>
 							</td>
 							<th>라인 <b>*</b></th>
@@ -127,8 +127,9 @@
 								<PInputText
 									v-model="prpsInfo.place3"
 									type="text"
-									placeholder="상세 위치를 기입해주세요."
+									placeholder="개선이 필요한 영역의 장소를 상세하게 기재하여 주세요."
 								/>
+								<div class="txt_example">Ex) A4동 중앙통로 소화관</div>
 							</td>
 						</tr>
 						<tr>
@@ -137,17 +138,22 @@
 								<PInputText
 									v-model="prpsInfo.prpsTitl"
 									type="text"
-									placeholder="제목을 기입해주세요."
+									placeholder="제목 작성 시, 개선이 필요한 내용을 파악할 수 있도록 작성하여 주세요."
 								/>
+								<div class="txt_example">Ex) A4동 중앙통로 소화관 배관 충돌개선</div>
 							</td>
 						</tr>
 						<tr>
-							<th>신고내용 <b>*</b></th>
+							<th>신고사항<b>*</b></th>
 							<td colspan="3">
 								<PTextarea
 									v-model="prpsInfo.prpsCntn"
-									placeholder="신고내용을 상세히 작성해주세요."
+									placeholder="신고내용 작성 시, 사실에 근거해 조치가 필요한 내용과 이유에 따라 가급적 구체적으로 작성하여 주세요."
 								/>
+								<div class="txt_example">
+									Ex) A4동 중앙통로 소화관 배관이 도로변으로 돌출되어 있어, 지나가는 차량이나 지게차 등에 의해 하단부가 긁힌 흔적으로 도색이 벗겨져있습니다.
+									<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;이는 자칫하면 배관 손상으로 이어질 수 있습니다
+								</div>
 							</td>
 						</tr>
 						<tr>

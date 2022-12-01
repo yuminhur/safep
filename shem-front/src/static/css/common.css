@@ -444,11 +444,12 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .reportw_table tr td {padding:20px;border:none !important;}
 .reportw_table tr th {font-size:18px;border:none !important;background-color: #fff !important;text-align:left !important;color:#383737}
 .reportw_table .phone_num .p-dropdown {width:120px !important;}
-.reportw_table .phone_num .p-inputtext {width:120px !important;}
-.reportw_table .p-inputtext {height:36.5px !important;}
+.reportw_table .phone_num .p-inputtext {width:120px !important;font-size:14px;}
+.reportw_table .p-inputtext {height:36.5px !important;font-size:14px;}
 .reportw_table .p-dropdown {height:36.5px !important;line-height:19px;}
 .reportw_table .phone_num {display:flex;justify-content:space-between;}
 .reportw_table .p-inputtextarea {resize:vertical;min-height:180px;padding:0.8rem !important;}
+.reportw_table .txt_example {font-size:14px;color:#888;margin-top:5px;}
 .report_type {display:flex;}
 .report_type li {margin-right:25px;}
 .report_type span {margin-left:5px;}

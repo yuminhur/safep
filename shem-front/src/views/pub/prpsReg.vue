@@ -102,7 +102,7 @@
 							</td>
 						</tr>
 						<tr>
-							<th>신고내용 <b>*</b></th>
+							<th>신고사항<b>*</b></th>
 							<td colspan="3">
 								<Textarea
 									:disabled="disableYn"

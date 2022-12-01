@@ -34,7 +34,7 @@
 								</td>
 							</tr>
 							<tr class="report_cont">
-								<th>내용</th>
+								<th>신고사항</th>
 								<td colspan="5" class="report_table">
 									<div style="height: 160px; overflow: auto">
 										케빈 앞 바닥이 시멘트부분이 깨져서 패인 부분에 발이 걸려서
@@ -95,7 +95,7 @@
 						</colgroup>
 						<tbody>
 							<tr style="height: 375px">
-								<th>내용</th>
+								<th>조치사항</th>
 								<td colspan="5" class="report_table">
 									<div style="height: 355px; overflow: auto">
 										케빈 앞 바닥이 시멘트부분이 깨져서 패인 부분에 발이 걸려서

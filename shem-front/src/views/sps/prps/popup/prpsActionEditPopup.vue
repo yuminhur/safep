@@ -126,7 +126,7 @@ export default {
 								</td>
 							</tr>
 							<tr class="report_cont">
-								<th>내용</th>
+								<th>신고사항</th>
 								<td colspan="5" class="report_table">
 									<div style="height: 160px; overflow: auto">
 										케빈 앞 바닥이 시멘트부분이 깨져서 패인 부분에 발이 걸려서
@@ -187,11 +187,11 @@ export default {
 						</colgroup>
 						<tbody>
 							<tr>
-								<th>내용</th>
+								<th>조치사항</th>
 								<td colspan="5" class="report_table">
 									<div style="height: 268px">
 										<PTextarea
-											placeholder="신고 내용을 자세히 기재해 주세요."
+											placeholder="조치내용 작성 시, 신고내용을 바탕으로 어떠한 조치가 이루어 졌는지 구체적으로 작성하여 주세요."
 										/>
 									</div>
 								</td>
