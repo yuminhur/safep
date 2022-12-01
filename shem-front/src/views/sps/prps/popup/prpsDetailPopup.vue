@@ -59,6 +59,13 @@ export default {
 						<td>안전</td>
 					</tr>
 					<tr>
+						<th>신고자</th>
+						<td colspan="5" class="report_table">
+							(주)도경이에스 공용<!--신고자 소속-->
+							/ 이효환<!--신고자-->
+						</td>
+					</tr>
+					<tr>
 						<th>제목</th>
 						<td colspan="5" class="report_table">
 							라인 안전 조치가 필요하여 신고합니다
@@ -93,13 +100,6 @@ export default {
 								alt="사진"
 								preview
 							/>
-						</td>
-					</tr>
-					<tr>
-						<th>신고자</th>
-						<td colspan="5" class="report_table">
-							(주)도경이에스 공용<!--신고자 소속-->
-							/ 이효환<!--신고자-->
 						</td>
 					</tr>
 					<tr>

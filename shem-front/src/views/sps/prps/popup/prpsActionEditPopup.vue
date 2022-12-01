@@ -118,6 +118,13 @@ export default {
 								<td>안전</td>
 							</tr>
 							<tr>
+								<th>신고자</th>
+								<td colspan="5" class="report_table">
+									(주)도경이에스 공용<!--신고자 소속-->
+									/ 이효환<!--신고자-->
+								</td>
+							</tr>
+							<tr>
 								<th>장소</th>
 								<td colspan="5" class="report_table">
 									부산공장<!--대분류-->
@@ -128,7 +135,7 @@ export default {
 							<tr class="report_cont">
 								<th>신고사항</th>
 								<td colspan="5" class="report_table">
-									<div style="height: 160px; overflow: auto">
+									<div style="height: 208px; overflow: auto">
 										케빈 앞 바닥이 시멘트부분이 깨져서 패인 부분에 발이 걸려서
 										넘어질 위험이 있습니다.<!--신고내용-->
 									</div>
@@ -149,32 +156,6 @@ export default {
 									/>
 								</td>
 							</tr>
-							<tr>
-								<th>신고자</th>
-								<td colspan="5" class="report_table">
-									(주)도경이에스 공용<!--신고자 소속-->
-									/ 이효환<!--신고자-->
-								</td>
-							</tr>
-							<tr>
-								<th>조치부서</th>
-								<td colspan="5" class="report_table">
-									냉연도금생산팀<!--배정된 현업팀-->
-									/ 1EGL<!--배정된 현업팀 1EGL-->
-								</td>
-							</tr>
-							<tr>
-								<th>조치자</th>
-								<td colspan="5" class="report_table">
-									김동국
-									<a
-										class="report_view"
-										@click="ui.isOrgPopupOpen = true"
-										style="margin-left: 1rem"
-										>조치자 변경</a
-									>
-								</td>
-							</tr>
 						</tbody>
 					</table>
 				</div>
@@ -183,22 +164,46 @@ export default {
 					<table class="table_b" style="margin-bottom: 0px">
 						<colgroup>
 							<col width="14.3%" />
-							<col width="85.7%" />
+							<col width="35.7%" />
+							<col width="14.3%" />
+							<col width="35.7%" />
 						</colgroup>
 						<tbody>
 							<tr>
+								<th>조치일자</th>
+								<td colspan="3" style="text-align:left">2022-12-01</td>
+							</tr>
+							<tr>
+								<th>조치부서</th>
+								<td class="report_table">
+									냉연도금생산팀<!--배정된 현업팀-->
+									/ 1EGL<!--배정된 현업팀 1EGL-->
+								</td>
+								<th>조치자</th>
+								<td class="report_table">
+									김동국
+									<a
+										class="report_view"
+										@click="ui.isOrgPopupOpen = true"
+										style="margin-left: 0.15rem"
+										>조치자 변경</a
+									>
+								</td>
+							</tr>
+							<tr>
 								<th>조치사항</th>
-								<td colspan="5" class="report_table">
-									<div style="height: 268px">
+								<td colspan="3" class="report_table">
+									<div style="height:162px;">
 										<PTextarea
 											placeholder="조치내용 작성 시, 신고내용을 바탕으로 어떠한 조치가 이루어 졌는지 구체적으로 작성하여 주세요."
 										/>
+										<div style="color:#888">ex) A4동 소화관 배관앞에 충돌방지용 표지판을 세워두고, 반사테이프부착<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;차후에는 파이프 보호용 가드레일을 설치해줄 것을 건의했습니다.</div>
 									</div>
 								</td>
 							</tr>
 							<tr class="report_table">
 								<th>조치사진</th>
-								<td colspan="5" class="report_table">
+								<td colspan="3" class="report_table">
 									<!--                <FileUpload-->
 									<!--                    :multiple="true"-->
 									<!--                    v-model:disabled="disableYn"-->

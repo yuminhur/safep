@@ -449,7 +449,7 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .reportw_table .p-dropdown {height:36.5px !important;line-height:19px;}
 .reportw_table .phone_num {display:flex;justify-content:space-between;}
 .reportw_table .p-inputtextarea {resize:vertical;min-height:180px;padding:0.8rem !important;}
-.reportw_table .txt_example {font-size:14px;color:#888;margin-top:5px;}
+.txt_example {font-size:14px;color:#888;margin-top:5px;}
 .report_type {display:flex;}
 .report_type li {margin-right:25px;}
 .report_type span {margin-left:5px;}
@@ -480,7 +480,7 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .report_table {text-align:left !important;padding-left:10px !important;}
 
 /*신고내용 조치 입력 페이지*/
-.report_table .p-inputtext {resize:none;height:266px;}
+.report_table .p-inputtext {resize:none;height:122px;}
 .report_table .p-fileupload .p-fileupload-content {height:230px !important;}
 .report_table .p-fileupload .p-fileupload-content .card {width:180px !important;height:180px !important;}
 .report_table .p-fileupload .p-fileupload-content .card img {height:180px !important;}

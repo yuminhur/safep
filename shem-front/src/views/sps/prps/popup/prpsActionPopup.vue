@@ -53,6 +53,13 @@ export default {
 								<td>안전</td>
 							</tr>
 							<tr>
+								<th>신고자</th>
+								<td colspan="5" class="report_table">
+									(주)도경이에스 공용<!--신고자 소속-->
+									/ 이효환<!--신고자-->
+								</td>
+							</tr>
+							<tr>
 								<th>장소</th>
 								<td colspan="5" class="report_table">
 									부산공장<!--대분류-->
@@ -88,33 +95,6 @@ export default {
 									/>
 								</td>
 							</tr>
-							<tr>
-								<th>신고자</th>
-								<td colspan="5" class="report_table">
-									(주)도경이에스 공용<!--신고자 소속-->
-									/ 이효환<!--신고자-->
-								</td>
-							</tr>
-							<tr>
-								<th>조치부서</th>
-								<td colspan="5" class="report_table">
-									냉연도금생산팀<!--배정된 현업팀-->
-									/ 1EGL<!--배정된 현업팀 1EGL-->
-								</td>
-							</tr>
-							<tr>
-								<th>조치자</th>
-								<td colspan="5" class="report_table">
-									김동국
-									<a
-										v-if="item.prpsPrcsStatCd <= 7"
-										class="report_view"
-										@click="ui.isOrgPopupOpen = true"
-										style="margin-left: 1rem"
-										>조치자 변경</a
-									>
-								</td>
-							</tr>
 						</tbody>
 					</table>
 				</div>
@@ -123,13 +103,36 @@ export default {
 					<table class="table_b" style="margin-bottom: 0px">
 						<colgroup>
 							<col width="14.3%" />
-							<col width="85.7%" />
+							<col width="35.7%" />
+							<col width="14.3%" />
+							<col width="35.7%" />
 						</colgroup>
 						<tbody>
-							<tr style="height: 375px">
+							<tr>
+								<th>조치날자</th>
+								<td colspan="3" style="text-align:left">2022-12-01</td>
+							</tr>
+							<tr>
+								<th>조치부서</th>
+								<td class="report_table">
+									냉연도금생산팀<!--배정된 현업팀-->
+									/ 1EGL<!--배정된 현업팀 1EGL-->
+								</td>
+								<th>조치자</th>
+								<td class="report_table">
+									김동국
+									<a
+										v-if="item.prpsPrcsStatCd <= 7"
+										class="report_view"
+										@click="ui.isOrgPopupOpen = true"
+										style="margin-left: 0.15rem"
+										>조치자 변경</a>
+								</td>
+							</tr>
+							<tr style="height:170px">
 								<th>조치사항</th>
 								<td colspan="5" class="report_table">
-									<div style="height: 355px; overflow: auto">
+									<div style="height: 199px; overflow: auto">
 										케빈 앞 바닥이 시멘트부분이 깨져서 패인 부분에 발이 걸려서
 										넘어질 위험이 있습니다.<!--조치내용-->
 									</div>
