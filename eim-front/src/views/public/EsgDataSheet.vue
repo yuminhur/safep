@@ -3,21 +3,14 @@
  * 동국제강 홈페이지 > ESG Data Sheet
  */
 
-import Panel from 'primevue/panel';
-import ToggleButton from 'primevue/togglebutton';
-import Checkbox from 'primevue/checkbox';
-
 export default {
-	components: {
-		Panel,
-		ToggleButton,
-		Checkbox,
-	},
+	components: {},
 	data() {
 		return {
 			ui: {
 				isAllCollapsed: false,
 				isCollapsedList: [],
+				esgFilter: ['E', 'S', 'G'],
 			},
 			// data
 			years: [],
@@ -25,16 +18,23 @@ export default {
 			keyIssues: [],
 			indexList: [],
 			noDataBase: '',
-
-			checked: false,
-            cities: [],
-            categories: [{name: 'Accounting', key: 'A'}, {name: 'Marketing', key: 'M'}, {name: 'Production', key: 'P'}, {name: 'Research', key: 'R'}],
-            selectedCategories: []
 		};
 	},
-
-
-	computed: {},
+	computed: {
+		filteredCategories() {
+			return this.categories.filter((c) => {
+				if (c.categorySeq === 2) {
+					return this.ui.esgFilter.includes('E');
+				} else if (c.categorySeq >= 3 && c.categorySeq <= 11) {
+					return this.ui.esgFilter.includes('S');
+				} else if (c.categorySeq >= 12) {
+					return this.ui.esgFilter.includes('G');
+				} else {
+					return true;
+				}
+			});
+		},
+	},
 	watch: {
 		'ui.isAllCollapsed'(b) {
 			this.ui.isCollapsedList = this.categories.map(() => b);
@@ -132,20 +132,35 @@ export default {
 		<div class="allview_btn">
 			<div class="esg_checkbx">
 				<div class="field-checkbox">
-            	<Checkbox inputId="city1" name="city" value="Chicago" v-model="cities" />
-            	<label for="city1">Environmental</label>
-        		</div>
-       			<div class="field-checkbox">
-            	<Checkbox inputId="city2" name="city" value="Los Angeles" 	v-model="cities" />
-            	<label for="city2">Social</label>
-        		</div>
-        		<div class="field-checkbox">
-            	<Checkbox inputId="city3" name="city" value="New York" 	v-model="cities" />
-            	<label for="city3">Governance</label>
-        		</div>
+					<PCheckbox
+						v-model="ui.esgFilter"
+						input-id="esg-filter-e"
+						name="esgFilter"
+						value="E"
+					/>
+					<label for="esg-filter-e">환경</label>
+				</div>
+				<div class="field-checkbox">
+					<PCheckbox
+						v-model="ui.esgFilter"
+						input-id="esg-filter-s"
+						name="esgFilter"
+						value="S"
+					/>
+					<label for="esg-filter-s">사회</label>
+				</div>
+				<div class="field-checkbox">
+					<PCheckbox
+						v-model="ui.esgFilter"
+						input-id="esg-filter-g"
+						name="esgFilter"
+						value="G"
+					/>
+					<label for="esg-filter-g">지배구조</label>
+				</div>
 			</div>
 
-			<ToggleButton
+			<PToggleButton
 				v-model="ui.isAllCollapsed"
 				class="w-full sm:w-10rem"
 				on-label="전체 펼치기"
@@ -158,8 +173,8 @@ export default {
 
 		<div class="pn_border_box">
 			<!-- 일반 -->
-			<Panel
-				v-for="(c, i) in categories"
+			<PPanel
+				v-for="(c, i) in filteredCategories"
 				:key="c.categorySeq"
 				v-model:collapsed="ui.isCollapsedList[i]"
 				:header="c.categoryNm"
@@ -241,7 +256,7 @@ export default {
 						</tbody>
 					</table>
 				</div>
-			</Panel>
+			</PPanel>
 		</div>
 	</div>
 </template>
