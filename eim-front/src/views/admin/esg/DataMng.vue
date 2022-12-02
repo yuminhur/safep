@@ -61,7 +61,8 @@ export default {
 			return this.$store.getters.roleCd;
 		},
 		isOperRole() {
-			return this.roleCd === 'SYS' || this.roleCd === 'OPER';
+			return true;
+			// return this.roleCd === 'SYS' || this.roleCd === 'OPER';
 		},
 	},
 	watch: {
@@ -458,7 +459,7 @@ export default {
 
 			const param = {
 				years: this.years,
-				indexList: this.approvalList,
+				approvalList: this.approvalList,
 			};
 			await this.doPostJson('/esg/saveApprovalData.eim', param).then(
 				(response) => {
@@ -839,14 +840,14 @@ export default {
 				/>
 			</div>
 			<div style="text-align: right">
-				<PButton
-					type="button"
-					class="p-button-sm p-button-outlined"
-					:badge="'' + approvalList.length"
-					badge-class="p-badge-danger"
-					label="결재 예정 목록"
-					@click="openApprovalPopup"
-				/>
+				<!--				<PButton-->
+				<!--					type="button"-->
+				<!--					class="p-button-sm p-button-outlined"-->
+				<!--					:badge="'' + approvalList.length"-->
+				<!--					badge-class="p-badge-danger"-->
+				<!--					label="결재 예정 목록"-->
+				<!--					@click="openApprovalPopup"-->
+				<!--				/>-->
 				<PButton
 					type="button"
 					class="p-button-sm p-button-success p-button-outlined"
@@ -854,12 +855,12 @@ export default {
 					style="margin-left: 0.4rem"
 					@click="exportFile"
 				/>
-				<PButton
-					class="p-button-sm p-button-danger"
-					label="SAP 연동"
-					style="margin-left: 0.4rem"
-					@click="getDataFromSAP"
-				/>
+				<!--				<PButton-->
+				<!--					class="p-button-sm p-button-danger"-->
+				<!--					label="SAP 연동"-->
+				<!--					style="margin-left: 0.4rem"-->
+				<!--					@click="getDataFromSAP"-->
+				<!--				/>-->
 			</div>
 		</div>
 
@@ -1067,8 +1068,8 @@ export default {
 						header="데이터 형식"
 						header-style="width: 6%"
 					>
-						<template #body="row"
-							>{{ getDataTypeNm(row.data.dataType) }}
+						<template #body="row">
+							{{ getDataTypeNm(row.data.dataType) }}
 						</template>
 					</Column>
 					<Column
@@ -1101,13 +1102,13 @@ export default {
 			<PButton
 				label="결재하기"
 				icon="pi pi-check"
-				class="p-btn-color-s"
+				class="p-button-sm p-btn-color-s"
 				@click="doApproval"
 			/>
 			<PButton
 				label="닫기"
 				icon="pi pi-times"
-				class="p-button-text p-btn-color-c"
+				class="p-button-text p-button-sm p-btn-color-c"
 				@click="closeApprovalPopup"
 			/>
 		</template>
