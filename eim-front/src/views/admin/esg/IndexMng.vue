@@ -149,11 +149,13 @@ export default {
 				unitCodeCd: 'NONE',
 				orderNo: null,
 				orgId: null,
+				approvalYn: 'Y',
 				orgNm: '',
 				useYn: 'Y',
 				delYn: 'N',
 				createId: this.userId,
 				updateId: null,
+				userId: this.userId,
 			};
 		},
 		// 카테고리 목록 조회
