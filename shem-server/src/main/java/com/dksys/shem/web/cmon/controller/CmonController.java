@@ -4,12 +4,8 @@ import com.dksys.shem.api.domain.RtnMsg;
 import com.dksys.shem.exception.BizException;
 import com.dksys.shem.web.cmon.service.CmonService;
 import lombok.extern.log4j.Log4j2;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.List;
@@ -22,8 +18,10 @@ public class CmonController {
     @Autowired
     private CmonService cmonService;
 
-    @RequestMapping("/ses/cmon/searchOrgTree.sm")
-    public RtnMsg searchOrgTree(Map<String, String> params) throws BizException {
+    @GetMapping("/ses/cmon/searchOrgTree.sm")
+    public RtnMsg searchOrgTree(@RequestParam Map<String, String> params) throws BizException {
+        log.debug("테스트: {}", params);
+
         List<Map<String, String>> orgTree = cmonService.searchOrgTree(params);
 
         RtnMsg vo = new RtnMsg();
@@ -32,8 +30,8 @@ public class CmonController {
         return vo;
     }
 
-    @RequestMapping("/ses/cmon/searchOrgPersonTree.sm")
-    public RtnMsg searchOrgPersonTree(Map<String, String> params) throws BizException {
+    @GetMapping("/ses/cmon/searchOrgPersonTree.sm")
+    public RtnMsg searchOrgPersonTree(@RequestParam Map<String, String> params) throws BizException {
         List<Map<String, String>> orgTree = cmonService.searchOrgPersonTree(params);
 
         RtnMsg vo = new RtnMsg();
