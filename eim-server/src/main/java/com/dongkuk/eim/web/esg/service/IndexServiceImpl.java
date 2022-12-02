@@ -6,6 +6,7 @@ import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -47,22 +48,25 @@ public class IndexServiceImpl implements IndexService {
         for (Map<String, Object> map : list) {
             dao.update("esg.index.updateIndexForIndexData", map);
 
-            String fileCrud = (String) map.get("fileCrud");
+            if (map.get("fileSeq") != null) {
+                String fileCrud = (String) map.get("fileCrud");
+                if (!"R".equals(fileCrud)) {
+                    Map<String, Object> p = new HashMap<>();
+                    p.put("fileSeq", map.get("fileSeq"));
+                    p.put("userId", map.get("userId"));
 
-            Map<String, Object> p = new HashMap<>();
-            p.put("fileSeq", map.get("fileSeq"));
-            p.put("userId", map.get("userId"));
-
-            if ("C".equals(fileCrud) || "U".equals(fileCrud)) {
-                // 신규/수정 파일 사용 처리
-                p.put("useYn", "Y");
-                p.put("delYn", "N");
-            } else if ("D".equals(fileCrud)) {
-                // 기존 파일 삭제 처리
-                p.put("useYn", "N");
-                p.put("delYn", "Y");
+                    if ("C".equals(fileCrud) || "U".equals(fileCrud)) {
+                        // 신규/수정 파일 사용 처리
+                        p.put("useYn", "Y");
+                        p.put("delYn", "N");
+                    } else if ("D".equals(fileCrud)) {
+                        // 기존 파일 삭제 처리
+                        p.put("useYn", "N");
+                        p.put("delYn", "Y");
+                    }
+                    dao.update("common.file.updateFile", p);
+                }
             }
-            dao.update("common.file.updateFile", p);
 
             for (String year : years) {
                 Map<String, Object> yearMap = new HashMap<>();
@@ -76,35 +80,32 @@ public class IndexServiceImpl implements IndexService {
     }
 
     @Override
-    public void saveApprovalData(List<String> years, List<Map<String, Object>> indexList) throws BizException {
-        for (Map<String, Object> map : indexList) {
-            map.put("indexSeq", null);
+    public void saveApprovalData(List<String> years, List<Map<String, Object>> approvalList) throws BizException {
+        for (Map<String, Object> map : approvalList) {
+            // 인덱스 데이터 생성
             map.put("approvalYn", "N");
-            int indexSeq = dao.insert("esg.index.insertIndex", map);
+            dao.insert("esg.index.insertIndex", map);
+            int newIndexSeq = (int) map.get("newIndexSeq");
 
-            // 파일 처리
+            // 연도별 데이터 복사
+            dao.insert("esg.index.copyIndexYear", map);
+
+            // 파일 복사
             String fileCrud = (String) map.get("fileCrud");
-
-            Map<String, Object> p = new HashMap<>();
-            p.put("fileSeq", map.get("fileSeq"));
-            p.put("fileGroupKey", indexSeq);
-            p.put("userId", map.get("userId"));
-
             if ("C".equals(fileCrud) || "U".equals(fileCrud)) {
-                // 신규/수정 파일 사용 처리
+                Map<String, Object> p = new HashMap<>();
+                p.put("fileSeq", map.get("fileSeq"));
+                p.put("fileGroupKey", newIndexSeq);
                 p.put("useYn", "Y");
                 p.put("delYn", "N");
-            } else if ("D".equals(fileCrud)) {
-                // 기존 파일 삭제 처리
-                p.put("useYn", "N");
-                p.put("delYn", "Y");
+                p.put("userId", map.get("userId"));
+                dao.insert("common.file.copyFile", p);
             }
-            dao.update("common.file.copyFile", p);
 
-            // 연도별 데이터 insert
+            // 연도별 데이터 merge
             for (String year : years) {
                 Map<String, Object> yearMap = new HashMap<>();
-                yearMap.put("indexSeq", indexSeq);
+                yearMap.put("indexSeq", newIndexSeq);
                 yearMap.put("year", year);
                 yearMap.put("dataText", map.get("data_" + year));
                 yearMap.put("userId", map.get("userId"));

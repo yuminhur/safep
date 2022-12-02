@@ -7,8 +7,7 @@ import com.dongkuk.eim.web.esg.service.CategoryService;
 import com.dongkuk.eim.web.esg.service.IndexService;
 import com.dongkuk.eim.web.esg.service.YearService;
 import com.dongkuk.eim.web.stnd.service.CommonCodeService;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -22,73 +21,72 @@ import java.util.stream.Collectors;
 /**
  * ESG Data Sheet (공시 화면)
  */
+@Log4j2
 @RestController
 @RequestMapping("/esg")
 public class EsgDataSheetController {
 
-	private final Logger log = LogManager.getLogger(this.getClass());
+    @Autowired
+    private YearService yearService;
 
-	@Autowired
-	private YearService yearService;
+    @Autowired
+    private CategoryService categoryService;
 
-	@Autowired
-	private CategoryService categoryService;
+    @Autowired
+    private IndexService indexService;
 
-	@Autowired
-	private IndexService indexService;
+    @Autowired
+    private CommonCodeService commonCodeService;
 
-	@Autowired
-	private CommonCodeService commonCodeService;
+    @Autowired
+    private FileService fileService;
 
-	@Autowired
-	private FileService fileService;
+    @RequestMapping("/api/public/getDataSheetInfo.eim")
+    public RtnMsg<Map<String, Object>> getDataSheetInfo(@RequestBody Map<String, Object> params) throws BizException {
+        Map<String, Object> paramMap = new HashMap<>();
 
-	@RequestMapping("/api/public/getDataSheetInfo.eim")
-	public RtnMsg<Map<String, Object>> getDataSheetInfo(@RequestBody Map<String, Object> params) throws BizException {
-		Map<String, Object> paramMap = new HashMap<>();
+        paramMap.put("announceYn", "Y");
+        paramMap.put("useYn", "Y");
+        List<Map<String, Object>> years = yearService.getYears(paramMap);
 
-		paramMap.put("announceYn", "Y");
-		paramMap.put("useYn", "Y");
-		List<Map<String, Object>> years = yearService.getYears(paramMap);
+        paramMap = new HashMap<>();
+        paramMap.put("useYn", "Y");
+        paramMap.put("delYn", "N");
+        List<Map<String, Object>> categories = categoryService.getCategories(paramMap);
 
-		paramMap = new HashMap<>();
-		paramMap.put("useYn", "Y");
-		paramMap.put("delYn", "N");
-		List<Map<String, Object>> categories = categoryService.getCategories(paramMap);
+        paramMap = new HashMap<>();
+        paramMap.put("parentCodeId", "UNIT");
+        List<Map<String, Object>> unitCodes = commonCodeService.getCodeList(paramMap);
 
-		paramMap = new HashMap<>();
-		paramMap.put("parentCodeId", "UNIT");
-		List<Map<String, Object>> unitCodes = commonCodeService.getCodeList(paramMap);
+        paramMap = new HashMap<>();
+        paramMap.put("useYn", "Y");
+        paramMap.put("delYn", "N");
+        List<Map<String, Object>> indexList = indexService.getIndexList(paramMap);
 
-		paramMap = new HashMap<>();
-		paramMap.put("useYn", "Y");
-		paramMap.put("delYn", "N");
-		List<Map<String, Object>> indexList = indexService.getIndexList(paramMap);
+        paramMap = new HashMap<>();
+        List<Integer> paramIndexSeq = indexList.stream().map(m -> Integer.valueOf(m.get("indexSeq").toString())).collect(Collectors.toList());
+        List<String> paramYears = years.stream().map(m -> (String) m.get("year")).collect(Collectors.toList());
+        paramMap.put("indexSeqs", paramIndexSeq);
+        paramMap.put("years", paramYears);
+        List<Map<String, Object>> indexYears = indexService.getIndexYears(paramMap);
 
-		paramMap = new HashMap<>();
-		List<Integer> paramIndexSeq = indexList.stream().map(m -> Integer.valueOf(m.get("indexSeq").toString())).collect(Collectors.toList());
-		List<String> paramYears = years.stream().map(m -> (String) m.get("year")).collect(Collectors.toList());
-		paramMap.put("indexSeqs", paramIndexSeq);
-		paramMap.put("years", paramYears);
-		List<Map<String, Object>> indexYears = indexService.getIndexYears(paramMap);
+        paramMap = new HashMap<>();
+        paramMap.put("fileGroupCodeCd", "ESG_INDEX");
+        paramMap.put("useYn", "Y");
+        paramMap.put("delYn", "N");
+        List<Map<String, Object>> files = fileService.getFiles(paramMap);
 
-		paramMap = new HashMap<>();
-		paramMap.put("fileGroupCodeCd", "ESG_INDEX");
-		paramMap.put("useYn", "Y");
-		paramMap.put("delYn", "N");
-		List<Map<String, Object>> files = fileService.getFiles(paramMap);
+        Map<String, Object> rtnMap = new HashMap<>();
+        rtnMap.put("years", years);
+        rtnMap.put("categories", categories);
+        rtnMap.put("indexList", indexList);
+        rtnMap.put("indexYears", indexYears);
+        rtnMap.put("unitCodes", unitCodes);
+        rtnMap.put("files", files);
 
-		Map<String, Object> rtnMap = new HashMap<>();
-		rtnMap.put("years", years);
-		rtnMap.put("categories", categories);
-		rtnMap.put("indexList", indexList);
-		rtnMap.put("indexYears", indexYears);
-		rtnMap.put("unitCodes", unitCodes);
-		rtnMap.put("files", files);
-
-		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
-		rtnMsg.setRtnData(rtnMap);
-		return rtnMsg;
-	}
+        RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+        rtnMsg.setRtnData(rtnMap);
+        return rtnMsg;
+    }
 
 }

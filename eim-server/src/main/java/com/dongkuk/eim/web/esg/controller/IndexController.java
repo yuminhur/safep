@@ -78,11 +78,13 @@ public class IndexController {
         Map<String, Object> rtnMap = new HashMap<>();
 
         List<String> years = (List<String>) param.get("years");
-        List<Map<String, Object>> indexList = (List<Map<String, Object>>) param.get("indexList");
+        List<Map<String, Object>> approvalList = (List<Map<String, Object>>) param.get("approvalList");
 
-        service.saveApprovalData(years, indexList);
+        service.saveApprovalData(years, approvalList);
 
-        RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
+        rtnMap.put("approvalList", approvalList);
+
+        RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
         rtnMsg.setRtnData(rtnMap);
         return rtnMsg;
     }
