@@ -1,9 +1,11 @@
 package com.dksys.sps.controller.api;
 
 import com.dksys.sps.api.domain.RtnMsg;
+import com.dksys.sps.api.domain.SessionVO;
 import com.dksys.sps.exception.BizException;
 import com.dksys.sps.model.ProposalDto;
 import com.dksys.sps.service.ProposalService;
+import com.dksys.sps.util.GEUtil;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -51,16 +53,19 @@ public class PrpsApiController {
             @ApiResponse(responseCode = "404", description = "NOT FOUND !!"),
             @ApiResponse(responseCode = "500", description = "INTERNAL SERVER ERROR !!")
     })
-    @PostMapping(value = "create.sp")
+    @PostMapping(value = "register.sp")
     public RtnMsg<Map<String, Object>> createProposal(@ModelAttribute ProposalDto dto, @RequestPart MultipartFile[] images) throws BizException {
 
         LocalDateTime now = LocalDateTime.now(ZoneId.of("Asia/Seoul"));
         DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
         String nowText = now.format(dtf);
 
+        SessionVO session = GEUtil.getSessionVO();
+
         dto.setRegDt(nowText);
         dto.setDelYn("N");
         dto.setCreateDt(new Date());
+        dto.setCreateId(session.getUserId());
 
         log.debug("테스트 param: {}", dto);
 
