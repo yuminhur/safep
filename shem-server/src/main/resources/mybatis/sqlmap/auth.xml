@@ -40,6 +40,8 @@
            ,B.BLNG_ORG_NM_1
            ,B.BLNG_ORG_NM_2
            ,B.BLNG_ORG_NM_3
+           ,A.MEM_TYPE_CD
+           ,A.WORK_AREA
 	FROM    SHEM_MAIN.ORG_PERSON A
 	        INNER JOIN SHEM_MAIN.ORG_UNIT B
 	        ON  B.ORG_ID = A.ORG_ID

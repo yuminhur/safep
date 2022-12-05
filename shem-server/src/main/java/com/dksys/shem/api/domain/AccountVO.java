@@ -38,4 +38,10 @@ public class AccountVO
 	private String blngOrgNm1;	// 소속부서1
 	private String blngOrgNm2;	// 소속부서2
 	private String blngOrgNm3;	// 소속부서3
+
+	private String memTypeCd;
+	private String workArea;
+
+	// 안전신문고
+	private String prpsPlace1Cd; // 등록 시 기본 장소 셋팅
 }
