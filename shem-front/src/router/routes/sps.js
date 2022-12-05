@@ -2,11 +2,20 @@ export default [
 	// 신고하기
 	{
 		path: '/sps/prps/prpsReg',
-		name: 'sps/prps/prpsReg',
-		component: () => import('@/views/sps/prps/prpsReg.vue'),
+		name: 'ProposalRegister',
+		component: () => import('@/views/sps/prps/ProposalRegister.vue'),
 		meta: {
 			requiresAuth: true,
 			menuNo: 'P100010',
+		},
+	},
+	// 신고완료
+	{
+		path: '/sps/proposal/complete',
+		name: 'ProposalComplete',
+		component: () => import('@/views/sps/prps/ProposalComplete.vue'),
+		meta: {
+			requiresAuth: false,
 		},
 	},
 	// 신고현황

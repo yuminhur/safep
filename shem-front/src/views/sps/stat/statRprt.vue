@@ -154,7 +154,7 @@ export default {
 		},
 		//제안등록Btn
 		regPrps() {
-			this.$router.push({ name: 'sps/prps/prpsReg' });
+			this.$router.push({ name: 'ProposalRegister' });
 		},
 		//페이징
 		onPage(event) {
@@ -193,7 +193,7 @@ export default {
 		<div class="border_box_n">
 			<div class="tit_d">신고현황 리포트</div>
 			<ul class="search_list prpsstat">
-				<li style="width:250px;">
+				<li style="width: 250px">
 					<span class="dot_text">제목</span><br />
 					<PInputText placeholder="제목" />
 				</li>
