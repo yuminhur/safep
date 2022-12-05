@@ -1,62 +1,10 @@
-<template>
-	<div class="t1200 cont_s center">
-		<ul class="main_menu">
-			<li>
-				<div>안전신문고</div>
-				<div>작업환경 속 위험요인을 신고해주세요</div>
-                <img :src="require('@/static/img/custom/menu3.png')" class="logo"><br>
-                <router-link to="/sps/prps/prpsReg">
-                    <Button type="button" label="신고하기" class="p-button-primary prps_btns"></Button>
-                 </router-link> 
-				 <router-link to="/sps/stat/prpsStat">
-                    <Button type="button" label="신고현황" class="p-button-primary prps_btns"></Button>
-                 </router-link>
-            </li>
-			<li>
-				<div>근로자 안전특성 평가</div>
-				<div>{{ srvyTerm.workChar }}</div>
-				<img
-					:src="require('@/static/img/custom/menu1.png')"
-					class="logo"
-				/><br />
-				<Button
-					type="button"
-					class="p-button-primary"
-					@click="gotoLink('WORK_CHAR')"
-					>{{ btnText.workChar }}</Button
-				>
-			</li>
-			<li>
-				<div>직무스트레스 평가</div>
-				<div>{{ srvyTerm.jobStrs }}</div>
-				<img
-					:src="require('@/static/img/custom/menu2.png')"
-					class="logo"
-				/><br />
-				<Button
-					type="button"
-					class="p-button-primary"
-					@click="gotoLink('JOB_STRS')"
-					>{{ btnText.jobStrs }}</Button
-				>
-			</li>
-		</ul>
-	</div>
-</template>
-
 <script>
 import { ComUtil } from '@/utils/commonUtil.js';
-import { SessionUtil } from '@/utils/sessionUtil.js';
-
-import router from '@/router';
-import Button from 'primevue/button';
 
 export default {
+	components: {},
 	props: ['userId'],
-	components: {
-		Button,
-	},
-	data: function () {
+	data() {
 		return {
 			params: {
 				userId: '',
@@ -72,34 +20,35 @@ export default {
 			},
 		};
 	},
+	mounted() {
+		this.init();
+	},
 	methods: {
 		async init() {
-			let $this = this;
+			this.params.userId = this.$route.params.userId;
+			if (this.WebUtil.isNotNull(this.params.userId)) {
+				this.params.linkYn = 'Y';
 
-			$this.params.userId = $this.$route.params.userId;
-			if ($this.WebUtil.isNotNull($this.params.userId)) {
-				$this.params.linkYn = 'Y';
-
-				const params = _.cloneDeep($this.params);
+				const params = _.cloneDeep(this.params);
 				await ComUtil.login(params);
 
-				await $this.getSrvyTerm('WORK_CHAR');
-				await $this.getSrvyTerm('JOB_STRS');
+				await this.getSrvyTerm('WORK_CHAR');
+				await this.getSrvyTerm('JOB_STRS');
 
-				await $this.getLinkText('WORK_CHAR');
-				await $this.getLinkText('JOB_STRS');
+				await this.getLinkText('WORK_CHAR');
+				await this.getLinkText('JOB_STRS');
 			} else {
-				await $this.getSrvyTerm('WORK_CHAR');
-				await $this.getSrvyTerm('JOB_STRS');
+				await this.getSrvyTerm('WORK_CHAR');
+				await this.getSrvyTerm('JOB_STRS');
 
-				await $this.getLinkText('WORK_CHAR');
-				await $this.getLinkText('JOB_STRS');
+				await this.getLinkText('WORK_CHAR');
+				await this.getLinkText('JOB_STRS');
 			}
 		},
 		gotoLink(srvyDivCd) {
 			const srvyInfo = ComUtil.getSrvyInfo(srvyDivCd);
-			if (!!srvyInfo) {
-				router.push({
+			if (srvyInfo) {
+				this.$router.push({
 					name: 'ses/srvy/srvyGuide',
 					params: {
 						srvyDivCds: srvyDivCd,
@@ -107,17 +56,16 @@ export default {
 				});
 			} else {
 				if (srvyDivCd === 'WORK_CHAR') {
-					router.push({ name: 'ses/srvy/workCharEvlRsltSrch' });
+					this.$router.push({ name: 'ses/srvy/workCharEvlRsltSrch' });
 				} else {
-					router.push({ name: 'ses/srvy/jobStrsEvlRsltSrch' });
+					this.$router.push({ name: 'ses/srvy/jobStrsEvlRsltSrch' });
 				}
 			}
 		},
 		async getSrvyTerm(srvyDivCd) {
-			let $this = this;
 			const srvyInfo = ComUtil.getSrvyInfo(srvyDivCd);
 			let termText = '';
-			if (!!srvyInfo) {
+			if (srvyInfo) {
 				termText =
 					'평가기간 : ' +
 					this.formatDate(srvyInfo.srvyPerFr) +
@@ -128,16 +76,15 @@ export default {
 			}
 
 			if (srvyDivCd === 'WORK_CHAR') {
-				$this.srvyTerm.workChar = termText;
+				this.srvyTerm.workChar = termText;
 			} else {
-				$this.srvyTerm.jobStrs = termText;
+				this.srvyTerm.jobStrs = termText;
 			}
 		},
 		async getLinkText(srvyDivCd) {
-			let $this = this;
 			const srvyInfo = ComUtil.getSrvyInfo(srvyDivCd);
 			let text = '';
-			if (!!srvyInfo) {
+			if (srvyInfo) {
 				text = '평가시작';
 			} else if (ComUtil.getSrvyInfo(srvyDivCd, 'CPL')) {
 				text = '결과보기';
@@ -146,16 +93,70 @@ export default {
 			}
 
 			if (srvyDivCd === 'WORK_CHAR') {
-				$this.btnText.workChar = text;
+				this.btnText.workChar = text;
 			} else {
-				$this.btnText.jobStrs = text;
+				this.btnText.jobStrs = text;
 			}
 		},
 	},
-
-	mounted: function () {
-		let $this = this;
-		$this.init();
-	},
 };
 </script>
+
+<template>
+	<div class="t1200 cont_s center">
+		<ul class="main_menu">
+			<li>
+				<div>안전신문고</div>
+				<div>작업환경 속 위험요인을 신고해주세요</div>
+				<img src="@/static/img/custom/menu3.png" class="logo" />
+				<br />
+				<router-link :to="{ name: 'ProposalRegister' }">
+					<PButton
+						type="button"
+						label="신고하기"
+						class="p-button-primary prps_btns"
+					/>
+				</router-link>
+				<router-link to="/sps/stat/prpsStat">
+					<PButton
+						type="button"
+						label="신고현황"
+						class="p-button-primary prps_btns"
+					/>
+				</router-link>
+			</li>
+			<li>
+				<div>근로자 안전특성 평가</div>
+				<div>{{ srvyTerm.workChar }}</div>
+				<img src="@/static/img/custom/menu1.png" class="logo" />
+				<br />
+				<PButton
+					type="button"
+					class="p-button-primary"
+					:label="btnText.workChar"
+					@click="gotoLink('WORK_CHAR')"
+				/>
+			</li>
+			<li>
+				<div>직무스트레스 평가</div>
+				<div>{{ srvyTerm.jobStrs }}</div>
+				<img :src="require('@/static/img/custom/menu2.png')" class="logo" />
+				<br />
+				<PButton
+					type="button"
+					class="p-button-primary"
+					:label="btnText.jobStrs"
+					@click="gotoLink('JOB_STRS')"
+				/>
+			</li>
+			<!--
+            <li>
+                <img :src="require('@/static/img/custom/menu3.png')" class="logo"><br>
+                <this.$router-link to="/pub/srvyGuide">
+                    <PButton type="button" label="바로가기" class="p-button-primary" v-on:click="alert('현재 개발 중인 페이지입니다')"></PButton>
+                 </this.$router-link> 
+            </li>
+            -->
+		</ul>
+	</div>
+</template>

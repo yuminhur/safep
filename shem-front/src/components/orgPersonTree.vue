@@ -75,19 +75,17 @@ export default {
 			this.isOpen = false;
 		},
 		async searchOrgTree() {
-			const $this = this;
-			const params = {};
-			await $this.doPost('/ses/cmon/searchOrgPersonTree.sm', params).then(
-				function (response) {
-					$this.rawDataList = response.data.rtnData;
-					$this.setOrgList();
+			await this.doGet('/ses/cmon/searchOrgPersonTree.sm', {}).then(
+				(response) => {
+					this.rawDataList = response.data.rtnData;
+					this.setOrgList();
 				},
-				function (error) {
+				(error) => {
 					console.log(error);
 				},
 			);
 
-			$this.selectedIntEmp();
+			this.selectedIntEmp();
 		},
 		selectedIntEmp: function () {
 			let $this = this;
