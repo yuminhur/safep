@@ -1,5 +1,6 @@
 package com.dksys.sps.service;
 
+import com.dksys.sps.exception.BizException;
 import com.dksys.sps.model.Proposal;
 import com.dksys.sps.model.ProposalDto;
 import com.dksys.sps.model.ProposalImage;
@@ -23,6 +24,8 @@ public class ProposalService {
 
     private final ModelMapper modelMapper;
 
+    private final FileService fileService;
+
     public List<Proposal> findAll() {
         List<Proposal> members = new ArrayList<>();
         repository.findAll().forEach(e -> members.add(e));
@@ -38,15 +41,19 @@ public class ProposalService {
         repository.deleteById(mbrNo);
     }
 
-    public void save(ProposalDto dto, MultipartFile[] images) {
+    // 등록
+    public void save(ProposalDto dto, MultipartFile[] files) throws BizException {
         Proposal proposal = modelMapper.map(dto, Proposal.class);
 
         List<ProposalImage> imageList = new ArrayList<>();
-        ProposalImage image = new ProposalImage();
-        image.setProposal(proposal);
-        image.setServerFileNm("테스트");
-        imageList.add(image);
         proposal.setBeforeImages(imageList);
+        for (MultipartFile file : files) {
+            ProposalImage image = new ProposalImage();
+            image.setProposal(proposal);
+            imageList.add(image);
+        }
+
+        fileService.uploadImages(files, imageList, dto.getCreateId());
 
         repository.save(proposal);
     }

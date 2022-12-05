@@ -32,10 +32,6 @@ public class ProposalImage {
     private String serverFileNm;
 
     //    @NotNull
-    @Column(name = "EXT_NM")
-    private String extNm;
-
-    //    @NotNull
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "CREATE_DT")
     private Date createDt;
