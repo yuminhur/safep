@@ -21,12 +21,9 @@ public class CmonController {
     @GetMapping("/ses/cmon/searchOrgTree.sm")
     public RtnMsg searchOrgTree(@RequestParam Map<String, String> params) throws BizException {
         log.debug("테스트: {}", params);
-
         List<Map<String, String>> orgTree = cmonService.searchOrgTree(params);
-
         RtnMsg vo = new RtnMsg();
         vo.setRtnData(orgTree);
-
         return vo;
     }
 
