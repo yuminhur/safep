@@ -113,11 +113,11 @@ export default {
 		}, //페이지 이동(제목 클릭 시 )
 		pageReDirection(data) {
 			WebUtil.setStorageData('PRPS_REG', data);
-			this.$router.push({ name: 'sps/prps/prpsReg' });
+			this.$router.push({ name: 'ProposalRegister' });
 		},
 		//제안등록Btn
 		regPrps() {
-			this.$router.push({ name: 'sps/prps/prpsReg' });
+			this.$router.push({ name: 'ProposalRegister' });
 		},
 		//페이징
 		onPage(event) {

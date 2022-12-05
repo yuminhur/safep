@@ -1,0 +1,357 @@
+<script>
+import { SessionUtil } from '@/utils/sessionUtil.js';
+
+export default {
+	components: {},
+	data() {
+		return {
+			ui: {
+				agreeYn: '', // 동의여부
+			},
+			params: {
+				prpsNo: '',
+				prpsPrcsStatCd: '00',
+			},
+			beforeImages: [],
+			proposal: null,
+		};
+	},
+	computed: {
+		userInfo() {
+			return SessionUtil.getUserInfo();
+		},
+		places2() {
+			const list =
+				this.PLACES_2.find((o) => o.parentCode === this.proposal.place1Cd)
+					?.list ?? [];
+			console.log(list);
+			return list;
+		},
+	},
+	watch: {},
+	mounted: function () {
+		this.init();
+	},
+	methods: {
+		init() {
+			this.initData();
+		},
+		initData() {
+			const user = SessionUtil.getUserInfo();
+			console.log(user);
+
+			this.proposal = this.getProposalObject({
+				userId: user.userId,
+				userNm: user.empNm,
+				empNo: user.empNo,
+				comOrgId: user.comOrgId,
+				orgId: user.orgId,
+				orgNm: user.orgNm,
+				teamNm: user.blngOrg,
+				contactNumber: user.mobileTel,
+				createId: user.userId,
+			});
+		},
+		getProposalObject(obj) {
+			return {
+				userId: '', // 신고자ID
+				userNm: '', // 신고자명
+				empNo: '', // 사번
+				comOrgId: '', // 회사ID
+				orgId: '', // 부서ID
+				orgNm: '', // 부서명
+				statusCd: '0100', // 상태코드
+				teamNm: '', // 소속
+				contactNumber: '', // 연락처
+				prpsTypeCd: '', // 신고유형
+				place1Cd: '', // 장소코드
+				place2Cd: '', // 라인코드
+				placeDetail: '', // 상세장소
+				title: '', // 제목
+				content: '', // 신고사항
+				regDt: null,
+				delYn: 'N',
+				createId: null,
+				...obj,
+			};
+		},
+		// 등록
+		async save() {
+			const b = confirm('등록하시겠습니까?');
+			if (!b) return;
+
+			if (!this.validateForm()) return;
+
+			const formData = new FormData();
+
+			for (const key in this.proposal) {
+				// eslint-disable-next-line no-prototype-builtins
+				if (this.proposal.hasOwnProperty(key)) {
+					formData.append(key, this.proposal[key]);
+				}
+			}
+
+			// this.beforeImages.forEach((file) =>
+			// 	formData.append('beforeImages', file),
+			// );
+
+			await this.doPostForm('/sps/api/proposal/register.sp', formData).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						this.alert('등록되었습니다.');
+						this.$router.push({ name: 'ProposalComplete' });
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+			);
+		},
+		validateForm() {
+			const data = this.proposal;
+			let b = true;
+
+			if (this.ui.agreeYn !== 'Y') {
+				this.alert('개인정보 수집·이용에 동의해 주세요.');
+				document.getElementById('agreement').focus();
+				b = false;
+			}
+			return b;
+		},
+		onSelectedFiles(event) {
+			const files = event.files;
+			if (files.length > 2) {
+				this.alert('신고사진은 2장만 업로드가 가능합니다.');
+			}
+			this.beforeImages = files;
+		},
+		onRemoveTemplatingFile(files, removeFileCallback, i) {
+			this.beforeImages = files;
+			removeFileCallback(i);
+		},
+	},
+};
+</script>
+
+<template>
+	<div class="cont" v-if="proposal">
+		<div class="w1200">
+			<div class="tit_a center">신고하기</div>
+			<br />
+			<div class="border_box" style="padding: 35px 45px 45px">
+				<div class="report_caution">
+					<span class="dot_text"
+						>안전신문고는 전 근로자를 대상으로 하는 동국제강의 안전보건에 관한
+						제보 공간으로, 제보사항은 안전보건의 목적으로만 활용됩니다.</span
+					><br />
+					<span class="dot_text"
+						>근로자의 소중한 안전신고를 통해 동국제강의 안전보건 수준 향상에
+						활용하고자 하오니 적극적인 협조바랍니다.</span
+					><br />
+					<span class="dot_text"
+						>자료가 부정하거나 사실에 근거하지 않은 내용은 처리되지 않으니
+						구체적으로 작성하여 주시기 바랍니다.</span
+					><br />
+					<span class="dot_text" style="color: #c51f2a"
+						>현업 담당자 배정 후에는 신고 철회가 불가하므로 다시 확인하시고
+						신청해 주시기 바랍니다.</span
+					>
+				</div>
+
+				<table class="reportw_table">
+					<colgroup>
+						<col width="10%" />
+						<col width="40%" />
+						<col width="10%" />
+						<col width="40%" />
+					</colgroup>
+					<tbody>
+						<tr>
+							<!--              this.proposal.prprDvsnOrgId = userInfo.orgId;-->
+							<!--              this.proposal.prprDvsnOrgNm = userInfo.orgNm;-->
+							<!--              this.proposal.prprMailAddr = userInfo.email;-->
+							<!--              this.proposal.prpsUserId = userInfo.userId;-->
+							<!--              this.proposal.prpsUserNm = userInfo.empNm;-->
+							<!--              this.proposal.blngOrgNm1 = userInfo.blngOrgNm1;-->
+							<!--              this.proposal.blngOrgNm2 = userInfo.blngOrgNm2;-->
+							<!--              this.proposal.blngOrgNm3 = userInfo.blngOrgNm3;-->
+
+							<th>신고자 <b>*</b></th>
+							<td>
+								<PInputText v-model="proposal.userNm" type="text" disabled />
+							</td>
+							<th>소속 <b>*</b></th>
+							<td>
+								<PInputText v-model="proposal.teamNm" type="text" disabled />
+							</td>
+						</tr>
+						<tr>
+							<th>연락처 <b>*</b></th>
+							<td class="phone_num">
+								<PInputText v-model="proposal.contactNumber" type="text" />
+								<!--								<PDropdown :disabled="disableYn" placeholder="010" />-->
+								<!--								<PInputText v-model="proposal.tel1" type="text" />-->
+								<!--								<span style="line-height: 30px">-</span>-->
+								<!--								<PInputText v-model="proposal.tel2" type="text" />-->
+								<!--								<span style="line-height: 30px">-</span>-->
+								<!--								<PInputText v-model="proposal.tel3" type="text" />-->
+							</td>
+							<th>신고유형 <b>*</b></th>
+							<td>
+								<ul class="report_type">
+									<li v-for="item in PRPS_TYPES" :key="item.code">
+										<PRadioButton
+											v-model="proposal.prpsTypeCd"
+											name="prpsTypeCd"
+											:value="item.code"
+											:input-id="'prpsTypeCd_' + item.code"
+										/>
+										<label
+											:for="'prpsTypeCd_' + item.code"
+											style="margin-left: 5px; cursor: pointer"
+										>
+											{{ item.name }}
+										</label>
+									</li>
+								</ul>
+							</td>
+						</tr>
+						<tr>
+							<th>장소 <b>*</b></th>
+							<td>
+								<PDropdown
+									v-model="proposal.place1Cd"
+									:options="PLACES_1"
+									option-label="name"
+									option-value="code"
+									placeholder="사업장 선택"
+								/>
+							</td>
+							<th>라인 <b>*</b></th>
+							<td>
+								<PDropdown
+									v-model="proposal.place2Cd"
+									:options="places2"
+									option-label="name"
+									option-value="code"
+									placeholder="라인 선택"
+								/>
+							</td>
+						</tr>
+						<tr>
+							<th>상세장소 <b>*</b></th>
+							<td colspan="3">
+								<PInputText
+									v-model="proposal.placeDetail"
+									type="text"
+									placeholder="개선이 필요한 영역의 장소를 상세하게 기재하여 주세요."
+								/>
+								<div class="txt_example">ex) A4동 중앙통로 소화관</div>
+							</td>
+						</tr>
+						<tr>
+							<th>제목 <b>*</b></th>
+							<td colspan="3">
+								<PInputText
+									v-model="proposal.title"
+									type="text"
+									placeholder="제목 작성 시, 개선이 필요한 내용을 파악할 수 있도록 작성하여 주세요."
+								/>
+								<div class="txt_example">
+									ex) A4동 중앙통로 소화관 배관 충돌개선
+								</div>
+							</td>
+						</tr>
+						<tr>
+							<th>신고사항<b>*</b></th>
+							<td colspan="3">
+								<PTextarea
+									v-model="proposal.content"
+									placeholder="신고내용 작성 시, 사실에 근거해 조치가 필요한 내용과 이유에 따라 가급적 구체적으로 작성하여 주세요."
+								/>
+								<div class="txt_example">
+									ex) A4동 중앙통로 소화관 배관이 도로변으로 돌출되어 있어,
+									지나가는 차량이나 지게차 등에 의해 하단부가 긁힌 흔적으로
+									도색이 벗겨져있습니다.
+									<br />
+									&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;이는 자칫하면 배관 손상으로
+									이어질 수 있습니다
+								</div>
+							</td>
+						</tr>
+						<tr>
+							<th>신고사진 <b>*</b></th>
+							<td colspan="3">
+								<PFileUpload
+									name="beforeImages[]"
+									accept="image/*"
+									:multiple="true"
+									:max-file-size="10000000"
+									:file-limit="2"
+									choose-label="파일선택"
+									:show-upload-button="false"
+									:show-cancel-button="false"
+									:invalid-file-size-message="'{0}: 파일 크기가 너무 큽니다. {1} 이하 파일을 업로드해 주세요.'"
+									:invalid-file-limit-message="'파일은 {0}개 까지만 업로드 가능합니다.'"
+									@select="onSelectedFiles"
+								>
+									<template #content="{ files, removeFileCallback }">
+										<span v-for="(file, i) in files" :key="i">
+											<PImage :src="file.objectURL" :alt="file.name" preview />
+											<PButton
+												class="p-button-text p-button-secondary p-button-rounded"
+												icon="pi pi-times"
+												style="display: block"
+												@click="
+													onRemoveTemplatingFile(files, removeFileCallback, i)
+												"
+											/>
+										</span>
+									</template>
+								</PFileUpload>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<!-- 개인정보 동의 -->
+			<div id="agreement" class="agreement">
+				<span>
+					신고 접수에 따른 처리 및 진행상황 안내를 위해 개인정보 수집·이용에
+					동의 하시겠습니까?
+					<br />
+					필수 동의를 거부하실 경우 신문고 서비스 이용이 제한됩니다.
+				</span>
+				<ul>
+					<li>
+						<PRadioButton
+							v-model="ui.agreeYn"
+							name="agreeYn"
+							value="Y"
+							input-id="agreeYn-Y"
+						/>
+						<label for="agreeYn-Y" style="margin-left: 5px; cursor: pointer">
+							동의 (필수)
+						</label>
+					</li>
+					<li>
+						<PRadioButton
+							v-model="ui.agreeYn"
+							name="agreeYn"
+							value="N"
+							input-id="agreeYn-N"
+						/>
+						<label for="agreeYn-N" style="margin-left: 5px; cursor: pointer">
+							동의 안함
+						</label>
+					</li>
+				</ul>
+			</div>
+
+			<!-- 등록 버튼 -->
+			<div class="report_btns">
+				<PButton class="btn_next_lg center" label="등록" @click="save" />
+			</div>
+		</div>
+	</div>
+</template>
