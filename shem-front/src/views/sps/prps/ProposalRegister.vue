@@ -60,7 +60,6 @@ export default {
 				comOrgId: '', // 회사ID
 				orgId: '', // 부서ID
 				orgNm: '', // 부서명
-				statusCd: '0100', // 상태코드
 				teamNm: '', // 소속
 				contactNumber: '', // 연락처
 				prpsTypeCd: '', // 신고유형
