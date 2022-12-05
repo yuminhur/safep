@@ -62,6 +62,7 @@ public class PrpsApiController {
 
         SessionVO session = GEUtil.getSessionVO();
 
+        dto.setStatusCd("0100");
         dto.setRegDt(nowText);
         dto.setDelYn("N");
         dto.setCreateDt(new Date());
