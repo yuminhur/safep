@@ -13,10 +13,9 @@ import lombok.extern.log4j.Log4j2;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.time.format.DateTimeFormatter;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @Log4j2
@@ -55,18 +54,20 @@ public class PrpsApiController {
     @PostMapping(value = "register.sp")
     public RtnMsg<Map<String, Object>> register(@RequestParam Map<String, Object> paramMap, @RequestPart MultipartFile[] images) throws BizException {
 
-        LocalDateTime now = LocalDateTime.now(ZoneId.of("Asia/Seoul"));
-        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
-        String nowText = now.format(dtf);
+//        LocalDateTime now = LocalDateTime.now(ZoneId.of("Asia/Seoul"));
+//        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
+//        String nowText = now.format(dtf);
 
         SessionVO session = GEUtil.getSessionVO();
 
         log.debug("#### 신고 등록 session: {}", session);
 
+        Date now = new Date();
+
         paramMap.put("statusCd", "0100");
-        paramMap.put("regDt", nowText);
+        paramMap.put("regDt", now);
         paramMap.put("delYn", "N");
-        paramMap.put("createDt", new Date());
+        paramMap.put("createDt", now);
         paramMap.put("createId", session.getUserId());
 
         log.debug("#### 신고 등록 paramMap: \n{}", paramMap);
@@ -77,12 +78,26 @@ public class PrpsApiController {
         return rtnMsg;
     }
 
+    // 신고 현황 > 목록 조회
     @GetMapping(value = "getList.sp")
-    public RtnMsg<Map<String, Object>> getList(@RequestParam Map<String, String> param) throws BizException {
-//        log.debug("파람: {}", dto);
-//        this.service.getList(dto);
+    public RtnMsg<Map<String, Object>> getList(@RequestParam Map<String, Object> paramMap) throws BizException {
+        log.debug("#### 신고 현황 > 목록 조회 param: {}", paramMap);
 
         RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+        Map<String, Object> rtnMap = new HashMap<>();
+
+        List<Map<String, Object>> resultList = this.service.getList(paramMap);
+
+        if (resultList.isEmpty()) {
+            throw new BizException("ECOM025");
+        } else {
+            if ("Y".equals(paramMap.get("paging"))) {
+                rtnMsg.setTotalCount(this.service.getListTotalCount(paramMap));
+            }
+        }
+
+        rtnMap.put("resultList", resultList);
+        rtnMsg.setRtnData(rtnMap);
         return rtnMsg;
     }
 

@@ -22,22 +22,37 @@ public class ProposalServiceImpl implements ProposalService {
     private final FileService fileService;
 
     // 등록
+    @Override
     public void register(Map<String, Object> paramMap, MultipartFile[] images) throws BizException {
         dao.insert("proposal.register", paramMap);
         long seq = Long.valueOf(paramMap.get("newSeq").toString());
 
         log.debug("#### seq: {}", seq);
 
-        List<Map<String, Object>> imageList = this.fileService.uploadImages(images);
+        if (images != null && images.length > 0) {
+            List<Map<String, Object>> imageList = this.fileService.uploadImages(images);
+            for (Map<String, Object> map : imageList) {
+                map.put("proposalSeq", seq);
+                map.put("typeCd", "10");
+                map.put("createDt", paramMap.get("createDt"));
+                map.put("createId", paramMap.get("createId"));
 
-        for (Map<String, Object> map : imageList) {
-            map.put("proposalSeq", seq);
-            map.put("typeCd", "10");
-            map.put("createDt", paramMap.get("createDt"));
-            map.put("userId", paramMap.get("userId"));
-
-            dao.insert("proposal.registerImage", map);
+                dao.insert("proposal.registerImage", map);
+            }
         }
+
+    }
+
+    // 신고 현황 > 목록 조회
+    @Override
+    public List<Map<String, Object>> getList(Map<String, Object> paramMap) throws BizException {
+        return dao.selectList("proposal.getList", paramMap);
+    }
+
+    // 신고 현황 > 목록 조회(COUNT)
+    @Override
+    public int getListTotalCount(Map<String, Object> paramMap) throws BizException {
+        return dao.selectOne("proposal.getListTotalCount", paramMap);
     }
 
 }

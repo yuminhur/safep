@@ -22,7 +22,7 @@
 			#{place2Cd}, #{placeDetail}, #{title}, #{content},
 			#{regDt}, #{actionOrgId}, #{actionOrgNm}, #{actionUserId},
 			#{actionUserNm}, #{completeDt}, #{delYn}, #{createDt},
-			#{userId}
+			#{createId}
 		)
 	</insert>
 
@@ -32,8 +32,84 @@
 			CREATE_DT, CREATE_ID
 		) VALUES (
 			#{proposalSeq}, #{typeCd}, #{orderNo}, #{serverFilePath}, #{serverFileNm},
-			#{createDt}, #{userId}
+			#{createDt}, #{createId}
 		)
 	</insert>
+
+	<!-- 신고 현황 > 목록 조회(sql) -->
+	<sql id="getProposalList">
+		WITH _TMP AS (
+			SELECT P.PROPOSAL_SEQ,
+				   P.USER_ID,
+				   P.USER_NM,
+				   P.EMP_NO,
+				   P.COM_ORG_ID,
+				   P.ORG_ID,
+				   P.ORG_NM,
+				   P.STATUS_CD,
+				   P.TEAM_NM,
+				   P.CONTACT_NUMBER,
+				   P.PRPS_TYPE_CD,
+				   P.PLACE1_CD,
+				   P.PLACE2_CD,
+				   P.PLACE_DETAIL,
+				   P.TITLE,
+				   P.CONTENT,
+				   P.REG_DT,
+				   P.ACTION_ORG_ID,
+				   P.ACTION_ORG_NM,
+				   P.ACTION_USER_ID,
+				   P.ACTION_USER_NM,
+				   P.COMPLETE_DT,
+				   P.DEL_YN
+			FROM SHEM_SAFETY.PROPOSAL P
+			<where>
+				<if test="prpsTypeCd != null and prpsTypeCd != ''">
+			  		P.PRPS_TYPE_CD = #{prpsTypeCd}
+				</if>
+				<if test="title != null and title != ''">
+			  	AND P.TITLE LIKE '%' || #{title} || '%'
+				</if>
+				<if test="place1Cd != null and place1Cd != ''">
+				AND P.PLACE1_CD = #{place1Cd}
+				</if>
+				<if test="place2Cd != null and place2Cd != ''">
+				AND P.PLACE2_CD = #{place2Cd}
+				</if>
+				<if test="actionOrgId != null and actionOrgId != ''">
+				AND P.ACTION_ORG_ID = #{actionOrgId}
+				</if>
+				<if test="startDt != null and startDt != ''">
+				AND P.REG_DT &gt;= TO_DATE(#{startDt} || '00:00:00', 'YYYY-MM-DD HH24:MI:SS')
+				</if>
+				<if test="endDt != null and endDt != ''">
+				AND P.REG_DT &lt;= TO_DATE(#{endDt} || '00:00:00', 'YYYY-MM-DD HH24:MI:SS') + INTERVAL '1' DAY
+				</if>
+			  	AND P.DEL_YN = 'N'
+			</where>
+			ORDER BY P.PROPOSAL_SEQ DESC
+		)
+	</sql>
+
+	<!-- 신고 현황 > 목록 조회 -->
+	<select id="getList" resultType="MybatisMap">
+		<include refid="getProposalList" />
+		,_TMP_SEQ AS
+		(
+		SELECT ROWNUM AS _SEQ, A.*
+		FROM   _TMP A
+		)
+		SELECT *
+		FROM   _TMP_SEQ
+		WHERE  _SEQ &gt; (#{page} - 1) * #{size} AND _SEQ &lt;= #{page} * #{size}
+	</select>
+
+	<!-- 신고 현황 > 목록 조회(COUNT) -->
+	<select id="getListTotalCount" resultType="int">
+		<include refid="getProposalList" />
+		SELECT COUNT(*)
+		FROM   _TMP
+	</select>
+
 
 </mapper>
