@@ -3,7 +3,6 @@ package com.dksys.sps.controller.api;
 import com.dksys.sps.api.domain.RtnMsg;
 import com.dksys.sps.api.domain.SessionVO;
 import com.dksys.sps.exception.BizException;
-import com.dksys.sps.model.ProposalDto;
 import com.dksys.sps.service.ProposalService;
 import com.dksys.sps.util.GEUtil;
 import io.swagger.v3.oas.annotations.Operation;
@@ -54,7 +53,7 @@ public class PrpsApiController {
             @ApiResponse(responseCode = "500", description = "INTERNAL SERVER ERROR !!")
     })
     @PostMapping(value = "register.sp")
-    public RtnMsg<Map<String, Object>> createProposal(@ModelAttribute ProposalDto dto, @RequestPart MultipartFile[] images) throws BizException {
+    public RtnMsg<Map<String, Object>> register(@RequestParam Map<String, Object> paramMap, @RequestPart MultipartFile[] images) throws BizException {
 
         LocalDateTime now = LocalDateTime.now(ZoneId.of("Asia/Seoul"));
         DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
@@ -62,15 +61,26 @@ public class PrpsApiController {
 
         SessionVO session = GEUtil.getSessionVO();
 
-        dto.setStatusCd("0100");
-        dto.setRegDt(nowText);
-        dto.setDelYn("N");
-        dto.setCreateDt(new Date());
-        dto.setCreateId(session.getUserId());
+        log.debug("#### 신고 등록 session: {}", session);
 
-        log.debug("테스트 param: {}", dto);
+        paramMap.put("statusCd", "0100");
+        paramMap.put("regDt", nowText);
+        paramMap.put("delYn", "N");
+        paramMap.put("createDt", new Date());
+        paramMap.put("createId", session.getUserId());
 
-        this.service.save(dto, images);
+        log.debug("#### 신고 등록 paramMap: \n{}", paramMap);
+
+        this.service.register(paramMap, images);
+
+        RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+        return rtnMsg;
+    }
+
+    @GetMapping(value = "getList.sp")
+    public RtnMsg<Map<String, Object>> getList(@RequestParam Map<String, String> param) throws BizException {
+//        log.debug("파람: {}", dto);
+//        this.service.getList(dto);
 
         RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
         return rtnMsg;

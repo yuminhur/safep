@@ -1,11 +1,5 @@
 package com.dksys.sps.config;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Properties;
-
-import javax.sql.DataSource;
-
 import org.aspectj.lang.annotation.Aspect;
 import org.springframework.aop.Advisor;
 import org.springframework.aop.aspectj.AspectJExpressionPointcut;
@@ -21,60 +15,62 @@ import org.springframework.transaction.interceptor.RollbackRuleAttribute;
 import org.springframework.transaction.interceptor.RuleBasedTransactionAttribute;
 import org.springframework.transaction.interceptor.TransactionInterceptor;
 
+import javax.sql.DataSource;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Properties;
+
 @Aspect
 @Configuration
-public class TransactionConfig
-{
-	private static final int TX_METHOD_TIMEOUT = 60;
-	private static final String AOP_POINTCUT_EXPRESSION = "execution(* com.dksys.shem..*ServiceImpl.*(..))";
+public class TransactionConfig {
 
-	@Autowired
-	@Qualifier("platformTransactionManager")
-	private PlatformTransactionManager transactionManager;
+    private static final int TX_METHOD_TIMEOUT = 60;
+    private static final String AOP_POINTCUT_EXPRESSION = "execution(* com.dksys.sps..*ServiceImpl.*(..))";
 
-	@Bean
-	@Qualifier("platformTransactionManager")
-	public PlatformTransactionManager transactionManager(@Qualifier("dataSource") DataSource dataSource)
-	{
-		return new DataSourceTransactionManager(dataSource);
-	}
+    @Autowired
+    @Qualifier("platformTransactionManager")
+    private PlatformTransactionManager transactionManager;
 
-	@Bean
-	public TransactionInterceptor txAdvice()
-	{
-		TransactionInterceptor txAdvice = new TransactionInterceptor();
+    @Bean
+    @Qualifier("platformTransactionManager")
+    public PlatformTransactionManager transactionManager(@Qualifier("dataSource") DataSource dataSource) {
+        return new DataSourceTransactionManager(dataSource);
+    }
 
-		List<RollbackRuleAttribute> rollbackRules = new ArrayList<RollbackRuleAttribute>();
-		rollbackRules.add(new RollbackRuleAttribute(Exception.class));
+    @Bean
+    public TransactionInterceptor txAdvice() {
+        TransactionInterceptor txAdvice = new TransactionInterceptor();
 
-		RuleBasedTransactionAttribute writeAttribute = new RuleBasedTransactionAttribute(TransactionDefinition.PROPAGATION_REQUIRED, rollbackRules);
-		writeAttribute.setTimeout(TX_METHOD_TIMEOUT);
+        List<RollbackRuleAttribute> rollbackRules = new ArrayList<RollbackRuleAttribute>();
+        rollbackRules.add(new RollbackRuleAttribute(Exception.class));
 
-		String writeTransactionAttributesDefinition = writeAttribute.toString();
+        RuleBasedTransactionAttribute writeAttribute = new RuleBasedTransactionAttribute(TransactionDefinition.PROPAGATION_REQUIRED, rollbackRules);
+        writeAttribute.setTimeout(TX_METHOD_TIMEOUT);
 
-		Properties txAttributes = new Properties();
-		txAttributes.setProperty("reg*"   , writeTransactionAttributesDefinition);
-		txAttributes.setProperty("mod*"   , writeTransactionAttributesDefinition);
-		txAttributes.setProperty("upt*"   , writeTransactionAttributesDefinition);
-		txAttributes.setProperty("insert*", writeTransactionAttributesDefinition);
-		txAttributes.setProperty("update*", writeTransactionAttributesDefinition);
-		txAttributes.setProperty("save*"  , writeTransactionAttributesDefinition);
-		txAttributes.setProperty("del*"   , writeTransactionAttributesDefinition);
-		txAttributes.setProperty("proc*"  , writeTransactionAttributesDefinition);
+        String writeTransactionAttributesDefinition = writeAttribute.toString();
 
-		txAdvice.setTransactionAttributes(txAttributes);
-		txAdvice.setTransactionManager(transactionManager);
+        Properties txAttributes = new Properties();
+        txAttributes.setProperty("reg*", writeTransactionAttributesDefinition);
+        txAttributes.setProperty("mod*", writeTransactionAttributesDefinition);
+        txAttributes.setProperty("upt*", writeTransactionAttributesDefinition);
+        txAttributes.setProperty("insert*", writeTransactionAttributesDefinition);
+        txAttributes.setProperty("update*", writeTransactionAttributesDefinition);
+        txAttributes.setProperty("save*", writeTransactionAttributesDefinition);
+        txAttributes.setProperty("del*", writeTransactionAttributesDefinition);
+        txAttributes.setProperty("proc*", writeTransactionAttributesDefinition);
 
-		return txAdvice;
+        txAdvice.setTransactionAttributes(txAttributes);
+        txAdvice.setTransactionManager(transactionManager);
 
-	}
+        return txAdvice;
 
-	@Bean
-	public Advisor txAdviceAdvisor()
-	{
-		AspectJExpressionPointcut pointcut = new AspectJExpressionPointcut();
-		pointcut.setExpression(AOP_POINTCUT_EXPRESSION);
+    }
 
-		return new DefaultPointcutAdvisor(pointcut, txAdvice());
-	}
+    @Bean
+    public Advisor txAdviceAdvisor() {
+        AspectJExpressionPointcut pointcut = new AspectJExpressionPointcut();
+        pointcut.setExpression(AOP_POINTCUT_EXPRESSION);
+
+        return new DefaultPointcutAdvisor(pointcut, txAdvice());
+    }
 }

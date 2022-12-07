@@ -9,16 +9,6 @@ spring:
       max-file-size: 20MB
       max-request-size: 200MB
 
-
-
-logging:
-  level:
-    org:
-      hibernate:
-        type:
-          descriptor:
-            sql: trace  # query의 ?에 어떤 값이 들어가는지 추적할 수 있는 설정입니다. TRACE Log에 값을 보여줍니다.
-
 jwt:
   token:
     header: Authorization
@@ -38,3 +28,7 @@ upload:
   path:
     absolute: /WAS/JEUS/she_files/sps
     images: /WAS/JEUS/she_files/sps/images
+
+# NFS 이미지 경로
+images:
+  path: /she_files/sps/images/
