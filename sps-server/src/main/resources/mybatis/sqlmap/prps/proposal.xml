@@ -47,21 +47,24 @@
 				   P.ORG_ID,
 				   P.ORG_NM,
 				   P.STATUS_CD,
+				   GETCDNM('PRPS_PRCS_STAT_CD', P.STATUS_CD) AS STATUS_NM,
 				   P.TEAM_NM,
 				   P.CONTACT_NUMBER,
 				   P.PRPS_TYPE_CD,
+				   GETCDNM('PRPS_TYPE_CD', P.PRPS_TYPE_CD) AS PRPS_TYPE_NM,
 				   P.PLACE1_CD,
+				   GETCDNM('PLACE1_CD', P.PLACE1_CD) AS PLACE1_NM,
 				   P.PLACE2_CD,
+				   GETCDNM('PLACE2_CD', P.PLACE2_CD) AS PLACE2_NM,
 				   P.PLACE_DETAIL,
 				   P.TITLE,
 				   P.CONTENT,
-				   P.REG_DT,
+				   TO_CHAR(P.REG_DT, 'YYYY-MM-DD') AS REG_DT,
 				   P.ACTION_ORG_ID,
 				   P.ACTION_ORG_NM,
 				   P.ACTION_USER_ID,
 				   P.ACTION_USER_NM,
-				   P.COMPLETE_DT,
-				   P.DEL_YN
+				   TO_CHAR(P.COMPLETE_DT, 'YYYY-MM-DD') AS COMPLETE_DT
 			FROM SHEM_SAFETY.PROPOSAL P
 			<where>
 				<if test="prpsTypeCd != null and prpsTypeCd != ''">
@@ -99,12 +102,12 @@
 		<include refid="getProposalList" />
 		,_TMP_SEQ AS
 		(
-		SELECT ROWNUM AS _SEQ, A.*
+		SELECT ROWNUM AS "NO", A.*
 		FROM   _TMP A
 		)
 		SELECT *
 		FROM   _TMP_SEQ
-		WHERE  _SEQ &gt; (#{page} - 1) * #{size} AND _SEQ &lt;= #{page} * #{size}
+		WHERE  "NO" &gt; (#{page} - 1) * #{size} AND "NO" &lt;= #{page} * #{size}
 	</select>
 
 	<!-- 신고 현황 > 목록 조회(COUNT) -->
