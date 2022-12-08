@@ -1,6 +1,7 @@
 package com.dksys.sps.controller.api;
 
-import com.dksys.sps.api.domain.RtnMsg;
+import com.dksys.sps.api.domain.ApiPagingRtnMsg;
+import com.dksys.sps.api.domain.ApiRtnMsg;
 import com.dksys.sps.api.domain.SessionVO;
 import com.dksys.sps.exception.BizException;
 import com.dksys.sps.service.ProposalService;
@@ -52,7 +53,7 @@ public class PrpsApiController {
             @ApiResponse(responseCode = "500", description = "INTERNAL SERVER ERROR !!")
     })
     @PostMapping(value = "register.sp")
-    public RtnMsg<Map<String, Object>> register(@RequestParam Map<String, Object> paramMap, @RequestPart MultipartFile[] images) throws BizException {
+    public ApiRtnMsg<Map<String, Object>> register(@RequestParam Map<String, Object> paramMap, @RequestPart MultipartFile[] images) throws BizException {
 
 //        LocalDateTime now = LocalDateTime.now(ZoneId.of("Asia/Seoul"));
 //        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
@@ -74,26 +75,24 @@ public class PrpsApiController {
 
         this.service.register(paramMap, images);
 
-        RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+        ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
         return rtnMsg;
     }
 
     // 신고 현황 > 목록 조회
-    @GetMapping(value = "getList.sp")
-    public RtnMsg<Map<String, Object>> getList(@RequestParam Map<String, Object> paramMap) throws BizException {
+    @PostMapping("getList.sp")
+    public ApiPagingRtnMsg<Map<String, Object>> getList(@RequestBody Map<String, Object> paramMap) throws BizException {
         log.debug("#### 신고 현황 > 목록 조회 param: {}", paramMap);
 
-        RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+        ApiPagingRtnMsg<Map<String, Object>> rtnMsg = new ApiPagingRtnMsg<>();
         Map<String, Object> rtnMap = new HashMap<>();
 
         List<Map<String, Object>> resultList = this.service.getList(paramMap);
 
         if (resultList.isEmpty()) {
-            throw new BizException("ECOM025");
+            rtnMsg.setTotalCount(0);
         } else {
-            if ("Y".equals(paramMap.get("paging"))) {
-                rtnMsg.setTotalCount(this.service.getListTotalCount(paramMap));
-            }
+            rtnMsg.setTotalCount(this.service.getListTotalCount(paramMap));
         }
 
         rtnMap.put("resultList", resultList);

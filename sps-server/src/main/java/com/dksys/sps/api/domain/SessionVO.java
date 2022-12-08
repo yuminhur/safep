@@ -9,14 +9,15 @@ import java.util.List;
 @Data
 public class SessionVO implements Serializable {
 
-	private static final long serialVersionUID = -6879974319831987454L;
+    private static final long serialVersionUID = -6879974319831987454L;
 
-	private String comOrgId;
-	private String orgId;
-	private String userId;
-	private String clntId;
-	private String empNo;
-	private String empNm;
-	
-	private List<SimpleGrantedAuthority> roleList;
+    private String comOrgId;
+    private String orgId;
+    private String userId;
+    private String clntId;
+    private String empNo;
+    private String empNm;
+
+    private List<SimpleGrantedAuthority> roleList;
+
 }

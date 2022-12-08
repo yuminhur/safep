@@ -67,17 +67,20 @@
 				<if test="prpsTypeCd != null and prpsTypeCd != ''">
 			  		P.PRPS_TYPE_CD = #{prpsTypeCd}
 				</if>
-				<if test="title != null and title != ''">
-			  	AND P.TITLE LIKE '%' || #{title} || '%'
-				</if>
 				<if test="place1Cd != null and place1Cd != ''">
 				AND P.PLACE1_CD = #{place1Cd}
 				</if>
 				<if test="place2Cd != null and place2Cd != ''">
 				AND P.PLACE2_CD = #{place2Cd}
 				</if>
+				<if test="title != null and title != ''">
+			  	AND P.TITLE LIKE '%' || #{title} || '%'
+				</if>
 				<if test="actionOrgId != null and actionOrgId != ''">
 				AND P.ACTION_ORG_ID = #{actionOrgId}
+				</if>
+				<if test="actionOrgNm != null and actionOrgNm != ''">
+				AND P.ACTION_ORG_NM = #{actionOrgNm}
 				</if>
 				<if test="startDt != null and startDt != ''">
 				AND P.REG_DT &gt;= TO_DATE(#{startDt} || '00:00:00', 'YYYY-MM-DD HH24:MI:SS')
