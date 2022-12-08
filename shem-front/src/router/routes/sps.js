@@ -20,9 +20,9 @@ export default [
 	},
 	// 신고현황
 	{
-		path: '/sps/stat/prpsStat',
-		name: 'sps/stat/prpsStat',
-		component: () => import('@/views/sps/stat/prpsStat.vue'),
+		path: '/sps/proposal/list',
+		name: 'ProposalList',
+		component: () => import('@/views/sps/prps/ProposalList.vue'),
 		meta: {
 			requiresAuth: true,
 			menuNo: 'P200010',

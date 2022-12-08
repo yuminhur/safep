@@ -24,7 +24,7 @@ export default {
 				</span>
 			</div>
 			<br />
-			<router-link to="/sps/stat/prpsStat" class="btn_next_lg center">
+			<router-link :to="{ name: 'ProposalList' }" class="btn_next_lg center">
 				신고현황
 			</router-link>
 		</div>

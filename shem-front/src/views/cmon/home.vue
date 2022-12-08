@@ -117,7 +117,7 @@ export default {
 						class="p-button-primary prps_btns"
 					/>
 				</router-link>
-				<router-link to="/sps/stat/prpsStat">
+				<router-link :to="{ name: 'ProposalList' }">
 					<PButton
 						type="button"
 						label="신고현황"

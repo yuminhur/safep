@@ -27,6 +27,9 @@ export default {
 			console.log(list);
 			return list;
 		},
+		isEmp() {
+			return this.userInfo?.memTypeCd === 'EMP';
+		},
 	},
 	watch: {},
 	mounted: function () {
@@ -49,6 +52,7 @@ export default {
 				orgNm: user.orgNm,
 				teamNm: user.blngOrg,
 				contactNumber: user.mobileTel,
+				place1Cd: user.prpsPlace1Cd,
 				createId: user.userId,
 			});
 		},
@@ -90,9 +94,9 @@ export default {
 				}
 			}
 
-			// this.beforeImages.forEach((file) =>
-			// 	formData.append('beforeImages', file),
-			// );
+			this.beforeImages.forEach((file) =>
+				formData.append('beforeImages', file),
+			);
 
 			await this.doPostForm('/sps/api/proposal/register.sp', formData).then(
 				(response) => {
@@ -176,11 +180,19 @@ export default {
 
 							<th>신고자 <b>*</b></th>
 							<td>
-								<PInputText v-model="proposal.userNm" type="text" disabled />
+								<PInputText
+									v-model="proposal.userNm"
+									type="text"
+									:disabled="isEmp"
+								/>
 							</td>
 							<th>소속 <b>*</b></th>
 							<td>
-								<PInputText v-model="proposal.teamNm" type="text" disabled />
+								<PInputText
+									v-model="proposal.teamNm"
+									type="text"
+									:disabled="isEmp"
+								/>
 							</td>
 						</tr>
 						<tr>
