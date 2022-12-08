@@ -6,7 +6,7 @@ export default {
 	data() {
 		return {
 			ui: {
-				agreeYn: '', // 동의여부
+				agreeYn: 'N', // 동의여부
 			},
 			params: {
 				prpsNo: '',
@@ -66,12 +66,14 @@ export default {
 				orgNm: '', // 부서명
 				teamNm: '', // 소속
 				contactNumber: '', // 연락처
-				prpsTypeCd: '', // 신고유형
+				prpsTypeCd: '10', // 신고유형
 				place1Cd: '', // 장소코드
 				place2Cd: '', // 라인코드
-				placeDetail: '', // 상세장소
-				title: '', // 제목
-				content: '', // 신고사항
+				placeDetail: 'A4동 중앙통로 소화관', // 상세장소
+				title: 'A4동 중앙통로 소화관 배관 충돌개선.', // 제목
+				content:
+					'A4동 중앙통로 소화관 배관이 도로변으로 돌출되어 있어, 지나가는 차량이나 지게차 등에 의해 하단부가 긁힌 흔적으로 도색이 벗겨져있습니다.\n' +
+					'     이는 자칫하면 배관 손상으로 이어질 수 있습니다', // 신고사항
 				regDt: null,
 				delYn: 'N',
 				createId: null,
@@ -80,10 +82,10 @@ export default {
 		},
 		// 등록
 		async save() {
+			if (!this.validateForm()) return;
+
 			const b = confirm('등록하시겠습니까?');
 			if (!b) return;
-
-			if (!this.validateForm()) return;
 
 			const formData = new FormData();
 
@@ -94,9 +96,7 @@ export default {
 				}
 			}
 
-			this.beforeImages.forEach((file) =>
-				formData.append('beforeImages', file),
-			);
+			this.beforeImages.forEach((file) => formData.append('images', file));
 
 			await this.doPostForm('/sps/api/proposal/register.sp', formData).then(
 				(response) => {
@@ -110,14 +110,45 @@ export default {
 			);
 		},
 		validateForm() {
-			const data = this.proposal;
+			const p = this.proposal;
 			let b = true;
 
-			if (this.ui.agreeYn !== 'Y') {
+			if (!p.userId || !p.userNm) {
+				this.alert('신고자를 입력해 주세요.');
+				b = false;
+			} else if (!p.orgId || !p.orgNm || !p.teamNm) {
+				this.alert('소속을 입력해 주세요.');
+				b = false;
+			} else if (!p.contactNumber) {
+				this.alert('연락처를 입력해 주세요.');
+				b = false;
+			} else if (!p.prpsTypeCd) {
+				this.alert('신고유형을 선택해 주세요.');
+				b = false;
+			} else if (!p.place1Cd) {
+				this.alert('장소를 선택해 주세요.');
+				b = false;
+			} else if (!p.place2Cd) {
+				this.alert('라인을 선택해 주세요.');
+				b = false;
+			} else if (!p.placeDetail) {
+				this.alert('상세장소를 입력해 주세요.');
+				b = false;
+			} else if (!p.title) {
+				this.alert('제목을 입력해 주세요.');
+				b = false;
+			} else if (!p.content) {
+				this.alert('신고사항을 입력해 주세요.');
+				b = false;
+			} else if (!this.beforeImages.length) {
+				this.alert('신고사진을 등록해 주세요.');
+				b = false;
+			} else if (this.ui.agreeYn !== 'Y') {
 				this.alert('개인정보 수집·이용에 동의해 주세요.');
 				document.getElementById('agreement').focus();
 				b = false;
 			}
+
 			return b;
 		},
 		onSelectedFiles(event) {

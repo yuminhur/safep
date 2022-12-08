@@ -181,6 +181,12 @@ const baseMixin = {
 		};
 	},
 	methods: {
+		getDateFormat(date) {
+			return moment(date).format('YYYY-MM-DD');
+		},
+		getDateFormat2(date) {
+			return moment(date).format('YYYYMMDD');
+		},
 		/* 년수 리스트 구하기
 		 *  curYr : 구하는 년도 수
 		 */

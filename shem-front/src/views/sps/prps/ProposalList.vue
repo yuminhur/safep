@@ -21,6 +21,7 @@ export default {
 				isActionEditPopupOpen: false,
 				isActionPopupOpen: false,
 				totalCount: 0,
+				status: {},
 			},
 			list: [],
 			searchParam: {
@@ -78,7 +79,11 @@ export default {
 		async init() {
 			await this.initData();
 			this.initCodeList();
-			this.searchPrpsStat(true);
+
+			this.searchParam.place1Cd = this.userInfo.prpsPlace1Cd;
+
+			this.getStatus();
+			this.getList();
 		},
 		async initData() {
 			//사용자_ID
@@ -113,11 +118,31 @@ export default {
 			this.getCmonCdList('PLACE2_CD', this.commonCode.place2CdList, null, 'Y');
 		},
 		// 인덱스 목록 조회
+		async getStatus() {
+			const p = {
+				place1Cd: this.userInfo.prpsPlace1Cd,
+			};
+			await this.doPost('/sps/api/proposal/geStepStatus.sp', p).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						this.ui.status = response.data.rtnData;
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+				(error) => {
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
+				},
+			);
+		},
+		// 목록 조회
 		async getList() {
 			const p = {
 				...this.searchParam,
-				startDt: DateUtil.getDate(this.searchParam.startDt),
-				endDt: DateUtil.getDate(this.searchParam.endDt),
+				startDt: this.getDateFormat2(this.searchParam.startDt),
+				endDt: this.getDateFormat2(this.searchParam.endDt),
 			};
 			await this.doPost('/sps/api/proposal/getList.sp', p).then(
 				(response) => {
@@ -126,18 +151,7 @@ export default {
 					if (response.data.rtnCd === '00') {
 						if (response.data.rtnData.resultList.length) {
 							let list = response.data.rtnData.resultList;
-
-							list.forEach((o) => {
-								// o.prpsPrcsStatCdNm: this.PRPS_STEPS.find(
-								// 		(o) => o.code === '' + ((i % 4) * 10 + 10),
-								// ).name,
-								o.prpsTypeCdNm = this.commonCode.prpsTypeCdList.find(
-									(c) => c.cdVal === o.prpsTypeCd,
-								);
-							});
-
 							this.list = list;
-
 							console.log(this.list);
 							this.ui.totalCount = response.data.totalCount;
 						} else {
@@ -150,78 +164,6 @@ export default {
 				(error) => {
 					if (error.response?.data?.rtnMsg) {
 						this.alert(error.response.data.rtnMsg);
-					}
-				},
-			);
-		},
-		//신고현황 조회
-		searchPrpsStat(isSearch) {
-			this.commonCode.prpsStatList = [];
-
-			for (let i = 0; i < 10; i++) {
-				let prpsPrcsStatCd = '020';
-				if (i === 1) {
-					prpsPrcsStatCd = '030';
-				} else if (i === 2) {
-					prpsPrcsStatCd = '040';
-				} else if (i === 3) {
-					prpsPrcsStatCd = '050';
-				} else if (i === 4) {
-					prpsPrcsStatCd = '060';
-				}
-				const j = i + 1;
-				const obj = {
-					prpsNo: j,
-					prpsRegDt: '2022-11-25',
-					prpsPrcsStatCd: i,
-					prpsPrcsStatCdNm: this.PRPS_STEPS.find(
-						(o) => o.code === '' + ((i % 4) * 10 + 10),
-					).name,
-					prpsTypeCdNm: this.PRPS_TYPES.find(
-						(o) => o.code === '' + ((i % 4) * 10 + 10),
-					).name,
-					prpsUserNm: '한세미' + j,
-					workAreaCdNm: '부산공장',
-					detlPlac: '용융도금기계 / 상세장소_' + j,
-					prpsTitl: '라인 안전 조치가 필요하여 신고합니다_' + j,
-					chrgOrgNm: '조치부서',
-					chrgUserNm: '홍길동',
-					realCplDt: '20221128',
-				};
-				this.commonCode.prpsStatList.push(obj);
-			}
-
-			return;
-
-			this.commonCode.prpsStatList = [];
-
-			if (isSearch) {
-				this.searchParam.currentIndex = 0;
-				this.searchParam.first = 0;
-			}
-
-			this.searchParam.rowCount = this.paging.rowCount;
-			let searchParam = { ...this.paging, ...this.searchParam };
-
-			searchParam.startDt = DateUtil.getDate(searchParam.startDt).replaceAll(
-				'-',
-				'',
-			);
-			searchParam.endDt = DateUtil.getDate(searchParam.endDt).replaceAll(
-				'-',
-				'',
-			);
-			if (this.searchParam.workAreaCd == '00') {
-				searchParam.workAreaCd = '';
-			}
-
-			this.doPost('/sps/stat/prpsStat/searchPrpsStat.sp', searchParam).then(
-				(response) => {
-					if (response.data.rtnCd === '00') {
-						this.commonCode.prpsStatList = response.data.rtnData.resultList;
-						this.searchParam.totalCount = response.data.totalCount;
-					} else {
-						this.searchParam.totalCount = 0;
 					}
 				},
 			);
@@ -260,28 +202,36 @@ export default {
 				<div class="prgrs_report"></div>
 				<div>
 					<span>신고</span>
-					<a><b>1</b>&nbsp;건</a>
+					<a href="#">
+						<b>{{ ui.status.statusCd10 }}</b> 건
+					</a>
 				</div>
 			</li>
 			<li>
 				<div class="prgrs_accept"></div>
 				<div>
 					<span>접수</span>
-					<a><b>2</b>&nbsp;건</a>
+					<a href="#">
+						<b>{{ ui.status.statusCd20 }}</b> 건
+					</a>
 				</div>
 			</li>
 			<li>
 				<div class="prgrs_action"></div>
 				<div>
 					<span>조치</span>
-					<a><b>3</b>&nbsp;건</a>
+					<a href="#">
+						<b>{{ ui.status.statusCd30 }}</b> 건
+					</a>
 				</div>
 			</li>
 			<li>
 				<div class="prgrs_completion"></div>
 				<div>
 					<span>완료</span>
-					<a><b>5</b>&nbsp;건</a>
+					<a href="#">
+						<b>{{ ui.status.statusCd40 }}</b> 건
+					</a>
 				</div>
 			</li>
 		</ul>
