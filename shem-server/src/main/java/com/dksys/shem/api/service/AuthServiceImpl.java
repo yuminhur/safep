@@ -7,6 +7,7 @@ import java.util.Map;
 
 import javax.annotation.Resource;
 
+import org.apache.commons.codec.binary.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.mybatis.spring.SqlSessionTemplate;
@@ -92,6 +93,8 @@ public class AuthServiceImpl implements AuthService {
             // 안전신문고 > 등록 > 장소 기본값
             {
                 String workArea = userInfo.getWorkArea();
+                if (workArea == null)
+                    workArea = "0001";
                 String prpsPlace1Cd = null;
 
                 switch (workArea) {
