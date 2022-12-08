@@ -47,15 +47,11 @@
 				   P.ORG_ID,
 				   P.ORG_NM,
 				   P.STATUS_CD,
-				   GETCDNM('PRPS_PRCS_STAT_CD', P.STATUS_CD) AS STATUS_NM,
 				   P.TEAM_NM,
 				   P.CONTACT_NUMBER,
 				   P.PRPS_TYPE_CD,
-				   GETCDNM('PRPS_TYPE_CD', P.PRPS_TYPE_CD) AS PRPS_TYPE_NM,
 				   P.PLACE1_CD,
-				   GETCDNM('PLACE1_CD', P.PLACE1_CD) AS PLACE1_NM,
 				   P.PLACE2_CD,
-				   GETCDNM('PLACE2_CD', P.PLACE2_CD) AS PLACE2_NM,
 				   P.PLACE_DETAIL,
 				   P.TITLE,
 				   P.CONTENT,
@@ -105,9 +101,13 @@
 		SELECT ROWNUM AS "NO", A.*
 		FROM   _TMP A
 		)
-		SELECT *
-		FROM   _TMP_SEQ
-		WHERE  "NO" &gt; (#{page} - 1) * #{size} AND "NO" &lt;= #{page} * #{size}
+		SELECT T.*,
+				GETCDNM('PRPS_PRCS_STAT_CD', T.STATUS_CD) AS STATUS_NM,
+				GETCDNM('PRPS_TYPE_CD', T.PRPS_TYPE_CD) AS PRPS_TYPE_NM,
+				GETCDNM('PLACE1_CD', T.PLACE1_CD) AS PLACE1_NM,
+				GETCDNM('PLACE2_CD', T.PLACE2_CD) AS PLACE2_NM
+		FROM   _TMP_SEQ T
+		WHERE  T."NO" &gt; (#{page} - 1) * #{size} AND T."NO" &lt;= #{page} * #{size}
 	</select>
 
 	<!-- 신고 현황 > 목록 조회(COUNT) -->
