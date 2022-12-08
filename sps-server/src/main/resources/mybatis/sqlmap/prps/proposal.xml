@@ -94,23 +94,6 @@
 	</sql>
 
 	<!-- 신고 현황 > 목록 조회 -->
-	<select id="getListWithoutPageable" resultType="MybatisMap">
-		<include refid="getProposalList" />
-		,_TMP_SEQ AS
-		(
-		SELECT ROWNUM AS "NO", A.*
-		FROM   _TMP A
-		)
-		SELECT T.*,
-				GETCDNM('PRPS_PRCS_STAT_CD', T.STATUS_CD) AS STATUS_NM,
-				GETCDNM('PRPS_TYPE_CD', T.PRPS_TYPE_CD) AS PRPS_TYPE_NM,
-				GETCDNM('PLACE1_CD', T.PLACE1_CD) AS PLACE1_NM,
-				GETCDNM('PLACE2_CD', T.PLACE2_CD) AS PLACE2_NM
-		FROM   _TMP_SEQ T
-		WHERE  T."NO" &gt; (#{page} - 1) * #{size} AND T."NO" &lt;= #{page} * #{size}
-	</select>
-
-	<!-- 신고 현황 > 목록 조회 -->
 	<select id="getList" resultType="MybatisMap">
 		<include refid="getProposalList" />
 		,_TMP_SEQ AS
