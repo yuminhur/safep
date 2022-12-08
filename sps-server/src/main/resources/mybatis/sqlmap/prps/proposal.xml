@@ -63,8 +63,24 @@
 				   TO_CHAR(P.COMPLETE_DT, 'YYYY-MM-DD') AS COMPLETE_DT
 			FROM SHEM_SAFETY.PROPOSAL P
 			<where>
+				<if test="stepCd != null and stepCd != ''">
+					<choose>
+						<when test='stepCd == "10"'>
+					P.STATUS_CD &lt; '0400'
+						</when>
+						<when test='stepCd == "20"'>
+					P.STATUS_CD &lt; '0400'
+						</when>
+						<when test='stepCd == "30"'>
+					P.STATUS_CD &gt;= '0400' AND P.STATUS_CD &lt; '0700'
+						</when>
+						<when test='stepCd == "40"'>
+					P.STATUS_CD = '0700'
+						</when>
+					</choose>
+				</if>
 				<if test="prpsTypeCd != null and prpsTypeCd != ''">
-			  		P.PRPS_TYPE_CD = #{prpsTypeCd}
+				AND	P.PRPS_TYPE_CD = #{prpsTypeCd}
 				</if>
 				<if test="place1Cd != null and place1Cd != ''">
 				AND P.PLACE1_CD = #{place1Cd}
@@ -105,7 +121,19 @@
 				GETCDNM('PRPS_PRCS_STAT_CD', T.STATUS_CD) AS STATUS_NM,
 				GETCDNM('PRPS_TYPE_CD', T.PRPS_TYPE_CD) AS PRPS_TYPE_NM,
 				GETCDNM('PLACE1_CD', T.PLACE1_CD) AS PLACE1_NM,
-				GETCDNM('PLACE2_CD', T.PLACE2_CD) AS PLACE2_NM
+				GETCDNM('PLACE2_CD', T.PLACE2_CD) AS PLACE2_NM,
+				CASE
+					WHEN T.STATUS_CD &lt; '0400' THEN '20'
+					WHEN T.STATUS_CD &lt; '0700' THEN '30'
+					WHEN T.STATUS_CD = '0400' THEN '40'
+				END AS STEP_CD,
+				GETCDNM('PRPS_STEP_CD',
+				    CASE
+						WHEN T.STATUS_CD &lt; '0400' THEN '20'
+						WHEN T.STATUS_CD &lt; '0700' THEN '30'
+						WHEN T.STATUS_CD = '0700' THEN '40'
+					END
+				) AS STEP_NM
 		FROM   _TMP_SEQ T
 		WHERE  T."NO" &gt; (#{page} - 1) * #{size} AND T."NO" &lt;= #{page} * #{size}
 	</select>
@@ -117,5 +145,20 @@
 		FROM   _TMP
 	</select>
 
+	<!-- 신고 현황 > 진행스텝 현황 조회 -->
+	<select id="geStepStatus" resultType="MybatisMap">
+		SELECT	SUM(CASE WHEN P.STATUS_CD &lt; '0400' THEN 1 ELSE 0 END) AS STATUS_CD_10,
+				SUM(CASE WHEN P.STATUS_CD &lt; '0400' THEN 1 ELSE 0 END) AS STATUS_CD_20,
+				SUM(CASE WHEN P.STATUS_CD &gt;= '0400' AND P.STATUS_CD &lt; '0700' THEN 1 ELSE 0 END) AS STATUS_CD_30,
+				SUM(CASE WHEN P.STATUS_CD = '0700' THEN 1 ELSE 0 END) AS STATUS_CD_40
+		FROM SHEM_SAFETY.PROPOSAL P
+		<where>
+			<if test="place1Cd != null and place1Cd != ''">
+				AND P.PLACE1_CD = #{place1Cd}
+			</if>
+			AND P.DEL_YN = 'N'
+		</where>
+		ORDER BY P.PROPOSAL_SEQ DESC
+	</select>
 
 </mapper>

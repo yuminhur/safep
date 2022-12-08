@@ -55,4 +55,10 @@ public class ProposalServiceImpl implements ProposalService {
         return dao.selectOne("proposal.getListTotalCount", paramMap);
     }
 
+    // 신고 현황 > 진행스텝 현황 조회
+    @Override
+    public Map<String, Object> geStepStatus(Map<String, Object> paramMap) throws BizException {
+        return dao.selectOne("proposal.geStepStatus", paramMap);
+    }
+
 }

@@ -14,4 +14,6 @@ public interface ProposalService {
 
     int getListTotalCount(Map<String, Object> paramMap) throws BizException;
 
+    Map<String, Object> geStepStatus(Map<String, Object> paramMap) throws BizException;
+
 }

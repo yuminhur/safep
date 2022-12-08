@@ -100,4 +100,15 @@ public class PrpsApiController {
         return rtnMsg;
     }
 
+    // 신고 현황 > 진행스텝 현황 조회
+    @PostMapping("geStepStatus.sp")
+    public ApiRtnMsg<Map<String, Object>> geStepStatus(@RequestBody Map<String, Object> paramMap) throws BizException {
+        log.debug("#### 신고 현황 > 진행스텝 현황 조회 param: {}", paramMap);
+
+        ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
+        Map<String, Object> rtnMap = this.service.geStepStatus(paramMap);
+        rtnMsg.setRtnData(rtnMap);
+        return rtnMsg;
+    }
+
 }
