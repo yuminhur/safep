@@ -79,6 +79,19 @@ public class PrpsApiController {
         return rtnMsg;
     }
 
+
+    // 신고 현황 > 진행스텝 현황 조회
+    @PostMapping("getStepStatus.sp")
+    public ApiRtnMsg<Map<String, Object>> getStepStatus(@RequestBody Map<String, Object> paramMap) throws BizException {
+        log.debug("#### 신고 현황 > 진행스텝 현황 조회 param: {}", paramMap);
+
+        ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
+        Map<String, Object> rtnMap = this.service.getStepStatus(paramMap);
+        rtnMsg.setRtnData(rtnMap);
+        return rtnMsg;
+    }
+
+
     // 신고 현황 > 목록 조회
     @PostMapping("getList.sp")
     public ApiPagingRtnMsg<Map<String, Object>> getList(@RequestBody Map<String, Object> paramMap) throws BizException {
@@ -100,13 +113,14 @@ public class PrpsApiController {
         return rtnMsg;
     }
 
-    // 신고 현황 > 진행스텝 현황 조회
-    @PostMapping("geStepStatus.sp")
-    public ApiRtnMsg<Map<String, Object>> geStepStatus(@RequestBody Map<String, Object> paramMap) throws BizException {
-        log.debug("#### 신고 현황 > 진행스텝 현황 조회 param: {}", paramMap);
+    // 신고 현황 > 상세 팝업 > 상세 정보 조회
+    @PostMapping("getDetail.sp")
+    public ApiRtnMsg<Map<String, Object>> getDetail(@RequestBody Map<String, Object> paramMap) throws BizException {
+        log.debug("#### 신고 현황 > 상세 팝업 > 상세 정보 조회 param: {}", paramMap);
 
         ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
-        Map<String, Object> rtnMap = this.service.geStepStatus(paramMap);
+        Map<String, Object> rtnMap = new HashMap<>();
+        rtnMap.put("detail", this.service.getDetail(paramMap));
         rtnMsg.setRtnData(rtnMap);
         return rtnMsg;
     }

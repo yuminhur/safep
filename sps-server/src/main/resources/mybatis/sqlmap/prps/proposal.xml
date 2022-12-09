@@ -36,6 +36,22 @@
 		)
 	</insert>
 
+	<!-- 신고 현황 > 진행스텝 현황 조회 -->
+	<select id="getStepStatus" resultType="MybatisMap">
+		SELECT	SUM(CASE WHEN P.STATUS_CD &lt; '0400' THEN 1 ELSE 0 END) AS STATUS_CD_10,
+		SUM(CASE WHEN P.STATUS_CD &lt; '0400' THEN 1 ELSE 0 END) AS STATUS_CD_20,
+		SUM(CASE WHEN P.STATUS_CD &gt;= '0400' AND P.STATUS_CD &lt; '0700' THEN 1 ELSE 0 END) AS STATUS_CD_30,
+		SUM(CASE WHEN P.STATUS_CD = '0700' THEN 1 ELSE 0 END) AS STATUS_CD_40
+		FROM SHEM_SAFETY.PROPOSAL P
+		<where>
+			<if test="place1Cd != null and place1Cd != ''">
+				P.PLACE1_CD = #{place1Cd}
+			</if>
+			AND P.DEL_YN = 'N'
+		</where>
+		ORDER BY P.PROPOSAL_SEQ DESC
+	</select>
+
 	<!-- 신고 현황 > 목록 조회(sql) -->
 	<sql id="getProposalList">
 		WITH _TMP AS (
@@ -145,20 +161,61 @@
 		FROM   _TMP
 	</select>
 
-	<!-- 신고 현황 > 진행스텝 현황 조회 -->
-	<select id="geStepStatus" resultType="MybatisMap">
-		SELECT	SUM(CASE WHEN P.STATUS_CD &lt; '0400' THEN 1 ELSE 0 END) AS STATUS_CD_10,
-				SUM(CASE WHEN P.STATUS_CD &lt; '0400' THEN 1 ELSE 0 END) AS STATUS_CD_20,
-				SUM(CASE WHEN P.STATUS_CD &gt;= '0400' AND P.STATUS_CD &lt; '0700' THEN 1 ELSE 0 END) AS STATUS_CD_30,
-				SUM(CASE WHEN P.STATUS_CD = '0700' THEN 1 ELSE 0 END) AS STATUS_CD_40
-		FROM SHEM_SAFETY.PROPOSAL P
-		<where>
-			<if test="place1Cd != null and place1Cd != ''">
-				AND P.PLACE1_CD = #{place1Cd}
-			</if>
+	<!-- 신고 현황 > 상세 팝업 > 상세 정보 조회 -->
+	<select id="getDetail" resultType="MybatisMap">
+		 SELECT	P.PROPOSAL_SEQ,
+				P.USER_ID,
+				P.USER_NM,
+				P.EMP_NO,
+				P.COM_ORG_ID,
+				P.ORG_ID,
+				P.ORG_NM,
+				P.STATUS_CD,
+				GETCDNM('PRPS_PRCS_STAT_CD', P.STATUS_CD) AS STATUS_NM,
+				P.TEAM_NM,
+				P.CONTACT_NUMBER,
+				P.PRPS_TYPE_CD,
+				GETCDNM('PRPS_TYPE_CD', P.PRPS_TYPE_CD) AS PRPS_TYPE_NM,
+				P.PLACE1_CD,
+				GETCDNM('PLACE1_CD', P.PLACE1_CD) AS PLACE1_NM,
+				P.PLACE2_CD,
+				GETCDNM('PLACE2_CD', P.PLACE2_CD) AS PLACE2_NM,
+				P.PLACE_DETAIL,
+				P.TITLE,
+				P.CONTENT,
+				TO_CHAR(P.REG_DT, 'YYYY-MM-DD') AS REG_DT,
+				P.ACTION_ORG_ID,
+				P.ACTION_ORG_NM,
+				P.ACTION_USER_ID,
+				P.ACTION_USER_NM,
+				TO_CHAR(P.COMPLETE_DT, 'YYYY-MM-DD') AS COMPLETE_DT,
+				CASE
+					WHEN P.STATUS_CD &lt; '0400' THEN '20'
+					WHEN P.STATUS_CD &lt; '0700' THEN '30'
+					WHEN P.STATUS_CD = '0400' THEN '40'
+				END AS STEP_CD,
+				GETCDNM('PRPS_STEP_CD',
+						CASE
+							WHEN P.STATUS_CD &lt; '0400' THEN '20'
+							WHEN P.STATUS_CD &lt; '0700' THEN '30'
+							WHEN P.STATUS_CD = '0700' THEN '40'
+						END
+						) AS STEP_NM
+		   FROM SHEM_SAFETY.PROPOSAL P
+		  WHERE	P.PROPOSAL_SEQ = #{proposalSeq}
 			AND P.DEL_YN = 'N'
-		</where>
-		ORDER BY P.PROPOSAL_SEQ DESC
+	</select>
+
+	<!-- 신고 현황 > 상세 팝업 > 신고 건별 이미지 조회 -->
+	<select id="getImages" resultType="MybatisMap">
+		SELECT	PROPOSAL_SEQ,
+				TYPE_CD,
+				ORDER_NO,
+				SERVER_FILE_PATH,
+				SERVER_FILE_NM
+		FROM 	SHEM_SAFETY.PROPOSAL_IMAGE I
+		WHERE	I.PROPOSAL_SEQ = #{proposalSeq}
+		ORDER BY I.TYPE_CD, I.ORDER_NO
 	</select>
 
 </mapper>

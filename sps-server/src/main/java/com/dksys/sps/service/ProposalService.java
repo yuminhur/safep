@@ -10,10 +10,14 @@ public interface ProposalService {
 
     void register(Map<String, Object> paramMap, MultipartFile[] images) throws BizException;
 
+    Map<String, Object> getStepStatus(Map<String, Object> paramMap) throws BizException;
+
     List<Map<String, Object>> getList(Map<String, Object> paramMap) throws BizException;
 
     int getListTotalCount(Map<String, Object> paramMap) throws BizException;
 
-    Map<String, Object> geStepStatus(Map<String, Object> paramMap) throws BizException;
+    Map<String, Object> getDetail(Map<String, Object> paramMap) throws BizException;
+
+    List<Map<String, Object>> getImages(Map<String, Object> paramMap) throws BizException;
 
 }

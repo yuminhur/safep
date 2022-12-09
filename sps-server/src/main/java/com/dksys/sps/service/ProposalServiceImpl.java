@@ -40,7 +40,12 @@ public class ProposalServiceImpl implements ProposalService {
                 dao.insert("proposal.registerImage", map);
             }
         }
+    }
 
+    // 신고 현황 > 진행스텝 현황 조회
+    @Override
+    public Map<String, Object> getStepStatus(Map<String, Object> paramMap) throws BizException {
+        return dao.selectOne("proposal.getStepStatus", paramMap);
     }
 
     // 신고 현황 > 목록 조회
@@ -55,10 +60,18 @@ public class ProposalServiceImpl implements ProposalService {
         return dao.selectOne("proposal.getListTotalCount", paramMap);
     }
 
-    // 신고 현황 > 진행스텝 현황 조회
+    // 신고 현황 > 상세 팝업 > 상세 정보 조회
     @Override
-    public Map<String, Object> geStepStatus(Map<String, Object> paramMap) throws BizException {
-        return dao.selectOne("proposal.geStepStatus", paramMap);
+    public Map<String, Object> getDetail(Map<String, Object> paramMap) throws BizException {
+        Map<String, Object> detail =  dao.selectOne("proposal.getDetail", paramMap);
+        detail.put("images", this.dao.selectList("proposal.getImages", paramMap));
+        return detail;
+    }
+
+    // 신고 현황 > 상세 팝업 > 신고 건별 이미지 조회
+    @Override
+    public List<Map<String, Object>> getImages(Map<String, Object> paramMap) throws BizException {
+        return dao.selectList("proposal.getImages", paramMap);
     }
 
 }
