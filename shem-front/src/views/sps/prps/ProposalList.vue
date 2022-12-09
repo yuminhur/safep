@@ -112,8 +112,7 @@ export default {
 			]);
 		},
 		async initData() {
-			this.searchParam.size = 2;
-			// this.searchParam.size = this.paging.rowCount;
+			this.searchParam.size = this.paging.rowCount;
 		},
 		// 인덱스 목록 조회
 		async getStatus() {
