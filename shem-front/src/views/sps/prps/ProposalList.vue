@@ -2,7 +2,6 @@
 
 <script>
 import { SessionUtil } from '@/utils/sessionUtil.js';
-import { DateUtil } from '@/utils/dateUtil.js';
 
 import PrpsDetailPopup from '@/views/sps/prps/popup/prpsDetailPopup';
 import PrpsActionEditPopup from '@/views/sps/prps/popup/prpsActionEditPopup';
@@ -29,7 +28,7 @@ export default {
 			list: [],
 			searchParam: {
 				page: 1,
-				size: 10,
+				size: 20,
 				prpsTypeCd: 'ALL',
 				place1Cd: userInfo.prpsPlace1Cd,
 				place2Cd: 'ALL',
@@ -50,22 +49,6 @@ export default {
 			prpsDetailInfo: null,
 		};
 	},
-
-	mounted() {
-		this.init();
-	},
-	watch: {
-		'searchParam.place1Cd'(cd) {
-			if (cd !== 'ALL') {
-				this.ui.places2Options = this.commonCode.place2CdList.filter((o) => {
-					return o.cdVal === 'ALL' || o.filtVal1 === cd;
-				});
-			} else {
-				this.ui.places2Options = [...this.commonCode.place2CdList];
-			}
-			this.searchParam.place2Cd = this.ui.places2Options[0].cdVal;
-		},
-	},
 	computed: {
 		userInfo() {
 			return SessionUtil.getUserInfo();
@@ -81,6 +64,22 @@ export default {
 		isEmp() {
 			return this.userInfo?.memTypeCd === 'EMP';
 		},
+	},
+	watch: {
+		'searchParam.place1Cd'(cd) {
+			if (cd !== 'ALL') {
+				this.ui.places2Options = this.commonCode.place2CdList.filter((o) => {
+					return o.cdVal === 'ALL' || o.filtVal1 === cd;
+				});
+			} else {
+				this.ui.places2Options = [...this.commonCode.place2CdList];
+			}
+			this.searchParam.place2Cd = this.ui.places2Options[0].cdVal;
+		},
+	},
+
+	mounted() {
+		this.init();
 	},
 	methods: {
 		async init() {
@@ -118,8 +117,10 @@ export default {
 				),
 			]);
 		},
-		async initData() {},
-
+		async initData() {
+			this.searchParam.size = 2;
+			// this.searchParam.size = this.paging.rowCount;
+		},
 		// 인덱스 목록 조회
 		async getStatus() {
 			const p = {
@@ -141,7 +142,8 @@ export default {
 			);
 		},
 		// 목록 조회
-		async getList() {
+		async getList(page = 1) {
+			this.searchParam.page = page;
 			const p = {
 				...this.searchParam,
 				prpsTypeCd:
@@ -163,16 +165,13 @@ export default {
 			};
 			await this.doPost('/sps/api/proposal/getList.sp', p).then(
 				(response) => {
-					this.noDataBase = '';
-
 					if (response.data.rtnCd === '00') {
+						this.list = response.data.rtnData.resultList;
+						this.ui.totalCount = response.data.totalCount;
 						if (response.data.rtnData.resultList.length) {
-							let list = response.data.rtnData.resultList;
-							this.list = list;
-							this.ui.totalCount = response.data.totalCount;
+							this.noDataBase = '';
 						} else {
 							this.noDataBase = '조회된 데이터가 없습니다.';
-							this.list = [];
 						}
 					} else {
 						this.alert(response.data.rtnMsg);
@@ -187,12 +186,9 @@ export default {
 		},
 		// 페이징
 		onPage(event) {
-			this.searchParam.page = event.page;
-			this.getList(false);
-		},
-		//일자포맷('YYYY-MM-DD')
-		formatDt(data) {
-			return DateUtil.getDate(data);
+			console.log(event);
+			this.searchParam.size = event.rows;
+			this.getList(event.page + 1);
 		},
 		// 상세팝업 열기
 		openDetailPopup(row) {
@@ -317,16 +313,16 @@ export default {
 						option-value="cdVal"
 					/>
 				</li>
-				<li>
-					<span class="dot_text">진행상태</span><br />
-					<PDropdown
-						v-model="searchParam.stepCd"
-						placeholder="신고유형"
-						:options="commonCode.prpsStepCdList"
-						option-label="cdNm"
-						option-value="cdVal"
-					/>
-				</li>
+				<!--				<li>-->
+				<!--					<span class="dot_text">진행상태</span><br />-->
+				<!--					<PDropdown-->
+				<!--						v-model="searchParam.stepCd"-->
+				<!--						placeholder="신고유형"-->
+				<!--						:options="commonCode.prpsStepCdList"-->
+				<!--						option-label="cdNm"-->
+				<!--						option-value="cdVal"-->
+				<!--					/>-->
+				<!--				</li>-->
 				<li>
 					<span class="dot_text">조치부서</span><br />
 					<PInputText
@@ -385,7 +381,7 @@ export default {
 					<PButton
 						label="검색"
 						class="p-button-sm search_btn"
-						@click="getList"
+						@click="getList()"
 					/>
 				</li>
 			</ul>
@@ -396,10 +392,9 @@ export default {
 		>
 			<PDataTable
 				ref="table"
+				v-model:rows="searchParam.size"
 				:value="list"
-				v-model:rows="paging.rowCount"
 				data-key="proposalSeq"
-				:first="1"
 				:paginator="true"
 				:rows-per-page-options="paging.rowsPerPageOptions"
 				responsive-layout="scroll"
@@ -409,7 +404,7 @@ export default {
 				:total-records="ui.totalCount"
 				:resizable-columns="true"
 				:row-hover="true"
-				@page="onPage($event)"
+				@page="onPage"
 			>
 				<template #header>
 					<!--
