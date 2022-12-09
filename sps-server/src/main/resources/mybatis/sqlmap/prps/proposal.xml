@@ -114,10 +114,10 @@
 				AND P.ACTION_ORG_NM = #{actionOrgNm}
 				</if>
 				<if test="startDt != null and startDt != ''">
-				AND P.REG_DT &gt;= TO_DATE(#{startDt} || '00:00:00', 'YYYYMMDD HH24:MI:SS')
+				AND P.REG_DT &gt;= TO_DATE(#{startDt} || '00:00:00', 'YYYY-MM-DD HH24:MI:SS')
 				</if>
 				<if test="endDt != null and endDt != ''">
-				AND P.REG_DT &lt;= TO_DATE(#{endDt} || '00:00:00', 'YYYYMMDD HH24:MI:SS') + INTERVAL '1' DAY
+				AND P.REG_DT &lt;= TO_DATE(#{endDt} || '00:00:00', 'YYYY-MM-DD HH24:MI:SS') + INTERVAL '1' DAY
 				</if>
 			  	AND P.DEL_YN = 'N'
 			</where>
