@@ -3,13 +3,13 @@
 <script>
 import { SessionUtil } from '@/utils/sessionUtil.js';
 
-import PrpsDetailPopup from '@/views/sps/prps/popup/prpsDetailPopup';
+import ProposalDetailPopup from '@/views/sps/prps/popup/ProposalDetailPopup';
 import PrpsActionEditPopup from '@/views/sps/prps/popup/prpsActionEditPopup';
 import PrpsActionPopup from '@/views/sps/prps/popup/prpsActionPopup';
 
 export default {
 	components: {
-		PrpsDetailPopup,
+		ProposalDetailPopup,
 		PrpsActionEditPopup,
 		PrpsActionPopup,
 	},
@@ -38,7 +38,7 @@ export default {
 				actionOrgNm: null,
 				myProposalYn: 'Y',
 				myChargeYn: 'Y',
-				stepCd: 'ALL',
+				stepCd: '20',
 			},
 			commonCode: {
 				prpsTypeCdList: [], // 신고유형
@@ -46,20 +46,14 @@ export default {
 				place2CdList: [], // 라인
 				prpsStepCdList: [], // 라인
 			},
-			prpsDetailInfo: null,
+			popup: {
+				proposalSeq: null,
+			},
 		};
 	},
 	computed: {
 		userInfo() {
 			return SessionUtil.getUserInfo();
-		},
-		place2CdList() {
-			const list =
-				this.commonCode.place2CdList.find(
-					(o) => o.filtVal1 === this.searchParam.place1Cd,
-				)?.list ?? [];
-			console.log(list);
-			return list;
 		},
 		isEmp() {
 			return this.userInfo?.memTypeCd === 'EMP';
@@ -126,7 +120,7 @@ export default {
 			const p = {
 				place1Cd: this.userInfo.prpsPlace1Cd,
 			};
-			await this.doPost('/sps/api/proposal/geStepStatus.sp', p).then(
+			await this.doPost('/sps/api/proposal/getStepStatus.sp', p).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						this.ui.status = response.data.rtnData;
@@ -191,17 +185,12 @@ export default {
 			this.getList(event.page + 1);
 		},
 		// 상세팝업 열기
-		openDetailPopup(row) {
-			console.log(row);
-			this.prpsDetailInfo = row;
-			const cd = row.prpsPrcsStatCd;
-			if (cd >= 6) {
-				this.ui.isActionPopupOpen = true;
-			} else if (cd === 5) {
-				this.ui.isActionEditPopupOpen = true;
-			} else {
-				this.ui.isDetailPopupOpen = true;
-			}
+		openDetailPopup(data) {
+			console.log('open', data.proposalSeq);
+			this.popup.proposalSeq = data.proposalSeq;
+			// this.ui.isActionPopupOpen = true;
+			// this.ui.isActionEditPopupOpen = true;
+			this.ui.isDetailPopupOpen = true;
 		},
 	},
 };
@@ -488,21 +477,21 @@ export default {
 	</div>
 
 	<!-- 상세 팝업 -->
-	<PrpsDetailPopup
+	<ProposalDetailPopup
 		v-if="ui.isDetailPopupOpen"
-		:item="prpsDetailInfo"
+		:proposal-seq="popup.proposalSeq"
 		@close="ui.isDetailPopupOpen = false"
 	/>
 	<!-- 조치 팝업 -->
 	<PrpsActionEditPopup
 		v-if="ui.isActionEditPopupOpen"
-		:item="prpsDetailInfo"
+		:proposal-seq="popup.proposalSeq"
 		@close="ui.isActionEditPopupOpen = false"
 	/>
 	<!-- 조치 팝업 -->
 	<PrpsActionPopup
 		v-if="ui.isActionPopupOpen"
-		:item="prpsDetailInfo"
+		:proposal-seq="popup.proposalSeq"
 		@close="ui.isActionPopupOpen = false"
 	/>
 </template>
