@@ -125,7 +125,7 @@ export default {
 							/>
 							<PImage
 								v-if="item.images.length === 2"
-								:src="`/she_files/sps/images/${item.images[0].serverFileNm}`"
+								:src="`/she_files/sps/images/${item.images[1].serverFileNm}`"
 								alt="사진"
 								preview
 							/>
