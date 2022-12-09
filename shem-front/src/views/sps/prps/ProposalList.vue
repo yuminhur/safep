@@ -80,7 +80,6 @@ export default {
 			await this.initCodeList();
 			await this.initData();
 
-			this.getStatus();
 			this.getList();
 		},
 		async initCodeList() {
@@ -116,8 +115,9 @@ export default {
 		},
 		// 인덱스 목록 조회
 		async getStatus() {
+			const place1Cd = this.searchParam.place1Cd;
 			const p = {
-				place1Cd: this.userInfo.prpsPlace1Cd,
+				place1Cd: place1Cd === 'ALL' ? null : place1Cd,
 			};
 			await this.doPost('/sps/api/proposal/getStepStatus.sp', p).then(
 				(response) => {
@@ -136,6 +136,8 @@ export default {
 		},
 		// 목록 조회
 		async getList(page = 1) {
+			this.getStatus();
+
 			this.searchParam.page = page;
 			const p = {
 				...this.searchParam,

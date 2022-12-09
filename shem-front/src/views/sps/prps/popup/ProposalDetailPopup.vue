@@ -1,6 +1,8 @@
 <!-- 신고내용 상세 팝업 -->
 
 <script>
+import { SessionUtil } from '@/utils/sessionUtil.js';
+
 import PrpsstatTreePopup from '@/views/sps/prps/popup/prpsstatTreePopup.vue';
 
 export default {
@@ -8,6 +10,7 @@ export default {
 	props: {
 		proposalSeq: null,
 	},
+	emits: ['close'],
 	data() {
 		return {
 			item: null,
@@ -16,7 +19,31 @@ export default {
 			},
 		};
 	},
-	emits: ['close'],
+	computed: {
+		userInfo() {
+			return SessionUtil.getUserInfo();
+		},
+		// 내 신고건인지
+		isMyProposal() {
+			return this.item.userId === this.userInfo.userId;
+		},
+		// 신고 철회 버튼(담당자 지정 전까지 가능)
+		isShowWithdrawBtn() {
+			return this.isMyProposal && this.item.statusCd < '0400';
+		},
+		// 반려 버튼
+		isShowRejectBtn() {
+			return this.isMyProposal && this.item.statusCd < '0400';
+		},
+		// 조치부서 배정 버튼
+		isShowTeamAssignBtn() {
+			return this.isMyProposal && this.item.statusCd < '0400';
+		},
+		// 신고 철회(담당자 지정 전까지 가능)
+		isShowUserAssignBtn() {
+			return this.isMyProposal && this.item.statusCd < '0400';
+		},
+	},
 	mounted() {
 		this.getDetail();
 	},
@@ -29,6 +56,7 @@ export default {
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						this.item = response.data.rtnData.detail;
+						console.log(this.item);
 					} else {
 						this.alert(response.data.rtnMsg);
 					}
@@ -54,7 +82,7 @@ export default {
 </script>
 
 <template>
-	<div class="popup_wrap prpspops" v-if="item != null">
+	<div v-if="item != null" class="popup_wrap prpspops">
 		<div class="popup_box center">
 			<a href="#none" class="popup_close" @click.prevent="close">
 				<i class="pi pi-times" style="font-size: 24px"></i>
@@ -141,33 +169,33 @@ export default {
 						<th>조치자</th>
 						<td colspan="5" class="report_table">
 							{{ item.actionUserNm }}
-							<a class="report_view" v-if="true">담당자 변경</a>
+							<a v-if="true" class="report_view">담당자 변경</a>
 						</td>
 					</tr>
 				</tbody>
 			</table>
 			<PButton
+				v-if="isShowWithdrawBtn"
 				label="신고철회"
 				class="p-button-sm search_btn stat_btn"
-				v-if="item.prpsPrcsStatCd === 0"
 				@click="withdraw"
 			/>
 			<PButton
+				v-if="isShowTeamAssignBtn"
 				label="담당팀 배정"
 				class="p-button-sm search_btn stat_btn"
-				v-if="item.prpsPrcsStatCd === 1"
 				@click="ui.isOrgPopupOpen = true"
 			/>
 			<PButton
+				v-if="isShowRejectBtn"
 				label="반려"
 				class="p-button-sm registration_btn"
 				style="margin-right: 5px; margin-left: 5px; padding: 0.3rem 0.875rem"
-				v-if="item.prpsPrcsStatCd === 1"
 			/>
 			<PButton
+				v-if="isShowUserAssignBtn"
 				label="조치자 배정"
 				class="p-button-sm search_btn stat_btn"
-				v-if="item.prpsPrcsStatCd === 2"
 				@click="ui.isOrgPopupOpen = true"
 			/>
 		</div>

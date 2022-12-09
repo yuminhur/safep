@@ -1,7 +1,7 @@
 export default [
 	// 신고하기
 	{
-		path: '/sps/prps/prpsReg',
+		path: '/sps/proposal/register',
 		name: 'ProposalRegister',
 		component: () => import('@/views/sps/prps/ProposalRegister.vue'),
 		meta: {
