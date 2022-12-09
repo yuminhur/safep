@@ -398,7 +398,7 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .p-fileupload-row > div:nth-child(4){position: none;}
 
 /*제안현황*/
-.prpsstat .period {width:210px !important;}
+.prpsstat .period {width:160px !important;}
 .prpsstat .checkbox_list {margin-top:29px;}
 .prpsstat .checkbox_list > div > div {float:left;}
 .prpsstat .checkbox_list > div > div:last-child {margin-left:10px;margin-right:0px;}

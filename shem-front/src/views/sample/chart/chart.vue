@@ -183,10 +183,10 @@ export default {
 
             $this.doughnutChart = {
                 data: {
-                    labels : ['비만지수', ''],
+                    labels : ['부산공장', ''],
                     datasets: [{
-                        data: [87, 13],
-                        backgroundColor: ['#41B883', '#FFFFFF']
+                        data: [60, 40],
+                        backgroundColor: ['#41B883', '#333333']
                     }],
                     doughnutLabel: {
                         text: '87',
