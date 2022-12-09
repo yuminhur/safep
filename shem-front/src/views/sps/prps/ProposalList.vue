@@ -15,8 +15,11 @@ export default {
 		PrpsActionPopup,
 	},
 	data() {
+		const userInfo = SessionUtil.getUserInfo();
+		const now = new Date();
 		return {
 			ui: {
+				places2Options: [],
 				isDetailPopupOpen: false,
 				isActionEditPopupOpen: false,
 				isActionPopupOpen: false,
@@ -27,23 +30,22 @@ export default {
 			searchParam: {
 				page: 1,
 				size: 10,
-				prpsTypeCd: '10',
-				place1Cd: null,
-				place2Cd: null,
-				title: 'test',
-				startDt: null,
-				endDt: null,
-				actionOrgId: null,
+				prpsTypeCd: 'ALL',
+				place1Cd: userInfo.prpsPlace1Cd,
+				place2Cd: 'ALL',
+				title: '',
+				startDt: new Date(now.setMonth(now.getMonth() - 1)),
+				endDt: new Date(),
+				actionOrgNm: null,
 				myProposalYn: 'Y',
 				myChargeYn: 'Y',
+				stepCd: 'ALL',
 			},
 			commonCode: {
-				prpsStatList: [], //신고_현황_리스트
-
 				prpsTypeCdList: [], // 신고유형
 				place1CdList: [], // 장소
 				place2CdList: [], // 라인
-				prpsPrcsStatList: [], //신고_진행_상태_리스트
+				prpsStepCdList: [], // 라인
 			},
 			prpsDetailInfo: null,
 		};
@@ -53,11 +55,16 @@ export default {
 		this.init();
 	},
 	watch: {
-		// 'searchParam.startDt'(newVal) {
-		// 	if (this.searchParam.endDt < newVal) {
-		// 		this.searchParam.endDt = newVal;
-		// 	}
-		// },
+		'searchParam.place1Cd'(cd) {
+			if (cd !== 'ALL') {
+				this.ui.places2Options = this.commonCode.place2CdList.filter((o) => {
+					return o.cdVal === 'ALL' || o.filtVal1 === cd;
+				});
+			} else {
+				this.ui.places2Options = [...this.commonCode.place2CdList];
+			}
+			this.searchParam.place2Cd = this.ui.places2Options[0].cdVal;
+		},
 	},
 	computed: {
 		userInfo() {
@@ -77,46 +84,42 @@ export default {
 	},
 	methods: {
 		async init() {
+			await this.initCodeList();
 			await this.initData();
-			this.initCodeList();
-
-			this.searchParam.place1Cd = this.userInfo.prpsPlace1Cd;
 
 			this.getStatus();
 			this.getList();
 		},
-		async initData() {
-			//사용자_ID
-			this.searchParam.userId = SessionUtil.getUserInfo().userId;
-			//Calender initDt
-			this.searchParam.todayDt = new Date();
-			this.searchParam.lastMonth = new Date();
-			this.searchParam.endDt = new Date();
-			this.searchParam.startDt = new Date(
-				this.searchParam.lastMonth.setMonth(
-					this.searchParam.lastMonth.getMonth() - 1,
+		async initCodeList() {
+			await Promise.all([
+				this.getCmonCdList(
+					'PRPS_TYPE_CD',
+					this.commonCode.prpsTypeCdList,
+					null,
+					'ALL',
 				),
-			);
+				this.getCmonCdList(
+					'PLACE1_CD',
+					this.commonCode.place1CdList,
+					null,
+					'ALL',
+				),
+				this.getCmonCdList(
+					'PLACE2_CD',
+					this.commonCode.place2CdList,
+					null,
+					'ALL',
+				),
+				this.getCmonCdList(
+					'PRPS_STEP_CD',
+					this.commonCode.prpsStepCdList,
+					null,
+					'ALL',
+				),
+			]);
 		},
-		initCodeList() {
-			// 장소_리스트
-			// this.getCmonCdList('WORK_AREA_CD', this.commonCode.workAreaList);
-			// 신고_진행_상태_리스트
-			this.getCmonCdList(
-				'PRPS_PRCS_STAT_CD',
-				this.commonCode.prpsPrcsStatList,
-				null,
-				'Y',
-			);
-			this.getCmonCdList(
-				'PRPS_TYPE_CD',
-				this.commonCode.prpsTypeCdList,
-				null,
-				'Y',
-			);
-			this.getCmonCdList('PLACE1_CD', this.commonCode.place1CdList, null, 'Y');
-			this.getCmonCdList('PLACE2_CD', this.commonCode.place2CdList, null, 'Y');
-		},
+		async initData() {},
+
 		// 인덱스 목록 조회
 		async getStatus() {
 			const p = {
@@ -141,6 +144,20 @@ export default {
 		async getList() {
 			const p = {
 				...this.searchParam,
+				prpsTypeCd:
+					this.searchParam.prpsTypeCd === 'ALL'
+						? null
+						: this.searchParam.prpsTypeCd,
+				place1Cd:
+					this.searchParam.place1Cd === 'ALL'
+						? null
+						: this.searchParam.place1Cd,
+				place2Cd:
+					this.searchParam.place2Cd === 'ALL'
+						? null
+						: this.searchParam.place2Cd,
+				stepCd:
+					this.searchParam.stepCd === 'ALL' ? null : this.searchParam.stepCd,
 				startDt: this.getDateFormat2(this.searchParam.startDt),
 				endDt: this.getDateFormat2(this.searchParam.endDt),
 			};
@@ -152,10 +169,10 @@ export default {
 						if (response.data.rtnData.resultList.length) {
 							let list = response.data.rtnData.resultList;
 							this.list = list;
-							console.log(this.list);
 							this.ui.totalCount = response.data.totalCount;
 						} else {
 							this.noDataBase = '조회된 데이터가 없습니다.';
+							this.list = [];
 						}
 					} else {
 						this.alert(response.data.rtnMsg);
@@ -202,7 +219,13 @@ export default {
 				<div class="prgrs_report"></div>
 				<div>
 					<span>신고</span>
-					<a href="#">
+					<a
+						href="#"
+						@click.prevent="
+							searchParam.stepCd = '10';
+							getList();
+						"
+					>
 						<b>{{ ui.status.statusCd10 }}</b> 건
 					</a>
 				</div>
@@ -211,7 +234,13 @@ export default {
 				<div class="prgrs_accept"></div>
 				<div>
 					<span>접수</span>
-					<a href="#">
+					<a
+						href="#"
+						@click.prevent="
+							searchParam.stepCd = '20';
+							getList();
+						"
+					>
 						<b>{{ ui.status.statusCd20 }}</b> 건
 					</a>
 				</div>
@@ -220,7 +249,13 @@ export default {
 				<div class="prgrs_action"></div>
 				<div>
 					<span>조치</span>
-					<a href="#">
+					<a
+						href="#"
+						@click.prevent="
+							searchParam.stepCd = '30';
+							getList();
+						"
+					>
 						<b>{{ ui.status.statusCd30 }}</b> 건
 					</a>
 				</div>
@@ -229,7 +264,13 @@ export default {
 				<div class="prgrs_completion"></div>
 				<div>
 					<span>완료</span>
-					<a href="#">
+					<a
+						href="#"
+						@click.prevent="
+							searchParam.stepCd = '40';
+							getList();
+						"
+					>
 						<b>{{ ui.status.statusCd40 }}</b> 건
 					</a>
 				</div>
@@ -261,7 +302,7 @@ export default {
 					<PDropdown
 						v-model="searchParam.place2Cd"
 						placeholder="장소"
-						:options="commonCode.place2CdList"
+						:options="ui.places2Options"
 						option-label="cdNm"
 						option-value="cdVal"
 					/>
@@ -272,6 +313,16 @@ export default {
 						v-model="searchParam.prpsTypeCd"
 						placeholder="신고유형"
 						:options="commonCode.prpsTypeCdList"
+						option-label="cdNm"
+						option-value="cdVal"
+					/>
+				</li>
+				<li>
+					<span class="dot_text">진행상태</span><br />
+					<PDropdown
+						v-model="searchParam.stepCd"
+						placeholder="신고유형"
+						:options="commonCode.prpsStepCdList"
 						option-label="cdNm"
 						option-value="cdVal"
 					/>

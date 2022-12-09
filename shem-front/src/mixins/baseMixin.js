@@ -236,24 +236,24 @@ const baseMixin = {
 			await this.doPost('/cmon/code/searchCmonCdList.sm', params).then(
 				function (response) {
 					if (response.data.rtnCd === '00') {
-						var dataList = response.data.rtnData.result;
+						const dataList = response.data.rtnData.result;
 						if (Array.isArray(arrayObject)) {
-							const dataCnt = dataList.length;
-							let m = 0;
-
-							for (m = 0; m < dataCnt; m++) {
+							dataList.forEach((o) => {
 								arrayObject.push({
-									cdVal: dataList[m].cdVal,
-									cdNm: dataList[m].cdNm,
-									sortOrd: dataList[m].sortOrd,
+									cdVal: o.cdVal,
+									cdNm: o.cdNm,
+									sortOrd: o.sortOrd,
+									filtVal1: o.filtVal1,
 								});
-							}
+							});
 						}
 						if (typeof callback === 'function') {
 							callback(dataList);
 						}
 						if (allAddYn === 'Y') {
 							arrayObject.unshift({ cdVal: '', cdNm: '전체' });
+						} else if (allAddYn === 'ALL') {
+							arrayObject.unshift({ cdVal: 'ALL', cdNm: '전체' });
 						}
 					} else {
 						return arrayObject;
@@ -261,22 +261,12 @@ const baseMixin = {
 				},
 			);
 		},
-		/*
-    doPost: function(opt) {
-        AjaxUtil.post(opt);
-    },
-    doGet: function(opt) {
-        AjaxUtil.get(opt);
-    },
-    */
-
 		doPost: function (url, data) {
 			return axios.post(url, data);
 		},
 		doGet: function (url, data) {
 			return axios.get(url, data);
 		},
-
 		doPostForm: function (url, data) {
 			return axios.postForm(url, data, {
 				headers: {
@@ -294,7 +284,6 @@ const baseMixin = {
 					fileNm = temp[0] + '.' + 'xls';
 				}
 			}
-
 			axios
 				.post(url, data, {
 					responseType: 'blob',

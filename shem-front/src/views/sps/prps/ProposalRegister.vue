@@ -7,6 +7,7 @@ export default {
 		return {
 			ui: {
 				agreeYn: 'N', // 동의여부
+				places2Options: [],
 			},
 			params: {
 				prpsNo: '',
@@ -14,30 +15,47 @@ export default {
 			},
 			beforeImages: [],
 			proposal: null,
+			commonCode: {
+				prpsTypeCdList: [], // 신고유형
+				place1CdList: [], // 장소
+				place2CdList: [], // 라인
+			},
 		};
 	},
 	computed: {
 		userInfo() {
 			return SessionUtil.getUserInfo();
 		},
-		places2() {
-			const list =
-				this.PLACES_2.find((o) => o.parentCode === this.proposal.place1Cd)
-					?.list ?? [];
-			console.log(list);
-			return list;
-		},
 		isEmp() {
 			return this.userInfo?.memTypeCd === 'EMP';
 		},
 	},
-	watch: {},
-	mounted: function () {
+	watch: {
+		'proposal.place1Cd'(cd) {
+			if (cd) {
+				this.ui.places2Options = this.commonCode.place2CdList.filter((o) => {
+					return o.filtVal1 === this.proposal.place1Cd;
+				});
+				this.proposal.place2Cd = this.ui.places2Options[0].cdVal;
+			} else {
+				this.ui.places2Options = [];
+			}
+		},
+	},
+	mounted() {
 		this.init();
 	},
 	methods: {
-		init() {
+		async init() {
+			await this.initCodeList();
 			this.initData();
+		},
+		async initCodeList() {
+			await Promise.all([
+				this.getCmonCdList('PRPS_TYPE_CD', this.commonCode.prpsTypeCdList),
+				this.getCmonCdList('PLACE1_CD', this.commonCode.place1CdList),
+				this.getCmonCdList('PLACE2_CD', this.commonCode.place2CdList),
+			]);
 		},
 		initData() {
 			const user = SessionUtil.getUserInfo();
@@ -69,10 +87,10 @@ export default {
 				prpsTypeCd: '10', // 신고유형
 				place1Cd: '', // 장소코드
 				place2Cd: '', // 라인코드
-				placeDetail: 'A4동 중앙통로 소화관', // 상세장소
-				title: 'A4동 중앙통로 소화관 배관 충돌개선.', // 제목
+				placeDetail: '테스트. A4동 중앙통로 소화관', // 상세장소
+				title: '테스트. A4동 중앙통로 소화관 배관 충돌개선.', // 제목
 				content:
-					'A4동 중앙통로 소화관 배관이 도로변으로 돌출되어 있어, 지나가는 차량이나 지게차 등에 의해 하단부가 긁힌 흔적으로 도색이 벗겨져있습니다.\n' +
+					'테스트 내용. A4동 중앙통로 소화관 배관이 도로변으로 돌출되어 있어, 지나가는 차량이나 지게차 등에 의해 하단부가 긁힌 흔적으로 도색이 벗겨져있습니다.\n' +
 					'     이는 자칫하면 배관 손상으로 이어질 수 있습니다', // 신고사항
 				regDt: null,
 				delYn: 'N',
@@ -113,13 +131,13 @@ export default {
 			const p = this.proposal;
 			let b = true;
 
-			if (!p.userId || !p.userNm) {
+			if (!p.userId || !p.userNm.trim()) {
 				this.alert('신고자를 입력해 주세요.');
 				b = false;
-			} else if (!p.orgId || !p.orgNm || !p.teamNm) {
+			} else if (!p.orgId || !p.orgNm || !p.teamNm.trim()) {
 				this.alert('소속을 입력해 주세요.');
 				b = false;
-			} else if (!p.contactNumber) {
+			} else if (!p.contactNumber.trim()) {
 				this.alert('연락처를 입력해 주세요.');
 				b = false;
 			} else if (!p.prpsTypeCd) {
@@ -131,13 +149,13 @@ export default {
 			} else if (!p.place2Cd) {
 				this.alert('라인을 선택해 주세요.');
 				b = false;
-			} else if (!p.placeDetail) {
+			} else if (!p.placeDetail.trim()) {
 				this.alert('상세장소를 입력해 주세요.');
 				b = false;
-			} else if (!p.title) {
+			} else if (!p.title.trim()) {
 				this.alert('제목을 입력해 주세요.');
 				b = false;
-			} else if (!p.content) {
+			} else if (!p.content.trim()) {
 				this.alert('신고사항을 입력해 주세요.');
 				b = false;
 			} else if (!this.beforeImages.length) {
@@ -167,7 +185,7 @@ export default {
 </script>
 
 <template>
-	<div class="cont" v-if="proposal">
+	<div v-if="proposal" class="cont">
 		<div class="w1200">
 			<div class="tit_a center">신고하기</div>
 			<br />
@@ -200,19 +218,10 @@ export default {
 					</colgroup>
 					<tbody>
 						<tr>
-							<!--              this.proposal.prprDvsnOrgId = userInfo.orgId;-->
-							<!--              this.proposal.prprDvsnOrgNm = userInfo.orgNm;-->
-							<!--              this.proposal.prprMailAddr = userInfo.email;-->
-							<!--              this.proposal.prpsUserId = userInfo.userId;-->
-							<!--              this.proposal.prpsUserNm = userInfo.empNm;-->
-							<!--              this.proposal.blngOrgNm1 = userInfo.blngOrgNm1;-->
-							<!--              this.proposal.blngOrgNm2 = userInfo.blngOrgNm2;-->
-							<!--              this.proposal.blngOrgNm3 = userInfo.blngOrgNm3;-->
-
 							<th>신고자 <b>*</b></th>
 							<td>
 								<PInputText
-									v-model="proposal.userNm"
+									v-model.trim="proposal.userNm"
 									type="text"
 									:disabled="isEmp"
 								/>
@@ -220,7 +229,7 @@ export default {
 							<th>소속 <b>*</b></th>
 							<td>
 								<PInputText
-									v-model="proposal.teamNm"
+									v-model.trim="proposal.teamNm"
 									type="text"
 									:disabled="isEmp"
 								/>
@@ -262,9 +271,9 @@ export default {
 							<td>
 								<PDropdown
 									v-model="proposal.place1Cd"
-									:options="PLACES_1"
-									option-label="name"
-									option-value="code"
+									:options="commonCode.place1CdList"
+									option-label="cdNm"
+									option-value="cdVal"
 									placeholder="사업장 선택"
 								/>
 							</td>
@@ -272,9 +281,9 @@ export default {
 							<td>
 								<PDropdown
 									v-model="proposal.place2Cd"
-									:options="places2"
-									option-label="name"
-									option-value="code"
+									:options="ui.places2Options"
+									option-label="cdNm"
+									option-value="cdVal"
 									placeholder="라인 선택"
 								/>
 							</td>
