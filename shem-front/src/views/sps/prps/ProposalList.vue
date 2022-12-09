@@ -153,8 +153,8 @@ export default {
 						: this.searchParam.place2Cd,
 				stepCd:
 					this.searchParam.stepCd === 'ALL' ? null : this.searchParam.stepCd,
-				startDt: this.getDateFormat2(this.searchParam.startDt),
-				endDt: this.getDateFormat2(this.searchParam.endDt),
+				startDt: this.getDateFormat(this.searchParam.startDt),
+				endDt: this.getDateFormat(this.searchParam.endDt),
 			};
 			await this.doPost('/sps/api/proposal/getList.sp', p).then(
 				(response) => {
