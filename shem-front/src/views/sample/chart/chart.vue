@@ -65,7 +65,7 @@
         </div>
     </div>
 
-    <div class="row">
+    <div class="row" style="width:500px">
         <div class="col-lg-12 mb-4">
             <div class="card shadow mb-4">
 
@@ -185,12 +185,12 @@ export default {
                 data: {
                     labels : ['부산공장', ''],
                     datasets: [{
-                        data: [60, 40],
-                        backgroundColor: ['#41B883', '#333333']
+                        data: [50, 40, 10],
+                        backgroundColor: ['#41B883', '#333333', '#002452']
                     }],
                     doughnutLabel: {
-                        text: '87',
-                        color: '#41B883',
+                        text: '부산공장',
+                        color: '#333333',
                         font: {
                             size: '40',
                             family: 'Arial, Helvetica, sans-serif',

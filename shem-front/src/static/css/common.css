@@ -512,5 +512,7 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 
 /*이미지 프리뷰*/
 .table_imgs .p-image img {width:198px;height:180px;}
-.table_imgs .p-image:nth-child(2n) {float:right;}
+.table_imgs .p-image:after {clear:both;display:block;content:''}
+.table_imgs .p-image:first-child {float:left;}
+.table_imgs .p-image:nth-child(2n) {float:left;margin-left:10px !important;}
 .table_imgs .p-component {font-size:0rem !important;}
