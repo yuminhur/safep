@@ -260,6 +260,7 @@
 	<update id="updateCompleted">
 		UPDATE SHEM_SAFETY.PROPOSAL SET
 				STATUS_CD = '0700',
+				COMPLETE_DT = CURRENT_TIMESTAMP,
 				UPDATE_DT = CURRENT_TIMESTAMP,
 				UPDATE_ID = #{userId}
 		WHERE	PROPOSAL_SEQ = #{proposalSeq}
