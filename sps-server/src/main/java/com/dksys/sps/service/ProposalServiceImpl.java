@@ -34,7 +34,6 @@ public class ProposalServiceImpl implements ProposalService {
             for (Map<String, Object> map : imageList) {
                 map.put("proposalSeq", seq);
                 map.put("typeCd", "10");
-                map.put("createDt", paramMap.get("createDt"));
                 map.put("createId", paramMap.get("createId"));
 
                 dao.insert("proposal.registerImage", map);
@@ -86,6 +85,35 @@ public class ProposalServiceImpl implements ProposalService {
     public void updateActionUser(Map<String, Object> paramMap) throws BizException {
         // TODO: 히스토리 dao.insert
         dao.update("proposal.updateActionUser", paramMap);
+    }
+
+    // 조치내용 등록
+    @Override
+    public void updateActionDetail(Map<String, Object> paramMap, MultipartFile[] images) throws BizException {
+        dao.update("proposal.updateActionDetail", paramMap);
+
+        if (images != null && images.length > 0) {
+            List<Map<String, Object>> imageList = this.fileService.uploadImages(images);
+            for (Map<String, Object> map : imageList) {
+                map.put("proposalSeq", paramMap.get("proposalSeq"));
+                map.put("typeCd", "20");
+                map.put("createId", paramMap.get("userId"));
+
+                dao.insert("proposal.registerImage", map);
+            }
+        }
+    }
+
+    // 조치내용 등록
+    @Override
+    public void updateActionOrgApproved(Map<String, Object> paramMap) throws BizException {
+        dao.update("proposal.updateActionOrgApproved", paramMap);
+    }
+
+    // 조치내용 등록
+    @Override
+    public void updateCompleted(Map<String, Object> paramMap) throws BizException {
+        dao.update("proposal.updateCompleted", paramMap);
     }
 
 }

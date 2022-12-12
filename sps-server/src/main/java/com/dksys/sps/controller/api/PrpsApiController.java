@@ -65,7 +65,7 @@ public class PrpsApiController {
 
         Date now = new Date();
 
-        paramMap.put("statusCd", "0100");
+        paramMap.put("statusCd", "0200");
         paramMap.put("regDt", now);
         paramMap.put("delYn", "N");
         paramMap.put("createDt", now);
@@ -78,7 +78,6 @@ public class PrpsApiController {
         ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
         return rtnMsg;
     }
-
 
     // 신고 현황 > 진행스텝 현황 조회
     @PostMapping("getStepStatus.sp")
@@ -150,6 +149,42 @@ public class PrpsApiController {
         this.service.updateActionUser(paramMap);
 
         rtnMsg.setRtnData(rtnMap);
+        return rtnMsg;
+    }
+
+    // 조치내용 등록
+    @PostMapping(value = "updateActionDetail.sp")
+    public ApiRtnMsg<Map<String, Object>> updateActionDetail(@RequestParam Map<String, Object> paramMap, @RequestPart MultipartFile[] images) throws BizException {
+        SessionVO session = GEUtil.getSessionVO();
+        paramMap.put("userId", session.getUserId());
+
+        log.debug("#### 조치내용 등록 paramMap: \n{}", paramMap);
+
+        this.service.updateActionDetail(paramMap, images);
+
+        ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
+        return rtnMsg;
+    }
+
+    @PostMapping(value = "updateActionOrgApproved.sp")
+    public ApiRtnMsg<Map<String, Object>> updateActionOrgApproved(@RequestBody Map<String, Object> paramMap) throws BizException {
+        SessionVO session = GEUtil.getSessionVO();
+        paramMap.put("userId", session.getUserId());
+
+        this.service.updateActionOrgApproved(paramMap);
+
+        ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
+        return rtnMsg;
+    }
+
+    @PostMapping(value = "updateCompleted.sp")
+    public ApiRtnMsg<Map<String, Object>> updateCompleted(@RequestBody Map<String, Object> paramMap) throws BizException {
+        SessionVO session = GEUtil.getSessionVO();
+        paramMap.put("userId", session.getUserId());
+
+        this.service.updateCompleted(paramMap);
+
+        ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
         return rtnMsg;
     }
 

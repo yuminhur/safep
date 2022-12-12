@@ -32,7 +32,7 @@
 			CREATE_DT, CREATE_ID
 		) VALUES (
 			#{proposalSeq}, #{typeCd}, #{orderNo}, #{serverFilePath}, #{serverFileNm},
-			#{createDt}, #{createId}
+			CURRENT_TIMESTAMP, #{createId}
 		)
 	</insert>
 
@@ -70,28 +70,28 @@
 				   P.PLACE2_CD,
 				   P.PLACE_DETAIL,
 				   P.TITLE,
-				   P.CONTENT,
 				   TO_CHAR(P.REG_DT, 'YYYY-MM-DD') AS REG_DT,
 				   P.ACTION_ORG_ID,
 				   P.ACTION_ORG_NM,
 				   P.ACTION_USER_ID,
 				   P.ACTION_USER_NM,
+				   TO_CHAR(P.ACTION_DT, 'YYYY-MM-DD') AS ACTION_DT,
 				   TO_CHAR(P.COMPLETE_DT, 'YYYY-MM-DD') AS COMPLETE_DT
-			FROM SHEM_SAFETY.PROPOSAL P
-			<where>
+			   FROM	SHEM_SAFETY.PROPOSAL P
+			  WHERE	P.STATUS_CD &gt;= '0200'
 				<if test="stepCd != null and stepCd != ''">
 					<choose>
 						<when test='stepCd == "10"'>
-					P.STATUS_CD &lt; '0400'
+					AND P.STATUS_CD &lt; '0400'
 						</when>
 						<when test='stepCd == "20"'>
-					P.STATUS_CD &lt; '0400'
+					AND P.STATUS_CD &lt; '0400'
 						</when>
 						<when test='stepCd == "30"'>
-					P.STATUS_CD &gt;= '0400' AND P.STATUS_CD &lt; '0700'
+					AND P.STATUS_CD &gt;= '0400' AND P.STATUS_CD &lt; '0700'
 						</when>
 						<when test='stepCd == "40"'>
-					P.STATUS_CD = '0700'
+					AND P.STATUS_CD = '0700'
 						</when>
 					</choose>
 				</if>
@@ -120,7 +120,6 @@
 				AND P.REG_DT &lt;= TO_DATE(#{endDt} || '00:00:00', 'YYYY-MM-DD HH24:MI:SS') + INTERVAL '1' DAY
 				</if>
 			  	AND P.DEL_YN = 'N'
-			</where>
 			ORDER BY P.PROPOSAL_SEQ DESC
 		)
 	</sql>
@@ -188,6 +187,8 @@
 				P.ACTION_ORG_NM,
 				P.ACTION_USER_ID,
 				P.ACTION_USER_NM,
+				TO_CHAR(P.ACTION_DT, 'YYYY-MM-DD') AS ACTION_DT,
+				P.ACTION_CONTENT,
 				TO_CHAR(P.COMPLETE_DT, 'YYYY-MM-DD') AS COMPLETE_DT,
 				CASE
 					WHEN P.STATUS_CD &lt; '0400' THEN '20'
@@ -236,6 +237,32 @@
 			UPDATE_DT = CURRENT_TIMESTAMP,
 			UPDATE_ID = #{userId}
 		  WHERE	PROPOSAL_SEQ = #{proposalSeq}
+	</update>
+
+	<update id="updateActionDetail">
+		UPDATE SHEM_SAFETY.PROPOSAL SET
+			STATUS_CD = '0500',
+			ACTION_DT = CURRENT_TIMESTAMP,
+			ACTION_CONTENT = #{actionContent},
+			UPDATE_DT = CURRENT_TIMESTAMP,
+			UPDATE_ID = #{userId}
+		  WHERE	PROPOSAL_SEQ = #{proposalSeq}
+	</update>
+
+	<update id="updateActionOrgApproved">
+		UPDATE SHEM_SAFETY.PROPOSAL SET
+				STATUS_CD = '0600',
+				UPDATE_DT = CURRENT_TIMESTAMP,
+				UPDATE_ID = #{userId}
+		WHERE	PROPOSAL_SEQ = #{proposalSeq}
+	</update>
+
+	<update id="updateCompleted">
+		UPDATE SHEM_SAFETY.PROPOSAL SET
+				STATUS_CD = '0700',
+				UPDATE_DT = CURRENT_TIMESTAMP,
+				UPDATE_ID = #{userId}
+		WHERE	PROPOSAL_SEQ = #{proposalSeq}
 	</update>
 
 </mapper>
