@@ -1,3 +1,5 @@
+<!-- 신고 등록 -->
+
 <script>
 import { SessionUtil } from '@/utils/sessionUtil.js';
 
@@ -9,11 +11,7 @@ export default {
 				agreeYn: 'N', // 동의여부
 				places2Options: [],
 			},
-			params: {
-				prpsNo: '',
-				prpsPrcsStatCd: '00',
-			},
-			beforeImages: [],
+			images: [],
 			proposal: null,
 			commonCode: {
 				prpsTypeCdList: [], // 신고유형
@@ -114,7 +112,7 @@ export default {
 				}
 			}
 
-			this.beforeImages.forEach((file) => formData.append('images', file));
+			this.images.forEach((file) => formData.append('images', file));
 
 			await this.doPostForm('/sps/api/proposal/register.sp', formData).then(
 				(response) => {
@@ -158,7 +156,7 @@ export default {
 			} else if (!p.content.trim()) {
 				this.alert('신고사항을 입력해 주세요.');
 				b = false;
-			} else if (!this.beforeImages.length) {
+			} else if (!this.images.length) {
 				this.alert('신고사진을 등록해 주세요.');
 				b = false;
 			} else if (this.ui.agreeYn !== 'Y') {
@@ -174,10 +172,10 @@ export default {
 			if (files.length > 2) {
 				this.alert('신고사진은 2장만 업로드가 가능합니다.');
 			}
-			this.beforeImages = files;
+			this.images = files;
 		},
 		onRemoveTemplatingFile(files, removeFileCallback, i) {
-			this.beforeImages = files;
+			this.images = files;
 			removeFileCallback(i);
 		},
 	},
@@ -333,7 +331,7 @@ export default {
 							<th>신고사진 <b>*</b></th>
 							<td colspan="3">
 								<PFileUpload
-									name="beforeImages[]"
+									name="images[]"
 									accept="image/*"
 									:multiple="true"
 									:max-file-size="10000000"

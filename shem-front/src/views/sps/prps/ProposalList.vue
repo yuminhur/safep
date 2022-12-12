@@ -4,13 +4,13 @@
 import { SessionUtil } from '@/utils/sessionUtil.js';
 
 import ProposalDetailPopup from '@/views/sps/prps/popup/ProposalDetailPopup';
-import PrpsActionEditPopup from '@/views/sps/prps/popup/prpsActionEditPopup';
+import ProposalActionEditPopup from '@/views/sps/prps/popup/ProposalActionEditPopup';
 import PrpsActionPopup from '@/views/sps/prps/popup/prpsActionPopup';
 
 export default {
 	components: {
 		ProposalDetailPopup,
-		PrpsActionEditPopup,
+		ProposalActionEditPopup,
 		PrpsActionPopup,
 	},
 	data() {
@@ -19,9 +19,9 @@ export default {
 		return {
 			ui: {
 				places2Options: [],
-				isDetailPopupOpen: false,
-				isActionEditPopupOpen: false,
-				isActionPopupOpen: false,
+				isDetailPopupOpen: false, // 신고 내용 상세팝업
+				isActionEditPopupOpen: false, // 조치 내용 입력 팝업
+				isActionPopupOpen: false, // 조치 내용 상세 팝업
 				totalCount: 0,
 				status: {},
 			},
@@ -188,11 +188,16 @@ export default {
 		},
 		// 상세팝업 열기
 		openDetailPopup(data) {
-			console.log('open', data.proposalSeq);
+			console.log('open', data);
 			this.popup.proposalSeq = data.proposalSeq;
-			// this.ui.isActionPopupOpen = true;
-			// this.ui.isActionEditPopupOpen = true;
-			this.ui.isDetailPopupOpen = true;
+
+			if (data.statusCd >= '0200' && data.statusCd < '0400') {
+				this.ui.isDetailPopupOpen = true;
+			} else if (data.statusCd >= '0400' && data.statusCd < '0500') {
+				this.ui.isActionEditPopupOpen = true;
+			} else if (data.statusCd >= '0500' && data.statusCd <= '0700') {
+				this.ui.isActionPopupOpen = true;
+			}
 		},
 	},
 };
@@ -485,7 +490,7 @@ export default {
 		@close="ui.isDetailPopupOpen = false"
 	/>
 	<!-- 조치 팝업 -->
-	<PrpsActionEditPopup
+	<ProposalActionEditPopup
 		v-if="ui.isActionEditPopupOpen"
 		:proposal-seq="popup.proposalSeq"
 		@close="ui.isActionEditPopupOpen = false"

@@ -33,7 +33,7 @@ export default {
 		isActionUserChangable() {
 			return this.item.statusCd >= '0400' && this.item.statusCd < '0500';
 		},
-		// 신고 철회 버튼(담당자 지정 전까지 가능)
+		// 신고 철회 버튼(조치자 지정 전까지 가능)
 		isShowWithdrawBtn() {
 			return this.isMyProposal && this.item.statusCd < '0400';
 		},
@@ -54,6 +54,7 @@ export default {
 		this.getDetail();
 	},
 	methods: {
+		// 신고 상세 조회
 		async getDetail() {
 			const p = {
 				proposalSeq: this.proposalSeq,
@@ -108,7 +109,7 @@ export default {
 				},
 			);
 		},
-		// 조치부서 선택
+		// 조치자 선택
 		async updateActionUser(user) {
 			console.log(user);
 			const userId = user.userId;
@@ -211,14 +212,9 @@ export default {
 							style="padding: 10px; max-height: 180px; overflow-y: auto"
 						>
 							<PImage
-								v-if="item.images.length >= 1"
-								:src="`/she_files/sps/images/${item.images[0].serverFileNm}`"
-								alt="사진"
-								preview
-							/>
-							<PImage
-								v-if="item.images.length === 2"
-								:src="`/she_files/sps/images/${item.images[1].serverFileNm}`"
+								v-for="(image, i) in item.images"
+								:key="i"
+								:src="`/she_files/sps/images/${image.serverFileNm}`"
 								alt="사진"
 								preview
 							/>
@@ -234,8 +230,13 @@ export default {
 						<th>조치자</th>
 						<td colspan="5" class="report_table">
 							{{ item.actionUserNm }}
-							<a v-if="isActionUserChangable" href="#" class="report_view">
-								담당자 변경
+							<a
+								v-if="isActionUserChangable"
+								href="#"
+								class="report_view"
+								@click="ui.isOrgPersonPopupOpen = true"
+							>
+								조치자 변경
 							</a>
 						</td>
 					</tr>
