@@ -1,49 +1,33 @@
-<template>
-	<div class="tree_wrap left">
-		<div class="tree_h" style="width: 350px; height: 600px">
-			<Tree
-				selectionMode="single"
-				:value="orgList"
-				@nodeSelect="onNodeSelect"
-				@nodeUnselect="onNodeUnselect"
-				v-model:selectionKeys="selectedKeys"
-			>
-			</Tree>
-			<a class="btn_next_sm" style="position: fixed; bottom: 100px; left: 6%"
-				>선택</a
-			>
-		</div>
-	</div>
-</template>
-
 <script>
 import Tree from 'primevue/tree';
 import Trees from '@/utils/TreeNode.js';
 
 export default {
-	name: 'orgSelectTree',
-
 	components: {
 		Tree,
 	},
-	data: function () {
+	data() {
 		return {
 			orgList: [],
 			selectedKeys: null,
 		};
 	},
+	mounted() {
+		let $this = this;
+		$this.init();
+	},
 	methods: {
-		init: function () {
+		init() {
 			const $this = this;
 			this.isOpen = true;
 			$this.initData();
 			$this.searchOrgTree();
 		},
-		initData: function () {},
-		closePopup: function () {
+		initData() {},
+		closePopup() {
 			this.isOpen = false;
 		},
-		searchOrgTree: function () {
+		searchOrgTree() {
 			const $this = this;
 			const params = {};
 			$this.doPost('/ses/cmon/searchOrgTree.ss', params).then(
@@ -55,7 +39,7 @@ export default {
 				},
 			);
 		},
-		setOrgList: function (rawDataList) {
+		setOrgList(rawDataList) {
 			let $this = this;
 			// console.log(rawDataList);
 
@@ -66,22 +50,35 @@ export default {
 			});
 			$this.orgList = [tree.get()];
 		},
-		onNodeSelect: function (node) {
+		onNodeSelect(node) {
 			console.log('onNodeSelect');
 			this.selectOrg(node);
 		},
-		onNodeUnselect: function (node) {
+		onNodeUnselect(node) {
 			console.log('onNodeUnselect');
 			console.log(node);
 		},
-		selectOrg: function (node) {
+		selectOrg(node) {
 			//console.log(node.key);
 			this.$emit('selectOrg', node);
 		},
 	},
-	mounted: function () {
-		let $this = this;
-		$this.init();
-	},
 };
 </script>
+
+<template>
+	<div class="tree_wrap left">
+		<div class="tree_h" style="width: 350px; height: 600px">
+			<Tree
+				v-model:selectionKeys="selectedKeys"
+				selection-mode="single"
+				:value="orgList"
+				@nodeSelect="onNodeSelect"
+				@nodeUnselect="onNodeUnselect"
+			/>
+			<a class="btn_next_sm" style="position: fixed; bottom: 100px; left: 6%"
+				>선택</a
+			>
+		</div>
+	</div>
+</template>

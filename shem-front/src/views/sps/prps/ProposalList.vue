@@ -30,7 +30,7 @@ export default {
 				page: 1,
 				size: 20,
 				prpsTypeCd: 'ALL',
-				place1Cd: userInfo.prpsPlace1Cd,
+				place1Cd: null,
 				place2Cd: 'ALL',
 				title: '',
 				startDt: new Date(now.setMonth(now.getMonth() - 1)),
@@ -80,7 +80,7 @@ export default {
 			await this.initCodeList();
 			await this.initData();
 
-			this.getList();
+			await this.getList();
 		},
 		async initCodeList() {
 			await Promise.all([
@@ -111,6 +111,7 @@ export default {
 			]);
 		},
 		async initData() {
+			this.searchParam.place1Cd = this.userInfo.prpsPlace1Cd;
 			this.searchParam.size = this.paging.rowCount;
 		},
 		// 인덱스 목록 조회

@@ -1,37 +1,13 @@
-<template>
-	<div class="tree_search_wrap">
-		<span class="p-input-icon-right tree_search">
-			<i style="cursor: pointer" class="pi pi-search" v-on:click="onKeyup" />
-			<InputText
-				type="text"
-				v-model="searchKey"
-				placeholder="검색어를 입력해주세요"
-				@keyup.enter="onKeyup"
-			/>
-		</span>
-	</div>
-	<Tree
-		:selectionMode="selectionMode"
-		:expandedKeys="expandedKeys"
-		:value="orgList"
-		@nodeSelect="onNodeSelect"
-		@nodeUnselect="onNodeUnselect"
-		v-model:selectionKeys="selectedKeys"
-	>
-	</Tree>
-</template>
-
 <script>
 import { SessionUtil } from '@/utils/sessionUtil.js';
-
-import InputText from 'primevue/inputtext';
 
 import Tree from 'primevue/tree';
 
 export default {
-	name: 'orgPersonTree',
-
-	emits: ['onNodeSelect', 'onNodeUnselect'],
+	name: 'OrgPersonTree',
+	components: {
+		Tree,
+	},
 	props: {
 		selectionMode: {
 			type: String,
@@ -43,11 +19,9 @@ export default {
 			default: false,
 		},
 	},
-	components: {
-		Tree,
-		InputText,
-	},
-	data: function () {
+
+	emits: ['onNodeSelect', 'onNodeUnselect'],
+	data() {
 		return {
 			rawDataList: [],
 			searchKey: '',
@@ -57,13 +31,20 @@ export default {
 			loading: false,
 		};
 	},
+	watch() {
+		// console.log(this.selectedKeys);
+	},
+	mounted() {
+		let $this = this;
+		$this.init();
+	},
 	methods: {
-		init: function () {
+		init() {
 			const $this = this;
 			$this.initData();
 			$this.searchOrgTree();
 		},
-		initData: function () {
+		initData() {
 			let $this = this;
 			$this.isOpen = true;
 			$this.loading = true;
@@ -71,7 +52,7 @@ export default {
 			$this.selectedKeys = {};
 			$this.expandedKeys = {};
 		},
-		closePopup: function () {
+		closePopup() {
 			this.isOpen = false;
 		},
 		async searchOrgTree() {
@@ -87,7 +68,7 @@ export default {
 
 			this.selectedIntEmp();
 		},
-		selectedIntEmp: function () {
+		selectedIntEmp() {
 			let $this = this;
 
 			if ($this.setInitData) {
@@ -100,7 +81,7 @@ export default {
 				}
 			}
 		},
-		setOrgList: function () {
+		setOrgList() {
 			let $this = this;
 
 			let orgList = [];
@@ -171,7 +152,7 @@ export default {
 					}
 
 					// 사람
-					if (!!$this.rawDataList[i].socialPerId) {
+					if ($this.rawDataList[i].socialPerId) {
 						orgChildInfo.children.push({
 							key: $this.rawDataList[i].socialPerId,
 							label:
@@ -190,13 +171,13 @@ export default {
 			$this.orgList = orgList;
 			$this.loading = false;
 		},
-		onNodeSelect: function (node) {
+		onNodeSelect(node) {
 			this.$emit('onNodeSelect', node);
 		},
-		onNodeUnselect: function (node) {
+		onNodeUnselect(node) {
 			this.$emit('onNodeUnselect', node);
 		},
-		onKeyup: function () {
+		onKeyup() {
 			let $this = this;
 			$this.collapseAll();
 
@@ -207,7 +188,7 @@ export default {
 				});
 			}
 		},
-		setExpandKeys: function (searchKey, searchDiv) {
+		setExpandKeys(searchKey, searchDiv) {
 			let $this = this;
 
 			let findItemList = [];
@@ -235,7 +216,7 @@ export default {
 					let upOrgInfo = _.find($this.rawDataList, function (data) {
 						return data.orgId === org.upOrgId;
 					});
-					if (!!upOrgInfo) {
+					if (upOrgInfo) {
 						levelOrg[5 - upOrgInfo.level].push(upOrgInfo);
 						$this.expandedKeys[upOrgInfo.orgId] = true;
 					}
@@ -293,12 +274,28 @@ export default {
 			console.log(this.expandedKeys);
 		},
 	},
-	watch() {
-		// console.log(this.selectedKeys);
-	},
-	mounted: function () {
-		let $this = this;
-		$this.init();
-	},
 };
 </script>
+
+<template>
+	<div class="tree_search_wrap">
+		<span class="p-input-icon-right tree_search">
+			<i style="cursor: pointer" class="pi pi-search" @click="onKeyup" />
+			<PInputText
+				v-model="searchKey"
+				type="text"
+				placeholder="검색어를 입력해주세요"
+				@keyup.enter="onKeyup"
+			/>
+		</span>
+	</div>
+	<Tree
+		v-model:selectionKeys="selectedKeys"
+		:selection-mode="selectionMode"
+		:expanded-keys="expandedKeys"
+		:value="orgList"
+		@nodeSelect="onNodeSelect"
+		@nodeUnselect="onNodeUnselect"
+	>
+	</Tree>
+</template>

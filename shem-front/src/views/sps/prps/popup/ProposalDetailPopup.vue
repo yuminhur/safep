@@ -3,10 +3,11 @@
 <script>
 import { SessionUtil } from '@/utils/sessionUtil.js';
 
-import PrpsstatTreePopup from '@/views/sps/prps/popup/prpsstatTreePopup.vue';
+import OrgPopup from '@/views/sps/prps/popup/OrgPopup';
+import OrgPersonPopup from '@/views/sps/prps/popup/OrgPersonPopup';
 
 export default {
-	components: { PrpsstatTreePopup },
+	components: { OrgPopup, OrgPersonPopup },
 	props: {
 		proposalSeq: null,
 	},
@@ -16,6 +17,7 @@ export default {
 			item: null,
 			ui: {
 				isOrgPopupOpen: false,
+				isOrgPersonPopupOpen: false,
 			},
 		};
 	},
@@ -27,21 +29,25 @@ export default {
 		isMyProposal() {
 			return this.item.userId === this.userInfo.userId;
 		},
+		// 조치자 변경 버튼
+		isActionUserChangable() {
+			return this.item.statusCd >= '0400' && this.item.statusCd < '0500';
+		},
 		// 신고 철회 버튼(담당자 지정 전까지 가능)
 		isShowWithdrawBtn() {
 			return this.isMyProposal && this.item.statusCd < '0400';
 		},
 		// 반려 버튼
 		isShowRejectBtn() {
-			return this.isMyProposal && this.item.statusCd < '0400';
+			return this.item.statusCd < '0300';
 		},
 		// 조치부서 배정 버튼
 		isShowTeamAssignBtn() {
-			return this.isMyProposal && this.item.statusCd < '0400';
+			return this.item.statusCd < '0300';
 		},
-		// 신고 철회(담당자 지정 전까지 가능)
+		// 조치자 배정 버튼
 		isShowUserAssignBtn() {
-			return this.isMyProposal && this.item.statusCd < '0400';
+			return this.item.statusCd >= '0300' && this.item.statusCd < '0400';
 		},
 	},
 	mounted() {
@@ -72,6 +78,65 @@ export default {
 		withdraw() {
 			const b = confirm('해당 신고를 철회하시겠습니까?');
 			if (b) this.close();
+		},
+		// 조치부서 선택
+		async updateActionOrg(list) {
+			const orgId = list[0].orgId;
+			const orgNm = list[0].orgNm;
+			const b = confirm(`조치부서를 "${orgNm}"으로 배정하시겠습니까?`);
+			if (!b) return;
+
+			const p = {
+				proposalSeq: this.item.proposalSeq,
+				actionOrgId: orgId,
+				actionOrgNm: orgNm,
+			};
+
+			await this.doPost('/sps/api/proposal/updateActionOrg.sp', p).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						this.alert(`조치부서가 "${orgNm}"으로 배정되었습니다.`);
+						this.getDetail();
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+				(error) => {
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
+				},
+			);
+		},
+		// 조치부서 선택
+		async updateActionUser(list) {
+			console.log(list);
+			const orgId = list[0].orgId;
+			const orgNm = list[0].orgNm;
+			const b = confirm(`조치부서를 "${orgNm}"으로 배정하시겠습니까?`);
+			if (!b) return;
+
+			const p = {
+				proposalSeq: this.item.proposalSeq,
+				actionOrgId: orgId,
+				actionOrgNm: orgNm,
+			};
+
+			await this.doPost('/sps/api/proposal/updateActionUser.sp', p).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						this.alert(`조치부서가 "${orgNm}"으로 배정되었습니다.`);
+						this.getDetail();
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+				(error) => {
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
+				},
+			);
 		},
 		// 팝업 닫기
 		close() {
@@ -169,7 +234,9 @@ export default {
 						<th>조치자</th>
 						<td colspan="5" class="report_table">
 							{{ item.actionUserNm }}
-							<a v-if="true" class="report_view">담당자 변경</a>
+							<a v-if="isActionUserChangable" href="#" class="report_view">
+								담당자 변경
+							</a>
 						</td>
 					</tr>
 				</tbody>
@@ -182,7 +249,7 @@ export default {
 			/>
 			<PButton
 				v-if="isShowTeamAssignBtn"
-				label="담당팀 배정"
+				label="조치부서 배정"
 				class="p-button-sm search_btn stat_btn"
 				@click="ui.isOrgPopupOpen = true"
 			/>
@@ -196,14 +263,21 @@ export default {
 				v-if="isShowUserAssignBtn"
 				label="조치자 배정"
 				class="p-button-sm search_btn stat_btn"
-				@click="ui.isOrgPopupOpen = true"
+				@click="ui.isOrgPersonPopupOpen = true"
 			/>
 		</div>
 	</div>
 
 	<!-- 상세 팝업 -->
-	<PrpsstatTreePopup
+	<OrgPopup
 		v-if="ui.isOrgPopupOpen"
+		@select="updateActionOrg"
 		@close="ui.isOrgPopupOpen = false"
+	/>
+	<!-- 상세 팝업 -->
+	<OrgPersonPopup
+		v-if="ui.isOrgPersonPopupOpen"
+		@select="updateActionUser"
+		@close="ui.isOrgPersonPopupOpen = false"
 	/>
 </template>

@@ -6,9 +6,7 @@ export default {
 		OrgPersonTree,
 	},
 	emits: ['close'],
-	mounted() {
-		console.log(this.item);
-	},
+	mounted() {},
 	methods: {
 		close() {
 			this.$emit('close');
