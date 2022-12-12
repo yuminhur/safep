@@ -34,7 +34,7 @@ public class ProposalServiceImpl implements ProposalService {
             for (Map<String, Object> map : imageList) {
                 map.put("proposalSeq", seq);
                 map.put("typeCd", "10");
-                map.put("createId", paramMap.get("createId"));
+                map.put("userId", paramMap.get("userId"));
 
                 dao.insert("proposal.registerImage", map);
             }
@@ -97,7 +97,7 @@ public class ProposalServiceImpl implements ProposalService {
             for (Map<String, Object> map : imageList) {
                 map.put("proposalSeq", paramMap.get("proposalSeq"));
                 map.put("typeCd", "20");
-                map.put("createId", paramMap.get("userId"));
+                map.put("userId", paramMap.get("userId"));
 
                 dao.insert("proposal.registerImage", map);
             }

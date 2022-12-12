@@ -22,7 +22,7 @@
 			#{place2Cd}, #{placeDetail}, #{title}, #{content},
 			#{regDt}, #{actionOrgId}, #{actionOrgNm}, #{actionUserId},
 			#{actionUserNm}, #{completeDt}, #{delYn}, #{createDt},
-			#{createId}
+			#{userId}
 		)
 	</insert>
 
@@ -32,14 +32,14 @@
 			CREATE_DT, CREATE_ID
 		) VALUES (
 			#{proposalSeq}, #{typeCd}, #{orderNo}, #{serverFilePath}, #{serverFileNm},
-			CURRENT_TIMESTAMP, #{createId}
+			CURRENT_TIMESTAMP, #{userId}
 		)
 	</insert>
 
 	<!-- 신고 현황 > 진행스텝 현황 조회 -->
 	<select id="getStepStatus" resultType="MybatisMap">
-		SELECT	SUM(CASE WHEN P.STATUS_CD &lt; '0400' THEN 1 ELSE 0 END) AS STATUS_CD_10,
-				SUM(CASE WHEN P.STATUS_CD &lt; '0400' THEN 1 ELSE 0 END) AS STATUS_CD_20,
+		SELECT	SUM(CASE WHEN P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt; '0400' AND P.USER_ID = #{userId} THEN 1 ELSE 0 END) AS STATUS_CD_10,
+				SUM(CASE WHEN P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt; '0400' THEN 1 ELSE 0 END) AS STATUS_CD_20,
 				SUM(CASE WHEN P.STATUS_CD &gt;= '0400' AND P.STATUS_CD &lt; '0700' THEN 1 ELSE 0 END) AS STATUS_CD_30,
 				SUM(CASE WHEN P.STATUS_CD = '0700' THEN 1 ELSE 0 END) AS STATUS_CD_40
 		FROM SHEM_SAFETY.PROPOSAL P
@@ -82,7 +82,7 @@
 				<if test="stepCd != null and stepCd != ''">
 					<choose>
 						<when test='stepCd == "10"'>
-					AND P.STATUS_CD &lt; '0400'
+					AND P.STATUS_CD &lt; '0400' AND P.USER_ID = #{userId}
 						</when>
 						<when test='stepCd == "20"'>
 					AND P.STATUS_CD &lt; '0400'
@@ -138,13 +138,15 @@
 				GETCDNM('PLACE1_CD', T.PLACE1_CD) AS PLACE1_NM,
 				GETCDNM('PLACE2_CD', T.PLACE2_CD) AS PLACE2_NM,
 				CASE
-					WHEN T.STATUS_CD &lt; '0400' THEN '20'
+					WHEN T.STATUS_CD &gt;= '0200' AND T.STATUS_CD &lt; '0400' AND T.USER_ID = #{userId} THEN '10'
+					WHEN T.STATUS_CD &gt;= '0200' AND T.STATUS_CD &lt; '0400' THEN '20'
 					WHEN T.STATUS_CD &lt; '0700' THEN '30'
 					WHEN T.STATUS_CD = '0400' THEN '40'
 				END AS STEP_CD,
 				GETCDNM('PRPS_STEP_CD',
 				    CASE
-						WHEN T.STATUS_CD &lt; '0400' THEN '20'
+						WHEN T.STATUS_CD &gt;= '0200' AND T.STATUS_CD &lt; '0400' AND T.USER_ID = #{userId} THEN '10'
+						WHEN T.STATUS_CD &gt;= '0200' AND T.STATUS_CD &lt; '0400' THEN '20'
 						WHEN T.STATUS_CD &lt; '0700' THEN '30'
 						WHEN T.STATUS_CD = '0700' THEN '40'
 					END
@@ -191,13 +193,15 @@
 				P.ACTION_CONTENT,
 				TO_CHAR(P.COMPLETE_DT, 'YYYY-MM-DD') AS COMPLETE_DT,
 				CASE
-					WHEN P.STATUS_CD &lt; '0400' THEN '20'
+					WHEN P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt; '0400' AND P.USER_ID = #{userId} THEN '10'
+					WHEN P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt; '0400' THEN '20'
 					WHEN P.STATUS_CD &lt; '0700' THEN '30'
 					WHEN P.STATUS_CD = '0400' THEN '40'
 				END AS STEP_CD,
 				GETCDNM('PRPS_STEP_CD',
 						CASE
-							WHEN P.STATUS_CD &lt; '0400' THEN '20'
+							WHEN P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt; '0400' AND P.USER_ID = #{userId} THEN '10'
+							WHEN P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt; '0400' THEN '20'
 							WHEN P.STATUS_CD &lt; '0700' THEN '30'
 							WHEN P.STATUS_CD = '0700' THEN '40'
 						END
