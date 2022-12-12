@@ -96,16 +96,16 @@ export default {
 								신고하기
 							</router-link>
 							<router-link :to="{ name: 'ProposalList' }">신고현황</router-link>
-							<router-link to="/sps/stat/statRprt">신고리포트</router-link>
-							<router-link to="/sps/stat/factRprt">사업장리포트</router-link>
-							<router-link to="/sps/stat/teamRprt">팀리포트</router-link>
-							<router-link to="/sps/stat/evlStat">평가현황</router-link>
-							<router-link to="/sps/stnd/evlStndMng">평가기준관리</router-link>
-							<router-link to="/sps/stnd/safeGrdeMng">안전등급관리</router-link>
-							<router-link to="/sps/stnd/evlRwrdMng"
-								>평가점수및보상금관리
-							</router-link>
-							<router-link to="/sps/stnd/evlChrgMng">담당자관리</router-link>
+							<!--							<router-link to="/sps/stat/statRprt">신고리포트</router-link>-->
+							<!--							<router-link to="/sps/stat/factRprt">사업장리포트</router-link>-->
+							<!--							<router-link to="/sps/stat/teamRprt">팀리포트</router-link>-->
+							<!--							<router-link to="/sps/stat/evlStat">평가현황</router-link>-->
+							<!--							<router-link to="/sps/stnd/evlStndMng">평가기준관리</router-link>-->
+							<!--							<router-link to="/sps/stnd/safeGrdeMng">안전등급관리</router-link>-->
+							<!--							<router-link to="/sps/stnd/evlRwrdMng"-->
+							<!--								>평가점수및보상금관리-->
+							<!--							</router-link>-->
+							<!--							<router-link to="/sps/stnd/evlChrgMng">담당자관리</router-link>-->
 						</div>
 					</li>
 					<li @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
