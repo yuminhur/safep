@@ -20,4 +20,8 @@ public interface ProposalService {
 
     List<Map<String, Object>> getImages(Map<String, Object> paramMap) throws BizException;
 
+    void updateActionOrg(Map<String, Object> paramMap) throws BizException;
+
+    void updateActionUser(Map<String, Object> paramMap) throws BizException;
+
 }

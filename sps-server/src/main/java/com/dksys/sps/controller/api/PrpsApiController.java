@@ -125,4 +125,32 @@ public class PrpsApiController {
         return rtnMsg;
     }
 
+    // 신고 현황 > 상세 팝업 > 조치부서 배정
+    @PostMapping("updateActionOrg.sp")
+    public ApiRtnMsg<Map<String, Object>> updateActionOrg(@RequestBody Map<String, Object> paramMap) throws BizException {
+        log.debug("#### 신고 현황 > 상세 팝업 > 조치부서 배정 param: {}", paramMap);
+
+        ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
+        Map<String, Object> rtnMap = new HashMap<>();
+
+        this.service.updateActionOrg(paramMap);
+
+        rtnMsg.setRtnData(rtnMap);
+        return rtnMsg;
+    }
+
+    // 신고 현황 > 상세 팝업 > 조치자 배정
+    @PostMapping("updateActionUser.sp")
+    public ApiRtnMsg<Map<String, Object>> updateActionUser(@RequestBody Map<String, Object> paramMap) throws BizException {
+        log.debug("#### 신고 현황 > 상세 팝업 > 조치자 배정 param: {}", paramMap);
+
+        ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
+        Map<String, Object> rtnMap = new HashMap<>();
+
+        this.service.updateActionUser(paramMap);
+
+        rtnMsg.setRtnData(rtnMap);
+        return rtnMsg;
+    }
+
 }

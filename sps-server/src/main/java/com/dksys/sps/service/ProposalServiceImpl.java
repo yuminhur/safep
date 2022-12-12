@@ -74,4 +74,18 @@ public class ProposalServiceImpl implements ProposalService {
         return dao.selectList("proposal.getImages", paramMap);
     }
 
+    // 신고 현황 > 상세 팝업 > 조치부서 배정
+    @Override
+    public void updateActionOrg(Map<String, Object> paramMap) throws BizException {
+        // TODO: 히스토리 dao.insert
+        dao.update("proposal.updateActionOrg", paramMap);
+    }
+
+    // 신고 현황 > 상세 팝업 > 조치자 배정
+    @Override
+    public void updateActionUser(Map<String, Object> paramMap) throws BizException {
+        // TODO: 히스토리 dao.insert
+        dao.update("proposal.updateActionUser", paramMap);
+    }
+
 }

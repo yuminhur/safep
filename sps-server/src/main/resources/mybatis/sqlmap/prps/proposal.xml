@@ -39,9 +39,9 @@
 	<!-- 신고 현황 > 진행스텝 현황 조회 -->
 	<select id="getStepStatus" resultType="MybatisMap">
 		SELECT	SUM(CASE WHEN P.STATUS_CD &lt; '0400' THEN 1 ELSE 0 END) AS STATUS_CD_10,
-		SUM(CASE WHEN P.STATUS_CD &lt; '0400' THEN 1 ELSE 0 END) AS STATUS_CD_20,
-		SUM(CASE WHEN P.STATUS_CD &gt;= '0400' AND P.STATUS_CD &lt; '0700' THEN 1 ELSE 0 END) AS STATUS_CD_30,
-		SUM(CASE WHEN P.STATUS_CD = '0700' THEN 1 ELSE 0 END) AS STATUS_CD_40
+				SUM(CASE WHEN P.STATUS_CD &lt; '0400' THEN 1 ELSE 0 END) AS STATUS_CD_20,
+				SUM(CASE WHEN P.STATUS_CD &gt;= '0400' AND P.STATUS_CD &lt; '0700' THEN 1 ELSE 0 END) AS STATUS_CD_30,
+				SUM(CASE WHEN P.STATUS_CD = '0700' THEN 1 ELSE 0 END) AS STATUS_CD_40
 		FROM SHEM_SAFETY.PROPOSAL P
 		<where>
 			<if test="place1Cd != null and place1Cd != ''">
@@ -217,5 +217,25 @@
 		WHERE	I.PROPOSAL_SEQ = #{proposalSeq}
 		ORDER BY I.TYPE_CD, I.ORDER_NO
 	</select>
+
+	<update id="updateActionOrg">
+		UPDATE SHEM_SAFETY.PROPOSAL SET
+		    STATUS_CD = '0300',
+			ACTION_ORG_ID = #{actionOrgId},
+			ACTION_ORG_NM = #{actionOrgNm},
+		    UPDATE_DT = CURRENT_TIMESTAMP,
+			UPDATE_ID = #{userId}
+		  WHERE	PROPOSAL_SEQ = #{proposalSeq}
+	</update>
+
+	<update id="updateActionUser">
+		UPDATE SHEM_SAFETY.PROPOSAL SET
+			STATUS_CD = '0400',
+			ACTION_USER_ID = #{actionUserId},
+			ACTION_USER_NM = #{actionUserNm},
+			UPDATE_DT = CURRENT_TIMESTAMP,
+			UPDATE_ID = #{userId}
+		  WHERE	PROPOSAL_SEQ = #{proposalSeq}
+	</update>
 
 </mapper>
