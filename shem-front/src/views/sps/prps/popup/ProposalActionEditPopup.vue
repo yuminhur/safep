@@ -110,6 +110,7 @@ export default {
 			).then((response) => {
 				if (response.data.rtnCd === '00') {
 					this.alert('등록되었습니다.');
+					this.close();
 				} else {
 					this.alert(response.data.rtnMsg);
 				}

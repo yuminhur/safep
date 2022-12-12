@@ -421,7 +421,7 @@ export default {
 						<PColumn header="제목" style="width: 28.6%" />
 						<PColumn header="조치부서" style="width: 8.3%" />
 						<PColumn header="조치자" style="width: 6%" />
-						<PColumn header="완료일자" style="width: 7%" />
+						<PColumn header="조치일자" style="width: 7%" />
 					</PRow>
 				</PColumnGroup>
 
@@ -467,7 +467,7 @@ export default {
 				<PColumn style="width: 6.93%">
 					<template #body="{ data }">
 						<div>
-							<span>{{ data.completeDt }}</span>
+							<span>{{ data.actionDt }}</span>
 						</div>
 					</template>
 				</PColumn>
