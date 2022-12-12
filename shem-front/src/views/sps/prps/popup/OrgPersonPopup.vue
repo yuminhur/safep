@@ -28,13 +28,15 @@ export default {
 		},
 		select() {
 			// this.$emit('update:modelValue', this.selectedOrgs);
+			console.log(this.selectedNode);
 			if (this.selectedNode.div === 'ORG') {
 				this.alert('조치자를 선택해 주세요.');
 				return;
 			}
-			this.$emit('select', this.selectedNode);
-			// this.orgPopupRow.orgId = this.selectedOrgs[0].orgId;
-			// this.orgPopupRow.orgNm = this.selectedOrgs[0].orgNm;
+			this.$emit('select', {
+				userId: this.selectedNode.key,
+				userNm: this.selectedNode.userNm,
+			});
 			this.close();
 		},
 		close() {
@@ -57,9 +59,9 @@ export default {
 				<OrgPersonTree selection-mode="single" @onNodeSelect="onNodeSelect" />
 			</div>
 			<PButton
-				label="확인"
+				label="배정"
 				class="p-button-sm search_btn stat_btn"
-				@click.prevent="$emit('close')"
+				@click.prevent="select"
 			/>
 		</div>
 	</div>

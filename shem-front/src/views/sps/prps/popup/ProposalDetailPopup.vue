@@ -109,23 +109,23 @@ export default {
 			);
 		},
 		// 조치부서 선택
-		async updateActionUser(list) {
-			console.log(list);
-			const orgId = list[0].orgId;
-			const orgNm = list[0].orgNm;
-			const b = confirm(`조치부서를 "${orgNm}"으로 배정하시겠습니까?`);
+		async updateActionUser(user) {
+			console.log(user);
+			const userId = user.userId;
+			const userNm = user.userNm;
+			const b = confirm(`조치자를 "${userNm}"으로 배정하시겠습니까?`);
 			if (!b) return;
 
 			const p = {
 				proposalSeq: this.item.proposalSeq,
-				actionOrgId: orgId,
-				actionOrgNm: orgNm,
+				actionUserId: userId,
+				actionUserNm: userNm,
 			};
 
 			await this.doPost('/sps/api/proposal/updateActionUser.sp', p).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
-						this.alert(`조치부서가 "${orgNm}"으로 배정되었습니다.`);
+						this.alert(`조치자가 "${userNm}"으로 배정되었습니다.`);
 						this.getDetail();
 					} else {
 						this.alert(response.data.rtnMsg);

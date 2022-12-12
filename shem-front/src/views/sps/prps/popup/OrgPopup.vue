@@ -35,9 +35,7 @@ export default {
 			<a href="#" class="popup_close" @click.prevent="close">
 				<i class="pi pi-times" style="font-size: 24px"></i>
 			</a>
-			<div class="tit_c">
-				담당팀 배정<!--단계에 따라 담당팀 배정/조치자 지정-->
-			</div>
+			<div class="tit_c">조치부서 배정</div>
 			<div class="group_tree">
 				<OrgTree v-model="selectedOrgs" />
 			</div>

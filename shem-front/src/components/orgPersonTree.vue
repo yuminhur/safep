@@ -163,6 +163,7 @@ export default {
 							icon: 'pi pi-user',
 							orgId: $this.rawDataList[i].orgId,
 							orgNm: $this.rawDataList[i].orgNm,
+							userNm: $this.rawDataList[i].displayName,
 						});
 					}
 				}
