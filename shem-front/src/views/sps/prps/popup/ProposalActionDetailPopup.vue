@@ -26,6 +26,24 @@ export default {
 		isMyProposal() {
 			return this.item.actionUserId === this.userInfo.userId;
 		},
+		// 로그인 유저가 해당 사업자의 안전환경팀인지 여부
+		isSafetyEnvTeam() {
+			return (
+				this.userInfo.isSafetyEnvTeam &&
+				this.userInfo.safetyEnvTeamPlace1Cds.includes(this.item.place1Cd)
+			);
+		},
+		// 조치부서 승인 버튼
+		isShowActionOrgApproveBtn() {
+			return (
+				this.item.statusCd === '0500' &&
+				this.item.actionOrgManagerId === this.userInfo.userId
+			);
+		},
+		// 안전환경팀 승인 버튼
+		isShowSafetyTeamApproveBtn() {
+			return this.item.statusCd === '0600' && this.isSafetyEnvTeam;
+		},
 	},
 	mounted() {
 		this.getDetail();
@@ -84,14 +102,7 @@ export default {
 				},
 			);
 		},
-		// 승인
-		async approve() {
-			if (this.item.statusCd === '0500') {
-				await this.updateActionOrgApproved();
-			} else if (this.item.statusCd === '0600') {
-				await this.updateCompleted();
-			}
-		},
+		// 조치부서 팀장 승인
 		async updateActionOrgApproved() {
 			const b = confirm(`승인하시겠습니까?`);
 			if (!b) return;
@@ -116,6 +127,7 @@ export default {
 				},
 			);
 		},
+		// 안전환경팀 승인
 		async updateCompleted() {
 			const b = confirm(`승인하시겠습니까?`);
 			if (!b) return;
@@ -140,6 +152,7 @@ export default {
 				},
 			);
 		},
+		// 팝업 닫기
 		close() {
 			this.$emit('close');
 		},
@@ -287,12 +300,19 @@ export default {
 				</div>
 			</div>
 
-			<!-- 조치부서 팀장/안전환경팀 승인 버튼 -->
+			<!-- 조치부서 팀장 승인 버튼 -->
 			<PButton
-				v-if="item.statusCd === '0500' || item.statusCd === '0600'"
+				v-if="isShowActionOrgApproveBtn"
 				label="승인"
 				class="p-button-sm search_btn stat_btn"
-				@click="approve"
+				@click="updateActionOrgApproved"
+			/>
+			<!-- 안전환경팀 승인 버튼 -->
+			<PButton
+				v-if="isShowSafetyTeamApproveBtn"
+				label="승인"
+				class="p-button-sm search_btn stat_btn"
+				@click="updateCompleted"
 			/>
 			<!-- 조치자 수정 버튼 -->
 			<PButton

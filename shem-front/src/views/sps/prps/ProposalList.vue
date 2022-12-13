@@ -38,7 +38,7 @@ export default {
 				actionOrgNm: null,
 				myProposalYn: 'Y',
 				myChargeYn: 'Y',
-				stepCd: '20',
+				stepCd: '10',
 			},
 			commonCode: {
 				prpsTypeCdList: [], // 신고유형
@@ -192,9 +192,15 @@ export default {
 			this.popup.proposalSeq = data.proposalSeq;
 
 			if (data.statusCd >= '0200' && data.statusCd < '0400') {
+				// 상세 팝업
 				this.ui.isDetailPopupOpen = true;
 			} else if (data.statusCd >= '0400' && data.statusCd < '0500') {
-				this.ui.isActionEditPopupOpen = true;
+				if (data.actionUserId === this.userInfo.userId) {
+					// 조치내용 입력 팝업
+					this.ui.isActionEditPopupOpen = true;
+				} else {
+					this.ui.isDetailPopupOpen = true;
+				}
 			} else if (data.statusCd >= '0500' && data.statusCd <= '0700') {
 				this.ui.isActionDetailPopupOpen = true;
 			}

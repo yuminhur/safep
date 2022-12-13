@@ -29,25 +29,49 @@ export default {
 		isMyProposal() {
 			return this.item.userId === this.userInfo.userId;
 		},
+		// 로그인 유저가 해당 사업자의 안전환경팀인지 여부
+		isSafetyEnvTeam() {
+			return (
+				this.userInfo.isSafetyEnvTeam &&
+				this.userInfo.safetyEnvTeamPlace1Cds.includes(this.item.place1Cd)
+			);
+		},
 		// 조치자 변경 버튼
 		isActionUserChangable() {
 			return this.item.statusCd >= '0400' && this.item.statusCd < '0500';
 		},
 		// 신고 철회 버튼(조치자 지정 전까지 가능)
 		isShowWithdrawBtn() {
-			return this.isMyProposal && this.item.statusCd < '0400';
+			return (
+				this.item.statusCd >= '0200' &&
+				this.item.statusCd < '0400' &&
+				this.isMyProposal
+			);
 		},
-		// 반려 버튼
+		// 미승인 버튼
 		isShowRejectBtn() {
-			return this.item.statusCd < '0300';
+			return (
+				this.item.statusCd >= '0200' &&
+				this.item.statusCd < '0300' &&
+				this.isSafetyEnvTeam
+			);
 		},
 		// 조치부서 배정 버튼
 		isShowTeamAssignBtn() {
-			return this.item.statusCd < '0300';
+			return (
+				this.item.statusCd >= '0200' &&
+				this.item.statusCd < '0300' &&
+				this.isSafetyEnvTeam
+			);
 		},
 		// 조치자 지정 버튼
 		isShowUserAssignBtn() {
-			return this.item.statusCd >= '0300' && this.item.statusCd < '0400';
+			// 로그인한 유저가 조치부서인지 체크
+			return (
+				this.item.statusCd >= '0300' &&
+				this.item.statusCd < '0400' &&
+				this.userInfo.orgId === this.item.actionOrgId
+			);
 		},
 	},
 	mounted() {
@@ -78,7 +102,27 @@ export default {
 		// 신고 철회
 		withdraw() {
 			const b = confirm('해당 신고를 철회하시겠습니까?');
-			if (b) this.close();
+			if (!b) return;
+
+			const p = {
+				proposalSeq: this.item.proposalSeq,
+				statusCd: this.item.statusCd,
+			};
+			this.doPost('/sps/api/proposal/withdraw.sp', p).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						this.alert('해당 신고가 철회되었습니다.');
+						this.close();
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+				(error) => {
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
+				},
+			);
 		},
 		// 조치부서 선택
 		async updateActionOrg(list) {
