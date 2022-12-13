@@ -8,6 +8,12 @@ import moment from 'moment';
 // mixin 객체 생성
 const baseMixin = {
 	computed: {
+		isDev() {
+			return (
+				location.hostname === 'localhost' ||
+				location.hostname === 'dev_she.dongkuk.com'
+			);
+		},
 		PRPS_STEPS() {
 			return [
 				{ name: '신고', code: '10' },

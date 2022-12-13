@@ -71,12 +71,12 @@ export default {
 			this.searchParam.place2Cd = this.ui.places2Options[0].cdVal;
 		},
 	},
-
 	mounted() {
 		this.init();
 	},
 	methods: {
 		async init() {
+			console.log(this.userInfo);
 			await this.initCodeList();
 			await this.initData();
 

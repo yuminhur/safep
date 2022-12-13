@@ -332,7 +332,7 @@ export default {
 							<td colspan="3">
 								<PFileUpload
 									name="images[]"
-									accept="image/*"
+									accept="image/jpeg"
 									:multiple="true"
 									:max-file-size="10000000"
 									:file-limit="2"

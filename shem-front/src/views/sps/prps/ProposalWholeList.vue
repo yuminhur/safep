@@ -1,0 +1,513 @@
+<!-- 안전신문고 > 신고현황 -->
+
+<script>
+import { SessionUtil } from '@/utils/sessionUtil.js';
+
+import ProposalDetailPopup from '@/views/sps/prps/popup/ProposalDetailPopup';
+import ProposalActionEditPopup from '@/views/sps/prps/popup/ProposalActionEditPopup';
+import ProposalActionDetailPopup from '@/views/sps/prps/popup/ProposalActionDetailPopup';
+
+export default {
+	components: {
+		ProposalDetailPopup,
+		ProposalActionEditPopup,
+		ProposalActionDetailPopup,
+	},
+	data() {
+		const userInfo = SessionUtil.getUserInfo();
+		const now = new Date();
+		return {
+			ui: {
+				places2Options: [],
+				isDetailPopupOpen: false, // 신고 내용 상세팝업
+				isActionEditPopupOpen: false, // 조치 내용 입력 팝업
+				isActionDetailPopupOpen: false, // 조치 내용 상세 팝업
+				totalCount: 0,
+				status: {},
+			},
+			list: [],
+			searchParam: {
+				page: 1,
+				size: 20,
+				prpsTypeCd: 'ALL',
+				place1Cd: null,
+				place2Cd: 'ALL',
+				title: '',
+				startDt: new Date(now.setMonth(now.getMonth() - 1)),
+				endDt: new Date(),
+				actionOrgNm: null,
+				myProposalYn: 'Y',
+				myChargeYn: 'Y',
+				stepCd: '20',
+			},
+			commonCode: {
+				prpsTypeCdList: [], // 신고유형
+				place1CdList: [], // 장소
+				place2CdList: [], // 라인
+				prpsStepCdList: [], // 라인
+			},
+			popup: {
+				proposalSeq: null,
+			},
+		};
+	},
+	computed: {
+		userInfo() {
+			return SessionUtil.getUserInfo();
+		},
+		isEmp() {
+			return this.userInfo?.memTypeCd === 'EMP';
+		},
+	},
+	watch: {
+		'searchParam.place1Cd'(cd) {
+			if (cd !== 'ALL') {
+				this.ui.places2Options = this.commonCode.place2CdList.filter((o) => {
+					return o.cdVal === 'ALL' || o.filtVal1 === cd;
+				});
+			} else {
+				this.ui.places2Options = [...this.commonCode.place2CdList];
+			}
+			this.searchParam.place2Cd = this.ui.places2Options[0].cdVal;
+		},
+	},
+
+	mounted() {
+		this.init();
+	},
+	methods: {
+		async init() {
+			await this.initCodeList();
+			await this.initData();
+
+			await this.getList();
+		},
+		async initCodeList() {
+			await Promise.all([
+				this.getCmonCdList(
+					'PRPS_TYPE_CD',
+					this.commonCode.prpsTypeCdList,
+					null,
+					'ALL',
+				),
+				this.getCmonCdList(
+					'PLACE1_CD',
+					this.commonCode.place1CdList,
+					null,
+					'ALL',
+				),
+				this.getCmonCdList(
+					'PLACE2_CD',
+					this.commonCode.place2CdList,
+					null,
+					'ALL',
+				),
+				this.getCmonCdList(
+					'PRPS_STEP_CD',
+					this.commonCode.prpsStepCdList,
+					null,
+					'ALL',
+				),
+			]);
+		},
+		async initData() {
+			this.searchParam.place1Cd = this.userInfo.prpsPlace1Cd;
+			this.searchParam.size = this.paging.rowCount;
+		},
+		// 인덱스 목록 조회
+		async getStatus() {
+			const place1Cd = this.searchParam.place1Cd;
+			const p = {
+				place1Cd: place1Cd === 'ALL' ? null : place1Cd,
+			};
+			await this.doPost('/sps/api/proposal/getStepStatus.sp', p).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						this.ui.status = response.data.rtnData;
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+				(error) => {
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
+				},
+			);
+		},
+		// 목록 조회
+		async getList(page = 1) {
+			this.getStatus();
+
+			this.searchParam.page = page;
+			const p = {
+				...this.searchParam,
+				prpsTypeCd:
+					this.searchParam.prpsTypeCd === 'ALL'
+						? null
+						: this.searchParam.prpsTypeCd,
+				place1Cd:
+					this.searchParam.place1Cd === 'ALL'
+						? null
+						: this.searchParam.place1Cd,
+				place2Cd:
+					this.searchParam.place2Cd === 'ALL'
+						? null
+						: this.searchParam.place2Cd,
+				stepCd:
+					this.searchParam.stepCd === 'ALL' ? null : this.searchParam.stepCd,
+				startDt: this.getDateFormat(this.searchParam.startDt),
+				endDt: this.getDateFormat(this.searchParam.endDt),
+			};
+			await this.doPost('/sps/api/proposal/getList.sp', p).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						this.list = response.data.rtnData.resultList;
+						this.ui.totalCount = response.data.totalCount;
+						if (response.data.rtnData.resultList.length) {
+							this.noDataBase = '';
+						} else {
+							this.noDataBase = '조회된 데이터가 없습니다.';
+						}
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+				(error) => {
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
+				},
+			);
+		},
+		// 페이징
+		onPage(event) {
+			console.log(event);
+			this.searchParam.size = event.rows;
+			this.getList(event.page + 1);
+		},
+		// 상세팝업 열기
+		openDetailPopup(data) {
+			console.log('open', data);
+			this.popup.proposalSeq = data.proposalSeq;
+
+			if (data.statusCd >= '0200' && data.statusCd < '0400') {
+				this.ui.isDetailPopupOpen = true;
+			} else if (data.statusCd >= '0400' && data.statusCd < '0500') {
+				this.ui.isActionEditPopupOpen = true;
+			} else if (data.statusCd >= '0500' && data.statusCd <= '0700') {
+				this.ui.isActionDetailPopupOpen = true;
+			}
+		},
+	},
+};
+</script>
+
+<template>
+	<div class="w1800 center">
+		<ul class="progress_status">
+			<!--각 상태값에 mouseover/click 시 이미지 변경-->
+			<li>
+				<div class="prgrs_report"></div>
+				<div>
+					<span>신고</span>
+					<a
+						href="#"
+						@click.prevent="
+							searchParam.stepCd = '10';
+							getList();
+						"
+					>
+						<b>{{ ui.status.statusCd10 }}</b> 건
+					</a>
+				</div>
+			</li>
+			<li>
+				<div class="prgrs_accept"></div>
+				<div>
+					<span>접수</span>
+					<a
+						href="#"
+						@click.prevent="
+							searchParam.stepCd = '20';
+							getList();
+						"
+					>
+						<b>{{ ui.status.statusCd20 }}</b> 건
+					</a>
+				</div>
+			</li>
+			<li>
+				<div class="prgrs_action"></div>
+				<div>
+					<span>조치</span>
+					<a
+						href="#"
+						@click.prevent="
+							searchParam.stepCd = '30';
+							getList();
+						"
+					>
+						<b>{{ ui.status.statusCd30 }}</b> 건
+					</a>
+				</div>
+			</li>
+			<li>
+				<div class="prgrs_completion"></div>
+				<div>
+					<span>완료</span>
+					<a
+						href="#"
+						@click.prevent="
+							searchParam.stepCd = '40';
+							getList();
+						"
+					>
+						<b>{{ ui.status.statusCd40 }}</b> 건
+					</a>
+				</div>
+			</li>
+		</ul>
+		<div class="border_box_n">
+			<div class="tit_d">나의 신고현황</div>
+			<ul class="search_list prpsstat">
+				<li style="width: 200px">
+					<span class="dot_text">제목</span><br />
+					<PInputText
+						v-model="searchParam.title"
+						type="text"
+						placeholder="제목"
+					/>
+				</li>
+				<li style="width: 120px">
+					<span class="dot_text">장소</span><br />
+					<PDropdown
+						v-model="searchParam.place1Cd"
+						placeholder="장소"
+						:options="commonCode.place1CdList"
+						option-label="cdNm"
+						option-value="cdVal"
+					/>
+				</li>
+				<li style="width: 120px">
+					<span class="dot_text">라인</span><br />
+					<PDropdown
+						v-model="searchParam.place2Cd"
+						placeholder="장소"
+						:options="ui.places2Options"
+						option-label="cdNm"
+						option-value="cdVal"
+					/>
+				</li>
+				<li>
+					<span class="dot_text">신고유형</span><br />
+					<PDropdown
+						v-model="searchParam.prpsTypeCd"
+						placeholder="신고유형"
+						:options="commonCode.prpsTypeCdList"
+						option-label="cdNm"
+						option-value="cdVal"
+					/>
+				</li>
+				<!--				<li>-->
+				<!--					<span class="dot_text">진행상태</span><br />-->
+				<!--					<PDropdown-->
+				<!--						v-model="searchParam.stepCd"-->
+				<!--						placeholder="신고유형"-->
+				<!--						:options="commonCode.prpsStepCdList"-->
+				<!--						option-label="cdNm"-->
+				<!--						option-value="cdVal"-->
+				<!--					/>-->
+				<!--				</li>-->
+				<li>
+					<span class="dot_text">조치부서</span><br />
+					<PInputText
+						v-model="searchParam.actionOrgNm"
+						type="text"
+						placeholder="조치부서"
+					/>
+				</li>
+				<li>
+					<span class="dot_text">등록일자</span><br />
+					<PCalendar
+						v-model="searchParam.startDt"
+						class="period"
+						date-format="yy-mm-dd"
+						:max-date="searchParam.endDt"
+						selection-mode="single"
+						placeholder="신고등록일자(From)"
+					/>
+				</li>
+				<li>
+					<PCalendar
+						v-model="searchParam.endDt"
+						class="period"
+						date-format="yy-mm-dd"
+						:min-date="searchParam.startDt"
+						selection-mode="single"
+						style="margin-top: 29px"
+						placeholder="신고등록일자(To)"
+					/>
+				</li>
+				<li class="checkbox_list">
+					<div class="checkbox_wrap">
+						<div class="p-field-checkbox">
+							<PCheckbox
+								v-model="searchParam.myProposalYn"
+								input-id="myProposalYn"
+								:binary="true"
+								true-value="Y"
+								false-value="N"
+							/>
+							<label for="myProposalYn">작성</label>
+						</div>
+						<div class="p-field-checkbox">
+							<PCheckbox
+								v-model="searchParam.myChargeYn"
+								input-id="myChargeYn"
+								:binary="true"
+								true-value="Y"
+								false-value="N"
+							/>
+							<label for="myChargeYn">담당</label>
+						</div>
+					</div>
+				</li>
+				<li>
+					<PButton
+						label="검색"
+						class="p-button-sm search_btn"
+						@click="getList()"
+					/>
+				</li>
+			</ul>
+		</div>
+		<div
+			class="border_box test"
+			style="height: calc(100vh - 470px); overflow-y: auto"
+		>
+			<PDataTable
+				ref="table"
+				v-model:rows="searchParam.size"
+				:value="list"
+				data-key="proposalSeq"
+				:paginator="true"
+				:rows-per-page-options="paging.rowsPerPageOptions"
+				responsive-layout="scroll"
+				:scrollable="true"
+				scroll-height="flex"
+				:lazy="true"
+				:total-records="ui.totalCount"
+				:resizable-columns="true"
+				:row-hover="true"
+				@page="onPage"
+			>
+				<template #header>
+					<!--
+                    <div style="text-align:right">
+                        <PButton label="신고등록" class="registration_btn p-button-sm" @click="regPrps" ></Button>
+                    </div>
+                    -->
+				</template>
+				<PColumnGroup type="header">
+					<PRow>
+						<PColumn header="번호" style="width: 3.5%" />
+						<PColumn header="등록일자" style="width: 7%" />
+						<PColumn header="진행상태" style="width: 5.3%" />
+						<PColumn header="신고유형" style="width: 5.3%" />
+						<PColumn header="신고자" style="width: 6%" />
+						<PColumn header="장소" style="width: 6%" />
+						<PColumn header="라인/상세장소" style="width: 17%" />
+						<PColumn header="제목" style="width: 28.6%" />
+						<PColumn header="조치부서" style="width: 8.3%" />
+						<PColumn header="조치자" style="width: 6%" />
+						<PColumn header="조치일자" style="width: 7%" />
+					</PRow>
+				</PColumnGroup>
+
+				<PColumn field="proposalSeq" style="width: 3.45%" />
+				<PColumn style="width: 6.95%">
+					<template #body="{ data }">
+						<div>
+							<span>{{ data.regDt }}</span>
+						</div>
+					</template>
+				</PColumn>
+				<PColumn field="stepNm" style="width: 5.25%" />
+				<PColumn field="prpsTypeNm" style="width: 5.21%" />
+				<PColumn field="userNm" style="width: 5.9%" />
+				<PColumn field="place1Nm" style="width: 5.95%" />
+				<PColumn style="width: 16.9%; align-items: baseline">
+					<template #body="{ data }">
+						<div>
+							<span>{{ data.place2Nm }}</span>
+							/
+							<span>{{ data.placeDetail }}</span>
+						</div>
+					</template>
+				</PColumn>
+				<PColumn
+					style="
+						width: 28.48%;
+						font-weight: bold;
+						text-decoration: underline;
+						align-items: baseline;
+					"
+				>
+					<template #body="{ data }">
+						<div>
+							<a href="#none" @click.prevent="openDetailPopup(data)">
+								{{ data.title }}
+							</a>
+						</div>
+					</template>
+				</PColumn>
+				<PColumn field="actionOrgNm" style="width: 8.25%" />
+				<PColumn field="actionUserNm" style="width: 5.91%" />
+				<PColumn style="width: 6.93%">
+					<template #body="{ data }">
+						<div>
+							<span>{{ data.actionDt }}</span>
+						</div>
+					</template>
+				</PColumn>
+				<template #empty>
+					<div
+						class="nodata_alret"
+						style="background-color: #fff; margin-top: 20px"
+					>
+						{{ paging.noData }}
+					</div>
+				</template>
+			</PDataTable>
+		</div>
+	</div>
+
+	<!-- 상세 팝업 -->
+	<ProposalDetailPopup
+		v-if="ui.isDetailPopupOpen"
+		:proposal-seq="popup.proposalSeq"
+		@close="
+			getList(searchParam.page);
+			ui.isDetailPopupOpen = false;
+		"
+	/>
+	<!-- 조치 팝업 -->
+	<ProposalActionEditPopup
+		v-if="ui.isActionEditPopupOpen"
+		:proposal-seq="popup.proposalSeq"
+		@close="
+			getList(searchParam.page);
+			ui.isActionEditPopupOpen = false;
+		"
+	/>
+	<!-- 조치 팝업 -->
+	<ProposalActionDetailPopup
+		v-if="ui.isActionDetailPopupOpen"
+		:proposal-seq="popup.proposalSeq"
+		@close="
+			getList(searchParam.page);
+			ui.isActionDetailPopupOpen = false;
+		"
+	/>
+</template>
