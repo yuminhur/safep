@@ -41,16 +41,11 @@ export default {
 							바로가기
 						</button>
 					</li>
-					<li style="opacity: 0.6; cursor: not-allowed">
+					<li>
 						<h5>ESG Data Dashboard</h5>
-						<button
-							type="button"
-							disabled
-							style="opacity: 0.2; cursor: not-allowed"
-						>
+						<button type="button" onclick="window.open('http://172.31.5.148/DirectESG')">
 							바로가기
 						</button>
-						<p>*2023년내 개발예정</p>
 					</li>
 				</ul>
 			</div>
