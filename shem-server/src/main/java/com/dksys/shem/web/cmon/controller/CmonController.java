@@ -30,10 +30,8 @@ public class CmonController {
     @GetMapping("/ses/cmon/searchOrgPersonTree.sm")
     public RtnMsg searchOrgPersonTree(@RequestParam Map<String, String> params) throws BizException {
         List<Map<String, String>> orgTree = cmonService.searchOrgPersonTree(params);
-
         RtnMsg vo = new RtnMsg();
         vo.setRtnData(orgTree);
-
         return vo;
     }
 
@@ -49,4 +47,5 @@ public class CmonController {
 
         return rtnMsg;
     }
+
 }

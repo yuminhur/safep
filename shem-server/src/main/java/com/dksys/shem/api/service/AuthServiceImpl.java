@@ -1,23 +1,5 @@
 package com.dksys.shem.api.service;
 
-import java.security.NoSuchAlgorithmException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-
-import javax.annotation.Resource;
-
-import org.apache.commons.codec.binary.StringUtils;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.mybatis.spring.SqlSessionTemplate;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.stereotype.Service;
-
 import com.dksys.shem.api.domain.AccountVO;
 import com.dksys.shem.api.domain.HrVO;
 import com.dksys.shem.api.domain.SessionVO;
@@ -28,10 +10,26 @@ import com.dksys.shem.exception.SysException;
 import com.dksys.shem.util.EncryptUtil;
 import com.dksys.shem.util.GEUtil;
 import com.dksys.shem.util.XUtil;
+import lombok.extern.log4j.Log4j2;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.mybatis.spring.SqlSessionTemplate;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.stereotype.Service;
 
+import javax.annotation.Resource;
+import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+@Log4j2
 @Service("authService")
 public class AuthServiceImpl implements AuthService {
-    private final Logger log = LogManager.getLogger(this.getClass());
 
     @Autowired
     private JwtTokenProvider jwtTokenProvider;
@@ -90,30 +88,6 @@ public class AuthServiceImpl implements AuthService {
         if (userInfo == null) {
             throw new BizException("ECOM007"); // 사용자 또는 Password가 일치하지 않습니다
         } else {
-            // 안전신문고 > 등록 > 장소 기본값
-            {
-                String workArea = userInfo.getWorkArea();
-                if (workArea == null)
-                    workArea = "0001";
-                String prpsPlace1Cd = null;
-
-                switch (workArea) {
-                    case "0001":
-                    case "1300":
-                    case "1600":
-                    case "1500":
-                    case "1200":
-                    case "1400":
-                    case "1800":
-                        prpsPlace1Cd = workArea;
-                        break;
-                    default:
-                        prpsPlace1Cd = "0001";
-                        break;
-                }
-                userInfo.setPrpsPlace1Cd(prpsPlace1Cd);
-            }
-
             if ("DKS".equals(userInfo.getComOrgId())) {
                 HrVO hrVO = rfcService.getHrInfo(userInfo.getEmpNo());
 
@@ -133,6 +107,61 @@ public class AuthServiceImpl implements AuthService {
             }
             if (userInfo.getRoleCd() == null || "".equals(userInfo.getRoleCd())) {
                 throw new BizException("ECOM999", new String[]{"사용자의 역할이 할당되지 않았습니다.\n시스템관리자에게 문의바랍니다."});
+            }
+
+            // 안전신문고 > 등록 > 장소 기본값
+            {
+                String workArea = userInfo.getWorkArea();
+
+                if (workArea == null)
+                    workArea = "0001";
+                String prpsPlace1Cd;
+
+                switch (workArea) {
+                    case "0001":
+                    case "1300":
+                    case "1600":
+                    case "1500":
+                    case "1200":
+                    case "1400":
+                    case "1800":
+                        prpsPlace1Cd = workArea;
+                        break;
+                    default:
+                        prpsPlace1Cd = "0001";
+                        break;
+                }
+                userInfo.setPrpsPlace1Cd(prpsPlace1Cd);
+            }
+
+            // 안전신문고 > 안전환경팀 권한을 가지고 있는 공장 목록
+            {
+                String orgId = userInfo.getOrgId();
+                List<String> safetyEnvTeamPlace1Cds = new ArrayList<>();
+                if ("DKS50143379".equals(orgId)) {
+                    // 본사 -> 안전환경기획팀(본사)
+                    safetyEnvTeamPlace1Cds.add("0001");
+                } else if ("DKS10005050".equals(orgId)) {
+                    // 포항공장 -> 안전환경팀(포항)
+                    safetyEnvTeamPlace1Cds.add("1200");
+                } else if ("DKS10005113".equals(orgId)) {
+                    // 인천공장 -> 안전환경팀(인천)
+                    safetyEnvTeamPlace1Cds.add("1300");
+                } else if ("DKS10005135".equals(orgId)) {
+                    // 신평공장 -> 신평형강생산팀
+                    safetyEnvTeamPlace1Cds.add("1400");
+                } else if ("DKS50095884".equals(orgId)) {
+                    // 당진공장 -> 안전환경팀(당진)
+                    safetyEnvTeamPlace1Cds.add("1500");
+                } else if ("DKS50106510".equals(orgId)) {
+                    // 부산공장 -> 안전환경팀(부산)
+                    safetyEnvTeamPlace1Cds.add("1600");
+                } else if ("DKS50149869".equals(orgId)) {
+                    // 도성센터 -> 빌딩솔루션생산팀
+                    safetyEnvTeamPlace1Cds.add("1800");
+                }
+                userInfo.setSafetyEnvTeamPlace1Cds(safetyEnvTeamPlace1Cds);
+                userInfo.setIsSafetyEnvTeam(safetyEnvTeamPlace1Cds.size() > 0);
             }
 
             try {
