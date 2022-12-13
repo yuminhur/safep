@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.Resource;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -21,9 +22,48 @@ public class ProposalServiceImpl implements ProposalService {
 
     private final FileService fileService;
 
-    // 등록
+    // 신고 등록
     @Override
     public void register(Map<String, Object> paramMap, MultipartFile[] images) throws BizException {
+        String place1Cd = (String) paramMap.get("place1Cd");
+        String orgId = (String) paramMap.get("orgId");
+
+        String safetyTeamOrgId = null;
+        String safetyTeamOrgNm = null;
+
+        switch (place1Cd) {
+            case "0001":
+                safetyTeamOrgId = "DKS50143379";
+                safetyTeamOrgNm = "안전환경기획팀";
+                break;
+            case "1200":
+                safetyTeamOrgId = "DKS10005050";
+                safetyTeamOrgNm = "안전환경팀(포항)";
+                break;
+            case "1300":
+                safetyTeamOrgId = "DKS10005113";
+                safetyTeamOrgNm = "안전환경팀(인천)";
+                break;
+            case "1400":
+                safetyTeamOrgId = "DKS10005135";
+                safetyTeamOrgNm = "신평형강생산팀";
+                break;
+            case "1500":
+                safetyTeamOrgId = "DKS50095884";
+                safetyTeamOrgNm = "안전환경팀(당진)";
+                break;
+            case "1600":
+                safetyTeamOrgId = "DKS50106510";
+                safetyTeamOrgNm = "안전환경팀(부산)";
+                break;
+            case "1800":
+                safetyTeamOrgId = "DKS50149869";
+                safetyTeamOrgNm = "빌딩솔루션생산팀";
+                break;
+        }
+        paramMap.put("safetyTeamOrgId", safetyTeamOrgId);
+        paramMap.put("safetyTeamOrgNm", safetyTeamOrgNm);
+
         dao.insert("proposal.register", paramMap);
         long seq = Long.valueOf(paramMap.get("newSeq").toString());
 
@@ -62,7 +102,7 @@ public class ProposalServiceImpl implements ProposalService {
     // 신고 현황 > 상세 팝업 > 상세 정보 조회
     @Override
     public Map<String, Object> getDetail(Map<String, Object> paramMap) throws BizException {
-        Map<String, Object> detail =  dao.selectOne("proposal.getDetail", paramMap);
+        Map<String, Object> detail = dao.selectOne("proposal.getDetail", paramMap);
         detail.put("images", this.dao.selectList("proposal.getImages", paramMap));
         return detail;
     }
@@ -73,18 +113,26 @@ public class ProposalServiceImpl implements ProposalService {
         return dao.selectList("proposal.getImages", paramMap);
     }
 
+    // 신고 현황 > 상세 팝업 > 신고 철회
+    @Override
+    public void withdraw(Map<String, Object> paramMap) throws BizException {
+        dao.update("proposal.withdraw", paramMap);
+        this.insertProposalStatusHistory((long) paramMap.get("proposalSeq"), (String) paramMap.get("statusCd"), "0900", (String) paramMap.get("userId"));
+    }
+
     // 신고 현황 > 상세 팝업 > 조치부서 배정
     @Override
     public void updateActionOrg(Map<String, Object> paramMap) throws BizException {
-        // TODO: 히스토리 dao.insert
         dao.update("proposal.updateActionOrg", paramMap);
+        this.insertProposalStatusHistory((long) paramMap.get("proposalSeq"), "0200", "0300", (String) paramMap.get("userId"));
     }
 
     // 신고 현황 > 상세 팝업 > 조치자 배정
     @Override
     public void updateActionUser(Map<String, Object> paramMap) throws BizException {
-        // TODO: 히스토리 dao.insert
         dao.update("proposal.updateActionUser", paramMap);
+        dao.insert("proposal.insertActionUserHistory", paramMap);
+        this.insertProposalStatusHistory((long) paramMap.get("proposalSeq"), "0300", "0400", (String) paramMap.get("userId"));
     }
 
     // 조치내용 등록
@@ -102,18 +150,31 @@ public class ProposalServiceImpl implements ProposalService {
                 dao.insert("proposal.registerImage", map);
             }
         }
+
+        this.insertProposalStatusHistory((long) paramMap.get("proposalSeq"), "0400", "0500", (String) paramMap.get("userId"));
     }
 
-    // 조치내용 등록
+    // 조치부서 팀장 승인
     @Override
     public void updateActionOrgApproved(Map<String, Object> paramMap) throws BizException {
         dao.update("proposal.updateActionOrgApproved", paramMap);
+        this.insertProposalStatusHistory((long) paramMap.get("proposalSeq"), "0500", "0600", (String) paramMap.get("userId"));
     }
 
-    // 조치내용 등록
+    // 안전환경팀 승인
     @Override
     public void updateCompleted(Map<String, Object> paramMap) throws BizException {
         dao.update("proposal.updateCompleted", paramMap);
+        this.insertProposalStatusHistory((long) paramMap.get("proposalSeq"), "0600", "0700", (String) paramMap.get("userId"));
+    }
+
+    private void insertProposalStatusHistory(long proposalSeq, String beforeStatusCd, String afterStatusCd, String userId) throws BizException {
+        Map<String, Object> paramMap = new HashMap<>();
+        paramMap.put("proposalSeq", proposalSeq);
+        paramMap.put("beforeStatusCd", beforeStatusCd);
+        paramMap.put("afterStatusCd", afterStatusCd);
+        paramMap.put("userId", userId);
+        dao.insert("proposal.insertProposalStatusHistory", paramMap);
     }
 
 }

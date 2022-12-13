@@ -12,17 +12,13 @@
 			COM_ORG_ID, ORG_ID, ORG_NM, STATUS_CD,
 			TEAM_NM, CONTACT_NUMBER, PRPS_TYPE_CD, PLACE1_CD,
 			PLACE2_CD, PLACE_DETAIL, TITLE, CONTENT,
-			REG_DT, ACTION_ORG_ID, ACTION_ORG_NM, ACTION_USER_ID,
-			ACTION_USER_NM, COMPLETE_DT, DEL_YN, CREATE_DT,
-			CREATE_ID
+			SAFETY_TEAM_ORG_ID, SAFETY_TEAM_ORG_NM, CREATE_ID
 		) VALUES (
 			#{newSeq}, #{userId}, #{userNm}, #{empNo},
 			#{comOrgId}, #{orgId}, #{orgNm}, #{statusCd},
 			#{teamNm}, #{contactNumber}, #{prpsTypeCd}, #{place1Cd},
 			#{place2Cd}, #{placeDetail}, #{title}, #{content},
-			#{regDt}, #{actionOrgId}, #{actionOrgNm}, #{actionUserId},
-			#{actionUserNm}, #{completeDt}, #{delYn}, #{createDt},
-			#{userId}
+			#{safetyTeamOrgId}, #{safetyTeamOrgNm}, #{userId}
 		)
 	</insert>
 
@@ -223,9 +219,23 @@
 		ORDER BY I.TYPE_CD, I.ORDER_NO
 	</select>
 
+	<!-- 신고 현황 > 상세 팝업 > 신고 철회 -->
+	<update id="withdraw">
+		 UPDATE	SHEM_SAFETY.PROPOSAL SET
+				STATUS_CD = '9000',
+				WITHDRAWAL_DT = CURRENT_TIMESTAMP,
+				UPDATE_DT = CURRENT_TIMESTAMP,
+				UPDATE_ID = #{userId}
+		  WHERE	PROPOSAL_SEQ = #{proposalSeq}
+	</update>
+
+	<!-- 신고 현황 > 상세 팝업 > 조치부서 배정 -->
 	<update id="updateActionOrg">
 		UPDATE SHEM_SAFETY.PROPOSAL SET
 		    STATUS_CD = '0300',
+			SAFETY_TEAM_USER_ID = #{userId},
+			SAFETY_TEAM_USER_NM = #{userNm},
+			ACTION_ORG_ASSIGN_DT = CURRENT_TIMESTAMP,
 			ACTION_ORG_ID = #{actionOrgId},
 			ACTION_ORG_NM = #{actionOrgNm},
 		    UPDATE_DT = CURRENT_TIMESTAMP,
@@ -233,9 +243,13 @@
 		  WHERE	PROPOSAL_SEQ = #{proposalSeq}
 	</update>
 
+	<!-- 신고 현황 > 상세 팝업 > 조치자 배정 -->
 	<update id="updateActionUser">
 		UPDATE SHEM_SAFETY.PROPOSAL SET
 			STATUS_CD = '0400',
+			ACTION_USER_ASSIGN_USER_ID = #{userId},
+			ACTION_USER_ASSIGN_USER_NM = #{userNm},
+			ACTION_USER_ASSIGN_DT = CURRENT_TIMESTAMP,
 			ACTION_USER_ID = #{actionUserId},
 			ACTION_USER_NM = #{actionUserNm},
 			UPDATE_DT = CURRENT_TIMESTAMP,
@@ -243,13 +257,22 @@
 		  WHERE	PROPOSAL_SEQ = #{proposalSeq}
 	</update>
 
+	<!-- 신고 현황 > 상세 팝업 > 조치자 배정 > 로그-->
+	<insert id="insertActionUserHistory">
+		INSERT INTO SHEM_SAFETY.PROPOSAL_ACTION_USER_HISTORY (
+			ACTION_USER_HISTORY_SEQ, PROPOSAL_SEQ, ACTION_USER_ASSIGN_USER_ID, ACTION_USER_ID
+		) VALUES (
+			SHEM_SAFETY.SEQ_PROPOSAL_ACTION_USER_HISTORY.NEXTVAL, #{proposalSeq}, #{userId}, #{actionUserId}
+		)
+	</insert>
+
 	<update id="updateActionDetail">
-		UPDATE SHEM_SAFETY.PROPOSAL SET
-			STATUS_CD = '0500',
-			ACTION_DT = CURRENT_TIMESTAMP,
-			ACTION_CONTENT = #{actionContent},
-			UPDATE_DT = CURRENT_TIMESTAMP,
-			UPDATE_ID = #{userId}
+		 UPDATE	SHEM_SAFETY.PROPOSAL SET
+				STATUS_CD = '0500',
+				ACTION_DT = CURRENT_TIMESTAMP,
+				ACTION_CONTENT = #{actionContent},
+				UPDATE_DT = CURRENT_TIMESTAMP,
+				UPDATE_ID = #{userId}
 		  WHERE	PROPOSAL_SEQ = #{proposalSeq}
 	</update>
 
@@ -269,5 +292,14 @@
 				UPDATE_ID = #{userId}
 		WHERE	PROPOSAL_SEQ = #{proposalSeq}
 	</update>
+
+	<!-- 신고 현황 > 상세 팝업 > 조치자 배정 > 로그-->
+	<insert id="insertProposalStatusHistory">
+		INSERT INTO SHEM_SAFETY.PROPOSAL_STATUS_HISTORY (
+			SEQ, PROPOSAL_SEQ, BEFORE_STATUS_CD, AFTER_STATUS_CD, CREATE_ID
+		) VALUES (
+			SHEM_SAFETY.SEQ_PROPOSAL_STATUS_HISTORY.NEXTVAL, #{proposalSeq}, #{beforeStatusCd}, #{afterStatusCd}, #{userId}
+		)
+	</insert>
 
 </mapper>

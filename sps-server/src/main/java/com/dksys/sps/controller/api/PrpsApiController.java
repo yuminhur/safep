@@ -69,7 +69,12 @@ public class PrpsApiController {
         paramMap.put("regDt", now);
         paramMap.put("delYn", "N");
         paramMap.put("createDt", now);
+
         paramMap.put("userId", session.getUserId());
+//        paramMap.put("userNm", session.getEmpNm());
+//        paramMap.put("empNo", session.getEmpNo());
+//        paramMap.put("comOrgId", session.getComOrgId());
+//        paramMap.put("orgId", session.getOrgId());
 
         log.debug("#### 신고 등록 paramMap: \n{}", paramMap);
 
@@ -130,11 +135,29 @@ public class PrpsApiController {
         return rtnMsg;
     }
 
+    // 신고 현황 > 상세 팝업 > 신고 철회
+    @PostMapping("withdraw.sp")
+    public ApiRtnMsg<Map<String, Object>> withdraw(@RequestBody Map<String, Object> paramMap) throws BizException {
+        SessionVO session = GEUtil.getSessionVO();
+        paramMap.put("userId", session.getUserId());
+        paramMap.put("userNm", session.getEmpNm());
+        log.debug("#### 신고 현황 > 상세 팝업 > 신고 철회 param: {}", paramMap);
+
+        ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
+        Map<String, Object> rtnMap = new HashMap<>();
+
+        this.service.withdraw(paramMap);
+
+        rtnMsg.setRtnData(rtnMap);
+        return rtnMsg;
+    }
+
     // 신고 현황 > 상세 팝업 > 조치부서 배정
     @PostMapping("updateActionOrg.sp")
     public ApiRtnMsg<Map<String, Object>> updateActionOrg(@RequestBody Map<String, Object> paramMap) throws BizException {
         SessionVO session = GEUtil.getSessionVO();
         paramMap.put("userId", session.getUserId());
+        paramMap.put("userNm", session.getEmpNm());
         log.debug("#### 신고 현황 > 상세 팝업 > 조치부서 배정 param: {}", paramMap);
 
         ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
