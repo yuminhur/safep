@@ -202,6 +202,7 @@ export default {
 					this.ui.isDetailPopupOpen = true;
 				}
 			} else if (data.statusCd >= '0500' && data.statusCd <= '0700') {
+				console.log('isActionDetailPopupOpen');
 				this.ui.isActionDetailPopupOpen = true;
 			}
 		},
