@@ -22,7 +22,7 @@ export default {
 			</div>
 			<br />
 			<router-link :to="{ name: 'ProposalList' }" class="btn_next_lg center">
-				신고현황
+				나의 신고현황
 			</router-link>
 		</div>
 	</div>

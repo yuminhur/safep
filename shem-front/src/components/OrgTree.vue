@@ -72,7 +72,6 @@ export default {
 		filter-mode="strict"
 		:expanded-keys="expandedKeys"
 		scroll-height="570px"
-		style="width: 600px; height: 600px"
 	/>
 
 	<!--	<CustomModal ref="baseModal" :is-open="isOpen" @close="closePopup">-->

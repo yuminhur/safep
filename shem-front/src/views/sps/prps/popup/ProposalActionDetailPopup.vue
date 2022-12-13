@@ -256,10 +256,10 @@ export default {
 									</a>
 								</td>
 							</tr>
-							<tr style="height: 170px">
+							<tr style="height: 257px">
 								<th>조치사항</th>
 								<td colspan="5" class="report_table">
-									<div style="height: 199px; overflow: auto">
+									<div style="height: 235px; overflow: auto">
 										{{ item.actionContent }}
 									</div>
 								</td>

@@ -53,13 +53,13 @@ export default {
 				<i class="pi pi-times" style="font-size: 24px"></i>
 			</a>
 			<div class="tit_c">
-				조치자 배정<!--단계에 따라 담당팀 배정/조치자 지정-->
+				조치자 지정<!--단계에 따라 담당팀 배정/조치자 지정-->
 			</div>
 			<div class="group_tree">
 				<OrgPersonTree selection-mode="single" @onNodeSelect="onNodeSelect" />
 			</div>
 			<PButton
-				label="배정"
+				label="지정"
 				class="p-button-sm search_btn stat_btn"
 				@click.prevent="select"
 			/>

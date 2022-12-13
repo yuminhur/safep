@@ -191,7 +191,7 @@ export default {
 <template>
 	<div class="w1800 center">
 		<div class="border_box_n">
-			<div class="tit_d">신고현황 리포트</div>
+			<div class="tit_d">전체 신고현황</div>
 			<ul class="search_list prpsstat">
 				<li style="width: 250px">
 					<span class="dot_text">제목</span><br />

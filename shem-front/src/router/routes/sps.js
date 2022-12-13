@@ -18,7 +18,7 @@ export default [
 			requiresAuth: false,
 		},
 	},
-	// 신고현황
+	// 나의 신고현황
 	{
 		path: '/sps/proposal/list',
 		name: 'ProposalList',
@@ -28,7 +28,7 @@ export default [
 			menuNo: 'P200010',
 		},
 	},
-	// 신고현황 리스트 (사업장 전체 확인 가능)
+	// 전체 신고현황
 	{
 		path: '/sps/stat/statRprt',
 		name: 'sps/stat/statRprt',

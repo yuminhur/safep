@@ -84,7 +84,7 @@
 				class="p-button-sm search_btn stat_btn"
 			></Button>
 			<Button
-				label="조치자 배정"
+				label="조치자 지정"
 				class="p-button-sm search_btn stat_btn"
 			></Button>
 		</div>

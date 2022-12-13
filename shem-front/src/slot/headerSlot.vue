@@ -95,7 +95,7 @@ export default {
 							<router-link :to="{ name: 'ProposalRegister' }">
 								신고하기
 							</router-link>
-							<router-link :to="{ name: 'ProposalList' }">신고현황</router-link>
+							<router-link :to="{ name: 'ProposalList' }">나의 신고현황</router-link>
 							<!--							<router-link to="/sps/stat/statRprt">신고리포트</router-link>-->
 							<!--							<router-link to="/sps/stat/factRprt">사업장리포트</router-link>-->
 							<!--							<router-link to="/sps/stat/teamRprt">팀리포트</router-link>-->

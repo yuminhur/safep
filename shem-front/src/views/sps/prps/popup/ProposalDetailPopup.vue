@@ -45,7 +45,7 @@ export default {
 		isShowTeamAssignBtn() {
 			return this.item.statusCd < '0300';
 		},
-		// 조치자 배정 버튼
+		// 조치자 지정 버튼
 		isShowUserAssignBtn() {
 			return this.item.statusCd >= '0300' && this.item.statusCd < '0400';
 		},
@@ -262,7 +262,7 @@ export default {
 			/>
 			<PButton
 				v-if="isShowUserAssignBtn"
-				label="조치자 배정"
+				label="조치자 지정"
 				class="p-button-sm search_btn stat_btn"
 				@click="ui.isOrgPersonPopupOpen = true"
 			/>
