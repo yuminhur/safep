@@ -3,20 +3,16 @@ export default {
 	data() {
 		return {};
 	},
+	computed: {},
 	mounted() {
 		console.log(this.$route);
 	},
 	methods: {
-		aa() {
-			alert(1);
-		},
-
-		//22.12.13.sujeong. 바로가기 운영,개발에 따라 링크 변경 
-		isDev() {
-			if (location.hostname === 'localhost') {
-				return window.open('http://172.31.5.148/DirectESG');
+		openEIS() {
+			if (this.isDev) {
+				window.open('http://172.31.5.148/DirectESG');
 			} else {
-				return window.open('http://eis.dongkuk.com/DirectESG');
+				window.open('http://eis.dongkuk.com/DirectESG');
 			}
 		},
 	},
@@ -52,13 +48,10 @@ export default {
 					</li>
 					<li>
 						<h5>ESG Data Dashboard</h5>
-						<button type="button" @click="isDev"> 
-							바로가기
-						</button>
+						<button type="button" @click="openEIS">바로가기</button>
 					</li>
 				</ul>
 			</div>
 		</div>
 	</div>
 </template>
- 

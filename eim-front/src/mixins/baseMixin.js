@@ -20,6 +20,9 @@ const baseMixin = {
 		};
 	},
 	computed: {
+		isDev() {
+			return location.hostname !== 'she.dongkuk.com';
+		},
 		userId() {
 			return this.$store.getters.userId;
 		},
