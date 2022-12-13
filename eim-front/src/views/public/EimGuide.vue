@@ -10,6 +10,15 @@ export default {
 		aa() {
 			alert(1);
 		},
+
+		//22.12.13.sujeong. 바로가기 운영,개발에 따라 링크 변경 
+		isDev() {
+			if (location.hostname === 'localhost') {
+				return window.open('http://172.31.5.148/DirectESG');
+			} else {
+				return window.open('http://eis.dongkuk.com/DirectESG');
+			}
+		},
 	},
 };
 </script>
@@ -43,7 +52,7 @@ export default {
 					</li>
 					<li>
 						<h5>ESG Data Dashboard</h5>
-						<button type="button" onclick="window.open('http://172.31.5.148/DirectESG')">
+						<button type="button" @click="isDev"> 
 							바로가기
 						</button>
 					</li>
@@ -52,3 +61,4 @@ export default {
 		</div>
 	</div>
 </template>
+ 
