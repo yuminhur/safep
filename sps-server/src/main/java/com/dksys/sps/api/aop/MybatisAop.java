@@ -1,17 +1,11 @@
 package com.dksys.sps.api.aop;
 
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
-
+import com.dksys.sps.api.domain.SessionVO;
+import com.dksys.sps.web.cmon.vo.BaseVO;
+import lombok.extern.log4j.Log4j2;
 import org.apache.ibatis.mapping.BoundSql;
 import org.apache.ibatis.mapping.MappedStatement;
 import org.apache.ibatis.mapping.ParameterMapping;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
@@ -20,233 +14,220 @@ import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 
-import com.dksys.sps.api.domain.SessionVO;
-import com.dksys.sps.web.cmon.vo.BaseVO;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
+@Log4j2
 @Component
 @Aspect
-public class MybatisAop
-{
-	private final Logger log = LogManager.getLogger(this.getClass());
-	
-	@Pointcut("execution(public * org.mybatis.spring.SqlSessionTemplate.*(String,..))")
-	public void pointCut() {}
+public class MybatisAop {
 
-	@Before(value = "pointCut()")
-	public void checkSessionValid(JoinPoint joinPoint)
-	{
-		Object[] args = joinPoint.getArgs();
+    @Pointcut("execution(public * org.mybatis.spring.SqlSessionTemplate.*(String,..))")
+    public void pointCut() {
+    }
 
-		// mybatis의 경우 0번째는 sqlId
-		String sqlId = args[0] + "";
+    @Before(value = "pointCut()")
+    public void checkSessionValid(JoinPoint joinPoint) {
+        Object[] args = joinPoint.getArgs();
 
-		log.debug("### SQL ID : {}", sqlId);
+        // mybatis의 경우 0번째는 sqlId
+        String sqlId = args[0] + "";
 
-		SqlSessionTemplate sqlSessionTemplate = (SqlSessionTemplate) joinPoint.getTarget();
+        log.debug("### SQL ID : {}", sqlId);
 
-		MappedStatement stmt = sqlSessionTemplate.getConfiguration().getMappedStatement(sqlId);
+        SqlSessionTemplate sqlSessionTemplate = (SqlSessionTemplate) joinPoint.getTarget();
 
-		String rSql = "";
-		String dSql = "";
+        MappedStatement stmt = sqlSessionTemplate.getConfiguration().getMappedStatement(sqlId);
 
-		// parameter가 있는 경우
-		if ( args.length > 1 )
-		{
-			String regUserId = "";
-			String uptUserId = "";
+        String rSql = "";
+        String dSql = "";
 
-			boolean isLogined = false;
+        // parameter가 있는 경우
+        if (args.length > 1) {
+            String regUserId = "";
+            String uptUserId = "";
 
-			if (null != SecurityContextHolder.getContext().getAuthentication())
-			{
+            boolean isLogined = false;
 
-				Object details = SecurityContextHolder.getContext().getAuthentication().getDetails();
+            if (null != SecurityContextHolder.getContext().getAuthentication()) {
 
-				if (details instanceof SessionVO)
-				{
-					isLogined = true;
+                Object details = SecurityContextHolder.getContext().getAuthentication().getDetails();
 
-					SessionVO vo = (SessionVO) details;
+                if (details instanceof SessionVO) {
+                    isLogined = true;
 
-					regUserId = vo.getUserId();
-					uptUserId = vo.getUserId();
+                    SessionVO vo = (SessionVO) details;
 
-				}
-			}
-			
-			// map인 경우에만 지원
-			if (args[1] instanceof Map)
-			{
-				Map param = (Map) args[1];
+                    regUserId = vo.getUserId();
+                    uptUserId = vo.getUserId();
 
-				param.put("creatUserId" , regUserId);
-				param.put("updateUserId", uptUserId);
+                }
+            }
 
-				BoundSql bSql = stmt.getBoundSql(param);
-				List<ParameterMapping> params = bSql.getParameterMappings();
+            // map인 경우에만 지원
+            if (args[1] instanceof Map) {
+                Map param = (Map) args[1];
 
-				log.debug("params {} ", params);
+                param.put("creatUserId", regUserId);
+                param.put("updateUserId", uptUserId);
 
-				rSql = bSql.getSql();
+                BoundSql bSql = stmt.getBoundSql(param);
+                List<ParameterMapping> params = bSql.getParameterMappings();
 
-				String[] rSqls = rSql.split("\\?");
+                log.debug("params {} ", params);
 
-				for (int idx = 0, _max = rSqls.length ; idx < _max ; idx++ ) {
+                rSql = bSql.getSql();
 
-					if (idx != 0) {
+                String[] rSqls = rSql.split("\\?");
 
-						Object oParam = param.get(params.get(idx-1).getProperty());
+                for (int idx = 0, _max = rSqls.length; idx < _max; idx++) {
 
-						String strParam = oParam + "";
+                    if (idx != 0) {
 
-						if (null != oParam) {
-							strParam = "'" + oParam + "'";
-						}
+                        Object oParam = param.get(params.get(idx - 1).getProperty());
 
-						dSql += strParam;
-					} else {
+                        String strParam = oParam + "";
 
-					}
+                        if (null != oParam) {
+                            strParam = "'" + oParam + "'";
+                        }
 
-					dSql += rSqls[idx];
-				}
+                        dSql += strParam;
+                    } else {
 
-				if (rSqls.length == 1 && params.size() == 1)
-				{
-					Object oParam = param.get(params.get(0).getProperty());
+                    }
 
-					String strParam = oParam + "";
+                    dSql += rSqls[idx];
+                }
 
-					if (null != oParam) {
-						strParam = "'" + oParam + "'";
-					}
+                if (rSqls.length == 1 && params.size() == 1) {
+                    Object oParam = param.get(params.get(0).getProperty());
 
-					dSql += strParam;
-				}
+                    String strParam = oParam + "";
 
-			}
-			else if ( args[1] instanceof BaseVO )
-			{
-				Object oParam = args[1];
+                    if (null != oParam) {
+                        strParam = "'" + oParam + "'";
+                    }
 
-				Class cls = oParam.getClass();
-				List<Method> methods = Arrays.asList(cls.getMethods());
-				if (null != cls)
-				{
-					try {
+                    dSql += strParam;
+                }
 
-						Class superCls = oParam.getClass().getSuperclass();
-						Method getRegUserId = superCls.getMethod("getRegUserId");
-						Method getUptUserId = superCls.getMethod("getUptUserId");
-						Method setRegUserId = superCls.getMethod("setRegUserId", String.class);
-						Method setUptUserId = superCls.getMethod("setUptUserId", String.class);
+            } else if (args[1] instanceof BaseVO) {
+                Object oParam = args[1];
 
-						Object strGetRegUserId = getRegUserId.invoke(oParam);
-						Object strGetUptUserId = getUptUserId.invoke(oParam);
+                Class cls = oParam.getClass();
+                List<Method> methods = Arrays.asList(cls.getMethods());
+                if (null != cls) {
+                    try {
 
-						if ( strGetRegUserId == null ) {
-							if (null != setRegUserId) {
-								setRegUserId.invoke(oParam, regUserId);
-							}
-						}
+                        Class superCls = oParam.getClass().getSuperclass();
+                        Method getRegUserId = superCls.getMethod("getRegUserId");
+                        Method getUptUserId = superCls.getMethod("getUptUserId");
+                        Method setRegUserId = superCls.getMethod("setRegUserId", String.class);
+                        Method setUptUserId = superCls.getMethod("setUptUserId", String.class);
 
-						if ( strGetUptUserId == null ) {
-							if (null != setUptUserId) {
-								setUptUserId.invoke(oParam, uptUserId);
-							}
-						}
+                        Object strGetRegUserId = getRegUserId.invoke(oParam);
+                        Object strGetUptUserId = getUptUserId.invoke(oParam);
 
-					} catch (NoSuchMethodException | SecurityException | IllegalAccessException | IllegalArgumentException | InvocationTargetException e) {
-						e.printStackTrace();
-					}
+                        if (strGetRegUserId == null) {
+                            if (null != setRegUserId) {
+                                setRegUserId.invoke(oParam, regUserId);
+                            }
+                        }
 
-					BoundSql bSql = stmt.getBoundSql(oParam);
-					List<ParameterMapping> sqlParamList = bSql.getParameterMappings();
+                        if (strGetUptUserId == null) {
+                            if (null != setUptUserId) {
+                                setUptUserId.invoke(oParam, uptUserId);
+                            }
+                        }
 
-					log.debug("params {} " ,sqlParamList);
+                    } catch (NoSuchMethodException | SecurityException | IllegalAccessException | IllegalArgumentException | InvocationTargetException e) {
+                        e.printStackTrace();
+                    }
 
-					rSql = bSql.getSql();
+                    BoundSql bSql = stmt.getBoundSql(oParam);
+                    List<ParameterMapping> sqlParamList = bSql.getParameterMappings();
 
-					String[] rSqls = rSql.split("\\?");
+                    log.debug("params {} ", sqlParamList);
 
-					for (int idx = 0, _max = rSqls.length ; idx < _max ; idx++ ) {
+                    rSql = bSql.getSql();
 
-						if (idx != 0) {
+                    String[] rSqls = rSql.split("\\?");
 
-							String fieldName = "get" + (sqlParamList.get(idx - 1).getProperty()).toLowerCase();
-							List<Method> getMethods = methods.stream().filter(x -> x.getName().toLowerCase().endsWith(fieldName)).collect(Collectors.toList());
+                    for (int idx = 0, _max = rSqls.length; idx < _max; idx++) {
 
-							try {
-								Object params = getMethods.get(0).invoke(oParam);
-								String strParam = params + "";
+                        if (idx != 0) {
 
-								if (null != params) {
-									strParam = "'" + params + "'";
-								}
+                            String fieldName = "get" + (sqlParamList.get(idx - 1).getProperty()).toLowerCase();
+                            List<Method> getMethods = methods.stream().filter(x -> x.getName().toLowerCase().endsWith(fieldName)).collect(Collectors.toList());
 
-								dSql += strParam;
-							} catch (IllegalAccessException | InvocationTargetException e) {
-								e.printStackTrace();
-							}
-						}
+                            try {
+                                Object params = getMethods.get(0).invoke(oParam);
+                                String strParam = params + "";
 
-						dSql += rSqls[idx];
-					}
+                                if (null != params) {
+                                    strParam = "'" + params + "'";
+                                }
 
-					if (rSqls.length == 1 && sqlParamList.size() == 1)
-					{
-						String fieldName = "get" + (sqlParamList.get(0).getProperty()).toLowerCase();
-						List<Method> getMethods = methods.stream().filter(x -> x.getName().toLowerCase().endsWith(fieldName)).collect(Collectors.toList());
+                                dSql += strParam;
+                            } catch (IllegalAccessException | InvocationTargetException e) {
+                                e.printStackTrace();
+                            }
+                        }
 
-						try {
-							Object params = getMethods.get(0).invoke(oParam);
-							String strParam = params + "";
+                        dSql += rSqls[idx];
+                    }
 
-							if (null != params) {
-								strParam = "'" + params + "'";
-							}
+                    if (rSqls.length == 1 && sqlParamList.size() == 1) {
+                        String fieldName = "get" + (sqlParamList.get(0).getProperty()).toLowerCase();
+                        List<Method> getMethods = methods.stream().filter(x -> x.getName().toLowerCase().endsWith(fieldName)).collect(Collectors.toList());
 
-							dSql += strParam;
-						} catch ( IllegalAccessException | InvocationTargetException e ) {
-							e.printStackTrace();
-						}
-					}
-				}
-			}
-			else if ( args[1] instanceof String )
-			{
-				String param = (String) args[1];
+                        try {
+                            Object params = getMethods.get(0).invoke(oParam);
+                            String strParam = params + "";
 
-				BoundSql bSql = stmt.getBoundSql(param);
-				List<ParameterMapping> params = bSql.getParameterMappings();
+                            if (null != params) {
+                                strParam = "'" + params + "'";
+                            }
 
-				log.debug("params {} ", params);
+                            dSql += strParam;
+                        } catch (IllegalAccessException | InvocationTargetException e) {
+                            e.printStackTrace();
+                        }
+                    }
+                }
+            } else if (args[1] instanceof String) {
+                String param = (String) args[1];
 
-				rSql = bSql.getSql();
+                BoundSql bSql = stmt.getBoundSql(param);
+                List<ParameterMapping> params = bSql.getParameterMappings();
 
-				String[] rSqls = rSql.split("\\?");
+                log.debug("params {} ", params);
 
-				dSql = rSqls[0];
-				if ( rSqls.length == 2 )
-				{
-					dSql = dSql + "'" + param + "'";
-					dSql = dSql + rSqls[1];
-				}
-			}
-			else
-			{
-				Object param = (Object) args[1];
-				dSql = stmt.getBoundSql(param).getSql();
-			}
+                rSql = bSql.getSql();
 
-			log.debug("### SQL Parameter : {}", args[1]);
-		}
-		else
-		{
-			dSql = stmt.getBoundSql(null).getSql();
-		}
+                String[] rSqls = rSql.split("\\?");
 
-		log.debug("### SQL : {}", dSql);
-	}
+                dSql = rSqls[0];
+                if (rSqls.length == 2) {
+                    dSql = dSql + "'" + param + "'";
+                    dSql = dSql + rSqls[1];
+                }
+            } else {
+                Object param = (Object) args[1];
+                dSql = stmt.getBoundSql(param).getSql();
+            }
+
+            log.debug("### SQL Parameter : {}", args[1]);
+        } else {
+            dSql = stmt.getBoundSql(null).getSql();
+        }
+
+        log.debug("### SQL : {}", dSql);
+    }
 
 }

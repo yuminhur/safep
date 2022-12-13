@@ -140,7 +140,6 @@ public class PrpsApiController {
     public ApiRtnMsg<Map<String, Object>> withdraw(@RequestBody Map<String, Object> paramMap) throws BizException {
         SessionVO session = GEUtil.getSessionVO();
         paramMap.put("userId", session.getUserId());
-        paramMap.put("userNm", session.getEmpNm());
         log.debug("#### 신고 현황 > 상세 팝업 > 신고 철회 param: {}", paramMap);
 
         ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
