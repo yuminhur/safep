@@ -763,45 +763,6 @@ export const ComUtil = {
 		}
 	},
 
-	//로그인여부 체크
-	isLogin: function () {
-		return WebUtil.isNotNull(SessionUtil.getUserId());
-	},
-
-	login(params) {
-		if (WebUtil.isNull(params.userId)) {
-			WebUtil.alert('아이디를 입력해주시기 바랍니다.');
-			return false;
-		}
-
-		if (params.linkYn === 'N') {
-			if (WebUtil.isNull(params.userPw)) {
-				WebUtil.alert('비밀번호를 입력해주시기 바랍니다.');
-				return false;
-			}
-		}
-
-		axios.post('/login.eim', params).then(
-			function (response) {
-				if (response.data.rtnCd == '00') {
-					SessionUtil.setUserInfo(response.data.rtnData.userInfo);
-					SessionUtil.setMenuAuthList(response.data.rtnData.menuAuthList);
-					store.commit(types.ROLE_CD, response.data.rtnData.userInfo.roleCd);
-					store.commit(types.USER_ID, response.data.rtnData.userInfo.userId);
-					store.commit(types.USER_NM, response.data.rtnData.userInfo.empNm);
-					router.replace('/esg/dataMng');
-				} else {
-					WebUtil.alert(response.data.rtnMsg);
-				}
-			},
-			function (error) {
-				if (error.response.data?.rtnMsg) {
-					WebUtil.alert(error.response.data.rtnMsg);
-				}
-			},
-		);
-	},
-
 	logout: function () {
 		let $this = this;
 		axios.post('/logout.eim').then(
