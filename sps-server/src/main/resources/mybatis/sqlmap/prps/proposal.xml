@@ -74,17 +74,17 @@
 				   TO_CHAR(P.ACTION_DT, 'YYYY-MM-DD') AS ACTION_DT,
 				   TO_CHAR(P.COMPLETE_DT, 'YYYY-MM-DD') AS COMPLETE_DT
 			   FROM	SHEM_SAFETY.PROPOSAL P
-			  WHERE	P.STATUS_CD &gt;= '0200'
+			<where>
 				<if test="stepCd != null and stepCd != ''">
 					<choose>
 						<when test='stepCd == "10"'>
-					AND P.STATUS_CD &lt; '0400' AND P.USER_ID = #{userId}
+					AND (P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt; '0400' AND P.USER_ID = #{userId})
 						</when>
 						<when test='stepCd == "20"'>
-					AND P.STATUS_CD &lt; '0400'
+					AND (P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt; '0400')
 						</when>
 						<when test='stepCd == "30"'>
-					AND P.STATUS_CD &gt;= '0400' AND P.STATUS_CD &lt; '0700'
+					AND (P.STATUS_CD &gt;= '0400' AND P.STATUS_CD &lt; '0700')
 						</when>
 						<when test='stepCd == "40"'>
 					AND P.STATUS_CD = '0700'
@@ -107,7 +107,7 @@
 				AND P.ACTION_ORG_ID = #{actionOrgId}
 				</if>
 				<if test="actionOrgNm != null and actionOrgNm != ''">
-				AND P.ACTION_ORG_NM = #{actionOrgNm}
+				AND P.ACTION_ORG_NM LIKE '%' ||  #{actionOrgNm} || '%'
 				</if>
 				<if test="startDt != null and startDt != ''">
 				AND P.REG_DT &gt;= TO_DATE(#{startDt} || '00:00:00', 'YYYY-MM-DD HH24:MI:SS')
@@ -116,6 +116,7 @@
 				AND P.REG_DT &lt;= TO_DATE(#{endDt} || '00:00:00', 'YYYY-MM-DD HH24:MI:SS') + INTERVAL '1' DAY
 				</if>
 			  	AND P.DEL_YN = 'N'
+			</where>
 			ORDER BY P.PROPOSAL_SEQ DESC
 		)
 	</sql>
