@@ -180,4 +180,10 @@
           AND OP.COM_ORG_ID IN ('DKS', 'UNC') --회사_코드
           AND OP.SOCIAL_PER_ID = #{userId}
     </select>
+
+    <!-- 사용자 기본 정보 조회 -->
+    <select id="countAdminUserByUserId" resultType="int">
+        SELECT COUNT(*) AS CNT FROM SHEM_EIM.USR_USER_ROLE WHERE USER_ID = #{userId}
+    </select>
+
 </mapper>

@@ -7,11 +7,10 @@ import com.dongkuk.eim.web.esg.service.CategoryService;
 import com.dongkuk.eim.web.esg.service.IndexService;
 import com.dongkuk.eim.web.esg.service.YearService;
 import com.dongkuk.eim.web.stnd.service.CommonCodeService;
+import com.dongkuk.eim.web.stnd.service.UserRoleMngService;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.List;
@@ -40,6 +39,9 @@ public class EsgDataSheetController {
 
     @Autowired
     private FileService fileService;
+
+    @Autowired
+    private UserRoleMngService userRoleMngService;
 
     @RequestMapping("/api/public/getDataSheetInfo.eim")
     public RtnMsg<Map<String, Object>> getDataSheetInfo(@RequestBody Map<String, Object> params) throws BizException {
@@ -85,6 +87,18 @@ public class EsgDataSheetController {
         rtnMap.put("files", files);
 
         RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+        rtnMsg.setRtnData(rtnMap);
+        return rtnMsg;
+    }
+
+    // EIM Guide 화면 > 관리자 여부 판별
+    @GetMapping("/api/public/getIsAdmin.eim")
+    public RtnMsg<Map<String, Object>> getDataSheetInfo(@RequestParam String encUserId) throws BizException {
+        RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+
+        Map<String, Object> rtnMap = new HashMap<>();
+        rtnMap.put("isAdmin", userRoleMngService.getIsAdmin(encUserId));
+
         rtnMsg.setRtnData(rtnMap);
         return rtnMsg;
     }
