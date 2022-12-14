@@ -231,7 +231,7 @@ const baseMixin = {
 			return axios.post(this.contextPath + url, JSON.stringify(data));
 		},
 		doGet(url, data) {
-			return axios.get(this.contextPath + url, data);
+			return axios.get(this.contextPath + url, { params: data });
 		},
 
 		doPostForm(url, data) {

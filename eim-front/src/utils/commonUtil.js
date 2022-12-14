@@ -768,9 +768,7 @@ export const ComUtil = {
 		return WebUtil.isNotNull(SessionUtil.getUserId());
 	},
 
-	login: function (params) {
-		let $this = this;
-
+	login(params) {
 		if (WebUtil.isNull(params.userId)) {
 			WebUtil.alert('아이디를 입력해주시기 바랍니다.');
 			return false;
@@ -788,7 +786,6 @@ export const ComUtil = {
 				if (response.data.rtnCd == '00') {
 					SessionUtil.setUserInfo(response.data.rtnData.userInfo);
 					SessionUtil.setMenuAuthList(response.data.rtnData.menuAuthList);
-					SessionUtil.setSrvyTrgtList(response.data.rtnData.srvyTrgtList);
 					store.commit(types.ROLE_CD, response.data.rtnData.userInfo.roleCd);
 					store.commit(types.USER_ID, response.data.rtnData.userInfo.userId);
 					store.commit(types.USER_NM, response.data.rtnData.userInfo.empNm);
@@ -798,7 +795,7 @@ export const ComUtil = {
 				}
 			},
 			function (error) {
-				if (!!error.response.data.rtnMsg) {
+				if (error.response.data?.rtnMsg) {
 					WebUtil.alert(error.response.data.rtnMsg);
 				}
 			},

@@ -4,18 +4,46 @@ export default {
 		return {
 			params: {
 				id: '',
- 			},
+			},
+			ui: {
+				isShowAdminBtn: false,
+			},
 		};
 	},
-	computed: {},
+	computed: {
+		encUserId() {
+			return this.$route.params.userId;
+		},
+	},
 	mounted() {
-		console.log(this.$route);
-	  
-		this.getId();
-
+		// console.log(this.$route);
+		this.getIsAdmin();
 	},
 	methods: {
-		//22.12.13.sujeong. 바로가기 운영,개발에 따라 링크 변경 
+		// 관리자 여부 조회
+		getIsAdmin() {
+			if (this.encUserId) {
+				this.doGet('/esg/api/public/getIsAdmin.eim', {
+					encUserId: this.encUserId,
+				}).then(
+					(response) => {
+						if (response.data.rtnCd === '00') {
+							this.ui.isShowAdminBtn = response.data.rtnData.isAdmin;
+						} else {
+							this.alert(response.data.rtnMsg);
+						}
+					},
+					(error) => {
+						if (error.response?.data?.rtnMsg) {
+							this.alert(error.response.data.rtnMsg);
+						}
+					},
+				);
+			} else {
+				this.ui.isShowAdminBtn = true;
+			}
+		},
+		//22.12.13.sujeong. 바로가기 운영,개발에 따라 링크 변경
 		openPopup() {
 			if (this.isDev) {
 				return window.open('http://172.31.5.148/DirectESG');
@@ -23,11 +51,12 @@ export default {
 				return window.open('http://eis.dongkuk.com/DirectESG');
 			}
 		},
-		getId() {
-			this.params.id = this.$route.params.userId;
- 		},
-		goHome(){
-			return this.$router.push('/home/' + this.params.id);
+		goHome() {
+			if (this.encUserId) {
+				return this.$router.push('/home/' + this.encUserId);
+			} else {
+				return this.$router.push('/login');
+			}
 		},
 	},
 };
@@ -35,8 +64,7 @@ export default {
 
 <template>
 	<div class="manager_btn">
-		<!-- <button type="button" @click="$router.push('/login')"> -->
-		<button type="button" @click=goHome> 
+		<button v-if="ui.isShowAdminBtn" type="button" @click="goHome">
 			ESG Data 관리자로 이동
 		</button>
 	</div>
@@ -63,9 +91,7 @@ export default {
 					</li>
 					<li>
 						<h5>ESG Data Dashboard</h5>
-						<button type="button" @click="openPopup"> 
-							바로가기
-						</button>
+						<button type="button" @click="openPopup">바로가기</button>
 					</li>
 				</ul>
 			</div>
