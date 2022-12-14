@@ -6,7 +6,6 @@ export default {
 		OrgPersonTree,
 	},
 	emits: ['close'],
-	mounted() {},
 	data() {
 		return {
 			selectedNode: null,
@@ -14,17 +13,7 @@ export default {
 	},
 	methods: {
 		onNodeSelect(node) {
-			console.log(node);
 			this.selectedNode = node;
-			return;
-			this.params.orgId = '';
-			this.params.userId = '';
-			if (node.div === 'ORG') {
-				this.params.orgId = node.key;
-			} else if (node.div === 'EMP') {
-				this.params.orgId = node.orgId;
-				this.params.userId = node.key;
-			}
 		},
 		select() {
 			// this.$emit('update:modelValue', this.selectedOrgs);

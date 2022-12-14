@@ -1,12 +1,11 @@
+<!-- 조치부서 선택 팝업 -->
+
 <script>
 import OrgTree from '@/components/OrgTree.vue';
 
 export default {
 	components: {
 		OrgTree,
-	},
-	props: {
-		modelValue: Array,
 	},
 	emits: ['select', 'close'],
 	data() {
@@ -16,10 +15,7 @@ export default {
 	},
 	methods: {
 		select() {
-			// this.$emit('update:modelValue', this.selectedOrgs);
 			this.$emit('select', this.selectedOrgs);
-			// this.orgPopupRow.orgId = this.selectedOrgs[0].orgId;
-			// this.orgPopupRow.orgNm = this.selectedOrgs[0].orgNm;
 			this.close();
 		},
 		close() {

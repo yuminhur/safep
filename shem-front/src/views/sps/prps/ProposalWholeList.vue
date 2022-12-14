@@ -36,9 +36,7 @@ export default {
 				startDt: new Date(now.setMonth(now.getMonth() - 1)),
 				endDt: new Date(),
 				actionOrgNm: null,
-				myProposalYn: 'Y',
-				myChargeYn: 'Y',
-				stepCd: '20',
+				stepCd: 'ALL',
 			},
 			commonCode: {
 				prpsTypeCdList: [], // 신고유형
@@ -111,34 +109,10 @@ export default {
 			]);
 		},
 		async initData() {
-			this.searchParam.place1Cd = this.userInfo.prpsPlace1Cd;
 			this.searchParam.size = this.paging.rowCount;
-		},
-		// 인덱스 목록 조회
-		async getStatus() {
-			const place1Cd = this.searchParam.place1Cd;
-			const p = {
-				place1Cd: place1Cd === 'ALL' ? null : place1Cd,
-			};
-			await this.doPost('/sps/api/proposal/getStepStatus.sp', p).then(
-				(response) => {
-					if (response.data.rtnCd === '00') {
-						this.ui.status = response.data.rtnData;
-					} else {
-						this.alert(response.data.rtnMsg);
-					}
-				},
-				(error) => {
-					if (error.response?.data?.rtnMsg) {
-						this.alert(error.response.data.rtnMsg);
-					}
-				},
-			);
 		},
 		// 목록 조회
 		async getList(page = 1) {
-			this.getStatus();
-
 			this.searchParam.page = page;
 			const p = {
 				...this.searchParam,
@@ -197,6 +171,8 @@ export default {
 				this.ui.isActionEditPopupOpen = true;
 			} else if (data.statusCd >= '0500' && data.statusCd <= '0700') {
 				this.ui.isActionDetailPopupOpen = true;
+			} else {
+				this.ui.isDetailPopupOpen = true;
 			}
 		},
 	},
@@ -205,70 +181,6 @@ export default {
 
 <template>
 	<div class="w1800 center">
-		<!--
-		<ul class="progress_status">
-			<li>
-				<div class="prgrs_report"></div>
-				<div>
-					<span>신고</span>
-					<a
-						href="#"
-						@click.prevent="
-							searchParam.stepCd = '10';
-							getList();
-						"
-					>
-						<b>{{ ui.status.statusCd10 }}</b> 건
-					</a>
-				</div>
-			</li>
-			<li>
-				<div class="prgrs_accept"></div>
-				<div>
-					<span>접수</span>
-					<a
-						href="#"
-						@click.prevent="
-							searchParam.stepCd = '20';
-							getList();
-						"
-					>
-						<b>{{ ui.status.statusCd20 }}</b> 건
-					</a>
-				</div>
-			</li>
-			<li>
-				<div class="prgrs_action"></div>
-				<div>
-					<span>조치</span>
-					<a
-						href="#"
-						@click.prevent="
-							searchParam.stepCd = '30';
-							getList();
-						"
-					>
-						<b>{{ ui.status.statusCd30 }}</b> 건
-					</a>
-				</div>
-			</li>
-			<li>
-				<div class="prgrs_completion"></div>
-				<div>
-					<span>완료</span>
-					<a
-						href="#"
-						@click.prevent="
-							searchParam.stepCd = '40';
-							getList();
-						"
-					>
-						<b>{{ ui.status.statusCd40 }}</b> 건
-					</a>
-				</div>
-			</li>
-		</ul>
-		-->
 		<div class="border_box_n">
 			<div class="tit_d">전체 신고현황</div>
 			<ul class="search_list prpsstat">
@@ -280,44 +192,44 @@ export default {
 						placeholder="제목"
 					/>
 				</li>
-				<li style="width: 120px">
+				<li>
 					<span class="dot_text">장소</span><br />
 					<PDropdown
 						v-model="searchParam.place1Cd"
-						placeholder="장소"
 						:options="commonCode.place1CdList"
 						option-label="cdNm"
 						option-value="cdVal"
+						placeholder="장소"
 					/>
 				</li>
-				<li style="width: 120px">
+				<li>
 					<span class="dot_text">라인</span><br />
 					<PDropdown
 						v-model="searchParam.place2Cd"
-						placeholder="장소"
 						:options="ui.places2Options"
 						option-label="cdNm"
 						option-value="cdVal"
+						placeholder="라인"
 					/>
 				</li>
 				<li>
 					<span class="dot_text">신고유형</span><br />
 					<PDropdown
 						v-model="searchParam.prpsTypeCd"
-						placeholder="신고유형"
 						:options="commonCode.prpsTypeCdList"
 						option-label="cdNm"
 						option-value="cdVal"
+						placeholder="신고유형"
 					/>
 				</li>
 				<!--				<li>-->
 				<!--					<span class="dot_text">진행상태</span><br />-->
 				<!--					<PDropdown-->
 				<!--						v-model="searchParam.stepCd"-->
-				<!--						placeholder="신고유형"-->
 				<!--						:options="commonCode.prpsStepCdList"-->
 				<!--						option-label="cdNm"-->
 				<!--						option-value="cdVal"-->
+				<!--						placeholder="진행상태"-->
 				<!--					/>-->
 				<!--				</li>-->
 				<li>
@@ -334,8 +246,8 @@ export default {
 						v-model="searchParam.startDt"
 						class="period"
 						date-format="yy-mm-dd"
-						:max-date="searchParam.endDt"
 						selection-mode="single"
+						:max-date="searchParam.endDt"
 						placeholder="신고등록일자(From)"
 					/>
 				</li>
@@ -344,35 +256,11 @@ export default {
 						v-model="searchParam.endDt"
 						class="period"
 						date-format="yy-mm-dd"
-						:min-date="searchParam.startDt"
 						selection-mode="single"
-						style="margin-top: 29px"
+						:min-date="searchParam.startDt"
 						placeholder="신고등록일자(To)"
+						style="margin-top: 29px"
 					/>
-				</li>
-				<li class="checkbox_list">
-					<div class="checkbox_wrap">
-						<div class="p-field-checkbox">
-							<PCheckbox
-								v-model="searchParam.myProposalYn"
-								input-id="myProposalYn"
-								:binary="true"
-								true-value="Y"
-								false-value="N"
-							/>
-							<label for="myProposalYn">작성</label>
-						</div>
-						<div class="p-field-checkbox">
-							<PCheckbox
-								v-model="searchParam.myChargeYn"
-								input-id="myChargeYn"
-								:binary="true"
-								true-value="Y"
-								false-value="N"
-							/>
-							<label for="myChargeYn">담당</label>
-						</div>
-					</div>
 				</li>
 				<li>
 					<PButton
@@ -427,25 +315,19 @@ export default {
 				</PColumnGroup>
 
 				<PColumn field="proposalSeq" style="width: 3.45%" />
-				<PColumn style="width: 6.95%">
+				<PColumn field="regDt" style="width: 6.95%" />
+				<PColumn style="width: 5.25%">
 					<template #body="{ data }">
-						<div>
-							<span>{{ data.regDt }}</span>
-						</div>
+						{{ data.stepNm ?? data.statusNm }}
 					</template>
 				</PColumn>
-				<PColumn field="stepNm" style="width: 5.25%" />
 				<PColumn field="prpsTypeNm" style="width: 5.21%" />
 				<PColumn field="userNm" style="width: 5.9%" />
 				<PColumn field="place1Nm" style="width: 5.95%" />
 				<PColumn style="width: 16.9%; align-items: baseline">
-					<template #body="{ data }">
-						<div>
-							<span>{{ data.place2Nm }}</span>
-							/
-							<span>{{ data.placeDetail }}</span>
-						</div>
-					</template>
+					<template #body="{ data }"
+						>{{ data.place2Nm }} / {{ data.placeDetail }}</template
+					>
 				</PColumn>
 				<PColumn
 					style="
@@ -456,22 +338,14 @@ export default {
 					"
 				>
 					<template #body="{ data }">
-						<div>
-							<a href="#none" @click.prevent="openDetailPopup(data)">
-								{{ data.title }}
-							</a>
-						</div>
+						<a href="#none" @click.prevent="openDetailPopup(data)">
+							{{ data.title }}
+						</a>
 					</template>
 				</PColumn>
 				<PColumn field="actionOrgNm" style="width: 8.25%" />
 				<PColumn field="actionUserNm" style="width: 5.91%" />
-				<PColumn style="width: 6.93%">
-					<template #body="{ data }">
-						<div>
-							<span>{{ data.actionDt }}</span>
-						</div>
-					</template>
-				</PColumn>
+				<PColumn field="actionDt" style="width: 6.93%" />
 				<template #empty>
 					<div
 						class="nodata_alret"

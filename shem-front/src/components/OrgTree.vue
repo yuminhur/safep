@@ -69,23 +69,8 @@ export default {
 		:value="orgTreeData"
 		selection-mode="single"
 		:filter="true"
-		filter-mode="strict"
+		filter-mode="lenient"
+		filter-placeholder="검색어를 입력해주세요"
 		:expanded-keys="expandedKeys"
-		scroll-height="570px"
 	/>
-
-	<!--	<CustomModal ref="baseModal" :is-open="isOpen" @close="closePopup">-->
-	<!--		<div class="tit_c">대상 등록</div>-->
-	<!--		<div class="tree_wrap">-->
-	<!--			<Tree-->
-	<!--				selectionMode="checkbox"-->
-	<!--				:value="orgTreeData"-->
-	<!--				v-model:selectionKeys="selectedKeys"-->
-	<!--				@nodeSelect="onNodeSelect"-->
-	<!--				@nodeUnselect="onNodeUnselect"-->
-	<!--			>-->
-	<!--			</Tree>-->
-	<!--		</div>-->
-	<!--		<a class="btn_next_sm" @click="selectOrg">선택</a>-->
-	<!--	</CustomModal>-->
 </template>
