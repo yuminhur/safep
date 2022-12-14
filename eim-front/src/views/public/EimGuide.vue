@@ -1,19 +1,33 @@
 <script>
 export default {
 	data() {
-		return {};
+		return {
+			params: {
+				id: '',
+ 			},
+		};
 	},
 	computed: {},
 	mounted() {
 		console.log(this.$route);
+	  
+		this.getId();
+
 	},
 	methods: {
-		openEIS() {
+		//22.12.13.sujeong. 바로가기 운영,개발에 따라 링크 변경 
+		openPopup() {
 			if (this.isDev) {
-				window.open('http://172.31.5.148/DirectESG');
+				return window.open('http://172.31.5.148/DirectESG');
 			} else {
-				window.open('http://eis.dongkuk.com/DirectESG');
+				return window.open('http://eis.dongkuk.com/DirectESG');
 			}
+		},
+		getId() {
+			this.params.id = this.$route.params.userId;
+ 		},
+		goHome(){
+			return this.$router.push('/home/' + this.params.id);
 		},
 	},
 };
@@ -21,7 +35,8 @@ export default {
 
 <template>
 	<div class="manager_btn">
-		<button type="button" @click="$router.push('/login')">
+		<!-- <button type="button" @click="$router.push('/login')"> -->
+		<button type="button" @click=goHome> 
 			ESG Data 관리자로 이동
 		</button>
 	</div>
@@ -48,7 +63,9 @@ export default {
 					</li>
 					<li>
 						<h5>ESG Data Dashboard</h5>
-						<button type="button" @click="openEIS">바로가기</button>
+						<button type="button" @click="openPopup"> 
+							바로가기
+						</button>
 					</li>
 				</ul>
 			</div>
