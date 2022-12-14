@@ -214,4 +214,13 @@ export default [
 			requiresAuth: false,
 		},
 	},
+	// 미승인 리스트 관리
+	{
+		path: '/pub/unaprvMng',
+		name: 'pub/unaprvMng',
+		component: () => import('@/views/pub/unaprvMng.vue'),
+		meta: {
+			requiresAuth: false,
+		},
+	},
 ];

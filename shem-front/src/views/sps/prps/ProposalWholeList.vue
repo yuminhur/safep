@@ -205,8 +205,8 @@ export default {
 
 <template>
 	<div class="w1800 center">
+		<!--
 		<ul class="progress_status">
-			<!--각 상태값에 mouseover/click 시 이미지 변경-->
 			<li>
 				<div class="prgrs_report"></div>
 				<div>
@@ -268,8 +268,9 @@ export default {
 				</div>
 			</li>
 		</ul>
+		-->
 		<div class="border_box_n">
-			<div class="tit_d">나의 신고현황</div>
+			<div class="tit_d">전체 신고현황</div>
 			<ul class="search_list prpsstat">
 				<li style="width: 200px">
 					<span class="dot_text">제목</span><br />
@@ -384,7 +385,7 @@ export default {
 		</div>
 		<div
 			class="border_box test"
-			style="height: calc(100vh - 470px); overflow-y: auto"
+			style="height: calc(100vh - 382px); overflow-y: auto"
 		>
 			<PDataTable
 				ref="table"
