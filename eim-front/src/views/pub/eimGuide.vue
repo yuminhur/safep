@@ -42,12 +42,8 @@ li {
 </style>
 
 <script>
-import RadioButton from 'primevue/radiobutton';
-
 export default {
-	components: {
-		RadioButton: RadioButton,
-	},
+	components: {},
 	data() {
 		return {
 			list: 'none',

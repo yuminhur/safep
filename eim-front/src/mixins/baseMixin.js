@@ -1,8 +1,7 @@
 import { SessionUtil } from '@/utils/sessionUtil.js';
 import { WebUtil } from '@/utils/webUtil.js';
-import { DateUtil, YEAR_FORMAT } from '@/utils/dateUtil.js';
+import { DateUtil } from '@/utils/dateUtil.js';
 import axios from '@/utils/axiosUtil.js';
-import moment from 'moment';
 
 // mixin 객체 생성
 const baseMixin = {
@@ -149,33 +148,6 @@ const baseMixin = {
 				},
 			);
 		},
-		// 이미지 경로
-		imgSrc() {
-			return require('@/static/img/custom/h_logo.png');
-		},
-		/* 년수 리스트 구하기
-		 *  curYr : 구하는 년도 수
-		 */
-		getCurYrList(curYr, arrayObject) {
-			if (
-				curYr > 0 &&
-				curYr != '' &&
-				arrayObject != null &&
-				Array.isArray(arrayObject)
-			) {
-				arrayObject.push({
-					codeCd: '',
-					codeNm: '최근 5년',
-				});
-				curYr = curYr * -1;
-				for (let i = 0; i > curYr; i--) {
-					arrayObject.push({
-						codeCd: moment().add(i, 'years').format(YEAR_FORMAT),
-						codeNm: moment().add(i, 'years').format(YEAR_FORMAT) + '년',
-					});
-				}
-			} else return arrayObject;
-		},
 		/* 공통 코드 리스트 구하기
 		 *  parentCodeId       : 코드 그룹
 		 *  arrayObject : 코드 리스트 넣을 리스트
@@ -215,15 +187,6 @@ const baseMixin = {
 				},
 			);
 		},
-		/*
-		doPost(opt) {
-				AjaxUtil.post(opt);
-		},
-		doGet(opt) {
-				AjaxUtil.get(opt);
-		},
-		*/
-
 		doPost(url, data) {
 			return axios.post(this.contextPath + url, data);
 		},
@@ -233,7 +196,6 @@ const baseMixin = {
 		doGet(url, data) {
 			return axios.get(this.contextPath + url, { params: data });
 		},
-
 		doPostForm(url, data) {
 			return axios.post(url, data, {
 				headers: {
@@ -401,6 +363,13 @@ const baseMixin = {
 		},
 		getSessionOrgId() {
 			return SessionUtil.getUserInfo().orgId;
+		},
+		goEISDashboard() {
+			if (this.isDev) {
+				location.href = 'http://172.31.5.148/DirectESG';
+			} else {
+				location.href = 'http://eis.dongkuk.com/DirectESG';
+			}
 		},
 	},
 };

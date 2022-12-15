@@ -43,14 +43,6 @@ export default {
 				this.ui.isShowAdminBtn = true;
 			}
 		},
-		//22.12.13.sujeong. 바로가기 운영,개발에 따라 링크 변경
-		openEISPopup() {
-			if (this.isDev) {
-				return window.open('http://172.31.5.148/DirectESG');
-			} else {
-				return window.open('http://eis.dongkuk.com/DirectESG');
-			}
-		},
 		goAdmin() {
 			if (this.encUserId) {
 				this.$router.push('/home/' + this.encUserId);
@@ -91,7 +83,7 @@ export default {
 					</li>
 					<li>
 						<h5>ESG Data Dashboard</h5>
-						<button type="button" @click="openEISPopup">바로가기</button>
+						<button type="button" @click="goEISDashboard">바로가기</button>
 					</li>
 				</ul>
 			</div>
