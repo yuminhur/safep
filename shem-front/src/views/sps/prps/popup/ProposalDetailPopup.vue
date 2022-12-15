@@ -290,12 +290,14 @@ export default {
 				v-if="isShowWithdrawBtn"
 				label="신고철회"
 				class="p-button-sm search_btn stat_btn"
+				style="margin-right: 5px"
 				@click="withdraw"
 			/>
 			<PButton
 				v-if="isShowTeamAssignBtn"
 				label="조치부서 배정"
 				class="p-button-sm search_btn stat_btn"
+				style="margin-right: 5px"
 				@click="ui.isOrgPopupOpen = true"
 			/>
 			<PButton
@@ -308,6 +310,7 @@ export default {
 				v-if="isShowUserAssignBtn"
 				label="조치자 지정"
 				class="p-button-sm search_btn stat_btn"
+				style="margin-right: 5px"
 				@click="ui.isOrgPersonPopupOpen = true"
 			/>
 		</div>
