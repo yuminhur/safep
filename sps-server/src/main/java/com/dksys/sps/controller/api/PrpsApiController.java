@@ -154,9 +154,6 @@ public class PrpsApiController {
     // 신고 현황 > 상세 팝업 > 조치부서 배정
     @PostMapping("updateActionOrg.sp")
     public ApiRtnMsg<Map<String, Object>> updateActionOrg(@RequestBody Map<String, Object> paramMap) throws BizException {
-        SessionVO session = GEUtil.getSessionVO();
-        paramMap.put("userId", session.getUserId());
-        paramMap.put("userNm", session.getEmpNm());
         log.debug("#### 신고 현황 > 상세 팝업 > 조치부서 배정 param: {}", paramMap);
 
         ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
@@ -171,8 +168,6 @@ public class PrpsApiController {
     // 신고 현황 > 상세 팝업 > 조치자 배정
     @PostMapping("updateActionUser.sp")
     public ApiRtnMsg<Map<String, Object>> updateActionUser(@RequestBody Map<String, Object> paramMap) throws BizException {
-        SessionVO session = GEUtil.getSessionVO();
-        paramMap.put("userId", session.getUserId());
         log.debug("#### 신고 현황 > 상세 팝업 > 조치자 배정 param: {}", paramMap);
 
         ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
@@ -187,8 +182,6 @@ public class PrpsApiController {
     // 조치내용 등록
     @PostMapping(value = "updateActionDetail.sp")
     public ApiRtnMsg<Map<String, Object>> updateActionDetail(@RequestParam Map<String, Object> paramMap, @RequestPart MultipartFile[] images) throws BizException {
-        SessionVO session = GEUtil.getSessionVO();
-        paramMap.put("userId", session.getUserId());
         log.debug("#### 조치내용 등록 paramMap: \n{}", paramMap);
 
         this.service.updateActionDetail(paramMap, images);
@@ -199,9 +192,6 @@ public class PrpsApiController {
 
     @PostMapping(value = "updateActionOrgApproved.sp")
     public ApiRtnMsg<Map<String, Object>> updateActionOrgApproved(@RequestBody Map<String, Object> paramMap) throws BizException {
-        SessionVO session = GEUtil.getSessionVO();
-        paramMap.put("userId", session.getUserId());
-
         this.service.updateActionOrgApproved(paramMap);
 
         ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
@@ -210,9 +200,6 @@ public class PrpsApiController {
 
     @PostMapping(value = "updateCompleted.sp")
     public ApiRtnMsg<Map<String, Object>> updateCompleted(@RequestBody Map<String, Object> paramMap) throws BizException {
-        SessionVO session = GEUtil.getSessionVO();
-        paramMap.put("userId", session.getUserId());
-
         this.service.updateCompleted(paramMap);
 
         ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();

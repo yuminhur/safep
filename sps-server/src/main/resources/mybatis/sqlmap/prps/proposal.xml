@@ -14,37 +14,46 @@
 			PLACE2_CD, PLACE_DETAIL, TITLE, CONTENT,
 			SAFETY_TEAM_ORG_ID, SAFETY_TEAM_ORG_NM, CREATE_ID
 		) VALUES (
-			#{newSeq}, #{userId}, #{userNm}, #{empNo},
+			#{newSeq}, #{sessionUserId}, #{sessionUserNm}, #{empNo},
 			#{comOrgId}, #{orgId}, #{orgNm}, #{statusCd},
 			#{teamNm}, #{contactNumber}, #{prpsTypeCd}, #{place1Cd},
 			#{place2Cd}, #{placeDetail}, #{title}, #{content},
-			#{safetyTeamOrgId}, #{safetyTeamOrgNm}, #{userId}
+			#{safetyTeamOrgId}, #{safetyTeamOrgNm}, #{sessionUserId}
 		)
 	</insert>
 
 	<insert id="registerImage">
 		INSERT INTO SHEM_SAFETY.PROPOSAL_IMAGE (
-			PROPOSAL_SEQ, TYPE_CD, ORDER_NO, SERVER_FILE_PATH, SERVER_FILE_NM,
-			CREATE_DT, CREATE_ID
+			PROPOSAL_SEQ, TYPE_CD, ORDER_NO, SERVER_FILE_PATH, SERVER_FILE_NM, CREATE_ID
 		) VALUES (
-			#{proposalSeq}, #{typeCd}, #{orderNo}, #{serverFilePath}, #{serverFileNm},
-			CURRENT_TIMESTAMP, #{userId}
+			#{proposalSeq}, #{typeCd}, #{orderNo}, #{serverFilePath}, #{serverFileNm}, #{sessionUserId}
 		)
+	</insert>
+
+	<insert id="deleteImage">
+		DELETE FROM SHEM_SAFETY.PROPOSAL_IMAGE WHERE PROPOSAL_SEQ = #{proposalSeq} AND TYPE_CD = #{typeCd}
 	</insert>
 
 	<!-- 신고 현황 > 진행스텝 현황 조회 -->
 	<select id="getStepStatus" resultType="MybatisMap">
-		SELECT	NVL(SUM(CASE WHEN P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt; '0400' AND P.USER_ID = #{userId} THEN 1 ELSE 0 END), 0) AS STATUS_CD_10,
+		 SELECT	NVL(SUM(CASE WHEN P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt; '0400' AND P.USER_ID = #{sessionUserId} THEN 1 ELSE 0 END), 0) AS STATUS_CD_10,
 				NVL(SUM(CASE WHEN P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt; '0400' THEN 1 ELSE 0 END), 0) AS STATUS_CD_20,
 				NVL(SUM(CASE WHEN P.STATUS_CD &gt;= '0400' AND P.STATUS_CD &lt; '0700' THEN 1 ELSE 0 END), 0) AS STATUS_CD_30,
 				NVL(SUM(CASE WHEN P.STATUS_CD = '0700' THEN 1 ELSE 0 END), 0) AS STATUS_CD_40
-		FROM SHEM_SAFETY.PROPOSAL P
-		<where>
-			<if test="place1Cd != null and place1Cd != ''">
-				P.PLACE1_CD = #{place1Cd}
-			</if>
-			AND P.DEL_YN = 'N'
-		</where>
+		   FROM	SHEM_SAFETY.PROPOSAL P
+		  WHERE
+				(
+				   P.USER_ID = #{sessionUserId}
+				OR P.SAFETY_TEAM_ORG_ID = #{sessionOrgId}
+				OR P.SAFETY_TEAM_USER_ID = #{sessionUserId}
+				<!-- OR (SELECT MANAGER_PER_ID FROM SHEM_MAIN.ORG_UNIT WHERE ORG_ID = P.ACTION_ORG_ID) = #{sessionUserId} -->
+				OR P.ACTION_ORG_ID = #{sessionOrgId}
+				OR P.ACTION_USER_ID = #{sessionUserId}
+				)
+				<if test="place1Cd != null and place1Cd != ''">
+				AND P.PLACE1_CD = #{place1Cd}
+				</if>
+				AND P.DEL_YN = 'N'
 		ORDER BY P.PROPOSAL_SEQ DESC
 	</select>
 
@@ -75,10 +84,23 @@
 				   TO_CHAR(P.COMPLETE_DT, 'YYYY-MM-DD') AS COMPLETE_DT
 			   FROM	SHEM_SAFETY.PROPOSAL P
 			<where>
+				<if test='listType == null or listType == "MY"'>
+					(
+					   P.USER_ID = #{sessionUserId}
+					OR P.SAFETY_TEAM_ORG_ID = #{sessionOrgId}
+					OR P.SAFETY_TEAM_USER_ID = #{sessionUserId}
+					<!-- OR (SELECT MANAGER_PER_ID FROM SHEM_MAIN.ORG_UNIT WHERE ORG_ID = P.ACTION_ORG_ID) = #{sessionUserId} -->
+					OR P.ACTION_ORG_ID = #{sessionOrgId}
+					OR P.ACTION_USER_ID = #{sessionUserId}
+					)
+				</if>
+				<if test='listType == null or listType != "R"'>
+					AND P.STATUS_CD != '0910'
+				</if>
 				<if test="stepCd != null and stepCd != ''">
 					<choose>
 						<when test='stepCd == "10"'>
-					AND (P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt; '0400' AND P.USER_ID = #{userId})
+					AND (P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt; '0400' AND P.USER_ID = #{sessionUserId})
 						</when>
 						<when test='stepCd == "20"'>
 					AND (P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt; '0400')
@@ -135,14 +157,14 @@
 				GETCDNM('PLACE1_CD', T.PLACE1_CD) AS PLACE1_NM,
 				GETCDNM('PLACE2_CD', T.PLACE2_CD) AS PLACE2_NM,
 				CASE
-					WHEN T.STATUS_CD &gt;= '0200' AND T.STATUS_CD &lt; '0400' AND T.USER_ID = #{userId} THEN '10'
+					WHEN T.STATUS_CD &gt;= '0200' AND T.STATUS_CD &lt; '0400' AND T.USER_ID = #{sessionUserId} THEN '10'
 					WHEN T.STATUS_CD &gt;= '0200' AND T.STATUS_CD &lt; '0400' THEN '20'
 					WHEN T.STATUS_CD &lt; '0700' THEN '30'
 					WHEN T.STATUS_CD = '0400' THEN '40'
 				END AS STEP_CD,
 				GETCDNM('PRPS_STEP_CD',
 				    CASE
-						WHEN T.STATUS_CD &gt;= '0200' AND T.STATUS_CD &lt; '0400' AND T.USER_ID = #{userId} THEN '10'
+						WHEN T.STATUS_CD &gt;= '0200' AND T.STATUS_CD &lt; '0400' AND T.USER_ID = #{sessionUserId} THEN '10'
 						WHEN T.STATUS_CD &gt;= '0200' AND T.STATUS_CD &lt; '0400' THEN '20'
 						WHEN T.STATUS_CD &lt; '0700' THEN '30'
 						WHEN T.STATUS_CD = '0700' THEN '40'
@@ -191,14 +213,14 @@
 				P.ACTION_CONTENT,
 				TO_CHAR(P.COMPLETE_DT, 'YYYY-MM-DD') AS COMPLETE_DT,
 				CASE
-					WHEN P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt; '0400' AND P.USER_ID = #{userId} THEN '10'
+					WHEN P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt; '0400' AND P.USER_ID = #{sessionUserId} THEN '10'
 					WHEN P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt; '0400' THEN '20'
 					WHEN P.STATUS_CD &lt; '0700' THEN '30'
 					WHEN P.STATUS_CD = '0400' THEN '40'
 				END AS STEP_CD,
 				GETCDNM('PRPS_STEP_CD',
 						CASE
-							WHEN P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt; '0400' AND P.USER_ID = #{userId} THEN '10'
+							WHEN P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt; '0400' AND P.USER_ID = #{sessionUserId} THEN '10'
 							WHEN P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt; '0400' THEN '20'
 							WHEN P.STATUS_CD &lt; '0700' THEN '30'
 							WHEN P.STATUS_CD = '0700' THEN '40'
@@ -226,7 +248,7 @@
 		 UPDATE	SHEM_SAFETY.PROPOSAL SET
 				STATUS_CD = '9000',
 				UPDATE_DT = CURRENT_TIMESTAMP,
-				UPDATE_ID = #{userId}
+				UPDATE_ID = #{sessionUserId}
 		  WHERE	PROPOSAL_SEQ = #{proposalSeq}
 	</update>
 
@@ -234,12 +256,12 @@
 	<update id="updateActionOrg">
 		UPDATE SHEM_SAFETY.PROPOSAL SET
 		    STATUS_CD = '0300',
-			SAFETY_TEAM_USER_ID = #{userId},
-			SAFETY_TEAM_USER_NM = #{userNm},
+			SAFETY_TEAM_USER_ID = #{sessionUserId},
+			SAFETY_TEAM_USER_NM = #{sessionUserNm},
 			ACTION_ORG_ID = #{actionOrgId},
 			ACTION_ORG_NM = #{actionOrgNm},
 		    UPDATE_DT = CURRENT_TIMESTAMP,
-			UPDATE_ID = #{userId}
+			UPDATE_ID = #{sessionUserId}
 		  WHERE	PROPOSAL_SEQ = #{proposalSeq}
 	</update>
 
@@ -250,7 +272,7 @@
 			ACTION_USER_ID = #{actionUserId},
 			ACTION_USER_NM = #{actionUserNm},
 			UPDATE_DT = CURRENT_TIMESTAMP,
-			UPDATE_ID = #{userId}
+			UPDATE_ID = #{sessionUserId}
 		  WHERE	PROPOSAL_SEQ = #{proposalSeq}
 	</update>
 
@@ -259,7 +281,7 @@
 		INSERT INTO SHEM_SAFETY.PROPOSAL_ACTION_USER_HISTORY (
 			SEQ, PROPOSAL_SEQ, ACTION_USER_ID, CREATE_ID
 		) VALUES (
-			SHEM_SAFETY.SEQ_PROPOSAL_ACTION_USER_HISTORY.NEXTVAL, #{proposalSeq}, #{actionUserId}, #{userId}
+			SHEM_SAFETY.SEQ_PROPOSAL_ACTION_USER_HISTORY.NEXTVAL, #{proposalSeq}, #{actionUserId}, #{sessionUserId}
 		)
 	</insert>
 
@@ -269,7 +291,7 @@
 				ACTION_DT = CURRENT_TIMESTAMP,
 				ACTION_CONTENT = #{actionContent},
 				UPDATE_DT = CURRENT_TIMESTAMP,
-				UPDATE_ID = #{userId}
+				UPDATE_ID = #{sessionUserId}
 		  WHERE	PROPOSAL_SEQ = #{proposalSeq}
 	</update>
 
@@ -277,7 +299,7 @@
 		UPDATE SHEM_SAFETY.PROPOSAL SET
 				STATUS_CD = '0600',
 				UPDATE_DT = CURRENT_TIMESTAMP,
-				UPDATE_ID = #{userId}
+				UPDATE_ID = #{sessionUserId}
 		WHERE	PROPOSAL_SEQ = #{proposalSeq}
 	</update>
 
@@ -286,7 +308,7 @@
 				STATUS_CD = '0700',
 				COMPLETE_DT = CURRENT_TIMESTAMP,
 				UPDATE_DT = CURRENT_TIMESTAMP,
-				UPDATE_ID = #{userId}
+				UPDATE_ID = #{sessionUserId}
 		WHERE	PROPOSAL_SEQ = #{proposalSeq}
 	</update>
 
@@ -295,7 +317,7 @@
 		INSERT INTO SHEM_SAFETY.PROPOSAL_STATUS_HISTORY (
 			SEQ, PROPOSAL_SEQ, BEFORE_STATUS_CD, AFTER_STATUS_CD, CREATE_ID
 		) VALUES (
-			SHEM_SAFETY.SEQ_PROPOSAL_STATUS_HISTORY.NEXTVAL, #{proposalSeq}, #{beforeStatusCd}, #{afterStatusCd}, #{userId}
+			SHEM_SAFETY.SEQ_PROPOSAL_STATUS_HISTORY.NEXTVAL, #{proposalSeq}, #{beforeStatusCd}, #{afterStatusCd}, #{sessionUserId}
 		)
 	</insert>
 

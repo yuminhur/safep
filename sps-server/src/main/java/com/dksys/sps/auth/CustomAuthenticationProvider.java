@@ -24,6 +24,7 @@ public class CustomAuthenticationProvider implements AuthenticationProvider {
         log.debug("userId : {}", userId);
         log.debug("clientId : {}", clientId);
         log.debug("CustomAuthenticationProvider 권한 : " + roleList);
+        log.debug("authentication.getDetails 권한 : " + authentication.getDetails());
 
         SessionVO user = new SessionVO();
         user.setUserId(userId);
@@ -40,4 +41,5 @@ public class CustomAuthenticationProvider implements AuthenticationProvider {
     public boolean supports(Class<?> authentication) {
         return authentication.equals(UsernamePasswordAuthenticationToken.class);
     }
+
 }

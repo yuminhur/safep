@@ -1,12 +1,14 @@
 package com.dksys.sps.auth;
 
 import com.auth0.jwt.interfaces.DecodedJWT;
+import com.dksys.sps.api.domain.SessionVO;
 import com.dksys.sps.config.SecurityConfig;
 import com.dksys.sps.util.GEUtil;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -65,8 +67,10 @@ public class JwtTokenFilter extends GenericFilterBean {
 
                 String userId = jwt.getClaim("userId").asString();
                 String clientId = jwt.getClaim("clientId").asString();
+                String orgId = jwt.getClaim("orgId").asString();
+                String userNm = jwt.getClaim("userNm").asString();
+
 //				String comOrgId = jwt.getClaim("comOrgId").asString();
-//				String orgId    = jwt.getClaim("orgId"   ).asString();
 //				String userId   = jwt.getClaim("userId"  ).asString();
 //				String empNo    = jwt.getClaim("empNo"   ).asString();
 //				String empNm    = jwt.getClaim("empNm"   ).asString();
@@ -81,7 +85,10 @@ public class JwtTokenFilter extends GenericFilterBean {
                 }
 
                 UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(userId, clientId, grantedAuths);
-                SecurityContextHolder.getContext().setAuthentication(this.authenticationProvider.authenticate(authToken));
+                Authentication authentication = this.authenticationProvider.authenticate(authToken);
+                ((SessionVO) authentication.getDetails()).setOrgId(orgId);
+                ((SessionVO) authentication.getDetails()).setEmpNm(userNm);
+                SecurityContextHolder.getContext().setAuthentication(authentication);
 
                 chain.doFilter(request, response);
                 return;

@@ -48,8 +48,9 @@ public class MybatisAop {
 
         // parameter가 있는 경우
         if (args.length > 1) {
-            String regUserId = "";
-            String uptUserId = "";
+            String sessionUserId = "";
+            String sessionUserNm = "";
+            String sessionOrgId = "";
 
             boolean isLogined = false;
 
@@ -61,9 +62,10 @@ public class MybatisAop {
                     isLogined = true;
 
                     SessionVO vo = (SessionVO) details;
+                    sessionUserId = vo.getUserId();
+                    sessionUserNm = vo.getEmpNm();
+                    sessionOrgId = vo.getOrgId();
 
-                    regUserId = vo.getUserId();
-                    uptUserId = vo.getUserId();
 
                 }
             }
@@ -72,8 +74,11 @@ public class MybatisAop {
             if (args[1] instanceof Map) {
                 Map param = (Map) args[1];
 
-                param.put("creatUserId", regUserId);
-                param.put("updateUserId", uptUserId);
+                param.put("sessionUserId", sessionUserId);
+                param.put("sessionUserNm", sessionUserNm);
+                param.put("sessionOrgId", sessionOrgId);
+                param.put("creatUserId", sessionUserId);
+                param.put("updateUserId", sessionUserId);
 
                 BoundSql bSql = stmt.getBoundSql(param);
                 List<ParameterMapping> params = bSql.getParameterMappings();
@@ -85,17 +90,12 @@ public class MybatisAop {
                 String[] rSqls = rSql.split("\\?");
 
                 for (int idx = 0, _max = rSqls.length; idx < _max; idx++) {
-
                     if (idx != 0) {
-
                         Object oParam = param.get(params.get(idx - 1).getProperty());
-
                         String strParam = oParam + "";
-
                         if (null != oParam) {
                             strParam = "'" + oParam + "'";
                         }
-
                         dSql += strParam;
                     } else {
 
@@ -106,13 +106,10 @@ public class MybatisAop {
 
                 if (rSqls.length == 1 && params.size() == 1) {
                     Object oParam = param.get(params.get(0).getProperty());
-
                     String strParam = oParam + "";
-
                     if (null != oParam) {
                         strParam = "'" + oParam + "'";
                     }
-
                     dSql += strParam;
                 }
 
@@ -135,13 +132,12 @@ public class MybatisAop {
 
                         if (strGetRegUserId == null) {
                             if (null != setRegUserId) {
-                                setRegUserId.invoke(oParam, regUserId);
+                                setRegUserId.invoke(oParam, sessionUserId);
                             }
                         }
-
                         if (strGetUptUserId == null) {
                             if (null != setUptUserId) {
-                                setUptUserId.invoke(oParam, uptUserId);
+                                setUptUserId.invoke(oParam, sessionUserId);
                             }
                         }
 
@@ -159,9 +155,7 @@ public class MybatisAop {
                     String[] rSqls = rSql.split("\\?");
 
                     for (int idx = 0, _max = rSqls.length; idx < _max; idx++) {
-
                         if (idx != 0) {
-
                             String fieldName = "get" + (sqlParamList.get(idx - 1).getProperty()).toLowerCase();
                             List<Method> getMethods = methods.stream().filter(x -> x.getName().toLowerCase().endsWith(fieldName)).collect(Collectors.toList());
 

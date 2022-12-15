@@ -141,6 +141,11 @@ public class ProposalServiceImpl implements ProposalService {
         dao.update("proposal.updateActionDetail", paramMap);
 
         if (images != null && images.length > 0) {
+            Map<String, Object> deleteParam = new HashMap<>();
+            deleteParam.put("proposalSeq", paramMap.get("proposalSeq"));
+            deleteParam.put("typeCd", "20");
+            dao.insert("proposal.deleteImage", deleteParam);
+
             List<Map<String, Object>> imageList = this.fileService.uploadImages(images);
             for (Map<String, Object> map : imageList) {
                 map.put("proposalSeq", paramMap.get("proposalSeq"));
