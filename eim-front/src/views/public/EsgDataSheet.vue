@@ -154,6 +154,9 @@ export default {
 				입증해야 합니다.<br />체계적이고 투명한 동국제강 ESG Data 관리를 위해
 				ESG Data 시스템을 시작합니다.
 			</p>
+			
+			<a href="#" title="처음화면 바로가기">처음화면 바로가기</a>
+			<a href="#" title="처음화면 바로가기">ESG Data Dashboard</a>
 		</div>
 
 		<div class="allview_btn">
