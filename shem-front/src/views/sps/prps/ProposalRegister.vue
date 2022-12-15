@@ -384,7 +384,7 @@ export default {
 									:show-upload-button="false"
 									:show-cancel-button="false"
 									:invalid-file-size-message="'{0}: 파일 크기가 너무 큽니다. {1} 이하 파일을 업로드해 주세요.'"
-									:invalid-file-limit-message="'파일은 {0}개 까지만 업로드 가능합니다.'"
+									:invalid-file-limit-message="'파일은 {0}개까지만 업로드 가능합니다.'"
 									@select="onSelectedFiles"
 								>
 									<template #content="{ files, removeFileCallback }">

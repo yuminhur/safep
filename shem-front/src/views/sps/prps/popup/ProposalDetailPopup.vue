@@ -5,11 +5,15 @@ import { SessionUtil } from '@/utils/sessionUtil.js';
 
 import OrgPopup from '@/views/sps/prps/popup/OrgPopup';
 import OrgPersonPopup from '@/views/sps/prps/popup/OrgPersonPopup';
+import RefusalReasonPopup from '@/views/sps/prps/popup/RefusalReasonPopup';
 
 export default {
-	components: { OrgPopup, OrgPersonPopup },
+	components: { OrgPopup, OrgPersonPopup, RefusalReasonPopup },
 	props: {
-		proposalSeq: null,
+		proposalSeq: {
+			type: Number,
+			required: true,
+		},
 	},
 	emits: ['close'],
 	data() {
@@ -18,6 +22,7 @@ export default {
 			ui: {
 				isOrgPopupOpen: false,
 				isOrgPersonPopupOpen: false,
+				isRefusalReasonPopupOpen: false,
 			},
 		};
 	},
@@ -112,6 +117,32 @@ export default {
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						this.alert('해당 신고가 철회되었습니다.');
+						this.close();
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+				(error) => {
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
+				},
+			);
+		},
+		// 미승인
+		refuse(refusalReason) {
+			const b = confirm('미승인하시겠습니까?');
+			if (!b) return;
+
+			const p = {
+				proposalSeq: this.item.proposalSeq,
+				statusCd: this.item.statusCd,
+				refusalReason,
+			};
+			this.doPost('/sps/api/proposal/refuse.sp', p).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						this.alert('미승인되었습니다.');
 						this.close();
 					} else {
 						this.alert(response.data.rtnMsg);
@@ -305,6 +336,7 @@ export default {
 				label="미승인"
 				class="p-button-sm registration_btn"
 				style="margin-right: 5px; padding: 0.3rem 0.875rem"
+				@click="ui.isRefusalReasonPopupOpen = true"
 			/>
 			<PButton
 				v-if="isShowUserAssignBtn"
@@ -314,6 +346,13 @@ export default {
 				@click="ui.isOrgPersonPopupOpen = true"
 			/>
 		</div>
+
+		<!-- 미승인 사유 입력 팝업 -->
+		<RefusalReasonPopup
+			v-if="ui.isRefusalReasonPopupOpen"
+			@refuse="refuse"
+			@close="ui.isRefusalReasonPopupOpen = false"
+		/>
 	</div>
 
 	<!-- 상세 팝업 -->
