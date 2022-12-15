@@ -3,7 +3,7 @@
 		<a class="popup_close">
 			<i class="pi pi-times" style="font-size: 24px"></i>
 		</a>
-		<div class="tit_c">미승인 사유</div>
+		<div class="tit_c">미승인 사유 작성</div>
 		<div class="unaprv_txt">
 			<InputText type="text" v-model="value" placeholder="미승인 사유를 기입해주세요."/>
 			<Button label="입력" class="p-button p-component p-button-sm search_btn stat_btn"></Button>
