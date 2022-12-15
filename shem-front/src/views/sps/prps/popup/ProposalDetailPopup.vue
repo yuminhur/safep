@@ -290,6 +290,7 @@ export default {
 				v-if="isShowWithdrawBtn"
 				label="신고철회"
 				class="p-button-sm search_btn stat_btn"
+				style="margin: 0px 5px;"
 				@click="withdraw"
 			/>
 			<PButton

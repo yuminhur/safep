@@ -10,7 +10,7 @@
                 <li><router-link to="/pub/prpsEnd">신고하기 완료</router-link></li>
                 <li><router-link to="/pub/prpsStat">신고현황_수정</router-link></li>
                 <li><router-link to="/pub/prpsstatPopup">신고내용</router-link></li>
-                <li><router-link to="/pub/prpsstatTreePopup">조직도 팝업</router-link></li>
+                <li><router-link to="/pub/prpsstatTreePopup">조직도 팝업/미승인 사유 팝업</router-link></li>
                 <li><router-link to="/pub/prpsActionPopup">신고내용조치 팝업</router-link></li>
                 <li><router-link to="/pub/prpsEditPopup">신고내용조치 작성 팝업</router-link></li>
             </ul>

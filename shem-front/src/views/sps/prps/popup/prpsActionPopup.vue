@@ -166,7 +166,7 @@ export default {
 				v-if="item.prpsPrcsStatCd === 6"
 				label="수정"
 				class="p-button-sm registration_btn"
-				style="margin-right: 5px; padding: 0.3rem 0.875rem"
+				style="margin: 0px 5px; padding: 0.3rem 0.875rem"
 			/>
 			<PButton
 				v-if="item.prpsPrcsStatCd === 6"

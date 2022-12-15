@@ -125,6 +125,7 @@ export default {
 			<PButton
 				label="신고철회"
 				class="p-button-sm search_btn stat_btn"
+				style="margin: 0px 5px;"
 				v-if="item.prpsPrcsStatCd === 0"
 				@click="withdraw"
 			/>

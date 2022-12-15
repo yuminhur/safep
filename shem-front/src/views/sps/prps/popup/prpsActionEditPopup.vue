@@ -193,7 +193,7 @@ export default {
 							<tr>
 								<th>조치사항</th>
 								<td colspan="3" class="report_table">
-									<div style="height:162px;">
+									<div style="height:182px;">
 										<PTextarea
 											placeholder="조치내용 작성 시, 신고내용을 바탕으로 어떠한 조치가 이루어 졌는지 구체적으로 작성하여 주세요."
 										/>
