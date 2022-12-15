@@ -174,7 +174,7 @@ public class AuthServiceImpl implements AuthService {
                 SecurityContextHolder.getContext().setAuthentication(this.authenticationProvider.authenticate(authToken));
 
                 // token 발행
-                String token = jwtTokenProvider.issueToken(userInfo.getUserId(), userInfo.getUserId(), roles);
+                String token = jwtTokenProvider.issueToken(userInfo.getUserId(), userInfo.getUserId(), userInfo.getOrgId(), userInfo.getEmpNm() ,roles);
 
                 userInfo.setTokn(token);
 

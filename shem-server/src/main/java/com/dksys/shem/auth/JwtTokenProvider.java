@@ -44,7 +44,7 @@ public class JwtTokenProvider {
         return Algorithm.HMAC256(secret);
     }
 
-    public String issueToken(String userId, String clientId, String... roles) throws SysException {
+    public String issueToken(String userId, String clientId, String orgId, String userNm, String... roles) throws SysException {
         String token = "";
         String encKey = Seed256EncUtil.getRandomKey();
 
@@ -58,6 +58,8 @@ public class JwtTokenProvider {
                     .withClaim("userId", userId)
                     .withClaim("clientId", clientId)
                     .withArrayClaim("roles", roles)
+                    .withClaim("orgId", orgId)
+                    .withClaim("userNm", userNm)
                     .sign(algorithm);
         } catch (JWTCreationException e) {
             e.printStackTrace();
