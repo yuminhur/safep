@@ -14,13 +14,13 @@ export default {
 		ProposalActionDetailPopup,
 	},
 	data() {
-		const userInfo = SessionUtil.getUserInfo();
 		const now = new Date();
 		return {
 			ui: {
 				places2Options: [],
 				isDetailPopupOpen: false, // 신고 내용 상세팝업
 				isActionEditPopupOpen: false, // 조치 내용 입력 팝업
+				isActionEditPopupOpenWithUpdateMode: false, // 조치 내용 입력 팝업(수정 모드)
 				isActionDetailPopupOpen: false, // 조치 내용 상세 팝업
 				totalCount: 0,
 				status: {},
@@ -503,15 +503,22 @@ export default {
 	<ProposalActionEditPopup
 		v-if="ui.isActionEditPopupOpen"
 		:proposal-seq="popup.proposalSeq"
+		:is-update="ui.isActionEditPopupOpenWithUpdateMode"
 		@close="
 			getList(searchParam.page);
 			ui.isActionEditPopupOpen = false;
+			ui.isActionEditPopupOpenWithUpdateMode = false;
 		"
 	/>
 	<!-- 조치 팝업 -->
 	<ProposalActionDetailPopup
 		v-if="ui.isActionDetailPopupOpen"
 		:proposal-seq="popup.proposalSeq"
+		@edit="
+			ui.isActionDetailPopupOpen = false;
+			ui.isActionEditPopupOpen = true;
+			ui.isActionEditPopupOpenWithUpdateMode = true;
+		"
 		@close="
 			getList(searchParam.page);
 			ui.isActionDetailPopupOpen = false;

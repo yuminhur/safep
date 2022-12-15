@@ -7,7 +7,14 @@ import OrgPersonPopup from '@/views/sps/prps/popup/OrgPersonPopup';
 export default {
 	components: { OrgPersonPopup },
 	props: {
-		proposalSeq: null,
+		proposalSeq: {
+			type: Number,
+			required: true,
+		},
+		isUpdate: {
+			type: Boolean,
+			default: false,
+		},
 	},
 	emits: ['close'],
 	data() {

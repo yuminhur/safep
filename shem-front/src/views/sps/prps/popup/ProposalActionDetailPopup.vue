@@ -9,7 +9,7 @@ export default {
 	props: {
 		proposalSeq: null,
 	},
-	emits: ['close'],
+	emits: ['edit', 'close'],
 	data() {
 		return {
 			item: null,
@@ -77,7 +77,7 @@ export default {
 		},
 		// 조치부서 팀장 승인
 		async updateActionOrgApproved() {
-			const b = confirm(`승인하시겠습니까?`);
+			const b = confirm('승인하시겠습니까?');
 			if (!b) return;
 
 			const p = {
@@ -124,6 +124,9 @@ export default {
 					}
 				},
 			);
+		},
+		edit() {
+			this.$emit('edit');
 		},
 		// 팝업 닫기
 		close() {
@@ -236,7 +239,7 @@ export default {
 							</tr>
 							<tr style="height: 257px">
 								<th>조치사항</th>
-								<td colspan="5" class="report_table">
+								<td colspan="3" class="report_table">
 									<div style="height: 235px; overflow: auto">
 										{{ item.actionContent }}
 									</div>
@@ -245,7 +248,7 @@ export default {
 							<tr>
 								<th>조치사진</th>
 								<td
-									colspan="5"
+									colspan="3"
 									class="report_table table_imgs"
 									style="padding: 10px; max-height: 180px; overflow-y: auto"
 								>
@@ -270,6 +273,7 @@ export default {
 				v-if="isShowActionOrgApproveBtn"
 				label="승인"
 				class="p-button-sm search_btn stat_btn"
+				style="margin-right: 5px"
 				@click="updateActionOrgApproved"
 			/>
 			<!-- 안전환경팀 승인 버튼 -->
@@ -277,6 +281,7 @@ export default {
 				v-if="isShowSafetyTeamApproveBtn"
 				label="승인"
 				class="p-button-sm search_btn stat_btn"
+				style="margin-right: 5px"
 				@click="updateCompleted"
 			/>
 			<!-- 조치자 수정 버튼 -->
@@ -285,6 +290,7 @@ export default {
 				label="수정"
 				class="p-button-sm registration_btn"
 				style="margin: 0px 5px; padding: 0.3rem 0.875rem"
+				@click="edit"
 			/>
 		</div>
 	</div>

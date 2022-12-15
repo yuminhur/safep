@@ -14,7 +14,6 @@ export default {
 		ProposalActionDetailPopup,
 	},
 	data() {
-		const userInfo = SessionUtil.getUserInfo();
 		const now = new Date();
 		return {
 			ui: {
@@ -27,6 +26,7 @@ export default {
 			},
 			list: [],
 			searchParam: {
+				listType: 'ALL',
 				page: 1,
 				size: 20,
 				prpsTypeCd: 'ALL',
@@ -109,6 +109,7 @@ export default {
 			]);
 		},
 		async initData() {
+			this.searchParam.place1Cd = this.userInfo.prpsPlace1Cd;
 			this.searchParam.size = this.paging.rowCount;
 		},
 		// 목록 조회

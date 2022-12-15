@@ -8,6 +8,9 @@ export default {
 	data() {
 		return {
 			ui: {
+				tel1: '',
+				tel2: '',
+				tel3: '',
 				agreeYn: 'N', // 동의여부
 				places2Options: [],
 			},
@@ -67,10 +70,22 @@ export default {
 				orgId: user.orgId,
 				orgNm: user.orgNm,
 				teamNm: user.blngOrg,
-				contactNumber: user.mobileTel,
+				contactNumber: user.mobileTel ?? '',
 				place1Cd: user.prpsPlace1Cd,
 				createId: user.userId,
 			});
+
+			try {
+				const telArr = this.proposal.contactNumber
+					.replace(/[^0-9]/g, '')
+					.replace(/^(\d{2,3})(\d{3,4})(\d{4})$/, `$1-$2-$3`)
+					.split('-');
+				this.ui.tel1 = telArr[0];
+				this.ui.tel2 = telArr[1];
+				this.ui.tel3 = telArr[2];
+			} catch (e) {
+				console.log(e);
+			}
 		},
 		getProposalObject(obj) {
 			return {
@@ -102,6 +117,9 @@ export default {
 
 			const b = confirm('등록하시겠습니까?');
 			if (!b) return;
+
+			this.proposal.contactNumber =
+				'' + this.ui.tel1 + this.ui.tel2 + this.ui.tel3;
 
 			const formData = new FormData();
 
@@ -135,7 +153,11 @@ export default {
 			} else if (!p.orgId || !p.orgNm || !p.teamNm.trim()) {
 				this.alert('소속을 입력해 주세요.');
 				b = false;
-			} else if (!p.contactNumber.trim()) {
+			} else if (
+				!this.ui.tel1.trim() ||
+				!this.ui.tel2.trim() ||
+				!this.ui.tel3.trim()
+			) {
 				this.alert('연락처를 입력해 주세요.');
 				b = false;
 			} else if (!p.prpsTypeCd) {
@@ -177,6 +199,14 @@ export default {
 		onRemoveTemplatingFile(files, removeFileCallback, i) {
 			this.images = files;
 			removeFileCallback(i);
+		},
+		updateInput(event, i) {
+			let val = event.target.value;
+			if (!/^\d+$/.test(val)) {
+				val = val.replace(/[^0-9]/g, '');
+				event.target.value = val;
+			}
+			this.ui['tel' + i] = val;
 		},
 	},
 };
@@ -236,13 +266,27 @@ export default {
 						<tr>
 							<th>연락처 <b>*</b></th>
 							<td class="phone_num">
-								<PInputText v-model="proposal.contactNumber" type="text" />
-								<!--								<PDropdown :disabled="disableYn" placeholder="010" />-->
-								<!--								<PInputText v-model="proposal.tel1" type="text" />-->
-								<!--								<span style="line-height: 30px">-</span>-->
-								<!--								<PInputText v-model="proposal.tel2" type="text" />-->
-								<!--								<span style="line-height: 30px">-</span>-->
-								<!--								<PInputText v-model="proposal.tel3" type="text" />-->
+								<!--								<PInputText v-model="proposal.contactNumber" type="text" />-->
+								<PInputText
+									:model-value="ui.tel1"
+									type="text"
+									maxlength="3"
+									@input="updateInput($event, 1)"
+								/>
+								<span style="line-height: 30px">-</span>
+								<PInputText
+									:model-value="ui.tel2"
+									type="text"
+									maxlength="4"
+									@input="updateInput($event, 2)"
+								/>
+								<span style="line-height: 30px">-</span>
+								<PInputText
+									:model-value="ui.tel3"
+									type="text"
+									maxlength="4"
+									@input="updateInput($event, 3)"
+								/>
 							</td>
 							<th>신고유형 <b>*</b></th>
 							<td>
