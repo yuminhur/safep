@@ -132,7 +132,9 @@
     font-weight: 600;
     margin-top: 0;
     margin-bottom: 0;
+    margin-right: 40px;
     color: #2d2d2d;
+    display: inline-block;
 }
 
 .conts02 .main_title p{
