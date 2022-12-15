@@ -32,6 +32,8 @@ public class FileServiceImpl implements FileService {
     @Value("${upload.path.images}")
     private String IMAGES_PATH;
 
+    private final int IMAGE_MAX_WITDH = 1600;
+
     // 이미지 업로드
     public List<Map<String, Object>> uploadImages(MultipartFile[] images) throws BizException {
         List<Map<String, Object>> returnList = new ArrayList<>();
@@ -60,10 +62,8 @@ public class FileServiceImpl implements FileService {
             int width = bufferedImage.getWidth();
             int height = bufferedImage.getHeight();
 
-            log.debug("테스트: {}, {}", width, height);
-
-            if (width > 1024) {
-                bufferedImage = Scalr.resize(bufferedImage, 1200);
+            if (width > IMAGE_MAX_WITDH) {
+                bufferedImage = Scalr.resize(bufferedImage, IMAGE_MAX_WITDH);
             }
 
             LocalDateTime now = LocalDateTime.now(ZoneId.of("Asia/Seoul"));
@@ -81,7 +81,6 @@ public class FileServiceImpl implements FileService {
             try {
                 File img = new File(IMAGES_PATH + File.separator + fileNm);
                 ImageIO.write(bufferedImage, "jpg", img);
-                log.debug("테스트: {}", img);
 
             } catch (IOException e) {
                 log.error("파일 저장 중 오류가 발생하였습니다.", e);

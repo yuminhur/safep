@@ -138,14 +138,22 @@ public class PrpsApiController {
     // 신고 현황 > 상세 팝업 > 신고 철회
     @PostMapping("withdraw.sp")
     public ApiRtnMsg<Map<String, Object>> withdraw(@RequestBody Map<String, Object> paramMap) throws BizException {
-        SessionVO session = GEUtil.getSessionVO();
-        paramMap.put("userId", session.getUserId());
-        log.debug("#### 신고 현황 > 상세 팝업 > 신고 철회 param: {}", paramMap);
-
         ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
         Map<String, Object> rtnMap = new HashMap<>();
 
         this.service.withdraw(paramMap);
+
+        rtnMsg.setRtnData(rtnMap);
+        return rtnMsg;
+    }
+
+    // 신고 현황 > 상세 팝업 > 미승인
+    @PostMapping("refuse.sp")
+    public ApiRtnMsg<Map<String, Object>> refuse(@RequestBody Map<String, Object> paramMap) throws BizException {
+        ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
+        Map<String, Object> rtnMap = new HashMap<>();
+
+        this.service.refuse(paramMap);
 
         rtnMsg.setRtnData(rtnMap);
         return rtnMsg;

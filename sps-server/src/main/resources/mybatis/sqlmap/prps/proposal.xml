@@ -252,6 +252,16 @@
 		  WHERE	PROPOSAL_SEQ = #{proposalSeq}
 	</update>
 
+	<!-- 신고 현황 > 상세 팝업 > 미승인 -->
+	<update id="refuse">
+		 UPDATE	SHEM_SAFETY.PROPOSAL SET
+				STATUS_CD = '9010',
+				REFUSAL_REASON = #{refusalReason},
+				UPDATE_DT = CURRENT_TIMESTAMP,
+				UPDATE_ID = #{sessionUserId}
+		  WHERE	PROPOSAL_SEQ = #{proposalSeq}
+	</update>
+
 	<!-- 신고 현황 > 상세 팝업 > 조치부서 배정 -->
 	<update id="updateActionOrg">
 		UPDATE SHEM_SAFETY.PROPOSAL SET

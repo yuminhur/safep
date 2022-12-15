@@ -22,6 +22,8 @@ public interface ProposalService {
 
     void withdraw(Map<String, Object> paramMap) throws BizException;
 
+    void refuse(Map<String, Object> paramMap) throws BizException;
+
     void updateActionOrg(Map<String, Object> paramMap) throws BizException;
 
     void updateActionUser(Map<String, Object> paramMap) throws BizException;
