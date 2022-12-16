@@ -1,0 +1,28 @@
+spring:
+  config:
+    activate:
+      on-profile: prd
+  datasource:
+    jndi-name: SHEM_SAFETY
+
+logging:
+  config: classpath:log4j2-prd.xml
+
+# 제강 HR 접속정보 개발 property
+sap:
+  dks:
+    host: 172.31.2.162
+    sysnr: 00
+    lang: KO
+    client: 100
+    user: NRPGWUSR
+    passwd: 123456
+
+feign:
+  url: http://172.31.1.6:8310 # https://172.31.1.6:8400 # https://172.31.1.6:8400
+  client:
+    config:
+      shem-server: # http://localhost:8300 
+        connectTimeout: 10000
+        readTimeout: 10000
+        loggerLevel: full
