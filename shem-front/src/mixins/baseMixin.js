@@ -18,8 +18,8 @@ const baseMixin = {
 			const userInfo = SessionUtil.getUserInfo();
 			return (
 				this.isDev ||
-				userInfo.isSafetyEnvTeam ||
-				userInfo.userId === 'houngyeol.byeon'
+				userInfo?.isSafetyEnvTeam ||
+				userInfo?.userId === 'houngyeol.byeon'
 			);
 		},
 		PRPS_STEPS() {
