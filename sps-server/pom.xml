@@ -247,32 +247,32 @@
 
 	</dependencies>
 
-<!--	<build>-->
-<!--		<plugins>-->
-<!--			<plugin>-->
-<!--				<groupId>org.springframework.boot</groupId>-->
-<!--				<artifactId>spring-boot-maven-plugin</artifactId>-->
-<!--			</plugin>-->
-<!--		</plugins>-->
-<!--		&lt;!&ndash; <resources>-->
-<!--			<resource>-->
-<!--			    <directory>src/main/resources</directory>-->
-<!--			    The resource root directory excludes the configuration of each environment to prevent redundant directories in the generated directory-->
-<!--			    <filtering>true</filtering>-->
-<!--			    <excludes>-->
-<!--			        <exclude>application*.yml</exclude>-->
-<!--			    </excludes>-->
-<!--			</resource>-->
-<!--			<resource>-->
-<!--                <directory>src/main/resources</directory>-->
-<!--                <filtering>true</filtering>-->
-<!--                <includes>-->
-<!--                    <include>application.yml</include>-->
-<!--                    <include>application-${profiles.active}.yml</include>-->
-<!--                </includes>-->
-<!--            </resource>-->
-<!--		</resources> &ndash;&gt;-->
-<!--	</build>-->
+	<!--	<build>-->
+	<!--		<plugins>-->
+	<!--			<plugin>-->
+	<!--				<groupId>org.springframework.boot</groupId>-->
+	<!--				<artifactId>spring-boot-maven-plugin</artifactId>-->
+	<!--			</plugin>-->
+	<!--		</plugins>-->
+	<!--		&lt;!&ndash; <resources>-->
+	<!--			<resource>-->
+	<!--			    <directory>src/main/resources</directory>-->
+	<!--			    The resource root directory excludes the configuration of each environment to prevent redundant directories in the generated directory-->
+	<!--			    <filtering>true</filtering>-->
+	<!--			    <excludes>-->
+	<!--			        <exclude>application*.yml</exclude>-->
+	<!--			    </excludes>-->
+	<!--			</resource>-->
+	<!--			<resource>-->
+	<!--                <directory>src/main/resources</directory>-->
+	<!--                <filtering>true</filtering>-->
+	<!--                <includes>-->
+	<!--                    <include>application.yml</include>-->
+	<!--                    <include>application-${profiles.active}.yml</include>-->
+	<!--                </includes>-->
+	<!--            </resource>-->
+	<!--		</resources> &ndash;&gt;-->
+	<!--	</build>-->
 
 	<build>
 		<plugins>
