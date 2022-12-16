@@ -100,11 +100,9 @@ export default {
 				prpsTypeCd: '10', // 신고유형
 				place1Cd: '', // 장소코드
 				place2Cd: '', // 라인코드
-				placeDetail: '테스트. A4동 중앙통로 소화관', // 상세장소
-				title: '테스트. A4동 중앙통로 소화관 배관 충돌개선.', // 제목
-				content:
-					'테스트 내용. A4동 중앙통로 소화관 배관이 도로변으로 돌출되어 있어, 지나가는 차량이나 지게차 등에 의해 하단부가 긁힌 흔적으로 도색이 벗겨져있습니다.\n' +
-					'     이는 자칫하면 배관 손상으로 이어질 수 있습니다', // 신고사항
+				placeDetail: '', // 상세장소
+				title: '', // 제목
+				content: '', // 신고사항
 				regDt: null,
 				delYn: 'N',
 				createId: null,
