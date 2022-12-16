@@ -150,7 +150,7 @@ export default {
 			<h3>동국제강 ESG Data</h3>
 			<router-link to="/public/eimGuide">처음화면 바로가기</router-link>
 			<a href="#" title="처음화면 바로가기" @click.prevent="goEISDashboard">
-				ESG Data Dashboard
+				ESG Data Dashboard 바로가기
 			</a>
 			<p>
 				ESG Data는 ESG 평가기관 등에서 기업에 공개할 것을 권고하는 기업의 ESG
