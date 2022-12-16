@@ -373,7 +373,7 @@ export default {
 				<PColumn field="prpsTypeCdNm" style="width: 5.21%" />
 				<PColumn field="prpsUserNm" style="width: 5.9%" />
 				<PColumn field="workAreaCdNm" style="width: 5.95%" />
-				<PColumn field="detlPlac" style="width: 16.9%; align-items: baseline" />
+				<PColumn field="detlPlac" style="width: 16.9%; align-items: baseline; color: red;"/>
 				<PColumn
 					style="
 						width: 28.48%;

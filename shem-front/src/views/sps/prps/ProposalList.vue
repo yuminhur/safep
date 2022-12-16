@@ -444,7 +444,7 @@ export default {
 				<PColumn field="prpsTypeNm" style="width: 5.21%" />
 				<PColumn field="userNm" style="width: 5.9%" />
 				<PColumn field="place1Nm" style="width: 5.95%" />
-				<PColumn style="width: 16.9%; align-items: baseline">
+				<PColumn style="width: 16.9%; align-items: baseline; display: block; text-overflow: ellipsis; text-align: left;">
 					<template #body="{ data }">
 						<div>
 							<span>{{ data.place2Nm }}</span>

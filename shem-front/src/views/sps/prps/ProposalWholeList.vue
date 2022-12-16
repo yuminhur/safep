@@ -307,7 +307,7 @@ export default {
 						<PColumn header="신고유형" style="width: 5.3%" />
 						<PColumn header="신고자" style="width: 6%" />
 						<PColumn header="장소" style="width: 6%" />
-						<PColumn header="라인/상세장소" style="width: 17%" />
+						<PColumn header="라인/상세장소" style="width: 17%;" />
 						<PColumn header="제목" style="width: 28.6%" />
 						<PColumn header="조치부서" style="width: 8.3%" />
 						<PColumn header="조치자" style="width: 6%" />
@@ -325,7 +325,7 @@ export default {
 				<PColumn field="prpsTypeNm" style="width: 5.21%" />
 				<PColumn field="userNm" style="width: 5.9%" />
 				<PColumn field="place1Nm" style="width: 5.95%" />
-				<PColumn style="width: 16.9%; align-items: baseline">
+				<PColumn style="width: 16.9%; align-items: baseline; text-overflow: ellipsis; display: block; text-align: left;">
 					<template #body="{ data }"
 						>{{ data.place2Nm }} / {{ data.placeDetail }}</template
 					>
@@ -336,6 +336,9 @@ export default {
 						font-weight: bold;
 						text-decoration: underline;
 						align-items: baseline;
+						text-overflow: ellipsis;
+						display: block;
+						text-align: left;
 					"
 				>
 					<template #body="{ data }">
