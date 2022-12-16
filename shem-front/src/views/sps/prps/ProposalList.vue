@@ -459,14 +459,15 @@ export default {
 						font-weight: bold;
 						text-decoration: underline;
 						align-items: baseline;
+						text-overflow: ellipsis;
+						display: block;
+						text-align: left;
 					"
 				>
 					<template #body="{ data }">
-						<div>
 							<a href="#none" @click.prevent="openDetailPopup(data)">
 								{{ data.title }}
 							</a>
-						</div>
 					</template>
 				</PColumn>
 				<PColumn field="actionOrgNm" style="width: 8.25%" />
