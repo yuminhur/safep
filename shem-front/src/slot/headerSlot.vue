@@ -86,7 +86,7 @@ export default {
 			<div class="t1200">
 				<ul class="menu">
 					<li
-						v-if="isDev"
+						v-if="isShowSafetyProposal"
 						@mouseenter="onMouseEnter"
 						@mouseleave="onMouseLeave"
 					>

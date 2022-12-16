@@ -14,6 +14,14 @@ const baseMixin = {
 				location.hostname === 'dev_she.dongkuk.com'
 			);
 		},
+		isShowSafetyProposal() {
+			const userInfo = SessionUtil.getUserInfo();
+			return (
+				this.isDev ||
+				userInfo.isSafetyEnvTeam ||
+				userInfo.userId === 'houngyeol.byeon'
+			);
+		},
 		PRPS_STEPS() {
 			return [
 				{ name: '신고', code: '10' },
