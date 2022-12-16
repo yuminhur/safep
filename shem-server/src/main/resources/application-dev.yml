@@ -9,12 +9,6 @@ spring:
     secondary: 
       jndi-name: INSA
       expected-type: javax.sql.DataSource
-  servlet:
-    multipart:
-      file-size-threshold: 1MB
-#      location: C:/Temp
-      max-file-size: 20MB
-      max-request-size: 20MB 
 
 logging:
   config: classpath:log4j2-dev.xml
