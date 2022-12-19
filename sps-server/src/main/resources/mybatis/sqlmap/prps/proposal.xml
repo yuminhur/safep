@@ -93,20 +93,23 @@
 				   TO_CHAR(P.COMPLETE_DT, 'YYYY-MM-DD') AS COMPLETE_DT
 			   FROM	SHEM_SAFETY.PROPOSAL P
 			<where>
-				( 1 = 2
-				<if test='myProposalYn != null and myProposalYn == "Y"'>
-					OR P.USER_ID = #{sessionUserId}
-				</if>
-				<if test='myChargeYn != null and myChargeYn == "Y"'>
-					OR (
-					P.SAFETY_TEAM_ORG_ID = #{sessionOrgId}
-					OR P.SAFETY_TEAM_USER_ID = #{sessionUserId}
-					<!-- OR (SELECT MANAGER_PER_ID FROM SHEM_MAIN.ORG_UNIT WHERE ORG_ID = P.ACTION_ORG_ID) = #{sessionUserId} -->
-					OR P.ACTION_ORG_ID = #{sessionOrgId}
-					OR P.ACTION_USER_ID = #{sessionUserId}
-					)
-				</if>
+				<if test='listType == null or listType != "ALL"'>
+				(
+					1 = 2
+					<if test='myProposalYn != null and myProposalYn == "Y"'>
+						OR P.USER_ID = #{sessionUserId}
+					</if>
+					<if test='myChargeYn != null and myChargeYn == "Y"'>
+						OR (
+						P.SAFETY_TEAM_ORG_ID = #{sessionOrgId}
+						OR P.SAFETY_TEAM_USER_ID = #{sessionUserId}
+						<!-- OR (SELECT MANAGER_PER_ID FROM SHEM_MAIN.ORG_UNIT WHERE ORG_ID = P.ACTION_ORG_ID) = #{sessionUserId} -->
+						OR P.ACTION_ORG_ID = #{sessionOrgId}
+						OR P.ACTION_USER_ID = #{sessionUserId}
+						)
+					</if>
 				)
+				</if>
 				<if test='listType == null or listType != "R"'>
 					AND P.STATUS_CD != '0910'
 				</if>
