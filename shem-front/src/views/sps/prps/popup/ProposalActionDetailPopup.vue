@@ -45,7 +45,10 @@ export default {
 		},
 		// 안전환경팀 승인 버튼
 		isShowSafetyTeamApproveBtn() {
-			return this.item.statusCd === '0600' && this.isSafetyEnvTeam;
+			return (
+				this.item.statusCd === '0600' &&
+				this.safetyTeamUserId === this.userInfo.userId
+			);
 		},
 	},
 	mounted() {
