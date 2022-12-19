@@ -17,8 +17,8 @@ const baseMixin = {
 				this.isDev ||
 				userInfo?.isSafetyEnvTeam ||
 				userInfo?.userId === 'houngyeol.byeon' ||
-				userInfo.orgId === 'UNC50008229' || // IRIS팀
-				userInfo.orgId === 'UNCP50008229' // IRIS팀(협)
+				userInfo?.orgId === 'UNC50008229' || // IRIS팀
+				userInfo?.orgId === 'UNCP50008229' // IRIS팀(협)
 			);
 		},
 		PRPS_STEPS() {
