@@ -77,6 +77,7 @@ export default {
 	methods: {
 		async init() {
 			console.log(this.userInfo);
+
 			await this.initCodeList();
 			await this.initData();
 
