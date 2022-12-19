@@ -125,6 +125,9 @@ export default {
 				},
 			);
 		},
+		getContent(s) {
+			return s.split('\n').join('<br>');
+		},
 		edit() {
 			this.$emit('edit');
 		},
@@ -240,9 +243,10 @@ export default {
 							<tr style="height: 257px">
 								<th>조치사항</th>
 								<td colspan="3" class="report_table">
-									<div style="height: 235px; overflow: auto">
-										{{ item.actionContent }}
-									</div>
+									<div
+										v-html="getContent(item.actionContent)"
+										style="height: 235px; overflow: auto"
+									/>
 								</td>
 							</tr>
 							<tr>

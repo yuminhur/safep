@@ -248,6 +248,9 @@ export default {
 
 			this.ui.isOrgPopupOpen = true;
 		},
+		getContent(s) {
+			return s.split('\n').join('<br>');
+		},
 		// 팝업 닫기
 		close() {
 			this.$emit('close');
@@ -308,9 +311,10 @@ export default {
 					<tr class="report_cont">
 						<th>신고사항</th>
 						<td colspan="5" class="report_table">
-							<div style="height: 160px; overflow: auto">
-								{{ item.content }}
-							</div>
+							<div
+								v-html="getContent(item.content)"
+								style="height: 160px; overflow: auto"
+							/>
 						</td>
 					</tr>
 					<tr>
