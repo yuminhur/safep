@@ -117,8 +117,12 @@ export default {
 		// 인덱스 목록 조회
 		async getStatus() {
 			const place1Cd = this.searchParam.place1Cd;
+			const myProposalYn = this.searchParam.myProposalYn;
+			const myChargeYn = this.searchParam.myChargeYn;
 			const p = {
 				place1Cd: place1Cd === 'ALL' ? null : place1Cd,
+				myProposalYn,
+				myChargeYn,
 			};
 			await this.doPost('/sps/api/proposal/getStepStatus.sp', p).then(
 				(response) => {
@@ -137,6 +141,13 @@ export default {
 		},
 		// 목록 조회
 		async getList(page = 1) {
+			const myProposalYn = this.searchParam.myProposalYn;
+			const myChargeYn = this.searchParam.myChargeYn;
+			if (myProposalYn === 'N' && myChargeYn === 'N') {
+				this.searchParam.myProposalYn = 'Y';
+				this.searchParam.myChargeYn = 'Y';
+			}
+
 			this.getStatus();
 
 			this.searchParam.page = page;
@@ -158,6 +169,8 @@ export default {
 					this.searchParam.stepCd === 'ALL' ? null : this.searchParam.stepCd,
 				startDt: this.getDateFormat(this.searchParam.startDt),
 				endDt: this.getDateFormat(this.searchParam.endDt),
+				myProposalYn: this.searchParam.myProposalYn,
+				myChargeYn: this.searchParam.myChargeYn,
 			};
 			await this.doPost('/sps/api/proposal/getList.sp', p).then(
 				(response) => {

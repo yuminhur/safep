@@ -24,6 +24,7 @@ export default {
 				isOrgPersonPopupOpen: false,
 				isRefusalReasonPopupOpen: false,
 			},
+			orgPopup: { upOrgId: '', upOrgNm: '' },
 		};
 	},
 	computed: {
@@ -33,13 +34,6 @@ export default {
 		// 내 신고건인지
 		isMyProposal() {
 			return this.item.userId === this.userInfo.userId;
-		},
-		// 로그인 유저가 해당 사업자의 안전환경팀인지 여부
-		isSafetyEnvTeam() {
-			return (
-				this.userInfo.isSafetyEnvTeam &&
-				this.userInfo.safetyEnvTeamPlace1Cds.includes(this.item.place1Cd)
-			);
 		},
 		// 조치자 변경 버튼
 		isActionUserChangable() {
@@ -55,19 +49,11 @@ export default {
 		},
 		// 미승인 버튼
 		isShowRejectBtn() {
-			return (
-				this.item.statusCd >= '0200' &&
-				this.item.statusCd < '0300' &&
-				this.isSafetyEnvTeam
-			);
+			return this.item.rejectBtnYn === 'Y';
 		},
 		// 조치부서 배정 버튼
 		isShowTeamAssignBtn() {
-			return (
-				this.item.statusCd >= '0200' &&
-				this.item.statusCd < '0300' &&
-				this.isSafetyEnvTeam
-			);
+			return this.item.teamAssignBtnYn === 'Y';
 		},
 		// 조치자 지정 버튼
 		isShowUserAssignBtn() {
@@ -214,6 +200,43 @@ export default {
 				},
 			);
 		},
+		openOrgPopup() {
+			// 0001	본사
+			// 1200	포항공장
+			// 1300	인천공장
+			// 1400	신평공장
+			// 1500	당진공장
+			// 1600	부산공장
+			// 1800	도성센터
+
+			const place1Cd = this.item.place1Cd;
+			console.log(place1Cd);
+
+			if (place1Cd === '0001') {
+				this.orgPopup.upOrgId = 'DKS50143379';
+				this.orgPopup.upOrgNm = '본사';
+			} else if (place1Cd === '1200') {
+				this.orgPopup.upOrgId = 'DKS50118164';
+				this.orgPopup.upOrgNm = '포항공장';
+			} else if (place1Cd === '1300') {
+				this.orgPopup.upOrgId = 'DKS50106489';
+				this.orgPopup.upOrgNm = '인천공장';
+			} else if (place1Cd === '1400') {
+				this.orgPopup.upOrgId = 'DKS10005135';
+				this.orgPopup.upOrgNm = '신평공장';
+			} else if (place1Cd === '1500') {
+				this.orgPopup.upOrgId = 'DKS50118165';
+				this.orgPopup.upOrgNm = '당진공장';
+			} else if (place1Cd === '1600') {
+				this.orgPopup.upOrgId = 'DKS50106494';
+				this.orgPopup.upOrgNm = '부산공장';
+			} else if (place1Cd === '1800') {
+				this.orgPopup.upOrgId = 'DKS50149869';
+				this.orgPopup.upOrgNm = '도성센터';
+			}
+
+			this.ui.isOrgPopupOpen = true;
+		},
 		// 팝업 닫기
 		close() {
 			this.$emit('close');
@@ -329,7 +352,7 @@ export default {
 				label="조치부서 배정"
 				class="p-button-sm search_btn stat_btn"
 				style="margin-right: 5px"
-				@click="ui.isOrgPopupOpen = true"
+				@click="openOrgPopup"
 			/>
 			<PButton
 				v-if="isShowRejectBtn"
@@ -358,12 +381,15 @@ export default {
 	<!-- 상세 팝업 -->
 	<OrgPopup
 		v-if="ui.isOrgPopupOpen"
+		:up-org-id="orgPopup.upOrgId"
+		:up-org-nm="orgPopup.upOrgNm"
 		@select="updateActionOrg"
 		@close="ui.isOrgPopupOpen = false"
 	/>
 	<!-- 상세 팝업 -->
 	<OrgPersonPopup
 		v-if="ui.isOrgPersonPopupOpen"
+		:up-org-id="item.actionOrgId"
 		@select="updateActionUser"
 		@close="ui.isOrgPersonPopupOpen = false"
 	/>

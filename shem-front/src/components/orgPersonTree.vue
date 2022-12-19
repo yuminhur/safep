@@ -18,6 +18,10 @@ export default {
 			type: Boolean,
 			default: false,
 		},
+		upOrgId: {
+			type: String,
+			default: null,
+		},
 	},
 
 	emits: ['onNodeSelect', 'onNodeUnselect'],
@@ -35,14 +39,12 @@ export default {
 		// console.log(this.selectedKeys);
 	},
 	mounted() {
-		let $this = this;
-		$this.init();
+		this.init();
 	},
 	methods: {
 		init() {
-			const $this = this;
-			$this.initData();
-			$this.searchOrgTree();
+			this.initData();
+			this.searchOrgTree();
 		},
 		initData() {
 			let $this = this;
@@ -169,8 +171,34 @@ export default {
 				}
 			}
 
-			$this.orgList = orgList;
-			$this.loading = false;
+			console.log(orgList);
+
+			// if (this.upOrgId) {
+			// 	console.log(this.upOrgId);
+			// 	const f = (arr) => {
+			// 		arr.find((o) => {
+			// 			if (o.div !== 'ORG') return false;
+			//
+			// 			console.log(o);
+			// 			if (o.children) {
+			// 				console.log(o.children);
+			// 				return f(o.children);
+			// 			} else {
+			// 				o.key === 'DKS50138573';
+			// 				console.log('OK', o);
+			// 				return o;
+			// 			}
+			// 		});
+			// 	};
+			// 	const o = f(orgList);
+			// 	console.log(o);
+			// } else {
+			this.orgList = orgList;
+			// }
+
+			console.log(this.orgList);
+
+			this.loading = false;
 		},
 		onNodeSelect(node) {
 			this.$emit('onNodeSelect', node);

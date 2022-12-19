@@ -8,6 +8,16 @@ export default {
 		OrgTree,
 	},
 	emits: ['select', 'close'],
+	props: {
+		upOrgId: {
+			type: String,
+			required: true,
+		},
+		upOrgNm: {
+			type: String,
+			required: true,
+		},
+	},
 	data() {
 		return {
 			selectedOrgs: [],
@@ -33,7 +43,11 @@ export default {
 			</a>
 			<div class="tit_c">조치부서 배정</div>
 			<div class="group_tree">
-				<OrgTree v-model="selectedOrgs" />
+				<OrgTree
+					v-model="selectedOrgs"
+					:up-org-id="upOrgId"
+					:up-org-nm="upOrgNm"
+				/>
 			</div>
 			<PButton
 				label="확인"

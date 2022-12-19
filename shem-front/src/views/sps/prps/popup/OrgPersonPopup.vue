@@ -5,6 +5,12 @@ export default {
 	components: {
 		OrgPersonTree,
 	},
+	props: {
+		upOrgId: {
+			type: String,
+			required: true,
+		},
+	},
 	emits: ['close'],
 	data() {
 		return {
@@ -45,7 +51,12 @@ export default {
 				조치자 지정<!--단계에 따라 담당팀 배정/조치자 지정-->
 			</div>
 			<div class="group_tree">
-				<OrgPersonTree selection-mode="single" @onNodeSelect="onNodeSelect" />
+				<OrgPersonTree
+					selection-mode="single"
+					:up-org-id="upOrgId"
+					:set-init-data="true"
+					@onNodeSelect="onNodeSelect"
+				/>
 			</div>
 			<PButton
 				label="지정"

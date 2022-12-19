@@ -7,9 +7,19 @@ export default {
 		Tree,
 	},
 	props: {
-		modelValue: Array,
+		modelValue: {
+			type: Array,
+			required: true,
+		},
+		upOrgId: {
+			type: String,
+			required: true,
+		},
+		upOrgNm: {
+			type: String,
+			required: true,
+		},
 	},
-	// inject: ['dialogRef'],
 	data() {
 		return {
 			orgList: null,
@@ -39,7 +49,10 @@ export default {
 			this.getOrgTree();
 		},
 		getOrgTree() {
-			const params = {};
+			const params = {
+				// upOrgId: this.upOrgId,
+				// place1Cd: '01300',
+			};
 			this.doGet('/ses/cmon/searchOrgTree.sm', params).then(
 				(response) => {
 					this.orgList = response.data.rtnData;
@@ -51,7 +64,7 @@ export default {
 			);
 		},
 		setOrgs(rawDataList) {
-			let tree = new Trees('DKS', '동국제강');
+			let tree = new Trees(this.upOrgId, this.upOrgNm);
 			rawDataList.forEach((data) => {
 				tree.insert(data.upOrgId, data.orgId, data.orgNm);
 			});
