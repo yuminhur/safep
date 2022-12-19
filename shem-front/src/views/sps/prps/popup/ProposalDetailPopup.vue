@@ -35,9 +35,20 @@ export default {
 		isMyProposal() {
 			return this.item.userId === this.userInfo.userId;
 		},
+		// 로그인 유저가 해당 사업자의 안전환경팀인지 여부
+		isSafetyEnvTeam() {
+			return (
+				this.userInfo.isSafetyEnvTeam &&
+				this.userInfo.safetyEnvTeamPlace1Cds.includes(this.item.place1Cd)
+			);
+		},
 		// 조치자 변경 버튼
 		isActionUserChangable() {
-			return this.item.statusCd >= '0400' && this.item.statusCd < '0500';
+			return (
+				this.item.statusCd >= '0400' &&
+				this.item.statusCd < '0500' &&
+				(this.item.actionOrgId === this.userInfo.orgId || this.isSafetyEnvTeam)
+			);
 		},
 		// 신고 철회 버튼(조치자 지정 전까지 가능)
 		isShowWithdrawBtn() {
