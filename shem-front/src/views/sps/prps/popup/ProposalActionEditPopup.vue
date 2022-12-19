@@ -35,6 +35,21 @@ export default {
 		isMyProposal() {
 			return this.item.userId === this.userInfo.userId;
 		},
+		// 로그인 유저가 해당 사업자의 안전환경팀인지 여부
+		isSafetyEnvTeam() {
+			return (
+				this.userInfo.isSafetyEnvTeam &&
+				this.userInfo.safetyEnvTeamPlace1Cds.includes(this.item.place1Cd)
+			);
+		},
+		// 조치자 변경 버튼
+		isActionUserChangable() {
+			return (
+				this.item.statusCd >= '0400' &&
+				this.item.statusCd < '0500' &&
+				(this.item.actionOrgId === this.userInfo.orgId || this.isSafetyEnvTeam)
+			);
+		},
 	},
 	mounted() {
 		this.getDetail();
@@ -258,9 +273,10 @@ export default {
 								<td class="report_table">
 									{{ item.actionUserNm }}
 									<a
+										v-if="isActionUserChangable"
 										href="#"
 										class="report_view"
-										@click="ui.isOrgPersonPopupOpen = true"
+										@click.prevent="ui.isOrgPersonPopupOpen = true"
 										style="margin-left: 0.15rem"
 									>
 										조치자 변경
@@ -334,6 +350,7 @@ export default {
 	<!-- 조치자 변경 팝업 -->
 	<OrgPersonPopup
 		v-if="ui.isOrgPersonPopupOpen"
+		:up-org-id="item.actionOrgId"
 		@select="updateActionUser"
 		@close="ui.isOrgPersonPopupOpen = false"
 	/>

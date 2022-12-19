@@ -343,7 +343,7 @@ export default {
 								v-if="isActionUserChangable"
 								href="#"
 								class="report_view"
-								@click="ui.isOrgPersonPopupOpen = true"
+								@click.prevent="ui.isOrgPersonPopupOpen = true"
 							>
 								조치자 변경
 							</a>
