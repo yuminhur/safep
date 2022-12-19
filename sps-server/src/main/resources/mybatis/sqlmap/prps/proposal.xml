@@ -41,13 +41,13 @@
 				NVL(SUM(CASE WHEN P.STEP_CD = '30' THEN 1 ELSE 0 END), 0) AS STATUS_CD_30,
 				NVL(SUM(CASE WHEN P.STEP_CD = '40' THEN 1 ELSE 0 END), 0) AS STATUS_CD_40
 		   FROM	(SELECT A.*, GET_PRPS_STEP_CD(A.STATUS_CD) AS STEP_CD FROM SHEM_SAFETY.PROPOSAL A) P
-		  WHERE
-				( 1 = 1
+		  <where>
+		 		( 1 = 2
 				<if test='myProposalYn != null and myProposalYn == "Y"'>
-					AND P.USER_ID = #{sessionUserId}
+				OR P.USER_ID = #{sessionUserId}
 				</if>
 				<if test='myChargeYn != null and myChargeYn == "Y"'>
-					OR (
+				OR (
 					P.SAFETY_TEAM_ORG_ID = #{sessionOrgId}
 					OR P.SAFETY_TEAM_USER_ID = #{sessionUserId}
 					<!-- OR (SELECT MANAGER_PER_ID FROM SHEM_MAIN.ORG_UNIT WHERE ORG_ID = P.ACTION_ORG_ID) = #{sessionUserId} -->
@@ -55,11 +55,12 @@
 					OR P.ACTION_USER_ID = #{sessionUserId}
 					)
 				</if>
-				)
+		 		)
 				<if test="place1Cd != null and place1Cd != ''">
 				AND P.PLACE1_CD = #{place1Cd}
 				</if>
 				AND P.DEL_YN = 'N'
+		  </where>
 		ORDER BY P.PROPOSAL_SEQ DESC
 	</select>
 
@@ -92,22 +93,20 @@
 				   TO_CHAR(P.COMPLETE_DT, 'YYYY-MM-DD') AS COMPLETE_DT
 			   FROM	SHEM_SAFETY.PROPOSAL P
 			<where>
-				<if test='listType == null or listType == "MY"'>
-					( 1 = 1
-					<if test='myProposalYn != null and myProposalYn == "Y"'>
-						AND P.USER_ID = #{sessionUserId}
-					</if>
-					<if test='myChargeYn != null and myChargeYn == "Y"'>
-						OR (
-							   P.SAFETY_TEAM_ORG_ID = #{sessionOrgId}
-							OR P.SAFETY_TEAM_USER_ID = #{sessionUserId}
-							<!-- OR (SELECT MANAGER_PER_ID FROM SHEM_MAIN.ORG_UNIT WHERE ORG_ID = P.ACTION_ORG_ID) = #{sessionUserId} -->
-							OR P.ACTION_ORG_ID = #{sessionOrgId}
-							OR P.ACTION_USER_ID = #{sessionUserId}
-							)
-					</if>
+				( 1 = 2
+				<if test='myProposalYn != null and myProposalYn == "Y"'>
+					OR P.USER_ID = #{sessionUserId}
+				</if>
+				<if test='myChargeYn != null and myChargeYn == "Y"'>
+					OR (
+					P.SAFETY_TEAM_ORG_ID = #{sessionOrgId}
+					OR P.SAFETY_TEAM_USER_ID = #{sessionUserId}
+					<!-- OR (SELECT MANAGER_PER_ID FROM SHEM_MAIN.ORG_UNIT WHERE ORG_ID = P.ACTION_ORG_ID) = #{sessionUserId} -->
+					OR P.ACTION_ORG_ID = #{sessionOrgId}
+					OR P.ACTION_USER_ID = #{sessionUserId}
 					)
 				</if>
+				)
 				<if test='listType == null or listType != "R"'>
 					AND P.STATUS_CD != '0910'
 				</if>
@@ -193,6 +192,11 @@
 				P.TITLE,
 				P.CONTENT,
 				TO_CHAR(P.REG_DT, 'YYYY-MM-DD') AS REG_DT,
+				P.REFUSAL_REASON,
+				P.SAFETY_TEAM_ORG_ID,
+				P.SAFETY_TEAM_ORG_NM,
+				P.SAFETY_TEAM_USER_ID,
+				P.SAFETY_TEAM_USER_NM,
 				P.ACTION_ORG_ID,
 				P.ACTION_ORG_NM,
 		 		(SELECT MANAGER_PER_ID FROM SHEM_MAIN.ORG_UNIT WHERE ORG_ID = P.ACTION_ORG_ID) AS ACTION_ORG_MANAGER_ID,
