@@ -71,6 +71,7 @@ export default {
 				orgNm: user.orgNm,
 				teamNm: user.blngOrg,
 				contactNumber: user.mobileTel ?? '',
+				email: user.email,
 				place1Cd: user.prpsPlace1Cd,
 				createId: user.userId,
 			});
@@ -97,6 +98,7 @@ export default {
 				orgNm: '', // 부서명
 				teamNm: '', // 소속
 				contactNumber: '', // 연락처
+				email: '', // 이메일
 				prpsTypeCd: '10', // 신고유형
 				place1Cd: '', // 장소코드
 				place2Cd: '', // 라인코드
