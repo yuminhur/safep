@@ -1,5 +1,6 @@
 <script>
 import { ComUtil } from '@/utils/commonUtil.js';
+import { SessionUtil } from '@/utils/sessionUtil';
 
 export default {
 	data: function () {
@@ -29,16 +30,16 @@ export default {
 				return false;
 			}
 		},
-		isDevlop() {
-			if (
-				this.$store.getters.userId === 'jongkook.won' ||
-				this.$store.getters.userId === 'semi.han' ||
-				this.$store.getters.userId === 'jinmo.lee'
-			) {
-				return true;
-			} else {
-				return false;
-			}
+		isShowSafetyProposal() {
+			const userInfo = SessionUtil.getUserInfo();
+			return (
+				this.isDev ||
+				this.isSys ||
+				userInfo?.isSafetyEnvTeam ||
+				userInfo?.userId === 'houngyeol.byeon' ||
+				userInfo?.orgId === 'UNC50008229' || // IRIS팀
+				userInfo?.orgId === 'UNCP50008229' // IRIS팀(협)
+			);
 		},
 	},
 	mounted: function () {
