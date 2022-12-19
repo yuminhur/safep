@@ -226,24 +226,24 @@ export default {
 			if (place1Cd === '0001') {
 				this.orgPopup.upOrgId = 'DKS50143379';
 				this.orgPopup.upOrgNm = '본사';
-			} else if (place1Cd === '1200') {
+			} else if (place1Cd === '1200' || place1Cd === '1400') {
 				this.orgPopup.upOrgId = 'DKS50118164';
 				this.orgPopup.upOrgNm = '포항공장';
 			} else if (place1Cd === '1300') {
 				this.orgPopup.upOrgId = 'DKS50106489';
 				this.orgPopup.upOrgNm = '인천공장';
-			} else if (place1Cd === '1400') {
-				this.orgPopup.upOrgId = 'DKS10005135';
-				this.orgPopup.upOrgNm = '신평공장';
-			} else if (place1Cd === '1500') {
+				// } else if (place1Cd === '1400') {
+				// 	this.orgPopup.upOrgId = 'DKS10005135';
+				// 	this.orgPopup.upOrgNm = '신평공장';
+			} else if (place1Cd === '1500' || place1Cd === '1800') {
 				this.orgPopup.upOrgId = 'DKS50118165';
 				this.orgPopup.upOrgNm = '당진공장';
 			} else if (place1Cd === '1600') {
 				this.orgPopup.upOrgId = 'DKS50106494';
 				this.orgPopup.upOrgNm = '부산공장';
-			} else if (place1Cd === '1800') {
-				this.orgPopup.upOrgId = 'DKS50149869';
-				this.orgPopup.upOrgNm = '도성센터';
+				// } else if (place1Cd === '1800') {
+				// 	this.orgPopup.upOrgId = 'DKS50149869';
+				// 	this.orgPopup.upOrgNm = '도성센터';
 			}
 
 			this.ui.isOrgPopupOpen = true;
