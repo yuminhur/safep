@@ -20,4 +20,15 @@ public class ApiV1Controller
 		return "{\"result\" : \"OK\"}";
 
 	}
+	
+	
+	@GetMapping("sendMailApi")
+	public String sendMailApi() {
+			 
+		return "sendMailApi";
+
+	}
+	
+	
+	
 }
