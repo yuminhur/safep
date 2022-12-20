@@ -2,14 +2,19 @@
 import { SessionUtil } from '@/utils/sessionUtil.js';
 import { DateUtil } from '@/utils/dateUtil.js';
 
-import PrpsDetailPopup from '@/views/sps/prps/popup/prpsDetailPopup';
-import PrpsActionEditPopup from '@/views/sps/prps/popup/prpsActionEditPopup';
-import PrpsActionPopup from '@/views/sps/prps/popup/prpsActionPopup';
+import PrpsDetailPopup from '@/views/sps/prps/popup/ProposalDetailPopup';
+import PrpsActionEditPopup from '@/views/sps/prps/popup/ProposalActionEditPopup';
+import PrpsActionPopup from '@/views/sps/prps/popup/ProposalActionDetailPopup';
 
 import Checkbox from 'primevue/checkbox';
 
 export default {
-	components: { PrpsDetailPopup, PrpsActionEditPopup, PrpsActionPopup, Checkbox },
+	components: {
+		PrpsDetailPopup,
+		PrpsActionEditPopup,
+		PrpsActionPopup,
+		Checkbox,
+	},
 	data() {
 		return {
 			ui: {
@@ -282,23 +287,27 @@ export default {
 				@page="onPage($event)"
 			>
 				<template #header>
-                    <div style="text-align:right">
-                        <PButton label="삭제" class="p-button p-component p-button-sm search_btn" style="margin-top:0px;border:0px;"></PButton>
-                    </div>
+					<div style="text-align: right">
+						<PButton
+							label="삭제"
+							class="p-button p-component p-button-sm search_btn"
+							style="margin-top: 0px; border: 0px"
+						></PButton>
+					</div>
 				</template>
 				<PColumnGroup type="header">
 					<PRow>
 						<PColumn field="" style="width: 3.45%">
-                            <template #header>
-                                <Checkbox
-                                    :binary="true"
+							<template #header>
+								<Checkbox
+									:binary="true"
 									trueValue="Y"
 									falseValue="N"
 									v-model="chkAllDetl"
 									@change="chkAllHdDetl()"
-                                />
-                            </template>
-                        </PColumn>
+								/>
+							</template>
+						</PColumn>
 						<PColumn header="등록일자" style="width: 7%" />
 						<PColumn header="신고유형" style="width: 5.3%" />
 						<PColumn header="신고자" style="width: 6%" />
@@ -310,10 +319,10 @@ export default {
 				</PColumnGroup>
 
 				<PColumn field="" style="width: 3.4%">
-                    <template #body>
-						<Checkbox/>
+					<template #body>
+						<Checkbox />
 					</template>
-                </PColumn>
+				</PColumn>
 				<PColumn style="width: 6.9%">
 					<template #body="{ data }">
 						<div>
@@ -324,7 +333,10 @@ export default {
 				<PColumn field="prpsTypeCdNm" style="width: 5.24%" />
 				<PColumn field="prpsUserNm" style="width: 5.9%" />
 				<PColumn field="workAreaCdNm" style="width: 5.95%" />
-				<PColumn field="detlPlac" style="width: 16.95%; align-items: baseline" />
+				<PColumn
+					field="detlPlac"
+					style="width: 16.95%; align-items: baseline"
+				/>
 				<PColumn
 					style="
 						width: 28.49%;
