@@ -1,6 +1,6 @@
 package com.dksys.sps.controller.api;
 
-import com.google.gson.Gson;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -79,8 +79,8 @@ public class ApiPublicController {
                 sb.append(line);
             }
 
-            Gson gson = new Gson();
-            Map resultMap = gson.fromJson(sb.toString(), Map.class);
+            ObjectMapper mapper = new ObjectMapper();
+            Map resultMap = mapper.readValue(sb.toString(), Map.class);
             result = (String) resultMap.get("resultMsg");
 
 
