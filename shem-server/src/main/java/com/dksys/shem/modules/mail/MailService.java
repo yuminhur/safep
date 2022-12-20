@@ -1,6 +1,13 @@
 package com.dksys.shem.modules.mail;
 
-public interface MailService
-{
-	public void sendMail(TransVO vo);
+import com.dksys.shem.exception.BizException;
+
+import java.util.Map;
+
+public interface MailService {
+
+    void sendMail(TransVO vo);
+
+    void insertMail(Map<String, Object> param) throws BizException;
+
 }
