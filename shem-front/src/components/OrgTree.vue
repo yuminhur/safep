@@ -46,6 +46,10 @@ export default {
 	},
 	methods: {
 		init() {
+			if (this.upOrgId) {
+				this.expandedKeys[this.upOrgId] = true;
+			}
+
 			this.getOrgTree();
 		},
 		getOrgTree() {

@@ -42,7 +42,7 @@ export default {
 				<i class="pi pi-times" style="font-size: 24px"></i>
 			</a>
 			<div class="tit_c">조치부서 배정</div>
-			<div class="group_tree">
+			<div class="group_tree" style="width: 400px">
 				<OrgTree
 					v-model="selectedOrgs"
 					:up-org-id="upOrgId"
