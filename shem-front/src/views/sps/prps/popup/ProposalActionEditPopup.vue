@@ -2,10 +2,10 @@
 
 <script>
 import { SessionUtil } from '@/utils/sessionUtil.js';
-import OrgPersonPopup from '@/views/sps/prps/popup/OrgPersonPopup';
+import ActionUserPopup from '@/views/sps/prps/popup/ActionUserPopup';
 
 export default {
-	components: { OrgPersonPopup },
+	components: { ActionUserPopup },
 	props: {
 		proposalSeq: {
 			type: Number,
@@ -352,9 +352,10 @@ export default {
 	</div>
 
 	<!-- 조치자 변경 팝업 -->
-	<OrgPersonPopup
+	<ActionUserPopup
 		v-if="ui.isOrgPersonPopupOpen"
-		:up-org-id="item.actionOrgId"
+		:org-id="item.actionOrgId"
+		:org-nm="item.actionOrgNm"
 		@select="updateActionUser"
 		@close="ui.isOrgPersonPopupOpen = false"
 	/>

@@ -2,12 +2,14 @@
 
 <script>
 import { SessionUtil } from '@/utils/sessionUtil';
-import OrgPersonPopup from '@/views/sps/prps/popup/OrgPersonPopup';
 
 export default {
-	components: { OrgPersonPopup },
+	components: {},
 	props: {
-		proposalSeq: null,
+		proposalSeq: {
+			type: Number,
+			required: true,
+		},
 	},
 	emits: ['edit', 'close'],
 	data() {

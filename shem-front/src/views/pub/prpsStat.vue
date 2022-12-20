@@ -2,7 +2,7 @@
 import { WebUtil } from '@/utils/webUtil.js';
 import { SessionUtil } from '@/utils/sessionUtil.js';
 
-import { PrpsDetailPopup } from '@/views/sps/prps/popup/prpsDetailPopup';
+import { PrpsDetailPopup } from '@/views/sps/prps/popup/ProposalDetailPopup';
 
 export default {
 	components: {
