@@ -9,13 +9,13 @@
 		</selectKey>
 		INSERT INTO SHEM_SAFETY.PROPOSAL (
 			PROPOSAL_SEQ, USER_ID, USER_NM, EMP_NO,
-			COM_ORG_ID, ORG_ID, ORG_NM, STATUS_CD,
+			COM_ORG_ID, ORG_ID, ORG_NM, EMAIL, STATUS_CD,
 			TEAM_NM, CONTACT_NUMBER, PRPS_TYPE_CD, PLACE1_CD,
 			PLACE2_CD, PLACE_DETAIL, TITLE, CONTENT,
 			SAFETY_TEAM_ORG_ID, SAFETY_TEAM_ORG_NM, CREATE_ID
 		) VALUES (
 			#{newSeq}, #{sessionUserId}, #{sessionUserNm}, #{empNo},
-			#{comOrgId}, #{orgId}, #{orgNm}, #{statusCd},
+			#{comOrgId}, #{orgId}, #{orgNm}, #{email}, #{statusCd},
 			#{teamNm}, #{contactNumber}, #{prpsTypeCd}, #{place1Cd},
 			#{place2Cd}, #{placeDetail}, #{title}, #{content},
 			#{safetyTeamOrgId}, #{safetyTeamOrgNm}, #{sessionUserId}
@@ -36,13 +36,15 @@
 
 	<!-- 나의 신고 현황 > 진행스텝 현황 조회 -->
 	<select id="getStepStatus" resultType="MybatisMap">
-		 SELECT	NVL(SUM(CASE WHEN P.STEP_CD = '10' THEN 1 ELSE 0 END), 0) AS STATUS_CD_10,
+		SELECT	NVL(SUM(CASE WHEN P.STEP_CD = '10' THEN 1 ELSE 0 END), 0) AS STATUS_CD_10,
 				NVL(SUM(CASE WHEN P.STEP_CD = '20' THEN 1 ELSE 0 END), 0) AS STATUS_CD_20,
 				NVL(SUM(CASE WHEN P.STEP_CD = '30' THEN 1 ELSE 0 END), 0) AS STATUS_CD_30,
 				NVL(SUM(CASE WHEN P.STEP_CD = '40' THEN 1 ELSE 0 END), 0) AS STATUS_CD_40
-		   FROM	(SELECT A.*, GET_PRPS_STEP_CD(A.STATUS_CD) AS STEP_CD FROM SHEM_SAFETY.PROPOSAL A) P
-		  <where>
-		 		( 1 = 2
+		FROM	(SELECT A.*, GET_PRPS_STEP_CD(A.STATUS_CD) AS STEP_CD FROM SHEM_SAFETY.PROPOSAL A) P
+		<where>
+			<if test='listType == null or listType != "ALL"'>
+			(
+				1 = 2
 				<if test='myProposalYn != null and myProposalYn == "Y"'>
 				OR P.USER_ID = #{sessionUserId}
 				</if>
@@ -55,12 +57,13 @@
 					OR P.ACTION_USER_ID = #{sessionUserId}
 					)
 				</if>
-		 		)
-				<if test="place1Cd != null and place1Cd != ''">
-				AND P.PLACE1_CD = #{place1Cd}
-				</if>
-				AND P.DEL_YN = 'N'
-		  </where>
+			)
+			</if>
+			<if test="place1Cd != null and place1Cd != ''">
+			AND P.PLACE1_CD = #{place1Cd}
+			</if>
+			AND P.DEL_YN = 'N'
+		</where>
 		ORDER BY P.PROPOSAL_SEQ DESC
 	</select>
 
@@ -181,6 +184,7 @@
 				P.COM_ORG_ID,
 				P.ORG_ID,
 				P.ORG_NM,
+				P.EMAIL,
 				P.STATUS_CD,
 				GETCDNM('PRPS_PRCS_STAT_CD', P.STATUS_CD) AS STATUS_NM,
 				P.TEAM_NM,
@@ -320,5 +324,17 @@
 			SHEM_SAFETY.SEQ_PROPOSAL_STATUS_HISTORY.NEXTVAL, #{proposalSeq}, #{beforeStatusCd}, #{afterStatusCd}, #{sessionUserId}
 		)
 	</insert>
+
+	<!-- 신고 현황 > 상세 팝업 > 신고 건별 이미지 조회 -->
+	<select id="getPersonInfo" resultType="MybatisMap">
+		SELECT	PROPOSAL_SEQ,
+				  TYPE_CD,
+				  ORDER_NO,
+				  SERVER_FILE_PATH,
+				  SERVER_FILE_NM
+		FROM 	SHEM_SAFETY.PROPOSAL_IMAGE I
+		WHERE	I.PROPOSAL_SEQ = #{proposalSeq}
+		ORDER BY I.TYPE_CD, I.ORDER_NO
+	</select>
 
 </mapper>

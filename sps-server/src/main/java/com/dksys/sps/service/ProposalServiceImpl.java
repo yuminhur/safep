@@ -4,7 +4,12 @@ import com.dksys.sps.exception.BizException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 import org.mybatis.spring.SqlSessionTemplate;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.Resource;
@@ -176,8 +181,27 @@ public class ProposalServiceImpl implements ProposalService {
     // 안전환경팀 승인
     @Override
     public void updateCompleted(Map<String, Object> paramMap) throws BizException {
+        Long proposalSeq = Long.valueOf(paramMap.get("proposalSeq").toString());
+
         dao.update("proposal.updateCompleted", paramMap);
-        this.insertProposalStatusHistory(Long.valueOf(paramMap.get("proposalSeq").toString()), "0600", "0700");
+        this.insertProposalStatusHistory(proposalSeq, "0600", "0700");
+
+        Map<String, Object> detail = dao.selectOne("proposal.getDetail", paramMap);
+
+        // 이메일 발송
+        RestTemplate restTemplate = new RestTemplate();
+
+        Map<String, Object> param = new HashMap<>();
+        param.put("sysDivCd", "SPS");
+        param.put("userId", (String) detail.get("userId"));
+        param.put("email", (String) detail.get("email"));
+
+        String url = "http://localhost:8300/api/v1/sendEmail.sm";
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+
+        HttpEntity<Map<String, Object>> entity = new HttpEntity<>(param, headers);
+        ResponseEntity<String> res = restTemplate.postForEntity(url, entity, String.class);
     }
 
     private void insertProposalStatusHistory(long proposalSeq, String beforeStatusCd, String afterStatusCd) throws BizException {
