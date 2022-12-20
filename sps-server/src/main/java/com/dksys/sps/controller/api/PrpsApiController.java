@@ -2,7 +2,6 @@ package com.dksys.sps.controller.api;
 
 import com.dksys.sps.api.domain.ApiPagingRtnMsg;
 import com.dksys.sps.api.domain.ApiRtnMsg;
-import com.dksys.sps.api.domain.RtnMsg;
 import com.dksys.sps.api.domain.SessionVO;
 import com.dksys.sps.exception.BizException;
 import com.dksys.sps.service.ProposalService;
@@ -12,12 +11,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.client.RestTemplate;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.Date;
@@ -32,31 +26,6 @@ import java.util.Map;
 public class PrpsApiController {
 
     private final ProposalService service;
-
-    @RequestMapping("/sendEmail.sp")
-    public RtnMsg<Map<String, Object>> sendEmail(@RequestBody Map<String, Object> params) throws BizException {
-        Map<String, Object> rtnMap = new HashMap<>();
-
-        RestTemplate restTemplate = new RestTemplate();
-
-        Map<String, Object> param = new HashMap<>();
-        param.put("sysDivCd", "SPS");
-        param.put("userId", "jungwoo.lee.ptn");
-        param.put("email", "jungwoo.lee.ptn@dongkuk.com");
-
-        String url = "http://localhost:8300/api/v1/sendEmail.sm";
-        HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.APPLICATION_JSON);
-
-        HttpEntity<Map<String, Object>> entity = new HttpEntity<>(param, headers);
-        ResponseEntity<String> res = restTemplate.postForEntity(url, entity, String.class);
-        System.out.println(res.getBody());
-        System.out.println(res.getStatusCodeValue());
-
-        RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
-        rtnMsg.setRtnData(rtnMap);
-        return rtnMsg;
-    }
 
     @Operation(summary = "신고 등록", description = "신고 등록하기(저장)")
     @ApiResponses({
