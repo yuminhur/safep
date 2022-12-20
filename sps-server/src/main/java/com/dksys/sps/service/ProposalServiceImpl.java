@@ -1,13 +1,10 @@
 package com.dksys.sps.service;
 
 import com.dksys.sps.exception.BizException;
+import com.dksys.sps.util.EncryptUtil;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 import org.mybatis.spring.SqlSessionTemplate;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.multipart.MultipartFile;
@@ -24,6 +21,9 @@ public class ProposalServiceImpl implements ProposalService {
 
     @Resource(name = "sqlSessionTemplate")
     private SqlSessionTemplate dao;
+
+    @Resource(name = "mainSqlSessionTemplate")
+    private SqlSessionTemplate mainDao;
 
     private final FileService fileService;
 
@@ -186,24 +186,65 @@ public class ProposalServiceImpl implements ProposalService {
         dao.update("proposal.updateCompleted", paramMap);
         this.insertProposalStatusHistory(proposalSeq, "0600", "0700");
 
-        /*
-        Map<String, Object> detail = dao.selectOne("proposal.getDetail", paramMap);
-
         // 이메일 발송
-        RestTemplate restTemplate = new RestTemplate();
+        try {
+            Map<String, Object> detail = dao.selectOne("proposal.getDetail", paramMap);
 
-        Map<String, Object> param = new HashMap<>();
-        param.put("sysDivCd", "SPS");
-        param.put("userId", (String) detail.get("userId"));
-        param.put("email", (String) detail.get("email"));
+            RestTemplate restTemplate = new RestTemplate();
 
-        String url = "http://localhost:8400/api/v1/sendEmail.sm";
-        HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.APPLICATION_JSON);
+            Map<String, Object> param = new HashMap<>();
+            param.put("sysDivCd", "SPS");
+            param.put("userId", (String) detail.get("userId"));
+            param.put("email", (String) detail.get("email"));
+            param.put("notiTypeCd", "MAIL");
+            param.put("title", "안전신문고 신고건에 대한 조치가 완료되었습니다.");
 
-        HttpEntity<Map<String, Object>> entity = new HttpEntity<>(param, headers);
-        ResponseEntity<String> res = restTemplate.postForEntity(url, entity, String.class);
-        */
+            String content = "";
+            content += "<html>";
+            content += "   <body>";
+            content += "      <div style=\"padding-left:20px;\">";
+            content += "         <span>안전신문고를 통한 신고에 감사드립니다.</span>";
+            content += "         <br>";
+            content += "         <br>";
+            content += "         <span>해당 신고에 대한 조치가 완료되었습니다.</span>";
+            content += "         <br>";
+            content += "         <br>";
+            content += "		 <span>조치내용은 안전신문고 시스템을 통해 확인이 가능합니다.</span>";
+            content += "         <br>";
+            content += "         <br>";
+            content += "         <span>접속방법 : Iris ▶ My 시스템 ▶ 안전환경플랫폼 ▶ 안전신문고</span>";
+            content += "         <br>";
+            content += "         <br>";
+            content += "         <span>문의사항 : 안전환경팀 및 안전환경기획팀</span>";
+            content += "         <br>";
+            content += "         <br>";
+            content += "         <span><a href=\"PRPS_LINK\" target=\"_blank\">(안전신문고 바로가기)</a></span>";
+            content += "         <br>";
+            content += "      </div>";
+            content += "   </body>";
+            content += "</html>";
+
+            try {
+                content = content.replace("PRPS_LINK", "https://she.dongkuk.com/home/" + EncryptUtil.get3DESEncrypt((String) param.get("userId")));
+            } catch (Exception e) {
+                log.error("메일 발송 중 오류 발생. 자동 로그인 링크 생성 오류 발생.", e);
+            }
+
+            param.put("content", content);
+
+            this.mainDao.insert("proposal.insertNoti", param);
+
+            /*
+            String url = "http://localhost:8400/api/v1/sendEmail.sm";
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_JSON);
+
+            HttpEntity<Map<String, Object>> entity = new HttpEntity<>(param, headers);
+            ResponseEntity<String> res = restTemplate.postForEntity(url, entity, String.class);
+             */
+        } catch (Exception e) {
+            log.error("메일 발송 중 오류 발생.", e);
+        }
     }
 
     private void insertProposalStatusHistory(long proposalSeq, String beforeStatusCd, String afterStatusCd) throws BizException {

@@ -5,7 +5,6 @@ import com.zaxxer.hikari.HikariDataSource;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Primary;
 import org.springframework.context.annotation.Profile;
 
 import javax.sql.DataSource;
@@ -14,17 +13,28 @@ import javax.sql.DataSource;
 @Profile("local")
 public class DataSourceConfig {
 
-    @Bean(name = "hikariConfig")
-    @Primary
-    @ConfigurationProperties(prefix = "spring.datasource.hikari")
-    public HikariConfig hikariConfig() {
+    @Bean(name = "safetyHikariConfig")
+    @ConfigurationProperties(prefix = "spring.datasource.hikari.safety")
+    public HikariConfig safetyHikariConfig() {
         HikariConfig config = new HikariConfig();
         return config;
     }
 
-    @Bean(name = "dataSource")
-    @Primary
-    public DataSource dataSource() throws Exception {
-        return new HikariDataSource(hikariConfig());
+    @Bean(name = "safetyDataSource")
+    public DataSource safetyDataSource() throws Exception {
+        return new HikariDataSource(safetyHikariConfig());
     }
+
+    @Bean(name = "mainHikariConfig")
+    @ConfigurationProperties(prefix = "spring.datasource.hikari.main")
+    public HikariConfig mainHikariConfig() {
+        HikariConfig config = new HikariConfig();
+        return config;
+    }
+
+    @Bean(name = "mainDataSource")
+    public DataSource mainDataSource() throws Exception {
+        return new HikariDataSource(mainHikariConfig());
+    }
+    
 }

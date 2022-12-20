@@ -33,7 +33,7 @@ public class TransactionConfig {
 
     @Bean
     @Qualifier("platformTransactionManager")
-    public PlatformTransactionManager transactionManager(@Qualifier("dataSource") DataSource dataSource) {
+    public PlatformTransactionManager transactionManager(@Qualifier("safetyDataSource") DataSource dataSource) {
         return new DataSourceTransactionManager(dataSource);
     }
 
@@ -61,16 +61,14 @@ public class TransactionConfig {
 
         txAdvice.setTransactionAttributes(txAttributes);
         txAdvice.setTransactionManager(transactionManager);
-
         return txAdvice;
-
     }
 
     @Bean
     public Advisor txAdviceAdvisor() {
         AspectJExpressionPointcut pointcut = new AspectJExpressionPointcut();
         pointcut.setExpression(AOP_POINTCUT_EXPRESSION);
-
         return new DefaultPointcutAdvisor(pointcut, txAdvice());
     }
+
 }

@@ -337,4 +337,38 @@
 		ORDER BY I.TYPE_CD, I.ORDER_NO
 	</select>
 
+	<insert id="insertNoti">
+		<selectKey keyProperty="notiNo" resultType="int" order="BEFORE">
+			SELECT SHEM_MAIN.SEQ_TB_SHEM_NOTI.NEXTVAL FROM DUAL
+		</selectKey>
+		INSERT INTO SHEM_MAIN.TB_SHEM_NOTI
+		(
+		NOTI_NO
+		,SYS_DIV_CD
+		,NOTI_TYPE_CD
+		,TRGT_USER_ID
+		,TRGT_CNTC
+		,NOTI_TITL
+		,NOTI_CNTN
+		,SEND_YN
+		,CREAT_DT
+		,CREAT_USER_ID
+		,UPDATE_DT
+		,UPDATE_USER_ID
+		) VALUES (
+		#{notiNo}
+		,#{sysDivCd}
+		,#{notiTypeCd}
+		,#{userId}
+		,#{email}
+		,#{title}
+		,#{content}
+		,'N'
+		,SYSDATE
+		,#{userId}
+		,SYSDATE
+		,#{userId}
+		)
+	</insert>
+
 </mapper>
