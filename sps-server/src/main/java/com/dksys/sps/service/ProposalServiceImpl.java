@@ -186,6 +186,7 @@ public class ProposalServiceImpl implements ProposalService {
         dao.update("proposal.updateCompleted", paramMap);
         this.insertProposalStatusHistory(proposalSeq, "0600", "0700");
 
+        /*
         Map<String, Object> detail = dao.selectOne("proposal.getDetail", paramMap);
 
         // 이메일 발송
@@ -202,6 +203,7 @@ public class ProposalServiceImpl implements ProposalService {
 
         HttpEntity<Map<String, Object>> entity = new HttpEntity<>(param, headers);
         ResponseEntity<String> res = restTemplate.postForEntity(url, entity, String.class);
+        */
     }
 
     private void insertProposalStatusHistory(long proposalSeq, String beforeStatusCd, String afterStatusCd) throws BizException {
