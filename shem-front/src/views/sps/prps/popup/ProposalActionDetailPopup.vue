@@ -47,7 +47,7 @@ export default {
 		isShowSafetyTeamApproveBtn() {
 			return (
 				this.item.statusCd === '0600' &&
-				this.safetyTeamUserId === this.userInfo.userId
+				this.item.safetyTeamUserId === this.userInfo.userId
 			);
 		},
 	},

@@ -372,12 +372,15 @@ export default {
 							</td>
 						</tr>
 						<tr>
-							<th>신고사진 <b>*</b></th>
+							<th>
+								신고사진 <b>*</b>
+								<br />
+								&nbsp;(1~2장)
+							</th>
 							<td colspan="3">
 								<PFileUpload
 									name="images[]"
 									accept="image/jpeg"
-									:multiple="true"
 									:max-file-size="10000000"
 									:file-limit="2"
 									choose-label="파일선택"

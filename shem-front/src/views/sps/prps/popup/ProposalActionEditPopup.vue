@@ -65,6 +65,7 @@ export default {
 					if (response.data.rtnCd === '00') {
 						const item = response.data.rtnData.detail;
 						item.actionDt = new Date();
+						item.actionContent = '';
 						this.item = item;
 
 						console.log(this.item);
@@ -300,12 +301,15 @@ export default {
 								</td>
 							</tr>
 							<tr class="report_table">
-								<th>조치사진</th>
+								<th>
+									조치사진
+									<br />
+									&nbsp;(1~2장)
+								</th>
 								<td colspan="3" class="report_table">
 									<PFileUpload
 										name="images[]"
 										accept="image/jpeg"
-										:multiple="true"
 										:max-file-size="10000000"
 										:file-limit="2"
 										choose-label="파일선택"
