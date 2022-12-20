@@ -3,7 +3,7 @@ import { ComUtil } from '@/utils/commonUtil.js';
 import { SessionUtil } from '@/utils/sessionUtil';
 
 export default {
-	data: function () {
+	data() {
 		return {};
 	},
 	computed: {
@@ -14,21 +14,13 @@ export default {
 			return this.$store.getters.userNm;
 		},
 		isOper() {
-			if (
+			return (
 				this.$store.getters.roleCd === 'SYS' ||
 				this.$store.getters.roleCd === 'OPER'
-			) {
-				return true;
-			} else {
-				return false;
-			}
+			);
 		},
 		isSys() {
-			if (this.$store.getters.roleCd === 'SYS') {
-				return true;
-			} else {
-				return false;
-			}
+			return this.$store.getters.roleCd === 'SYS';
 		},
 		isShowSafetyProposal() {
 			const userInfo = SessionUtil.getUserInfo();
@@ -42,18 +34,18 @@ export default {
 			);
 		},
 	},
-	mounted: function () {
+	mounted() {
 		this.init();
 	},
 	methods: {
-		init: function () {},
-		onMouseEnter: function (e) {
+		init() {},
+		onMouseEnter(e) {
 			$($(e.target).children('.sub_menu')[0]).stop().slideDown();
 		},
-		onMouseLeave: function (e) {
+		onMouseLeave(e) {
 			$($(e.target).children('.sub_menu')[0]).stop().slideUp(3);
 		},
-		logout: function () {
+		logout() {
 			ComUtil.logout();
 		},
 	},
