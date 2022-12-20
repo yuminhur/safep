@@ -21,6 +21,7 @@ import java.util.LinkedHashSet;
 public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
     public static String[] AUTH_SKIP_URIS = new String[]{
+            "/api/v1/**",
             "/V1/**",
             "/V1/searchFileTest.sm",
             "/V1/filesUpload.sm",
