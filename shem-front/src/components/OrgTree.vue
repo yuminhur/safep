@@ -85,9 +85,11 @@ export default {
 		v-model:selectionKeys="selectedKeys"
 		:value="orgTreeData"
 		selection-mode="single"
+		:expanded-keys="expandedKeys"
 		:filter="true"
 		filter-mode="lenient"
 		filter-placeholder="검색어를 입력해주세요"
-		:expanded-keys="expandedKeys"
+		scroll-height="570px"
+		style="width: 400px; height: 450px"
 	/>
 </template>

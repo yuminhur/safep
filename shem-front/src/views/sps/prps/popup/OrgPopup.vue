@@ -7,7 +7,6 @@ export default {
 	components: {
 		OrgTree,
 	},
-	emits: ['select', 'close'],
 	props: {
 		upOrgId: {
 			type: String,
@@ -18,6 +17,7 @@ export default {
 			required: true,
 		},
 	},
+	emits: ['select', 'close'],
 	data() {
 		return {
 			selectedOrgs: [],
@@ -50,7 +50,7 @@ export default {
 				/>
 			</div>
 			<PButton
-				label="확인"
+				label="배정"
 				class="p-button-sm search_btn stat_btn"
 				@click.prevent="select"
 			/>

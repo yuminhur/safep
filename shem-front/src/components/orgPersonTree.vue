@@ -173,28 +173,29 @@ export default {
 
 			console.log(orgList);
 
-			// if (this.upOrgId) {
-			// 	console.log(this.upOrgId);
-			// 	const f = (arr) => {
-			// 		arr.find((o) => {
-			// 			if (o.div !== 'ORG') return false;
-			//
-			// 			console.log(o);
-			// 			if (o.children) {
-			// 				console.log(o.children);
-			// 				return f(o.children);
-			// 			} else {
-			// 				o.key === 'DKS50138573';
-			// 				console.log('OK', o);
-			// 				return o;
-			// 			}
-			// 		});
-			// 	};
-			// 	const o = f(orgList);
-			// 	console.log(o);
-			// } else {
-			this.orgList = orgList;
-			// }
+			if (this.upOrgId) {
+				// console.log(this.upOrgId);
+				// const f = (arr) => {
+				// 	arr.find((o) => {
+				// 		if (o.div !== 'ORG') return false;
+				//
+				// 		console.log(o);
+				// 		if (o.children) {
+				// 			console.log(o.children);
+				// 			return f(o.children);
+				// 		} else {
+				// 			o.key === 'DKS50138573';
+				// 			console.log('OK', o);
+				// 			return o;
+				// 		}
+				// 	});
+				// };
+				// const o = f(orgList);
+				// /console.log(o);
+				// this.orgList = orgList.filter(o => o.);
+			} else {
+				this.orgList = orgList;
+			}
 
 			console.log(this.orgList);
 
