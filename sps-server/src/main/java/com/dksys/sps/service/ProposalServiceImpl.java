@@ -196,7 +196,7 @@ public class ProposalServiceImpl implements ProposalService {
         param.put("userId", (String) detail.get("userId"));
         param.put("email", (String) detail.get("email"));
 
-        String url = "http://localhost:8300/api/v1/sendEmail.sm";
+        String url = "http://localhost:8400/api/v1/sendEmail.sm";
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
 
