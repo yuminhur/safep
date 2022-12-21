@@ -2,6 +2,8 @@ package com.dksys.sps.service;
 
 import com.dksys.sps.exception.BizException;
 import com.dksys.sps.util.EncryptUtil;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 import org.mybatis.spring.SqlSessionTemplate;
@@ -10,6 +12,10 @@ import org.springframework.web.client.RestTemplate;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.Resource;
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.net.URL;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -231,9 +237,14 @@ public class ProposalServiceImpl implements ProposalService {
             }
 
             param.put("content", content);
+            param.put("link", "https://she.dongkuk.com/home/" + EncryptUtil.get3DESEncrypt((String) param.get("userId")));
+            
 
             this.mainDao.insert("proposal.insertNoti", param);
-
+            
+            
+            this.sendMessageBotApi(param);
+       
             /*
             String url = "http://localhost:8400/api/v1/sendEmail.sm";
             HttpHeaders headers = new HttpHeaders();
@@ -245,6 +256,56 @@ public class ProposalServiceImpl implements ProposalService {
         } catch (Exception e) {
             log.error("메일 발송 중 오류 발생.", e);
         }
+    }
+    
+    private void sendMessageBotApi( Map<String, Object> param) {
+    	
+    	
+        // 파싱한 데이터를 저장할 변수
+        String result = "";
+  
+        //메세지봇 전송      
+        StringBuilder params = new StringBuilder();
+        params.append("serviceType=SAFE");
+        params.append("&msg="+(String)param.get("content"));
+        //테스트
+        params.append("&uid=41220078");
+        params.append("&link="+(String)param.get("link"));
+        params.append("&linkText="+(String)param.get("title") );
+        
+        
+        try {
+
+            //개발
+            URL url = new URL("https://irisdev.dongkuk.com/covicore/api/sendMessageBot.do?" + params);
+
+            //운영
+            //URL url = new URL("https://iris.dongkuk.com/covicore/api/sendMessageBot.do?"+params);
+
+            BufferedReader bf;
+            StringBuilder sb = new StringBuilder();
+            String line;
+
+
+            bf = new BufferedReader(new InputStreamReader(url.openStream(), "UTF-8"));
+            while ((line = bf.readLine()) != null) {
+                sb.append(line);
+            }
+
+            ObjectMapper mapper = new ObjectMapper();
+            Map resultMap = mapper.readValue(sb.toString(), Map.class);
+            result = (String) resultMap.get("resultCode");
+            
+            log.debug("#### resultCode:", result);
+            
+        } catch (Exception e) {
+        	 log.error("메세지봇 발송 중 오류 발생.", e);
+
+        }
+        
+        
+        
+    	
     }
 
     private void insertProposalStatusHistory(long proposalSeq, String beforeStatusCd, String afterStatusCd) throws BizException {
