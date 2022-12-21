@@ -17,7 +17,7 @@ export default {
 			<div class="tit_b">
 				신고 등록이 완료되었습니다.
 				<span class="sub_tit_b">
-					안전한 작업장을 위한 소중한 신고 감사드립니다.
+					안전한 사업장을 위한 소중한 신고 감사드립니다.
 				</span>
 			</div>
 			<br />
