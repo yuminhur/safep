@@ -1,5 +1,6 @@
 <script>
 import { ComUtil } from '@/utils/commonUtil.js';
+import { SessionUtil } from '@/utils/sessionUtil';
 
 export default {
 	components: {},
@@ -22,6 +23,18 @@ export default {
 	},
 	mounted() {
 		this.init();
+	},
+	computed: {
+		isShowSafetyProposal() {
+			const userInfo = SessionUtil.getUserInfo();
+			return (
+				this.isDev ||
+				userInfo?.isSafetyEnvTeam ||
+				userInfo?.userId === 'houngyeol.byeon' ||
+				userInfo?.orgId === 'UNC50008229' || // IRIS팀
+				userInfo?.orgId === 'UNCP50008229' // IRIS팀(협)
+			);
+		},
 	},
 	methods: {
 		async init() {

@@ -11,16 +11,6 @@ const baseMixin = {
 		isDev() {
 			return location.hostname !== 'she.dongkuk.com';
 		},
-		isShowSafetyProposal() {
-			const userInfo = SessionUtil.getUserInfo();
-			return (
-				this.isDev ||
-				userInfo?.isSafetyEnvTeam ||
-				userInfo?.userId === 'houngyeol.byeon' ||
-				userInfo?.orgId === 'UNC50008229' || // IRIS팀
-				userInfo?.orgId === 'UNCP50008229' // IRIS팀(협)
-			);
-		},
 		PRPS_STEPS() {
 			return [
 				{ name: '신고', code: '10' },
