@@ -472,11 +472,16 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .prgrs_accept {width:44px;height:44px;background-image: url(../img/custom/accept.png);background-size: cover;}
 .prgrs_action {width:44px;height:44px;background-image: url(../img/custom/action.png);background-size: cover;}
 .prgrs_completion {width:44px;height:44px;background-image: url(../img/custom/completion.png);background-size: cover;}
-
+/*
 .progress_status li:hover .prgrs_report {background-image: url(../img/custom/report_on.png);transition:0.3s;}
 .progress_status li:hover .prgrs_accept {background-image: url(../img/custom/accept_on.png);transition:0.3s;}
 .progress_status li:hover .prgrs_action {background-image: url(../img/custom/action_on.png);transition:0.3s;}
 .progress_status li:hover .prgrs_completion {background-image: url(../img/custom/completion_on.png);transition:0.3s;}
+*/
+.prgrs_report_active {background-image: url(../img/custom/report_on.png);transition:0.3s;}
+.prgrs_accept_active {background-image: url(../img/custom/accept_on.png);transition:0.3s;}
+.prgrs_action_active {background-image: url(../img/custom/action_on.png);transition:0.3s;}
+.prgrs_completion_active {background-image: url(../img/custom/completion_on.png);transition:0.3s;}
 .report_table {text-align:left !important;padding-left:10px !important;}
 
 /*신고내용 조치 입력 페이지*/
