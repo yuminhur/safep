@@ -333,13 +333,13 @@ export default {
 							/>
 						</td>
 					</tr>
-					<tr>
+					<tr v-if="item.actionOrgId">
 						<th>조치부서</th>
 						<td colspan="5" class="report_table">
 							{{ item.actionOrgNm }}
 						</td>
 					</tr>
-					<tr>
+					<tr v-if="item.actionUserId">
 						<th>조치자</th>
 						<td colspan="5" class="report_table">
 							{{ item.actionUserNm }}
@@ -351,6 +351,12 @@ export default {
 							>
 								조치자 변경
 							</a>
+						</td>
+					</tr>
+					<tr v-if="item.refusalReason">
+						<th>미승인 사유</th>
+						<td colspan="5" class="report_table">
+							{{ item.refusalReason }}
 						</td>
 					</tr>
 				</tbody>
