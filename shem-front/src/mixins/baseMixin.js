@@ -11,31 +11,12 @@ const baseMixin = {
 		isDev() {
 			return location.hostname !== 'she.dongkuk.com';
 		},
-		PRPS_STEPS() {
-			return [
-				{ name: '신고', code: '10' },
-				{ name: '접수', code: '20' },
-				{ name: '조치', code: '30' },
-				{ name: '완료', code: '40' },
-			];
-		},
 		PRPS_TYPES() {
 			return [
 				{ name: '안전', code: '10' },
 				{ name: '보건', code: '20' },
 				{ name: '소방', code: '30' },
 				{ name: '환경', code: '40' },
-			];
-		},
-		PLACES_1() {
-			return [
-				{ name: '본사', code: '0001' },
-				{ name: '인천공장', code: '1300' },
-				{ name: '부산공장', code: '1600' },
-				{ name: '당진공장', code: '1500' },
-				{ name: '포항공장', code: '1200' },
-				{ name: '신평공장', code: '1400' },
-				{ name: '도성센터', code: '1800' },
 			];
 		},
 	},

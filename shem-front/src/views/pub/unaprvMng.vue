@@ -107,12 +107,8 @@ export default {
 					prpsNo: j,
 					prpsRegDt: '2022-11-25',
 					prpsPrcsStatCd: i,
-					prpsPrcsStatCdNm: this.PRPS_STEPS.find(
-						(o) => o.code === '' + ((i % 4) * 10 + 10),
-					).name,
-					prpsTypeCdNm: this.PRPS_TYPES.find(
-						(o) => o.code === '' + ((i % 4) * 10 + 10),
-					).name,
+					prpsPrcsStatCdNm: '신고',
+					prpsTypeCdNm: '안전',
 					prpsUserNm: '한세미' + j,
 					workAreaCdNm: '부산공장',
 					detlPlac: '용융도금기계 / 상세장소_' + j,
@@ -210,7 +206,7 @@ export default {
 					<PDropdown
 						v-model="params.workAreaCd"
 						placeholder="장소"
-						:options="PLACES_1"
+						:options="[{ name: '인천공장', code: '1300' }]"
 						option-label="name"
 						option-value="code"
 					/>
@@ -220,7 +216,7 @@ export default {
 					<PDropdown
 						v-model="params.prpsTypeCd"
 						placeholder="신고유형"
-						:options="PRPS_TYPES"
+						:options="[{ name: '안전', code: '10' }]"
 						option-label="name"
 						option-value="code"
 					/>

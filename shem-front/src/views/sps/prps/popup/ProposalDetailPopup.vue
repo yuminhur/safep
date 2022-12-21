@@ -224,8 +224,8 @@ export default {
 			console.log(place1Cd);
 
 			if (place1Cd === '0001') {
-				this.orgPopup.upOrgId = 'DKS50143379';
-				this.orgPopup.upOrgNm = '본사';
+				this.orgPopup.upOrgId = 'DKS50138573';
+				this.orgPopup.upOrgNm = '부사장';
 			} else if (place1Cd === '1200' || place1Cd === '1400') {
 				this.orgPopup.upOrgId = 'DKS50118164';
 				this.orgPopup.upOrgNm = '포항공장';
