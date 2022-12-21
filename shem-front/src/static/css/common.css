@@ -478,10 +478,10 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .progress_status li:hover .prgrs_action {background-image: url(../img/custom/action_on.png);transition:0.3s;}
 .progress_status li:hover .prgrs_completion {background-image: url(../img/custom/completion_on.png);transition:0.3s;}
 */
-.prgrs_report_active {background-image: url(../img/custom/report_on.png);transition:0.3s;}
-.prgrs_accept_active {background-image: url(../img/custom/accept_on.png);transition:0.3s;}
-.prgrs_action_active {background-image: url(../img/custom/action_on.png);transition:0.3s;}
-.prgrs_completion_active {background-image: url(../img/custom/completion_on.png);transition:0.3s;}
+.prgrs_report.active {background-image: url(../img/custom/report_on.png);transition:0.3s;}
+.prgrs_accept.active {background-image: url(../img/custom/accept_on.png);transition:0.3s;}
+.prgrs_action.active {background-image: url(../img/custom/action_on.png);transition:0.3s;}
+.prgrs_completion.active {background-image: url(../img/custom/completion_on.png);transition:0.3s;}
 .report_table {text-align:left !important;padding-left:10px !important;}
 
 /*신고내용 조치 입력 페이지*/
