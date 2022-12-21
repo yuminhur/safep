@@ -273,14 +273,14 @@ export default {
 									maxlength="3"
 									@input="updateInput($event, 1)"
 								/>
-								<span style="line-height: 30px">-</span>
+								<span style="line-height: 35px">-</span>
 								<PInputText
 									:model-value="ui.tel2"
 									type="text"
 									maxlength="4"
 									@input="updateInput($event, 2)"
 								/>
-								<span style="line-height: 30px">-</span>
+								<span style="line-height: 35px">-</span>
 								<PInputText
 									:model-value="ui.tel3"
 									type="text"
