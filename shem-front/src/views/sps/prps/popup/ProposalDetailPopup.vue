@@ -224,8 +224,8 @@ export default {
 			console.log(place1Cd);
 
 			if (place1Cd === '0001') {
-				this.orgPopup.upOrgId = 'DKS50138573';
-				this.orgPopup.upOrgNm = '부사장';
+				this.orgPopup.upOrgId = 'DKS50143377';
+				this.orgPopup.upOrgNm = '동반협력실';
 			} else if (place1Cd === '1200' || place1Cd === '1400') {
 				this.orgPopup.upOrgId = 'DKS50118164';
 				this.orgPopup.upOrgNm = '포항공장';
@@ -262,7 +262,7 @@ export default {
 <template>
 	<div v-if="item != null" class="popup_wrap prpspops">
 		<div class="popup_box center">
-			<a href="#none" class="popup_close" @click.prevent="close">
+			<a href="#" class="popup_close" @click.prevent="close">
 				<i class="pi pi-times" style="font-size: 24px"></i>
 			</a>
 			<div class="tit_c">신고내용</div>
