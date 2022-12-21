@@ -195,6 +195,11 @@ export default {
 				},
 			);
 		},
+		// 진행스텝별 조회
+		changeStepCd(stepCd) {
+			this.searchParam.stepCd = stepCd;
+			this.getList();
+		},
 		// 페이징
 		onPage(event) {
 			console.log(event);
@@ -228,63 +233,54 @@ export default {
 <template>
 	<div class="w1800 center">
 		<ul class="progress_status">
-			<!--각 상태값에 mouseover/click 시 이미지 변경-->
 			<li>
-				<div class="prgrs_report"></div>
+				<div
+					class="prgrs_report"
+					:class="{ active: searchParam.stepCd == '10' }"
+					@click="changeStepCd('10')"
+				></div>
 				<div>
 					<span>신고</span>
-					<a
-						href="#"
-						@click.prevent="
-							searchParam.stepCd = '10';
-							getList();
-						"
-					>
+					<a href="#" @click.prevent="changeStepCd('10')">
 						<b>{{ ui.status.statusCd10 }}</b> 건
 					</a>
 				</div>
 			</li>
 			<li>
-				<div class="prgrs_accept"></div>
+				<div
+					class="prgrs_accept"
+					:class="{ active: searchParam.stepCd == '20' }"
+					@click="changeStepCd('20')"
+				></div>
 				<div>
 					<span>접수</span>
-					<a
-						href="#"
-						@click.prevent="
-							searchParam.stepCd = '20';
-							getList();
-						"
-					>
+					<a href="#" @click.prevent="changeStepCd('20')">
 						<b>{{ ui.status.statusCd20 }}</b> 건
 					</a>
 				</div>
 			</li>
 			<li>
-				<div class="prgrs_action"></div>
+				<div
+					class="prgrs_action"
+					:class="{ active: searchParam.stepCd == '30' }"
+					@click="changeStepCd('30')"
+				></div>
 				<div>
 					<span>조치</span>
-					<a
-						href="#"
-						@click.prevent="
-							searchParam.stepCd = '30';
-							getList();
-						"
-					>
+					<a href="#" @click.prevent="changeStepCd('30')">
 						<b>{{ ui.status.statusCd30 }}</b> 건
 					</a>
 				</div>
 			</li>
 			<li>
-				<div class="prgrs_completion"></div>
+				<div
+					class="prgrs_completion"
+					:class="{ active: searchParam.stepCd == '40' }"
+					@click="changeStepCd('40')"
+				></div>
 				<div>
 					<span>완료</span>
-					<a
-						href="#"
-						@click.prevent="
-							searchParam.stepCd = '40';
-							getList();
-						"
-					>
+					<a href="#" @click.prevent="changeStepCd('40')">
 						<b>{{ ui.status.statusCd40 }}</b> 건
 					</a>
 				</div>

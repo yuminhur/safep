@@ -468,16 +468,16 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .progress_status li > div:last-child span {color:#757575;font-size:14px;display:block;margin-bottom:-5px;}
 .progress_status li > div:last-child b {font-size:24px;}
 .progress_status li > div:last-child a:hover b {text-decoration:underline;}
-.prgrs_report {width:44px;height:44px;background-image: url(../img/custom/report.png);background-size: cover;}
-.prgrs_accept {width:44px;height:44px;background-image: url(../img/custom/accept.png);background-size: cover;}
-.prgrs_action {width:44px;height:44px;background-image: url(../img/custom/action.png);background-size: cover;}
-.prgrs_completion {width:44px;height:44px;background-image: url(../img/custom/completion.png);background-size: cover;}
-/*
+.prgrs_report {width:44px;height:44px;background-image: url(../img/custom/report.png);background-size: cover;cursor: pointer}
+.prgrs_accept {width:44px;height:44px;background-image: url(../img/custom/accept.png);background-size: cover;cursor: pointer}
+.prgrs_action {width:44px;height:44px;background-image: url(../img/custom/action.png);background-size: cover;cursor: pointer}
+.prgrs_completion {width:44px;height:44px;background-image: url(../img/custom/completion.png);background-size: cover;cursor: pointer}
+
 .progress_status li:hover .prgrs_report {background-image: url(../img/custom/report_on.png);transition:0.3s;}
 .progress_status li:hover .prgrs_accept {background-image: url(../img/custom/accept_on.png);transition:0.3s;}
 .progress_status li:hover .prgrs_action {background-image: url(../img/custom/action_on.png);transition:0.3s;}
 .progress_status li:hover .prgrs_completion {background-image: url(../img/custom/completion_on.png);transition:0.3s;}
-*/
+
 .prgrs_report.active {background-image: url(../img/custom/report_on.png);transition:0.3s;}
 .prgrs_accept.active {background-image: url(../img/custom/accept_on.png);transition:0.3s;}
 .prgrs_action.active {background-image: url(../img/custom/action_on.png);transition:0.3s;}
