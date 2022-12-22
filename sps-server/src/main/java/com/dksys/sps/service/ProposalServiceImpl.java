@@ -274,13 +274,17 @@ public class ProposalServiceImpl implements ProposalService {
         params.append("&linkText="+(String)param.get("title") );
         
         
+        log.debug("#### 메세지봇params:", params);
+ 
+        
+        
         try {
 
             //개발
-            URL url = new URL("https://irisdev.dongkuk.com/covicore/api/sendMessageBot.do?" + params);
+            //URL url = new URL("https://irisdev.dongkuk.com/covicore/api/sendMessageBot.do?" + params);
 
             //운영
-            //URL url = new URL("https://iris.dongkuk.com/covicore/api/sendMessageBot.do?"+params);
+            URL url = new URL("https://iris.dongkuk.com/covicore/api/sendMessageBot.do?"+params);
 
             BufferedReader bf;
             StringBuilder sb = new StringBuilder();
@@ -296,7 +300,7 @@ public class ProposalServiceImpl implements ProposalService {
             Map resultMap = mapper.readValue(sb.toString(), Map.class);
             result = (String) resultMap.get("resultCode");
             
-            log.debug("#### resultCode:", result);
+            log.debug("#### 메세지봇resultCode:", result);
             
         } catch (Exception e) {
         	 log.error("메세지봇 발송 중 오류 발생.", e);
