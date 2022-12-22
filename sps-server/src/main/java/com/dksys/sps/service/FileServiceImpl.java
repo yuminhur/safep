@@ -38,8 +38,12 @@ public class FileServiceImpl implements FileService {
     public List<Map<String, Object>> uploadImages(MultipartFile[] images) throws BizException {
         List<Map<String, Object>> returnList = new ArrayList<>();
 
+        LocalDateTime now = LocalDateTime.now(ZoneId.of("Asia/Seoul"));
+        DateTimeFormatter dirFormatter = DateTimeFormatter.ofPattern("yyyyMMdd");
+        String dir = now.format(dirFormatter);
+
         // parent directory를 찾는다.
-        Path directory = Paths.get(IMAGES_PATH).toAbsolutePath().normalize();
+        Path directory = Paths.get(IMAGES_PATH + File.separator + dir).toAbsolutePath().normalize();
 
         try {
             // directory 해당 경로까지 디렉토리를 모두 만든다.
@@ -66,7 +70,6 @@ public class FileServiceImpl implements FileService {
                 bufferedImage = Scalr.resize(bufferedImage, IMAGE_MAX_WITDH);
             }
 
-            LocalDateTime now = LocalDateTime.now(ZoneId.of("Asia/Seoul"));
             DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
             String nowText = now.format(dtf);
             // 저장 파일명
@@ -90,7 +93,7 @@ public class FileServiceImpl implements FileService {
             Map<String, Object> map = new HashMap<>();
             map.put("orderNo", i);
             map.put("serverFilePath", IMAGES_PATH);
-            map.put("serverFileNm", fileNm);
+            map.put("serverFileNm", dir + File.separator + fileNm);
             returnList.add(map);
             i++;
         }
