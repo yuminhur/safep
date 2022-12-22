@@ -197,7 +197,7 @@ public class ProposalServiceImpl implements ProposalService {
             Map<String, Object> detail = dao.selectOne("proposal.getDetail", paramMap);
 
             RestTemplate restTemplate = new RestTemplate();
-
+ 
             Map<String, Object> param = new HashMap<>();
             param.put("sysDivCd", "SPS");
             param.put("userId", (String) detail.get("userId"));
@@ -239,24 +239,24 @@ public class ProposalServiceImpl implements ProposalService {
             param.put("content", content);
             param.put("link", "https://she.dongkuk.com/home/" + EncryptUtil.get3DESEncrypt((String) param.get("userId")));
             
-            
-         
-            		
-           
-            
-            
-            this.mainDao.insert("proposal.insertNoti", param);
-            
-            
             param.put("empNo", (String) detail.get("empNo"));
-            
-            
-            log.debug("#### updateCompletedempNo:", (String) detail.get("empNo"));
-            log.debug("#### updateCompletedlink:", param.get("link"));
+
+            log.debug("#### userId:", (String) detail.get("userId"));
+     
+            		
+            log.debug("#### empNo:", (String) detail.get("empNo"));
+   
+             log.debug("#### updateCompletedlink:", param.get("link"));
             log.debug("#### updateCompletedtitle:", param.get("title") );
      	
+            log.debug("#### param:", param );
+            
+            
              
             this.sendMessageBotApi(param);
+            
+            this.mainDao.insert("proposal.insertNoti", param);
+        
        
             /*
             String url = "http://localhost:8400/api/v1/sendEmail.sm";
