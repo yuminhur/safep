@@ -240,7 +240,6 @@ public class ProposalServiceImpl implements ProposalService {
             // 이메일 발송
             this.sendCompleteEmail(param);
             // 챗봇 발송
-            
             param.put("empNo", (String) detail.get("empNo"));
             this.sendMessageBotApi(param);
 
@@ -341,7 +340,7 @@ public class ProposalServiceImpl implements ProposalService {
          
         String str = params.toString();
 
-        log.debug("#### 메세지봇str:"+str);
+       
         
         try {
         		
