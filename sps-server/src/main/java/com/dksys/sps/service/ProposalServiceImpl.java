@@ -199,6 +199,11 @@ public class ProposalServiceImpl implements ProposalService {
             RestTemplate restTemplate = new RestTemplate();
  
             Map<String, Object> param = new HashMap<>();
+            
+            log.debug("#### userId:", (String) detail.get("userId") );
+            
+            
+            
             param.put("sysDivCd", "SPS");
             param.put("userId", (String) detail.get("userId"));
             param.put("email", (String) detail.get("email"));
@@ -240,15 +245,9 @@ public class ProposalServiceImpl implements ProposalService {
             param.put("link", "https://she.dongkuk.com/home/" + EncryptUtil.get3DESEncrypt((String) param.get("userId")));
             
             param.put("empNo", (String) detail.get("empNo"));
-
-            log.debug("#### userId:", (String) detail.get("userId"));
-     
+ 
             		
-            log.debug("#### empNo:", (String) detail.get("empNo"));
-   
-             log.debug("#### updateCompletedlink:", param.get("link"));
-            log.debug("#### updateCompletedtitle:", param.get("title") );
-     	
+          
             log.debug("#### param:", param );
             
             
