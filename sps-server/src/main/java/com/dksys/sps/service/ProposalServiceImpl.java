@@ -201,11 +201,6 @@ public class ProposalServiceImpl implements ProposalService {
             Map<String, Object> param = new HashMap<>();
             
             
-
-            log.debug("#### 메세지봇email:", (String) detail.get("email"));
-            
-            
-            
             param.put("sysDivCd", "SPS");
             param.put("userId", (String) detail.get("userId"));
             param.put("email", (String) detail.get("email"));
@@ -237,7 +232,9 @@ public class ProposalServiceImpl implements ProposalService {
             content += "   </body>";
             content += "</html>";
 
-         
+            
+            log.debug("#### content:", content);
+            
             
             
             try {
@@ -285,14 +282,16 @@ public class ProposalServiceImpl implements ProposalService {
         params.append("&linkText="+param.get("title") );
          
         String str = param.toString();
- 
+
+        log.debug("#### 메세지봇params:"+str);
+        
         try {
         		
             //개발
-            //URL url = new URL("https://irisdev.dongkuk.com/covicore/api/sendMessageBot.do?" + str);
+            URL url = new URL("https://irisdev.dongkuk.com/covicore/api/sendMessageBot.do?" + str);
 
             //운영
-            URL url = new URL("https://iris.dongkuk.com/covicore/api/sendMessageBot.do?"+str);
+            //URL url = new URL("https://iris.dongkuk.com/covicore/api/sendMessageBot.do?"+params);
 
             BufferedReader bf;
             StringBuilder sb = new StringBuilder();
@@ -308,10 +307,10 @@ public class ProposalServiceImpl implements ProposalService {
             Map resultMap = mapper.readValue(sb.toString(), Map.class);
             result = (String) resultMap.get("resultCode");
             
-            log.debug("#### 메세지봇resultCode:", result);
+            log.debug("#### 메세지봇resultCode:"+result);
             
         } catch (Exception e) {
-        	 log.error("메세지봇 발송 중 오류 발생.", e);
+        	 log.error("메세지봇 발송 중 오류 발생."+e);
 
         }
         
