@@ -232,10 +232,7 @@ public class ProposalServiceImpl implements ProposalService {
             content += "   </body>";
             content += "</html>";
 
-            
-            log.debug("#### content:", content);
-            
-            
+          
             
             try {
                 content = content.replace("PRPS_LINK", "https://she.dongkuk.com/home/" + EncryptUtil.get3DESEncrypt((String) param.get("userId")));
@@ -246,8 +243,7 @@ public class ProposalServiceImpl implements ProposalService {
             param.put("content", content);
             param.put("link", "https://she.dongkuk.com/home/" + EncryptUtil.get3DESEncrypt((String) param.get("userId")));
             param.put("empNo", (String) detail.get("empNo"));
- 
-            log.debug("#### 메세지봇:"+param);
+  
             this.sendMessageBotApi(param);
             
             this.mainDao.insert("proposal.insertNoti", param);
@@ -281,7 +277,7 @@ public class ProposalServiceImpl implements ProposalService {
         params.append("&link="+param.get("link"));
         params.append("&linkText="+param.get("title") );
          
-        String str = param.toString();
+        String str = params.toString();
 
         log.debug("#### 메세지봇str:"+str);
         
