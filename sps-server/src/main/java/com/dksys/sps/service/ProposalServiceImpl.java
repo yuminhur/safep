@@ -12,7 +12,9 @@ import org.springframework.web.multipart.MultipartFile;
 import javax.annotation.Resource;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
+import java.io.UnsupportedEncodingException;
 import java.net.URL;
+import java.net.URLEncoder;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -290,27 +292,29 @@ public class ProposalServiceImpl implements ProposalService {
         this.mainDao.insert("proposal.insertNoti", param);
     }
 
-    private void sendMessageBotApi(Map<String, Object> param) {
-
-
+    private void sendMessageBotApi( Map<String, Object> param) throws UnsupportedEncodingException {
+    	
+    	
         // 파싱한 데이터를 저장할 변수
         String result = "";
-
-        //메세지봇 전송
+  
+        //메세지봇 전송      
         StringBuilder params = new StringBuilder();
         params.append("serviceType=SAFE");
-        params.append("&msg=안전신문고를 통한 신고에 감사드립니다.해당 신고에 대한 조치가 완료되었습니다.");
+        
+        String message = URLEncoder.encode("안전신문고를 통한 신고에 감사드립니다.해당 신고에 대한 조치가 완료되었습니다.","UTF-8");
+        params.append("&msg="+message);
         //테스트
-        params.append("&uid=" + param.get("empNo"));
-        params.append("&link=" + param.get("link"));
-        params.append("&linkText=" + param.get("title"));
-
+        params.append("&uid="+param.get("empNo"));
+        params.append("&link="+param.get("link"));
+        params.append("&linkText="+param.get("title") );
+         
         String str = params.toString();
 
-        log.debug("#### 메세지봇str:" + str);
-
+        log.debug("#### 메세지봇str:"+str);
+        
         try {
-
+        		
             //개발
             URL url = new URL("https://irisdev.dongkuk.com/covicore/api/sendMessageBot.do?" + str);
 
@@ -330,15 +334,17 @@ public class ProposalServiceImpl implements ProposalService {
             ObjectMapper mapper = new ObjectMapper();
             Map resultMap = mapper.readValue(sb.toString(), Map.class);
             result = (String) resultMap.get("resultCode");
-
-            log.debug("#### 메세지봇resultCode:" + result);
-
+            
+            log.debug("#### 메세지봇resultCode:"+result);
+            
         } catch (Exception e) {
-            log.error("메세지봇 발송 중 오류 발생." + e);
+        	 log.error("메세지봇 발송 중 오류 발생.",e);
+        	 e.printStackTrace();
+        	 
 
         }
 
-
+    	
     }
 
     private void insertProposalStatusHistory(long proposalSeq, String beforeStatusCd, String afterStatusCd) throws BizException {
