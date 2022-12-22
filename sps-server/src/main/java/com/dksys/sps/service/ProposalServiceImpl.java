@@ -237,9 +237,7 @@ public class ProposalServiceImpl implements ProposalService {
             content += "   </body>";
             content += "</html>";
 
-            
-            log.debug("#### content:", content);
-            
+         
             
             
             try {
@@ -287,16 +285,14 @@ public class ProposalServiceImpl implements ProposalService {
         params.append("&linkText="+param.get("title") );
          
         String str = param.toString();
-
-        log.debug("#### 메세지봇params:", str);
-        
+ 
         try {
         		
             //개발
-            URL url = new URL("https://irisdev.dongkuk.com/covicore/api/sendMessageBot.do?" + str);
+            //URL url = new URL("https://irisdev.dongkuk.com/covicore/api/sendMessageBot.do?" + str);
 
             //운영
-            //URL url = new URL("https://iris.dongkuk.com/covicore/api/sendMessageBot.do?"+params);
+            URL url = new URL("https://iris.dongkuk.com/covicore/api/sendMessageBot.do?"+str);
 
             BufferedReader bf;
             StringBuilder sb = new StringBuilder();
