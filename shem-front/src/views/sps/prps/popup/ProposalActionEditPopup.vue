@@ -232,13 +232,15 @@ export default {
 							<tr>
 								<th>신고사진</th>
 								<td colspan="5" class="report_table table_imgs">
-									<PImage
-										v-for="(image, i) in item.images"
-										:key="i"
-										:src="`/she_files/sps/images/${image.serverFileNm}`"
-										alt="사진"
-										preview
-									/>
+									<template v-for="(image, i) in item.images">
+										<PImage
+											v-if="image.typeCd === '10'"
+											:key="i"
+											:src="`/she_files/sps/images/${image.serverFileNm}`"
+											alt="사진"
+											preview
+										/>
+									</template>
 								</td>
 							</tr>
 						</tbody>
