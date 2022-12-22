@@ -247,7 +247,7 @@ public class ProposalServiceImpl implements ProposalService {
             param.put("link", "https://she.dongkuk.com/home/" + EncryptUtil.get3DESEncrypt((String) param.get("userId")));
             param.put("empNo", (String) detail.get("empNo"));
  
- 
+            log.debug("#### 메세지봇:"+param);
             this.sendMessageBotApi(param);
             
             this.mainDao.insert("proposal.insertNoti", param);
@@ -283,7 +283,7 @@ public class ProposalServiceImpl implements ProposalService {
          
         String str = param.toString();
 
-        log.debug("#### 메세지봇params:"+str);
+        log.debug("#### 메세지봇str:"+str);
         
         try {
         		
