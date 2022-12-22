@@ -1,7 +1,7 @@
 package com.dksys.sps.api.aop;
 
 import com.dksys.sps.api.domain.SessionVO;
-import com.dksys.sps.web.cmon.vo.BaseVO;
+import com.dksys.sps.model.BaseVO;
 import lombok.extern.log4j.Log4j2;
 import org.apache.ibatis.mapping.BoundSql;
 import org.apache.ibatis.mapping.MappedStatement;
