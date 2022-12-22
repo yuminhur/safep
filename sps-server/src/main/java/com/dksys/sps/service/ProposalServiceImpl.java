@@ -239,18 +239,24 @@ public class ProposalServiceImpl implements ProposalService {
             param.put("content", content);
             param.put("link", "https://she.dongkuk.com/home/" + EncryptUtil.get3DESEncrypt((String) param.get("userId")));
             
-            log.debug("#### updateCompleted:", (String)param.get("empNo"));
-            log.debug("#### updateCompleted:", (String)param.get("link"));
-            log.debug("#### updateCompleted:", (String)param.get("title") );
-     	
+            
+         
             		
-            this.sendMessageBotApi(param);
+           
             
             
             this.mainDao.insert("proposal.insertNoti", param);
             
             
-        
+            param.put("empNo", (String) detail.get("empNo"));
+            
+            
+            log.debug("#### updateCompletedempNo:", (String) detail.get("empNo"));
+            log.debug("#### updateCompletedlink:", param.get("link"));
+            log.debug("#### updateCompletedtitle:", param.get("title") );
+     	
+             
+            this.sendMessageBotApi(param);
        
             /*
             String url = "http://localhost:8400/api/v1/sendEmail.sm";
@@ -276,14 +282,14 @@ public class ProposalServiceImpl implements ProposalService {
         params.append("serviceType=SAFE");
         params.append("&msg=안전신문고를 통한 신고에 감사드립니다.해당 신고에 대한 조치가 완료되었습니다.");
         //테스트
-        params.append("&uid="+(String)param.get("empNo"));
-        params.append("&link="+(String)param.get("link"));
-        params.append("&linkText="+(String)param.get("title") );
+        params.append("&uid="+param.get("empNo"));
+        params.append("&link="+param.get("link"));
+        params.append("&linkText="+param.get("title") );
         
         
-        log.debug("#### 메세지봇params:", (String)param.get("empNo"));
-        log.debug("#### 메세지봇params:", (String)param.get("link"));
-        log.debug("#### 메세지봇params:", (String)param.get("title") );
+        log.debug("#### 메세지봇params:", param.get("empNo"));
+        log.debug("#### 메세지봇params:", param.get("link"));
+        log.debug("#### 메세지봇params:", param.get("title") );
  
         
         
