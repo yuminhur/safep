@@ -239,11 +239,18 @@ public class ProposalServiceImpl implements ProposalService {
             param.put("content", content);
             param.put("link", "https://she.dongkuk.com/home/" + EncryptUtil.get3DESEncrypt((String) param.get("userId")));
             
-
+            log.debug("#### updateCompleted:", (String)param.get("empNo"));
+            log.debug("#### updateCompleted:", (String)param.get("link"));
+            log.debug("#### updateCompleted:", (String)param.get("title") );
+     	
+            		
+            this.sendMessageBotApi(param);
+            
+            
             this.mainDao.insert("proposal.insertNoti", param);
             
             
-            this.sendMessageBotApi(param);
+        
        
             /*
             String url = "http://localhost:8400/api/v1/sendEmail.sm";
