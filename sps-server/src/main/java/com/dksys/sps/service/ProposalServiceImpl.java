@@ -3,16 +3,13 @@ package com.dksys.sps.service;
 import com.dksys.sps.exception.BizException;
 import com.dksys.sps.util.EncryptUtil;
 import com.fasterxml.jackson.databind.ObjectMapper;
-
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.Resource;
-
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.URL;
@@ -192,97 +189,128 @@ public class ProposalServiceImpl implements ProposalService {
         dao.update("proposal.updateCompleted", paramMap);
         this.insertProposalStatusHistory(proposalSeq, "0600", "0700");
 
-        // 이메일 발송
+        // 완료 메일/챗봇 발송
         try {
             Map<String, Object> detail = dao.selectOne("proposal.getDetail", paramMap);
 
-            RestTemplate restTemplate = new RestTemplate();
- 
             Map<String, Object> param = new HashMap<>();
-            
-            
             param.put("sysDivCd", "SPS");
             param.put("userId", (String) detail.get("userId"));
             param.put("email", (String) detail.get("email"));
             param.put("notiTypeCd", "MAIL");
+            param.put("refusalReason", (String) detail.get("refusalReason"));
             param.put("title", "안전신문고 신고건에 대한 조치가 완료되었습니다.");
 
-            String content = "";
-            content += "<html>";
-            content += "   <body>";
-            content += "      <div style=\"padding-left:20px;\">";
-            content += "         <span>안전신문고를 통한 신고에 감사드립니다.</span>";
-            content += "         <br>";
-            content += "         <br>";
-            content += "         <span>해당 신고에 대한 조치가 완료되었습니다.</span>";
-            content += "         <br>";
-            content += "         <br>";
-            content += "		 <span>조치내용은 안전신문고 시스템을 통해 확인이 가능합니다.</span>";
-            content += "         <br>";
-            content += "         <br>";
-            content += "         <span>접속방법 : Iris ▶ My 시스템 ▶ 안전환경플랫폼 ▶ 안전신문고</span>";
-            content += "         <br>";
-            content += "         <br>";
-            content += "         <span>문의사항 : 안전환경팀 및 안전환경기획팀</span>";
-            content += "         <br>";
-            content += "         <br>";
-            content += "         <span><a href=\"PRPS_LINK\" target=\"_blank\">(안전신문고 바로가기)</a></span>";
-            content += "         <br>";
-            content += "      </div>";
-            content += "   </body>";
-            content += "</html>";
-
-          
-            
+            String link = "";
             try {
-                content = content.replace("PRPS_LINK", "https://she.dongkuk.com/home/" + EncryptUtil.get3DESEncrypt((String) param.get("userId")));
+                link = "https://she.dongkuk.com/home/" + EncryptUtil.get3DESEncrypt((String) param.get("userId"));
             } catch (Exception e) {
                 log.error("메일 발송 중 오류 발생. 자동 로그인 링크 생성 오류 발생.", e);
             }
+            param.put("link", link);
 
-            param.put("content", content);
-            param.put("link", "https://she.dongkuk.com/home/" + EncryptUtil.get3DESEncrypt((String) param.get("userId")));
-            param.put("empNo", (String) detail.get("empNo"));
-  
+            // 이메일 발송
+            this.sendCompleteEmail(param);
+            // 챗봇 발송
             this.sendMessageBotApi(param);
-            
-            this.mainDao.insert("proposal.insertNoti", param);
-        
-       
-            /*
-            String url = "http://localhost:8400/api/v1/sendEmail.sm";
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_JSON);
 
-            HttpEntity<Map<String, Object>> entity = new HttpEntity<>(param, headers);
-            ResponseEntity<String> res = restTemplate.postForEntity(url, entity, String.class);
-             */
         } catch (Exception e) {
             log.error("메일 발송 중 오류 발생.", e);
         }
     }
-    
-    private void sendMessageBotApi( Map<String, Object> param) {
-    	
-    	
+
+    // 완료 이메일 전송
+    private void sendCompleteEmail(Map<String, Object> param) throws BizException {
+        // 이메일 발송
+        String content = "";
+        content += "<html>";
+        content += "   <body>";
+        content += "      <div style=\"padding-left:20px;\">";
+        content += "         <span>안전신문고를 통한 신고에 감사드립니다.</span>";
+        content += "         <br>";
+        content += "         <br>";
+        content += "         <span>해당 신고에 대한 조치가 완료되었습니다.</span>";
+        content += "         <br>";
+        content += "         <br>";
+        content += "         <span>미승인 사유: " + ((String) param.get("refusalReason")) + " 해당 신고에 대한 조치가 완료되었습니다.</span>";
+        content += "         <br>";
+        content += "         <br>";
+        content += "		 <span>조치내용은 안전신문고 시스템을 통해 확인이 가능합니다.</span>";
+        content += "         <br>";
+        content += "         <br>";
+        content += "         <span>접속방법 : Iris ▶ My 시스템 ▶ 안전환경플랫폼 ▶ 안전신문고</span>";
+        content += "         <br>";
+        content += "         <br>";
+        content += "         <span>문의사항 : 안전환경팀 및 안전환경기획팀</span>";
+        content += "         <br>";
+        content += "         <br>";
+        content += "         <span><a href=\"PRPS_LINK\" target=\"_blank\">(안전신문고 바로가기)</a></span>";
+        content += "         <br>";
+        content += "      </div>";
+        content += "   </body>";
+        content += "</html>";
+
+        content = content.replace("PRPS_LINK", (String) param.get("link"));
+
+        param.put("content", content);
+        this.mainDao.insert("proposal.insertNoti", param);
+    }
+
+    // 미승인 이메일 전송
+    private void sendRefusedEmail(Map<String, Object> param) throws BizException {
+        String content = "";
+        content += "<html>";
+        content += "   <body>";
+        content += "      <div style=\"padding-left:20px;\">";
+        content += "         <span>안전신문고를 통한 신고에 감사드립니다.</span>";
+        content += "         <br>";
+        content += "         <br>";
+        content += "         <span>해당 신고가 미승인되었습니다.</span>";
+        content += "         <br>";
+        content += "         <br>";
+        content += "		 <span>미승인 내용은 안전신문고 시스템을 통해 확인이 가능합니다.</span>";
+        content += "         <br>";
+        content += "         <br>";
+        content += "         <span>접속방법 : Iris ▶ My 시스템 ▶ 안전환경플랫폼 ▶ 안전신문고</span>";
+        content += "         <br>";
+        content += "         <br>";
+        content += "         <span>문의사항 : 안전환경팀 및 안전환경기획팀</span>";
+        content += "         <br>";
+        content += "         <br>";
+        content += "         <span><a href=\"PRPS_LINK\" target=\"_blank\">(안전신문고 바로가기)</a></span>";
+        content += "         <br>";
+        content += "      </div>";
+        content += "   </body>";
+        content += "</html>";
+
+        content = content.replace("PRPS_LINK", (String) param.get("link"));
+
+        param.put("title", "안전신문고 신고건이 미승인되었습니다.");
+        param.put("content", content);
+        this.mainDao.insert("proposal.insertNoti", param);
+    }
+
+    private void sendMessageBotApi(Map<String, Object> param) {
+
+
         // 파싱한 데이터를 저장할 변수
         String result = "";
-  
-        //메세지봇 전송      
+
+        //메세지봇 전송
         StringBuilder params = new StringBuilder();
         params.append("serviceType=SAFE");
         params.append("&msg=안전신문고를 통한 신고에 감사드립니다.해당 신고에 대한 조치가 완료되었습니다.");
         //테스트
-        params.append("&uid="+param.get("empNo"));
-        params.append("&link="+param.get("link"));
-        params.append("&linkText="+param.get("title") );
-         
+        params.append("&uid=" + param.get("empNo"));
+        params.append("&link=" + param.get("link"));
+        params.append("&linkText=" + param.get("title"));
+
         String str = params.toString();
 
-        log.debug("#### 메세지봇str:"+str);
-        
+        log.debug("#### 메세지봇str:" + str);
+
         try {
-        		
+
             //개발
             URL url = new URL("https://irisdev.dongkuk.com/covicore/api/sendMessageBot.do?" + str);
 
@@ -302,17 +330,15 @@ public class ProposalServiceImpl implements ProposalService {
             ObjectMapper mapper = new ObjectMapper();
             Map resultMap = mapper.readValue(sb.toString(), Map.class);
             result = (String) resultMap.get("resultCode");
-            
-            log.debug("#### 메세지봇resultCode:"+result);
-            
+
+            log.debug("#### 메세지봇resultCode:" + result);
+
         } catch (Exception e) {
-        	 log.error("메세지봇 발송 중 오류 발생."+e);
+            log.error("메세지봇 발송 중 오류 발생." + e);
 
         }
-        
-        
-        
-    	
+
+
     }
 
     private void insertProposalStatusHistory(long proposalSeq, String beforeStatusCd, String afterStatusCd) throws BizException {
