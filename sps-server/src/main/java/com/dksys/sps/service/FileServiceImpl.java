@@ -39,11 +39,12 @@ public class FileServiceImpl implements FileService {
         List<Map<String, Object>> returnList = new ArrayList<>();
 
         LocalDateTime now = LocalDateTime.now(ZoneId.of("Asia/Seoul"));
-        DateTimeFormatter dirFormatter = DateTimeFormatter.ofPattern("yyyyMMdd");
-        String dir = now.format(dirFormatter);
+        DateTimeFormatter ymdFormatter = DateTimeFormatter.ofPattern("yyyyMMdd");
+        String ymd = now.format(ymdFormatter);
+        String dir = IMAGES_PATH + File.separator + ymd;
 
         // parent directory를 찾는다.
-        Path directory = Paths.get(IMAGES_PATH + File.separator + dir).toAbsolutePath().normalize();
+        Path directory = Paths.get(dir).toAbsolutePath().normalize();
 
         try {
             // directory 해당 경로까지 디렉토리를 모두 만든다.
@@ -70,7 +71,7 @@ public class FileServiceImpl implements FileService {
                 bufferedImage = Scalr.resize(bufferedImage, IMAGE_MAX_WITDH);
             }
 
-            DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
+            DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyyMMdd_HHmm");
             String nowText = now.format(dtf);
             // 저장 파일명
             String uuid = UUID.randomUUID().toString().substring(0, 8);
@@ -82,7 +83,7 @@ public class FileServiceImpl implements FileService {
             Assert.state(!Files.exists(targetPath), fileNm + " File already exists.");
 
             try {
-                File img = new File(IMAGES_PATH + File.separator + fileNm);
+                File img = new File(dir + File.separator + fileNm);
                 ImageIO.write(bufferedImage, "jpg", img);
 
             } catch (IOException e) {
@@ -93,7 +94,7 @@ public class FileServiceImpl implements FileService {
             Map<String, Object> map = new HashMap<>();
             map.put("orderNo", i);
             map.put("serverFilePath", IMAGES_PATH);
-            map.put("serverFileNm", dir + File.separator + fileNm);
+            map.put("serverFileNm", ymd + File.separator + fileNm);
             returnList.add(map);
             i++;
         }
