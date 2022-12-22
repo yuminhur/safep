@@ -9,7 +9,7 @@
     </Properties> -->
     
     <Properties>
-   	    <Property name="logFilePath">/WAS/JEUS/logs/DEV_SHEM_SAFETY/APP</Property>
+   	    <Property name="logFilePath">/WAS/JEUS/logs/SHEM_SAFETY/APP</Property>
         <Property name="logFileName">sps-server</Property>
         <Property name="consoleLayout">%d{HH:mm:ss.SSS} [%thread] %-5level %logger{10} - %msg%n</Property>
         <Property name="fileLayout">%d{HH:mm:ss.SSS} [%thread] %-5level %logger{10} - %msg%n</Property>
