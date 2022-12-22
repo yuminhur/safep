@@ -31,6 +31,10 @@ export default {
 		userInfo() {
 			return SessionUtil.getUserInfo();
 		},
+		// 로그인 유저가 본사 안전환경기획팀인지 여부
+		isSafetyEnvHeadTeam() {
+			return this.userInfo.isSafetyEnvHeadTeam;
+		},
 		// 내 신고건인지
 		isMyProposal() {
 			return this.item.userId === this.userInfo.userId;
@@ -47,7 +51,9 @@ export default {
 			return (
 				this.item.statusCd >= '0400' &&
 				this.item.statusCd < '0500' &&
-				(this.item.actionOrgId === this.userInfo.orgId || this.isSafetyEnvTeam)
+				(this.item.actionOrgId === this.userInfo.orgId ||
+					this.isSafetyEnvTeam ||
+					this.isSafetyEnvHeadTeam)
 			);
 		},
 	},

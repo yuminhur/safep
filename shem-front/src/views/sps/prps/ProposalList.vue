@@ -55,8 +55,9 @@ export default {
 		userInfo() {
 			return SessionUtil.getUserInfo();
 		},
-		isEmp() {
-			return this.userInfo?.memTypeCd === 'EMP';
+		// 로그인 유저가 본사 안전환경기획팀인지 여부
+		isSafetyEnvHeadTeam() {
+			return this.userInfo.isSafetyEnvHeadTeam;
 		},
 	},
 	watch: {
@@ -76,7 +77,7 @@ export default {
 	},
 	methods: {
 		async init() {
-			console.log(this.userInfo);
+			// console.log(this.userInfo);
 
 			await this.initCodeList();
 			await this.initData();
@@ -202,27 +203,28 @@ export default {
 		},
 		// 페이징
 		onPage(event) {
-			console.log(event);
 			this.searchParam.size = event.rows;
 			this.getList(event.page + 1);
 		},
 		// 상세팝업 열기
 		openDetailPopup(data) {
-			console.log('open', data);
+			// console.log('openDetailPopup', data);
 			this.popup.proposalSeq = data.proposalSeq;
 
 			if (data.statusCd >= '0200' && data.statusCd < '0400') {
 				// 상세 팝업
 				this.ui.isDetailPopupOpen = true;
 			} else if (data.statusCd >= '0400' && data.statusCd < '0500') {
-				if (data.actionUserId === this.userInfo.userId) {
+				if (
+					data.actionUserId === this.userInfo.userId ||
+					this.isSafetyEnvHeadTeam
+				) {
 					// 조치내용 입력 팝업
 					this.ui.isActionEditPopupOpen = true;
 				} else {
 					this.ui.isDetailPopupOpen = true;
 				}
 			} else if (data.statusCd >= '0500' && data.statusCd <= '0700') {
-				console.log('isActionDetailPopupOpen');
 				this.ui.isActionDetailPopupOpen = true;
 			}
 		},

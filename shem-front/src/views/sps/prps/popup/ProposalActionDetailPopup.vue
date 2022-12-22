@@ -24,6 +24,10 @@ export default {
 		userInfo() {
 			return SessionUtil.getUserInfo();
 		},
+		// 로그인 유저가 본사 안전환경기획팀인지 여부
+		isSafetyEnvHeadTeam() {
+			return this.userInfo.isSafetyEnvHeadTeam;
+		},
 		// 로그인 유저가 해당 사업자의 안전환경팀인지 여부
 		isSafetyEnvTeam() {
 			return (
@@ -35,21 +39,24 @@ export default {
 		isShowEditBtn() {
 			return (
 				this.item.statusCd === '0500' &&
-				this.item.actionUserId === this.userInfo.userId
+				(this.item.actionUserId === this.userInfo.userId ||
+					this.isSafetyEnvHeadTeam)
 			);
 		},
 		// 조치부서 승인 버튼
 		isShowActionOrgApproveBtn() {
 			return (
 				this.item.statusCd === '0500' &&
-				this.item.actionOrgManagerId === this.userInfo.userId
+				(this.item.actionOrgManagerId === this.userInfo.userId ||
+					this.isSafetyEnvHeadTeam)
 			);
 		},
 		// 안전환경팀 승인 버튼
 		isShowSafetyTeamApproveBtn() {
 			return (
 				this.item.statusCd === '0600' &&
-				this.item.safetyTeamUserId === this.userInfo.userId
+				(this.item.safetyTeamUserId === this.userInfo.userId ||
+					this.isSafetyEnvHeadTeam)
 			);
 		},
 	},

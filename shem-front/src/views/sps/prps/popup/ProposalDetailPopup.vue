@@ -31,6 +31,10 @@ export default {
 		userInfo() {
 			return SessionUtil.getUserInfo();
 		},
+		// 로그인 유저가 본사 안전환경기획팀인지 여부
+		isSafetyEnvHeadTeam() {
+			return this.userInfo.isSafetyEnvHeadTeam;
+		},
 		// 내 신고건인지
 		isMyProposal() {
 			return this.item.userId === this.userInfo.userId;
@@ -47,7 +51,9 @@ export default {
 			return (
 				this.item.statusCd >= '0400' &&
 				this.item.statusCd < '0500' &&
-				(this.item.actionOrgId === this.userInfo.orgId || this.isSafetyEnvTeam)
+				(this.item.actionOrgId === this.userInfo.orgId ||
+					this.isSafetyEnvTeam ||
+					this.isSafetyEnvHeadTeam)
 			);
 		},
 		// 신고 철회 버튼(조치자 지정 전까지 가능)
@@ -60,11 +66,18 @@ export default {
 		},
 		// 미승인 버튼
 		isShowRejectBtn() {
-			return this.item.rejectBtnYn === 'Y';
+			return (
+				this.item.statusCd === '0200' &&
+				(this.item.rejectBtnYn === 'Y' || this.isSafetyEnvHeadTeam)
+			);
 		},
 		// 조치부서 배정 버튼
 		isShowTeamAssignBtn() {
-			return this.item.teamAssignBtnYn === 'Y';
+			return (
+				this.item.statusCd >= '0200' &&
+				this.item.statusCd < '0300' &&
+				(this.item.teamAssignBtnYn === 'Y' || this.isSafetyEnvHeadTeam)
+			);
 		},
 		// 조치자 지정 버튼
 		isShowUserAssignBtn() {
@@ -72,7 +85,8 @@ export default {
 			return (
 				this.item.statusCd >= '0300' &&
 				this.item.statusCd < '0400' &&
-				this.userInfo.orgId === this.item.actionOrgId
+				(this.userInfo.orgId === this.item.actionOrgId ||
+					this.isSafetyEnvHeadTeam)
 			);
 		},
 	},
@@ -183,7 +197,7 @@ export default {
 		},
 		// 조치자 선택
 		async updateActionUser(user) {
-			console.log(user);
+			// console.log(user);
 			const userId = user.userId;
 			const userNm = user.userNm;
 			const b = confirm(`조치자를 "${userNm}"으로 배정하시겠습니까?`);
@@ -221,11 +235,10 @@ export default {
 			// 1800	도성센터
 
 			const place1Cd = this.item.place1Cd;
-			console.log(place1Cd);
 
-			if (place1Cd === '0001') {
-				this.orgPopup.upOrgId = 'DKS50143377';
-				this.orgPopup.upOrgNm = '동반협력실';
+			if (place1Cd === '0001' || this.isSafetyEnvHeadTeam) {
+				this.orgPopup.upOrgId = 'DKSM';
+				this.orgPopup.upOrgNm = '관리직';
 			} else if (place1Cd === '1200' || place1Cd === '1400') {
 				this.orgPopup.upOrgId = 'DKS50118164';
 				this.orgPopup.upOrgNm = '포항공장';
