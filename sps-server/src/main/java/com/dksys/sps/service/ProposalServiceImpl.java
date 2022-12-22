@@ -267,19 +267,26 @@ public class ProposalServiceImpl implements ProposalService {
         //메세지봇 전송      
         StringBuilder params = new StringBuilder();
         params.append("serviceType=SAFE");
-        params.append("&msg="+(String)param.get("content"));
+        params.append("&msg=안전신문고를 통한 신고에 감사드립니다.해당 신고에 대한 조치가 완료되었습니다.");
         //테스트
         params.append("&uid="+(String)param.get("empNo"));
         params.append("&link="+(String)param.get("link"));
         params.append("&linkText="+(String)param.get("title") );
         
         
-        log.debug("#### 메세지봇params:", params);
+        log.debug("#### 메세지봇params:", (String)param.get("empNo"));
+        log.debug("#### 메세지봇params:", (String)param.get("link"));
+        log.debug("#### 메세지봇params:", (String)param.get("title") );
  
         
         
+        
         try {
-
+        		
+        	
+        	  log.debug("#### 메세지봇paramstest:", params);
+        	  
+        	  
             //개발
             URL url = new URL("https://irisdev.dongkuk.com/covicore/api/sendMessageBot.do?" + params);
 
