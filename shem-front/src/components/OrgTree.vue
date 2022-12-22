@@ -89,7 +89,7 @@ export default {
 		:filter="true"
 		filter-mode="lenient"
 		filter-placeholder="검색어를 입력해주세요"
-		scroll-height="570px"
+		scroll-height="400px"
 		style="width: 400px; height: 450px"
 	/>
 </template>
