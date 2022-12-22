@@ -269,7 +269,7 @@ public class ProposalServiceImpl implements ProposalService {
         params.append("serviceType=SAFE");
         params.append("&msg="+(String)param.get("content"));
         //테스트
-        params.append("&uid=41220078");
+        params.append("&uid="+(String)param.get("empNo"));
         params.append("&link="+(String)param.get("link"));
         params.append("&linkText="+(String)param.get("title") );
         
