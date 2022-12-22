@@ -214,6 +214,8 @@ public class ProposalServiceImpl implements ProposalService {
             // 이메일 발송
             this.sendCompleteEmail(param);
             // 챗봇 발송
+            
+            param.put("empNo", (String) detail.get("empNo"));
             this.sendMessageBotApi(param);
 
         } catch (Exception e) {
@@ -304,10 +306,13 @@ public class ProposalServiceImpl implements ProposalService {
         
         String message = URLEncoder.encode("안전신문고를 통한 신고에 감사드립니다.해당 신고에 대한 조치가 완료되었습니다.","UTF-8");
         params.append("&msg="+message);
-        //테스트
         params.append("&uid="+param.get("empNo"));
         params.append("&link="+param.get("link"));
-        params.append("&linkText="+param.get("title") );
+        
+        
+        String title = URLEncoder.encode((String)param.get("title"),"UTF-8");
+
+        params.append("&linkText="+title);
          
         String str = params.toString();
 
