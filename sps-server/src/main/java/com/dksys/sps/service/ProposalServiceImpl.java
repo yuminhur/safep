@@ -133,8 +133,34 @@ public class ProposalServiceImpl implements ProposalService {
     // 신고 현황 > 상세 팝업 > 미승인
     @Override
     public void refuse(Map<String, Object> paramMap) throws BizException {
-        dao.update("proposal.refuse", paramMap);
+        this.dao.update("proposal.refuse", paramMap);
         this.insertProposalStatusHistory(Long.valueOf(paramMap.get("proposalSeq").toString()), (String) paramMap.get("statusCd"), "0910");
+
+        // 미승인 메일 발송
+        try {
+            Map<String, Object> detail = this.dao.selectOne("proposal.getDetail", paramMap);
+
+            Map<String, Object> param = new HashMap<>();
+            param.put("sysDivCd", "SPS");
+            param.put("userId", (String) detail.get("userId"));
+            param.put("email", (String) detail.get("email"));
+            param.put("notiTypeCd", "MAIL");
+            param.put("refusalReason", (String) detail.get("refusalReason"));
+
+            String link = "";
+            try {
+                link = "https://she.dongkuk.com/home/" + EncryptUtil.get3DESEncrypt((String) param.get("userId"));
+            } catch (Exception e) {
+                log.error("메일 발송 중 오류 발생. 자동 로그인 링크 생성 오류 발생.", e);
+            }
+            param.put("link", link);
+
+            // 이메일 발송
+            this.sendRefusedEmail(param);
+
+        } catch (Exception e) {
+            log.error("메일 발송 중 오류 발생.", e);
+        }
     }
 
     // 신고 현황 > 상세 팝업 > 조치부서 배정
@@ -225,7 +251,6 @@ public class ProposalServiceImpl implements ProposalService {
 
     // 완료 이메일 전송
     private void sendCompleteEmail(Map<String, Object> param) throws BizException {
-        // 이메일 발송
         String content = "";
         content += "<html>";
         content += "   <body>";
@@ -234,9 +259,6 @@ public class ProposalServiceImpl implements ProposalService {
         content += "         <br>";
         content += "         <br>";
         content += "         <span>해당 신고에 대한 조치가 완료되었습니다.</span>";
-        content += "         <br>";
-        content += "         <br>";
-        content += "         <span>미승인 사유: " + ((String) param.get("refusalReason")) + " 해당 신고에 대한 조치가 완료되었습니다.</span>";
         content += "         <br>";
         content += "         <br>";
         content += "		 <span>조치내용은 안전신문고 시스템을 통해 확인이 가능합니다.</span>";
@@ -248,13 +270,11 @@ public class ProposalServiceImpl implements ProposalService {
         content += "         <span>문의사항 : 안전환경팀 및 안전환경기획팀</span>";
         content += "         <br>";
         content += "         <br>";
-        content += "         <span><a href=\"PRPS_LINK\" target=\"_blank\">(안전신문고 바로가기)</a></span>";
+        content += "         <span><a href=" + ((String) param.get("link")) + " target=\"_blank\">(안전신문고 바로가기)</a></span>";
         content += "         <br>";
         content += "      </div>";
         content += "   </body>";
         content += "</html>";
-
-        content = content.replace("PRPS_LINK", (String) param.get("link"));
 
         param.put("content", content);
         this.mainDao.insert("proposal.insertNoti", param);
@@ -262,6 +282,13 @@ public class ProposalServiceImpl implements ProposalService {
 
     // 미승인 이메일 전송
     private void sendRefusedEmail(Map<String, Object> param) throws BizException {
+        String link = "";
+        try {
+            link = "https://she.dongkuk.com/home/" + EncryptUtil.get3DESEncrypt((String) param.get("userId"));
+        } catch (Exception e) {
+            log.error("메일 발송 중 오류 발생. 자동 로그인 링크 생성 오류 발생.", e);
+        }
+
         String content = "";
         content += "<html>";
         content += "   <body>";
@@ -272,7 +299,7 @@ public class ProposalServiceImpl implements ProposalService {
         content += "         <span>해당 신고가 미승인되었습니다.</span>";
         content += "         <br>";
         content += "         <br>";
-        content += "		 <span>미승인 내용은 안전신문고 시스템을 통해 확인이 가능합니다.</span>";
+        content += "         <span>미승인 사유: " + ((String) param.get("refusalReason")) + "</span>";
         content += "         <br>";
         content += "         <br>";
         content += "         <span>접속방법 : Iris ▶ My 시스템 ▶ 안전환경플랫폼 ▶ 안전신문고</span>";
@@ -281,13 +308,11 @@ public class ProposalServiceImpl implements ProposalService {
         content += "         <span>문의사항 : 안전환경팀 및 안전환경기획팀</span>";
         content += "         <br>";
         content += "         <br>";
-        content += "         <span><a href=\"PRPS_LINK\" target=\"_blank\">(안전신문고 바로가기)</a></span>";
+        content += "         <span><a href=" + link + " target=\"_blank\">(안전신문고 바로가기)</a></span>";
         content += "         <br>";
         content += "      </div>";
         content += "   </body>";
         content += "</html>";
-
-        content = content.replace("PRPS_LINK", (String) param.get("link"));
 
         param.put("title", "안전신문고 신고건이 미승인되었습니다.");
         param.put("content", content);
