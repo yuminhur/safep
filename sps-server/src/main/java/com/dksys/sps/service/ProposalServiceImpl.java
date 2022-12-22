@@ -200,9 +200,6 @@ public class ProposalServiceImpl implements ProposalService {
  
             Map<String, Object> param = new HashMap<>();
             
-            log.debug("#### userId:", (String) detail.get("userId") );
-            
-            
             
             param.put("sysDivCd", "SPS");
             param.put("userId", (String) detail.get("userId"));
@@ -246,9 +243,6 @@ public class ProposalServiceImpl implements ProposalService {
             
             param.put("empNo", (String) detail.get("empNo"));
  
-            		
-          
-            log.debug("#### param:", param );
             
             
              
@@ -284,23 +278,16 @@ public class ProposalServiceImpl implements ProposalService {
         params.append("&uid="+param.get("empNo"));
         params.append("&link="+param.get("link"));
         params.append("&linkText="+param.get("title") );
-        
-        
-        log.debug("#### 메세지봇params:", param.get("empNo"));
-        log.debug("#### 메세지봇params:", param.get("link"));
-        log.debug("#### 메세지봇params:", param.get("title") );
- 
-        
+         
+        String str = param.toString();
+
+        System.out.println("###--params="+str);
         
         
         try {
         		
-        	
-        	  log.debug("#### 메세지봇paramstest:", params);
-        	  
-        	  
             //개발
-            URL url = new URL("https://irisdev.dongkuk.com/covicore/api/sendMessageBot.do?" + params);
+            URL url = new URL("https://irisdev.dongkuk.com/covicore/api/sendMessageBot.do?" + str);
 
             //운영
             //URL url = new URL("https://iris.dongkuk.com/covicore/api/sendMessageBot.do?"+params);
