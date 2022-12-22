@@ -2,9 +2,8 @@ package com.dksys.shem.web.cmon.service;
 
 import com.dksys.shem.exception.BizException;
 import com.dksys.shem.util.XUtil;
+import lombok.extern.log4j.Log4j2;
 import org.apache.commons.collections4.map.HashedMap;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -22,9 +21,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+@Log4j2
 @Service("fileService")
 public class FileServiceImpl implements FileService {
-    private final Logger log = LogManager.getLogger(this.getClass());
 
     @Resource(name = "sqlSessionTemplate")
     private SqlSessionTemplate dao;

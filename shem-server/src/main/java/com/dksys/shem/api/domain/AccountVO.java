@@ -46,7 +46,8 @@ public class AccountVO {
 
     // 안전신문고
     private String prpsPlace1Cd; // 등록 시 기본 장소 셋팅
-    private Boolean isSafetyEnvTeam; // 안전환경팀 여부
+    private Boolean isSafetyEnvTeam = false; // 안전환경팀 여부
+    private Boolean isSafetyEnvHeadTeam = false; // 본사 안전환경기획팀 여부
     private List<String> safetyEnvTeamPlace1Cds; // 안전환경팀 권한을 가지고 있는 장소
 
 }

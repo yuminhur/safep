@@ -150,6 +150,7 @@ public class AuthServiceImpl implements AuthService {
                 if ("DKS50143379".equals(orgId)) {
                     // 본사 -> 안전환경기획팀(본사)
                     safetyEnvTeamPlace1Cds.add("0001");
+                    userInfo.setIsSafetyEnvHeadTeam(true);
                 } else if ("DKS10005050".equals(orgId)) {
                     // 포항공장 -> 안전환경팀(포항)
                     safetyEnvTeamPlace1Cds.add("1200");
