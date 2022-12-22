@@ -201,6 +201,11 @@ public class ProposalServiceImpl implements ProposalService {
             Map<String, Object> param = new HashMap<>();
             
             
+
+            log.debug("#### 메세지봇email:", (String) detail.get("email"));
+            
+            
+            
             param.put("sysDivCd", "SPS");
             param.put("userId", (String) detail.get("userId"));
             param.put("email", (String) detail.get("email"));
@@ -232,6 +237,11 @@ public class ProposalServiceImpl implements ProposalService {
             content += "   </body>";
             content += "</html>";
 
+            
+            log.debug("#### content:", content);
+            
+            
+            
             try {
                 content = content.replace("PRPS_LINK", "https://she.dongkuk.com/home/" + EncryptUtil.get3DESEncrypt((String) param.get("userId")));
             } catch (Exception e) {
@@ -240,12 +250,9 @@ public class ProposalServiceImpl implements ProposalService {
 
             param.put("content", content);
             param.put("link", "https://she.dongkuk.com/home/" + EncryptUtil.get3DESEncrypt((String) param.get("userId")));
-            
             param.put("empNo", (String) detail.get("empNo"));
  
-            
-            
-             
+ 
             this.sendMessageBotApi(param);
             
             this.mainDao.insert("proposal.insertNoti", param);
@@ -281,8 +288,7 @@ public class ProposalServiceImpl implements ProposalService {
          
         String str = param.toString();
 
-        System.out.println("###--params="+str);
-        
+        log.debug("#### 메세지봇params:", str);
         
         try {
         		
