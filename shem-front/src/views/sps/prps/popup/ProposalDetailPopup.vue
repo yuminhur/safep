@@ -71,6 +71,10 @@ export default {
 				(this.item.rejectBtnYn === 'Y' || this.isSafetyEnvHeadTeam)
 			);
 		},
+		// 삭제 버튼
+		isShowDeleteBtn() {
+			return this.item.statusCd === '9010' && this.isSafetyEnvHeadTeam;
+		},
 		// 조치부서 배정 버튼
 		isShowTeamAssignBtn() {
 			return (
@@ -154,6 +158,30 @@ export default {
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						this.alert('미승인되었습니다.');
+						this.close();
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+				(error) => {
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
+				},
+			);
+		},
+		// 삭제
+		deleteProposal() {
+			const b = confirm('신고건을 영구 삭제하시겠습니까?');
+			if (!b) return;
+
+			const p = {
+				proposalSeq: this.item.proposalSeq,
+			};
+			this.doPost('/sps/api/proposal/deleteProposal.sp', p).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						this.alert('삭제되었습니다.');
 						this.close();
 					} else {
 						this.alert(response.data.rtnMsg);
@@ -401,6 +429,13 @@ export default {
 				class="p-button-sm search_btn stat_btn"
 				style="margin-right: 5px"
 				@click="ui.isOrgPersonPopupOpen = true"
+			/>
+			<PButton
+				v-if="isShowDeleteBtn"
+				label="삭제"
+				class="p-button-sm registration_btn"
+				style="margin-top: 10px; margin-right: 5px; padding: 0.3rem 0.875rem"
+				@click="deleteProposal"
 			/>
 		</div>
 

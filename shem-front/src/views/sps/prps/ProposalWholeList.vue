@@ -69,7 +69,6 @@ export default {
 			this.searchParam.place2Cd = this.ui.places2Options[0].cdVal;
 		},
 	},
-
 	mounted() {
 		this.init();
 	},
@@ -103,7 +102,18 @@ export default {
 				this.getCmonCdList(
 					'PRPS_STEP_CD',
 					this.commonCode.prpsStepCdList,
-					null,
+					() => {
+						if (this.userInfo.isSafetyEnvHeadTeam) {
+							this.commonCode.prpsStepCdList.push({
+								cdNm: '신고철회',
+								cdVal: '90',
+							});
+							this.commonCode.prpsStepCdList.push({
+								cdNm: '미승인',
+								cdVal: '91',
+							});
+						}
+					},
 					'ALL',
 				),
 			]);
@@ -117,6 +127,8 @@ export default {
 			this.searchParam.page = page;
 			const p = {
 				...this.searchParam,
+				stepCd:
+					this.searchParam.stepCd === 'ALL' ? null : this.searchParam.stepCd,
 				prpsTypeCd:
 					this.searchParam.prpsTypeCd === 'ALL'
 						? null
@@ -129,8 +141,6 @@ export default {
 					this.searchParam.place2Cd === 'ALL'
 						? null
 						: this.searchParam.place2Cd,
-				stepCd:
-					this.searchParam.stepCd === 'ALL' ? null : this.searchParam.stepCd,
 				startDt: this.getDateFormat(this.searchParam.startDt),
 				endDt: this.getDateFormat(this.searchParam.endDt),
 			};
@@ -163,7 +173,7 @@ export default {
 		},
 		// 상세팝업 열기
 		openDetailPopup(data) {
-			console.log('open', data);
+			// console.log('openDetailPopup', data);
 			this.popup.proposalSeq = data.proposalSeq;
 
 			if (data.statusCd >= '0200' && data.statusCd < '0400') {
@@ -185,6 +195,16 @@ export default {
 		<div class="border_box_n">
 			<div class="tit_d">전체 신고현황</div>
 			<ul class="search_list prpsstat">
+				<li>
+					<span class="dot_text">진행상태</span><br />
+					<PDropdown
+						v-model="searchParam.stepCd"
+						:options="commonCode.prpsStepCdList"
+						option-label="cdNm"
+						option-value="cdVal"
+						placeholder="진행상태"
+					/>
+				</li>
 				<li style="width: 200px">
 					<span class="dot_text">제목</span><br />
 					<PInputText
@@ -223,16 +243,6 @@ export default {
 						placeholder="신고유형"
 					/>
 				</li>
-				<!--				<li>-->
-				<!--					<span class="dot_text">진행상태</span><br />-->
-				<!--					<PDropdown-->
-				<!--						v-model="searchParam.stepCd"-->
-				<!--						:options="commonCode.prpsStepCdList"-->
-				<!--						option-label="cdNm"-->
-				<!--						option-value="cdVal"-->
-				<!--						placeholder="진행상태"-->
-				<!--					/>-->
-				<!--				</li>-->
 				<li>
 					<span class="dot_text">조치부서</span><br />
 					<PInputText
@@ -307,7 +317,7 @@ export default {
 						<PColumn header="신고유형" style="width: 5.3%" />
 						<PColumn header="신고자" style="width: 6%" />
 						<PColumn header="장소" style="width: 6%" />
-						<PColumn header="라인/상세장소" style="width: 17%;" />
+						<PColumn header="라인/상세장소" style="width: 17%" />
 						<PColumn header="제목" style="width: 28.6%" />
 						<PColumn header="조치부서" style="width: 8.3%" />
 						<PColumn header="조치자" style="width: 6%" />
@@ -325,10 +335,18 @@ export default {
 				<PColumn field="prpsTypeNm" style="width: 5.21%" />
 				<PColumn field="userNm" style="width: 5.9%" />
 				<PColumn field="place1Nm" style="width: 5.95%" />
-				<PColumn style="width: 16.9%; align-items: baseline; text-overflow: ellipsis; display: block; text-align: left;">
+				<PColumn
+					style="
+						width: 16.9%;
+						align-items: baseline;
+						text-overflow: ellipsis;
+						display: block;
+						text-align: left;
+					"
+				>
 					<template #body="{ data }"
-						>{{ data.place2Nm }} / {{ data.placeDetail }}</template
-					>
+						>{{ data.place2Nm }} / {{ data.placeDetail }}
+					</template>
 				</PColumn>
 				<PColumn
 					style="
