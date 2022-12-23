@@ -6,12 +6,14 @@ import { SessionUtil } from '@/utils/sessionUtil.js';
 import ProposalDetailPopup from '@/views/sps/prps/popup/ProposalDetailPopup';
 import ProposalActionEditPopup from '@/views/sps/prps/popup/ProposalActionEditPopup';
 import ProposalActionDetailPopup from '@/views/sps/prps/popup/ProposalActionDetailPopup';
+import Button from 'primevue/button';
 
 export default {
 	components: {
 		ProposalDetailPopup,
 		ProposalActionEditPopup,
 		ProposalActionDetailPopup,
+		Button
 	},
 	data() {
 		const now = new Date();
@@ -379,7 +381,7 @@ export default {
 								true-value="Y"
 								false-value="N"
 							/>
-							<label for="myProposalYn">작성</label>
+							<label for="myProposalYn">나의 신고</label>
 						</div>
 						<div class="p-field-checkbox">
 							<PCheckbox
@@ -389,7 +391,7 @@ export default {
 								true-value="Y"
 								false-value="N"
 							/>
-							<label for="myChargeYn">담당</label>
+							<label for="myChargeYn">담당 신고</label>
 						</div>
 					</div>
 				</li>
@@ -423,11 +425,13 @@ export default {
 				@page="onPage"
 			>
 				<template #header>
-					<!--
-                    <div style="text-align:right">
-                        <PButton label="신고등록" class="registration_btn p-button-sm" @click="regPrps" ></Button>
-                    </div>
-                    -->
+					<div class="excel_btn" style="float:right">
+						<Button
+						label="Excel download"
+						icon="pi pi-file-excel"
+						v-on:click="downExcel"
+						></Button>
+					</div>
 				</template>
 				<PColumnGroup type="header">
 					<PRow>

@@ -1,5 +1,5 @@
 <template>
-    <div class="row">
+    <div class="row" style="width:300px">
         <div class="col-lg-12 mb-4">
             <div class="card shadow mb-4">
 
@@ -65,7 +65,7 @@
         </div>
     </div>
 
-    <div class="row" style="width:500px">
+    <div class="row" style="width:200px">
         <div class="col-lg-12 mb-4">
             <div class="card shadow mb-4">
 
@@ -138,11 +138,12 @@ export default {
 
             $this.barChart = {
                 data: {
-                    labels : ['02-13', '02-14', '02-15', '02-16', '02-17', '02-18'],
+                    labels : ['02-13', '02-14', '02-15'],
                     datasets: [{
-                        data: [1812, 1657, 1548, 1255, 2500, 2654],
-                        backgroundColor: ['#41B883', '#E46651', '#00D8FF', '#DD1B16']
-                    }]
+                        data: [1812, 1657, 1548],
+                        color: '#000000',
+                        backgroundColor: ['#41B883', '#E46651', '#00D8FF']
+                    }] 
                 }
             }
             $this.$refs.refBarChart.updateData($this.barChart.data);
@@ -183,16 +184,16 @@ export default {
 
             $this.doughnutChart = {
                 data: {
-                    labels : ['부산공장', ''],
+                    labels : ['접수', '조치', '완료'],
                     datasets: [{
-                        data: [50, 40, 10],
+                        data: [50 , 40, 10],
                         backgroundColor: ['#41B883', '#333333', '#002452']
                     }],
                     doughnutLabel: {
                         text: '부산공장',
                         color: '#333333',
                         font: {
-                            size: '40',
+                            size: '16',
                             family: 'Arial, Helvetica, sans-serif',
                             weight: 'bold'
                         }

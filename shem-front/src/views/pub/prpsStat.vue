@@ -238,7 +238,7 @@ export default {
 								false-value="N"
 								@change="searchPrpsStat(true)"
 							/>
-							<label for="chkMyPrps">작성</label>
+							<label for="chkMyPrps">나의 신고</label>
 						</div>
 						<div class="p-field-checkbox">
 							<PCheckbox
@@ -250,7 +250,7 @@ export default {
 								false-value="N"
 								@change="searchPrpsStat(true)"
 							/>
-							<label for="chkMyChrg">담당</label>
+							<label for="chkMyChrg">담당 신고</label>
 						</div>
 					</div>
 				</li>
