@@ -117,7 +117,7 @@
 				)
 				</if>
 				<if test="userNm != null and userNm != ''">
-					AND	P.USER_NM = #{userNm}
+					AND	P.USER_NM LIKE '%' || #{userNm} || '%'
 				</if>
 <!--				<if test='listType == null or listType != "R"'>-->
 <!--					AND P.STATUS_CD != '0910'-->
