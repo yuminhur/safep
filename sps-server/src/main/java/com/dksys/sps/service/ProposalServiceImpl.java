@@ -161,7 +161,7 @@ public class ProposalServiceImpl implements ProposalService {
             param.put("refusedEmail", "Y");
             param.put("empNo", (String) detail.get("empNo"));
             this.sendMessageBotApi(param);
-            
+
 
         } catch (Exception e) {
             log.error("메일 발송 중 오류 발생.", e);
@@ -324,38 +324,32 @@ public class ProposalServiceImpl implements ProposalService {
         this.mainDao.insert("proposal.insertNoti", param);
     }
 
-    private void sendMessageBotApi( Map<String, Object> param) throws UnsupportedEncodingException {
-    	
-    	
+    private void sendMessageBotApi(Map<String, Object> param) throws UnsupportedEncodingException {
         // 파싱한 데이터를 저장할 변수
         String result = "";
-  
+
         //메세지봇 전송      
         StringBuilder params = new StringBuilder();
         params.append("serviceType=SAFE");
         String message = "";
-        
-        if(param.get("refusedEmail").equals("Y")) {
-        	message = URLEncoder.encode("안전신문고에 대한 조치가 미승인되었습니다.","UTF-8");
-        }else {
-        	message = URLEncoder.encode("안전신문고에 대한 조치가 완료되었습니다.","UTF-8");
-        }
-          
-        params.append("&msg="+message);
-        params.append("&uid="+param.get("empNo"));
-        params.append("&link="+param.get("link"));
-        
-        
-        String title = URLEncoder.encode((String)param.get("title"),"UTF-8");
 
-        params.append("&linkText="+title);
-         
+        if (param.get("refusedEmail").equals("Y")) {
+            message = URLEncoder.encode("안전신문고에 대한 조치가 미승인되었습니다.", "UTF-8");
+        } else {
+            message = URLEncoder.encode("안전신문고에 대한 조치가 완료되었습니다.", "UTF-8");
+        }
+
+        params.append("&msg=" + message);
+        params.append("&uid=" + param.get("empNo"));
+        params.append("&link=" + param.get("link"));
+
+
+        String title = URLEncoder.encode((String) param.get("title"), "UTF-8");
+        params.append("&linkText=" + title);
+
         String str = params.toString();
 
-       
-        
         try {
-        		
             //개발
             URL url = new URL("https://irisdev.dongkuk.com/covicore/api/sendMessageBot.do?" + str);
 
@@ -366,7 +360,6 @@ public class ProposalServiceImpl implements ProposalService {
             StringBuilder sb = new StringBuilder();
             String line;
 
-
             bf = new BufferedReader(new InputStreamReader(url.openStream(), "UTF-8"));
             while ((line = bf.readLine()) != null) {
                 sb.append(line);
@@ -375,17 +368,21 @@ public class ProposalServiceImpl implements ProposalService {
             ObjectMapper mapper = new ObjectMapper();
             Map resultMap = mapper.readValue(sb.toString(), Map.class);
             result = (String) resultMap.get("resultCode");
-            
-            log.debug("#### 메세지봇resultCode:"+result);
-            
+
+            log.debug("#### 메세지봇resultCode:" + result);
+
         } catch (Exception e) {
-        	 log.error("메세지봇 발송 중 오류 발생.",e);
-        	 e.printStackTrace();
-        	 
-
+            log.error("메세지봇 발송 중 오류 발생.", e);
+            e.printStackTrace();
         }
+    }
 
-    	
+    @Override
+    public void deleteProposal(Map<String, Object> paramMap) throws BizException {
+        this.dao.update("proposal.deleteProposal", paramMap);
+        this.dao.update("proposal.deleteProposalImage", paramMap);
+        this.dao.update("proposal.deleteProposalStatusHistory", paramMap);
+        this.dao.update("proposal.deleteProposalActionUserHistory", paramMap);
     }
 
     private void insertProposalStatusHistory(long proposalSeq, String beforeStatusCd, String afterStatusCd) throws BizException {

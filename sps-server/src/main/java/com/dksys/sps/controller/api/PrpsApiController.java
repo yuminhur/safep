@@ -53,10 +53,6 @@ public class PrpsApiController {
         paramMap.put("createDt", now);
 
         paramMap.put("userId", session.getUserId());
-//        paramMap.put("userNm", session.getEmpNm());
-//        paramMap.put("empNo", session.getEmpNo());
-//        paramMap.put("comOrgId", session.getComOrgId());
-//        paramMap.put("orgId", session.getOrgId());
 
         log.debug("#### 신고 등록 paramMap: \n{}", paramMap);
 
@@ -192,6 +188,13 @@ public class PrpsApiController {
     public ApiRtnMsg<Map<String, Object>> updateCompleted(@RequestBody Map<String, Object> paramMap) throws BizException {
         this.service.updateCompleted(paramMap);
 
+        ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
+        return rtnMsg;
+    }
+
+    @PostMapping(value = "deleteProposal.sp")
+    public ApiRtnMsg<Map<String, Object>> deleteProposal(@RequestBody Map<String, Object> paramMap) throws BizException {
+        this.service.deleteProposal(paramMap);
         ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
         return rtnMsg;
     }

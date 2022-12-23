@@ -113,12 +113,24 @@
 					</if>
 				)
 				</if>
-				<if test='listType == null or listType != "R"'>
-					AND P.STATUS_CD != '0910'
-				</if>
-				<if test="stepCd != null and stepCd != ''">
-				    AND GET_PRPS_STEP_CD(P.STATUS_CD) = #{stepCd}
-				</if>
+<!--				<if test='listType == null or listType != "R"'>-->
+<!--					AND P.STATUS_CD != '0910'-->
+<!--				</if>-->
+				<choose>
+					<when test='stepCd != null and stepCd == "90"'>
+					<!-- 전체 신고 현황 > 신고철회 -->
+					AND P.STATUS_CD = '9000'
+					</when>
+					<when test='stepCd != null and stepCd == "91"'>
+					<!-- 전체 신고 현황 > 미승인 -->
+					AND P.STATUS_CD = '9010'
+					</when>
+					<when test='stepCd != null and stepCd != ""'>
+					AND GET_PRPS_STEP_CD(P.STATUS_CD) = #{stepCd}
+					</when>
+					<otherwise>
+					</otherwise>
+				</choose>
 				<if test="prpsTypeCd != null and prpsTypeCd != ''">
 				AND	P.PRPS_TYPE_CD = #{prpsTypeCd}
 				</if>
@@ -336,6 +348,19 @@
 		WHERE	I.PROPOSAL_SEQ = #{proposalSeq}
 		ORDER BY I.TYPE_CD, I.ORDER_NO
 	</select>
+
+	<delete id="deleteProposal">
+		DELETE FROM SHEM_SAFETY.PROPOSAL WHERE PROPOSAL_SEQ = #{proposalSeq}
+	</delete>
+	<delete id="deleteProposalImage">
+		DELETE FROM SHEM_SAFETY.PROPOSAL_IMAGE WHERE PROPOSAL_SEQ = #{proposalSeq}
+	</delete>
+	<delete id="deleteProposalStatusHistory">
+		DELETE FROM SHEM_SAFETY.PROPOSAL_STATUS_HISTORY WHERE PROPOSAL_SEQ = #{proposalSeq}
+	</delete>
+	<delete id="deleteProposalActionUserHistory">
+		DELETE FROM SHEM_SAFETY.PROPOSAL_ACTION_USER_HISTORY WHERE PROPOSAL_SEQ = #{proposalSeq}
+	</delete>
 
 	<insert id="insertNoti">
 		<selectKey keyProperty="notiNo" resultType="int" order="BEFORE">
