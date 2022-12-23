@@ -59,6 +59,9 @@
 				</if>
 			)
 			</if>
+			<if test="prpsTypeCd != null and prpsTypeCd != ''">
+			AND	P.PRPS_TYPE_CD = #{prpsTypeCd}
+			</if>
 			<if test="place1Cd != null and place1Cd != ''">
 			AND P.PLACE1_CD = #{place1Cd}
 			</if>
@@ -113,6 +116,9 @@
 					</if>
 				)
 				</if>
+				<if test="userNm != null and userNm != ''">
+					AND	P.USER_NM = #{userNm}
+				</if>
 <!--				<if test='listType == null or listType != "R"'>-->
 <!--					AND P.STATUS_CD != '0910'-->
 <!--				</if>-->
@@ -136,6 +142,9 @@
 				</if>
 				<if test="place1Cd != null and place1Cd != ''">
 				AND P.PLACE1_CD = #{place1Cd}
+				</if>
+				<if test="place1Nm != null and place1Nm != ''">
+				AND GETCDNM('PLACE1_CD', P.PLACE1_CD) LIKE '%' || #{place1Nm} || '%'
 				</if>
 				<if test="place2Cd != null and place2Cd != ''">
 				AND P.PLACE2_CD = #{place2Cd}
