@@ -157,6 +157,11 @@ public class ProposalServiceImpl implements ProposalService {
 
             // 이메일 발송
             this.sendRefusedEmail(param);
+            // 챗봇 발송
+            param.put("refusedEmail", "Y");
+            param.put("empNo", (String) detail.get("empNo"));
+            this.sendMessageBotApi(param);
+            
 
         } catch (Exception e) {
             log.error("메일 발송 중 오류 발생.", e);
@@ -240,6 +245,7 @@ public class ProposalServiceImpl implements ProposalService {
             // 이메일 발송
             this.sendCompleteEmail(param);
             // 챗봇 발송
+            param.put("refusedEmail", "N");
             param.put("empNo", (String) detail.get("empNo"));
             this.sendMessageBotApi(param);
 
@@ -327,8 +333,14 @@ public class ProposalServiceImpl implements ProposalService {
         //메세지봇 전송      
         StringBuilder params = new StringBuilder();
         params.append("serviceType=SAFE");
+        String message = "";
         
-        String message = URLEncoder.encode("안전신문고를 통한 신고에 감사드립니다.해당 신고에 대한 조치가 완료되었습니다.","UTF-8");
+        if(param.get("refusedEmail").equals("Y")) {
+        	message = URLEncoder.encode("안전신문고에 대한 조치가 미승인되었습니다.","UTF-8");
+        }else {
+        	message = URLEncoder.encode("안전신문고에 대한 조치가 완료되었습니다.","UTF-8");
+        }
+          
         params.append("&msg="+message);
         params.append("&uid="+param.get("empNo"));
         params.append("&link="+param.get("link"));
