@@ -62,6 +62,12 @@
 			<if test="prpsTypeCd != null and prpsTypeCd != ''">
 			AND	P.PRPS_TYPE_CD = #{prpsTypeCd}
 			</if>
+			<if test="prpsTypeCds != null and prpsTypeCds.size != 0">
+			AND	P.PRPS_TYPE_CD IN
+				<foreach collection="prpsTypeCds" item="cd" index="i"  open="(" close=")" separator=",">
+					#{cd}
+				</foreach>
+			</if>
 			<if test="place1Cd != null and place1Cd != ''">
 			AND P.PLACE1_CD = #{place1Cd}
 			</if>
@@ -116,6 +122,11 @@
 					</if>
 				)
 				</if>
+				<!-- 모바일 -->
+				<if test="mobileSearchKeyword != null and mobileSearchKeyword != ''">
+					AND (P.TITLE LIKE '%' || #{mobileSearchKeyword} || '%'
+						OR P.USER_NM LIKE '%' || #{mobileSearchKeyword} || '%')
+				</if>
 				<if test="userNm != null and userNm != ''">
 					AND	P.USER_NM LIKE '%' || #{userNm} || '%'
 				</if>
@@ -139,6 +150,12 @@
 				</choose>
 				<if test="prpsTypeCd != null and prpsTypeCd != ''">
 				AND	P.PRPS_TYPE_CD = #{prpsTypeCd}
+				</if>
+				<if test="prpsTypeCds != null and prpsTypeCds.size != 0">
+					AND	P.PRPS_TYPE_CD IN
+					<foreach collection="prpsTypeCds" item="cd" open="(" close=")" separator=",">
+						${cd}
+					</foreach>
 				</if>
 				<if test="place1Cd != null and place1Cd != ''">
 				AND P.PLACE1_CD = #{place1Cd}
