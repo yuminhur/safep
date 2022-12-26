@@ -3,6 +3,30 @@
 
 <mapper namespace="cmon">
 
+	<select id="getAppInfo" resultType="MybatisMap">
+		SELECT A.ORG_ID
+			 ,A.ORG_NM
+			 ,A.UP_ORG_ID
+		FROM   SHEM_MAIN.ORG_UNIT A
+				   INNER JOIN SHEM_MAIN.ORG_UNIT B ON  B.ORG_ID = A.UP_ORG_ID
+		WHERE  1 = 1
+		  AND    A.USAGE_STATE   = 'A'
+		  AND    A.COM_ORG_ID    = 'DKS'
+		  AND    A.UNIT_TYPE_CD  = 'EMP'
+			START WITH A.UP_ORG_ID = 'DKS'
+		CONNECT BY PRIOR A.ORG_ID = A.UP_ORG_ID
+		ORDER BY TO_NUMBER(SUBSTR(A.UNIT_FULL_SORT_KEY||'\', 1, INSTR(A.UNIT_FULL_SORT_KEY||'\', '\', 1)-1)),
+			TO_NUMBER(NVL(SUBSTR(A.UNIT_FULL_SORT_KEY||'\', INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 1)+1, (INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)-INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 1))-1), 0)),
+			TO_NUMBER(NVL(SUBSTR(A.UNIT_FULL_SORT_KEY||'\', INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)+1, (INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)-INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 2))-1), 0)),
+			TO_NUMBER(NVL(SUBSTR(A.UNIT_FULL_SORT_KEY||'\', INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)+1, (INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)-INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 3))-1), 0)),
+			TO_NUMBER(NVL(SUBSTR(A.UNIT_FULL_SORT_KEY||'\', INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)+1, (INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)-INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 4))-1), 0)),
+			TO_NUMBER(NVL(SUBSTR(A.UNIT_FULL_SORT_KEY||'\', INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)+1, (INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)-INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 5))-1), 0)),
+			TO_NUMBER(NVL(SUBSTR(A.UNIT_FULL_SORT_KEY||'\', INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)+1, (INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)-INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 6))-1), 0)),
+			TO_NUMBER(NVL(SUBSTR(A.UNIT_FULL_SORT_KEY||'\', INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)+1, (INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 8)-INSTR( A.UNIT_FULL_SORT_KEY||'\', '\', 1, 7))-1), 0)),
+			A.SORT_KEY,
+			A.ORG_ID
+	</select>
+
     <select id="searchOrgTree" resultType="MybatisMap">
 	SELECT A.ORG_ID
 	      ,A.ORG_NM

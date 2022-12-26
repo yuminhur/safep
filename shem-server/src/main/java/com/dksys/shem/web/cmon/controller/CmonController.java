@@ -22,6 +22,17 @@ public class CmonController {
     @Autowired
     private MailService mailService;
 
+    // 모바일 앱 > 버전 조회 API
+    @RequestMapping("/api/v1/getAppInfo.sm")
+    public RtnMsg getAppInfo() throws BizException {
+        Map<String, Object> rtnMap = new HashMap<>();
+        rtnMap.put("version", "1.0.5");
+
+        RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
+        rtnMsg.setRtnData(rtnMap);
+        return rtnMsg;
+    }
+
     @PostMapping("/api/v1/sendEmail.sm")
     public void sendEmail(@RequestBody Map<String, Object> param) throws BizException {
         log.debug("#### sendEmail. param: {}", param);

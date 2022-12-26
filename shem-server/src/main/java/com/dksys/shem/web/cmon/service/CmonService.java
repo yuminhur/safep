@@ -3,11 +3,14 @@ package com.dksys.shem.web.cmon.service;
 import java.util.List;
 import java.util.Map;
 
-public interface CmonService
-{
-	List<Map<String, String>> searchOrgTree(Map<String, String> params);
-	
-	List<Map<String, String>> searchOrgPersonTree(Map<String, String> params);
+public interface CmonService {
 
-	List<Map<String, String>> searchCmonCdList(Map<String, String> params);
+    Map<String, Object> getAppInfo(Map<String, Object> param);
+
+    List<Map<String, String>> searchOrgTree(Map<String, String> params);
+
+    List<Map<String, String>> searchOrgPersonTree(Map<String, String> params);
+
+    List<Map<String, String>> searchCmonCdList(Map<String, String> params);
+
 }
