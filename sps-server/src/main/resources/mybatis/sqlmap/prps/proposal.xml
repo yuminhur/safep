@@ -70,11 +70,18 @@
 			<if test="prpsTypeCd != null and prpsTypeCd != ''">
 				AND	P.PRPS_TYPE_CD = #{prpsTypeCd}
 			</if>
-			<if test="prpsTypeCds != null and prpsTypeCds.size != 0">
-				AND	P.PRPS_TYPE_CD IN
-				<foreach collection="prpsTypeCds" item="cd" open="(" close=")" separator=",">
-					${cd}
-				</foreach>
+			<if test="prpsTypeCds != null">
+				<choose>
+					<when test='prpsTypeCds.size != 0'>
+						AND	P.PRPS_TYPE_CD IN
+						<foreach collection="prpsTypeCds" item="cd" open="(" close=")" separator=",">
+							${cd}
+						</foreach>
+					</when>
+					<otherwise>
+						AND 1 = 2
+					</otherwise>
+				</choose>
 			</if>
 			<if test="place1Cd != null and place1Cd != ''">
 				AND P.PLACE1_CD = #{place1Cd}
@@ -180,11 +187,18 @@
 				<if test="prpsTypeCd != null and prpsTypeCd != ''">
 				AND	P.PRPS_TYPE_CD = #{prpsTypeCd}
 				</if>
-				<if test="prpsTypeCds != null and prpsTypeCds.size != 0">
-					AND	P.PRPS_TYPE_CD IN
-					<foreach collection="prpsTypeCds" item="cd" open="(" close=")" separator=",">
-						${cd}
-					</foreach>
+				<if test="prpsTypeCds != null">
+					<choose>
+						<when test='prpsTypeCds.size != 0'>
+							AND	P.PRPS_TYPE_CD IN
+							<foreach collection="prpsTypeCds" item="cd" open="(" close=")" separator=",">
+								${cd}
+							</foreach>
+						</when>
+						<otherwise>
+							AND 1 = 2
+						</otherwise>
+					</choose>
 				</if>
 				<if test="place1Cd != null and place1Cd != ''">
 				AND P.PLACE1_CD = #{place1Cd}
