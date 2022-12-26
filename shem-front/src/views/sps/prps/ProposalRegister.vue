@@ -291,18 +291,21 @@ export default {
 							<th>신고유형 <b>*</b></th>
 							<td>
 								<ul class="report_type">
-									<li v-for="item in PRPS_TYPES" :key="item.code">
+									<li
+										v-for="item in commonCode.prpsTypeCdList"
+										:key="item.cdVal"
+									>
 										<PRadioButton
 											v-model="proposal.prpsTypeCd"
 											name="prpsTypeCd"
-											:value="item.code"
-											:input-id="'prpsTypeCd_' + item.code"
+											:value="item.cdVal"
+											:input-id="'prpsTypeCd_' + item.cdVal"
 										/>
 										<label
-											:for="'prpsTypeCd_' + item.code"
+											:for="'prpsTypeCd_' + item.cdVal"
 											style="margin-left: 5px; cursor: pointer"
 										>
-											{{ item.name }}
+											{{ item.cdNm }}
 										</label>
 									</li>
 								</ul>

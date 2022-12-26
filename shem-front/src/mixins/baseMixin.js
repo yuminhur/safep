@@ -1,7 +1,7 @@
 // import * as types from '@/store/mutation-types'
-import { SessionUtil } from '@/utils/sessionUtil.js';
-import { WebUtil } from '@/utils/webUtil.js';
-import { DateUtil, YEAR_FORMAT } from '@/utils/dateUtil.js';
+import {SessionUtil} from '@/utils/sessionUtil.js';
+import {WebUtil} from '@/utils/webUtil.js';
+import {DateUtil, YEAR_FORMAT} from '@/utils/dateUtil.js';
 import axios from '@/utils/axiosUtil.js';
 import moment from 'moment';
 
@@ -23,14 +23,6 @@ const baseMixin = {
 					// IRIS팀(협)
 					userInfo?.orgId === 'UNCP50008229')
 			);
-		},
-		PRPS_TYPES() {
-			return [
-				{ name: '안전', code: '10' },
-				{ name: '보건', code: '20' },
-				{ name: '소방', code: '30' },
-				{ name: '환경', code: '40' },
-			];
 		},
 	},
 	data() {
