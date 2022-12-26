@@ -1,6 +1,11 @@
 package com.dksys.sps.controller.api;
 
+import com.dksys.sps.api.domain.ApiRtnMsg;
+import com.dksys.sps.exception.BizException;
+import com.dksys.sps.service.ProposalService;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.log4j.Log4j2;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -16,13 +21,28 @@ import org.springframework.web.client.RestTemplate;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.URL;
+import java.util.HashMap;
 import java.util.Map;
 
-
+@Log4j2
+@RequiredArgsConstructor
 @RestController
 @RequestMapping("/api/public")
 public class ApiPublicController {
 
+    private final ProposalService service;
+
+    // 모바일 앱 > 버전 조회 API
+    @RequestMapping("/v1/getAppInfo.sp")
+    public ApiRtnMsg getAppInfo() throws BizException {
+        Map<String, Object> rtnMap = new HashMap<>();
+        // this.service.getAppInfo();
+        rtnMap.put("version", "1.0.5");
+
+        ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
+        rtnMsg.setRtnData(rtnMap);
+        return rtnMsg;
+    }
 
     @RequestMapping(value = "/sendMailApi.eim", method = RequestMethod.GET, produces = "application/json;charset=utf-8")
     @ResponseBody

@@ -8,6 +8,8 @@ import java.util.Map;
 
 public interface ProposalService {
 
+    Map<String, Object> getAppInfo();
+
     void register(Map<String, Object> paramMap, MultipartFile[] images) throws BizException;
 
     Map<String, Object> getStepStatus(Map<String, Object> paramMap) throws BizException;

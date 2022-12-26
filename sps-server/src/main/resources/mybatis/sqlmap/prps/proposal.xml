@@ -71,15 +71,15 @@
 				AND	P.PRPS_TYPE_CD = #{prpsTypeCd}
 			</if>
 			<if test="prpsTypeCds != null">
+				AND
 				<choose>
 					<when test='prpsTypeCds.size != 0'>
-						AND	P.PRPS_TYPE_CD IN
-						<foreach collection="prpsTypeCds" item="cd" open="(" close=")" separator=",">
+						<foreach item="cd" collection="prpsTypeCds" open="P.PRPS_TYPE_CD IN (" separator="," close=")">
 							${cd}
 						</foreach>
 					</when>
 					<otherwise>
-						AND 1 = 2
+						1 = 2
 					</otherwise>
 				</choose>
 			</if>
@@ -188,15 +188,15 @@
 				AND	P.PRPS_TYPE_CD = #{prpsTypeCd}
 				</if>
 				<if test="prpsTypeCds != null">
+					AND
 					<choose>
 						<when test='prpsTypeCds.size != 0'>
-							AND	P.PRPS_TYPE_CD IN
-							<foreach collection="prpsTypeCds" item="cd" open="(" close=")" separator=",">
+							<foreach item="cd" collection="prpsTypeCds" open="P.PRPS_TYPE_CD IN (" separator="," close=")">
 								${cd}
 							</foreach>
 						</when>
 						<otherwise>
-							AND 1 = 2
+							1 = 2
 						</otherwise>
 					</choose>
 				</if>
@@ -464,5 +464,11 @@
 		,#{userId}
 		)
 	</insert>
+
+	<select id="getAppInfo" resultType="MybatisMap">
+		SELECT NAME, VALUE, CREATE_DT, CREATE_ID
+		FROM   SHEM_SAFETY.APP_INFO
+		ORDER BY NAME
+	</select>
 
 </mapper>

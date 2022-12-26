@@ -19,6 +19,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
     public static String[] AUTH_SKIP_URIS = new String[]{
             "/common/v1/heartbeat",
             "/ses/download/excel",    // 로그인
+            "/api/public/**"
     };
 
     @Autowired
@@ -53,4 +54,5 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
     public LinkedHashSet<String> blackListToken() {
         return new LinkedHashSet<String>();
     }
+
 }
