@@ -1,5 +1,6 @@
 package com.dksys.shem.web.cmon.controller;
 
+import com.dksys.shem.api.domain.ApiRtnMsg;
 import com.dksys.shem.api.domain.RtnMsg;
 import com.dksys.shem.exception.BizException;
 import com.dksys.shem.modules.mail.MailService;
@@ -24,11 +25,11 @@ public class CmonController {
 
     // 모바일 앱 > 버전 조회 API
     @RequestMapping("/api/v1/getAppInfo.sm")
-    public RtnMsg getAppInfo() throws BizException {
+    public ApiRtnMsg getAppInfo() throws BizException {
         Map<String, Object> rtnMap = new HashMap<>();
         rtnMap.put("version", "1.0.5");
 
-        RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
+        ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
         rtnMsg.setRtnData(rtnMap);
         return rtnMsg;
     }
