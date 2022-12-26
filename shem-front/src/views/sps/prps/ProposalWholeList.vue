@@ -6,14 +6,12 @@ import { SessionUtil } from '@/utils/sessionUtil.js';
 import ProposalDetailPopup from '@/views/sps/prps/popup/ProposalDetailPopup';
 import ProposalActionEditPopup from '@/views/sps/prps/popup/ProposalActionEditPopup';
 import ProposalActionDetailPopup from '@/views/sps/prps/popup/ProposalActionDetailPopup';
-import Button from 'primevue/button';
 
 export default {
 	components: {
 		ProposalDetailPopup,
 		ProposalActionEditPopup,
 		ProposalActionDetailPopup,
-		Button
 	},
 	data() {
 		const now = new Date();
@@ -305,12 +303,12 @@ export default {
 				@page="onPage"
 			>
 				<template #header>
-					<div class="excel_btn" style="float:right">
-						<Button
-						label="Excel download"
-						icon="pi pi-file-excel"
-						v-on:click="downExcel"
-						></Button>
+					<div class="excel_btn" style="float: right">
+						<PButton
+							v-if="1 === 2"
+							label="Excel download"
+							icon="pi pi-file-excel"
+						/>
 					</div>
 				</template>
 				<PColumnGroup type="header">

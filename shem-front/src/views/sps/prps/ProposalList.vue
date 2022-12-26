@@ -6,14 +6,12 @@ import { SessionUtil } from '@/utils/sessionUtil.js';
 import ProposalDetailPopup from '@/views/sps/prps/popup/ProposalDetailPopup';
 import ProposalActionEditPopup from '@/views/sps/prps/popup/ProposalActionEditPopup';
 import ProposalActionDetailPopup from '@/views/sps/prps/popup/ProposalActionDetailPopup';
-import Button from 'primevue/button';
 
 export default {
 	components: {
 		ProposalDetailPopup,
 		ProposalActionEditPopup,
 		ProposalActionDetailPopup,
-		Button
 	},
 	data() {
 		const now = new Date();
@@ -153,8 +151,6 @@ export default {
 				this.searchParam.myChargeYn = 'Y';
 			}
 
-			this.getStatus();
-
 			this.searchParam.page = page;
 			const p = {
 				...this.searchParam,
@@ -177,26 +173,43 @@ export default {
 				myProposalYn: this.searchParam.myProposalYn,
 				myChargeYn: this.searchParam.myChargeYn,
 			};
-			await this.doPost('/sps/api/proposal/getList.sp', p).then(
-				(response) => {
-					if (response.data.rtnCd === '00') {
-						this.list = response.data.rtnData.resultList;
-						this.ui.totalCount = response.data.totalCount;
-						if (response.data.rtnData.resultList.length) {
-							this.noDataBase = '';
+
+			await Promise.all([
+				this.doPost('/sps/api/proposal/getList.sp', p).then(
+					(response) => {
+						if (response.data.rtnCd === '00') {
+							this.list = response.data.rtnData.resultList;
+							this.ui.totalCount = response.data.totalCount;
+							if (response.data.rtnData.resultList.length) {
+								this.noDataBase = '';
+							} else {
+								this.noDataBase = '조회된 데이터가 없습니다.';
+							}
 						} else {
-							this.noDataBase = '조회된 데이터가 없습니다.';
+							this.alert(response.data.rtnMsg);
 						}
-					} else {
-						this.alert(response.data.rtnMsg);
-					}
-				},
-				(error) => {
-					if (error.response?.data?.rtnMsg) {
-						this.alert(error.response.data.rtnMsg);
-					}
-				},
-			);
+					},
+					(error) => {
+						if (error.response?.data?.rtnMsg) {
+							this.alert(error.response.data.rtnMsg);
+						}
+					},
+				),
+				this.doPost('/sps/api/proposal/getStepStatus.sp', p).then(
+					(response) => {
+						if (response.data.rtnCd === '00') {
+							this.ui.status = response.data.rtnData;
+						} else {
+							this.alert(response.data.rtnMsg);
+						}
+					},
+					(error) => {
+						if (error.response?.data?.rtnMsg) {
+							this.alert(error.response.data.rtnMsg);
+						}
+					},
+				),
+			]);
 		},
 		// 진행스텝별 조회
 		changeStepCd(stepCd) {
@@ -425,12 +438,12 @@ export default {
 				@page="onPage"
 			>
 				<template #header>
-					<div class="excel_btn" style="float:right">
-						<Button
-						label="Excel download"
-						icon="pi pi-file-excel"
-						v-on:click="downExcel"
-						></Button>
+					<div class="excel_btn" style="float: right">
+						<PButton
+							v-if="1 === 2"
+							label="Excel download"
+							icon="pi pi-file-excel"
+						/>
 					</div>
 				</template>
 				<PColumnGroup type="header">
