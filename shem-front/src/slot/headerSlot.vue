@@ -4,9 +4,7 @@ import { SessionUtil } from '@/utils/sessionUtil';
 
 export default {
 	data() {
-		return {
-			isShowSafetyProposal: false,
-		};
+		return {};
 	},
 	computed: {
 		getUserId() {
@@ -29,15 +27,7 @@ export default {
 		this.init();
 	},
 	methods: {
-		init() {
-			const userInfo = SessionUtil.getUserInfo();
-			this.isShowSafetyProposal =
-				this.isDev ||
-				userInfo?.isSafetyEnvTeam ||
-				userInfo?.userId === 'houngyeol.byeon' ||
-				userInfo?.orgId === 'UNC50008229' || // IRIS팀
-				userInfo?.orgId === 'UNCP50008229'; // IRIS팀(협)
-		},
+		init() {},
 		onMouseEnter(e) {
 			$($(e.target).children('.sub_menu')[0]).stop().slideDown();
 		},

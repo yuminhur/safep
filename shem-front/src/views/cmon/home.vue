@@ -1,6 +1,5 @@
 <script>
 import { ComUtil } from '@/utils/commonUtil.js';
-import { SessionUtil } from '@/utils/sessionUtil';
 
 export default {
 	components: {},
@@ -19,7 +18,6 @@ export default {
 				workChar: '',
 				jobStrs: '',
 			},
-			isShowSafetyProposal: false,
 		};
 	},
 	computed: {},
@@ -47,14 +45,6 @@ export default {
 				await this.getLinkText('WORK_CHAR');
 				await this.getLinkText('JOB_STRS');
 			}
-
-			const userInfo = SessionUtil.getUserInfo();
-			this.isShowSafetyProposal =
-				this.isDev ||
-				userInfo?.isSafetyEnvTeam ||
-				userInfo?.userId === 'houngyeol.byeon' ||
-				userInfo?.orgId === 'UNC50008229' || // IRIS팀
-				userInfo?.orgId === 'UNCP50008229'; // IRIS팀(협)
 		},
 		gotoLink(srvyDivCd) {
 			const srvyInfo = ComUtil.getSrvyInfo(srvyDivCd);

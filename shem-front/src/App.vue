@@ -1,24 +1,3 @@
-<template>
-	<header>
-		<HeaderSlot>
-			<template #header> </template>
-		</HeaderSlot>
-	</header>
-
-	<MainSlot>
-		<template #main> </template>
-	</MainSlot>
-	<!--
-      <footer>
-          <FooterSlot>
-              <template v-slot:footer>
-                  
-              </template>
-          </FooterSlot>
-      </footer>
-  -->
-</template>
-
 <script>
 // primevue 프레임웍
 import 'primevue/resources/themes/saga-blue/theme.css'; //theme
@@ -43,7 +22,7 @@ export default {
 		MainSlot,
 		// FooterSlot
 	},
-	data: function () {
+	data() {
 		return {};
 	},
 	computed: {},
@@ -51,7 +30,7 @@ export default {
 		this.init();
 	},
 	methods: {
-		init: function () {
+		init() {
 			if (SessionUtil.getUserInfo()) {
 				this.$store.commit(types.USER_ID, SessionUtil.getUserInfo().userId);
 				this.$store.commit(types.USER_NM, SessionUtil.getUserInfo().empNm);
@@ -61,3 +40,24 @@ export default {
 	},
 };
 </script>
+
+<template>
+	<header>
+		<HeaderSlot>
+			<template #header> </template>
+		</HeaderSlot>
+	</header>
+
+	<MainSlot>
+		<template #main> </template>
+	</MainSlot>
+	<!--
+      <footer>
+          <FooterSlot>
+              <template v-slot:footer>
+                  
+              </template>
+          </FooterSlot>
+      </footer>
+  -->
+</template>
