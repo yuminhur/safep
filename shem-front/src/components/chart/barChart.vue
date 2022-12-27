@@ -50,14 +50,14 @@ export default {
                 maintainAspectRatio: false,
                 plugins: {
                     legend: {
-                        display: false
+                        display: false /*각 항목 설명 타이틀*/
                     },
                     title: {
                         display: false,
                         text: props.title,
                     },
                     tooltip: {
-                        enabled: false
+                        enabled: false /*상세항목 마우스오버시 표시*/
                     },
                 },
                 layout: {
@@ -72,10 +72,10 @@ export default {
                     y: {
                         grid: {
                             drawBorder: false,
-                            display: false
+                            display: false /*타이틀 가로선*/
                         },
                         ticks: {
-                            display:false,
+                            display:false, /*세로 수치값 표시*/
                         },
                         
                     },

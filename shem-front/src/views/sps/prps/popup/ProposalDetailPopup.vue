@@ -433,7 +433,7 @@ export default {
 			<PButton
 				v-if="isShowDeleteBtn"
 				label="삭제"
-				class="p-button-sm registration_btn"
+				class="p-button-sm search_btn stat_btn"
 				style="margin-top: 10px; margin-right: 5px; padding: 0.3rem 0.875rem"
 				@click="deleteProposal"
 			/>
