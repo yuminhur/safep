@@ -53,8 +53,9 @@ export default {
 		userInfo() {
 			return SessionUtil.getUserInfo();
 		},
-		isEmp() {
-			return this.userInfo?.memTypeCd === 'EMP';
+		// 로그인 유저가 본사 안전환경기획팀인지 여부
+		isSafetyEnvHeadTeam() {
+			return this.userInfo.isSafetyEnvHeadTeam;
 		},
 	},
 	watch: {
@@ -105,10 +106,6 @@ export default {
 					() => {
 						if (this.userInfo.isSafetyEnvHeadTeam) {
 							this.commonCode.prpsStepCdList.push({
-								cdNm: '신고철회',
-								cdVal: '90',
-							});
-							this.commonCode.prpsStepCdList.push({
 								cdNm: '미승인',
 								cdVal: '91',
 							});
@@ -127,6 +124,8 @@ export default {
 			this.searchParam.page = page;
 			const p = {
 				...this.searchParam,
+				// 본사 안전환경기획팀일 경우 미승인건도 표시
+				isSafetyEnvHeadTeam: this.isSafetyEnvHeadTeam,
 				stepCd:
 					this.searchParam.stepCd === 'ALL' ? null : this.searchParam.stepCd,
 				prpsTypeCd:
