@@ -5,8 +5,6 @@ import java.util.Map;
 
 public interface CmonService {
 
-    Map<String, Object> getAppInfo(Map<String, Object> param);
-
     List<Map<String, String>> searchOrgTree(Map<String, String> params);
 
     List<Map<String, String>> searchOrgPersonTree(Map<String, String> params);

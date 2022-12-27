@@ -13,10 +13,6 @@ public class CmonServiceImpl implements CmonService {
     @Resource(name = "sqlSessionTemplate")
     private SqlSessionTemplate dao;
 
-    public Map<String, Object> getAppInfo(Map<String, Object> param) {
-        return dao.selectOne("cmon.getAppInfo", param);
-    }
-
     public List<Map<String, String>> searchOrgTree(Map<String, String> params) {
         return dao.selectList("cmon.searchOrgTree", params);
     }
