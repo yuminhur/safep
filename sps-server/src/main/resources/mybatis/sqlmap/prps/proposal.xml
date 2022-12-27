@@ -42,16 +42,12 @@
 				NVL(SUM(CASE WHEN P.STEP_CD = '40' THEN 1 ELSE 0 END), 0) AS STATUS_CD_40
 		FROM	(SELECT A.*, GET_PRPS_STEP_CD(A.STATUS_CD) AS STEP_CD FROM SHEM_SAFETY.PROPOSAL A) P
 		<where>
-			(P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt;= '0700')
 			<choose>
 				<!-- 전체 신고 현황 -->
 				<when test='listType == "ALL"'>
-					<if test='isSafetyEnvHeadTeam == true'>
-						OR P.STATUS_CD = '9010'
-					</if>
 				</when>
 				<otherwise>
-					AND (
+					(
 					1 = 2
 					<if test='myProposalYn != null and myProposalYn == "Y"'>
 						OR P.USER_ID = #{sessionUserId}
@@ -76,6 +72,30 @@
 			<if test="userNm != null and userNm != ''">
 				AND	P.USER_NM LIKE '%' || #{userNm} || '%'
 			</if>
+			<choose>
+				<!-- 전체 신고 현황 -->
+				<when test='listType == "ALL"'>
+					<choose>
+						<!-- 전체 신고 현황 > 미승인 -->
+						<when test='stepCd != null and stepCd == "91"'>
+							AND P.STATUS_CD = '9010'
+						</when>
+						<!-- 전체 신고 현황 > 진행상태 -->
+						<when test='stepCd != null and stepCd != ""'>
+							AND GET_PRPS_STEP_CD(P.STATUS_CD) = #{stepCd}
+						</when>
+						<otherwise>
+							<if test='isSafetyEnvHeadTeam == true'>
+								AND ((P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt;= '0700') OR P.STATUS_CD = '9010')
+							</if>
+						</otherwise>
+					</choose>
+				</when>
+				<!-- 나의 신고 현황 -->
+				<otherwise>
+					AND (P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt;= '0700')
+				</otherwise>
+			</choose>
 			<if test="prpsTypeCd != null and prpsTypeCd != ''">
 				AND	P.PRPS_TYPE_CD = #{prpsTypeCd}
 			</if>
@@ -150,16 +170,12 @@
 				   TO_CHAR(P.COMPLETE_DT, 'YYYY-MM-DD') AS COMPLETE_DT
 			   FROM	SHEM_SAFETY.PROPOSAL P
 			<where>
-				(P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt;= '0700')
 				<choose>
 					<!-- 전체 신고 현황 -->
 					<when test='listType == "ALL"'>
-						<if test='isSafetyEnvHeadTeam == true'>
-							OR P.STATUS_CD = '9010'
-						</if>
 					</when>
 					<otherwise>
-					AND (
+					(
 						1 = 2
 						<if test='myProposalYn != null and myProposalYn == "Y"'>
 							OR P.USER_ID = #{sessionUserId}
@@ -173,7 +189,7 @@
 							OR P.ACTION_USER_ID = #{sessionUserId}
 							)
 						</if>
-						)
+					)
 					</otherwise>
 				</choose>
 				<!-- 모바일 -->
@@ -185,14 +201,30 @@
 					AND	P.USER_NM LIKE '%' || #{userNm} || '%'
 				</if>
 				<choose>
-					<when test='stepCd != null and stepCd == "91"'>
-					<!-- 전체 신고 현황 > 미승인 -->
-					AND P.STATUS_CD = '9010'
+					<!-- 전체 신고 현황 -->
+					<when test='listType == "ALL"'>
+						<choose>
+							<!-- 전체 신고 현황 > 미승인 -->
+							<when test='stepCd != null and stepCd == "91"'>
+								AND P.STATUS_CD = '9010'
+							</when>
+							<!-- 전체 신고 현황 > 진행상태 -->
+							<when test='stepCd != null and stepCd != ""'>
+								AND GET_PRPS_STEP_CD(P.STATUS_CD) = #{stepCd}
+							</when>
+							<otherwise>
+								<if test='isSafetyEnvHeadTeam == true'>
+									AND ((P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt;= '0700') OR P.STATUS_CD = '9010')
+								</if>
+							</otherwise>
+						</choose>
 					</when>
-					<when test='stepCd != null and stepCd != ""'>
-					AND GET_PRPS_STEP_CD(P.STATUS_CD) = #{stepCd}
-					</when>
+					<!-- 나의 신고 현황 -->
 					<otherwise>
+						AND (P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt;= '0700')
+						<if test='stepCd != null and stepCd != ""'>
+							AND GET_PRPS_STEP_CD(P.STATUS_CD) = #{stepCd}
+						</if>
 					</otherwise>
 				</choose>
 				<if test="prpsTypeCd != null and prpsTypeCd != ''">
