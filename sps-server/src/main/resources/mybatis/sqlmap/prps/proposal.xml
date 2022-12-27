@@ -42,23 +42,32 @@
 				NVL(SUM(CASE WHEN P.STEP_CD = '40' THEN 1 ELSE 0 END), 0) AS STATUS_CD_40
 		FROM	(SELECT A.*, GET_PRPS_STEP_CD(A.STATUS_CD) AS STEP_CD FROM SHEM_SAFETY.PROPOSAL A) P
 		<where>
-			<if test='listType == null or listType != "ALL"'>
-				(
-				1 = 2
-				<if test='myProposalYn != null and myProposalYn == "Y"'>
-					OR P.USER_ID = #{sessionUserId}
-				</if>
-				<if test='myChargeYn != null and myChargeYn == "Y"'>
-					OR (
-					P.SAFETY_TEAM_ORG_ID = #{sessionOrgId}
-					OR P.SAFETY_TEAM_USER_ID = #{sessionUserId}
-					<!-- OR (SELECT MANAGER_PER_ID FROM SHEM_MAIN.ORG_UNIT WHERE ORG_ID = P.ACTION_ORG_ID) = #{sessionUserId} -->
-					OR P.ACTION_ORG_ID = #{sessionOrgId}
-					OR P.ACTION_USER_ID = #{sessionUserId}
+			(P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt;= '0700')
+			<choose>
+				<!-- 전체 신고 현황 -->
+				<when test='listType == "ALL"'>
+					<if test='isSafetyEnvHeadTeam == true'>
+						OR P.STATUS_CD = '9010'
+					</if>
+				</when>
+				<otherwise>
+					AND (
+					1 = 2
+					<if test='myProposalYn != null and myProposalYn == "Y"'>
+						OR P.USER_ID = #{sessionUserId}
+					</if>
+					<if test='myChargeYn != null and myChargeYn == "Y"'>
+						OR (
+						P.SAFETY_TEAM_ORG_ID = #{sessionOrgId}
+						OR P.SAFETY_TEAM_USER_ID = #{sessionUserId}
+						<!-- OR (SELECT MANAGER_PER_ID FROM SHEM_MAIN.ORG_UNIT WHERE ORG_ID = P.ACTION_ORG_ID) = #{sessionUserId} -->
+						OR P.ACTION_ORG_ID = #{sessionOrgId}
+						OR P.ACTION_USER_ID = #{sessionUserId}
+						)
+					</if>
 					)
-				</if>
-				)
-			</if>
+				</otherwise>
+			</choose>
 			<!-- 모바일 -->
 			<if test="mobileSearchKeyword != null and mobileSearchKeyword != ''">
 				AND (P.TITLE LIKE '%' || #{mobileSearchKeyword} || '%'
@@ -141,23 +150,32 @@
 				   TO_CHAR(P.COMPLETE_DT, 'YYYY-MM-DD') AS COMPLETE_DT
 			   FROM	SHEM_SAFETY.PROPOSAL P
 			<where>
-				<if test='listType == null or listType != "ALL"'>
-				(
-					1 = 2
-					<if test='myProposalYn != null and myProposalYn == "Y"'>
-						OR P.USER_ID = #{sessionUserId}
-					</if>
-					<if test='myChargeYn != null and myChargeYn == "Y"'>
-						OR (
-						P.SAFETY_TEAM_ORG_ID = #{sessionOrgId}
-						OR P.SAFETY_TEAM_USER_ID = #{sessionUserId}
-						<!-- OR (SELECT MANAGER_PER_ID FROM SHEM_MAIN.ORG_UNIT WHERE ORG_ID = P.ACTION_ORG_ID) = #{sessionUserId} -->
-						OR P.ACTION_ORG_ID = #{sessionOrgId}
-						OR P.ACTION_USER_ID = #{sessionUserId}
+				(P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt;= '0700')
+				<choose>
+					<!-- 전체 신고 현황 -->
+					<when test='listType == "ALL"'>
+						<if test='isSafetyEnvHeadTeam == true'>
+							OR P.STATUS_CD = '9010'
+						</if>
+					</when>
+					<otherwise>
+					AND (
+						1 = 2
+						<if test='myProposalYn != null and myProposalYn == "Y"'>
+							OR P.USER_ID = #{sessionUserId}
+						</if>
+						<if test='myChargeYn != null and myChargeYn == "Y"'>
+							OR (
+							P.SAFETY_TEAM_ORG_ID = #{sessionOrgId}
+							OR P.SAFETY_TEAM_USER_ID = #{sessionUserId}
+							<!-- OR (SELECT MANAGER_PER_ID FROM SHEM_MAIN.ORG_UNIT WHERE ORG_ID = P.ACTION_ORG_ID) = #{sessionUserId} -->
+							OR P.ACTION_ORG_ID = #{sessionOrgId}
+							OR P.ACTION_USER_ID = #{sessionUserId}
+							)
+						</if>
 						)
-					</if>
-				)
-				</if>
+					</otherwise>
+				</choose>
 				<!-- 모바일 -->
 				<if test="mobileSearchKeyword != null and mobileSearchKeyword != ''">
 					AND (P.TITLE LIKE '%' || #{mobileSearchKeyword} || '%'
@@ -166,14 +184,7 @@
 				<if test="userNm != null and userNm != ''">
 					AND	P.USER_NM LIKE '%' || #{userNm} || '%'
 				</if>
-<!--				<if test='listType == null or listType != "R"'>-->
-<!--					AND P.STATUS_CD != '0910'-->
-<!--				</if>-->
 				<choose>
-					<when test='stepCd != null and stepCd == "90"'>
-					<!-- 전체 신고 현황 > 신고철회 -->
-					AND P.STATUS_CD = '9000'
-					</when>
 					<when test='stepCd != null and stepCd == "91"'>
 					<!-- 전체 신고 현황 > 미승인 -->
 					AND P.STATUS_CD = '9010'
