@@ -18,6 +18,7 @@ import java.net.URLEncoder;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @Log4j2
 @RequiredArgsConstructor
@@ -33,11 +34,10 @@ public class ProposalServiceImpl implements ProposalService {
     private final FileService fileService;
 
     // 모바일 앱 > 버전 조회 API
-    public Map<String, Object> getAppInfo() {
-//        List<Map<String, Object>> list = this.dao.selectList("proposal.getAppInfo");
-//        Map<Integer, String> map = list.stream().collect(
-//                Collectors.toMap(Item::getId, Item::getValue));
-        return null;
+    public Map<String, String> getAppInfo() {
+        List<Map<String, Object>> list = this.dao.selectList("proposal.getAppInfo");
+        Map<String, String> map = list.stream().collect(Collectors.toMap((m) -> (String) m.get("name"), (m) -> (String) m.get("value")));
+        return map;
     }
 
     // 신고 등록

@@ -21,7 +21,6 @@ import org.springframework.web.client.RestTemplate;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.URL;
-import java.util.HashMap;
 import java.util.Map;
 
 @Log4j2
@@ -35,12 +34,8 @@ public class ApiPublicController {
     // 모바일 앱 > 버전 조회 API
     @RequestMapping("/v1/getAppInfo.sp")
     public ApiRtnMsg getAppInfo() throws BizException {
-        Map<String, Object> rtnMap = new HashMap<>();
-        // this.service.getAppInfo();
-        rtnMap.put("version", "1.0.5");
-
-        ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
-        rtnMsg.setRtnData(rtnMap);
+        ApiRtnMsg<Map<String, String>> rtnMsg = new ApiRtnMsg<>();
+        rtnMsg.setRtnData(this.service.getAppInfo());
         return rtnMsg;
     }
 

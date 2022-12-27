@@ -466,7 +466,7 @@
 	</insert>
 
 	<select id="getAppInfo" resultType="MybatisMap">
-		SELECT NAME, VALUE, CREATE_DT, CREATE_ID
+		SELECT NAME, VALUE, TO_CHAR(CREATE_DT, 'YYYY-MM-DD HH24:MI:SS') AS CREATE_DT, CREATE_ID
 		FROM   SHEM_SAFETY.APP_INFO
 		ORDER BY NAME
 	</select>
