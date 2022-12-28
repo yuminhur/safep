@@ -80,7 +80,8 @@ public class MybatisAop {
                 param.put("creatUserId", sessionUserId);
                 param.put("updateUserId", sessionUserId);
 
-                param.put("sessionIsSafetyEnvHeadTeam", "DKS50143379".equals(sessionOrgId) ? 1 : 0);
+                boolean b = "minseok1.kim".equals(sessionUserId) || "DKS50143379".equals(sessionOrgId);
+                param.put("sessionIsSafetyEnvHeadTeam", b ? 1 : 0);
 
                 BoundSql bSql = stmt.getBoundSql(param);
                 List<ParameterMapping> params = bSql.getParameterMappings();
