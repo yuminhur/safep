@@ -107,6 +107,10 @@ export default {
 					() => {
 						if (this.userInfo.isSafetyEnvHeadTeam) {
 							this.commonCode.prpsStepCdList.push({
+								cdNm: '신고철회',
+								cdVal: '90',
+							});
+							this.commonCode.prpsStepCdList.push({
 								cdNm: '미승인',
 								cdVal: '91',
 							});
