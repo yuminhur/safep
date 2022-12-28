@@ -8,7 +8,11 @@ import ActionUserPopup from '@/views/sps/prps/popup/ActionUserPopup';
 import RefusalReasonPopup from '@/views/sps/prps/popup/RefusalReasonPopup';
 
 export default {
-	components: { OrgPopup, ActionUserPopup, RefusalReasonPopup },
+	components: {
+		OrgPopup,
+		ActionUserPopup,
+		RefusalReasonPopup,
+	},
 	props: {
 		proposalSeq: {
 			type: Number,
@@ -35,10 +39,6 @@ export default {
 		isSafetyEnvHeadTeam() {
 			return this.userInfo.isSafetyEnvHeadTeam;
 		},
-		// 내 신고건인지
-		isMyProposal() {
-			return this.item.userId === this.userInfo.userId;
-		},
 		// 로그인 유저가 해당 사업자의 안전환경팀인지 여부
 		isSafetyEnvTeam() {
 			return (
@@ -56,42 +56,25 @@ export default {
 					this.isSafetyEnvHeadTeam)
 			);
 		},
-		// 신고 철회 버튼(조치자 지정 전까지 가능)
+		// 신고 철회 버튼
 		isShowWithdrawBtn() {
-			return (
-				this.item.statusCd >= '0200' &&
-				this.item.statusCd < '0400' &&
-				this.isMyProposal
-			);
+			return this.item.withdrawBtnYn === 'Y';
 		},
 		// 미승인 버튼
 		isShowRejectBtn() {
-			return (
-				this.item.statusCd === '0200' &&
-				(this.item.rejectBtnYn === 'Y' || this.isSafetyEnvHeadTeam)
-			);
-		},
-		// 삭제 버튼
-		isShowDeleteBtn() {
-			return this.item.statusCd === '9010' && this.isSafetyEnvHeadTeam;
+			return this.item.rejectBtnYn === 'Y';
 		},
 		// 조치부서 배정 버튼
 		isShowTeamAssignBtn() {
-			return (
-				this.item.statusCd >= '0200' &&
-				this.item.statusCd < '0300' &&
-				(this.item.teamAssignBtnYn === 'Y' || this.isSafetyEnvHeadTeam)
-			);
+			return this.item.actionOrgAssignBtnYn === 'Y';
 		},
 		// 조치자 지정 버튼
 		isShowUserAssignBtn() {
-			// 로그인한 유저가 조치부서인지 체크
-			return (
-				this.item.statusCd >= '0300' &&
-				this.item.statusCd < '0400' &&
-				(this.userInfo.orgId === this.item.actionOrgId ||
-					this.isSafetyEnvHeadTeam)
-			);
+			return this.item.actionUserAssignBtnYn === 'Y';
+		},
+		// 삭제 버튼
+		isShowDeleteBtn() {
+			return this.item.deleteBtnYn === 'Y';
 		},
 	},
 	mounted() {

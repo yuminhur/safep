@@ -2,10 +2,15 @@
 
 <script>
 import { SessionUtil } from '@/utils/sessionUtil.js';
+
 import ActionUserPopup from '@/views/sps/prps/popup/ActionUserPopup';
+import RefusalReasonPopup from '@/views/sps/prps/popup/RefusalReasonPopup';
 
 export default {
-	components: { ActionUserPopup },
+	components: {
+		ActionUserPopup,
+		RefusalReasonPopup,
+	},
 	props: {
 		proposalSeq: {
 			type: Number,
@@ -23,6 +28,7 @@ export default {
 			ui: {
 				isOrgPopupOpen: false,
 				isOrgPersonPopupOpen: false,
+				isRefusalReasonPopupOpen: false,
 			},
 			images: [],
 		};
@@ -56,6 +62,10 @@ export default {
 					this.isSafetyEnvHeadTeam)
 			);
 		},
+		// 미승인 버튼
+		isShowRejectBtn() {
+			return this.item.rejectBtnYn === 'Y';
+		},
 	},
 	mounted() {
 		this.getDetail();
@@ -70,8 +80,12 @@ export default {
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						const item = response.data.rtnData.detail;
-						item.actionDt = new Date();
-						item.actionContent = '';
+						if (!item.actionDt) {
+							item.actionDt = new Date();
+						}
+						if (!item.actionContent) {
+							item.actionContent = '';
+						}
 						this.item = item;
 
 						console.log(this.item);
@@ -172,6 +186,32 @@ export default {
 		onRemoveTemplatingFile(files, removeFileCallback, i) {
 			this.images = files;
 			removeFileCallback(i);
+		},
+		// 미승인
+		refuse(refusalReason) {
+			const b = confirm('미승인하시겠습니까?');
+			if (!b) return;
+
+			const p = {
+				proposalSeq: this.item.proposalSeq,
+				statusCd: this.item.statusCd,
+				refusalReason,
+			};
+			this.doPost('/sps/api/proposal/refuse.sp', p).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						this.alert('미승인되었습니다.');
+						this.close();
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+				(error) => {
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
+				},
+			);
 		},
 		// 팝업 닫기
 		close() {
@@ -351,12 +391,27 @@ export default {
 					</table>
 				</div>
 			</div>
+
+			<PButton
+				v-if="isShowRejectBtn"
+				label="미승인"
+				class="p-button-sm registration_btn"
+				style="margin-right: 5px; padding: 0.3rem 0.875rem"
+				@click="ui.isRefusalReasonPopupOpen = true"
+			/>
 			<PButton
 				label="승인요청"
 				class="p-button-sm search_btn stat_btn"
 				@click.prevent="save"
 			/>
 		</div>
+
+		<!-- 미승인 사유 입력 팝업 -->
+		<RefusalReasonPopup
+			v-if="ui.isRefusalReasonPopupOpen"
+			@refuse="refuse"
+			@close="ui.isRefusalReasonPopupOpen = false"
+		/>
 	</div>
 
 	<!-- 조치자 변경 팝업 -->

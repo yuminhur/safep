@@ -295,7 +295,7 @@ export default {
 			<!-- 안전환경팀 승인 버튼 -->
 			<PButton
 				v-if="isShowSafetyTeamApproveBtn"
-				label="승인"
+				label="확인"
 				class="p-button-sm search_btn stat_btn"
 				style="margin-right: 5px"
 				@click="updateCompleted"

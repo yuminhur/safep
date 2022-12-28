@@ -1,4 +1,4 @@
-<!-- 안전신문고 > 신고현황 -->
+<!-- 안전신문고 > 나의 신고 현황 -->
 
 <script>
 import { SessionUtil } from '@/utils/sessionUtil.js';
@@ -77,8 +77,6 @@ export default {
 	},
 	methods: {
 		async init() {
-			// console.log(this.userInfo);
-
 			await this.initCodeList();
 			await this.initData();
 
