@@ -385,6 +385,7 @@ export default {
 					</tr>
 				</tbody>
 			</table>
+
 			<PButton
 				v-if="isShowWithdrawBtn"
 				label="신고철회"

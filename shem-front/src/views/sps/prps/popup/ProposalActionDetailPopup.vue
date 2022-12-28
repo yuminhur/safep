@@ -292,7 +292,7 @@ export default {
 				style="margin-right: 5px"
 				@click="updateActionOrgApproved"
 			/>
-			<!-- 안전환경팀 승인 버튼 -->
+			<!-- 안전환경팀 확인 버튼 -->
 			<PButton
 				v-if="isShowSafetyTeamApproveBtn"
 				label="확인"
