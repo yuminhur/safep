@@ -66,7 +66,7 @@ public class PrpsApiController {
     @PostMapping("getStepStatus.sp")
     public ApiRtnMsg<Map<String, Object>> getStepStatus(@RequestBody Map<String, Object> paramMap) throws BizException {
         SessionVO session = GEUtil.getSessionVO();
-        paramMap.put("userId", session.getUserId());
+        paramMap.put("stepCd", null);
         log.debug("#### 신고 현황 > 진행스텝 현황 조회 param: {}", paramMap);
 
         ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
