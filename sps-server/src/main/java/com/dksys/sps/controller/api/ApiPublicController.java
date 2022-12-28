@@ -55,7 +55,6 @@ public class ApiPublicController {
 
         ResponseEntity<String> response = restTemplate.postForEntity(url, request, String.class);
         return url;
-
     }
 
 
