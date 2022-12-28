@@ -340,7 +340,8 @@ public class ProposalServiceImpl implements ProposalService {
         StringBuilder params = new StringBuilder();
         params.append("serviceType=SAFE");
         String message = "";
-
+        String linkText= URLEncoder.encode("안전신문고 조치안내", "UTF-8");
+        
         if (param.get("refusedEmail").equals("Y")) {
             message = URLEncoder.encode("안전신문고에 대한 조치가 미승인되었습니다.", "UTF-8");
         } else {
@@ -350,10 +351,8 @@ public class ProposalServiceImpl implements ProposalService {
         params.append("&msg=" + message);
         params.append("&uid=" + param.get("empNo"));
         params.append("&link=" + param.get("link"));
+        params.append("&linkText=" + linkText);
 
-
-        String title = URLEncoder.encode((String) param.get("title"), "UTF-8");
-        params.append("&linkText=" + title);
 
         String str = params.toString();
 
