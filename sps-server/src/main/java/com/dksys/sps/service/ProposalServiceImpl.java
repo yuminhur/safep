@@ -358,10 +358,10 @@ public class ProposalServiceImpl implements ProposalService {
 
         try {
             //개발
-            URL url = new URL("https://irisdev.dongkuk.com/covicore/api/sendMessageBot.do?" + str);
+            //URL url = new URL("https://irisdev.dongkuk.com/covicore/api/sendMessageBot.do?" + str);
 
             //운영
-            //URL url = new URL("https://iris.dongkuk.com/covicore/api/sendMessageBot.do?"+params);
+            URL url = new URL("https://iris.dongkuk.com/covicore/api/sendMessageBot.do?"+params);
 
             BufferedReader bf;
             StringBuilder sb = new StringBuilder();
