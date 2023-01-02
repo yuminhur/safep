@@ -172,6 +172,9 @@ export default {
 			} else if (!this.images.length) {
 				this.alert('조치사진을 등록해 주세요.');
 				b = false;
+			} else if (this.images.length > 2) {
+				this.alert('조치사진은 1~2장만 등록해 주세요.');
+				b = false;
 			}
 
 			return b;
@@ -179,7 +182,7 @@ export default {
 		onSelectedFiles(event) {
 			const files = event.files;
 			if (files.length > 2) {
-				this.alert('조치사진은 2장만 업로드가 가능합니다.');
+				this.alert('조치사진은 1~2장만 업로드가 가능합니다.');
 			}
 			this.images = files;
 		},
@@ -358,13 +361,14 @@ export default {
 									<PFileUpload
 										name="images[]"
 										accept="image/jpeg"
+										:multiple="true"
 										:max-file-size="10000000"
 										:file-limit="2"
 										choose-label="파일선택"
 										:show-upload-button="false"
 										:show-cancel-button="false"
 										:invalid-file-size-message="'{0}: 파일 크기가 너무 큽니다. {1} 이하 파일을 업로드해 주세요.'"
-										:invalid-file-limit-message="'파일은 {0}개 까지만 업로드 가능합니다.'"
+										:invalid-file-limit-message="'파일은 {0}개까지만 업로드 가능합니다.'"
 										@select="onSelectedFiles"
 									>
 										<template #content="{ files, removeFileCallback }">

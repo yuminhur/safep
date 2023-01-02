@@ -181,6 +181,9 @@ export default {
 			} else if (!this.images.length) {
 				this.alert('신고사진을 등록해 주세요.');
 				b = false;
+			} else if (this.images.length > 2) {
+				this.alert('신고사진은 1~2장만 등록해 주세요.');
+				b = false;
 			} else if (this.ui.agreeYn !== 'Y') {
 				this.alert('개인정보 수집·이용에 동의해 주세요.');
 				document.getElementById('agreement').focus();
@@ -192,7 +195,7 @@ export default {
 		onSelectedFiles(event) {
 			const files = event.files;
 			if (files.length > 2) {
-				this.alert('신고사진은 2장만 업로드가 가능합니다.');
+				this.alert('신고사진은 1~2장만 업로드가 가능합니다.');
 			}
 			this.images = files;
 		},
@@ -384,6 +387,7 @@ export default {
 								<PFileUpload
 									name="images[]"
 									accept="image/jpeg"
+									:multiple="true"
 									:max-file-size="10000000"
 									:file-limit="2"
 									choose-label="파일선택"
