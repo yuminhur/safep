@@ -2,6 +2,7 @@
 
 <script>
 import { SessionUtil } from '@/utils/sessionUtil.js';
+import imageCompression from 'browser-image-compression';
 
 export default {
 	components: {},
@@ -60,7 +61,7 @@ export default {
 		},
 		initData() {
 			const user = SessionUtil.getUserInfo();
-			console.log(user);
+			// console.log(user);
 
 			this.proposal = this.getProposalObject({
 				userId: user.userId,
@@ -130,7 +131,20 @@ export default {
 				}
 			}
 
-			this.images.forEach((file) => formData.append('images', file));
+			// 이미지 사이즈/용량 줄임
+			const options = {
+				maxSizeMB: 1,
+				maxWidthOrHeight: 1600,
+				useWebWorker: true,
+			};
+
+			for (const file of this.images) {
+				try {
+					formData.append('images', await imageCompression(file, options));
+				} catch (error) {
+					console.log(error);
+				}
+			}
 
 			await this.doPostForm('/sps/api/proposal/register.sp', formData).then(
 				(response) => {
@@ -163,7 +177,7 @@ export default {
 			} else if (!p.prpsTypeCd) {
 				this.alert('신고유형을 선택해 주세요.');
 				b = false;
-			} else if (!p.place1Cd) {
+			} else if (!p.place1Cd) {![](C:/Users/jay81/AppData/Local/Temp/20230102_1629_7aa96695.jpg)
 				this.alert('장소를 선택해 주세요.');
 				b = false;
 			} else if (!p.place2Cd) {
@@ -388,7 +402,7 @@ export default {
 							<td colspan="3">
 								<PFileUpload
 									name="images[]"
-									accept="image/jpeg"
+									accept="image/jpeg, image/png"
 									:multiple="true"
 									:max-file-size="10000000"
 									:file-limit="2"

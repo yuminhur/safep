@@ -2,6 +2,7 @@
 
 <script>
 import { SessionUtil } from '@/utils/sessionUtil.js';
+import imageCompression from 'browser-image-compression';
 
 import ActionUserPopup from '@/views/sps/prps/popup/ActionUserPopup';
 import RefusalReasonPopup from '@/views/sps/prps/popup/RefusalReasonPopup';
@@ -88,7 +89,7 @@ export default {
 						}
 						this.item = item;
 
-						console.log(this.item);
+						// console.log(this.item);
 					} else {
 						this.alert(response.data.rtnMsg);
 					}
@@ -145,7 +146,20 @@ export default {
 				}
 			}
 
-			this.images.forEach((file) => formData.append('images', file));
+			// 이미지 사이즈/용량 줄임
+			const options = {
+				maxSizeMB: 1,
+				maxWidthOrHeight: 1600,
+				useWebWorker: true,
+			};
+
+			for (const file of this.images) {
+				try {
+					formData.append('images', await imageCompression(file, options));
+				} catch (error) {
+					console.log(error);
+				}
+			}
 
 			await this.doPostForm(
 				'/sps/api/proposal/updateActionDetail.sp',
@@ -360,7 +374,7 @@ export default {
 								<td colspan="3" class="report_table">
 									<PFileUpload
 										name="images[]"
-										accept="image/jpeg"
+										accept="image/jpeg, image/png"
 										:multiple="true"
 										:max-file-size="10000000"
 										:file-limit="2"
