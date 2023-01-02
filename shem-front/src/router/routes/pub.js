@@ -223,4 +223,13 @@ export default [
 			requiresAuth: false,
 		},
 	},
+	// 사업장 신고현황 통계
+	{
+		path: '/pub/rprtstatusStats',
+		name: 'pub/rprtstatusStats',
+		component: () => import('@/views/pub/rprtstatusStats.vue'),
+		meta: {
+			requiresAuth: false,
+		},
+	},
 ];

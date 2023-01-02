@@ -65,7 +65,7 @@
         </div>
     </div>
 
-    <div class="row" style="width:200px">
+    <div class="row" style="width:400px">
         <div class="col-lg-12 mb-4">
             <div class="card shadow mb-4">
 
@@ -186,11 +186,11 @@ export default {
                 data: {
                     labels : ['접수', '조치', '완료'],
                     datasets: [{
-                        data: [50 , 40, 10],
-                        backgroundColor: ['#41B883', '#333333', '#002452']
+                        data: [542 , 234, 105],
+                        backgroundColor: ['#002452', '#99A7BA', '#D9DEE5']
                     }],
                     doughnutLabel: {
-                        text: '부산공장',
+                        text: 'Total',
                         color: '#333333',
                         font: {
                             size: '16',

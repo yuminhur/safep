@@ -534,3 +534,9 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .unaprv_txt {margin-bottom:5px;}
 .unaprv_txt .registration_btn {padding:0.3rem 0.875rem !important;margin-left:5px;}
 .unaprv_txt .stat_btn {margin-top:15px;}
+
+/*사업장 신고현황 통계*/
+.chart_wrap1 {}
+.chart_box {border:1px solid #e3e3e3;border-radius:5px;}
+.chart_tit {background-color:#F2F2F2;color:#383737;text-align:left;padding:5px 10px;font-size:16px;font-weight:bold;border-bottom:1px solid #e3e3e3;}
+.chart_cont {padding:5px;}

@@ -5,6 +5,7 @@
         </div>
         <div style="width:1200px;margin:0 auto;">
             <ul style="display:block">
+                <li><router-link to="/pub/rprtstatusStats">사업장 신고현황 통계</router-link></li>
                 <li><router-link to="/pub/unaprvMng">미승인 리스트 관리</router-link></li>
                 <li><router-link to="/pub/prpsReg">신고하기_수정</router-link></li>
                 <li><router-link to="/pub/prpsEnd">신고하기 완료</router-link></li>
