@@ -177,7 +177,7 @@ export default {
 			} else if (!p.prpsTypeCd) {
 				this.alert('신고유형을 선택해 주세요.');
 				b = false;
-			} else if (!p.place1Cd) {![](C:/Users/jay81/AppData/Local/Temp/20230102_1629_7aa96695.jpg)
+			} else if (!p.place1Cd) {
 				this.alert('장소를 선택해 주세요.');
 				b = false;
 			} else if (!p.place2Cd) {
@@ -238,17 +238,17 @@ export default {
 				<div class="report_caution">
 					<span class="dot_text">
 						안전신문고는 전 근로자를 대상으로 하는 동국제강의 안전보건에 관한
-						제보 공간으로, 제보사항은 안전보건의 목적으로만 활용됩니다.
-					</span><br />
+						제보 공간으로, 제보사항은 안전보건의 목적으로만 활용됩니다. </span
+					><br />
 					<span class="dot_text">
 						근로자의 소중한 안전신고를 통해 동국제강의 안전보건 수준 향상에
-						활용하고자 하오니 적극적인 협조바랍니다.
-					</span><br />
+						활용하고자 하오니 적극적인 협조바랍니다. </span
+					><br />
 					<span class="dot_text" style="color: #c51f2a">
 						자료가 부정하거나 안전환경과 무관한 내용은 처리되지 않으니
-						구체적으로 작성하여 주시기 바랍니다.
-					</span><br />
-						<!--
+						구체적으로 작성하여 주시기 바랍니다. </span
+					><br />
+					<!--
 					<span class="dot_text" style="color: #c51f2a">
 						현업 담당자 배정 후에는 신고 철회가 불가하므로 다시 확인하시고
 						신청해 주시기 바랍니다.
