@@ -46,16 +46,6 @@ export default {
 				this.userInfo.safetyEnvTeamPlace1Cds.includes(this.item.place1Cd)
 			);
 		},
-		// 조치자 변경 버튼
-		isActionUserChangable() {
-			return (
-				this.item.statusCd >= '0400' &&
-				this.item.statusCd < '0500' &&
-				(this.item.actionOrgId === this.userInfo.orgId ||
-					this.isSafetyEnvTeam ||
-					this.isSafetyEnvHeadTeam)
-			);
-		},
 		// 신고 철회 버튼
 		isShowWithdrawBtn() {
 			return this.item.withdrawBtnYn === 'Y';
@@ -361,6 +351,15 @@ export default {
 						<th>조치부서</th>
 						<td colspan="5" class="report_table">
 							{{ item.actionOrgNm }}
+							<a
+								v-if="item.actionOrgChangeBtnYn === 'Y'"
+								href="#"
+								class="report_view"
+								@click.prevent="openOrgPopup"
+								style="margin-left: 10px"
+							>
+								조치부서 변경
+							</a>
 						</td>
 					</tr>
 					<tr v-if="item.actionUserId">
@@ -368,10 +367,11 @@ export default {
 						<td colspan="5" class="report_table">
 							{{ item.actionUserNm }}
 							<a
-								v-if="isActionUserChangable"
+								v-if="item.actionUserChangeBtnYn === 'Y'"
 								href="#"
 								class="report_view"
 								@click.prevent="ui.isOrgPersonPopupOpen = true"
+								style="margin-left: 10px"
 							>
 								조치자 변경
 							</a>
