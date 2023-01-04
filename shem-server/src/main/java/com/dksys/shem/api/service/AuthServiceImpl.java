@@ -97,6 +97,8 @@ public class AuthServiceImpl implements AuthService {
         if (userInfo == null) {
             throw new BizException("ECOM007"); // 사용자 또는 Password가 일치하지 않습니다
         } else {
+            String roleCd = userInfo.getRoleCd();
+
             if ("DKS".equals(userInfo.getComOrgId())) {
                 HrVO hrVO = rfcService.getHrInfo(userInfo.getEmpNo());
 
@@ -114,7 +116,7 @@ public class AuthServiceImpl implements AuthService {
                     log.warn("ERP 사원조회 실패");
                 }
             }
-            if (userInfo.getRoleCd() == null || "".equals(userInfo.getRoleCd())) {
+            if (roleCd == null || "".equals(roleCd)) {
                 throw new BizException("ECOM999", new String[]{"사용자의 역할이 할당되지 않았습니다.\n시스템관리자에게 문의바랍니다."});
             }
 
@@ -147,8 +149,9 @@ public class AuthServiceImpl implements AuthService {
             {
                 String orgId = userInfo.getOrgId();
                 List<String> safetyEnvTeamPlace1Cds = new ArrayList<>();
-                if ("minseok1.kim".equals(userInfo.getUserId())
-                        || "semi.han".equals(userInfo.getUserId())
+                if ("SYS".equals(roleCd)
+                        || "OPER".equals(roleCd)
+                        || "minseok1.kim".equals(userInfo.getUserId())
                         || "DKS50143379".equals(orgId)) {
                     // 김민석 과장님 슈퍼권한 요청.(2023.04월 정도 이후 삭제)
                     // 본사 -> 안전환경기획팀(본사)
