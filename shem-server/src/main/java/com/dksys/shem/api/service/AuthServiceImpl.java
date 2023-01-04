@@ -147,7 +147,9 @@ public class AuthServiceImpl implements AuthService {
             {
                 String orgId = userInfo.getOrgId();
                 List<String> safetyEnvTeamPlace1Cds = new ArrayList<>();
-                if ("minseok1.kim".equals(userInfo.getUserId()) || "DKS50143379".equals(orgId)) {
+                if ("minseok1.kim".equals(userInfo.getUserId())
+                        || "semi.han".equals(userInfo.getUserId())
+                        || "DKS50143379".equals(orgId)) {
                     // 김민석 과장님 슈퍼권한 요청.(2023.04월 정도 이후 삭제)
                     // 본사 -> 안전환경기획팀(본사)
                     safetyEnvTeamPlace1Cds.add("0001");
