@@ -14,6 +14,7 @@
         <Property name="consoleLayout">%d{HH:mm:ss.SSS} [%thread] %-5level %logger{10} - %msg%n</Property>
         <Property name="fileLayout">%d{HH:mm:ss.SSS} [%thread] %-5level %logger{10} - %msg%n</Property>
     </Properties>
+
     
  	<!-- <Appenders>
         
