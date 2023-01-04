@@ -33,6 +33,8 @@ public class ProposalServiceImpl implements ProposalService {
 
     private final FileService fileService;
 
+    private final String SYS_DIV = System.getProperty("spring.profiles.active");
+
     // 모바일 앱 > 버전 조회 API
     public Map<String, String> getAppInfo() {
         List<Map<String, Object>> list = this.dao.selectList("proposal.getAppInfo");
@@ -340,8 +342,8 @@ public class ProposalServiceImpl implements ProposalService {
         StringBuilder params = new StringBuilder();
         params.append("serviceType=SAFE");
         String message = "";
-        String linkText= URLEncoder.encode("안전신문고 조치안내", "UTF-8");
-        
+        String linkText = URLEncoder.encode("안전신문고 조치안내", "UTF-8");
+
         if (param.get("refusedEmail").equals("Y")) {
             message = URLEncoder.encode("안전신문고에 대한 조치가 미승인되었습니다.", "UTF-8");
         } else {
@@ -353,15 +355,17 @@ public class ProposalServiceImpl implements ProposalService {
         params.append("&link=" + param.get("link"));
         params.append("&linkText=" + linkText);
 
-
         String str = params.toString();
 
         try {
-            //개발
-            //URL url = new URL("https://irisdev.dongkuk.com/covicore/api/sendMessageBot.do?" + str);
-
-            //운영
-            URL url = new URL("https://iris.dongkuk.com/covicore/api/sendMessageBot.do?"+params);
+            URL url = null;
+            if ("prd".equals(SYS_DIV)) {
+                //운영
+                url = new URL("https://iris.dongkuk.com/covicore/api/sendMessageBot.do?" + params);
+            } else {
+                //개발
+                url = new URL("https://irisdev.dongkuk.com/covicore/api/sendMessageBot.do?" + str);
+            }
 
             BufferedReader bf;
             StringBuilder sb = new StringBuilder();
