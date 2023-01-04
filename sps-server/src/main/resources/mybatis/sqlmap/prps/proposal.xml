@@ -358,7 +358,11 @@
 				CASE WHEN P.STATUS_CD &gt;= '0300' AND P.STATUS_CD &lt; '0400' AND (P.ACTION_ORG_ID = #{sessionOrgId} OR ${sessionIsSafetyEnvHeadTeam} = 1) THEN 'Y' ELSE 'N'
 				END AS ACTION_USER_ASSIGN_BTN_YN,
 				CASE WHEN P.STATUS_CD = '9010' AND ${sessionIsSafetyEnvHeadTeam} = 1 THEN 'Y' ELSE 'N'
-				END AS DELETE_BTN_YN
+				END AS DELETE_BTN_YN,
+				CASE WHEN P.STATUS_CD &gt;= '0300' AND P.STATUS_CD &lt; '0400' AND (P.SAFETY_TEAM_ORG_ID = #{sessionOrgId} OR ${sessionIsSafetyEnvHeadTeam} = 1) THEN 'Y' ELSE 'N'
+				END AS ACTION_ORG_CHANGE_BTN_YN,
+				CASE WHEN P.STATUS_CD &gt;= '0400' AND P.STATUS_CD &lt; '0500' AND (P.SAFETY_TEAM_ORG_ID = #{sessionOrgId} OR P.ACTION_ORG_ID = #{sessionOrgId} OR ${sessionIsSafetyEnvHeadTeam} = 1) THEN 'Y' ELSE 'N'
+				END AS ACTION_USER_CHANGE_BTN_YN
 		 FROM SHEM_SAFETY.PROPOSAL P
 		  WHERE	P.PROPOSAL_SEQ = #{proposalSeq}
 			AND P.DEL_YN = 'N'
