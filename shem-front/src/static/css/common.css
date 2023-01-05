@@ -549,3 +549,10 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 
 /*사업장 신고현황 통계 차트*/
 .status_chart {width:60%;height:200px;margin-bottom:10px;margin:auto;}
+
+/*사업장 신고현황 통계 차트 디테일*/
+.statsdetail_wrap {display:flex;width:100%;justify-content: space-between;}
+.statsdetail_wrap .left {height:calc(100vh - 187px);width:27.3%;}
+.statsdetail_wrap .left .border_box {height:100%;}
+.statsdetail_wrap .right {height:calc(100vh - 187px);width:72%;}
+.statsdetail_wrap .right > div:last-child {height: calc(100vh - 320px); overflow-y: auto}

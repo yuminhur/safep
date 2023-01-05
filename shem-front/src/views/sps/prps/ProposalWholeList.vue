@@ -1,5 +1,3 @@
-<!-- 안전신문고 > 전체 신고 현황 -->
-
 <script>
 import { SessionUtil } from '@/utils/sessionUtil.js';
 

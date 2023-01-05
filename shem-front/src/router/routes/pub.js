@@ -232,4 +232,13 @@ export default [
 			requiresAuth: false,
 		},
 	},
+	// 사업장 신고현황 통계_공장별 상세화면
+	{
+		path: '/pub/statsDetail',
+		name: 'pub/statsDetail',
+		component: () => import('@/views/pub/statsDetail.vue'),
+		meta: {
+			requiresAuth: false,
+		},
+	},
 ];
