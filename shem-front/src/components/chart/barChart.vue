@@ -67,7 +67,13 @@ export default {
                 },
                 scales: {
                     x: {
-                        display: false,
+                        grid: {
+                            drawBorder: false,
+                            display: false /*타이틀 세로선*/
+                        },
+                        ticks: {
+                            display: true, /*가로 수치값 표시*/
+                        },
                     },
                     y: {
                         grid: {
