@@ -1,13 +1,38 @@
+<template>
+	<div class="tree_search_wrap">
+		<span class="p-input-icon-right tree_search">
+			<i style="cursor: pointer" class="pi pi-search" v-on:click="onKeyup" />
+			<InputText
+				type="text"
+				v-model="searchKey"
+				placeholder="검색어를 입력해주세요"
+				@keyup.enter="onKeyup"
+			/>
+		</span>
+	</div>
+	<Tree
+		:selectionMode="selectionMode"
+		:expandedKeys="expandedKeys"
+		:value="orgList"
+		@nodeSelect="onNodeSelect"
+		@nodeUnselect="onNodeUnselect"
+		v-model:selectionKeys="selectedKeys"
+	>
+	</Tree>
+</template>
+
 <script>
 import { SessionUtil } from '@/utils/sessionUtil.js';
+
+import baseMixins from '@/views/mixins/baseMixins.vue';
+import InputText from 'primevue/inputtext';
 
 import Tree from 'primevue/tree';
 
 export default {
-	name: 'OrgPersonTree',
-	components: {
-		Tree,
-	},
+	name: 'orgPersonTree',
+	mixins: [baseMixins],
+	emits: ['onNodeSelect', 'onNodeUnselect'],
 	props: {
 		selectionMode: {
 			type: String,
@@ -18,13 +43,11 @@ export default {
 			type: Boolean,
 			default: false,
 		},
-		upOrgId: {
-			type: String,
-			default: null,
-		},
 	},
-
-	emits: ['onNodeSelect', 'onNodeUnselect'],
+	components: {
+		Tree,
+		InputText,
+	},
 	data() {
 		return {
 			rawDataList: [],
@@ -35,16 +58,11 @@ export default {
 			loading: false,
 		};
 	},
-	watch() {
-		// console.log(this.selectedKeys);
-	},
-	mounted() {
-		this.init();
-	},
 	methods: {
 		init() {
-			this.initData();
-			this.searchOrgTree();
+			const $this = this;
+			$this.initData();
+			$this.searchOrgTree();
 		},
 		initData() {
 			let $this = this;
@@ -58,17 +76,18 @@ export default {
 			this.isOpen = false;
 		},
 		async searchOrgTree() {
-			await this.doGet('/ses/cmon/searchOrgPersonTree.sm', {}).then(
-				(response) => {
-					this.rawDataList = response.data.rtnData;
-					this.setOrgList();
+			const $this = this;
+			await $this.doGet('/ses/cmon/searchOrgPersonTree.sm', {}).then(
+				function (response) {
+					$this.rawDataList = response.data.rtnData;
+					$this.setOrgList();
 				},
-				(error) => {
+				function (error) {
 					console.log(error);
 				},
 			);
 
-			this.selectedIntEmp();
+			$this.selectedIntEmp();
 		},
 		selectedIntEmp() {
 			let $this = this;
@@ -92,7 +111,11 @@ export default {
 			let idx_3 = -1;
 			let idx_4 = -1;
 			let idx_5 = -1;
+			let idx_6 = -1;
+			let idx_7 = -1;
+
 			for (let i = 0; i < $this.rawDataList.length; i++) {
+				console.log(i, this.rawDataList[i]);
 				if ($this.rawDataList[i].level === 1) {
 					orgList.push({
 						key: $this.rawDataList[i].orgId,
@@ -120,6 +143,16 @@ export default {
 						case 5:
 							orgInfo =
 								orgList[idx_1].children[idx_2].children[idx_3].children[idx_4];
+							break;
+						case 6:
+							orgInfo =
+								orgList[idx_1].children[idx_2].children[idx_3].children[idx_4]
+									.children[idx_5];
+							break;
+						case 7:
+							orgInfo =
+								orgList[idx_1].children[idx_2].children[idx_3].children[idx_4]
+									.children[idx_5].children[idx_6];
 							break;
 					}
 
@@ -151,6 +184,14 @@ export default {
 							idx_5 = orgInfo.children.length - 1;
 							orgChildInfo = orgInfo.children[idx_5];
 							break;
+						case 6:
+							idx_6 = orgInfo.children.length - 1;
+							orgChildInfo = orgInfo.children[idx_6];
+							break;
+						case 7:
+							idx_7 = orgInfo.children.length - 1;
+							orgChildInfo = orgInfo.children[idx_7];
+							break;
 					}
 
 					// 사람
@@ -165,46 +206,18 @@ export default {
 							icon: 'pi pi-user',
 							orgId: $this.rawDataList[i].orgId,
 							orgNm: $this.rawDataList[i].orgNm,
-							userNm: $this.rawDataList[i].displayName,
 						});
 					}
 				}
 			}
 
-			console.log(orgList);
-
-			if (this.upOrgId) {
-				// console.log(this.upOrgId);
-				// const f = (arr) => {
-				// 	arr.find((o) => {
-				// 		if (o.div !== 'ORG') return false;
-				//
-				// 		console.log(o);
-				// 		if (o.children) {
-				// 			console.log(o.children);
-				// 			return f(o.children);
-				// 		} else {
-				// 			o.key === 'DKS50138573';
-				// 			console.log('OK', o);
-				// 			return o;
-				// 		}
-				// 	});
-				// };
-				// const o = f(orgList);
-				// /console.log(o);
-				// this.orgList = orgList.filter(o => o.);
-			} else {
-				this.orgList = orgList;
-			}
-
-			console.log(this.orgList);
-
-			this.loading = false;
+			$this.orgList = orgList;
+			$this.loading = false;
 		},
-		onNodeSelect(node) {
+		onNodeSelect: function (node) {
 			this.$emit('onNodeSelect', node);
 		},
-		onNodeUnselect(node) {
+		onNodeUnselect: function (node) {
 			this.$emit('onNodeUnselect', node);
 		},
 		onKeyup() {
@@ -218,7 +231,7 @@ export default {
 				});
 			}
 		},
-		setExpandKeys(searchKey, searchDiv) {
+		setExpandKeys: function (searchKey, searchDiv) {
 			let $this = this;
 
 			let findItemList = [];
@@ -246,7 +259,7 @@ export default {
 					let upOrgInfo = _.find($this.rawDataList, function (data) {
 						return data.orgId === org.upOrgId;
 					});
-					if (upOrgInfo) {
+					if (!!upOrgInfo) {
 						levelOrg[5 - upOrgInfo.level].push(upOrgInfo);
 						$this.expandedKeys[upOrgInfo.orgId] = true;
 					}
@@ -304,28 +317,12 @@ export default {
 			console.log(this.expandedKeys);
 		},
 	},
+	watch() {
+		// console.log(this.selectedKeys);
+	},
+	mounted() {
+		let $this = this;
+		$this.init();
+	},
 };
 </script>
-
-<template>
-	<div class="tree_search_wrap">
-		<span class="p-input-icon-right tree_search">
-			<i style="cursor: pointer" class="pi pi-search" @click="onKeyup" />
-			<PInputText
-				v-model="searchKey"
-				type="text"
-				placeholder="검색어를 입력해주세요"
-				@keyup.enter="onKeyup"
-			/>
-		</span>
-	</div>
-	<Tree
-		v-model:selectionKeys="selectedKeys"
-		:selection-mode="selectionMode"
-		:expanded-keys="expandedKeys"
-		:value="orgList"
-		@nodeSelect="onNodeSelect"
-		@nodeUnselect="onNodeUnselect"
-	>
-	</Tree>
-</template>

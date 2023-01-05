@@ -71,14 +71,12 @@ export default {
 					icon: 'pi pi-user',
 				});
 			});
-			console.log(data);
 			this.treeData = data;
 		},
 		nodeSelect(node) {
 			this.selectedNode = node;
 		},
 		select() {
-			console.log(this.selectedNode);
 			this.$emit('select', {
 				userId: this.selectedNode.key,
 				userNm: this.selectedNode.label,
