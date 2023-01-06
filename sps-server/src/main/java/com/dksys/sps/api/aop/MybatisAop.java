@@ -2,6 +2,7 @@ package com.dksys.sps.api.aop;
 
 import com.dksys.sps.api.domain.SessionVO;
 import com.dksys.sps.model.BaseVO;
+import com.dksys.sps.util.GEUtil;
 import lombok.extern.log4j.Log4j2;
 import org.apache.ibatis.mapping.BoundSql;
 import org.apache.ibatis.mapping.MappedStatement;
@@ -55,9 +56,7 @@ public class MybatisAop {
             boolean isLogined = false;
 
             if (null != SecurityContextHolder.getContext().getAuthentication()) {
-
                 Object details = SecurityContextHolder.getContext().getAuthentication().getDetails();
-
                 if (details instanceof SessionVO) {
                     isLogined = true;
 
@@ -65,8 +64,6 @@ public class MybatisAop {
                     sessionUserId = vo.getUserId();
                     sessionUserNm = vo.getEmpNm();
                     sessionOrgId = vo.getOrgId();
-
-
                 }
             }
 
@@ -80,7 +77,7 @@ public class MybatisAop {
                 param.put("creatUserId", sessionUserId);
                 param.put("updateUserId", sessionUserId);
 
-                boolean b = "minseok1.kim".equals(sessionUserId) || "DKS50143379".equals(sessionOrgId);
+                boolean b = GEUtil.isAdmin() || GEUtil.isOper() || "minseok1.kim".equals(sessionUserId) || "DKS50143379".equals(sessionOrgId);
                 param.put("sessionIsSafetyEnvHeadTeam", b ? 1 : 0);
 
                 BoundSql bSql = stmt.getBoundSql(param);
