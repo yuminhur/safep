@@ -312,9 +312,6 @@ public class GEUtil {
 
     /**
      * ID 규칙 검사(직접 가입)
-     *
-     * @param pass
-     * @return
      */
     public static boolean checkId(String id) {
 
