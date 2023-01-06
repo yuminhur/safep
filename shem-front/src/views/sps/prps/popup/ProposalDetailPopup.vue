@@ -62,12 +62,9 @@ export default {
 		isShowUserAssignBtn() {
 			return this.item.actionUserAssignBtnYn === 'Y';
 		},
-		// 삭제 버튼
-		isShowDeleteBtn() {
-			return this.item.deleteBtnYn === 'Y';
-		},
 	},
 	mounted() {
+		// console.log(this.userInfo);
 		this.getDetail();
 	},
 	methods: {
