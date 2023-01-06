@@ -143,6 +143,30 @@ export default {
 		edit() {
 			this.$emit('edit');
 		},
+		// 삭제
+		deleteProposal() {
+			const b = confirm('신고건을 영구 삭제하시겠습니까?');
+			if (!b) return;
+
+			const p = {
+				proposalSeq: this.item.proposalSeq,
+			};
+			this.doPost('/sps/api/proposal/deleteProposal.sp', p).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						this.alert('삭제되었습니다.');
+						this.close();
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+				(error) => {
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
+				},
+			);
+		},
 		// 팝업 닫기
 		close() {
 			this.$emit('close');
@@ -307,6 +331,13 @@ export default {
 				class="p-button-sm registration_btn"
 				style="margin: 0px 5px; padding: 0.3rem 0.875rem"
 				@click="edit"
+			/>
+			<PButton
+				v-if="item.deleteBtnYn === 'Y'"
+				label="삭제"
+				class="p-button-sm search_btn stat_btn"
+				style="margin-top: 10px; margin-right: 5px"
+				@click="deleteProposal"
 			/>
 		</div>
 	</div>

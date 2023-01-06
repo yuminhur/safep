@@ -326,8 +326,8 @@ export default {
 						<th>신고사항</th>
 						<td colspan="5" class="report_table">
 							<div
-								v-html="getContent(item.content)"
 								style="height: 160px; overflow: auto"
+								v-html="getContent(item.content)"
 							/>
 						</td>
 					</tr>
@@ -355,8 +355,8 @@ export default {
 								v-if="item.actionOrgChangeBtnYn === 'Y'"
 								href="#"
 								class="report_view"
-								@click.prevent="openOrgPopup"
 								style="margin-left: 10px"
+								@click.prevent="openOrgPopup"
 							>
 								조치부서 변경
 							</a>
@@ -370,8 +370,8 @@ export default {
 								v-if="item.actionUserChangeBtnYn === 'Y'"
 								href="#"
 								class="report_view"
-								@click.prevent="ui.isOrgPersonPopupOpen = true"
 								style="margin-left: 10px"
+								@click.prevent="ui.isOrgPersonPopupOpen = true"
 							>
 								조치자 변경
 							</a>
@@ -415,10 +415,10 @@ export default {
 				@click="ui.isOrgPersonPopupOpen = true"
 			/>
 			<PButton
-				v-if="isShowDeleteBtn"
+				v-if="item.deleteBtnYn === 'Y'"
 				label="삭제"
 				class="p-button-sm search_btn stat_btn"
-				style="margin-top: 10px; margin-right: 5px; padding: 0.3rem 0.875rem"
+				style="margin-top: 10px; margin-right: 5px"
 				@click="deleteProposal"
 			/>
 		</div>
