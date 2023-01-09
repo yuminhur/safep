@@ -209,8 +209,70 @@ export default {
 			<div class="left">
 				<div class="border_box">
 					<div class="tit_d">담당 부서별 진행현황 (인천공장)</div>
+					
+					<PDataTable
+                        ref="table"
+                        v-model:rows="searchParam.size"
+                        :value="list"
+                        :paginator="true"
+                        :rows-per-page-options="paging.rowsPerPageOptions"
+                        responsive-layout="scroll"
+                        :scrollable="true"
+                        scroll-height="flex"
+                        :lazy="true"
+                        :total-records="ui.totalCount"
+                        :resizable-columns="true"
+                        :row-hover="true"
+                        @page="onPage"
+						style="height:calc(100vh - 310px)"
+                    >
+                        <PColumnGroup type="header">
+                            <PRow>
+                                <PColumn header="부서" style="width: 30%" />
+                                <PColumn header="접수" style="width: 17.5%" />
+                                <PColumn header="조치" style="width: 17.5%" />
+                                <PColumn header="완료" style="width: 17.5%" />
+                                <PColumn header="개선율" style="width: 17.5%" />
+                            </PRow>
+                        </PColumnGroup>
+
+                        <PColumn style="width: 30%">
+                            <template #body>
+                                봉강생산팀
+                            </template>
+                        </PColumn>
+                        <PColumn style="width: 17.5%">
+                            <template #body>
+                                10
+                            </template>
+                        </PColumn>
+						<PColumn style="width: 17.5%">
+                            <template #body>
+                                3
+                            </template>
+                        </PColumn>
+						<PColumn style="width: 17.5%">
+                            <template #body>
+                                40
+                            </template>
+                        </PColumn>
+						<PColumn style="width: 17.5%">
+                            <template #body>
+                                30%
+                            </template>
+                        </PColumn>
+                        <template #empty>
+                            <div
+                                class="nodata_alret"
+                                style="background-color: #fff; margin-top: 20px"
+                            >
+                                {{ paging.noData }}
+                            </div>
+                        </template>
+                    </PDataTable>
 				</div>
 			</div>
+
 
 			<div class="right">
                 <div class="border_box" style="margin-bottom: 13px">
