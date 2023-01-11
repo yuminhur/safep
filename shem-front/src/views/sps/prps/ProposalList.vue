@@ -300,6 +300,7 @@ export default {
 				this.ui.isActionDetailPopupOpen = true;
 			}
 		},
+
 		// 엑셀 다운로드
 		async exportFile() {
 			try {

@@ -242,6 +242,7 @@ export default {
 				this.ui.isDetailPopupOpen = true;
 			}
 		},
+
 		// 엑셀 다운로드
 		async exportFile() {
 			try {
