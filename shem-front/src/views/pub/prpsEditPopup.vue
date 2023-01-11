@@ -1,13 +1,11 @@
 <script>
 import PButton from 'primevue/button';
-import Textarea from 'primevue/textarea';
 import FileUpload from 'primevue/fileupload';
 import PImage from 'primevue/image';
 
 export default {
 	components: {
 		PButton,
-		Textarea,
 		FileUpload,
 		PImage,
 	},
@@ -130,16 +128,16 @@ export default {
 							<tr>
 								<th>신고사진</th>
 								<td colspan="5" class="report_table table_imgs">
-									<PImage
-										:src="require('@/static/img/custom/test1.jpg')"
-										alt="사진"
-										preview
-									/>
-									<PImage
-										:src="require('@/static/img/custom/test2.jpg')"
-										alt="사진"
-										preview
-									/>
+									<!--									<PImage-->
+									<!--										:src="require('@/static/img/custom/test1.jpg')"-->
+									<!--										alt="사진"-->
+									<!--										preview-->
+									<!--									/>-->
+									<!--									<PImage-->
+									<!--										:src="require('@/static/img/custom/test2.jpg')"-->
+									<!--										alt="사진"-->
+									<!--										preview-->
+									<!--									/>-->
 								</td>
 							</tr>
 							<tr>
@@ -179,9 +177,9 @@ export default {
 								<th>조치사항</th>
 								<td colspan="5" class="report_table">
 									<div style="height: 268px">
-										<Textarea
+										<PTextarea
 											placeholder="신고 내용을 자세히 기재해 주세요."
-										></Textarea>
+										></PTextarea>
 									</div>
 								</td>
 							</tr>
@@ -209,7 +207,7 @@ export default {
 										@upload="onAdvancedUpload($event)"
 										@select="onSelectedFiles"
 									>
-										<template #content="{ files, uploadedFiles }">
+										<template #content="{ files }">
 											<span v-for="file in files" :key="file">
 												<PImage
 													:src="file.objectURL"

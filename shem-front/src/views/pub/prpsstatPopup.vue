@@ -47,11 +47,11 @@
 							class="report_table table_imgs"
 							style="padding: 10px; max-height: 180px; overflow-y: auto"
 						>
-							<PImage
-								:src="require('@/static/img/custom/test1.jpg')"
-								alt="사진"
-								preview
-							/>
+							<!--							<PImage-->
+							<!--								:src="require('@/static/img/custom/test1.jpg')"-->
+							<!--								alt="사진"-->
+							<!--								preview-->
+							<!--							/>-->
 						</td>
 					</tr>
 					<tr>
