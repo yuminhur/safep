@@ -305,6 +305,8 @@ export default {
 			try {
 				const list = await this.getExcelList();
 
+				if (!list || !list.length) return;
+
 				/*
 				 * ExcelJS
 				 * https://github.com/exceljs/exceljs
