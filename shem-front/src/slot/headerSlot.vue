@@ -67,11 +67,7 @@ export default {
 		<nav>
 			<div class="t1200">
 				<ul class="menu">
-					<li
-						v-if="isShowSafetyProposal"
-						@mouseenter="onMouseEnter"
-						@mouseleave="onMouseLeave"
-					>
+					<li @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
 						<a href="#">안전신문고</a>
 						<div class="sub_menu">
 							<router-link :to="{ name: 'ProposalRegister' }">
@@ -89,8 +85,8 @@ export default {
 						<a href="#">근로자 안전특성 평가</a>
 						<div class="sub_menu">
 							<router-link to="/ses/srvy/srvyGuide/WORK_CHAR"
-								>평가하기
-							</router-link>
+								>평가하기</router-link
+							>
 							<router-link to="/ses/srvy/workCharEvlRsltSrch"
 								>결과보기
 							</router-link>
