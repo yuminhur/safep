@@ -1,6 +1,5 @@
 <script>
 import { ComUtil } from '@/utils/commonUtil.js';
-import { SessionUtil } from '@/utils/sessionUtil';
 
 export default {
 	data() {
