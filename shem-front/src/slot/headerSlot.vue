@@ -21,6 +21,13 @@ export default {
 		isSys() {
 			return this.$store.getters.roleCd === 'SYS';
 		},
+
+		isPtn() {
+  			return this.$store.getters.roleCd === 'PTN';
+		},
+
+
+
 	},
 	mounted() {
 		this.init();
@@ -56,7 +63,7 @@ export default {
 							to="/login"
 							class="navi_home"
 							style="color: #002452 !important"
-							>로그인
+							>로그인 
 						</router-link>
 						<a><span v-show="getUserNm" @click="logout">로그아웃</span></a>
 					</div>
@@ -80,7 +87,9 @@ export default {
 							</router-link>
 						</div>
 					</li>
-					<li @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
+					<li 
+						v-if="!isPtn"
+						@mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
 						<a href="#">근로자 안전특성 평가</a>
 						<div class="sub_menu">
 							<router-link to="/ses/srvy/srvyGuide/WORK_CHAR"
@@ -94,7 +103,9 @@ export default {
 							</router-link>
 						</div>
 					</li>
-					<li @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
+					<li 
+						v-if="!isPtn"
+						@mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
 						<a href="#">직무스트레스 평가</a>
 						<div class="sub_menu">
 							<router-link to="/ses/srvy/srvyGuide/JOB_STRS"
@@ -146,11 +157,9 @@ export default {
 						<div class="sub_menu">
 							<router-link to="/sys/stnd/menuMng">메뉴 관리</router-link>
 							<router-link to="/sys/stnd/roleMng">역할 관리</router-link>
-							<router-link to="/sys/stnd/menuRoleMng"
-								>메뉴 역할 관리
+							<router-link to="/sys/stnd/menuRoleMng">메뉴 역할 관리
 							</router-link>
-							<router-link to="/sys/stnd/userRoleMng"
-								>사용자 역할 관리
+							<router-link to="/sys/stnd/userRoleMng">사용자 역할 관리
 							</router-link>
 							<router-link to="/sys/stnd/cmonCdMng">공통 코드 관리</router-link>
 							<router-link to="/sys/stnd/userMng">사용자 관리</router-link>
