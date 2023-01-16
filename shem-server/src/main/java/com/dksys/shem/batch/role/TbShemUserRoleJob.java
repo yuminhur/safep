@@ -30,6 +30,9 @@ public class TbShemUserRoleJob {
         // 일반 사용자 등록
         shemDao.insert("shem.main.saveUserTbShemUserRole");
 
+        // 협력사 사용자 등록
+        shemDao.insert("shem.main.savePtnTbShemUserRole");
+
         // VIP 등록
         shemDao.insert("shem.main.saveVipTbShemUserRole");
 

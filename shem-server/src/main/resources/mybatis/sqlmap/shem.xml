@@ -360,7 +360,33 @@
                       FROM   SHEM_MAIN.TB_SHEM_USER_ROLE
                       WHERE  USER_ID = A.SOCIAL_PER_ID)
 	</insert>
-	
+
+	<insert id="savePtnTbShemUserRole">
+    INSERT INTO SHEM_MAIN.TB_SHEM_USER_ROLE
+    (
+         USER_ID
+        ,ROLE_CD
+        ,CREAT_DT
+        ,CREAT_USER_ID
+        ,UPDATE_DT
+        ,UPDATE_USER_ID
+    )
+    SELECT SOCIAL_PER_ID AS USER_ID
+          ,'PTN'        AS ROLE_CD
+          ,SYSDATE       AS CREAT_DT
+          ,'SYSTEM'      AS CREAT_USER_ID
+          ,SYSDATE       AS UPDATE_DT
+          ,'SYSTEM'      AS UPDATE_USER_ID
+    FROM   SHEM_MAIN.ORG_PERSON A
+    WHERE  1 = 1
+    AND    A.COM_ORG_ID  = 'DKS'
+    AND    A.USAGE_STATE = 'A'           --A[정상]
+    AND    A.MEM_TYPE_CD = 'PTN'
+    AND    NOT EXISTS(SELECT 1
+                      FROM   SHEM_MAIN.TB_SHEM_USER_ROLE
+                      WHERE  USER_ID = A.SOCIAL_PER_ID)
+	</insert>
+
 	<insert id="saveVipTbShemUserRole">
     INSERT INTO SHEM_MAIN.TB_SHEM_USER_ROLE
     (
