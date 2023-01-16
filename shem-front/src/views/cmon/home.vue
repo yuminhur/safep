@@ -22,14 +22,13 @@ export default {
 	},
 	computed: {
 		isPtn() {
- 			return this.$store.getters.roleCd === 'PTN';
-		} 
+			return this.$store.getters.roleCd === 'PTN';
+		},
 	},
 	mounted() {
 		this.init();
- 	},
+	},
 	methods: {
-	 
 		async init() {
 			this.params.userId = this.$route.params.userId;
 			if (this.WebUtil.isNotNull(this.params.userId)) {
@@ -43,7 +42,6 @@ export default {
 
 				await this.getLinkText('WORK_CHAR');
 				await this.getLinkText('JOB_STRS');
-
 			} else {
 				await this.getSrvyTerm('WORK_CHAR');
 				await this.getSrvyTerm('JOB_STRS');
@@ -132,7 +130,7 @@ export default {
 					/>
 				</router-link>
 			</li>
-			<li v-if="!isPtn" >
+			<li v-if="!isPtn">
 				<div>근로자 안전특성 평가</div>
 				<div>{{ srvyTerm.workChar }}</div>
 				<img src="@/static/img/custom/menu1.png" class="logo" />
@@ -144,7 +142,7 @@ export default {
 					@click="gotoLink('WORK_CHAR')"
 				/>
 			</li>
-			<li v-if="!isPtn" >
+			<li v-if="!isPtn">
 				<div>직무스트레스 평가</div>
 				<div>{{ srvyTerm.jobStrs }}</div>
 				<img :src="require('@/static/img/custom/menu2.png')" class="logo" />
