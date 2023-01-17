@@ -16,6 +16,7 @@ export default {
 				places2Options: [],
 			},
 			images: [],
+			actionImages: [],
 			proposal: null,
 			commonCode: {
 				prpsTypeCdList: [], // 신고유형
@@ -107,6 +108,9 @@ export default {
 				title: '', // 제목
 				content: '', // 신고사항
 				regDt: null,
+				actionYn: 'N',
+				actionDt: new Date(),
+				actionContent: '',
 				delYn: 'N',
 				createId: null,
 				...obj,
@@ -215,6 +219,17 @@ export default {
 		},
 		onRemoveTemplatingFile(files, removeFileCallback, i) {
 			this.images = files;
+			removeFileCallback(i);
+		},
+		onSelectedActionImages(event) {
+			const files = event.files;
+			if (files.length > 2) {
+				this.alert('조치사진은 1~2장만 업로드가 가능합니다.');
+			}
+			this.actionImages = files;
+		},
+		onRemoveActionImage(files, removeFileCallback, i) {
+			this.actionImages = files;
 			removeFileCallback(i);
 		},
 		updateInput(event, i) {
@@ -377,7 +392,7 @@ export default {
 							</td>
 						</tr>
 						<tr>
-							<th>신고사항<b>*</b></th>
+							<th>신고사항 <b>*</b></th>
 							<td colspan="3">
 								<PTextarea
 									v-model="proposal.content"
@@ -422,6 +437,103 @@ export default {
 												style="display: block"
 												@click="
 													onRemoveTemplatingFile(files, removeFileCallback, i)
+												"
+											/>
+										</span>
+									</template>
+								</PFileUpload>
+							</td>
+						</tr>
+						<!-- 조치완료 시 -->
+						<tr>
+							<th>신고자<br />조치완료<br />여부 <b>*</b></th>
+							<td colspan="3">
+								<ul class="report_type">
+									<li>
+										<PRadioButton
+											v-model="proposal.actionYn"
+											name="actionYn"
+											value="N"
+											input-id="proposal-action-n"
+										/>
+										<label
+											for="proposal-action-n"
+											style="margin-left: 5px; cursor: pointer"
+										>
+											미조치
+										</label>
+									</li>
+									<li>
+										<PRadioButton
+											v-model="proposal.actionYn"
+											name="actionYn"
+											value="Y"
+											input-id="proposal-action-y"
+										/>
+										<label
+											for="proposal-action-y"
+											style="margin-left: 5px; cursor: pointer"
+										>
+											조치완료
+										</label>
+									</li>
+								</ul>
+							</td>
+						</tr>
+						<tr v-if="proposal.actionYn === 'Y'">
+							<th>조치일자 <b>*</b></th>
+							<td colspan="3">
+								<PCalendar
+									v-model="proposal.actionDt"
+									class="period"
+									date-format="yy-mm-dd"
+									selection-mode="single"
+								/>
+							</td>
+						</tr>
+						<tr v-if="proposal.actionYn === 'Y'">
+							<th>조치사항 <b>*</b></th>
+							<td colspan="3">
+								<PTextarea
+									v-model="proposal.actionContent"
+									placeholder="조치내용 작성 시, 신고내용을 바탕으로 어떠한 조치가 이루어 졌는지 구체적으로 작성하여 주세요."
+								/>
+								<div class="txt_example">
+									ex) A4동 소화관 배관 앞에 충돌방지용 표지판을 세워두고,
+									반사테이프를 부착하였습니다. 차후에는 파이프 보호용 가드레일을
+									설치해줄 것을 건의했습니다.
+								</div>
+							</td>
+						</tr>
+						<tr v-if="proposal.actionYn === 'Y'">
+							<th>
+								조치사진 <b>*</b>
+								<br />
+								&nbsp;(1~2장)
+							</th>
+							<td colspan="3">
+								<PFileUpload
+									name="actionImages[]"
+									accept="image/jpeg, image/png"
+									:multiple="true"
+									:max-file-size="10000000"
+									:file-limit="2"
+									choose-label="파일선택"
+									:show-upload-button="false"
+									:show-cancel-button="false"
+									:invalid-file-size-message="'{0}: 파일 크기가 너무 큽니다. {1} 이하 파일을 업로드해 주세요.'"
+									:invalid-file-limit-message="'파일은 {0}개까지만 업로드 가능합니다.'"
+									@select="onSelectedActionImages"
+								>
+									<template #content="{ files, removeFileCallback }">
+										<span v-for="(file, i) in files" :key="i">
+											<PImage :src="file.objectURL" :alt="file.name" preview />
+											<PButton
+												class="p-button-text p-button-secondary p-button-rounded"
+												icon="pi pi-times"
+												style="display: block"
+												@click="
+													onRemoveActionImage(files, removeFileCallback, i)
 												"
 											/>
 										</span>
