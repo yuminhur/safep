@@ -233,7 +233,12 @@ export default {
 			this.popup.proposalSeq = data.proposalSeq;
 
 			if (data.statusCd >= '0200' && data.statusCd < '0400') {
-				this.ui.isDetailPopupOpen = true;
+				// 상세 팝업
+				if (data.selfActionYn === 'Y') {
+					this.ui.isActionDetailPopupOpen = true;
+				} else {
+					this.ui.isDetailPopupOpen = true;
+				}
 			} else if (data.statusCd >= '0400' && data.statusCd < '0500') {
 				this.ui.isActionEditPopupOpen = true;
 			} else if (data.statusCd >= '0500' && data.statusCd <= '0700') {

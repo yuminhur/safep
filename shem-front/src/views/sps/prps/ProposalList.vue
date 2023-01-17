@@ -285,7 +285,11 @@ export default {
 
 			if (data.statusCd >= '0200' && data.statusCd < '0400') {
 				// 상세 팝업
-				this.ui.isDetailPopupOpen = true;
+				if (data.selfActionYn === 'Y') {
+					this.ui.isActionDetailPopupOpen = true;
+				} else {
+					this.ui.isDetailPopupOpen = true;
+				}
 			} else if (data.statusCd >= '0400' && data.statusCd < '0500') {
 				if (
 					data.actionUserId === this.userInfo.userId ||

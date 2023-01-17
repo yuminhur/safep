@@ -3,8 +3,12 @@
 <script>
 import { SessionUtil } from '@/utils/sessionUtil';
 
+import RefusalReasonPopup from '@/views/sps/prps/popup/RefusalReasonPopup';
+
 export default {
-	components: {},
+	components: {
+		RefusalReasonPopup,
+	},
 	props: {
 		proposalSeq: {
 			type: Number,
@@ -17,6 +21,7 @@ export default {
 			item: null,
 			ui: {
 				isOrgPersonPopupOpen: false,
+				isRefusalReasonPopupOpen: false,
 			},
 		};
 	},
@@ -142,6 +147,32 @@ export default {
 		},
 		edit() {
 			this.$emit('edit');
+		},
+		// 미승인
+		refuse(refusalReason) {
+			const b = confirm('미승인하시겠습니까?');
+			if (!b) return;
+
+			const p = {
+				proposalSeq: this.item.proposalSeq,
+				statusCd: this.item.statusCd,
+				refusalReason,
+			};
+			this.doPost('/sps/api/proposal/refuse.sp', p).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						this.alert('미승인되었습니다.');
+						this.close();
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+				(error) => {
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
+				},
+			);
 		},
 		// 삭제
 		deleteProposal() {
@@ -339,6 +370,29 @@ export default {
 				style="margin-top: 10px; margin-right: 5px"
 				@click="deleteProposal"
 			/>
+			<!-- 자가조치건 확인(안전환경팀) 버튼 -->
+			<PButton
+				v-if="item.selfActionConfirmBtnYn === 'Y'"
+				label="자가조치건 확인"
+				class="p-button-sm search_btn stat_btn"
+				style="margin-right: 5px"
+				@click="updateCompleted"
+			/>
+			<!-- 자가조치건 미승인(안전환경팀) 버튼 -->
+			<PButton
+				v-if="item.rejectBtnYn === 'Y'"
+				label="미승인"
+				class="p-button-sm registration_btn"
+				style="margin-right: 5px; padding: 0.3rem 0.875rem"
+				@click="ui.isRefusalReasonPopupOpen = true"
+			/>
 		</div>
+
+		<!-- 미승인 사유 입력 팝업 -->
+		<RefusalReasonPopup
+			v-if="ui.isRefusalReasonPopupOpen"
+			@refuse="refuse"
+			@close="ui.isRefusalReasonPopupOpen = false"
+		/>
 	</div>
 </template>

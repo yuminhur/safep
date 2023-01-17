@@ -108,7 +108,7 @@ export default {
 				title: '', // 제목
 				content: '', // 신고사항
 				regDt: null,
-				actionYn: 'N',
+				selfActionYn: 'N',
 				actionDt: new Date(),
 				actionContent: '',
 				delYn: 'N',
@@ -134,6 +134,7 @@ export default {
 					formData.append(key, this.proposal[key]);
 				}
 			}
+			formData.set('actionDt', this.getDateFormat(this.proposal.actionDt));
 
 			// 이미지 사이즈/용량 줄임
 			const options = {
@@ -148,6 +149,20 @@ export default {
 				} catch (error) {
 					console.log(error);
 				}
+			}
+
+			if (this.proposal.selfActionYn === 'Y') {
+				for (const file of this.actionImages) {
+					try {
+						formData.append(
+							'actionImages',
+							await imageCompression(file, options),
+						);
+					} catch (error) {
+						console.log(error);
+					}
+				}
+			} else {
 			}
 
 			await this.doPostForm('/sps/api/proposal/register.sp', formData).then(
@@ -446,13 +461,13 @@ export default {
 						</tr>
 						<!-- 조치완료 시 -->
 						<tr>
-							<th>자가조치<br/>여부<b>*</b></th>
+							<th>자가조치<br />여부<b>*</b></th>
 							<td colspan="3">
 								<ul class="report_type">
 									<li>
 										<PRadioButton
-											v-model="proposal.actionYn"
-											name="actionYn"
+											v-model="proposal.selfActionYn"
+											name="selfActionYn"
 											value="N"
 											input-id="proposal-action-n"
 										/>
@@ -465,8 +480,8 @@ export default {
 									</li>
 									<li>
 										<PRadioButton
-											v-model="proposal.actionYn"
-											name="actionYn"
+											v-model="proposal.selfActionYn"
+											name="selfActionYn"
 											value="Y"
 											input-id="proposal-action-y"
 										/>
@@ -480,7 +495,7 @@ export default {
 								</ul>
 							</td>
 						</tr>
-						<tr v-if="proposal.actionYn === 'Y'">
+						<tr v-if="proposal.selfActionYn === 'Y'">
 							<th>조치일자 <b>*</b></th>
 							<td colspan="3">
 								<PCalendar
@@ -491,7 +506,7 @@ export default {
 								/>
 							</td>
 						</tr>
-						<tr v-if="proposal.actionYn === 'Y'">
+						<tr v-if="proposal.selfActionYn === 'Y'">
 							<th>조치사항 <b>*</b></th>
 							<td colspan="3">
 								<PTextarea
@@ -505,7 +520,7 @@ export default {
 								</div>
 							</td>
 						</tr>
-						<tr v-if="proposal.actionYn === 'Y'">
+						<tr v-if="proposal.selfActionYn === 'Y'">
 							<th>
 								조치사진 <b>*</b>
 								<br />

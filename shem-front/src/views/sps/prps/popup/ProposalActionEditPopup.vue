@@ -145,6 +145,7 @@ export default {
 					formData.append(key, this.item[key]);
 				}
 			}
+			formData.set('actionDt', this.getDateFormat(this.item.actionDt));
 
 			// 이미지 사이즈/용량 줄임
 			const options = {

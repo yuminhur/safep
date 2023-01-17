@@ -50,10 +50,6 @@ export default {
 		isShowWithdrawBtn() {
 			return this.item.withdrawBtnYn === 'Y';
 		},
-		// 미승인 버튼
-		isShowRejectBtn() {
-			return this.item.rejectBtnYn === 'Y';
-		},
 		// 조치부서 배정 버튼
 		isShowTeamAssignBtn() {
 			return this.item.actionOrgAssignBtnYn === 'Y';
@@ -398,7 +394,7 @@ export default {
 				@click="openOrgPopup"
 			/>
 			<PButton
-				v-if="isShowRejectBtn"
+				v-if="item.rejectBtnYn === 'Y'"
 				label="미승인"
 				class="p-button-sm registration_btn"
 				style="margin-right: 5px; padding: 0.3rem 0.875rem"
