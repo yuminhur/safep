@@ -446,7 +446,7 @@ export default {
 						</tr>
 						<!-- 조치완료 시 -->
 						<tr>
-							<th>조치완료<br/>여부<b>*</b></th>
+							<th>자가조치<br/>여부<b>*</b></th>
 							<td colspan="3">
 								<ul class="report_type">
 									<li>
@@ -474,7 +474,7 @@ export default {
 											for="proposal-action-y"
 											style="margin-left: 5px; cursor: pointer"
 										>
-											조치완료
+											조치
 										</label>
 									</li>
 								</ul>
