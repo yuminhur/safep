@@ -446,7 +446,7 @@ export default {
 						</tr>
 						<!-- 조치완료 시 -->
 						<tr>
-							<th>신고자<br />조치완료<br />여부 <b>*</b></th>
+							<th>조치완료<br/>여부<b>*</b></th>
 							<td colspan="3">
 								<ul class="report_type">
 									<li>
