@@ -12,13 +12,19 @@
 			COM_ORG_ID, ORG_ID, ORG_NM, EMAIL, STATUS_CD,
 			TEAM_NM, CONTACT_NUMBER, PRPS_TYPE_CD, PLACE1_CD,
 			PLACE2_CD, PLACE_DETAIL, TITLE, CONTENT,
-			SAFETY_TEAM_ORG_ID, SAFETY_TEAM_ORG_NM, CREATE_ID
+			SELF_ACTION_YN,
+			SAFETY_TEAM_ORG_ID, SAFETY_TEAM_ORG_NM, ACTION_ORG_ID, ACTION_ORG_NM,
+		    ACTION_USER_ID, ACTION_USER_NM, ACTION_DT, ACTION_CONTENT,
+		    CREATE_ID
 		) VALUES (
 			#{newSeq}, #{sessionUserId}, #{sessionUserNm}, #{empNo},
 			#{comOrgId}, #{orgId}, #{orgNm}, #{email}, #{statusCd},
 			#{teamNm}, #{contactNumber}, #{prpsTypeCd}, #{place1Cd},
 			#{place2Cd}, #{placeDetail}, #{title}, #{content},
-			#{safetyTeamOrgId}, #{safetyTeamOrgNm}, #{sessionUserId}
+		    #{selfActionYn},
+			#{safetyTeamOrgId}, #{safetyTeamOrgNm}, #{actionOrgId}, #{actionOrgNm},
+			#{actionUserId}, #{actionUserNm}, #{actionDt}, #{actionContent},
+		    #{sessionUserId}
 		)
 	</insert>
 
@@ -166,6 +172,7 @@
 				   P.PLACE2_CD,
 				   P.PLACE_DETAIL,
 				   P.TITLE,
+				   P.SELF_ACTION_YN,
 				   TO_CHAR(P.REG_DT, 'YYYY-MM-DD') AS REG_DT,
 				   P.SAFETY_TEAM_ORG_ID,
 				   P.SAFETY_TEAM_ORG_NM,
@@ -335,6 +342,7 @@
 				P.PLACE_DETAIL,
 				P.TITLE,
 				P.CONTENT,
+				P.SELF_ACTION_YN,
 				TO_CHAR(P.REG_DT, 'YYYY-MM-DD') AS REG_DT,
 				P.REFUSAL_REASON,
 				P.SAFETY_TEAM_ORG_ID,
@@ -364,7 +372,9 @@
 				CASE WHEN P.STATUS_CD &gt;= '0300' AND P.STATUS_CD &lt; '0400' AND (P.SAFETY_TEAM_ORG_ID = #{sessionOrgId} OR ${sessionIsSafetyEnvHeadTeam} = 1) THEN 'Y' ELSE 'N'
 				END AS ACTION_ORG_CHANGE_BTN_YN,
 				CASE WHEN P.STATUS_CD &gt;= '0400' AND P.STATUS_CD &lt; '0500' AND (P.SAFETY_TEAM_ORG_ID = #{sessionOrgId} OR P.ACTION_ORG_ID = #{sessionOrgId} OR ${sessionIsSafetyEnvHeadTeam} = 1) THEN 'Y' ELSE 'N'
-				END AS ACTION_USER_CHANGE_BTN_YN
+				END AS ACTION_USER_CHANGE_BTN_YN,
+				CASE WHEN P.STATUS_CD = '0200' AND P.SELF_ACTION_YN = 'Y' AND (P.SAFETY_TEAM_ORG_ID = #{sessionOrgId} OR ${sessionIsSafetyEnvHeadTeam} = 1) THEN 'Y' ELSE 'N'
+				END AS SELF_ACTION_CONFIRM_BTN_YN
 		 FROM SHEM_SAFETY.PROPOSAL P
 		  WHERE	P.PROPOSAL_SEQ = #{proposalSeq}
 			AND P.DEL_YN = 'N'
@@ -437,7 +447,7 @@
 	<update id="updateActionDetail">
 		 UPDATE	SHEM_SAFETY.PROPOSAL SET
 				STATUS_CD = '0500',
-				ACTION_DT = CURRENT_TIMESTAMP,
+				ACTION_DT = #{actionDt},
 				ACTION_CONTENT = #{actionContent},
 				UPDATE_DT = CURRENT_TIMESTAMP,
 				UPDATE_ID = #{sessionUserId}

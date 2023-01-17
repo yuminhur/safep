@@ -44,7 +44,7 @@ public class ProposalServiceImpl implements ProposalService {
 
     // 신고 등록
     @Override
-    public void register(Map<String, Object> paramMap, MultipartFile[] images) throws BizException {
+    public void register(Map<String, Object> paramMap, MultipartFile[] images, MultipartFile[] actionImages) throws BizException {
         String place1Cd = (String) paramMap.get("place1Cd");
         String orgId = (String) paramMap.get("orgId");
 
@@ -84,7 +84,7 @@ public class ProposalServiceImpl implements ProposalService {
         paramMap.put("safetyTeamOrgId", safetyTeamOrgId);
         paramMap.put("safetyTeamOrgNm", safetyTeamOrgNm);
 
-        dao.insert("proposal.register", paramMap);
+        this.dao.insert("proposal.register", paramMap);
         long seq = Long.valueOf(paramMap.get("newSeq").toString());
 
         log.debug("#### seq: {}", seq);
@@ -97,6 +97,20 @@ public class ProposalServiceImpl implements ProposalService {
                 map.put("userId", paramMap.get("userId"));
 
                 dao.insert("proposal.registerImage", map);
+            }
+        }
+
+        boolean isAction = "Y".equals((String) paramMap.get("selfActionYn"));
+        if (isAction) {
+            if (actionImages != null && actionImages.length > 0) {
+                List<Map<String, Object>> imageList = this.fileService.uploadImages(actionImages);
+                for (Map<String, Object> map : imageList) {
+                    map.put("proposalSeq", seq);
+                    map.put("typeCd", "20");
+                    map.put("userId", paramMap.get("userId"));
+
+                    this.dao.insert("proposal.registerImage", map);
+                }
             }
         }
     }

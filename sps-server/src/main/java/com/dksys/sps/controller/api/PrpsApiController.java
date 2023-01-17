@@ -35,7 +35,7 @@ public class PrpsApiController {
             @ApiResponse(responseCode = "500", description = "INTERNAL SERVER ERROR !!")
     })
     @PostMapping(value = "register.sp")
-    public ApiRtnMsg<Map<String, Object>> register(@RequestParam Map<String, Object> paramMap, @RequestPart MultipartFile[] images) throws BizException {
+    public ApiRtnMsg<Map<String, Object>> register(@RequestParam Map<String, Object> paramMap, @RequestPart MultipartFile[] images, @RequestPart MultipartFile[] actionImages) throws BizException {
 
 //        LocalDateTime now = LocalDateTime.now(ZoneId.of("Asia/Seoul"));
 //        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
@@ -54,9 +54,24 @@ public class PrpsApiController {
 
         paramMap.put("userId", session.getUserId());
 
+        boolean isAction = "Y".equals(paramMap.get("selfActionYn"));
+        if (isAction) {
+            paramMap.put("actionOrgId", paramMap.get("orgId"));
+            paramMap.put("actionOrgNm", paramMap.get("orgNm"));
+            paramMap.put("actionUserId", paramMap.get("userId"));
+            paramMap.put("actionUserNm", paramMap.get("userNm"));
+        } else {
+            paramMap.put("actionOrgId", null);
+            paramMap.put("actionOrgNm", null);
+            paramMap.put("actionUserId", null);
+            paramMap.put("actionUserNm", null);
+            paramMap.put("actionDt", null);
+            paramMap.put("actionContent", null);
+        }
+
         log.debug("#### 신고 등록 paramMap: \n{}", paramMap);
 
-        this.service.register(paramMap, images);
+        this.service.register(paramMap, images, actionImages);
 
         ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
         return rtnMsg;

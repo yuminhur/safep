@@ -10,7 +10,7 @@ public interface ProposalService {
 
     Map<String, String> getAppInfo();
 
-    void register(Map<String, Object> paramMap, MultipartFile[] images) throws BizException;
+    void register(Map<String, Object> paramMap, MultipartFile[] images, MultipartFile[] actionImages) throws BizException;
 
     Map<String, Object> getStepStatus(Map<String, Object> paramMap) throws BizException;
 
