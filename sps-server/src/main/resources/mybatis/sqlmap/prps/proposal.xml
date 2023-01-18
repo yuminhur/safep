@@ -23,7 +23,7 @@
 			#{place2Cd}, #{placeDetail}, #{title}, #{content},
 		    #{selfActionYn},
 			#{safetyTeamOrgId}, #{safetyTeamOrgNm}, #{actionOrgId}, #{actionOrgNm},
-			#{actionUserId}, #{actionUserNm}, #{actionDt}, #{actionContent},
+			#{actionUserId}, #{actionUserNm}, NVL(#{actionDt}, CURRENT_TIMESTAMP), #{actionContent},
 		    #{sessionUserId}
 		)
 	</insert>
