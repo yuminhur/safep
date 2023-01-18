@@ -447,7 +447,7 @@
 	<update id="updateActionDetail">
 		 UPDATE	SHEM_SAFETY.PROPOSAL SET
 				STATUS_CD = '0500',
-				ACTION_DT = #{actionDt},
+				ACTION_DT = NVL(#{actionDt}, CURRENT_TIMESTAMP),
 				ACTION_CONTENT = #{actionContent},
 				UPDATE_DT = CURRENT_TIMESTAMP,
 				UPDATE_ID = #{sessionUserId}
@@ -462,9 +462,13 @@
 		WHERE	PROPOSAL_SEQ = #{proposalSeq}
 	</update>
 
-	<update id="updateCompleted">
+	<update id="updateToComplete">
 		UPDATE SHEM_SAFETY.PROPOSAL SET
 				STATUS_CD = '0700',
+		        <if test='selfActionYn == "Y"'>
+				SAFETY_TEAM_USER_ID = #{sessionUserId},
+				SAFETY_TEAM_USER_NM = #{sessionUserNm},
+				</if>
 				COMPLETE_DT = CURRENT_TIMESTAMP,
 				UPDATE_DT = CURRENT_TIMESTAMP,
 				UPDATE_ID = #{sessionUserId}
