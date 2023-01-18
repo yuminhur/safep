@@ -77,8 +77,21 @@ public class MybatisAop {
                 param.put("creatUserId", sessionUserId);
                 param.put("updateUserId", sessionUserId);
 
-                boolean b = GEUtil.isAdmin() || GEUtil.isOper() || "minseok1.kim".equals(sessionUserId) || "DKS50143379".equals(sessionOrgId);
-                param.put("sessionIsSafetyEnvHeadTeam", b ? 1 : 0);
+                /* 안전 신문고 권한 */
+                // 안전환경기획팀
+                boolean isSafetyEnvHeadTeam = GEUtil.isAdmin() || GEUtil.isOper() || "minseok1.kim".equals(sessionUserId) || "DKS50143379".equals(sessionOrgId);
+                param.put("sessionIsSafetyEnvHeadTeam", isSafetyEnvHeadTeam ? 1 : 0);
+
+                // 사업장 안전환경팀
+                List<String> safetyTeamList = Arrays.asList("DKS10005050", "DKS10005113", "DKS10005135", "DKS50095884"
+                        , "DKS50106510", "DKS50149869", "DKS50106535");
+                boolean isSafetyEnvTeam = isSafetyEnvHeadTeam || safetyTeamList.contains(sessionOrgId);
+                param.put("sessionIsSafetyEnvTeam", isSafetyEnvTeam ? 1 : 0);
+
+                // 사업장 안전환경팀과 동일한 조회권한(협력사용)
+                boolean isObserver = GEUtil.hasRole("PRPS_OBSERVER");
+                param.put("sessionIsObserver", isObserver ? 1 : 0);
+                /* end 안전 신문고 권한 */
 
                 BoundSql bSql = stmt.getBoundSql(param);
                 List<ParameterMapping> params = bSql.getParameterMappings();

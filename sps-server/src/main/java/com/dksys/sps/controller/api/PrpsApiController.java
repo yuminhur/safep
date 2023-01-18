@@ -11,9 +11,11 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
+import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.time.LocalDate;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -37,10 +39,6 @@ public class PrpsApiController {
     @PostMapping(value = "register.sp")
     public ApiRtnMsg<Map<String, Object>> register(@RequestParam Map<String, Object> paramMap, @RequestPart MultipartFile[] images, @RequestPart MultipartFile[] actionImages) throws BizException {
 
-//        LocalDateTime now = LocalDateTime.now(ZoneId.of("Asia/Seoul"));
-//        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
-//        String nowText = now.format(dtf);
-
         SessionVO session = GEUtil.getSessionVO();
 
         log.debug("#### 신고 등록 session: {}", session);
@@ -60,6 +58,10 @@ public class PrpsApiController {
             paramMap.put("actionOrgNm", paramMap.get("orgNm"));
             paramMap.put("actionUserId", paramMap.get("userId"));
             paramMap.put("actionUserNm", paramMap.get("userNm"));
+            if (StringUtils.isEmpty(paramMap.get("actionDt"))) {
+                LocalDate date = LocalDate.now();
+                paramMap.put("actionDt", date.toString());
+            }
         } else {
             paramMap.put("actionOrgId", null);
             paramMap.put("actionOrgNm", null);
