@@ -46,21 +46,9 @@ export default {
 				this.userInfo.safetyEnvTeamPlace1Cds.includes(this.item.place1Cd)
 			);
 		},
-		// 신고 철회 버튼
-		isShowWithdrawBtn() {
-			return this.item.withdrawBtnYn === 'Y';
-		},
-		// 조치부서 배정 버튼
-		isShowTeamAssignBtn() {
-			return this.item.actionOrgAssignBtnYn === 'Y';
-		},
-		// 조치자 지정 버튼
-		isShowUserAssignBtn() {
-			return this.item.actionUserAssignBtnYn === 'Y';
-		},
 	},
 	mounted() {
-		// console.log(this.userInfo);
+		console.log(this.userInfo);
 		this.getDetail();
 	},
 	methods: {
@@ -380,14 +368,14 @@ export default {
 			</table>
 
 			<PButton
-				v-if="isShowWithdrawBtn"
+				v-if="item.withdrawBtnYn === 'Y'"
 				label="신고철회"
 				class="p-button-sm search_btn stat_btn"
 				style="margin-right: 5px"
 				@click="withdraw"
 			/>
 			<PButton
-				v-if="isShowTeamAssignBtn"
+				v-if="item.actionOrgAssignBtnYn === 'Y'"
 				label="조치부서 배정"
 				class="p-button-sm search_btn stat_btn"
 				style="margin-right: 5px"
@@ -401,7 +389,7 @@ export default {
 				@click="ui.isRefusalReasonPopupOpen = true"
 			/>
 			<PButton
-				v-if="isShowUserAssignBtn"
+				v-if="item.actionUserAssignBtnYn === 'Y'"
 				label="조치자 지정"
 				class="p-button-sm search_btn stat_btn"
 				style="margin-right: 5px"

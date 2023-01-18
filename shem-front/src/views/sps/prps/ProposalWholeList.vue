@@ -53,6 +53,9 @@ export default {
 		};
 	},
 	computed: {
+		roleCd() {
+			return this.$store.getters.roleCd === 'SYS';
+		},
 		userInfo() {
 			return SessionUtil.getUserInfo();
 		},
@@ -111,7 +114,10 @@ export default {
 					'PRPS_STEP_CD',
 					this.commonCode.prpsStepCdList,
 					() => {
-						if (this.userInfo.isSafetyEnvHeadTeam) {
+						if (
+							this.userInfo.isSafetyEnvTeam ||
+							this.$store.getters.roleCd === 'PRPS_OBSERVER'
+						) {
 							this.commonCode.prpsStepCdList.push({
 								cdNm: '신고철회',
 								cdVal: '90',

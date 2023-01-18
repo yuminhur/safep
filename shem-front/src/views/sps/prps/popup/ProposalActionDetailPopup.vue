@@ -117,19 +117,19 @@ export default {
 				},
 			);
 		},
-		// 안전환경팀 승인
-		async updateCompleted() {
-			const b = confirm(`승인하시겠습니까?`);
+		// 안전환경팀 확인
+		async updateToComplete() {
+			const b = confirm(`확인하시겠습니까?`);
 			if (!b) return;
 
 			const p = {
 				proposalSeq: this.item.proposalSeq,
 			};
 
-			await this.doPost('/sps/api/proposal/updateCompleted.sp', p).then(
+			await this.doPost('/sps/api/proposal/updateToComplete.sp', p).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
-						this.alert('승인되었습니다.');
+						this.alert('확인되었습니다.');
 						this.close();
 					} else {
 						this.alert(response.data.rtnMsg);
@@ -353,7 +353,7 @@ export default {
 				label="확인"
 				class="p-button-sm search_btn stat_btn"
 				style="margin-right: 5px"
-				@click="updateCompleted"
+				@click="updateToComplete"
 			/>
 			<!-- 조치자 수정 버튼 -->
 			<PButton
@@ -363,20 +363,13 @@ export default {
 				style="margin: 0px 5px; padding: 0.3rem 0.875rem"
 				@click="edit"
 			/>
-			<PButton
-				v-if="item.deleteBtnYn === 'Y'"
-				label="삭제"
-				class="p-button-sm search_btn stat_btn"
-				style="margin-top: 10px; margin-right: 5px"
-				@click="deleteProposal"
-			/>
 			<!-- 자가조치건 확인(안전환경팀) 버튼 -->
 			<PButton
 				v-if="item.selfActionConfirmBtnYn === 'Y'"
 				label="자가조치건 확인"
 				class="p-button-sm search_btn stat_btn"
 				style="margin-right: 5px"
-				@click="updateCompleted"
+				@click="updateToComplete"
 			/>
 			<!-- 자가조치건 미승인(안전환경팀) 버튼 -->
 			<PButton
@@ -385,6 +378,13 @@ export default {
 				class="p-button-sm registration_btn"
 				style="margin-right: 5px; padding: 0.3rem 0.875rem"
 				@click="ui.isRefusalReasonPopupOpen = true"
+			/>
+			<PButton
+				v-if="item.deleteBtnYn === 'Y'"
+				label="삭제"
+				class="p-button-sm search_btn stat_btn"
+				style="margin-top: 10px; margin-right: 5px"
+				@click="deleteProposal"
 			/>
 		</div>
 
