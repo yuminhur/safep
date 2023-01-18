@@ -199,9 +199,9 @@ public class PrpsApiController {
         return rtnMsg;
     }
 
-    @PostMapping(value = "updateCompleted.sp")
-    public ApiRtnMsg<Map<String, Object>> updateCompleted(@RequestBody Map<String, Object> paramMap) throws BizException {
-        this.service.updateCompleted(paramMap);
+    @PostMapping(value = "updateToComplete.sp")
+    public ApiRtnMsg<Map<String, Object>> updateToComplete(@RequestBody Map<String, Object> paramMap) throws BizException {
+        this.service.updateToComplete(paramMap);
 
         ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
         return rtnMsg;

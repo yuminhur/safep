@@ -34,7 +34,7 @@ public interface ProposalService {
 
     void updateActionOrgApproved(Map<String, Object> paramMap) throws BizException;
 
-    void updateCompleted(Map<String, Object> paramMap) throws BizException;
+    void updateToComplete(Map<String, Object> paramMap) throws BizException;
 
     void deleteProposal(Map<String, Object> paramMap) throws BizException;
 

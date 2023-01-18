@@ -240,16 +240,20 @@ public class ProposalServiceImpl implements ProposalService {
 
     // 안전환경팀 승인
     @Override
-    public void updateCompleted(Map<String, Object> paramMap) throws BizException {
+    public void updateToComplete(Map<String, Object> paramMap) throws BizException {
         Long proposalSeq = Long.valueOf(paramMap.get("proposalSeq").toString());
 
-        dao.update("proposal.updateCompleted", paramMap);
-        this.insertProposalStatusHistory(proposalSeq, "0600", "0700");
+        Map<String, Object> detail = this.dao.selectOne("proposal.getDetail", paramMap);
+
+        Map<String, Object> completeMap = new HashMap<>();
+        completeMap.put("proposalSeq", proposalSeq);
+        completeMap.put("selfActionYn", detail.get("selfActionYn"));
+
+        this.dao.update("proposal.updateToComplete", completeMap);
+        this.insertProposalStatusHistory(proposalSeq, "Y".equals(detail.get("selfActionYn")) ? "0200" : "0600", "0700");
 
         // 완료 메일/챗봇 발송
         try {
-            Map<String, Object> detail = dao.selectOne("proposal.getDetail", paramMap);
-
             Map<String, Object> param = new HashMap<>();
             param.put("sysDivCd", "SPS");
             param.put("userId", (String) detail.get("userId"));
