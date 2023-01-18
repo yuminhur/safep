@@ -23,6 +23,7 @@ import org.springframework.util.StringUtils;
 import javax.annotation.Resource;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
@@ -147,11 +148,19 @@ public class AuthServiceImpl implements AuthService {
 
             // 안전신문고 > 안전환경팀 권한을 가지고 있는 공장 목록
             {
+                String userId = userInfo.getUserId();
                 String orgId = userInfo.getOrgId();
                 List<String> safetyEnvTeamPlace1Cds = new ArrayList<>();
-                if ("SYS".equals(roleCd)
+
+                if ("PRPS_OBSERVER".equals(roleCd)) {
+                    // 부산공장 협력사 중 안전환경팀과 동일 수준의 조회 권한 부여
+                    List<String> busanObservers = Arrays.asList("giyoon.chun.ptn", "youngwon.seo.ptn");
+                    if (busanObservers.contains(userId)) {
+                        userInfo.setPrpsPlace1Cd("1600");
+                    }
+                } else if ("SYS".equals(roleCd)
                         || "OPER".equals(roleCd)
-                        || "minseok1.kim".equals(userInfo.getUserId())
+                        || "minseok1.kim".equals(userId)
                         || "DKS50143379".equals(orgId)) {
                     // 김민석 과장님 슈퍼권한 요청.(2023.04월 정도 이후 삭제)
                     // 본사 -> 안전환경기획팀(본사)
@@ -169,8 +178,8 @@ public class AuthServiceImpl implements AuthService {
                 } else if ("DKS50095884".equals(orgId)) {
                     // 당진공장 -> 안전환경팀(당진)
                     safetyEnvTeamPlace1Cds.add("1500");
-                } else if ("DKS50106510".equals(orgId)) {
-                    // 부산공장 -> 안전환경팀(부산)
+                } else if ("DKS50106510".equals(orgId) || "DKS50106535".equals(orgId)) {
+                    // 부산공장 -> 안전환경팀(부산), 안전조
                     safetyEnvTeamPlace1Cds.add("1600");
                 } else if ("DKS50149869".equals(orgId)) {
                     // 도성센터 -> 빌딩솔루션생산팀
