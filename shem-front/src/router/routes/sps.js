@@ -19,6 +19,16 @@ export default [
 		},
 	},
 	{
+		// 사업장 신고현황 통계
+		path: '/sps/proposal/statistics',
+		name: 'ProposalStatistics',
+		component: () => import('@/views/sps/prps/ProposalStatistics.vue'),
+		meta: {
+			requiresAuth: true,
+			menuNo: 'P100040',
+		},
+	},
+	{
 		// 나의 신고현황
 		path: '/sps/proposal/list',
 		name: 'ProposalList',
