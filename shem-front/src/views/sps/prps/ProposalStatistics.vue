@@ -18,6 +18,7 @@ export default {
 		const now = new Date();
 		return {
 			ui: {},
+			// 도넛 차트
 			doughnutChart: {
 				type: 'doughnut',
 				data: {
@@ -31,6 +32,7 @@ export default {
 				},
 				options: {
 					responsive: true,
+					maintainAspectRatio: false,
 					plugins: {
 						legend: {
 							display: false,
@@ -48,6 +50,15 @@ export default {
 								},
 							],
 						},
+					},
+					layout: {
+						padding: 20,
+						// padding: {
+						// 	top: 20,
+						// 	bottom: 20,
+						// 	left: 20,
+						// 	right: 20,
+						// },
 					},
 				},
 			},
@@ -82,46 +93,42 @@ export default {
 					],
 				},
 				options: {
+					responsive: true,
+					maintainAspectRatio: false,
 					datasets: {
 						bar: {
-							barPercentage: 0.7,
+							barPercentage: 0.66,
 						},
 					},
 					plugins: {
 						legend: {
 							display: true,
-							// title: {
-							// 	display: true,
-							// 	padding: 10,
-							// },
-							// labels: {
-							// 	padding: 20,
-							// },
-						},
-						title: {
-							display: false,
 						},
 					},
-					responsive: true,
+					layout: {
+						padding: 20,
+						// padding: {
+						// 	top: 20,
+						// 	bottom: 20,
+						// 	left: 20,
+						// 	right: 20,
+						// },
+					},
 					scales: {
 						x: {
 							stacked: true,
-							// display: false,
 							grid: {
 								display: false,
-								// drawBorder: BORDER,
-								// drawOnChartArea: CHART_AREA,
-								// drawTicks: TICKS,
 							},
 						},
 						y: {
 							stacked: true,
-							ticks: {
-								display: false,
-							},
 							grid: {
 								display: true,
 								drawBorder: false,
+							},
+							ticks: {
+								display: false,
 							},
 						},
 					},
@@ -333,7 +340,7 @@ export default {
 						전체 사업장 합산
 					</div>
 					<div class="chart_cont">
-						<div style="width: 300px; height: 300px; padding: 30px">
+						<div style="width: 300px; height: 400px">
 							<vue3-chart-js v-bind="{ ...doughnutChart }" />
 						</div>
 					</div>
@@ -345,7 +352,7 @@ export default {
 						사업장 별 통계
 					</div>
 					<div class="chart_cont">
-						<div style="width: 100%; height: 100%; padding: 10px 30px">
+						<div style="width: 100%; height: 400px">
 							<vue3-chart-js v-bind="{ ...stackedBarChart }" />
 						</div>
 					</div>
