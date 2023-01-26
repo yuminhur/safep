@@ -387,7 +387,7 @@ export default {
 
 <template>
 	<div class="w1800 center">
-		<div class="border_box_n">
+		<div class="border_box">
 			<div class="tit_d">사업장 신고현황 통계</div>
 			<div class="chart_wrap1">
 				<div class="chart_box">
@@ -395,10 +395,21 @@ export default {
 						<img src="@/static/img/custom/calculator_icon.png" />
 						전체 사업장 합산
 					</div>
-					<div class="chart_cont">
-						<div style="width: 300px; height: 400px">
+					<div class="chart_cont doughnut">
+						<div class="doughnut_chart" style="width: 300px;height: 330px;margin-left:2%;">
 							<vue3-chart-js v-bind="{ ...doughnutChart }" />
 						</div>
+						<ul class="doughnut_legend">
+							<li>
+								<b>접수</b> : 총 2300건
+							</li>
+							<li>
+								<b>조치</b> : 총 3402건
+							</li>
+							<li>
+								<b>완료</b> : 총 9817건
+							</li>
+						</ul>
 					</div>
 				</div>
 				<div class="chart_box">
@@ -407,7 +418,7 @@ export default {
 						사업장 별 통계
 					</div>
 					<div class="chart_cont">
-						<div style="width: 100%; height: 400px">
+						<div style="width: 100%; height: 330px">
 							<vue3-chart-js v-bind="{ ...stackedBarChart }" />
 						</div>
 					</div>

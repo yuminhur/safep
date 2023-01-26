@@ -549,6 +549,15 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 
 /*사업장 신고현황 통계 차트*/
 .status_chart {width:60%;height:200px;margin-bottom:10px;margin:auto;}
+.doughnut {display:flex;position:relative;}
+.doughnut_chart {overflow:auto}
+.doughnut_legend {width:120px;height:85px;font-size:14px;margin-left:5%;margin-top:25%;/*position:absolute;left:62%;top:38%;*/}
+.doughnut_legend li {position: relative; padding-left:8px;}
+.doughnut_legend li::before {position: absolute; left:0; top:0.55em; border-radius:100%; width:8px; height:8px; content: ''; overflow:hidden;}
+.doughnut_legend li:nth-child(2) {margin:12px 0px;}
+.doughnut_legend li:first-child::before {background-color:#D4D9E1;}
+.doughnut_legend li:nth-child(2)::before {background-color:#8F9DB0;}
+.doughnut_legend li:last-child::before {background-color:#052046;}
 
 /*사업장 신고현황 통계 차트 디테일*/
 .statsdetail_wrap {display:flex;width:100%;justify-content: space-between;}
