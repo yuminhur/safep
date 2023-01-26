@@ -3,26 +3,129 @@
 <script>
 import { SessionUtil } from '@/utils/sessionUtil.js';
 
-import DoughnutChart from '@/components/chart/doughnutChart.vue';
 import BarLineChart from '@/components/chart/barLineChart.vue';
-import ChartDataLabels from 'chartjs-plugin-datalabels';
 import Vue3ChartJs from '@j-t-mcc/vue3-chartjs';
+import doughnutlabel from 'chartjs-plugin-doughnutlabel-v3';
 
-Vue3ChartJs.registerGlobalPlugins([ChartDataLabels]);
+Vue3ChartJs.registerGlobalPlugins([doughnutlabel]);
 
 export default {
 	components: {
-		DoughnutChart,
 		BarLineChart,
+		Vue3ChartJs,
 	},
 	data() {
 		const now = new Date();
 		return {
 			ui: {},
 			doughnutChart: {
-				title: '',
-				data: null,
-				options: null,
+				type: 'doughnut',
+				data: {
+					labels: ['접수', '조치', '완료'],
+					datasets: [
+						{
+							data: [542, 234, 105],
+							backgroundColor: ['#002452', '#99A7BA', '#D9DEE5'],
+						},
+					],
+				},
+				options: {
+					responsive: true,
+					plugins: {
+						legend: {
+							display: false,
+						},
+						doughnutLabel: {
+							labels: [
+								{
+									text: 'Total',
+									color: '#333333',
+									font: {
+										size: '14',
+										family: 'Arial, Helvetica, sans-serif',
+										weight: 'bold',
+									},
+								},
+							],
+						},
+					},
+				},
+			},
+			stackedBarChart: {
+				type: 'bar',
+				data: {
+					labels: [
+						'본사',
+						'인천공장',
+						'부산공장',
+						'당진공장',
+						'포항공장',
+						'신평공장',
+						'도성센터',
+					],
+					datasets: [
+						{
+							label: '접수',
+							data: [30, 33, 44, 30, 30, 91, 77],
+							backgroundColor: '#D9DEE5',
+						},
+						{
+							label: '조치',
+							data: [30, 11, 30, 30, 61, 30, 2],
+							backgroundColor: '#99A7BA',
+						},
+						{
+							label: '완료',
+							data: [40, 30, 22, 30, 30, 30, 30],
+							backgroundColor: '#002452',
+						},
+					],
+				},
+				options: {
+					datasets: {
+						bar: {
+							barPercentage: 0.7,
+						},
+					},
+					plugins: {
+						legend: {
+							display: true,
+							// title: {
+							// 	display: true,
+							// 	padding: 10,
+							// },
+							// labels: {
+							// 	padding: 20,
+							// },
+						},
+						title: {
+							display: false,
+						},
+					},
+					responsive: true,
+					scales: {
+						x: {
+							stacked: true,
+							// display: false,
+							grid: {
+								display: false,
+								// drawBorder: BORDER,
+								// drawOnChartArea: CHART_AREA,
+								// drawTicks: TICKS,
+							},
+						},
+						y: {
+							stacked: true,
+							ticks: {
+								display: false,
+							},
+							grid: {
+								display: true,
+								drawBorder: false,
+							},
+						},
+					},
+				},
 			},
 			barChart: {
 				title: '바차트 타이틀',
@@ -68,7 +171,7 @@ export default {
 	methods: {
 		async init() {
 			// await this.initData();
-			this.updateDoughnutChartData();
+			// this.updateDoughnutChartData();
 			this.aaa();
 		},
 		async initData() {
@@ -229,14 +332,10 @@ export default {
 						<img src="@/static/img/custom/calculator_icon.png" />
 						전체 사업장 합산
 					</div>
-					<div class="chart_cont" style="height: 400px">
-						<DoughnutChart
-							ref="refDoughnutChart"
-							:title="doughnutChart.title"
-							:chartdata="doughnutChart.data"
-							:options="doughnutChart.options"
-						>
-						</DoughnutChart>
+					<div class="chart_cont">
+						<div style="width: 300px; height: 300px; padding: 30px">
+							<vue3-chart-js v-bind="{ ...doughnutChart }" />
+						</div>
 					</div>
 				</div>
 
@@ -245,7 +344,11 @@ export default {
 						<img src="@/static/img/custom/chart_icon.png" />
 						사업장 별 통계
 					</div>
-					<div class="chart_cont"></div>
+					<div class="chart_cont">
+						<div style="width: 100%; height: 100%; padding: 10px 30px">
+							<vue3-chart-js v-bind="{ ...stackedBarChart }" />
+						</div>
+					</div>
 				</div>
 			</div>
 
@@ -254,9 +357,9 @@ export default {
 					<div class="chart_tit">
 						<img src="@/static/img/custom/office_icon.png" />
 						본사
-						<a href="#"
-							><img src="@/static/img/custom/zoom_in.png" class="detail_btn"
-						/></a>
+						<a href="#">
+							<img src="@/static/img/custom/zoom_in.png" class="detail_btn" />
+						</a>
 					</div>
 					<div class="chart_cont">
 						<div class="status_chart">
