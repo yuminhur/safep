@@ -3,22 +3,21 @@
 <script>
 import { SessionUtil } from '@/utils/sessionUtil.js';
 
-import BarLineChart from '@/components/chart/barLineChart.vue';
 import Vue3ChartJs from '@j-t-mcc/vue3-chartjs';
-import doughnutlabel from 'chartjs-plugin-doughnutlabel-v3';
+import doughnutLabel from 'chartjs-plugin-doughnutlabel-v3';
+import ChartDataLabels from 'chartjs-plugin-datalabels';
 
-Vue3ChartJs.registerGlobalPlugins([doughnutlabel]);
+Vue3ChartJs.registerGlobalPlugins([doughnutLabel, ChartDataLabels]);
 
 export default {
 	components: {
-		BarLineChart,
 		Vue3ChartJs,
 	},
 	data() {
 		const now = new Date();
 		return {
 			ui: {},
-			// 도넛 차트
+			// 전체 사업장 합산(도넛 차트)
 			doughnutChart: {
 				type: 'doughnut',
 				data: {
@@ -62,6 +61,7 @@ export default {
 					},
 				},
 			},
+			// 사업장 별 통계(스택 바 차트)
 			stackedBarChart: {
 				type: 'bar',
 				data: {
@@ -134,11 +134,67 @@ export default {
 					},
 				},
 			},
+			// 공장별 바 차트
 			barChart: {
-				title: '바차트 타이틀',
-				data: null,
-				options: null,
-				showYn: false,
+				type: 'bar',
+				data: {
+					labels: ['접수', '조치', '완료'],
+					datasets: [
+						{
+							data: [110, 20, 50],
+							backgroundColor: ['#D9DEE5'],
+							// barThickness: 35,
+							// datalabels: {
+							// 	color: '#383737',
+							// 	anchor: 'end',
+							// 	align: 'top',
+							// 	offset: 2,
+							// },
+							// order: 1,
+						},
+					],
+				},
+				options: {
+					responsive: true,
+					maintainAspectRatio: false,
+					datasets: {
+						// bar: {
+						// 	barPercentage: 0.66,
+						// },
+					},
+					plugins: {
+						legend: {
+							display: false,
+						},
+					},
+					layout: {
+						// padding: 20,
+						padding: {
+							top: 30,
+							bottom: 20,
+							// left: 20,
+							// right: 20,
+						},
+					},
+					scales: {
+						x: {
+							stacked: true,
+							grid: {
+								display: false,
+							},
+						},
+						y: {
+							stacked: true,
+							grid: {
+								display: true,
+								drawBorder: false,
+							},
+							ticks: {
+								display: false,
+							},
+						},
+					},
+				},
 			},
 			list: [],
 			searchParam: {
@@ -179,7 +235,7 @@ export default {
 		async init() {
 			// await this.initData();
 			// this.updateDoughnutChartData();
-			this.aaa();
+			// this.aaa();
 		},
 		async initData() {
 			this.searchParam.place1Cd = this.userInfo.prpsPlace1Cd;
@@ -345,7 +401,6 @@ export default {
 						</div>
 					</div>
 				</div>
-
 				<div class="chart_box">
 					<div class="chart_tit">
 						<img src="@/static/img/custom/chart_icon.png" />
@@ -358,7 +413,6 @@ export default {
 					</div>
 				</div>
 			</div>
-
 			<div class="chart_wrap2">
 				<div class="chart_box">
 					<div class="chart_tit">
@@ -370,16 +424,10 @@ export default {
 					</div>
 					<div class="chart_cont">
 						<div class="status_chart">
-							<BarLineChart
-								:chartdata="barChart.data"
-								:options="barChart.options"
-								ref="refBarChart"
-							>
-							</BarLineChart>
+							<vue3-chart-js v-bind="{ ...barChart }" />
 						</div>
 					</div>
 				</div>
-
 				<div class="chart_box">
 					<div class="chart_tit">
 						<img src="@/static/img/custom/factory_icon.png" />
@@ -388,9 +436,12 @@ export default {
 							><img src="@/static/img/custom/zoom_in.png" class="detail_btn"
 						/></a>
 					</div>
-					<div class="chart_cont"></div>
+					<div class="chart_cont">
+						<div class="status_chart">
+							<vue3-chart-js v-bind="{ ...barChart }" />
+						</div>
+					</div>
 				</div>
-
 				<div class="chart_box">
 					<div class="chart_tit">
 						<img src="@/static/img/custom/factory_icon.png" />
@@ -399,9 +450,12 @@ export default {
 							><img src="@/static/img/custom/zoom_in.png" class="detail_btn"
 						/></a>
 					</div>
-					<div class="chart_cont"></div>
+					<div class="chart_cont">
+						<div class="status_chart">
+							<vue3-chart-js v-bind="{ ...barChart }" />
+						</div>
+					</div>
 				</div>
-
 				<div class="chart_box">
 					<div class="chart_tit">
 						<img src="@/static/img/custom/factory_icon.png" />
@@ -410,7 +464,11 @@ export default {
 							><img src="@/static/img/custom/zoom_in.png" class="detail_btn"
 						/></a>
 					</div>
-					<div class="chart_cont"></div>
+					<div class="chart_cont">
+						<div class="status_chart">
+							<vue3-chart-js v-bind="{ ...barChart }" />
+						</div>
+					</div>
 				</div>
 				<div class="chart_box">
 					<div class="chart_tit">
@@ -420,9 +478,12 @@ export default {
 							><img src="@/static/img/custom/zoom_in.png" class="detail_btn"
 						/></a>
 					</div>
-					<div class="chart_cont"></div>
+					<div class="chart_cont">
+						<div class="status_chart">
+							<vue3-chart-js v-bind="{ ...barChart }" />
+						</div>
+					</div>
 				</div>
-
 				<div class="chart_box">
 					<div class="chart_tit">
 						<img src="@/static/img/custom/factory_icon.png" />
@@ -431,9 +492,12 @@ export default {
 							><img src="@/static/img/custom/zoom_in.png" class="detail_btn"
 						/></a>
 					</div>
-					<div class="chart_cont"></div>
+					<div class="chart_cont">
+						<div class="status_chart">
+							<vue3-chart-js v-bind="{ ...barChart }" />
+						</div>
+					</div>
 				</div>
-
 				<div class="chart_box">
 					<div class="chart_tit">
 						<img src="@/static/img/custom/factory_icon.png" />
@@ -442,7 +506,11 @@ export default {
 							><img src="@/static/img/custom/zoom_in.png" class="detail_btn"
 						/></a>
 					</div>
-					<div class="chart_cont"></div>
+					<div class="chart_cont">
+						<div class="status_chart">
+							<vue3-chart-js v-bind="{ ...barChart }" />
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>
