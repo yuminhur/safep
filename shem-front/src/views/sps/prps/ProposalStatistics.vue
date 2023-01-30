@@ -19,6 +19,9 @@ export default {
 			ui: {
 				isReady: false,
 			},
+			commonCode: {
+				place1CdList: [], // 장소
+			},
 			doughnutChartData: null,
 			// 전체 사업장 합산(도넛 차트)
 			doughnutChart: {
@@ -64,33 +67,25 @@ export default {
 					},
 				},
 			},
-			// 사업장 별 통계(스택 바 차트)
+			// 사업장 별 통계
 			stackedBarChart: {
 				type: 'bar',
 				data: {
-					labels: [
-						'본사',
-						'인천공장',
-						'부산공장',
-						'당진공장',
-						'포항공장',
-						'신평공장',
-						'도성센터',
-					],
+					labels: null,
 					datasets: [
 						{
 							label: '접수',
-							data: [30, 33, 44, 30, 30, 91, 77],
+							data: null,
 							backgroundColor: '#D9DEE5',
 						},
 						{
 							label: '조치',
-							data: [30, 11, 30, 30, 61, 30, 2],
+							data: null,
 							backgroundColor: '#99A7BA',
 						},
 						{
 							label: '완료',
-							data: [40, 30, 22, 30, 30, 30, 30],
+							data: null,
 							backgroundColor: '#002452',
 						},
 					],
@@ -138,67 +133,7 @@ export default {
 				},
 			},
 			// 공장별 바 차트
-			barChart: {
-				type: 'bar',
-				data: {
-					labels: ['접수', '조치', '완료'],
-					datasets: [
-						{
-							data: [110, 20, 50],
-							backgroundColor: ['#D9DEE5'],
-							// barThickness: 35,
-							// datalabels: {
-							// 	color: '#383737',
-							// 	anchor: 'end',
-							// 	align: 'top',
-							// 	offset: 2,
-							// },
-							// order: 1,
-						},
-					],
-				},
-				options: {
-					responsive: true,
-					maintainAspectRatio: false,
-					datasets: {
-						// bar: {
-						// 	barPercentage: 0.66,
-						// },
-					},
-					plugins: {
-						legend: {
-							display: false,
-						},
-					},
-					layout: {
-						// padding: 20,
-						padding: {
-							top: 30,
-							bottom: 20,
-							// left: 20,
-							// right: 20,
-						},
-					},
-					scales: {
-						x: {
-							stacked: true,
-							grid: {
-								display: false,
-							},
-						},
-						y: {
-							stacked: true,
-							grid: {
-								display: true,
-								drawBorder: false,
-							},
-							ticks: {
-								display: false,
-							},
-						},
-					},
-				},
-			},
+			barChart: [],
 			list: [],
 			searchParam: {
 				page: 1,
@@ -228,6 +163,9 @@ export default {
 		isSafetyEnvHeadTeam() {
 			return this.userInfo.isSafetyEnvHeadTeam;
 		},
+		workAreas() {
+			return this.commonCode.place1CdList;
+		},
 	},
 	watch: {},
 	created() {
@@ -236,7 +174,11 @@ export default {
 	},
 	methods: {
 		async init() {
+			await this.initCodeList();
 			await this.initData();
+		},
+		async initCodeList() {
+			await this.getCmonCdList('PLACE1_CD', this.commonCode.place1CdList);
 		},
 		async initData() {
 			await this.getStatus();
@@ -247,6 +189,8 @@ export default {
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						const data = response.data.rtnData;
+
+						// 전체 사업장 합산
 						const doughnutChartData = [
 							data.status1.find((o) => o.stepCd === '20')?.cnt ?? 0,
 							data.status1.find((o) => o.stepCd === '30')?.cnt ?? 0,
@@ -254,6 +198,31 @@ export default {
 						];
 						this.doughnutChartData = doughnutChartData;
 						this.doughnutChart.data.datasets[0].data = doughnutChartData;
+
+						// 사업장 별 통계
+						const arr2 = data.status2;
+						this.stackedBarChart.data.labels = this.workAreas.map(
+							(o) => o.cdNm,
+						);
+						this.stackedBarChart.data.datasets[0].data = this.workAreas.map(
+							(o) =>
+								arr2.find((a) => a.place1Cd === o.cdVal && a.stepCd === '20')
+									?.cnt ?? 0,
+						);
+						this.stackedBarChart.data.datasets[1].data = this.workAreas.map(
+							(o) =>
+								arr2.find((a) => a.place1Cd === o.cdVal && a.stepCd === '30')
+									?.cnt ?? 0,
+						);
+						this.stackedBarChart.data.datasets[2].data = this.workAreas.map(
+							(o) =>
+								arr2.find((a) => a.place1Cd === o.cdVal && a.stepCd === '40')
+									?.cnt ?? 0,
+						);
+
+						// 공장별 바 차트 설정
+						this.setBarChart(arr2);
+
 						this.ui.isReady = true;
 					} else {
 						this.alert(response.data.rtnMsg);
@@ -266,12 +235,83 @@ export default {
 				},
 			);
 		},
+		// 공장별 바 차트 설정
+		setBarChart(arr) {
+			this.workAreas.forEach((w) => {
+				const stepsList = arr.filter((a) => a.place1Cd === w.cdVal);
+				const data = [
+					stepsList.find((s) => s.stepCd === '20')?.cnt ?? 0,
+					stepsList.find((s) => s.stepCd === '30')?.cnt ?? 0,
+					stepsList.find((s) => s.stepCd === '40')?.cnt ?? 0,
+				];
+				this.barChart.push({
+					type: 'bar',
+					data: {
+						labels: ['접수', '조치', '완료'],
+						datasets: [
+							{
+								data,
+								backgroundColor: ['#D9DEE5'],
+								// barThickness: 35,
+								// datalabels: {
+								// 	color: '#383737',
+								// 	anchor: 'end',
+								// 	align: 'top',
+								// 	offset: 2,
+								// },
+								// order: 1,
+							},
+						],
+					},
+					options: {
+						responsive: true,
+						maintainAspectRatio: false,
+						datasets: {
+							// bar: {
+							// 	barPercentage: 0.66,
+							// },
+						},
+						plugins: {
+							legend: {
+								display: false,
+							},
+						},
+						layout: {
+							// padding: 20,
+							padding: {
+								top: 30,
+								bottom: 20,
+								// left: 20,
+								// right: 20,
+							},
+						},
+						scales: {
+							x: {
+								stacked: true,
+								grid: {
+									display: false,
+								},
+							},
+							y: {
+								stacked: true,
+								grid: {
+									display: true,
+									drawBorder: false,
+								},
+								ticks: {
+									display: false,
+								},
+							},
+						},
+					},
+				});
+			});
+		},
 		// 상세 화면으로 이동
 		goDetail(place1Cd, place1Nm) {
 			this.$router.push({
 				name: 'ProposalStatisticsDetail',
-				query: { place1Cd },
-				params: { place1Nm },
+				params: { place1Cd },
 			});
 		},
 	},
@@ -295,7 +335,7 @@ export default {
 						>
 							<vue3-chart-js v-if="ui.isReady" v-bind="{ ...doughnutChart }" />
 						</div>
-						<ul class="doughnut_legend" v-if="ui.isReady">
+						<ul v-if="ui.isReady" class="doughnut_legend">
 							<li><b>접수</b> : 총 {{ doughnutChartData[0] }}건</li>
 							<li><b>조치</b> : 총 {{ doughnutChartData[1] }}건</li>
 							<li><b>완료</b> : 총 {{ doughnutChartData[2] }}건</li>
@@ -308,138 +348,24 @@ export default {
 						사업장 별 통계
 					</div>
 					<div class="chart_cont">
-						<div style="width: 100%; height: 330px">
+						<div v-if="ui.isReady" style="width: 100%; height: 330px">
 							<vue3-chart-js v-bind="{ ...stackedBarChart }" />
 						</div>
 					</div>
 				</div>
 			</div>
 			<div class="chart_wrap2">
-				<div class="chart_box">
+				<div v-for="(w, i) in workAreas" :key="w.cdVal" class="chart_box">
 					<div class="chart_tit">
 						<img src="@/static/img/custom/office_icon.png" />
-						본사
-						<a href="#" @click.prevent="goDetail('0001', '본사')">
+						{{ w.cdNm }}
+						<a href="#" @click.prevent="goDetail(w.cdVal, w.cdNm)">
 							<img src="@/static/img/custom/zoom_in.png" class="detail_btn" />
 						</a>
 					</div>
 					<div class="chart_cont">
-						<div class="status_chart">
-							<vue3-chart-js v-bind="{ ...barChart }" />
-						</div>
-					</div>
-				</div>
-				<div class="chart_box">
-					<div class="chart_tit">
-						<img src="@/static/img/custom/factory_icon.png" />
-						인천공장
-						<router-link
-							:to="{
-								name: 'ProposalStatisticsDetail',
-								params: { place1Cd: '1300', place1Nm: '본사' },
-							}"
-						>
-							<img src="@/static/img/custom/zoom_in.png" class="detail_btn" />
-						</router-link>
-					</div>
-					<div class="chart_cont">
-						<div class="status_chart">
-							<vue3-chart-js v-bind="{ ...barChart }" />
-						</div>
-					</div>
-				</div>
-				<div class="chart_box">
-					<div class="chart_tit">
-						<img src="@/static/img/custom/factory_icon.png" />
-						부산공장
-						<router-link
-							:to="{
-								name: 'ProposalStatisticsDetail',
-								params: { place1Cd: '1600', place1Nm: '부산공장' },
-							}"
-						>
-							<img src="@/static/img/custom/zoom_in.png" class="detail_btn" />
-						</router-link>
-					</div>
-					<div class="chart_cont">
-						<div class="status_chart">
-							<vue3-chart-js v-bind="{ ...barChart }" />
-						</div>
-					</div>
-				</div>
-				<div class="chart_box">
-					<div class="chart_tit">
-						<img src="@/static/img/custom/factory_icon.png" />
-						당진공장
-						<router-link
-							:to="{
-								name: 'ProposalStatisticsDetail',
-								params: { place1Cd: '1500', place1Nm: '당진공장' },
-							}"
-						>
-							<img src="@/static/img/custom/zoom_in.png" class="detail_btn" />
-						</router-link>
-					</div>
-					<div class="chart_cont">
-						<div class="status_chart">
-							<vue3-chart-js v-bind="{ ...barChart }" />
-						</div>
-					</div>
-				</div>
-				<div class="chart_box">
-					<div class="chart_tit">
-						<img src="@/static/img/custom/factory_icon.png" />
-						포항공장
-						<router-link
-							:to="{
-								name: 'ProposalStatisticsDetail',
-								params: { place1Cd: '1200', place1Nm: '포항공장' },
-							}"
-						>
-							<img src="@/static/img/custom/zoom_in.png" class="detail_btn" />
-						</router-link>
-					</div>
-					<div class="chart_cont">
-						<div class="status_chart">
-							<vue3-chart-js v-bind="{ ...barChart }" />
-						</div>
-					</div>
-				</div>
-				<div class="chart_box">
-					<div class="chart_tit">
-						<img src="@/static/img/custom/factory_icon.png" />
-						신평공장
-						<router-link
-							:to="{
-								name: 'ProposalStatisticsDetail',
-								params: { place1Cd: '1400', place1Nm: '신평공장' },
-							}"
-						>
-							<img src="@/static/img/custom/zoom_in.png" class="detail_btn" />
-						</router-link>
-					</div>
-					<div class="chart_cont">
-						<div class="status_chart">
-							<vue3-chart-js v-bind="{ ...barChart }" />
-						</div>
-					</div>
-				</div>
-				<div class="chart_box">
-					<div class="chart_tit">
-						<img src="@/static/img/custom/factory_icon.png" />
-						도성센터
-						<router-link
-							:to="{
-								name: 'ProposalStatisticsDetail',
-								params: { place1Cd: '1800', place1Nm: '도성센터' },
-							}"
-						>
-							<img src="@/static/img/custom/zoom_in.png" class="detail_btn" />
-						</router-link>
-					</div>
-					<div class="chart_cont">
-						<div class="status_chart">
-							<vue3-chart-js v-bind="{ ...barChart }" />
+						<div v-if="ui.isReady" class="status_chart">
+							<vue3-chart-js v-bind="{ ...barChart[i] }" />
 						</div>
 					</div>
 				</div>

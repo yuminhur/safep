@@ -63,6 +63,11 @@ export default {
 		isSafetyEnvHeadTeam() {
 			return this.userInfo.isSafetyEnvHeadTeam;
 		},
+		place1Nm() {
+			return this.commonCode.place1CdList.find(
+				(p) => p.cdVal === this.$route.params.place1Cd,
+			)?.cdNm;
+		},
 	},
 	watch: {
 		'searchParam.place1Cd'(cd) {
@@ -77,6 +82,7 @@ export default {
 		},
 	},
 	mounted() {
+		console.log(this.place1Nm);
 		console.log(this.$route);
 		this.init();
 	},
@@ -116,7 +122,7 @@ export default {
 			]);
 		},
 		async initData() {
-			this.searchParam.place1Cd = this.$route.query.place1Cd;
+			this.searchParam.place1Cd = this.$route.params.place1Cd;
 			this.searchParam.size = this.paging.rowCount;
 		},
 		// 목록 조회
@@ -213,9 +219,7 @@ export default {
 		<div class="statsdetail_wrap">
 			<div class="left">
 				<div class="border_box">
-					<div class="tit_d">
-						담당 부서별 진행현황 ({{ $route.params.place1Nm }})
-					</div>
+					<div class="tit_d">담당 부서별 진행현황 ({{ place1Nm }})</div>
 
 					<PDataTable
 						ref="table"

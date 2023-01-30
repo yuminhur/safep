@@ -30,7 +30,7 @@ export default [
 	},
 	{
 		// 사업장 신고현황 통계 > 공장별 상세 화면
-		path: '/sps/proposal/statisticsDetail',
+		path: '/sps/proposal/statistics/:place1Cd',
 		name: 'ProposalStatisticsDetail',
 		component: () => import('@/views/sps/prps/ProposalStatisticsDetail.vue'),
 		meta: {
