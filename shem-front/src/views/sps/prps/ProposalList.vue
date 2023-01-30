@@ -120,31 +120,6 @@ export default {
 			this.searchParam.place1Cd = this.userInfo.prpsPlace1Cd;
 			this.searchParam.size = this.paging.rowCount;
 		},
-		// 인덱스 목록 조회
-		async getStatus() {
-			const place1Cd = this.searchParam.place1Cd;
-			const myProposalYn = this.searchParam.myProposalYn;
-			const myChargeYn = this.searchParam.myChargeYn;
-			const p = {
-				place1Cd: place1Cd === 'ALL' ? null : place1Cd,
-				myProposalYn,
-				myChargeYn,
-			};
-			await this.doPost('/sps/api/proposal/getStepStatus.sp', p).then(
-				(response) => {
-					if (response.data.rtnCd === '00') {
-						this.ui.status = response.data.rtnData;
-					} else {
-						this.alert(response.data.rtnMsg);
-					}
-				},
-				(error) => {
-					if (error.response?.data?.rtnMsg) {
-						this.alert(error.response.data.rtnMsg);
-					}
-				},
-			);
-		},
 		// 목록 조회
 		async getList(page = 1) {
 			if (
@@ -178,42 +153,40 @@ export default {
 				myChargeYn: this.searchParam.myChargeYn,
 			};
 
-			await Promise.all([
-				this.doPost('/sps/api/proposal/getList.sp', p).then(
-					(response) => {
-						if (response.data.rtnCd === '00') {
-							this.list = response.data.rtnData.resultList;
-							this.ui.totalCount = response.data.totalCount;
-							if (response.data.rtnData.resultList.length) {
-								this.noDataBase = '';
-							} else {
-								this.noDataBase = '조회된 데이터가 없습니다.';
-							}
+			this.doPost('/sps/api/proposal/getList.sp', p).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						this.list = response.data.rtnData.resultList;
+						this.ui.totalCount = response.data.totalCount;
+						if (response.data.rtnData.resultList.length) {
+							this.noDataBase = '';
 						} else {
-							this.alert(response.data.rtnMsg);
+							this.noDataBase = '조회된 데이터가 없습니다.';
 						}
-					},
-					(error) => {
-						if (error.response?.data?.rtnMsg) {
-							this.alert(error.response.data.rtnMsg);
-						}
-					},
-				),
-				this.doPost('/sps/api/proposal/getStepStatus.sp', p).then(
-					(response) => {
-						if (response.data.rtnCd === '00') {
-							this.ui.status = response.data.rtnData;
-						} else {
-							this.alert(response.data.rtnMsg);
-						}
-					},
-					(error) => {
-						if (error.response?.data?.rtnMsg) {
-							this.alert(error.response.data.rtnMsg);
-						}
-					},
-				),
-			]);
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+				(error) => {
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
+				},
+			);
+			this.doPost('/sps/api/proposal/getStepStatus.sp', p).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						this.ui.status = response.data.rtnData;
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+				(error) => {
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
+				},
+			);
 		},
 		// 엑셀 다운로드 목록 조회
 		async getExcelList() {
@@ -728,13 +701,7 @@ export default {
 				</PColumnGroup>
 
 				<PColumn field="proposalSeq" style="width: 3.45%" />
-				<PColumn style="width: 6.95%">
-					<template #body="{ data }">
-						<div>
-							<span>{{ data.regDt }}</span>
-						</div>
-					</template>
-				</PColumn>
+				<PColumn field="regDt" style="width: 6.95%" />
 				<PColumn field="stepNm" style="width: 5.25%" />
 				<PColumn field="prpsTypeNm" style="width: 5.21%" />
 				<PColumn field="userNm" style="width: 5.9%" />
@@ -749,11 +716,7 @@ export default {
 					"
 				>
 					<template #body="{ data }">
-						<div>
-							<span>{{ data.place2Nm }}</span>
-							/
-							<span>{{ data.placeDetail }}</span>
-						</div>
+						{{ data.place2Nm }} / {{ data.placeDetail }}
 					</template>
 				</PColumn>
 				<PColumn
@@ -775,13 +738,7 @@ export default {
 				</PColumn>
 				<PColumn field="actionOrgNm" style="width: 8.25%" />
 				<PColumn field="actionUserNm" style="width: 5.91%" />
-				<PColumn style="width: 6.93%">
-					<template #body="{ data }">
-						<div>
-							<span>{{ data.actionDt }}</span>
-						</div>
-					</template>
-				</PColumn>
+				<PColumn field="actionDt" style="width: 6.93%" />
 				<template #empty>
 					<div
 						class="nodata_alret"

@@ -616,8 +616,12 @@ export default {
 						text-align: left;
 					"
 				>
-					<template #body="{ data }"
-						>{{ data.place2Nm }} / {{ data.placeDetail }}
+					<template #body="{ data }">
+						<div>
+							<span>{{ data.place2Nm }}</span>
+							/
+							<span>{{ data.placeDetail }}</span>
+						</div>
 					</template>
 				</PColumn>
 				<PColumn

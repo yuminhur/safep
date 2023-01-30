@@ -16,7 +16,10 @@ export default {
 	data() {
 		const now = new Date();
 		return {
-			ui: {},
+			ui: {
+				isReady: false,
+			},
+			doughnutChartData: null,
 			// 전체 사업장 합산(도넛 차트)
 			doughnutChart: {
 				type: 'doughnut',
@@ -24,7 +27,7 @@ export default {
 					labels: ['접수', '조치', '완료'],
 					datasets: [
 						{
-							data: [542, 234, 105],
+							data: null,
 							backgroundColor: ['#002452', '#99A7BA', '#D9DEE5'],
 						},
 					],
@@ -227,79 +230,31 @@ export default {
 		},
 	},
 	watch: {},
-	mounted() {
+	created() {
 		console.log(this.userInfo);
 		this.init();
 	},
 	methods: {
 		async init() {
-			// await this.initData();
-			// this.updateDoughnutChartData();
-			// this.aaa();
+			await this.initData();
 		},
 		async initData() {
-			this.searchParam.place1Cd = this.userInfo.prpsPlace1Cd;
-			this.searchParam.size = this.paging.rowCount;
+			await this.getStatus();
 		},
-		updateDoughnutChartData() {
-			this.doughnutChart = {
-				data: {
-					labels: ['접수', '조치', '완료'],
-					datasets: [
-						{
-							data: [542, 234, 105],
-							backgroundColor: ['#002452', '#99A7BA', '#D9DEE5'],
-						},
-					],
-					doughnutLabel: {
-						text: 'Total',
-						color: '#333333',
-						font: {
-							size: '16',
-							family: 'Arial, Helvetica, sans-serif',
-							weight: 'bold',
-						},
-					},
-				},
-			};
-			this.$refs.refDoughnutChart.updateData(this.doughnutChart.data);
-		},
-		aaa() {
-			this.barChart = {
-				data: {
-					labels: ['접수', '조치', '완료'],
-					datasets: [
-						{
-							data: [110, 20, 50],
-							backgroundColor: ['#D9DEE5'],
-							barThickness: 35,
-							datalabels: {
-								color: '#383737',
-								anchor: 'end',
-								align: 'top',
-								offset: 2,
-							},
-							order: 1,
-						},
-					],
-				},
-			};
-			this.$refs.refBarChart.updateData(this.barChart.data);
-		},
-		// 인덱스 목록 조회
+		// 현황 데이터 조회
 		async getStatus() {
-			const place1Cd = this.searchParam.place1Cd;
-			const myProposalYn = this.searchParam.myProposalYn;
-			const myChargeYn = this.searchParam.myChargeYn;
-			const p = {
-				place1Cd: place1Cd === 'ALL' ? null : place1Cd,
-				myProposalYn,
-				myChargeYn,
-			};
-			await this.doPost('/sps/api/proposal/getStepStatus.sp', p).then(
+			await this.doPost('/sps/api/proposal/getWorkAreaStepStatus.sp', {}).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
-						this.ui.status = response.data.rtnData;
+						const data = response.data.rtnData;
+						const doughnutChartData = [
+							data.status1.find((o) => o.stepCd === '20')?.cnt ?? 0,
+							data.status1.find((o) => o.stepCd === '30')?.cnt ?? 0,
+							data.status1.find((o) => o.stepCd === '40')?.cnt ?? 0,
+						];
+						this.doughnutChartData = doughnutChartData;
+						this.doughnutChart.data.datasets[0].data = doughnutChartData;
+						this.ui.isReady = true;
 					} else {
 						this.alert(response.data.rtnMsg);
 					}
@@ -311,75 +266,13 @@ export default {
 				},
 			);
 		},
-		// 목록 조회
-		async getList(page = 1) {
-			if (
-				this.searchParam.myProposalYn === 'N' &&
-				this.searchParam.myChargeYn === 'N'
-			) {
-				this.searchParam.myProposalYn = 'Y';
-				this.searchParam.myChargeYn = 'Y';
-			}
-
-			this.searchParam.page = page;
-			const p = {
-				...this.searchParam,
-				prpsTypeCd:
-					this.searchParam.prpsTypeCd === 'ALL'
-						? null
-						: this.searchParam.prpsTypeCd,
-				place1Cd:
-					this.searchParam.place1Cd === 'ALL'
-						? null
-						: this.searchParam.place1Cd,
-				place2Cd:
-					this.searchParam.place2Cd === 'ALL'
-						? null
-						: this.searchParam.place2Cd,
-				stepCd:
-					this.searchParam.stepCd === 'ALL' ? null : this.searchParam.stepCd,
-				startDt: this.getDateFormat(this.searchParam.startDt),
-				endDt: this.getDateFormat(this.searchParam.endDt),
-				myProposalYn: this.searchParam.myProposalYn,
-				myChargeYn: this.searchParam.myChargeYn,
-			};
-
-			await Promise.all([
-				this.doPost('/sps/api/proposal/getList.sp', p).then(
-					(response) => {
-						if (response.data.rtnCd === '00') {
-							this.list = response.data.rtnData.resultList;
-							this.ui.totalCount = response.data.totalCount;
-							if (response.data.rtnData.resultList.length) {
-								this.noDataBase = '';
-							} else {
-								this.noDataBase = '조회된 데이터가 없습니다.';
-							}
-						} else {
-							this.alert(response.data.rtnMsg);
-						}
-					},
-					(error) => {
-						if (error.response?.data?.rtnMsg) {
-							this.alert(error.response.data.rtnMsg);
-						}
-					},
-				),
-				this.doPost('/sps/api/proposal/getStepStatus.sp', p).then(
-					(response) => {
-						if (response.data.rtnCd === '00') {
-							this.ui.status = response.data.rtnData;
-						} else {
-							this.alert(response.data.rtnMsg);
-						}
-					},
-					(error) => {
-						if (error.response?.data?.rtnMsg) {
-							this.alert(error.response.data.rtnMsg);
-						}
-					},
-				),
-			]);
+		// 상세 화면으로 이동
+		goDetail(place1Cd, place1Nm) {
+			this.$router.push({
+				name: 'ProposalStatisticsDetail',
+				query: { place1Cd },
+				params: { place1Nm },
+			});
 		},
 	},
 };
@@ -396,19 +289,16 @@ export default {
 						전체 사업장 합산
 					</div>
 					<div class="chart_cont doughnut">
-						<div class="doughnut_chart" style="width: 300px;height: 330px;margin-left:2%;">
-							<vue3-chart-js v-bind="{ ...doughnutChart }" />
+						<div
+							class="doughnut_chart"
+							style="width: 300px; height: 330px; margin-left: 2%"
+						>
+							<vue3-chart-js v-if="ui.isReady" v-bind="{ ...doughnutChart }" />
 						</div>
-						<ul class="doughnut_legend">
-							<li>
-								<b>접수</b> : 총 2300건
-							</li>
-							<li>
-								<b>조치</b> : 총 3402건
-							</li>
-							<li>
-								<b>완료</b> : 총 9817건
-							</li>
+						<ul class="doughnut_legend" v-if="ui.isReady">
+							<li><b>접수</b> : 총 {{ doughnutChartData[0] }}건</li>
+							<li><b>조치</b> : 총 {{ doughnutChartData[1] }}건</li>
+							<li><b>완료</b> : 총 {{ doughnutChartData[2] }}건</li>
 						</ul>
 					</div>
 				</div>
@@ -429,7 +319,7 @@ export default {
 					<div class="chart_tit">
 						<img src="@/static/img/custom/office_icon.png" />
 						본사
-						<a href="#">
+						<a href="#" @click.prevent="goDetail('0001', '본사')">
 							<img src="@/static/img/custom/zoom_in.png" class="detail_btn" />
 						</a>
 					</div>
@@ -443,9 +333,14 @@ export default {
 					<div class="chart_tit">
 						<img src="@/static/img/custom/factory_icon.png" />
 						인천공장
-						<a href="#"
-							><img src="@/static/img/custom/zoom_in.png" class="detail_btn"
-						/></a>
+						<router-link
+							:to="{
+								name: 'ProposalStatisticsDetail',
+								params: { place1Cd: '1300', place1Nm: '본사' },
+							}"
+						>
+							<img src="@/static/img/custom/zoom_in.png" class="detail_btn" />
+						</router-link>
 					</div>
 					<div class="chart_cont">
 						<div class="status_chart">
@@ -457,9 +352,14 @@ export default {
 					<div class="chart_tit">
 						<img src="@/static/img/custom/factory_icon.png" />
 						부산공장
-						<a href="#"
-							><img src="@/static/img/custom/zoom_in.png" class="detail_btn"
-						/></a>
+						<router-link
+							:to="{
+								name: 'ProposalStatisticsDetail',
+								params: { place1Cd: '1600', place1Nm: '부산공장' },
+							}"
+						>
+							<img src="@/static/img/custom/zoom_in.png" class="detail_btn" />
+						</router-link>
 					</div>
 					<div class="chart_cont">
 						<div class="status_chart">
@@ -471,9 +371,14 @@ export default {
 					<div class="chart_tit">
 						<img src="@/static/img/custom/factory_icon.png" />
 						당진공장
-						<a href="#"
-							><img src="@/static/img/custom/zoom_in.png" class="detail_btn"
-						/></a>
+						<router-link
+							:to="{
+								name: 'ProposalStatisticsDetail',
+								params: { place1Cd: '1500', place1Nm: '당진공장' },
+							}"
+						>
+							<img src="@/static/img/custom/zoom_in.png" class="detail_btn" />
+						</router-link>
 					</div>
 					<div class="chart_cont">
 						<div class="status_chart">
@@ -485,9 +390,14 @@ export default {
 					<div class="chart_tit">
 						<img src="@/static/img/custom/factory_icon.png" />
 						포항공장
-						<a href="#"
-							><img src="@/static/img/custom/zoom_in.png" class="detail_btn"
-						/></a>
+						<router-link
+							:to="{
+								name: 'ProposalStatisticsDetail',
+								params: { place1Cd: '1200', place1Nm: '포항공장' },
+							}"
+						>
+							<img src="@/static/img/custom/zoom_in.png" class="detail_btn" />
+						</router-link>
 					</div>
 					<div class="chart_cont">
 						<div class="status_chart">
@@ -499,9 +409,14 @@ export default {
 					<div class="chart_tit">
 						<img src="@/static/img/custom/factory_icon.png" />
 						신평공장
-						<a href="#"
-							><img src="@/static/img/custom/zoom_in.png" class="detail_btn"
-						/></a>
+						<router-link
+							:to="{
+								name: 'ProposalStatisticsDetail',
+								params: { place1Cd: '1400', place1Nm: '신평공장' },
+							}"
+						>
+							<img src="@/static/img/custom/zoom_in.png" class="detail_btn" />
+						</router-link>
 					</div>
 					<div class="chart_cont">
 						<div class="status_chart">
@@ -513,9 +428,14 @@ export default {
 					<div class="chart_tit">
 						<img src="@/static/img/custom/factory_icon.png" />
 						도성센터
-						<a href="#"
-							><img src="@/static/img/custom/zoom_in.png" class="detail_btn"
-						/></a>
+						<router-link
+							:to="{
+								name: 'ProposalStatisticsDetail',
+								params: { place1Cd: '1800', place1Nm: '도성센터' },
+							}"
+						>
+							<img src="@/static/img/custom/zoom_in.png" class="detail_btn" />
+						</router-link>
 					</div>
 					<div class="chart_cont">
 						<div class="status_chart">

@@ -24,14 +24,12 @@
 <script>
 import { SessionUtil } from '@/utils/sessionUtil.js';
 
-import baseMixins from '@/views/mixins/baseMixins.vue';
 import InputText from 'primevue/inputtext';
 
 import Tree from 'primevue/tree';
 
 export default {
 	name: 'orgPersonTree',
-	mixins: [baseMixins],
 	emits: ['onNodeSelect', 'onNodeUnselect'],
 	props: {
 		selectionMode: {
