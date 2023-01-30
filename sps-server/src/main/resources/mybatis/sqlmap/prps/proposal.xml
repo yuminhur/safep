@@ -558,4 +558,32 @@
 		ORDER BY NAME
 	</select>
 
+	<!-- 사업장 신고현황 통계 > 전체 사업장 합산 -->
+	<select id="getWorkAreaStepStatusTotal" resultType="MybatisMap">
+		SELECT P.STEP_CD,
+				COUNT(*) AS CNT
+		FROM (SELECT GET_PRPS_STEP_CD(A.STATUS_CD) AS STEP_CD
+				FROM SHEM_SAFETY.PROPOSAL A
+				WHERE (A.STATUS_CD &gt;= '0200' AND A.STATUS_CD &lt;= '0700')
+				AND A.DEL_YN = 'N'
+		) P
+		GROUP BY P.STEP_CD
+		ORDER BY P.STEP_CD
+	</select>
+
+	<!-- 사업장 신고현황 통계 > 사업장 별 통계 -->
+	<select id="getWorkAreaStepStatusByPlace1Cd" resultType="MybatisMap">
+		SELECT P.PLACE1_CD,
+				P.STEP_CD,
+				COUNT(*) AS CNT
+		FROM (SELECT A.PLACE1_CD,
+				GET_PRPS_STEP_CD(A.STATUS_CD) AS STEP_CD
+				FROM SHEM_SAFETY.PROPOSAL A
+				WHERE (A.STATUS_CD &gt;= '0200' AND A.STATUS_CD &lt;= '0700')
+				AND A.DEL_YN = 'N'
+		) P
+		GROUP BY P.PLACE1_CD, P.STEP_CD
+		ORDER BY P.PLACE1_CD, P.STEP_CD
+	</select>
+
 </mapper>

@@ -216,4 +216,14 @@ public class PrpsApiController {
         return rtnMsg;
     }
 
+    // 사업장 신고현황 통계
+    @PostMapping("getWorkAreaStepStatus.sp")
+    public ApiRtnMsg<Map<String, Object>> getWorkAreaStepStatus(@RequestBody Map<String, Object> paramMap) throws BizException {
+        log.debug("#### 사업장 신고현황 통계 param: {}", paramMap);
+
+        ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
+        rtnMsg.setRtnData(this.service.getWorkAreaStepStatus(paramMap));
+        return rtnMsg;
+    }
+
 }

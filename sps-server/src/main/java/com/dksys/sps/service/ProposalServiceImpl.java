@@ -422,4 +422,14 @@ public class ProposalServiceImpl implements ProposalService {
         dao.insert("proposal.insertProposalStatusHistory", paramMap);
     }
 
+    // 사업장 신고현황 통계
+    @Override
+    public Map<String, Object> getWorkAreaStepStatus(Map<String, Object> paramMap) throws BizException {
+        Map<String, Object> returnMap = new HashMap<>();
+        returnMap.put("status1", this.dao.selectList("proposal.getWorkAreaStepStatusTotal", paramMap));
+        returnMap.put("status2", this.dao.selectList("proposal.getWorkAreaStepStatusByPlace1Cd", paramMap));
+        return returnMap;
+    }
+
+
 }

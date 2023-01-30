@@ -38,4 +38,6 @@ public interface ProposalService {
 
     void deleteProposal(Map<String, Object> paramMap) throws BizException;
 
+    Map<String, Object> getWorkAreaStepStatus(Map<String, Object> paramMap) throws BizException;
+
 }
