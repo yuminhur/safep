@@ -32,8 +32,7 @@ export default {
 	},
 	data() {
 		return {
-			sapyearList: [2019, 2020, 2021],
-
+ 
 			yearList: [],
 			categories: [],
 			categorySeq: null,
@@ -1200,10 +1199,6 @@ export default {
 		:modal="true"
 	>
 		<div class="input_lg">
-			<!--<span class="dot_text">비교년도</span>
-				<select class="p-dropdown p-component p-inputwrapper p-inputtext-sm" scroll-height="300px" style="width: 14em" @change="getHrinfo" name="hryear" >
-					<option v-for="item in sapyearList" >{{ item }}</option>
-				</select>-->
 			<span class="dot_text">SAP연도 선택</span>
 			<select
 				class="p-dropdown p-component p-inputwrapper p-inputtext-sm"
@@ -1211,7 +1206,7 @@ export default {
 				style="width: 14em"
 				name="saphryear"
 			>
-				<option v-for="item in sapyearList">{{ item }}</option>
+				<option v-for="item in yearList">{{ item.year }}</option>
 			</select>
 			<PButton
 				label="검색"
