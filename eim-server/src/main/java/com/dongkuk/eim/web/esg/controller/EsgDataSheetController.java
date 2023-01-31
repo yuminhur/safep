@@ -102,5 +102,47 @@ public class EsgDataSheetController {
         rtnMsg.setRtnData(rtnMap);
         return rtnMsg;
     }
+    
+    
+    
+    @RequestMapping("/api/public/getHrdIndexList.eim")
+    public RtnMsg<Map<String, Object>> getHrdIndexList(@RequestBody Map<String, Object> params) throws BizException {
+        Map<String, Object> paramMap = new HashMap<>();
+
+        
+        
+        paramMap = new HashMap<>();
+        paramMap.put("useYn", "Y");
+        paramMap.put("delYn", "N");
+        
+  
+        List<Map<String, Object>> indexList = indexService.getIndexList(paramMap);
+
+   
+        Map<String, Object> rtnMap = new HashMap<>();
+ 
+        rtnMap.put("indexList", indexList);
+    
+
+        RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+        rtnMsg.setRtnData(rtnMap);
+        return rtnMsg;
+    }
+    
+     
+    
+    //sap 데이터 저장(인사)
+    @RequestMapping("/api/public/saveSapDataList.eim")
+    public RtnMsg<Map<String, Object>> saveSapDataList(@RequestBody List<Map<String, Object>> params) throws BizException {
+     
+    	indexService.saveSapDataList(params);
+		return new RtnMsg<>();
+    
+    }
+    
+    
+    
+    
+    
 
 }

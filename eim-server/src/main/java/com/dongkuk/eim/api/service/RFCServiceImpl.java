@@ -5,6 +5,8 @@ import com.dongkuk.eim.api.domain.HrVO;
 import com.sap.conn.jco.JCoException;
 import com.sap.conn.jco.JCoParameterList;
 import com.sap.conn.jco.JCoStructure;
+import com.sap.conn.jco.JCoTable;
+
 import me.saro.sap.jco.SapFunction;
 import me.saro.sap.jco.SapFunctionResult;
 import me.saro.sap.jco.SapManager;
@@ -15,6 +17,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
+import java.util.List;
+import java.util.Map;
 
 @Service("rfcService")
 public class RFCServiceImpl implements RFCService {
@@ -40,6 +44,48 @@ public class RFCServiceImpl implements RFCService {
                 .build();
     }
 
+    
+    @Override
+    public List<Map<String, Object>> getSapinfoData(String years) {
+    	List<Map<String, Object>> resultTable = null; 
+    	log.debug("years:{}", years);
+    	
+    	  try {
+ 
+              // RFC 연결
+              SapManager sap = getSapManager();
+
+              // RFC Function 호출
+              SapFunction function = sap.getFunction("ZHR_1843");
+
+              // SAP 사번 파라미터
+              function.getImportParameterList().setValue("I_DATE", years);
+
+             
+              SapFunctionResult result = function.execute();
+             
+              resultTable = result.getTable("ET_TAB");
+ 	 
+              // print result table
+              System.out.println("print SAP_RESULT_TABLE_NAME");
+              resultTable.forEach(row -> {
+                  System.out.println("=============================================");
+                  row.forEach( (key, value) -> System.out.println(key + " : " + value) );
+              });
+   
+          } catch (JCoException e) {
+              e.printStackTrace();
+          } catch (IOException e) {
+              e.printStackTrace();
+          } catch (Exception e) {
+              e.printStackTrace();
+          }
+
+    	 
+    	 
+        return resultTable;
+    	
+    }
     /**
      * @param empNo
      * @return  HrVO hrVO

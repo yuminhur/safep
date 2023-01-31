@@ -164,4 +164,13 @@
 			INSERT (Y.INDEX_SEQ, Y.YEAR, Y.DATA_TEXT, Y.CREATE_ID)
 			VALUES (#{indexSeq}, #{year}, TRIM(#{dataText}), #{userId})
 	</update>
+	
+		
+	<insert id="insertSapDataList">
+		UPDATE SHEM_EIM.ESG_INDEX_YEAR Y
+		SET Y.DATA_TEXT = TRIM(#{indexValue})
+		WHERE Y.YEAR = #{year} AND Y.INDEX_SEQ = #{indexSeq} 
+	</insert>
+	
+	
 </mapper>

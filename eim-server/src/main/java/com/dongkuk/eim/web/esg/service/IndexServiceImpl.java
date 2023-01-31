@@ -1,8 +1,10 @@
 package com.dongkuk.eim.web.esg.service;
 
+import com.dongkuk.eim.api.service.RFCService;
 import com.dongkuk.eim.exception.BizException;
 import lombok.extern.log4j.Log4j2;
 import org.mybatis.spring.SqlSessionTemplate;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -15,6 +17,11 @@ import java.util.Map;
 @Service
 public class IndexServiceImpl implements IndexService {
 
+	
+	@Autowired
+	private RFCService rfcService;
+	
+	
     @Resource(name = "sqlSessionTemplate")
     private SqlSessionTemplate dao;
 
@@ -22,6 +29,26 @@ public class IndexServiceImpl implements IndexService {
     public List<Map<String, Object>> getIndexList(Map<String, Object> params) throws BizException {
         return dao.selectList("esg.index.getIndexList", params);
     }
+    
+    
+
+    @Override
+    public void  saveSapDataList(List<Map<String, Object>> param) throws BizException {
+ 
+    	for (int i = 0; i < param.size(); i++) {
+    		this.insertSapDataList(param.get(i));      
+    	}
+    
+    }
+	public void insertSapDataList(Map<String, Object> param) throws BizException {
+		int cnt = 0;
+		cnt = dao.insert("esg.index.insertSapDataList", param);
+		if (cnt == 0) {
+			throw new BizException("ECOM999", new String[]{"sap저장을 실패하였습니다."});
+		}
+	}
+    
+    
 
     @Override
     public void saveIndexList(Map<String, Object> param) throws BizException {
@@ -114,4 +141,19 @@ public class IndexServiceImpl implements IndexService {
         }
     }
 
+    
+    @Override
+    public List<Map<String, Object>> getSapinfoData(String years) throws BizException{
+	
+    	//인사 정보 리스트
+    	List<Map<String, Object>> resultTable = null; 
+    	resultTable = rfcService.getSapinfoData(years);
+    	
+    	return resultTable;
+    };
+    
+    
+    
+    
+    
 }
