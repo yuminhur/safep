@@ -25,6 +25,7 @@ export default {
 				totalCount: 0,
 				status: {},
 			},
+			orgStatusList: [],
 			list: [],
 			searchParam: {
 				page: 1,
@@ -82,8 +83,6 @@ export default {
 		},
 	},
 	mounted() {
-		console.log(this.place1Nm);
-		console.log(this.$route);
 		this.init();
 	},
 	methods: {
@@ -91,7 +90,8 @@ export default {
 			await this.initCodeList();
 			await this.initData();
 
-			await this.getList();
+			this.getOrgStatus();
+			this.getList();
 		},
 		async initCodeList() {
 			await Promise.all([
@@ -124,6 +124,25 @@ export default {
 		async initData() {
 			this.searchParam.place1Cd = this.$route.params.place1Cd;
 			this.searchParam.size = this.paging.rowCount;
+		},
+		// 현황 데이터 조회
+		async getOrgStatus() {
+			await this.doPost('/sps/api/proposal/getOrgStepStatusByPlace1Cd.sp', {
+				place1Cd: this.searchParam.place1Cd,
+			}).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						this.orgStatusList = response.data.rtnData.statusList;
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+				(error) => {
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
+				},
+			);
 		},
 		// 목록 조회
 		async getList(page = 1) {
@@ -219,13 +238,13 @@ export default {
 		<div class="statsdetail_wrap">
 			<div class="left">
 				<div class="border_box">
-					<div class="tit_d">담당 부서별 진행현황 ({{ place1Nm }})</div>
+					<div class="tit_d">조치 부서별 진행현황 ({{ place1Nm }})</div>
 
 					<PDataTable
 						ref="table"
 						v-model:rows="searchParam.size"
-						:value="list"
-						:paginator="true"
+						:value="orgStatusList"
+						:paginator="false"
 						:rows-per-page-options="paging.rowsPerPageOptions"
 						responsive-layout="scroll"
 						:scrollable="true"
@@ -246,21 +265,14 @@ export default {
 								<PColumn header="개선율" style="width: 17.5%" />
 							</PRow>
 						</PColumnGroup>
-
-						<PColumn style="width: 30%">
-							<template #body> 봉강생산팀 </template>
-						</PColumn>
-						<PColumn style="width: 17.5%">
-							<template #body> 10 </template>
-						</PColumn>
-						<PColumn style="width: 17.5%">
-							<template #body> 3 </template>
-						</PColumn>
-						<PColumn style="width: 17.5%">
-							<template #body> 40 </template>
-						</PColumn>
-						<PColumn style="width: 17.5%">
-							<template #body> 30% </template>
+						<PColumn field="actionOrgNm" style="width: 30%" />
+						<PColumn field="statusCd20" style="width: 17.5%" />
+						<PColumn field="statusCd30" style="width: 17.5%" />
+						<PColumn field="statusCd40" style="width: 17.5%" />
+						<PColumn field="improvementRate" style="width: 17.5%">
+							<template #body="{ data }">
+								{{ data.improvementRate }}%
+							</template>
 						</PColumn>
 						<template #empty>
 							<div
