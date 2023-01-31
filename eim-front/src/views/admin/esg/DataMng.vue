@@ -32,8 +32,8 @@ export default {
 	},
 	data() {
 		return {
-			sapyearList: [2019,2020,2021],
-		 
+			sapyearList: [2019, 2020, 2021],
+
 			yearList: [],
 			categories: [],
 			categorySeq: null,
@@ -56,8 +56,6 @@ export default {
 			checkSapList: [],
 
 			matchSapList: [],
- 
-
 
 			ui: {
 				isOpenApprovalPopup: false,
@@ -95,24 +93,23 @@ export default {
 		this.init();
 	},
 	methods: {
-
-
 		async saveSapData() {
-
 			if (!this.sapList) {
 				return false;
 			}
 
-			await this.doPostJson('/esg/api/public/saveSapDataList.eim', this.sapList).then(
+			await this.doPostJson(
+				'/esg/api/public/saveSapDataList.eim',
+				this.sapList,
+			).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						this.alert('저장되었습니다.');
 						this.matchSapList = [];
- 
+
 						for (var i = 0; i < this.sapList.length; i++) {
-							this.matchSapList.push(this.sapList[i])
- 						}	
- 
+							this.matchSapList.push(this.sapList[i]);
+						}
 					} else {
 						this.alert(response.data.rtnMsg);
 					}
@@ -123,30 +120,22 @@ export default {
 					}
 				},
 			);
- 
-
-
-
 		},
 
 		// 카테고리 목록 조회
 		async getIndexandHrinfo(indexId) {
-
- 			let indexList;
+			let indexList;
 			await this.doPostJson('/esg/api/public/getHrdIndexList.eim', {}).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
-			 
 						indexList = response.data.rtnData.indexList;
-				 
+
 						indexList.forEach((row) => {
-
 							if (row.indexSeq == indexId) {
-								console.log("row=" + JSON.stringify(row))
-								console.log("indexSeq=" + row.indexSeq)
-								console.log("categoryNm=" + row.categoryNm)
+								console.log('row=' + JSON.stringify(row));
+								console.log('indexSeq=' + row.indexSeq);
+								console.log('categoryNm=' + row.categoryNm);
 							}
-
 						});
 					} else {
 						this.alert(response.data.rtnMsg);
@@ -161,46 +150,40 @@ export default {
 			return indexList;
 		},
 
- 
-
 		getSaphrinfo() {
-			this.getSapInfo($("[name=saphryear]").val());
+			this.getSapInfo($('[name=saphryear]').val());
 		},
-		 
+
 		//연도별 sap 지표
 		async getSapInfo(year) {
-
 			this.sapList = [];
 			this.matchSapList = [];
 
-			var checkYear = year
+			var checkYear = year;
 
 			const list = await this.getDataSheetInfo();
 
-			var years = year + '0101'
- 
+			var years = year + '0101';
+
 			const data = {
 				years: years,
 			};
 
-			 
 			await this.doPostJson('/esg/getSapinfoData.eim', data).then(
 				(response) => {
- 					const list = response.data;
+					const list = response.data;
 					this.sapList = list;
-					for (var i = 0; i < this.checkSapList.length; i++){
-
+					for (var i = 0; i < this.checkSapList.length; i++) {
 						var indexCheckId = this.checkSapList[i].indexId;
 
-						for (var j = 0; j < this.sapList.length; j++){
-
+						for (var j = 0; j < this.sapList.length; j++) {
 							var indexId = this.sapList[j].INDEX_ID;
-					 
+
 							if (indexCheckId == indexId) {
- 
-								var data_year = "data_"+checkYear
- 
-								this.checkSapList[i].indexValue = this.checkSapList[i][data_year];
+								var data_year = 'data_' + checkYear;
+
+								this.checkSapList[i].indexValue =
+									this.checkSapList[i][data_year];
 
 								this.sapList[j].categoryNm = this.checkSapList[i].categoryNm;
 								this.sapList[j].keyIssueNm = this.checkSapList[i].keyIssueNm;
@@ -208,7 +191,7 @@ export default {
 
 								this.sapList[j].num = j + 1;
 								this.sapList[j].indexSeq = this.checkSapList[i].indexSeq;
-								 
+
 								this.sapList[j].indexValue = this.sapList[j].INDEX_VALUE;
 								this.sapList[j].year = checkYear;
 								this.checkSapList[i].num = j + 1;
@@ -225,10 +208,6 @@ export default {
 			);
 		},
 
-
-
-
-		 
 		async init() {
 			await Promise.all([this.getYears(), this.getInitData()]);
 		},
@@ -253,7 +232,6 @@ export default {
 		},
 		// 키 이슈 변경 시
 		onChangeKeyIssue(event) {
-		 
 			const val = event.value;
 			const isModified = this.indexList.some((o) => o.crud !== 'R');
 			if (isModified) {
@@ -795,11 +773,7 @@ export default {
 
 			await workbook.xlsx.writeFile(`./테스트.xlsx`);
 		},
-
-		/**
-		 * ESG Data Sheet 엑셀 다운로드
-		 */
-		// 버튼 클릭한 경우
+		// ESG Data Sheet 엑셀 다운로드
 		async exportFile() {
 			try {
 				const list = await this.getDataSheetInfo();
@@ -908,7 +882,6 @@ export default {
 						indexList = response.data.rtnData.indexList;
 						const indexYears = response.data.rtnData.indexYears;
 						const files = response.data.rtnData.files;
- 
 
 						//비교할 리스트
 						this.checkSapList = indexList;
@@ -1013,8 +986,13 @@ export default {
 				<!--					label="결재 예정 목록"-->
 				<!--					@click="openApprovalPopup"-->
 				<!--				/>-->
-				<PButton type="button" class="p-button-sm p-button-success p-button-outlined" label="SAP연동"
-					style="margin-left: 0.4rem" @click="openSapinfoPopup" /><br><br>
+				<PButton
+					type="button"
+					class="p-button-sm p-button-success p-button-outlined"
+					label="SAP연동"
+					style="margin-left: 0.4rem"
+					@click="openSapinfoPopup"
+				/><br /><br />
 				<!--				<PButton-->
 				<!--					class="p-button-sm p-button-danger"-->
 				<!--					label="SAP 연동"-->
@@ -1022,15 +1000,16 @@ export default {
 				<!--					@click="getDataFromSAP"-->
 				<!--				/>-->
 			</div>
+
 			<div style="text-align: right">
-								<PButton
-									type="button"
-									class="p-button-sm p-button-outlined"
-									:badge="'' + approvalList.length"
-									badge-class="p-badge-danger"
-									label="결재 예정 목록"
-									@click="openApprovalPopup"
-								/>
+				<PButton
+					type="button"
+					class="p-button-sm p-button-outlined"
+					:badge="'' + approvalList.length"
+					badge-class="p-badge-danger"
+					label="결재 예정 목록"
+					@click="openApprovalPopup"
+				/>
 				<PButton
 					type="button"
 					class="p-button-sm p-button-success p-button-outlined"
@@ -1209,63 +1188,94 @@ export default {
 			>
 				저장
 			</a>
-			<a  href="#none" class="btn_save" @click.prevent="addApprovalRows">
+			<a href="#none" class="btn_save" @click.prevent="addApprovalRows">
 				결재 예정 목록에 추가
 			</a>
 		</div>
 	</div>
 
-
-	<PDialog v-model:visible="ui.isOpenSapInfoPopup" header="SAP 연동" :modal="true">
-
+	<PDialog
+		v-model:visible="ui.isOpenSapInfoPopup"
+		header="SAP 연동"
+		:modal="true"
+	>
 		<div class="input_lg">
 			<!--<span class="dot_text">비교년도</span>
 				<select class="p-dropdown p-component p-inputwrapper p-inputtext-sm" scroll-height="300px" style="width: 14em" @change="getHrinfo" name="hryear" >
 					<option v-for="item in sapyearList" >{{ item }}</option>
 				</select>-->
 			<span class="dot_text">SAP연도 선택</span>
-				<select class="p-dropdown p-component p-inputwrapper p-inputtext-sm" scroll-height="300px" style="width: 14em"  name="saphryear">
-					<option v-for="item in sapyearList">{{ item }}</option>
-				</select>
-			<PButton label="검색" icon="pi pi-times" class="p-button p-component p-button-text p-button-sm p-btn-color-c" @click="getSaphrinfo" />		
+			<select
+				class="p-dropdown p-component p-inputwrapper p-inputtext-sm"
+				scroll-height="300px"
+				style="width: 14em"
+				name="saphryear"
+			>
+				<option v-for="item in sapyearList">{{ item }}</option>
+			</select>
+			<PButton
+				label="검색"
+				icon="pi pi-times"
+				class="p-button p-component p-button-text p-button-sm p-btn-color-c"
+				@click="getSaphrinfo"
+			/>
 		</div>
-		<div style="height:30px"></div>
-		
- 
+		<div style="height: 30px"></div>
 
 		<div class="border_box" style="width: 80vw; height: 60vh">
-			<div class="list_area" style="width: 45%;float: left;">
-				<div>지표데이터</div><br>
-				<DataTable :value="matchSapList" responsive-layout="scroll" scroll-height="flex" :resizable-columns="true"  >
-					<Column field="num" header="번호"  />
-					<Column field="categoryNm" header="카테고리" />
-					<Column field="keyIssueNm" header="키"  />
-					<Column field="indexNm" header="인덱스" />
-					<Column field="indexValue" header="값"  />	 
-					<template #empty>항목이 없습니다.</template>
-				</DataTable>
-			</div>
-			<div class="list_area" style="width: 45%;float: right;"> 
-				<div>SAP데이터</div><br> 
-				<DataTable :value="sapList" responsive-layout="scroll" scroll-height="flex" :resizable-columns="true"  id = "sapTable" >
-					<Column field="num" header="번호"  />
+			<div class="list_area" style="width: 45%; float: left">
+				<div>지표데이터</div>
+				<br />
+				<DataTable
+					:value="matchSapList"
+					responsive-layout="scroll"
+					scroll-height="flex"
+					:resizable-columns="true"
+				>
+					<Column field="num" header="번호" />
 					<Column field="categoryNm" header="카테고리" />
 					<Column field="keyIssueNm" header="키" />
 					<Column field="indexNm" header="인덱스" />
- 					<Column field="indexValue" header="값"   />
-				
+					<Column field="indexValue" header="값" />
+					<template #empty>항목이 없습니다.</template>
+				</DataTable>
+			</div>
+			<div class="list_area" style="width: 45%; float: right">
+				<div>SAP데이터</div>
+				<br />
+				<DataTable
+					:value="sapList"
+					responsive-layout="scroll"
+					scroll-height="flex"
+					:resizable-columns="true"
+					id="sapTable"
+				>
+					<Column field="num" header="번호" />
+					<Column field="categoryNm" header="카테고리" />
+					<Column field="keyIssueNm" header="키" />
+					<Column field="indexNm" header="인덱스" />
+					<Column field="indexValue" header="값" />
+
 					<template #empty>항목이 없습니다.</template>
 				</DataTable>
 			</div>
 		</div>
 		<template #footer>
 			<!-- <PButton label="결재하기" icon="pi pi-check" class="p-button-sm p-btn-color-s" @click="doApproval" /> -->
-			<PButton label="적용" icon="pi pi-times" class="p-button-text p-button-sm p-btn-color-c" @click="saveSapData" />
-			<PButton label="닫기" icon="pi pi-times" class="p-button-text p-button-sm p-btn-color-c" @click="closeSapinfoPopup" />
+			<PButton
+				label="적용"
+				icon="pi pi-times"
+				class="p-button-text p-button-sm p-btn-color-c"
+				@click="saveSapData"
+			/>
+			<PButton
+				label="닫기"
+				icon="pi pi-times"
+				class="p-button-text p-button-sm p-btn-color-c"
+				@click="closeSapinfoPopup"
+			/>
 		</template>
 	</PDialog>
-
-
 
 	<PDialog
 		v-model:visible="ui.isOpenApprovalPopup"
@@ -1339,7 +1349,7 @@ export default {
 				icon="pi pi-check"
 				class="p-button-sm p-btn-color-s"
 				@click="doApproval"
-			/> 
+			/>
 			<PButton
 				label="닫기"
 				icon="pi pi-times"
