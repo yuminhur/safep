@@ -40,4 +40,6 @@ public interface ProposalService {
 
     Map<String, Object> getWorkAreaStepStatus(Map<String, Object> paramMap) throws BizException;
 
+    List<Map<String, Object>> getOrgStepStatusByPlace1Cd(Map<String, Object> paramMap) throws BizException;
+
 }

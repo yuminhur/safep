@@ -226,4 +226,16 @@ public class PrpsApiController {
         return rtnMsg;
     }
 
+    // 사업장 신고현황 통계 > 공장별 상세 화면 > 담당 부서별 진행현황
+    @PostMapping("getOrgStepStatusByPlace1Cd.sp")
+    public ApiRtnMsg<Map<String, Object>> getOrgStepStatusByPlace1Cd(@RequestBody Map<String, Object> paramMap) throws BizException {
+        log.debug("#### 사업장 신고현황 통계 param: {}", paramMap);
+
+        ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
+        Map<String, Object> rtnMap = new HashMap<>();
+        rtnMap.put("statusList", this.service.getOrgStepStatusByPlace1Cd(paramMap));
+        rtnMsg.setRtnData(rtnMap);
+        return rtnMsg;
+    }
+
 }

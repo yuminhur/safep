@@ -431,5 +431,10 @@ public class ProposalServiceImpl implements ProposalService {
         return returnMap;
     }
 
+    // 사업장 신고현황 통계 > 공장별 상세 화면 > 담당 부서별 진행현황
+    @Override
+    public List<Map<String, Object>> getOrgStepStatusByPlace1Cd(Map<String, Object> paramMap) throws BizException {
+        return  this.dao.selectList("proposal.getOrgStepStatusByPlace1Cd", paramMap);
+    }
 
 }
