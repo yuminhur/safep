@@ -162,7 +162,7 @@ export default {
 
 			const list = await this.getDataSheetInfo();
 
-			var years = year + '0101';
+			var years = year + '1231';
 
 			const data = {
 				years: years,
