@@ -7,9 +7,11 @@ export default {
 		Tree,
 	},
 	props: {
-		modelValue: Array,
+		modelValue: {
+			type: Array,
+			required: true,
+		},
 	},
-	// inject: ['dialogRef'],
 	data() {
 		return {
 			orgList: null,
@@ -67,11 +69,11 @@ export default {
 	<Tree
 		v-model:selectionKeys="selectedKeys"
 		:value="orgTreeData"
-		selectionMode="single"
+		selection-mode="single"
 		:filter="true"
-		filterMode="strict"
-		:expandedKeys="expandedKeys"
-		scrollHeight="570px"
+		filter-mode="strict"
+		:expanded-keys="expandedKeys"
+		scroll-height="570px"
 		style="width: 600px; height: 600px"
 	/>
 
