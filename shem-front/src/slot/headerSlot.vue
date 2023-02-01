@@ -75,7 +75,10 @@ export default {
 							<router-link :to="{ name: 'ProposalRegister' }">
 								신고하기
 							</router-link>
-							<router-link v-if="isDev" :to="{ name: 'ProposalStatistics' }">
+							<router-link
+								v-if="isDev || isOper"
+								:to="{ name: 'ProposalStatistics' }"
+							>
 								사업장 신고현황 통계
 							</router-link>
 							<router-link :to="{ name: 'ProposalList' }">

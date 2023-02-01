@@ -23,7 +23,6 @@ export default {
 				isActionEditPopupOpenWithUpdateMode: false, // 조치 내용 입력 팝업(수정 모드)
 				isActionDetailPopupOpen: false, // 조치 내용 상세 팝업
 				totalCount: 0,
-				status: {},
 			},
 			orgStatusList: [],
 			list: [],
