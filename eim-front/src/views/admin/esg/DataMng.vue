@@ -1204,15 +1204,15 @@ export default {
 				class="p-dropdown p-component p-inputwrapper p-inputtext-sm"
 				scroll-height="300px"
 				style="width: 14em"
-				name="saphryear"
-			>
+				name="saphryear">
 				<option v-for="item in yearList">{{ item.year }}</option>
 			</select>
 			<PButton
 				label="검색"
 				icon="pi pi-times"
-				class="p-button p-component p-button-text p-button-sm p-btn-color-c"
+				class="p-button-text p-button-sm p-btn-color-c"
 				@click="getSaphrinfo"
+				style="height: 33px;width: 90px;"
 			/>
 		</div>
 		<div style="height: 30px"></div>
