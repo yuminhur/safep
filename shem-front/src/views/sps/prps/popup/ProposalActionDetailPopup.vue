@@ -209,7 +209,7 @@ export default {
 <template>
 	<div v-if="item != null" class="popup_wrap prpspops">
 		<div class="popup_box center">
-			<a class="popup_close" @click.prevent="close">
+			<a href="#" class="popup_close" @click.prevent="close">
 				<i class="pi pi-times" style="font-size: 24px"></i>
 			</a>
 			<div class="action_wrap">
@@ -278,11 +278,19 @@ export default {
 									</template>
 								</td>
 							</tr>
+							<tr v-if="item.refusalReason">
+								<th>미승인 사유</th>
+								<td colspan="5" class="report_table">
+									{{ item.refusalReason }}
+								</td>
+							</tr>
 						</tbody>
 					</table>
 				</div>
 				<div>
-					<div class="tit_c">조치내용</div>
+					<div class="tit_c">
+						조치내용<span v-if="item.selfActionYn === 'Y'">(자가조치)</span>
+					</div>
 					<table class="table_b" style="margin-bottom: 0px">
 						<colgroup>
 							<col width="14.3%" />

@@ -319,13 +319,15 @@ export default {
 							class="report_table table_imgs"
 							style="padding: 10px; max-height: 180px; overflow-y: auto"
 						>
-							<PImage
-								v-for="(image, i) in item.images"
-								:key="i"
-								:src="`/she_files/sps/images/${image.serverFileNm}`"
-								alt="사진"
-								preview
-							/>
+							<template v-for="(image, i) in item.images">
+								<PImage
+									v-if="image.typeCd === '10'"
+									:key="i"
+									:src="`/she_files/sps/images/${image.serverFileNm}`"
+									alt="사진"
+									preview
+								/>
+							</template>
 						</td>
 					</tr>
 					<tr v-if="item.actionOrgId">

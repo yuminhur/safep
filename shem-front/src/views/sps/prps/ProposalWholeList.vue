@@ -250,10 +250,14 @@ export default {
 			} else if (data.statusCd >= '0500' && data.statusCd <= '0700') {
 				this.ui.isActionDetailPopupOpen = true;
 			} else {
-				this.ui.isDetailPopupOpen = true;
+				// 상세 팝업
+				if (data.selfActionYn === 'Y') {
+					this.ui.isActionDetailPopupOpen = true;
+				} else {
+					this.ui.isDetailPopupOpen = true;
+				}
 			}
 		},
-
 		// 엑셀 다운로드
 		async exportFile() {
 			try {
