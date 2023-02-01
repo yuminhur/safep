@@ -93,14 +93,11 @@ public class IndexController {
 	//연도별 sap 지표
 	@RequestMapping("/getSapinfoData.eim")
 	public List<Map<String, Object>> getSapinfoData(@RequestBody Map<String, Object> param) throws BizException {
-		//Map<String, Object> rtnMap = new HashMap<>();
+		
 		List<Map<String, Object>> resultTable = null;
  		String years = (String) param.get("years");
  		resultTable = service.getSapinfoData(years);
-		//List<Map<String, Object>> approvalList = service.getSapinfoList(years);
-
-		//RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
-		//rtnMsg.setRtnData(rtnMap);
+ 	 
 		return resultTable;
 	}
 	

@@ -167,9 +167,12 @@
 	
 		
 	<insert id="insertSapDataList">
-		UPDATE SHEM_EIM.ESG_INDEX_YEAR Y
-		SET Y.DATA_TEXT = TRIM(#{indexValue})
-		WHERE Y.YEAR = #{year} AND Y.INDEX_SEQ = #{indexSeq} 
+		UPDATE SHEM_EIM.ESG_INDEX_YEAR 
+		SET DATA_TEXT = TRIM(#{indexValue})
+			UPDATE_DT = CURRENT_TIMESTAMP,
+			UPDATE_ID = #{userId}
+		WHERE YEAR = #{year} 
+		AND INDEX_SEQ = #{indexSeq} 
 	</insert>
 	
 	
