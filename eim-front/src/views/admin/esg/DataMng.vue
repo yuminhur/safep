@@ -93,9 +93,17 @@ export default {
 	},
 	methods: {
 		async saveSapData() {
-			if (!this.sapList) {
+ 
+			if (this.sapList == "" && this.matchSapList == "") {
+				this.alert('데이터를 조회해주세요.');
 				return false;
 			}
+
+
+			if (!this.confirm("* 기존데이터는 삭제됨으로 참고드립니다.\n* 결재 상신된 건이 있을시 결재 완료후 해당 결재 상신된 데이터로 변경됩니다.")) {
+				return false;
+			}
+
 
 			await this.doPostJson(
 				'/esg/api/public/saveSapDataList.eim',
@@ -109,6 +117,8 @@ export default {
 						for (var i = 0; i < this.sapList.length; i++) {
 							this.matchSapList.push(this.sapList[i]);
 						}
+ 
+
 					} else {
 						this.alert(response.data.rtnMsg);
 					}
@@ -181,8 +191,7 @@ export default {
 							if (indexCheckId == indexId) {
 								var data_year = 'data_' + checkYear;
 
-								this.checkSapList[i].indexValue =
-									this.checkSapList[i][data_year];
+								this.checkSapList[i].indexValue = this.checkSapList[i][data_year];
 
 								this.sapList[j].categoryNm = this.checkSapList[i].categoryNm;
 								this.sapList[j].keyIssueNm = this.checkSapList[i].keyIssueNm;
@@ -197,6 +206,14 @@ export default {
 								this.matchSapList.push(this.checkSapList[i]);
 							}
 						}
+
+
+						this.matchSapList.sort(function (a, b) {
+							return a.num < b.num ? -1 : a.num > b.num ? 1 : 0;
+						})
+
+
+
 					}
 				},
 				(error) => {
@@ -558,6 +575,9 @@ export default {
 
 		//sap연동 목록 팝업 > 열기
 		openSapinfoPopup() {
+			this.sapList = [];
+			this.matchSapList = [];
+
 			this.ui.isOpenSapInfoPopup = true;
 		},
 
@@ -936,12 +956,7 @@ export default {
 			return r;
 		},
 
-		/**
-		 * SAP 연동
-		 */
-		getDataFromSAP() {
-			alert('개발 중');
-		},
+ 
 	},
 };
 </script>
@@ -976,39 +991,17 @@ export default {
 					@change="onChangeKeyIssue"
 				/>
 			</div>
-			<div style="text-align: right">
-				<!--				<PButton-->
-				<!--					type="button"-->
-				<!--					class="p-button-sm p-button-outlined"-->
-				<!--					:badge="'' + approvalList.length"-->
-				<!--					badge-class="p-badge-danger"-->
-				<!--					label="결재 예정 목록"-->
-				<!--					@click="openApprovalPopup"-->
-				<!--				/>-->
-				<PButton
-					type="button"
-					class="p-button-sm p-button-success p-button-outlined"
-					label="SAP연동"
-					style="margin-left: 0.4rem"
-					@click="openSapinfoPopup"
-				/><br /><br />
-				<!--				<PButton-->
-				<!--					class="p-button-sm p-button-danger"-->
-				<!--					label="SAP 연동"-->
-				<!--					style="margin-left: 0.4rem"-->
-				<!--					@click="getDataFromSAP"-->
-				<!--				/>-->
-			</div>
+	 
 
 			<div style="text-align: right">
-				<PButton
+				<!-- <PButton
 					type="button"
 					class="p-button-sm p-button-outlined"
 					:badge="'' + approvalList.length"
 					badge-class="p-badge-danger"
 					label="결재 예정 목록"
 					@click="openApprovalPopup"
-				/>
+				/> -->
 				<PButton
 					type="button"
 					class="p-button-sm p-button-success p-button-outlined"
@@ -1016,12 +1009,13 @@ export default {
 					style="margin-left: 0.4rem"
 					@click="exportFile"
 				/>
-				<!--				<PButton-->
-				<!--					class="p-button-sm p-button-danger"-->
-				<!--					label="SAP 연동"-->
-				<!--					style="margin-left: 0.4rem"-->
-				<!--					@click="getDataFromSAP"-->
-				<!--				/>-->
+				<PButton v-if="this.$store.getters.roleCd === 'SYS' || this.$store.getters.roleCd === 'OPER'"
+					type="button" 
+					class="p-button-sm p-button-success p-button-outlined" 
+					label="SAP연동" 
+					style="margin-left: 0.4rem"
+					@click="openSapinfoPopup" 
+				/>
 			</div>
 		</div>
 
@@ -1259,7 +1253,7 @@ export default {
 			<!-- <PButton label="결재하기" icon="pi pi-check" class="p-button-sm p-btn-color-s" @click="doApproval" /> -->
 			<PButton
 				label="적용"
-				icon="pi pi-times"
+				icon="pi pi-check"
 				class="p-button-text p-button-sm p-btn-color-c"
 				@click="saveSapData"
 			/>
