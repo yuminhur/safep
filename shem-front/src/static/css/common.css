@@ -552,7 +552,7 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .doughnut {display:flex;position:relative;}
 .doughnut_chart {overflow:auto}
 .doughnut_legend {width:120px;height:85px;font-size:14px;margin-left:5%;margin-top:25%;/*position:absolute;left:62%;top:38%;*/}
-.doughnut_legend li {position: relative; padding-left:8px;}
+.doughnut_legend li {position: relative; padding-left:15px;text-align:left;}
 .doughnut_legend li::before {position: absolute; left:0; top:0.55em; border-radius:100%; width:8px; height:8px; content: ''; overflow:hidden;}
 .doughnut_legend li:nth-child(2) {margin:12px 0px;}
 .doughnut_legend li:first-child::before {background-color:#D4D9E1;}
