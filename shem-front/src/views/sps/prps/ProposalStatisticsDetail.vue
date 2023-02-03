@@ -390,12 +390,12 @@ export default {
 								<PColumn header="등록일자" style="width: 7%" />
 								<PColumn header="진행상태" style="width: 5.3%" />
 								<PColumn header="신고유형" style="width: 5.3%" />
-								<PColumn header="신고자" style="width: 6%" />
+								<PColumn header="신고자" style="width: 8%" />
 								<PColumn header="장소" style="width: 6%" />
-								<PColumn header="라인/상세장소" style="width: 17%" />
-								<PColumn header="제목" style="width: 28.6%" />
+								<PColumn header="라인/상세장소" style="width: 16%" />
+								<PColumn header="제목" style="width: 25.6%" />
 								<PColumn header="조치부서" style="width: 8.3%" />
-								<PColumn header="조치자" style="width: 6%" />
+								<PColumn header="조치자" style="width: 8%" />
 								<PColumn header="조치일자" style="width: 7%" />
 							</PRow>
 						</PColumnGroup>
@@ -404,11 +404,19 @@ export default {
 						<PColumn field="regDt" style="width: 6.98%" />
 						<PColumn field="stepNm" style="width: 5.29%" />
 						<PColumn field="prpsTypeNm" style="width: 5.3%" />
-						<PColumn field="userNm" style="width: 6%" />
+						<PColumn field="userNm"
+								style="
+									width: 8%;
+									align-items: baseline;
+									text-overflow: ellipsis;
+									display: block;
+									text-align: center;
+								"
+						/>
 						<PColumn field="place1Nm" style="width: 6.01%" />
 						<PColumn
 							style="
-								width: 17.01%;
+								width: 16.01%;
 								align-items: baseline;
 								text-overflow: ellipsis;
 								display: block;
@@ -421,7 +429,7 @@ export default {
 						</PColumn>
 						<PColumn
 							style="
-								width: 28.59%;
+								width: 25.59%;
 								font-weight: bold;
 								text-decoration: underline;
 								align-items: baseline;
@@ -436,8 +444,22 @@ export default {
 								</a>
 							</template>
 						</PColumn>
-						<PColumn field="actionOrgNm" style="width: 8.3%" />
-						<PColumn field="actionUserNm" style="width: 6%" />
+						<PColumn field="actionOrgNm" style="
+									width: 8.3%;
+									align-items: baseline;
+									text-overflow: ellipsis;
+									display: block;
+									text-align: center;
+								"
+						 />
+						<PColumn field="actionUserNm" style="
+									width: 8%;
+									align-items: baseline;
+									text-overflow: ellipsis;
+									display: block;
+									text-align: center;
+									"
+						/>
 						<PColumn field="actionDt" style="width: 6.93%" />
 						<template #empty>
 							<div
