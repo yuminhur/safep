@@ -29,7 +29,9 @@ export default {
 		this.init();
 	},
 	methods: {
-		init() {},
+		init() {
+			//
+		},
 		onMouseEnter(e) {
 			$($(e.target).children('.sub_menu')[0]).stop().slideDown();
 		},
