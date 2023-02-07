@@ -73,6 +73,15 @@ export default {
 	methods: {
 		async init() {
 			await this.getDataSheetInfo();
+
+			var link = document.location.href
+
+			//dashboard 클릭시 링크 이동
+			if (link.includes('indexId')) {
+				var result = link.split("indexId=")
+ 				document.getElementById(result[1]).scrollIntoView();
+			}
+  
 		},
 		// 카테고리 목록 조회
 		async getDataSheetInfo() {
@@ -85,6 +94,7 @@ export default {
 						const indexYears = response.data.rtnData.indexYears;
 						const files = response.data.rtnData.files;
 
+						//console.log("indexList=" + JSON.stringify(indexList));
 						indexList.forEach((row) => {
 							years.forEach((y) => {
 								const data = indexYears.find(
@@ -143,7 +153,7 @@ export default {
 	},
 };
 </script>
-
+ 
 <template>
 	<div class="conts02">
 		<div class="main_title">
@@ -296,10 +306,12 @@ export default {
 						</thead>
 						<tbody>
 							<template v-for="item in filteredIndexList">
+								 
 								<tr
 									v-if="item.categorySeq === c.categorySeq"
 									:key="item.indexSeq"
-								>
+									:id="item.indexId"
+ 								>
 									<td class="align_left">{{ item.keyIssueNm }}</td>
 									<td class="align_left">{{ item.indexNm }}</td>
 									<td class="align_left">
@@ -336,7 +348,7 @@ export default {
 										</a>
 									</td>
 								</tr>
-							</template>
+ 							</template>
 						</tbody>
 					</table>
 				</div>
