@@ -704,7 +704,13 @@ export default {
 				<PColumn field="regDt" style="width: 6.95%" />
 				<PColumn field="stepNm" style="width: 5.25%" />
 				<PColumn field="prpsTypeNm" style="width: 5.21%" />
-				<PColumn field="userNm" style="width: 5.9%" />
+				<PColumn field="userNm" style="
+						width: 5.9%;
+						align-items: baseline;
+						text-overflow: ellipsis;
+						display: block;
+						text-align: center;
+				" />
 				<PColumn field="place1Nm" style="width: 5.95%" />
 				<PColumn
 					style="
@@ -737,7 +743,13 @@ export default {
 					</template>
 				</PColumn>
 				<PColumn field="actionOrgNm" style="width: 8.25%" />
-				<PColumn field="actionUserNm" style="width: 5.91%" />
+				<PColumn field="actionUserNm" style="
+						width: 5.91%;
+						align-items: baseline;
+						text-overflow: ellipsis;
+						display: block;
+						text-align: center;
+				" />
 				<PColumn field="actionDt" style="width: 6.93%" />
 				<template #empty>
 					<div
