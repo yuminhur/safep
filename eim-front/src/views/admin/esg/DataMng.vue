@@ -1181,9 +1181,9 @@ export default {
 			>
 				저장
 			</a>
-			<a href="#none" class="btn_save" @click.prevent="addApprovalRows">
+			<!--<a href="#none" class="btn_save" @click.prevent="addApprovalRows">
 				결재 예정 목록에 추가
-			</a>
+			</a>-->
 		</div>
 	</div>
 
