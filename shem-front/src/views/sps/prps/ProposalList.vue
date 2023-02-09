@@ -700,21 +700,21 @@ export default {
 					</PRow>
 				</PColumnGroup>
 
-				<PColumn field="proposalSeq" style="width: 3.45%" />
-				<PColumn field="regDt" style="width: 6.95%" />
-				<PColumn field="stepNm" style="width: 5.25%" />
-				<PColumn field="prpsTypeNm" style="width: 5.21%" />
+				<PColumn field="proposalSeq" style="width: 3.53%" />
+				<PColumn field="regDt" style="width: 7%" />
+				<PColumn field="stepNm" style="width: 5.3%" />
+				<PColumn field="prpsTypeNm" style="width: 5.3%" />
 				<PColumn field="userNm" style="
-						width: 5.9%;
+						width: 6%;
 						align-items: baseline;
 						text-overflow: ellipsis;
 						display: block;
 						text-align: center;
 				" />
-				<PColumn field="place1Nm" style="width: 5.95%" />
+				<PColumn field="place1Nm" style="width: 6%" />
 				<PColumn
 					style="
-						width: 16.9%;
+						width: 17%;
 						align-items: baseline;
 						display: block;
 						text-overflow: ellipsis;
@@ -727,7 +727,7 @@ export default {
 				</PColumn>
 				<PColumn
 					style="
-						width: 28.48%;
+						width: 28.6%;
 						font-weight: bold;
 						text-decoration: underline;
 						align-items: baseline;
@@ -742,15 +742,15 @@ export default {
 						</a>
 					</template>
 				</PColumn>
-				<PColumn field="actionOrgNm" style="width: 8.25%" />
+				<PColumn field="actionOrgNm" style="width: 8.3%" />
 				<PColumn field="actionUserNm" style="
-						width: 5.91%;
+						width: 6%;
 						align-items: baseline;
 						text-overflow: ellipsis;
 						display: block;
 						text-align: center;
 				" />
-				<PColumn field="actionDt" style="width: 6.93%" />
+				<PColumn field="actionDt" style="width: 7%" />
 				<template #empty>
 					<div
 						class="nodata_alret"

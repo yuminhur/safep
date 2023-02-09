@@ -74,10 +74,10 @@
 						<Column header="패스워드" style="width: 10.75%" />
 					</Row>
 				</ColumnGroup>
-				<Column field="unitFullName" style="text-align: left; width: 40%" />
-				<Column field="displayName" style="text-align: center; width: 13%" />
-				<Column field="titleName" style="text-align: center; width: 13%" />
-				<Column field="socialPerId" style="text-align: left; width: 13%" />
+				<Column field="unitFullName" style="text-align: left; width: 39.94%" />
+				<Column field="displayName" style="text-align: center; width: 13.05%" />
+				<Column field="titleName" style="text-align: center; width: 12.98%" />
+				<Column field="socialPerId" style="text-align: left; width: 13.05%" />
 				<Column field="shareYn" style="text-align: left; width: 10%" />
 				<Column style="width: 10%; text-align: center">
 					<template #body="{ data }">

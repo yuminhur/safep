@@ -127,7 +127,7 @@
 						<!-- <Column header="순번"               field="srvyNo" /> -->
 						<Column header="시행년도" field="srvyEnfcYy" style="width: 7%" />
 						<Column header="설문구분" field="srvyDivNm" style="width: 8%" />
-						<Column header="설문명" field="srvyNm" style="width: 12%" />
+						<Column header="설문명" field="srvyNm" style="width: 14%" />
 						<Column header="설문기간(Fr)" field="srvyPerFr" style="width: 8%" />
 						<Column header="설문기간(To)" field="srvyPerTo" style="width: 8%" />
 						<Column
@@ -159,16 +159,16 @@
 					</Row>
 				</ColumnGroup>
 				<!-- <Column field="srvyNo"></Column> -->
-				<Column field="srvyEnfcYy" style="width: 7.08%"></Column>
-				<Column field="srvyDivNm" style="width: 8.05%"></Column>
-				<Column field="srvyNm" style="width: 12.2%"></Column>
-				<Column field="srvyPerFr" style="width: 8.05%"></Column>
-				<Column field="srvyPerTo" style="width: 8.12%"></Column>
+				<Column field="srvyEnfcYy" style="width: 7.02%"></Column>
+				<Column field="srvyDivNm" style="width: 8.02%"></Column>
+				<Column field="srvyNm" style="width: 13.98%"></Column>
+				<Column field="srvyPerFr" style="width: 8.03%"></Column>
+				<Column field="srvyPerTo" style="width: 7.98%"></Column>
 				<Column field="btnActvPerFr" style="width: 6.02%"></Column>
-				<Column field="btnActvPerTo" style="width: 6.025%"></Column>
-				<Column field="rsltSrchPerFr" style="width: 6.05%"></Column>
+				<Column field="btnActvPerTo" style="width: 5.99%"></Column>
+				<Column field="rsltSrchPerFr" style="width: 5.98%"></Column>
 				<Column field="rsltSrchPerTo" style="width: 6.01%"></Column>
-				<Column field="prgsStatNm" style="width: 4.02%"></Column>
+				<Column field="prgsStatNm" style="width: 4%"></Column>
 				<Column field="qustCnt" style="width: 4%">
 					<template #body="rslt">
 						<template v-if="rslt.data.qustCnt > 0">
@@ -217,7 +217,7 @@
 						</template>
 					</template>
 				</Column>
-				<Column field="updateUserId" style="width: 7.05%"></Column>
+				<Column field="updateUserId" style="width: 7%"></Column>
 				<Column field="detlSrch" style="width: 8.06%">
 					<template #body="rslt">
 						<Button
