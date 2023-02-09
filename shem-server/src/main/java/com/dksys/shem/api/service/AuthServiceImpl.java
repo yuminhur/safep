@@ -121,28 +121,49 @@ public class AuthServiceImpl implements AuthService {
                 throw new BizException("ECOM999", new String[]{"사용자의 역할이 할당되지 않았습니다.\n시스템관리자에게 문의바랍니다."});
             }
 
-            // 안전신문고 > 등록 > 장소 기본값
+            // 안전신문고 > 사용자 기본 장소 설정
             {
                 String workArea = userInfo.getWorkArea();
-
-                if (workArea == null)
-                    workArea = "0001";
                 String prpsPlace1Cd;
-
-                switch (workArea) {
-                    case "0001":
-                    case "1300":
-                    case "1600":
-                    case "1500":
-                    case "1200":
-                    case "1400":
-                    case "1800":
-                        prpsPlace1Cd = workArea;
-                        break;
-                    default:
+                if (workArea != null) {
+                    switch (workArea) {
+                        case "0001":
+                        case "1600":
+                        case "1300":
+                        case "1500":
+                        case "1200":
+                        case "1400":
+                        case "1800":
+                            prpsPlace1Cd = workArea;
+                            break;
+                        default:
+                            prpsPlace1Cd = "0001";
+                            break;
+                    }
+                } else {
+                    // 협력사는 workArea 정보가 없어 강제 설정
+                    String unitFullId = userInfo.getUnitFullId();
+                    if (StringUtils.hasText(unitFullId)) {
+                        if (unitFullId.contains("DKSP50106489")) {
+                            // 인천공장(협)
+                            prpsPlace1Cd = "1300";
+                        } else if (unitFullId.contains("DKSP50106494")) {
+                            // 부산공장(협)
+                            prpsPlace1Cd = "1600";
+                        } else if (unitFullId.contains("DKSP50118165")) {
+                            // 당진공장(협)
+                            prpsPlace1Cd = "1500";
+                        } else if (unitFullId.contains("DKSP50118164")) {
+                            // 포항공장(협)
+                            prpsPlace1Cd = "1200";
+                        } else {
+                            prpsPlace1Cd = "0001";
+                        }
+                    } else {
                         prpsPlace1Cd = "0001";
-                        break;
+                    }
                 }
+
                 userInfo.setPrpsPlace1Cd(prpsPlace1Cd);
             }
 

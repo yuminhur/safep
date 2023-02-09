@@ -40,6 +40,7 @@ public class AccountVO {
     private String blngOrgNm1;    // 소속부서1
     private String blngOrgNm2;    // 소속부서2
     private String blngOrgNm3;    // 소속부서3
+    private String unitFullId;    // 전체부서고유키값
 
     private String memTypeCd;
     private String workArea;
