@@ -41,9 +41,22 @@ public class IndexServiceImpl implements IndexService {
     
     }
 	public void insertSapDataList(Map<String, Object> param) throws BizException {
+		
+		
 		int cnt = 0;
-		cnt = dao.insert("esg.index.insertSapDataList", param);
-		if (cnt == 0) {
+		int result = 0;
+		
+		//해당 년도 체크
+		cnt = dao.selectOne("esg.index.getIndexyearCnt", param);
+		
+	 
+		if(cnt == 0) {
+			result = dao.insert("esg.index.insertSapDataList", param);
+		}else { 
+			result = dao.update("esg.index.updateSapDataList", param);	 
+		}
+		
+		if (result == 0) {
 			throw new BizException("ECOM999", new String[]{"sap저장을 실패하였습니다."});
 		}
 	}

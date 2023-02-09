@@ -129,7 +129,7 @@
 		ORDER BY Y.INDEX_SEQ, Y.YEAR
 	</select>
 
-	<insert id="insertIndexYear">
+	<insert id="insertIndexYear"> 
 		INSERT INTO SHEM_EIM.ESG_INDEX_YEAR (INDEX_SEQ, YEAR, DATA_TEXT, CREATE_ID)
 		VALUES (#{indexSeq}, #{year}, TRIM(#{dataText}), #{userId})
 	</insert>
@@ -166,14 +166,23 @@
 	</update>
 	
 		
-	<insert id="insertSapDataList">
+	<update id="updateSapDataList">
 		UPDATE SHEM_EIM.ESG_INDEX_YEAR 
 		SET DATA_TEXT = TRIM(#{indexValue}),
 			UPDATE_DT = CURRENT_TIMESTAMP,
 			UPDATE_ID = #{userId}
 		WHERE YEAR = #{year} 
 		AND INDEX_SEQ = #{indexSeq} 
-	</insert>
+	</update>
+	 
+	<select id="getIndexyearCnt"  resultType="int">
+		 SELECT count(*) FROM SHEM_EIM.ESG_INDEX_YEAR  WHERE YEAR = #{year} AND INDEX_SEQ = #{indexSeq} 
+	</select>
 	
+	<insert id="insertSapDataList"> 
+		INSERT INTO SHEM_EIM.ESG_INDEX_YEAR (INDEX_SEQ, YEAR, DATA_TEXT, CREATE_ID)
+		VALUES (#{indexSeq}, #{year}, TRIM(#{indexValue}), #{userId})
+	</insert>
+
 	
 </mapper>
