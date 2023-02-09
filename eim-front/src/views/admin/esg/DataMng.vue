@@ -94,7 +94,7 @@ export default {
 	methods: {
 		async saveSapData() {
  
-			if (this.sapList == "" && this.matchSapList == "") {
+			if (this.sapList == "" ) {
 				this.alert('데이터를 조회해주세요.');
 				return false;
 			}
@@ -104,7 +104,7 @@ export default {
 				return false;
 			}
 
-
+			console.log("sapList="+JSON.stringify(this.sapList))
 			await this.doPostJson(
 				'/esg/api/public/saveSapDataList.eim',
 				this.sapList,
@@ -165,7 +165,8 @@ export default {
 
 		//연도별 sap 지표
 		async getSapInfo(year) {
-			this.sapList = [];
+ 
+ 			this.sapList = [];
 			this.matchSapList = [];
 
 			var checkYear = year;
@@ -178,10 +179,15 @@ export default {
 				years: years,
 			};
 
+
+		 
+
 			await this.doPostJson('/esg/getSapinfoData.eim', data).then(
 				(response) => {
 					const list = response.data;
 					this.sapList = list;
+  
+
 					for (var i = 0; i < this.checkSapList.length; i++) {
 						var indexCheckId = this.checkSapList[i].indexId;
 
@@ -202,6 +208,10 @@ export default {
 
 								this.sapList[j].indexValue = this.sapList[j].INDEX_VALUE;
 								this.sapList[j].year = checkYear;
+
+								this.sapList[j].userId = this.userId
+
+								
 								this.checkSapList[i].num = j + 1;
 								this.matchSapList.push(this.checkSapList[i]);
 							}
@@ -212,8 +222,7 @@ export default {
 							return a.num < b.num ? -1 : a.num > b.num ? 1 : 0;
 						})
 
-
-
+  
 					}
 				},
 				(error) => {
