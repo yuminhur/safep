@@ -23,7 +23,6 @@ import org.springframework.util.StringUtils;
 import javax.annotation.Resource;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
@@ -173,16 +172,9 @@ public class AuthServiceImpl implements AuthService {
                 String orgId = userInfo.getOrgId();
                 List<String> safetyEnvTeamPlace1Cds = new ArrayList<>();
 
-                if ("PRPS_OBSERVER".equals(roleCd)) {
-                    // 부산공장 협력사 중 안전환경팀과 동일 수준의 조회 권한 부여
-                    List<String> busanObservers = Arrays.asList("giyoon.chun.ptn", "youngwon.seo.ptn");
-                    if (busanObservers.contains(userId)) {
-                        userInfo.setPrpsPlace1Cd("1600");
-                    }
-                } else if ("SYS".equals(roleCd)
+                if ("SYS".equals(roleCd)
                         || "OPER".equals(roleCd)
-                        || "minseok1.kim".equals(userId)
-                        || "DKS50143379".equals(orgId)) {
+                        || "minseok1.kim".equals(userId)) {
                     // 김민석 과장님 슈퍼권한 요청.(2023.04월 정도 이후 삭제)
                     // 본사 -> 안전환경기획팀(본사)
                     safetyEnvTeamPlace1Cds.add("0001");
