@@ -261,8 +261,7 @@
     <delete id="deleteTbShemUserRole">
     DELETE
     FROM   SHEM_MAIN.TB_SHEM_USER_ROLE
-    WHERE  1 = 1
-    AND    ROLE_CD != 'SYS' 
+    WHERE  ROLE_CD NOT IN ('SYS', 'PRPS_OBSERVER')
     </delete>
 
 	<insert id="saveOperTbShemUserRole">
