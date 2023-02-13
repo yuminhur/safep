@@ -546,12 +546,16 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .detail_btn {float:right;}
 .chart_tit img {width:20px;margin-right:3px;margin-bottom:-3px;}
 .chart_cont {padding:5px;}
+.chart_search {display:flex;margin-bottom:15px;}
+.chart_search .year {width:180px;margin-right:15px;}
+.chart_search .month {display:flex;align-items:center;}
+.chart_search .month li {margin-right:15px;color:#6C757D;}
 
 /*사업장 신고현황 통계 차트*/
-.status_chart {width:60%;height:200px;margin-bottom:10px;margin:auto;}
+.status_chart {width:60%;height:185px;margin-bottom:10px;margin:auto;}
 .doughnut {display:flex;position:relative;}
 .doughnut_chart {overflow:auto}
-.doughnut_legend {width:120px;height:85px;font-size:14px;margin-left:5%;margin-top:25%;/*position:absolute;left:62%;top:38%;*/}
+.doughnut_legend {width:120px;height:85px;font-size:14px;margin-left:5%;margin-top:110px;/*position:absolute;left:62%;top:38%;*/}
 .doughnut_legend li {position: relative; padding-left:15px;text-align:left;}
 .doughnut_legend li::before {position: absolute; left:0; top:0.55em; border-radius:100%; width:8px; height:8px; content: ''; overflow:hidden;}
 .doughnut_legend li:nth-child(2) {margin:12px 0px;}

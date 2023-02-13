@@ -3,6 +3,9 @@
 <script>
 import { SessionUtil } from '@/utils/sessionUtil.js';
 
+import Checkbox from 'primevue/checkbox';
+import Dropdown from 'primevue/dropdown';
+
 import Vue3ChartJs from '@j-t-mcc/vue3-chartjs';
 import doughnutLabel from 'chartjs-plugin-doughnutlabel-v3';
 import ChartDataLabels from 'chartjs-plugin-datalabels';
@@ -11,7 +14,7 @@ Vue3ChartJs.registerGlobalPlugins([doughnutLabel, ChartDataLabels]);
 
 export default {
 	components: {
-		Vue3ChartJs,
+		Vue3ChartJs, Checkbox, Dropdown
 	},
 	data() {
 		const now = new Date();
@@ -321,7 +324,28 @@ export default {
 <template>
 	<div class="w1800 center">
 		<div class="border_box">
-			<div class="tit_d">사업장 신고현황 통계</div>
+			<div class="tit_d">
+				사업장 신고현황 통계
+			</div>
+			<div class="chart_search">
+				<div class="year">
+					<Dropdown placeholder="운영년도"></Dropdown>
+				</div>
+				<ul class="month">
+					<li><Checkbox/> <label>1월</label></li>
+					<li><Checkbox/> <label>2월</label></li>
+					<li><Checkbox/> <label>3월</label></li>
+					<li><Checkbox/> <label>4월</label></li>
+					<li><Checkbox/> <label>5월</label></li>
+					<li><Checkbox/> <label>6월</label></li>
+					<li><Checkbox/> <label>7월</label></li>
+					<li><Checkbox/> <label>8월</label></li>
+					<li><Checkbox/> <label>9월</label></li>
+					<li><Checkbox/> <label>10월</label></li>
+					<li><Checkbox/> <label>11월</label></li>
+					<li><Checkbox/> <label>12월</label></li>
+				</ul>
+			</div>
 			<div class="chart_wrap1">
 				<div class="chart_box">
 					<div class="chart_tit">
@@ -331,7 +355,7 @@ export default {
 					<div class="chart_cont doughnut">
 						<div
 							class="doughnut_chart"
-							style="width: 300px; height: 330px; margin-left: 2%"
+							style="width: 300px; height: 300px; margin-left: 2%"
 						>
 							<vue3-chart-js v-if="ui.isReady" v-bind="{ ...doughnutChart }" />
 						</div>
@@ -348,7 +372,7 @@ export default {
 						사업장 별 통계
 					</div>
 					<div class="chart_cont">
-						<div v-if="ui.isReady" style="width: 100%; height: 330px">
+						<div v-if="ui.isReady" style="width: 100%; height: 300px">
 							<vue3-chart-js v-bind="{ ...stackedBarChart }" />
 						</div>
 					</div>
