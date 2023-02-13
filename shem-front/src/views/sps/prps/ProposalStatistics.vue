@@ -360,7 +360,7 @@ export default {
 							<vue3-chart-js v-if="ui.isReady" v-bind="{ ...doughnutChart }" />
 						</div>
 						<ul v-if="ui.isReady" class="doughnut_legend">
-							<li><b>총건수</b> : 총 {{ doughnutChartData[0] + doughnutChartData[1] + doughnutChartData[2]}}건</li>
+							<li><b>총 건수</b> : 총 {{ doughnutChartData[0] + doughnutChartData[1] + doughnutChartData[2]}}건</li>
 							<li><b>접수</b> : 총 {{ doughnutChartData[0] }}건</li>
 							<li><b>조치</b> : 총 {{ doughnutChartData[1] }}건</li>
 							<li><b>완료</b> : 총 {{ doughnutChartData[2] }}건</li>
