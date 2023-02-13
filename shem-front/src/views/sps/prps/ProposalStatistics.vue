@@ -3,27 +3,30 @@
 <script>
 import { SessionUtil } from '@/utils/sessionUtil.js';
 
-import Checkbox from 'primevue/checkbox';
-import Dropdown from 'primevue/dropdown';
-
 import Vue3ChartJs from '@j-t-mcc/vue3-chartjs';
 import doughnutLabel from 'chartjs-plugin-doughnutlabel-v3';
 import ChartDataLabels from 'chartjs-plugin-datalabels';
 
 Vue3ChartJs.registerGlobalPlugins([doughnutLabel, ChartDataLabels]);
 
+const now = new Date();
+
 export default {
 	components: {
-		Vue3ChartJs, Checkbox, Dropdown
+		Vue3ChartJs,
 	},
 	data() {
-		const now = new Date();
 		return {
 			ui: {
 				isReady: false,
+				month: [now.toISOString().substring(5, 7)],
 			},
 			commonCode: {
 				place1CdList: [], // 장소
+			},
+			searchParam: {
+				year: now.toISOString().substring(0, 4),
+				month: null,
 			},
 			doughnutChartData: null,
 			// 전체 사업장 합산(도넛 차트)
@@ -136,22 +139,7 @@ export default {
 				},
 			},
 			// 공장별 바 차트
-			barChart: [],
-			list: [],
-			searchParam: {
-				page: 1,
-				size: 20,
-				prpsTypeCd: 'ALL',
-				place1Cd: null,
-				place2Cd: 'ALL',
-				title: '',
-				startDt: new Date(now.setMonth(now.getMonth() - 1)),
-				endDt: new Date(),
-				actionOrgNm: null,
-				myProposalYn: 'Y',
-				myChargeYn: 'Y',
-				stepCd: '10',
-			},
+			barChart: null,
 		};
 	},
 	computed: {
@@ -169,26 +157,107 @@ export default {
 		workAreas() {
 			return this.commonCode.place1CdList;
 		},
+		yearList() {
+			const year = now.getFullYear();
+			return Array.from({ length: 10 }, (_, i) => ({
+				name: '' + (year - i),
+				code: '' + (year - i),
+			}));
+		},
+		monthList() {
+			return Array.from({ length: 12 }, (_, i) => {
+				const m = i + 1;
+				const t = m < 10 ? '0' + m : '' + m;
+				return { name: m + '월', code: t };
+			});
+		},
 	},
 	watch: {},
 	created() {
-		console.log(this.userInfo);
 		this.init();
 	},
 	methods: {
 		async init() {
 			await this.initCodeList();
+			this.initBarChart();
 			await this.initData();
 		},
 		async initCodeList() {
 			await this.getCmonCdList('PLACE1_CD', this.commonCode.place1CdList);
+		},
+		initBarChart() {
+			this.barChart = Array.from({ length: 7 }, () => ({
+				type: 'bar',
+				data: {
+					labels: ['접수', '조치', '완료'],
+					datasets: [
+						{
+							data: null,
+							backgroundColor: ['#D9DEE5'],
+							// barThickness: 35,
+							// datalabels: {
+							// 	color: '#383737',
+							// 	anchor: 'end',
+							// 	align: 'top',
+							// 	offset: 2,
+							// },
+							// order: 1,
+						},
+					],
+				},
+				options: {
+					responsive: true,
+					maintainAspectRatio: false,
+					datasets: {
+						// bar: {
+						// 	barPercentage: 0.66,
+						// },
+					},
+					plugins: {
+						legend: {
+							display: false,
+						},
+					},
+					layout: {
+						// padding: 20,
+						padding: {
+							top: 30,
+							bottom: 20,
+							// left: 20,
+							// right: 20,
+						},
+					},
+					scales: {
+						x: {
+							stacked: true,
+							grid: {
+								display: false,
+							},
+						},
+						y: {
+							stacked: true,
+							grid: {
+								display: true,
+								drawBorder: false,
+							},
+							ticks: {
+								display: false,
+							},
+						},
+					},
+				},
+			}));
 		},
 		async initData() {
 			await this.getStatus();
 		},
 		// 현황 데이터 조회
 		async getStatus() {
-			await this.doPost('/sps/api/proposal/getWorkAreaStepStatus.sp', {}).then(
+			const p = {
+				year: this.searchParam.year,
+				month: this.ui.month[0],
+			};
+			await this.doPost('/sps/api/proposal/getWorkAreaStepStatus.sp', p).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						const data = response.data.rtnData;
@@ -240,81 +309,34 @@ export default {
 		},
 		// 공장별 바 차트 설정
 		setBarChart(arr) {
-			this.workAreas.forEach((w) => {
+			this.workAreas.forEach((w, i) => {
 				const stepsList = arr.filter((a) => a.place1Cd === w.cdVal);
 				const data = [
 					stepsList.find((s) => s.stepCd === '20')?.cnt ?? 0,
 					stepsList.find((s) => s.stepCd === '30')?.cnt ?? 0,
 					stepsList.find((s) => s.stepCd === '40')?.cnt ?? 0,
 				];
-				this.barChart.push({
-					type: 'bar',
-					data: {
-						labels: ['접수', '조치', '완료'],
-						datasets: [
-							{
-								data,
-								backgroundColor: ['#D9DEE5'],
-								// barThickness: 35,
-								// datalabels: {
-								// 	color: '#383737',
-								// 	anchor: 'end',
-								// 	align: 'top',
-								// 	offset: 2,
-								// },
-								// order: 1,
-							},
-						],
-					},
-					options: {
-						responsive: true,
-						maintainAspectRatio: false,
-						datasets: {
-							// bar: {
-							// 	barPercentage: 0.66,
-							// },
-						},
-						plugins: {
-							legend: {
-								display: false,
-							},
-						},
-						layout: {
-							// padding: 20,
-							padding: {
-								top: 30,
-								bottom: 20,
-								// left: 20,
-								// right: 20,
-							},
-						},
-						scales: {
-							x: {
-								stacked: true,
-								grid: {
-									display: false,
-								},
-							},
-							y: {
-								stacked: true,
-								grid: {
-									display: true,
-									drawBorder: false,
-								},
-								ticks: {
-									display: false,
-								},
-							},
-						},
-					},
-				});
+				this.barChart[i].data.datasets[0].data = data;
 			});
 		},
 		// 상세 화면으로 이동
-		goDetail(place1Cd, place1Nm) {
+		goDetail(place1Cd) {
 			this.$router.push({
 				name: 'ProposalStatisticsDetail',
 				params: { place1Cd },
+			});
+		},
+		async changeMonth(m) {
+			this.ui.month = [m];
+			await this.updateChart();
+		},
+		async updateChart() {
+			await this.getStatus();
+
+			this.$refs.doughnutChart.update();
+			this.$refs.stackedBarChart.update();
+			this.$refs.barChartRef.forEach((b) => {
+				b.update();
 			});
 		},
 	},
@@ -324,26 +346,33 @@ export default {
 <template>
 	<div class="w1800 center">
 		<div class="border_box">
-			<div class="tit_d">
-				사업장 신고현황 통계
-			</div>
+			<div class="tit_d">사업장 신고현황 통계</div>
 			<div class="chart_search">
 				<div class="year">
-					<Dropdown placeholder="운영년도"></Dropdown>
+					<PDropdown
+						v-model="searchParam.year"
+						:options="yearList"
+						option-label="name"
+						option-value="code"
+						placeholder="운영년도"
+						@change="updateChart"
+					/>
 				</div>
 				<ul class="month">
-					<li><Checkbox/> <label>1월</label></li>
-					<li><Checkbox/> <label>2월</label></li>
-					<li><Checkbox/> <label>3월</label></li>
-					<li><Checkbox/> <label>4월</label></li>
-					<li><Checkbox/> <label>5월</label></li>
-					<li><Checkbox/> <label>6월</label></li>
-					<li><Checkbox/> <label>7월</label></li>
-					<li><Checkbox/> <label>8월</label></li>
-					<li><Checkbox/> <label>9월</label></li>
-					<li><Checkbox/> <label>10월</label></li>
-					<li><Checkbox/> <label>11월</label></li>
-					<li><Checkbox/> <label>12월</label></li>
+					<li v-for="m in monthList" :key="m.code">
+						<PCheckbox
+							v-model="ui.month"
+							:value="m.code"
+							:input-id="'search-param-month-' + m.code"
+							@change="changeMonth(m.code)"
+						/>
+						<label
+							:for="'search-param-month-' + m.code"
+							style="margin-left: 4px"
+						>
+							{{ m.name }}
+						</label>
+					</li>
 				</ul>
 			</div>
 			<div class="chart_wrap1">
@@ -357,10 +386,21 @@ export default {
 							class="doughnut_chart"
 							style="width: 300px; height: 300px; margin-left: 2%"
 						>
-							<vue3-chart-js v-if="ui.isReady" v-bind="{ ...doughnutChart }" />
+							<vue3-chart-js
+								v-if="ui.isReady"
+								ref="doughnutChart"
+								v-bind="{ ...doughnutChart }"
+							/>
 						</div>
 						<ul v-if="ui.isReady" class="doughnut_legend">
-							<li><b>총 건수</b> : 총 {{ doughnutChartData[0] + doughnutChartData[1] + doughnutChartData[2]}}건</li>
+							<li>
+								<b>총 건수</b> : 총
+								{{
+									doughnutChartData[0] +
+									doughnutChartData[1] +
+									doughnutChartData[2]
+								}}건
+							</li>
 							<li><b>접수</b> : 총 {{ doughnutChartData[0] }}건</li>
 							<li><b>조치</b> : 총 {{ doughnutChartData[1] }}건</li>
 							<li><b>완료</b> : 총 {{ doughnutChartData[2] }}건</li>
@@ -373,8 +413,12 @@ export default {
 						사업장 별 통계
 					</div>
 					<div class="chart_cont">
-						<div v-if="ui.isReady" style="width: 100%; height: 300px">
-							<vue3-chart-js v-bind="{ ...stackedBarChart }" />
+						<div style="width: 100%; height: 300px">
+							<vue3-chart-js
+								v-if="ui.isReady"
+								ref="stackedBarChart"
+								v-bind="{ ...stackedBarChart }"
+							/>
 						</div>
 					</div>
 				</div>
@@ -389,8 +433,12 @@ export default {
 						</a>
 					</div>
 					<div class="chart_cont">
-						<div v-if="ui.isReady" class="status_chart">
-							<vue3-chart-js v-bind="{ ...barChart[i] }" />
+						<div class="status_chart">
+							<vue3-chart-js
+								v-if="ui.isReady"
+								ref="barChartRef"
+								v-bind="{ ...barChart[i] }"
+							/>
 						</div>
 					</div>
 				</div>
