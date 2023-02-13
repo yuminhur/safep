@@ -146,10 +146,10 @@
 				AND P.ACTION_ORG_NM LIKE '%' ||  #{actionOrgNm} || '%'
 			</if>
 			<if test="startDt != null and startDt != ''">
-				AND P.REG_DT &gt;= TO_DATE(#{startDt} || '00:00:00', 'YYYY-MM-DD HH24:MI:SS')
+				AND P.REG_DT &gt;= TO_DATE(#{startDt} || ' 00:00:00', 'YYYY-MM-DD HH24:MI:SS')
 			</if>
 			<if test="endDt != null and endDt != ''">
-				AND P.REG_DT &lt;= TO_DATE(#{endDt} || '00:00:00', 'YYYY-MM-DD HH24:MI:SS') + INTERVAL '1' DAY
+				AND P.REG_DT &lt; TO_DATE(#{endDt} || ' 00:00:00', 'YYYY-MM-DD HH24:MI:SS') + INTERVAL '1' DAY
 			</if>
 			AND P.DEL_YN = 'N'
 		</where>
@@ -291,10 +291,10 @@
 				AND P.ACTION_ORG_NM LIKE '%' ||  #{actionOrgNm} || '%'
 				</if>
 				<if test="startDt != null and startDt != ''">
-				AND P.REG_DT &gt;= TO_DATE(#{startDt} || '00:00:00', 'YYYY-MM-DD HH24:MI:SS')
+				AND P.REG_DT &gt;= TO_DATE(#{startDt} || ' 00:00:00', 'YYYY-MM-DD HH24:MI:SS')
 				</if>
 				<if test="endDt != null and endDt != ''">
-				AND P.REG_DT &lt;= TO_DATE(#{endDt} || '00:00:00', 'YYYY-MM-DD HH24:MI:SS') + INTERVAL '1' DAY
+				AND P.REG_DT &lt; TO_DATE(#{endDt} || ' 00:00:00', 'YYYY-MM-DD HH24:MI:SS') + INTERVAL '1' DAY
 				</if>
 			  	AND P.DEL_YN = 'N'
 			</where>
@@ -565,7 +565,9 @@
 		FROM (SELECT GET_PRPS_STEP_CD(A.STATUS_CD) AS STEP_CD
 				FROM SHEM_SAFETY.PROPOSAL A
 				WHERE (A.STATUS_CD &gt;= '0200' AND A.STATUS_CD &lt;= '0700')
-				AND A.DEL_YN = 'N'
+					AND A.REG_DT &gt;= TO_DATE(#{year} || #{month} || '01', 'YYYYMMDD')
+					AND A.REG_DT &lt;  TO_DATE(#{year} || #{month} || '01', 'YYYYMMDD') + INTERVAL '1' MONTH
+					AND A.DEL_YN = 'N'
 		) P
 		GROUP BY P.STEP_CD
 		ORDER BY P.STEP_CD
@@ -580,7 +582,9 @@
 				GET_PRPS_STEP_CD(A.STATUS_CD) AS STEP_CD
 				FROM SHEM_SAFETY.PROPOSAL A
 				WHERE (A.STATUS_CD &gt;= '0200' AND A.STATUS_CD &lt;= '0700')
-				AND A.DEL_YN = 'N'
+					AND A.REG_DT &gt;= TO_DATE(#{year} || #{month} || '01', 'YYYYMMDD')
+					AND A.REG_DT &lt;  TO_DATE(#{year} || #{month} || '01', 'YYYYMMDD') + INTERVAL '1' MONTH
+					AND A.DEL_YN = 'N'
 		) P
 		GROUP BY P.PLACE1_CD, P.STEP_CD
 		ORDER BY P.PLACE1_CD, P.STEP_CD
