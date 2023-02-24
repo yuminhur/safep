@@ -8,7 +8,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -17,51 +16,47 @@ import java.util.Map;
 @Service
 public class IndexServiceImpl implements IndexService {
 
-	
-	@Autowired
-	private RFCService rfcService;
-	
-	
+    @Autowired
+    private RFCService rfcService;
+
     @Resource(name = "sqlSessionTemplate")
     private SqlSessionTemplate dao;
+
+    @Resource(name = "userSqlSessionTemplate")
+    private SqlSessionTemplate userDao;
 
     @Override
     public List<Map<String, Object>> getIndexList(Map<String, Object> params) throws BizException {
         return dao.selectList("esg.index.getIndexList", params);
     }
-    
-    
 
     @Override
-    public void  saveSapDataList(List<Map<String, Object>> param) throws BizException {
- 
-    	for (int i = 0; i < param.size(); i++) {
-    		this.insertSapDataList(param.get(i));      
-    	}
-    
+    public void saveSapDataList(List<Map<String, Object>> param) throws BizException {
+        for (int i = 0; i < param.size(); i++) {
+            this.insertSapDataList(param.get(i));
+        }
     }
-	public void insertSapDataList(Map<String, Object> param) throws BizException {
-		
-		
-		int cnt = 0;
-		int result = 0;
-		
-		//해당 년도 체크
-		cnt = dao.selectOne("esg.index.getIndexyearCnt", param);
-		
-	 
-		if(cnt == 0) {
-			result = dao.insert("esg.index.insertSapDataList", param);
-		}else { 
-			result = dao.update("esg.index.updateSapDataList", param);	 
-		}
-		
-		if (result == 0) {
-			throw new BizException("ECOM999", new String[]{"sap저장을 실패하였습니다."});
-		}
-	}
-    
-    
+
+    public void insertSapDataList(Map<String, Object> param) throws BizException {
+
+
+        int cnt = 0;
+        int result = 0;
+
+        //해당 년도 체크
+        cnt = dao.selectOne("esg.index.getIndexyearCnt", param);
+
+
+        if (cnt == 0) {
+            result = dao.insert("esg.index.insertSapDataList", param);
+        } else {
+            result = dao.update("esg.index.updateSapDataList", param);
+        }
+
+        if (result == 0) {
+            throw new BizException("ECOM999", new String[]{"sap저장을 실패하였습니다."});
+        }
+    }
 
     @Override
     public void saveIndexList(Map<String, Object> param) throws BizException {
@@ -120,15 +115,20 @@ public class IndexServiceImpl implements IndexService {
     }
 
     @Override
+    public String getManagerIdByUserId(Map<String, Object> params) throws BizException {
+        return this.userDao.selectOne("user.getManagerIdByUserId", params);
+    }
+
+    @Override
     public void saveApprovalData(List<String> years, List<Map<String, Object>> approvalList) throws BizException {
         for (Map<String, Object> map : approvalList) {
             // 인덱스 데이터 생성
             map.put("approvalYn", "N");
-            dao.insert("esg.index.insertIndex", map);
+            this.dao.insert("esg.index.insertIndex", map);
             int newIndexSeq = (int) map.get("newIndexSeq");
 
-            // 연도별 데이터 복사
-            dao.insert("esg.index.copyIndexYear", map);
+            // 연도별 데이터 복사(사용하지 않는 년도 데이터도 복사하기 위함)
+            this.dao.insert("esg.index.copyIndexYear", map);
 
             // 파일 복사
             String fileCrud = (String) map.get("fileCrud");
@@ -139,7 +139,7 @@ public class IndexServiceImpl implements IndexService {
                 p.put("useYn", "Y");
                 p.put("delYn", "N");
                 p.put("userId", map.get("userId"));
-                dao.insert("common.file.copyFile", p);
+                this.dao.insert("common.file.copyFile", p);
             }
 
             // 연도별 데이터 merge
@@ -149,24 +149,23 @@ public class IndexServiceImpl implements IndexService {
                 yearMap.put("year", year);
                 yearMap.put("dataText", map.get("data_" + year));
                 yearMap.put("userId", map.get("userId"));
-                dao.update("esg.index.saveIndexYear", yearMap);
+                this.dao.update("esg.index.saveIndexYear", yearMap);
             }
         }
     }
 
-    
     @Override
-    public List<Map<String, Object>> getSapinfoData(String years) throws BizException{
-	
-    	//인사 정보 리스트
-    	List<Map<String, Object>> resultTable = null; 
-    	resultTable = rfcService.getSapinfoData(years);
-    	
-    	return resultTable;
-    };
-    
-    
-    
-    
-    
+    public void completeApprovalData(Map<String, Object> param) throws BizException {
+        this.dao.update("esg.index.updateIndexsUseYn", param);
+        this.dao.update("esg.index.updateIndexsApprovalYn", param);
+    }
+
+    @Override
+    public List<Map<String, Object>> getSapinfoData(String years) throws BizException {
+        //인사 정보 리스트
+        List<Map<String, Object>> resultTable = null;
+        resultTable = rfcService.getSapinfoData(years);
+        return resultTable;
+    }
+
 }

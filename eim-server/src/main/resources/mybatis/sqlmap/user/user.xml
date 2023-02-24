@@ -2,6 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <mapper namespace="user">
+
     <select id="searchUserInfo" resultType="com.dongkuk.eim.api.domain.AccountVO">
         SELECT A.SOCIAL_PER_ID                                   AS USER_ID
              , A.SABUN                                           AS EMP_NO
@@ -184,6 +185,15 @@
     <!-- 사용자 기본 정보 조회 -->
     <select id="countAdminUserByUserId" resultType="int">
         SELECT COUNT(*) AS CNT FROM SHEM_EIM.USR_USER_ROLE WHERE USER_ID = #{userId}
+    </select>
+
+    <!-- 사용자 팀장 조회 -->
+    <select id="getManagerIdByUserId" resultType="String">
+        SELECT OU.MANAGER_PER_ID
+        FROM SHEM_MAIN.ORG_PERSON OP
+                 INNER JOIN SHEM_MAIN.ORG_UNIT OU ON OP.ORG_ID = OU.ORG_ID AND OU.USAGE_STATE = 'A'
+        WHERE OP.SOCIAL_PER_ID = #{userId}
+          AND OP.USAGE_STATE = 'A'
     </select>
 
 </mapper>

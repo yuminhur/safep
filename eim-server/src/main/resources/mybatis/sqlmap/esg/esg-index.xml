@@ -5,34 +5,33 @@
 
 	<!-- 인덱스 > 목록 조회 -->
 	<select id="getIndexList" resultType="MybatisMap">
-		SELECT
-		C.CATEGORY_SEQ,
-		C.CATEGORY_NM,
-		C.ORDER_NO AS CATEGORY_ORDER_NO,
-		K.KEY_ISSUE_SEQ,
-		K.KEY_ISSUE_NM,
-		K.ORDER_NO AS KEY_ISSUE_ORDER_NO,
-		I.INDEX_SEQ,
-		I.INDEX_NM,
-		I.INDEX_DESC,
-		I.UNIT_CODE_CD,
-		(SELECT CODE_NM
-		FROM CMM_CODE
-		WHERE PARENT_CODE_ID = 'UNIT'
-		AND CODE_CD = I.UNIT_CODE_CD) AS UNIT_CODE_NM,
-		I.DATA_TYPE,
-		I.LINK_URL,
-		I.ORDER_NO,
-		I.ORG_ID,
-		I.APPROVAL_YN,
-		I.USE_YN,
-		I.DEL_YN,
-		I.CREATE_ID,
-		I.UPDATE_ID,
-		I.INDEX_ID
+		SELECT	C.CATEGORY_SEQ,
+				C.CATEGORY_NM,
+				C.ORDER_NO AS CATEGORY_ORDER_NO,
+				K.KEY_ISSUE_SEQ,
+				K.KEY_ISSUE_NM,
+				K.ORDER_NO AS KEY_ISSUE_ORDER_NO,
+				I.INDEX_SEQ,
+				I.INDEX_NM,
+				I.INDEX_DESC,
+				I.UNIT_CODE_CD,
+				(SELECT	CODE_NM
+				   FROM	CMM_CODE
+				  WHERE	PARENT_CODE_ID = 'UNIT'
+					AND CODE_CD = I.UNIT_CODE_CD) AS UNIT_CODE_NM,
+				I.DATA_TYPE,
+				I.LINK_URL,
+				I.ORDER_NO,
+				I.ORG_ID,
+				I.APPROVAL_YN,
+				I.USE_YN,
+				I.DEL_YN,
+				I.CREATE_ID,
+				I.UPDATE_ID,
+				I.INDEX_ID
 		FROM SHEM_EIM.ESG_CATEGORY C
-		INNER JOIN SHEM_EIM.ESG_KEY_ISSUE K ON K.CATEGORY_SEQ = C.CATEGORY_SEQ AND K.USE_YN = 'Y' AND K.DEL_YN = 'N'
-		INNER JOIN SHEM_EIM.ESG_INDEX I ON I.KEY_ISSUE_SEQ = K.KEY_ISSUE_SEQ
+			INNER JOIN SHEM_EIM.ESG_KEY_ISSUE K ON K.CATEGORY_SEQ = C.CATEGORY_SEQ AND K.USE_YN = 'Y' AND K.DEL_YN = 'N'
+			INNER JOIN SHEM_EIM.ESG_INDEX I ON I.KEY_ISSUE_SEQ = K.KEY_ISSUE_SEQ
 		<where>
 			<if test="categorySeq != null">
 				C.CATEGORY_SEQ = #{categorySeq}
@@ -67,12 +66,12 @@
 		</selectKey>
 		INSERT INTO SHEM_EIM.ESG_INDEX (
 			INDEX_SEQ, KEY_ISSUE_SEQ, INDEX_NM, INDEX_DESC,
-			UNIT_CODE_CD, LINK_URL, ORDER_NO, ORG_ID,
-			APPROVAL_YN, USE_YN, CREATE_ID
+			UNIT_CODE_CD, DATA_TYPE, LINK_URL, ORDER_NO, ORG_ID,
+			APPROVAL_YN, USE_YN, CREATE_ID, INDEX_ID
 		) VALUES (
 			#{newIndexSeq}, #{keyIssueSeq}, TRIM(#{indexNm}), TRIM(#{indexDesc}),
-			#{unitCodeCd}, TRIM(#{linkUrl}), #{orderNo}, #{orgId},
-			#{approvalYn}, 'Y', #{userId}
+			#{unitCodeCd}, #{dataType}, TRIM(#{linkUrl}), #{orderNo}, #{orgId},
+			#{approvalYn}, 'Y', #{userId}, #{indexId}
 		)
 	</insert>
 
@@ -101,13 +100,39 @@
 		WHERE INDEX_SEQ = #{indexSeq}
 	</update>
 
+	<!-- 인덱스별 데이터 관리 > 결재 > 결재 완료 후 기존 인덱스 미사용 처리 -->
+	<update id="updateIndexsUseYn">
+		UPDATE SHEM_EIM.ESG_INDEX
+		SET	USE_YN = 'N',
+			UPDATE_DT = CURRENT_TIMESTAMP,
+			UPDATE_ID = #{drafterId}
+		WHERE INDEX_SEQ IN
+		<foreach item="item" index="index" collection="approvalIndexSeqs"
+				 open="(" separator="," close=")">
+			#{item}
+		</foreach>
+	</update>
+
+	<!-- 인덱스별 데이터 관리 > 결재 > 결재 완료 후 새 인덱스 승인 처리 -->
+	<update id="updateIndexsApprovalYn">
+		UPDATE SHEM_EIM.ESG_INDEX
+		SET	APPROVAL_YN = 'Y',
+			UPDATE_DT = CURRENT_TIMESTAMP,
+			UPDATE_ID = #{drafterId}
+		WHERE INDEX_SEQ IN
+		<foreach item="item" index="index" collection="approvalNewIndexSeqs"
+				 open="(" separator="," close=")">
+			#{item}
+		</foreach>
+	</update>
+
 	<!-- 지표별 연도별 데이터 조회 -->
 	<select id="getIndexYears" resultType="MybatisMap">
 		SELECT Y.INDEX_SEQ,
-		Y.YEAR,
-		Y.DATA_TEXT,
-		Y.CREATE_ID,
-		Y.UPDATE_ID
+				Y.YEAR,
+				Y.DATA_TEXT,
+				Y.CREATE_ID,
+				Y.UPDATE_ID
 		FROM SHEM_EIM.ESG_INDEX_YEAR Y
 		<where>
 			<if test="indexSeq != null">
@@ -129,7 +154,7 @@
 		ORDER BY Y.INDEX_SEQ, Y.YEAR
 	</select>
 
-	<insert id="insertIndexYear"> 
+	<insert id="insertIndexYear">
 		INSERT INTO SHEM_EIM.ESG_INDEX_YEAR (INDEX_SEQ, YEAR, DATA_TEXT, CREATE_ID)
 		VALUES (#{indexSeq}, #{year}, TRIM(#{dataText}), #{userId})
 	</insert>
@@ -164,25 +189,23 @@
 			INSERT (Y.INDEX_SEQ, Y.YEAR, Y.DATA_TEXT, Y.CREATE_ID)
 			VALUES (#{indexSeq}, #{year}, TRIM(#{dataText}), #{userId})
 	</update>
-	
-		
+
 	<update id="updateSapDataList">
-		UPDATE SHEM_EIM.ESG_INDEX_YEAR 
+		UPDATE SHEM_EIM.ESG_INDEX_YEAR
 		SET DATA_TEXT = TRIM(#{indexValue}),
 			UPDATE_DT = CURRENT_TIMESTAMP,
 			UPDATE_ID = #{userId}
-		WHERE YEAR = #{year} 
-		AND INDEX_SEQ = #{indexSeq} 
+		WHERE YEAR = #{year}
+		  AND INDEX_SEQ = #{indexSeq}
 	</update>
-	 
+
 	<select id="getIndexyearCnt"  resultType="int">
-		 SELECT count(*) FROM SHEM_EIM.ESG_INDEX_YEAR  WHERE YEAR = #{year} AND INDEX_SEQ = #{indexSeq} 
+		SELECT count(*) FROM SHEM_EIM.ESG_INDEX_YEAR  WHERE YEAR = #{year} AND INDEX_SEQ = #{indexSeq}
 	</select>
-	
-	<insert id="insertSapDataList"> 
+
+	<insert id="insertSapDataList">
 		INSERT INTO SHEM_EIM.ESG_INDEX_YEAR (INDEX_SEQ, YEAR, DATA_TEXT, CREATE_ID)
 		VALUES (#{indexSeq}, #{year}, TRIM(#{indexValue}), #{userId})
 	</insert>
 
-	
 </mapper>

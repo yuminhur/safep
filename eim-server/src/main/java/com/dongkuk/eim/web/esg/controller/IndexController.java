@@ -50,8 +50,8 @@ public class IndexController {
 
 	// 인덱스별 데이터 관리 > 연도별 데이터 조회
 	@RequestMapping("/getIndexYears.eim")
-	public RtnMsg<Map<String, Object>> getIndexYears(@RequestBody Map<String, Object> params) throws BizException {
-		List<Map<String, Object>> list = service.getIndexYears(params);
+	public RtnMsg<Map<String, Object>> getIndexYears(@RequestBody Map<String, Object> param) throws BizException {
+		List<Map<String, Object>> list = service.getIndexYears(param);
 		Map<String, Object> rtnMap = new HashMap<>();
 		rtnMap.put("list", list);
 
@@ -62,10 +62,22 @@ public class IndexController {
 
 	// 인덱스별 데이터 관리 > 목록 저장
 	@RequestMapping("/saveIndexData.eim")
-	public RtnMsg<Map<String, Object>> saveIndexData(@RequestBody Map<String, Object> params) throws BizException {
+	public RtnMsg<Map<String, Object>> saveIndexData(@RequestBody Map<String, Object> param) throws BizException {
 		Map<String, Object> rtnMap = new HashMap<>();
 
-		service.saveIndexData((List<Map<String, Object>>) params.get("list"), (List<String>) params.get("years"));
+		service.saveIndexData((List<Map<String, Object>>) param.get("list"), (List<String>) param.get("years"));
+
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+		rtnMsg.setRtnData(rtnMap);
+		return rtnMsg;
+	}
+
+	// 인덱스별 데이터 관리 > 연도별 데이터 조회
+	@RequestMapping("/getManagerIdByUserId.eim")
+	public RtnMsg<Map<String, Object>> getManagerIdByUserId(@RequestBody Map<String, Object> param) throws BizException {
+		String managerId = this.service.getManagerIdByUserId(param);
+		Map<String, Object> rtnMap = new HashMap<>();
+		rtnMap.put("managerId", managerId);
 
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
 		rtnMsg.setRtnData(rtnMap);
@@ -80,7 +92,7 @@ public class IndexController {
 		List<String> years = (List<String>) param.get("years");
 		List<Map<String, Object>> approvalList = (List<Map<String, Object>>) param.get("approvalList");
 
-		service.saveApprovalData(years, approvalList);
+		this.service.saveApprovalData(years, approvalList);
 
 		rtnMap.put("approvalList", approvalList);
 
@@ -88,19 +100,25 @@ public class IndexController {
 		rtnMsg.setRtnData(rtnMap);
 		return rtnMsg;
 	}
-	
-	
+
+	// 인덱스별 데이터 관리 > 결재 완료 처리
+	@RequestMapping("/api/public/completeApprovalData.eim")
+	public RtnMsg<Map<String, Object>> completeApprovalData(@RequestBody Map<String, Object> param) throws BizException {
+		Map<String, Object> rtnMap = new HashMap<>();
+		this.service.completeApprovalData(param);
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+		rtnMsg.setRtnData(rtnMap);
+		return rtnMsg;
+	}
+
 	//연도별 sap 지표
 	@RequestMapping("/getSapinfoData.eim")
 	public List<Map<String, Object>> getSapinfoData(@RequestBody Map<String, Object> param) throws BizException {
-		
 		List<Map<String, Object>> resultTable = null;
  		String years = (String) param.get("years");
  		resultTable = service.getSapinfoData(years);
  	 
 		return resultTable;
 	}
-	
-	
 
 }
