@@ -53,17 +53,6 @@ export default {
 				return false;
 			}
 		},
-		isDevlop() {
-			if (
-				this.$store.getters.userId === 'jaehyun.kim.ptn' ||
-				this.$store.getters.userId === 'chiwon.jang.ptn' ||
-				this.$store.getters.userId === 'hyesu.jung.ptn'
-			) {
-				return true;
-			} else {
-				return false;
-			}
-		},
 	},
 	mounted: function () {
 		let $this = this;

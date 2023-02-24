@@ -32,7 +32,6 @@ export default {
 	},
 	data() {
 		return {
- 
 			yearList: [],
 			categories: [],
 			categorySeq: null,
@@ -45,6 +44,8 @@ export default {
 
 			// 결재 예정 목록
 			approvalList: [],
+			approvalIndexSeqs: null,
+			approvalNewIndexSeqs: null,
 
 			//sap 연동리스트
 			sapList: [],
@@ -72,9 +73,14 @@ export default {
 		roleCd() {
 			return this.$store.getters.roleCd;
 		},
+		isSysRole() {
+			return this.roleCd === 'SYS';
+		},
 		isOperRole() {
-			return true;
-			// return this.roleCd === 'SYS' || this.roleCd === 'OPER';
+			return this.roleCd === 'OPER';
+		},
+		isTeamRole() {
+			return this.roleCd === 'TEAM';
 		},
 	},
 	watch: {
@@ -93,18 +99,20 @@ export default {
 	},
 	methods: {
 		async saveSapData() {
- 
-			if (this.sapList == "" ) {
+			if (this.sapList == '') {
 				this.alert('데이터를 조회해주세요.');
 				return false;
 			}
 
-
-			if (!this.confirm("* 기존데이터는 삭제됨으로 참고드립니다.\n* 결재 상신된 건이 있을시 결재 완료후 해당 결재 상신된 데이터로 변경됩니다.")) {
+			if (
+				!this.confirm(
+					'* 기존데이터는 삭제됨으로 참고드립니다.\n* 결재 상신된 건이 있을시 결재 완료후 해당 결재 상신된 데이터로 변경됩니다.',
+				)
+			) {
 				return false;
 			}
 
-			console.log("sapList="+JSON.stringify(this.sapList))
+			console.log('sapList=' + JSON.stringify(this.sapList));
 			await this.doPostJson(
 				'/esg/api/public/saveSapDataList.eim',
 				this.sapList,
@@ -117,8 +125,6 @@ export default {
 						for (var i = 0; i < this.sapList.length; i++) {
 							this.matchSapList.push(this.sapList[i]);
 						}
- 
-
 					} else {
 						this.alert(response.data.rtnMsg);
 					}
@@ -165,8 +171,7 @@ export default {
 
 		//연도별 sap 지표
 		async getSapInfo(year) {
- 
- 			this.sapList = [];
+			this.sapList = [];
 			this.matchSapList = [];
 
 			var checkYear = year;
@@ -179,14 +184,10 @@ export default {
 				years: years,
 			};
 
-
-		 
-
 			await this.doPostJson('/esg/getSapinfoData.eim', data).then(
 				(response) => {
 					const list = response.data;
 					this.sapList = list;
-  
 
 					for (var i = 0; i < this.checkSapList.length; i++) {
 						var indexCheckId = this.checkSapList[i].indexId;
@@ -197,7 +198,8 @@ export default {
 							if (indexCheckId == indexId) {
 								var data_year = 'data_' + checkYear;
 
-								this.checkSapList[i].indexValue = this.checkSapList[i][data_year];
+								this.checkSapList[i].indexValue =
+									this.checkSapList[i][data_year];
 
 								this.sapList[j].categoryNm = this.checkSapList[i].categoryNm;
 								this.sapList[j].keyIssueNm = this.checkSapList[i].keyIssueNm;
@@ -209,20 +211,16 @@ export default {
 								this.sapList[j].indexValue = this.sapList[j].INDEX_VALUE;
 								this.sapList[j].year = checkYear;
 
-								this.sapList[j].userId = this.userId
+								this.sapList[j].userId = this.userId;
 
-								
 								this.checkSapList[i].num = j + 1;
 								this.matchSapList.push(this.checkSapList[i]);
 							}
 						}
 
-
 						this.matchSapList.sort(function (a, b) {
 							return a.num < b.num ? -1 : a.num > b.num ? 1 : 0;
-						})
-
-  
+						});
 					}
 				},
 				(error) => {
@@ -299,7 +297,7 @@ export default {
 		async getInitData() {
 			const userInfo = SessionUtil.getUserInfo();
 			const p = {
-				userYn: 'Y',
+				useYn: 'Y',
 				delYn: 'N',
 				roleCd: userInfo.roleCd,
 				orgId: userInfo.orgId,
@@ -354,7 +352,7 @@ export default {
 			const p = {
 				categorySeq: this.categorySeq,
 				keyIssueSeq: this.keyIssueSeq,
-				userYn: 'Y',
+				useYn: 'Y',
 				delYn: 'N',
 				roleCd: userInfo.roleCd,
 				orgId: userInfo.orgId,
@@ -560,8 +558,16 @@ export default {
 			row.fileNm = null;
 		},
 		// 결재 예정 목록에 추가
-		addApprovalRows() {
-			const newList = this.indexList.filter((o) => o.crud === 'U');
+		async addApprovalRows() {
+			let newList = this.indexList.filter((o) => o.crud === 'U');
+
+			if (!newList.length) {
+				this.alert('수정된 데이터가 없습니다.');
+				return;
+			}
+
+			newList = newList.map((o) => ({ ...o }));
+
 			const newListSeqs = newList.map((o) => o.indexSeq);
 
 			const list = this.approvalList
@@ -576,6 +582,12 @@ export default {
 			]);
 
 			this.approvalList = approvalList;
+
+			this.alert(
+				'결재 예정 목록에 추가되었습니다.\n우측 상단 [결재 예정 목록] 버튼을 눌러서 확인하세요.',
+			);
+
+			await this.getList();
 		},
 
 		/**
@@ -615,7 +627,6 @@ export default {
 		// 결재 예정 목록 팝업 > 결재하기 버튼
 		async doApproval() {
 			await this.saveApprovalData();
-			// this.openApprovalFormPopup();
 		},
 		// 결재 예정 목록 팝업 > 목록 저장
 		async saveApprovalData() {
@@ -629,10 +640,20 @@ export default {
 				approvalList: this.approvalList,
 			};
 			await this.doPostJson('/esg/saveApprovalData.eim', param).then(
-				(response) => {
+				async (response) => {
 					if (response.data.rtnCd === '00') {
-						this.alert('저장되었습니다.');
-						this.getList();
+						this.approvalIndexSeqs = response.data.rtnData.approvalList.map(
+							(o) => o.indexSeq,
+						);
+						this.approvalNewIndexSeqs = response.data.rtnData.approvalList.map(
+							(o) => o.newIndexSeq,
+						);
+
+						// 그룹웨어 기안 팝업 열기
+						await this.openApprovalFormPopup();
+
+						this.approvalList = [];
+						this.closeApprovalPopup();
 					} else {
 						this.alert(response.data.rtnMsg);
 					}
@@ -645,7 +666,26 @@ export default {
 			);
 		},
 		// 결재 예정 목록 팝업 > 결재 양식 팝업 열기
-		openApprovalFormPopup() {
+		async openApprovalFormPopup() {
+			// 팀장 조회
+			let managerId = null;
+			await this.doPostJson('/esg/getManagerIdByUserId.eim', {
+				userId: this.userId,
+			}).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						managerId = response.data.rtnData.managerId;
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+				(error) => {
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
+				},
+			);
+
 			const approvalForm = document.createElement('form');
 			const url = 'http://localhost:8080/approval/legacy/goFormLink.do';
 			// const url = "https://irisdev.dongkuk.com/approval/legacy/goFormLink.do";
@@ -663,7 +703,7 @@ export default {
 			approvalForm.action = url;
 			approvalForm.id = 'popForm';
 			approvalForm.name = 'popForm';
-			approvalForm.method = 'GET';
+			approvalForm.method = 'POST';
 			approvalForm.target = 'popForm';
 			document.body.appendChild(approvalForm);
 
@@ -717,13 +757,17 @@ export default {
 
 			//8. BodyContext : 필수
 			const bodyJson = {
-				dataList: this.approvalList,
+				years: this.years,
+				approvalList: this.approvalList,
+				approvalIndexSeqs: this.approvalIndexSeqs,
+				approvalNewIndexSeqs: this.approvalNewIndexSeqs,
+				managerId,
+				drafterId: this.userId,
 			};
 
 			bodyContext.value = JSON.stringify(bodyJson);
 			bodyContext.type = 'hidden';
 			bodyContext.name = 'bodyContext';
-			console.log(bodyContext);
 			approvalForm.appendChild(bodyContext);
 
 			//9. 언어 코드(ko) : 필수
@@ -731,6 +775,8 @@ export default {
 			lang.type = 'hidden';
 			lang.name = 'lang';
 			approvalForm.appendChild(lang);
+
+			// console.log(bodyContext);
 
 			approvalForm.submit();
 			approvalForm.remove();
@@ -964,8 +1010,6 @@ export default {
 			}
 			return r;
 		},
-
- 
 	},
 };
 </script>
@@ -1000,17 +1044,17 @@ export default {
 					@change="onChangeKeyIssue"
 				/>
 			</div>
-	 
 
 			<div style="text-align: right">
-				<!-- <PButton
+				<PButton
+					v-if="isTeamRole"
 					type="button"
 					class="p-button-sm p-button-outlined"
 					:badge="'' + approvalList.length"
 					badge-class="p-badge-danger"
 					label="결재 예정 목록"
 					@click="openApprovalPopup"
-				/> -->
+				/>
 				<PButton
 					type="button"
 					class="p-button-sm p-button-success p-button-outlined"
@@ -1018,12 +1062,13 @@ export default {
 					style="margin-left: 0.4rem"
 					@click="exportFile"
 				/>
-				<PButton v-if="this.$store.getters.roleCd === 'SYS' || this.$store.getters.roleCd === 'OPER'"
-					type="button" 
-					class="p-button-sm p-button-success p-button-outlined" 
-					label="SAP연동" 
+				<PButton
+					v-if="isSysRole || isOperRole"
+					type="button"
+					class="p-button-sm p-button-success p-button-outlined"
+					label="SAP연동"
 					style="margin-left: 0.4rem"
-					@click="openSapinfoPopup" 
+					@click="openSapinfoPopup"
 				/>
 			</div>
 		</div>
@@ -1183,16 +1228,22 @@ export default {
 				</DataTable>
 			</div>
 			<a
-				v-if="isOperRole"
+				v-if="isSysRole || isOperRole"
 				href="#none"
 				class="btn_save"
 				@click.prevent="saveIndexData()"
 			>
 				저장
 			</a>
-			<!--<a href="#none" class="btn_save" @click.prevent="addApprovalRows">
+			<a
+				v-if="isTeamRole"
+				href="#none"
+				class="btn_save"
+				@click.prevent="addApprovalRows"
+				style="margin-left: 0.4rem"
+			>
 				결재 예정 목록에 추가
-			</a>-->
+			</a>
 		</div>
 	</div>
 
@@ -1207,7 +1258,8 @@ export default {
 				class="p-dropdown p-component p-inputwrapper p-inputtext-sm"
 				scroll-height="300px"
 				style="width: 14em"
-				name="saphryear">
+				name="saphryear"
+			>
 				<option v-for="item in yearList">{{ item.year }}</option>
 			</select>
 			<PButton
@@ -1215,7 +1267,7 @@ export default {
 				icon="pi pi-times"
 				class="p-button-text p-button-sm p-btn-color-c"
 				@click="getSaphrinfo"
-				style="height: 33px;width: 90px;"
+				style="height: 33px; width: 90px"
 			/>
 		</div>
 		<div style="height: 30px"></div>
@@ -1259,7 +1311,6 @@ export default {
 			</div>
 		</div>
 		<template #footer>
-			<!-- <PButton label="결재하기" icon="pi pi-check" class="p-button-sm p-btn-color-s" @click="doApproval" /> -->
 			<PButton
 				label="적용"
 				icon="pi pi-check"
@@ -1326,8 +1377,13 @@ export default {
 							{{ getIndexYearText(row.data.dataType, row.data[col.field]) }}
 						</template>
 					</Column>
-					<Column field="fileNm" header="파일" header-style="width: 10%" />
-					<Column field="linkUrl" header="링크" />
+					<Column
+						field="fileNm"
+						header="파일"
+						header-style="width: 10%"
+						body-style="text-align:left"
+					/>
+					<Column field="linkUrl" header="링크" body-style="text-align:left" />
 					<Column field="linkUrl" header="삭제" header-style="width: 2%">
 						<template #body="row">
 							<PButton
@@ -1346,6 +1402,7 @@ export default {
 				label="결재하기"
 				icon="pi pi-check"
 				class="p-button-sm p-btn-color-s"
+				:disabled="!approvalList.length"
 				@click="doApproval"
 			/>
 			<PButton
