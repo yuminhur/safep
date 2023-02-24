@@ -687,9 +687,14 @@ export default {
 			);
 
 			const approvalForm = document.createElement('form');
-			const url = 'http://localhost:8080/approval/legacy/goFormLink.do';
-			// const url = "https://irisdev.dongkuk.com/approval/legacy/goFormLink.do";
-			// const url = 'https://iris.dongkuk.com/approval/legacy/goFormLink.do';
+			let domain = 'http://localhost:8080/';
+			if (this.isDev) {
+				// domain = 'http://localhost:8080/';
+				domain = 'https://irisdev.dongkuk.com/';
+			} else {
+				domain = 'https://iris.dongkuk.com/';
+			}
+			const url = `${domain}approval/legacy/goFormLink.do`;
 			const legacyKey = document.createElement('input');
 			const mode = document.createElement('input');
 			const subject = document.createElement('input');
