@@ -23,7 +23,7 @@ module.exports = defineConfig({
 		port: process.env.VUE_APP_PORT || 80,
 		proxy: {
 			'.eim$': {
-				//target: 'http://10.90.9.132:8450',
+				//target: 'http://localhost:8450',
 				target: 'https://dev_she.dongkuk.com:8450',
 			},
 		},
