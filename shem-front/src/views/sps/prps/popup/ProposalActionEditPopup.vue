@@ -231,6 +231,30 @@ export default {
 				},
 			);
 		},
+		// 조치부서 재배정
+		reassign() {
+			const b = confirm('조치부서를 재배정하시겠습니까?');
+			if (!b) return;
+
+			const p = {
+				proposalSeq: this.item.proposalSeq,
+			};
+			this.doPost('/sps/api/proposal/updateReassignActionOrg.sp', p).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						this.alert('조치부서가 초기화되었습니다.');
+						this.close();
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+				(error) => {
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
+				},
+			);
+		},
 		// 팝업 닫기
 		close() {
 			this.$emit('close');
@@ -421,7 +445,15 @@ export default {
 			<PButton
 				label="승인요청"
 				class="p-button-sm search_btn stat_btn"
+				style="margin-right: 5px"
 				@click.prevent="save"
+			/>
+			<PButton
+				v-if="item.actionOrgReassignBtnYn === 'Y'"
+				label="조치부서 재배정"
+				class="p-button-sm registration_btn"
+				style="padding: 0.3rem 0.875rem"
+				@click="reassign"
 			/>
 		</div>
 

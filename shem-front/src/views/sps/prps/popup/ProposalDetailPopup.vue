@@ -218,6 +218,9 @@ export default {
 
 			const place1Cd = this.item.place1Cd;
 
+			this.orgPopup.upOrgId = 'DKS';
+			this.orgPopup.upOrgNm = '동국제강';
+			/*
 			if (place1Cd === '0001' || this.isSafetyEnvHeadTeam) {
 				this.orgPopup.upOrgId = 'DKSM';
 				this.orgPopup.upOrgNm = '관리직';
@@ -240,6 +243,7 @@ export default {
 				// 	this.orgPopup.upOrgId = 'DKS50149869';
 				// 	this.orgPopup.upOrgNm = '도성센터';
 			}
+			 */
 
 			this.ui.isOrgPopupOpen = true;
 		},
