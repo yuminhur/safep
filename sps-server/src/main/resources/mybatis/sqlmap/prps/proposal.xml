@@ -376,6 +376,8 @@
 				END AS ACTION_ORG_ASSIGN_BTN_YN,
 				CASE WHEN P.STATUS_CD &gt;= '0300' AND P.STATUS_CD &lt; '0400' AND (P.ACTION_ORG_ID = #{sessionOrgId} OR #{sessionIsSafetyEnvTeam} = 1) THEN 'Y' ELSE 'N'
 				END AS ACTION_USER_ASSIGN_BTN_YN,
+				CASE WHEN P.STATUS_CD = '0400' AND (P.SAFETY_TEAM_ORG_ID = #{sessionOrgId} OR #{sessionIsSafetyEnvTeam} = 1) THEN 'Y' ELSE 'N'
+				END AS ACTION_ORG_REASSIGN_BTN_YN,
 				CASE WHEN /* P.STATUS_CD = '9010' AND */ #{sessionIsSafetyEnvHeadTeam} = 1 THEN 'Y' ELSE 'N'
 				END AS DELETE_BTN_YN,
 				CASE WHEN P.STATUS_CD &gt;= '0300' AND P.STATUS_CD &lt; '0400' AND (P.SAFETY_TEAM_ORG_ID = #{sessionOrgId} OR #{sessionIsSafetyEnvTeam} = 1) THEN 'Y' ELSE 'N'
@@ -442,6 +444,19 @@
 			UPDATE_DT = CURRENT_TIMESTAMP,
 			UPDATE_ID = #{sessionUserId}
 		  WHERE	PROPOSAL_SEQ = #{proposalSeq}
+	</update>
+
+	<!-- 신고 현황 > 상세 팝업 > 조치부서 재배정 -->
+	<update id="updateReassignActionOrg">
+		UPDATE SHEM_SAFETY.PROPOSAL SET
+			STATUS_CD = '0200',
+			ACTION_ORG_ID = null,
+			ACTION_ORG_NM = null,
+			ACTION_USER_ID = null,
+			ACTION_USER_NM = null,
+			UPDATE_DT = CURRENT_TIMESTAMP,
+			UPDATE_ID = #{sessionUserId}
+		WHERE	PROPOSAL_SEQ = #{proposalSeq}
 	</update>
 
 	<!-- 신고 현황 > 상세 팝업 > 조치자 배정 > 로그-->

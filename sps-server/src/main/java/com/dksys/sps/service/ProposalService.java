@@ -28,6 +28,8 @@ public interface ProposalService {
 
     void updateActionOrg(Map<String, Object> paramMap) throws BizException;
 
+    void updateReassignActionOrg(Map<String, Object> paramMap) throws BizException;
+
     void updateActionUser(Map<String, Object> paramMap) throws BizException;
 
     void updateActionDetail(Map<String, Object> paramMap, MultipartFile[] images) throws BizException;

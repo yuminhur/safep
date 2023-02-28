@@ -207,6 +207,13 @@ public class ProposalServiceImpl implements ProposalService {
         this.insertProposalStatusHistory(Long.valueOf(paramMap.get("proposalSeq").toString()), "0300", "0400");
     }
 
+    // 신고 현황 > 상세 팝업 > 조치부서 재배정(0400 -> 0200)
+    @Override
+    public void updateReassignActionOrg(Map<String, Object> paramMap) throws BizException {
+        this.dao.update("proposal.updateReassignActionOrg", paramMap);
+        this.insertProposalStatusHistory(Long.valueOf(paramMap.get("proposalSeq").toString()), "0400", "0200");
+    }
+
     // 조치내용 등록
     @Override
     public void updateActionDetail(Map<String, Object> paramMap, MultipartFile[] images) throws BizException {

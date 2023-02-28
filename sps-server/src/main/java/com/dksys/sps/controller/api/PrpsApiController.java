@@ -168,6 +168,20 @@ public class PrpsApiController {
         return rtnMsg;
     }
 
+    // 신고 현황 > 상세 팝업 > 조치부서 재배정
+    @PostMapping("updateReassignActionOrg.sp")
+    public ApiRtnMsg<Map<String, Object>> updateReassignActionOrg(@RequestBody Map<String, Object> paramMap) throws BizException {
+        log.debug("#### 신고 현황 > 상세 팝업 > 조치부서 재배정 param: {}", paramMap);
+
+        ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
+        Map<String, Object> rtnMap = new HashMap<>();
+
+        this.service.updateReassignActionOrg(paramMap);
+
+        rtnMsg.setRtnData(rtnMap);
+        return rtnMsg;
+    }
+
     // 신고 현황 > 상세 팝업 > 조치자 배정
     @PostMapping("updateActionUser.sp")
     public ApiRtnMsg<Map<String, Object>> updateActionUser(@RequestBody Map<String, Object> paramMap) throws BizException {
