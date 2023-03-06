@@ -76,11 +76,7 @@
 		  , DEL_YN    = #{delYn}
 		  , UPDATE_DT = CURRENT_TIMESTAMP
 		  , UPDATE_ID = #{userId}
-		<where>
-			<if test="fileSeq != null">
-				FILE_SEQ = #{fileSeq}
-			</if>
-		</where>
+		WHERE FILE_SEQ = #{fileSeq}
 	</update>
 
 	<insert id="copyFile">

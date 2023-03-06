@@ -99,7 +99,7 @@ public class IndexServiceImpl implements IndexService {
                         p.put("useYn", "N");
                         p.put("delYn", "Y");
                     }
-                    dao.update("common.file.updateFile", p);
+                    this.dao.update("common.file.updateFile", p);
                 }
             }
 
@@ -131,15 +131,17 @@ public class IndexServiceImpl implements IndexService {
             this.dao.insert("esg.index.copyIndexYear", map);
 
             // 파일 복사
-            String fileCrud = (String) map.get("fileCrud");
-            if ("C".equals(fileCrud) || "U".equals(fileCrud)) {
-                Map<String, Object> p = new HashMap<>();
-                p.put("fileSeq", map.get("fileSeq"));
-                p.put("fileGroupKey", newIndexSeq);
-                p.put("useYn", "Y");
-                p.put("delYn", "N");
-                p.put("userId", map.get("userId"));
-                this.dao.insert("common.file.copyFile", p);
+            if (map.get("fileSeq") != null) {
+                String fileCrud = (String) map.get("fileCrud");
+                if ("C".equals(fileCrud) || "R".equals(fileCrud) || "U".equals(fileCrud)) {
+                    Map<String, Object> p = new HashMap<>();
+                    p.put("fileSeq", map.get("fileSeq"));
+                    p.put("fileGroupKey", newIndexSeq);
+                    p.put("userId", map.get("userId"));
+                    p.put("useYn", "Y");
+                    p.put("delYn", "N");
+                    this.dao.insert("common.file.copyFile", p);
+                }
             }
 
             // 연도별 데이터 merge
@@ -156,7 +158,9 @@ public class IndexServiceImpl implements IndexService {
 
     @Override
     public void completeApprovalData(Map<String, Object> param) throws BizException {
+        // 기존 인덱스 비사용 처리
         this.dao.update("esg.index.updateIndexsUseYn", param);
+        // 새 인덱스 승인 처리
         this.dao.update("esg.index.updateIndexsApprovalYn", param);
     }
 
