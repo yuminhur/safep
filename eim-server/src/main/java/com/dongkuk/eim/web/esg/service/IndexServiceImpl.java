@@ -62,12 +62,13 @@ public class IndexServiceImpl implements IndexService {
     public void saveIndexList(Map<String, Object> param) throws BizException {
         List<Map<String, Object>> list = (List<Map<String, Object>>) param.get("indexList");
         for (Map<String, Object> map : list) {
+            map.put("USE_YN", "Y");
             switch (String.valueOf(map.get("crud"))) {
                 case "C":
-                    dao.insert("esg.index.insertIndex", map);
+                    this.dao.insert("esg.index.insertIndex", map);
                     break;
                 case "U":
-                    dao.update("esg.index.updateIndex", map);
+                    this.dao.update("esg.index.updateIndex", map);
                     break;
             }
         }
@@ -124,6 +125,7 @@ public class IndexServiceImpl implements IndexService {
         for (Map<String, Object> map : approvalList) {
             // 인덱스 데이터 생성
             map.put("approvalYn", "N");
+            map.put("useYn", "N");
             this.dao.insert("esg.index.insertIndex", map);
             int newIndexSeq = (int) map.get("newIndexSeq");
 

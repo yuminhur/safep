@@ -71,7 +71,7 @@
 		) VALUES (
 			#{newIndexSeq}, #{keyIssueSeq}, TRIM(#{indexNm}), TRIM(#{indexDesc}),
 			#{unitCodeCd}, #{dataType}, TRIM(#{linkUrl}), #{orderNo}, #{orgId},
-			#{approvalYn}, 'Y', #{userId}, #{indexId}
+			#{approvalYn}, #{useYn}, #{userId}, #{indexId}
 		)
 	</insert>
 
@@ -117,6 +117,7 @@
 	<update id="updateIndexsApprovalYn">
 		UPDATE SHEM_EIM.ESG_INDEX
 		SET	APPROVAL_YN = 'Y',
+			USE_YN = 'Y',
 			UPDATE_DT = CURRENT_TIMESTAMP,
 			UPDATE_ID = #{drafterId}
 		WHERE INDEX_SEQ IN

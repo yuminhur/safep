@@ -41,7 +41,7 @@ public class IndexController {
 	public RtnMsg<Map<String, Object>> saveIndexList(@RequestBody Map<String, Object> param) throws BizException {
 		Map<String, Object> rtnMap = new HashMap<>();
 
-		service.saveIndexList(param);
+		this.service.saveIndexList(param);
 
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
 		rtnMsg.setRtnData(rtnMap);
