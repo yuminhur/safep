@@ -16,6 +16,16 @@ const baseMixin = {
 				rowsPerPageOptions: [20, 50, 100],
 				noData: '조회된 데이터가 없습니다',
 			},
+
+			//지주사전환.sujeong
+			companysCd: [
+ 				{ 'cdVal': "DKS", 'cdNm': "동국제강", 'sortOrd': "1"},
+				{ 'cdVal': "DKW", 'cdNm': "동국씨엠", 'sortOrd': "2" }
+				
+			], 
+
+
+
 		};
 	},
 	computed: {
@@ -84,6 +94,23 @@ const baseMixin = {
 	},
 	mount() {},
 	methods: {
+
+		//지주사전환.sujeong
+		getCompanysCdList(arrayObject) {
+ 	 
+			if (Array.isArray(arrayObject)) {
+				
+				this.companysCd.forEach((o) => {
+					arrayObject.push({
+						cdVal: o.cdVal,
+						cdNm: o.cdNm,
+						sortOrd: o.sortOrd,
+ 					});
+				});
+				arrayObject.unshift({ cdVal: 'ALL', cdNm: '전체' });								
+			}
+		},
+
 		// 공통코드 조회
 		async getCommonCodes(parentCodeId) {
 			// let o = {};
@@ -364,11 +391,26 @@ const baseMixin = {
 		getSessionOrgId() {
 			return SessionUtil.getUserInfo().orgId;
 		},
+
+		getSessionComOrgId() {
+			return SessionUtil.getUserInfo().comOrgId;
+		},
+
 		goEISDashboard() {
+
+ 			let url = "";
+			let comOrgId = this.getSessionComOrgId()
+			//? id = mommoo
+		
+ 
+			if (comOrgId != '') {
+				url = '?comOrgId=' + comOrgId
+			}		
+		 
 			if (this.isDev) {
-				location.href = 'http://172.31.5.148/DirectESG';
+				location.href = 'http://172.31.5.148/DirectESG'+url;
 			} else {
-				location.href = 'http://eis.dongkuk.com/DirectESG';
+				location.href = 'http://eis.dongkuk.com/DirectESG'+url;
 			}
 		},
 	},
