@@ -392,20 +392,31 @@ const baseMixin = {
 			return SessionUtil.getUserInfo().orgId;
 		},
 
-		getSessionComOrgId() {
-			return SessionUtil.getUserInfo().comOrgId;
+		getComOrgId() {
+			let url = window.location.href;
+
+			let comOrgId = '';
+			if (url.includes("dksEsgDataSheet")) {
+				comOrgId = 'DKS'
+			} else if (url.includes("dkwEsgDataSheet")){
+				comOrgId = 'DKW'
+			} else {
+				comOrgId = 'DKH'
+			}
+			return comOrgId;
 		},
 
 		goEISDashboard() {
 
  			let url = "";
-			let comOrgId = this.getSessionComOrgId()
+			let comOrgId = this.getComOrgId()
 			//? id = mommoo
 		
- 
-			if (comOrgId != '') {
+ 			if (comOrgId != '' || comOrgId != null) {
 				url = '?comOrgId=' + comOrgId
-			}		
+			} else {
+				this.alert(1)
+			}	
 		 
 			if (this.isDev) {
 				location.href = 'http://172.31.5.148/DirectESG'+url;
