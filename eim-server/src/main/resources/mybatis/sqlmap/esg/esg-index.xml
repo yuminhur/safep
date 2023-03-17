@@ -70,7 +70,7 @@
 			APPROVAL_YN, USE_YN, CREATE_ID, INDEX_ID
 		) VALUES (
 			#{newIndexSeq}, #{keyIssueSeq}, TRIM(#{indexNm}), TRIM(#{indexDesc}),
-			#{unitCodeCd}, #{dataType}, TRIM(#{linkUrl}), #{orderNo}, #{orgId},
+			#{unitCodeCd}, NVL(#{dataType}, 'TXT'), TRIM(#{linkUrl}), #{orderNo}, #{orgId},
 			#{approvalYn}, #{useYn}, #{userId}, #{indexId}
 		)
 	</insert>
