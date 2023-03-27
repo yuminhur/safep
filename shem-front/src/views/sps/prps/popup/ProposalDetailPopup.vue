@@ -150,8 +150,16 @@ export default {
 		},
 		// 조치부서 선택
 		async updateActionOrg(list) {
+
+
+			alert(JSON.stringify (list))
+			//const orgId = list[0].upOrgId;
+			//const orgNm = list[0].upOrgNm;
+
 			const orgId = list[0].orgId;
 			const orgNm = list[0].orgNm;
+
+
 			const b = confirm(`조치부서를 "${orgNm}"으로 배정하시겠습니까?`);
 			if (!b) return;
 
@@ -215,37 +223,45 @@ export default {
 			// 1500	당진공장
 			// 1600	부산공장
 			// 1800	도성센터
+ 
 
 			const place1Cd = this.item.place1Cd;
-
-			this.orgPopup.upOrgId = 'DKS';
-			this.orgPopup.upOrgNm = '동국제강';
-			/*
+ 		 
 			if (place1Cd === '0001' || this.isSafetyEnvHeadTeam) {
-				this.orgPopup.upOrgId = 'DKSM';
-				this.orgPopup.upOrgNm = '관리직';
-			} else if (place1Cd === '1200' || place1Cd === '1400') {
-				this.orgPopup.upOrgId = 'DKS50118164';
-				this.orgPopup.upOrgNm = '포항공장';
-			} else if (place1Cd === '1300') {
-				this.orgPopup.upOrgId = 'DKS50106489';
-				this.orgPopup.upOrgNm = '인천공장';
-				// } else if (place1Cd === '1400') {
-				// 	this.orgPopup.upOrgId = 'DKS10005135';
-				// 	this.orgPopup.upOrgNm = '신평공장';
-			} else if (place1Cd === '1500' || place1Cd === '1800') {
-				this.orgPopup.upOrgId = 'DKS50118165';
-				this.orgPopup.upOrgNm = '당진공장';
-			} else if (place1Cd === '1600') {
-				this.orgPopup.upOrgId = 'DKS50106494';
-				this.orgPopup.upOrgNm = '부산공장';
-				// } else if (place1Cd === '1800') {
-				// 	this.orgPopup.upOrgId = 'DKS50149869';
-				// 	this.orgPopup.upOrgNm = '도성센터';
-			}
-			 */
 
-			this.ui.isOrgPopupOpen = true;
+
+
+				this.orgPopup.upOrgId = 'DKS';
+				this.orgPopup.upOrgNm = '동국제강';
+				/*
+				if (place1Cd === '0001' || this.isSafetyEnvHeadTeam) {
+						this.orgPopup.upOrgId = 'DKSM';
+					this.orgPopup.upOrgNm = '관리직';
+				} else if (place1Cd === '1200' || place1Cd === '1400') {
+					this.orgPopup.upOrgId = 'DKS50118164';
+					this.orgPopup.upOrgNm = '포항공장';
+				} else if (place1Cd === '1300') {
+					this.orgPopup.upOrgId = 'DKS50106489';
+					this.orgPopup.upOrgNm = '인천공장';
+					// } else if (place1Cd === '1400') {
+					// 	this.orgPopup.upOrgId = 'DKS10005135';
+					// 	this.orgPopup.upOrgNm = '신평공장';
+				} else if (place1Cd === '1500' || place1Cd === '1800') {
+					this.orgPopup.upOrgId = 'DKS50118165';
+					this.orgPopup.upOrgNm = '당진공장';
+				} else if (place1Cd === '1600') {
+					this.orgPopup.upOrgId = 'DKS50106494';
+					this.orgPopup.upOrgNm = '부산공장';
+					// } else if (place1Cd === '1800') {
+					// 	this.orgPopup.upOrgId = 'DKS50149869';
+					// 	this.orgPopup.upOrgNm = '도성센터';
+				}
+				 */
+
+
+
+				this.ui.isOrgPopupOpen = true;
+			}
 		},
 		getContent(s) {
 			return s.split('\n').join('<br>');
@@ -264,7 +280,7 @@ export default {
 			<a href="#" class="popup_close" @click.prevent="close">
 				<i class="pi pi-times" style="font-size: 24px"></i>
 			</a>
-			<div class="tit_c">신고내용</div>
+			<div class="tit_c">신고내용  </div>
 			<table class="table_b" style="margin-bottom: 0px">
 				<colgroup>
 					<col width="105px" />
@@ -281,7 +297,7 @@ export default {
 						<th>진행상태</th>
 						<td>{{ item.stepNm }}</td>
 						<th>신고유형</th>
-						<td>{{ item.prpsTypeNm }}</td>
+						<td>{{ item.prpsTypeNm }}  </td>
 					</tr>
 					<tr>
 						<th>신고자</th>

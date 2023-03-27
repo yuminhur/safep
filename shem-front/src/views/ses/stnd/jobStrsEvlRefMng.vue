@@ -1,7 +1,7 @@
 <template>
 	<div class="w1800 center strseevlref">
 		<div class="border_box_n" style="margin-bottom: 12px">
-			<div class="tit_d">직무스트레스 참고치 관리</div>
+			<div class="tit_d">직무스트레스 참고치 관리 > {{ this.userInfo.comOrgNm }}</div>
 			<ul class="input_lg search_area_a">
 				<li style="margin-right: 15px">
 					<span class="dot_text">참고치 구분</span>
@@ -123,6 +123,9 @@
 	</div>
 </template>
 <script>
+
+import { SessionUtil } from '@/utils/sessionUtil.js';
+
 import { WebUtil } from '@/utils/webUtil.js';
 import InputText from 'primevue/inputtext';
 import Dropdown from 'primevue/dropdown';
@@ -151,6 +154,8 @@ export default {
 				refDivCd: '', //참고치_구분_코드
 				refNm: '', //참고치_명
 				qustTypeGrpNo: '', //질문_유형_그룹_번호
+				//지주사전환.sujeong
+				comOrgId:'',
 			},
 			codes: {
 				refDivCdList: [], //참고치_구분_리스트
@@ -181,6 +186,11 @@ export default {
 		searchQustTypeGrpList: function () {
 			let $this = this;
 			let params = $this.params;
+
+			 
+			//지주사전환.sujeong
+			params.comOrgId = this.userInfo.comOrgId;
+ 
 			$this
 				.doPost('/ses/stnd/jobStrsEvlRefMng/searchQustTypeGrpList.ss', params)
 				.then(function (response) {
@@ -196,7 +206,12 @@ export default {
 			let $this = this;
 			$this.codes.refBaseList = [];
 			let params = _.cloneDeep($this.params);
-			$this
+
+
+			//지주사전환.sujeong
+			params.comOrgId = this.userInfo.comOrgId;
+
+ 			$this
 				.doPost('/ses/stnd/jobStrsEvlRefMng/searchRefBaseList.ss', params)
 				.then(function (response) {
 					if (response.data.rtnCd === '00') {
@@ -220,10 +235,17 @@ export default {
 				return false;
 			}
 
+			//지주사전환.sujeong
+			$this.codes.insertList.forEach((insrtItem) => {
+ 					insrtItem.comOrgId= this.userInfo.comOrgId
+ 			});
+
 			let params = {
 				selectList: $this.codes.insertList,
 				deleteList: $this.codes.deleteList,
 			};
+ 
+
 			$this
 				.doPost('/ses/stnd/jobStrsEvlRefMng/saveRefBaseList.ss', params)
 				.then(function (response) {
@@ -306,7 +328,11 @@ export default {
 			}
 		},
 	},
-	computed: {},
+	computed: {
+		userInfo() {
+			return SessionUtil.getUserInfo();
+		},
+	},
 	watch: {},
 	mounted: function () {
 		let $this = this;

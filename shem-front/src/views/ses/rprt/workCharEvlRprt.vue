@@ -46,7 +46,9 @@
 								</div>
 								<div class="search_area">
 									<!-- 시행 연도 제거 -->
-									<!-- <Dropdown v-model="params.srvyEnfcYy"     :options="codeList.srvyEnfcYyList"     optionLabel="cdNm"  selectedValue="''" optionValue="cdVal"  v-on:change="selectSrvyEnfcYy" placeholder="시행년도" /> -->
+									<!-- <Dropdown v-model="params.srvyEnfcYy"     :options="codeList.srvyEnfcYyList"     optionLabel="cdNm"  selectedValue="''" optionValue="cdVal"  v-on:change="selectSrvyEnfcYy" placeholder="시행년도" /> -->		
+									<!--지주사전환,sujeong-->
+									{{ this.params.comOrgNm }} >
 									<Dropdown
 										v-model="params.srvyNo"
 										:options="codeList.srvyNmList"
@@ -142,6 +144,9 @@ import Button from 'primevue/button';
 import OrgPersonTree from '@/components/orgPersonTree.vue';
 import WorkCharEvlAnal from '@/views/ses/srvy/workCharEvlAnal.vue';
 
+import { WebUtil } from '@/utils/webUtil.js';
+import { SessionUtil } from '@/utils/sessionUtil.js';
+
 export default {
 	components: {
 		Dropdown,
@@ -171,11 +176,16 @@ export default {
 				orgId: '', //부서_명
 				empNm: '', //사원_이름
 				empNo: '', //사원_번호
+
+				//지주사전환.sujeong
+				comOrgNm: '',
+				comOrgId: '',
 			},
 			codeList: {
 				srvyEnfcYyList: [], //설문_시행_년_리스트
 				srvyNmList: [], //설문_명_리스트
 				srvyPrcsStatCdList: [], //설문_진행_상태_코드_리스트
+ 
 			},
 			rprtData: {
 				rprtList: [],
@@ -186,14 +196,25 @@ export default {
 	methods: {
 		init: function () {
 			let $this = this;
+
+			$this.initData();
+
 			$this.initCdList();
 			$this.initGrid();
-			$this.initData();
+			 
 		},
 		initData: function () {
 			let $this = this;
 			//시행 연도 제거
 			//$this.params.srvyEnfcYy = $this.codeList.srvyEnfcYyList[0].cdVal;
+
+			//지주사전환.sujeong
+			let userInfo = SessionUtil.getUserInfo();
+			if (WebUtil.isNotNull(userInfo)) {
+				$this.params.comOrgNm = userInfo.comOrgNm;
+				$this.params.comOrgId = userInfo.comOrgId;
+
+			}	 
 		},
 		initCdList: function () {
 			let $this = this;
@@ -208,12 +229,14 @@ export default {
 				'Y',
 			);
 			$this.searchSrvyNm();
+ 
+
 		},
 		//설문_명 조회
 		searchSrvyNm: function () {
 			let $this = this;
 			const params = _.cloneDeep($this.params);
-
+ 
 			$this.codeList.srvyNmList = [];
 
 			$this
@@ -493,7 +516,8 @@ export default {
 				$this.params.first = 0;
 			}
 			let params = _.extend({}, $this.paging, $this.params);
-			$this
+
+ 			$this
 				.doPost('/ses/rprt/workCharEvlRprt/searchWorkCharRprtList.ss', params)
 				.then(function (response) {
 					if (response.data.rtnCd === '00') {

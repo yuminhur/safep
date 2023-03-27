@@ -22,7 +22,12 @@ export default {
 				prpsTypeCdList: [], // 신고유형
 				place1CdList: [], // 장소
 				place2CdList: [], // 라인
+ 
+
 			},
+
+			roleCd: '',
+			comOrgId: '',
 		};
 	},
 	computed: {
@@ -52,18 +57,33 @@ export default {
 		async init() {
 			await this.initCodeList();
 			this.initData();
+ 
 		},
+ 
+
 		async initCodeList() {
-			await Promise.all([
+   
+		/*	await Promise.all([
 				this.getCmonCdList('PRPS_TYPE_CD', this.commonCode.prpsTypeCdList),
 				this.getCmonCdList('PLACE1_CD', this.commonCode.place1CdList),
 				this.getCmonCdList('PLACE2_CD', this.commonCode.place2CdList),
+			]);*/
+
+			//sujeong.지주사 
+			this.roleCd = SessionUtil.getUserInfo().roleCd;
+			this.comOrgId = SessionUtil.getUserInfo().comOrgId;
+ 			
+			await Promise.all([
+				this.getCmonCdList('PRPS_TYPE_CD', this.commonCode.prpsTypeCdList),
+				this.getCheckCodeList('PLACE1_CD', this.commonCode.place1CdList, this.roleCd, this.comOrgId, "N"),
+				this.getCmonCdList('PLACE2_CD', this.commonCode.place2CdList),
 			]);
 		},
-		initData() {
+		initData() { 
+
 			const user = SessionUtil.getUserInfo();
 			// console.log(user);
-
+ 
 			this.proposal = this.getProposalObject({
 				userId: user.userId,
 				userNm: user.empNm,
@@ -71,11 +91,15 @@ export default {
 				comOrgId: user.comOrgId,
 				orgId: user.orgId,
 				orgNm: user.orgNm,
-				teamNm: user.blngOrg,
+				teamNm: this.userInfo.comOrgNm +' > '+user.blngOrg ,
 				contactNumber: user.mobileTel ?? '',
 				email: user.email,
 				place1Cd: user.prpsPlace1Cd,
 				createId: user.userId,
+				roleCd: user.roleCd, 
+
+				//지주사전환.sujeong
+				comOrgId: this.userInfo.comOrgId,
 			});
 
 			try {
@@ -89,7 +113,14 @@ export default {
 			} catch (e) {
 				console.log(e);
 			}
+
+
+			//23.02.15.sujeong 지주사 장소리스트
+		//	this.getPlaceCodeList(user.comOrgId, user.roleCd);
+
 		},
+
+		 
 		getProposalObject(obj) {
 			return {
 				userId: '', // 신고자ID
@@ -113,6 +144,10 @@ export default {
 				actionContent: '',
 				delYn: 'N',
 				createId: null,
+				roleCd: '',
+				//지주사전환.sujeong
+				comOrgId: '',
+
 				...obj,
 			};
 		},
@@ -164,6 +199,9 @@ export default {
 				}
 			} else {
 			}
+
+
+		 
 
 			await this.doPostForm('/sps/api/proposal/register.sp', formData).then(
 				(response) => {
@@ -266,12 +304,12 @@ export default {
 			<br />
 			<div class="border_box" style="padding: 35px 45px 45px">
 				<div class="report_caution">
-					<span class="dot_text">
-						안전신문고는 전 근로자를 대상으로 하는 동국제강의 안전보건에 관한
+					<span class="dot_text"> 
+						안전신문고는 전 근로자를 대상으로 하는 {{ this.userInfo.comOrgNm }}의 안전보건에 관한
 						제보 공간으로, 제보사항은 안전보건의 목적으로만 활용됩니다. </span
 					><br />
 					<span class="dot_text">
-						근로자의 소중한 안전신고를 통해 동국제강의 안전보건 수준 향상에
+						근로자의 소중한 안전신고를 통해 {{ this.userInfo.comOrgNm }}의 안전보건 수준 향상에
 						활용하고자 하오니 적극적인 협조바랍니다. </span
 					><br />
 					<span class="dot_text" style="color: #c51f2a">
@@ -295,14 +333,20 @@ export default {
 					</colgroup>
 					<tbody>
 						<tr>
+							<th>지주사 <b>*</b></th>
+							<td>
+								{{ this.userInfo.comOrgNm }}
+							</td>
+						</tr>
+						<tr>
 							<th>신고자 <b>*</b></th>
 							<td>
 								<PInputText
-									v-model.trim="proposal.userNm"
+									v-model.trim="proposal.userNm "
 									type="text"
 									:disabled="isEmp"
-								/>
-							</td>
+								/> 
+ 							</td>
 							<th>소속 <b>*</b></th>
 							<td>
 								<PInputText
@@ -363,6 +407,11 @@ export default {
 						<tr>
 							<th>장소 <b>*</b></th>
 							<td>
+								<!--sujeong 
+								DKH 동국 홀딩스(전체)
+								DKW 동국씨엠(부산/도성센터)
+								DKS 동국제강(본사/신평/포항/인천/당진)
+								-->
 								<PDropdown
 									v-model="proposal.place1Cd"
 									:options="commonCode.place1CdList"

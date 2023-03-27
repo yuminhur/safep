@@ -26,7 +26,7 @@
 			<!-- 설문_대상_정보 -->
 			<div class="user_data_list">
 				<span class="dot_text"
-					><strong>소속 </strong> : {{ srvyTrgtInfo.blngOrg }}
+					><strong>소속 </strong> : {{ srvyTrgtInfo.comOrgNm }} > {{ srvyTrgtInfo.blngOrg }}
 				</span>
 				<span class="dot_text"
 					><strong>직책 </strong> : {{ srvyTrgtInfo.titleNm }}
@@ -182,6 +182,11 @@ export default {
 				sexCd: '', //성별_코드
 				sexNm: '', //성별_코드_명
 				prcsStatCd: '', //진행_상태_코드
+
+				//지주사전환.sujeong
+				comOrgId: '',
+				comOrgNm: '',
+
 			},
 			//질문_정보
 			qust: {

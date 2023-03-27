@@ -7,6 +7,13 @@
 			<!-- 설문 선택 영역(상단) -->
 			<div class="authority_search">
 				<ul class="input_lg">
+					<!--지주사전환.sujeong-->
+					<!--<li>
+						<span class="dot_text">지주사 구분</span>
+						<Dropdown v-model="params.comOrgId" :options="codes.companysCdList" optionLabel="cdNm" optionValue="cdVal"
+								v-on:change="selectComOrgId" style="width: 130px; margin-right: 10px" />  
+ 					</li>-->
+					<li><span class="dot_text">{{ this.params.comOrgNm }}</span></li>
 					<li>
 						<span class="dot_text">설문 구분</span>
 						<Dropdown
@@ -78,6 +85,8 @@ export default {
 		srvyDivCd: {
 			type: String,
 		},
+ 
+
 	},
 	emits: [
 		'update:srvyNo',
@@ -85,6 +94,7 @@ export default {
 		'closePopup',
 		'srvyNo',
 		'srvyDivCd',
+ 
 	],
 	data() {
 		return {
@@ -93,32 +103,76 @@ export default {
 				srchInsertList: [], //조회자_저장_리스트
 				trgtInsertlist: [], //대상자_저장_리스트
 				saveYn: 'N', //저장_여부
+
+				//지주사전환.sujeong
+				comOrgId: '', //지주사
+				comOrgNm: '',
+
+				//설명구분코드
+				srvyDivCd:'',
+
 			},
 			codes: {
 				srvyEnfcYyList: [], //설문_시행_년_리스트
 				srvyDivCdList: [], //설문_구분_코드_리스트
 				srvyNmList: [], //설문_명_리스트
 				filterSrvyNmList: [], //설문_명_필터_리스트
+
+				//지주사전환.sujeong
+				companysCdList: [], //지주사
+
 			},
+ 
 		};
 	},
 	mounted() {
 		this.init();
 	},
+
+	//sujeong 지주사 전환
+	computed: {
+		userInfo() {
+			return SessionUtil.getUserInfo();
+		},
+	},
+
+
+
 	methods: {
 		async init() {
 			this.initCodeList();
+ 
 		},
 		async initCodeList() {
 			await this.getCmonCdList('SRVY_DIV_CD', this.codes.srvyDivCdList);
 			await this.searchSrvyNm();
+
+			//지주사전환.sujeong
+			let $this = this;
+			$this.getCompanysCdList($this.codes.companysCdList);
+
+
 		},
-		async openPopup(srvyNo, srvyDivCd) {
+		async openPopup(srvyNo, srvyDivCd, comOrgId, comOrgNm) {
+			
 			this.$emit('update:srvyNo', srvyNo);
 			this.$emit('update:srvyDivCd', srvyDivCd);
-		},
+
+			this.params.comOrgId = comOrgId;
+			this.params.comOrgNm = comOrgNm;
+
+ 
+ 		},
 		//설문구분코드 선택
 		selectSrvyDivCd(data) {
+			
+			let $this = this;
+			$this.params.srvyNo = '';
+
+			///지주사전환.sujeong
+			$this.params.srvyDivCd = data.value;
+
+			
 			this.searchSrvyNm();
 			this.$emit('update:srvyDivCd', data.value);
 			this.$emit('update:srvyNo', null);
@@ -126,9 +180,11 @@ export default {
 		//설문명 선택
 		selectSrvyNo(data) {
 			//설문_구분_역선택
+			 
 			let _srvyDivCd = this.codes.srvyNmList.filter(
 				(item) => item.srvyNo == this.srvyNo,
 			);
+			//console.log(_srvyDivCd)
 			this.$emit('update:srvyDivCd', _srvyDivCd[0].srvyDivCd);
 			this.$emit('update:srvyNo', data.value);
 		},
@@ -141,6 +197,8 @@ export default {
 		},
 		//저장
 		saveRsltSrchAuth() {
+
+			 
 			if (!this.validate()) {
 				return false;
 			}
@@ -171,15 +229,40 @@ export default {
 		},
 		//설문명 검색
 		async searchSrvyNm() {
-			const params = {
-				srvyDivCd: this.srvyDivCd, //설문_구분_코드
-				//, divCd      : 'rsltSrchAuth'         //설문_기간_구분_코드(설문 종료 일 이하)
-			};
+			let $this = this;
+		  
+			var params = {}
+
+ 			if ($this.params.srvyDivCd != '') {
+				 params = {
+					srvyDivCd: $this.params.srvyDivCd, //설문_구분_코드
+					//, divCd      : 'rsltSrchAuth'         //설문_기간_구분_코드(설문 종료 일 이하)
+					//지주사전환.sujeong
+					comOrgId: this.params.comOrgId,
+				};
+			} else {
+				 params = {
+					srvyDivCd: this.srvyDivCd, //설문_구분_코드
+					//, divCd      : 'rsltSrchAuth'         //설문_기간_구분_코드(설문 종료 일 이하)
+					//지주사전환.sujeong
+					comOrgId: this.params.comOrgId,
+				};
+				
+			}
+			 
 			this.doPost('/ses/stnd/rsltSrchAuthMng/searchSrvyNm.ss', params).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
-						this.codes.srvyNmList = response.data.rtnData.srvyNmList;
-						this.codes.filterSrvyNmList = response.data.rtnData.srvyNmList;
+
+						if (response.data.rtnData.srvyNmList.length <= 0) {
+							alert("해당 설문에 관한 설문명이 존재하지 않습니다.");
+							return false;
+							
+						} else {
+							this.codes.srvyNmList = response.data.rtnData.srvyNmList;
+							this.codes.filterSrvyNmList = response.data.rtnData.srvyNmList;
+						}
+						 
 					} else {
 						//this.alert(response.data.rtnMsg);
 					}
@@ -208,6 +291,13 @@ export default {
 		//닫기
 		closePopup() {
 			this.$emit('closePopup', this.params.saveYn);
+		},
+
+
+		
+		//지주사전환.sujeong
+		selectComOrgId() {
+			let $this = this;
 		},
 	},
 };

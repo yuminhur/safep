@@ -25,6 +25,8 @@ export default {
 	},
 	methods: {
 		select() {
+
+		
 			this.$emit('select', this.selectedOrgs);
 			this.close();
 		},

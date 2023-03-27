@@ -842,13 +842,14 @@ export const ComUtil = {
 	},
 
 	getSrvyInfo(srvyDivCd, srvyPrcsStatCd = 'INCPL') {
+
+	 
 		const srvyInfo = _.find(SessionUtil.getSrvyTrgtList(), function (srvy) {
 			return (
 				srvy.srvyDivCd === srvyDivCd && srvy.srvyPrcsStatCd === srvyPrcsStatCd
 			);
 		});
-
-		if (!srvyInfo) {
+ 		if (!srvyInfo) {
 			return false;
 		} else {
 			if (

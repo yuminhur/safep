@@ -1,12 +1,19 @@
 <template>
 	<!-- 검색 영역 -->
 	<ul class="search_list">
+		<!--지주사전환,sujeong
+		<li>
+			<span class="dot_text">지주사</span>
+			<Dropdown v-model="params.comOrgId" :options="codes.companysCdList" optionLabel="cdNm" optionValue="cdVal"
+			v-on:change="selectComOrgId" style="width: 120px; margin-right: 10px" />
+			  <a class="tree_btn" v-on:click="showYn= true">검색</a> 
+		</li>	-->	
 		<li>
 			<span class="dot_text">소속</span>
 			<InputText
 				v-model.trim="params.unitFullName"
 				class="p-inputtext-sm"
-				style="border-color: #e3e3e3 !important"
+				style="width:150px; border-color: #e3e3e3 !important"
 				type="text"
 				placeholder="소속"
 				@keyup.enter="searchRsltSrchAuth(true)"
@@ -18,7 +25,7 @@
 			<InputText
 				v-model.trim="params.displayName"
 				class="p-inputtext-sm"
-				style="border-color: #e3e3e3 !important"
+				style="width:150px; border-color: #e3e3e3 !important"
 				type="text"
 				placeholder="성명"
 				@keyup.enter="searchRsltSrchAuth(true)"
@@ -76,7 +83,8 @@
 						/>
 					</template>
 				</Column>
-				<Column header="소속" />
+				<Column header="지주사" style="width: 16%" />
+				<Column header="소속" style="width: 24%" />
 				<Column header="성명" style="width: 16%" />
 				<Column header="ID" style="width: 12%" />
 				<Column header="" style="width: 6%" />
@@ -94,6 +102,7 @@
 				/>
 			</template>
 		</Column>
+		<Column field="comOrgNm" style="text-align: left"></Column>
 		<Column field="unitFullName" style="text-align: left"></Column>
 		<Column field="displayName" style="width: 16%"></Column>
 		<Column field="socialPerId" style="width: 12%"></Column>
@@ -142,7 +151,8 @@
 						/>
 					</template>
 				</Column>
-				<Column header="소속" />
+				<Column header="지주사" style="width: 16%" />
+				<Column header="소속" style="width: 24%" />
 				<Column header="성명" style="width: 16%" />
 				<Column header="ID" style="width: 12%" />
 				<Column header="" style="width: 6%" />
@@ -160,6 +170,7 @@
 				/>
 			</template>
 		</Column>
+		<Column field="comOrgNm" style="text-align: left"></Column>
 		<Column field="unitFullName" style="text-align: left"></Column>
 		<Column field="displayName" style="width: 16%"></Column>
 		<Column field="socialPerId" style="width: 12%"></Column>
@@ -177,6 +188,9 @@
 </template>
 
 <script>
+import { SessionUtil } from '@/utils/sessionUtil';
+
+import Dropdown from 'primevue/dropdown';
 import InputText from 'primevue/inputtext';
 import Button from 'primevue/button';
 import DataTable from 'primevue/datatable';
@@ -184,6 +198,7 @@ import ColumnGroup from 'primevue/columngroup';
 import Column from 'primevue/column';
 import Row from 'primevue/row';
 import Checkbox from 'primevue/checkbox';
+ 
 
 export default {
 	components: {
@@ -194,6 +209,7 @@ export default {
 		Column,
 		Row,
 		Checkbox,
+		Dropdown,
 	},
 
 	props: {
@@ -203,6 +219,11 @@ export default {
 		srvyDivCd: {
 			type: String,
 		},
+
+		comOrgNm: {
+			type: String,
+		},
+
 		trgtType: {
 			type: String,
 			default: 'srch',
@@ -220,8 +241,15 @@ export default {
 				displayName: '', //성명
 				socialPerId: '', //ID
 				trgtType: '',
+
+				//지주사전환.sujeong
+				comOrgId: '', //지주사
+				comOrgNm: '',
 			},
-			codes: {},
+			codes: {
+				//지주사전환.sujeong
+				companysCdList: [], //지주사
+			},
 			srch: {
 				rsltList: [], //조회_목록
 				checkAll: 'N', //조회목록_전체선택
@@ -241,10 +269,18 @@ export default {
 	methods: {
 		init() {
 			this.initData();
+			this.initCodes();
 		},
 		initData() {},
-		initCodes() {},
+		initCodes() {
+			//지주사전환.sujeong
+			//let $this = this;
+			//$this.getCompanysCdList($this.codes.companysCdList);
+
+			this.params.comOrgId = this.userInfo.comOrgId;
+		},
 		searchRsltSrchAuth(isSearch) {
+ 
 			this.codes.srchRsltList = [];
 
 			if (isSearch) {
@@ -257,19 +293,27 @@ export default {
 				this.params,
 				this.srvyNo,
 				this.srvyDivCd,
+
+				//지주사전환.sujeong 
+				this.params.comOrgId
 			);
-			this.doPost(
+ 			this.doPost(
 				'/ses/stnd/rsltSrchAuthMng/searchRsltSrchAuthDetlList.ss',
 				params,
 			).then((response) => {
 				if (response.data.rtnCd === '00') {
+			 
 					this.srch.rsltList = response.data.rtnData.rsltSrchAuthList;
 					this.params.totalCount = response.data.totalCount;
 
+					 
+					//console.log("this.srch.rsltList="+ JSON.stringify(this.srch.rsltList))
 					this.srch.rsltList.forEach((item) => {
 						item['checkYn'] = 'N';
 					});
 				} else {
+					alert("해당하는 성함이 존재하지 않습니다.");
+
 					this.params.totalCount = 0;
 					//this.alert(response.data.rtnMsg);
 				}
@@ -380,6 +424,19 @@ export default {
 		insrtListExtr() {
 			return this.insrt.rsltList;
 		},
+
+		//지주사전환.sujeong
+		selectComOrgId() {
+			let $this = this;
+		},
+
 	},
+
+	computed: {
+		userInfo() {
+			return SessionUtil.getUserInfo();
+		},
+	},
+
 };
 </script>

@@ -4,11 +4,25 @@
 		<div class="tit_c">설문 등록</div>
 		<div class="registration_wrap center">
 			<table>
-				<colgroup>
+				<colgroup> 
 					<col width="23%" />
 					<col width="77%" />
 				</colgroup>
 				<tbody>
+					<!--//지주사전환.sujeong -->
+					<tr>
+						<th>지주사구분  </th>
+						<td>
+							<!--<Dropdown
+ 								v-model="selectedCompanysCd"
+								:options="this.companysCdList"
+								optionValue="cdVal"
+								optionLabel="cdNm"
+								placeholder="지주사구분"
+ 							/>-->
+							{{ this.userInfo.comOrgNm }}
+						</td>
+					</tr>
 					<tr>
 						<th>시행년도</th>
 						<td>
@@ -209,6 +223,8 @@
 </template>
 
 <script>
+import { SessionUtil } from '@/utils/sessionUtil.js';
+
 import { WebUtil } from '@/utils/webUtil.js';
 import { DateUtil } from '@/utils/dateUtil.js';
 
@@ -248,6 +264,11 @@ export default {
 				refNo: '',
 				qustTypeGrpNo: '',
 				delYn: 'N',
+
+				
+				//지주사전환.sujeong
+				comOrgId: '',
+
 			},
 			result: {
 				srvyNo: '',
@@ -274,6 +295,11 @@ export default {
 			selectedQustTypeGrpNo: null,
 
 			isOpen: false,
+
+
+			//23.02.20.지주사전환.sujeong
+			companysCdList: [], //지주사 
+			selectedCompanysCd: null,
 		};
 	},
 	methods: {
@@ -282,6 +308,10 @@ export default {
 			$this.initData();
 			$this.searchCdList();
 			$this.searchCmonCdList();
+
+			//지주사전환.sujeong
+			$this.companysCdList.push({ cdVal: '', cdNm: '전체' });
+			$this.getCompanysCdList($this.companysCdList)
 		},
 		initData: function () {
 			let $this = this;
@@ -306,6 +336,7 @@ export default {
 				refNo: '',
 				qustTypeGrpNo: '',
 				delYn: 'N',
+				 
 			};
 			$this.result = {};
 			$this.selectedSrvyEnfcYy = DateUtil.getCurrDate('YYYY');
@@ -336,7 +367,14 @@ export default {
 			$this.qustTypeGrpList = [];
 			$this.qustTypeGrpListTemp = [];
 
-			$this.doPost('/ses/stnd/srvyMng/searchCdList.ss').then(
+
+			//지주사전환.sujeong
+			const params = $this.params;
+			params.comOrgId = this.userInfo.comOrgId;
+
+
+
+			$this.doPost('/ses/stnd/srvyMng/searchCdList.ss', params).then(
 				function (response) {
 					if (response.data['rtnCd'] == '00') {
 						if (!!response.data['rtnData']) {
@@ -390,8 +428,11 @@ export default {
 			);
 		},
 		saveSrvyBase: function (delYn) {
+		 
 			let $this = this;
 
+
+ 
 			let saveDivNm = '저장';
 
 			if (delYn == 'Y' && !$this.chkDel(delYn)) {
@@ -404,6 +445,10 @@ export default {
 			if (delYn != 'Y' && !$this.chkValid()) {
 				return false;
 			}
+
+			//지주사전환.sujeong
+			this.params.comOrgId = this.userInfo.comOrgId;
+	 
 
 			$this.doPost('/ses/stnd/srvyMng/saveSrvyBase.ss', $this.params).then(
 				function (response) {
@@ -460,6 +505,10 @@ export default {
 							$this.result.qustTypeGrpNo = $this.params.qustTypeGrpNo;
 							$this.result.srvyPerFr = DateUtil.getDate($this.params.srvyPerFr);
 							$this.result.srvyPerTo = DateUtil.getDate($this.params.srvyPerTo);
+
+							//지주사전환.sujeong
+							$this.selectedCompanysCd = $this.params.comOrgId;
+
 						}
 					} else {
 						$this.alert(response.data['rtnMsg']);
@@ -792,5 +841,14 @@ export default {
 
 		$this.init();
 	},
+
+	computed: {
+		userInfo() {
+			return SessionUtil.getUserInfo();
+		},
+	},
+
+ 
+
 };
 </script>

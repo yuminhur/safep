@@ -5,10 +5,16 @@
 				<div class="border_box" style="margin-bottom: 13px">
 					<div class="tit_d">사용자 역할 관리</div>
 					<ul class="input_lg qusttypemng">
+						<!--지주사전환,sujeong-->
+						<li>
+							<span class="dot_text">지주사구분</span>
+							<Dropdown v-model="params.comOrgId" :options="codes.companysCdList" optionLabel="cdNm" optionValue="cdVal"
+							v-on:change="selectComOrgId" style="width: 125px; margin-right: 10px" />
+						</li>
 						<li>
 							<span class="dot_text">소속</span>
 							<InputText
-								style="width: 165px; margin-right: 10px"
+								style="width: 110px; margin-right: 10px"
 								class="p-inputtext-sm"
 								type="text"
 								v-model="params.orgNm"
@@ -19,7 +25,7 @@
 						<li>
 							<span class="dot_text">사용자 명</span>
 							<InputText
-								style="width: 165px"
+								style="width: 110px"
 								class="p-inputtext-sm"
 								type="text"
 								v-model="params.userNm"
@@ -56,6 +62,11 @@
 						>
 							<Column selectionMode="multiple" headerStyle="width: 3em" />
 							<Column
+									field="comOrgNm"
+									header="지주사"
+									style="width: 30%; text-align: left"
+								/>
+							<Column
 								field="orgNm"
 								header="소속"
 								style="width: 60%; text-align: left"
@@ -84,6 +95,10 @@
 			</div>
 			<div class="right border_box">
 				<div class="input_lg">
+					<!--지주사전환,sujeong-->
+					<span class="dot_text">지주사구분</span>
+						<Dropdown v-model="params.comOrgIdRole" :options="codes.companysCdList" optionLabel="cdNm" optionValue="cdVal"
+						v-on:change="searchUserRoleList(true)" style="width: 130px; margin-right: 10px" />
 					<span class="dot_text">역할</span>
 					<Dropdown
 						v-model="params.roleCd"
@@ -91,6 +106,7 @@
 						optionLabel="cdNm"
 						optionValue="cdVal"
 						v-on:change="searchUserRoleList(true)"
+						style="width: 130px; margin-right: 10px" 
 					/>
 				</div>
 				<div class="line"></div>
@@ -116,6 +132,12 @@
 						v-model:selection="codes.selectRoleData"
 					>
 						<Column selectionMode="multiple" headerStyle="width: 3em" />
+						<!--지주사전환,sujeong-->
+						<Column
+								field="comOrgNm"
+								header="지주사"
+								style="width: 30%; text-align: left"
+							/>
 						<Column
 							field="orgNm"
 							header="소속"
@@ -178,6 +200,10 @@ export default {
 				userNm: '', //사용자_명
 				orgNm: '', //소속_명
 				roleCd: '', //역할_코드
+
+				//지주사전환.sujeong
+				comOrgId: '', //지주사
+				comOrgIdRole: '', //지주사
 			},
 			codes: {
 				userBaseList: [], //사용자_기본_목록
@@ -186,6 +212,9 @@ export default {
 				selectUserData: [], //선택_사용자_데이터
 				selectRoleData: [], //선택_역할_데이터
 				deleteList: [], //삭제_목록
+
+				//지주사전환.sujeong
+				companysCdList: [], //지주사
 			},
 		};
 	},
@@ -198,10 +227,16 @@ export default {
 			let $this = this;
 			$this.searchUserBaseList(); //사용자_기본_목록
 			$this.searchRoleCdList(); //역할_코드_목록
+
+			//지주사전환.sujeong
+			$this.getCompanysCdList($this.codes.companysCdList);
+
+
 		},
 		//사용자기본목록 조회
 		searchUserBaseList(isSearch) {
 			let $this = this;
+ 
 			if (isSearch) {
 				$this.params.currentIndexBase = 0;
 				$this.params.firstBase = 0;
@@ -217,6 +252,8 @@ export default {
 				userNm: $this.params.userNm,
 				orgNm: $this.params.orgNm,
 				roleCd: $this.params.roleCd,
+				//지주사전환.sujeong
+				comOrgId: $this.params.comOrgId,
 			};
 			$this
 				.doPost('/sys/stnd/userRoleMng/searchUserBaseList.sm', params)
@@ -235,6 +272,7 @@ export default {
 		//사용자역할목록 조회
 		async searchUserRoleList(isSearch) {
 			let $this = this;
+ 
 			if (isSearch) {
 				$this.params.currentIndexRole = 0;
 				$this.params.firstRole = 0;
@@ -250,6 +288,8 @@ export default {
 				userNm: $this.params.userNm,
 				orgNm: $this.params.orgNm,
 				roleCd: $this.params.roleCd,
+				//지주사전환.sujeong
+				comOrgId: $this.params.comOrgIdRole,
 			};
 			await $this
 				.doPost('/sys/stnd/userRoleMng/searchUserRoleList.sm', params)
@@ -335,6 +375,12 @@ export default {
 		//저장
 		saveUserRoleList() {
 			let $this = this;
+ 
+			//지주사전환.sujeong
+			if ($this.params.comOrgIdRole == '') {
+				$this.alert('지주사구분을 해주세요');
+				return false;
+			}
 
 			if ($this.params.roleCd == '') {
 				$this.alert('역할을 선택해주세요');
@@ -357,7 +403,7 @@ export default {
 				return false;
 			}
 
-			let params = { roleCd: $this.params.roleCd, insertList: insertList };
+			let params = { comOrgId: $this.params.comOrgIdRole, roleCd: $this.params.roleCd, insertList: insertList };
 			$this
 				.doPost('/sys/stnd/userRoleMng/saveUserRoleList.sm', params)
 				.then(function (response) {
@@ -387,6 +433,12 @@ export default {
 			this.params.currentIndexRole = event.page;
 			this.searchUserRoleList(false);
 		},
+
+		//지주사전환.sujeong
+		selectComOrgId() {
+			let $this = this;
+ 		},
+
 	},
 	mounted() {
 		let $this = this;

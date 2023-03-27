@@ -1,9 +1,14 @@
 <template>
 	<div class="w1800 center">
 		<div class="border_box_n">
-			<div class="tit_d">설문 관리</div>
+			<div class="tit_d">설문 관리 > {{ this.userInfo.comOrgNm }}</div>
 			<ul class="search_list srvymug">
-				<li>
+				<!--지주사전환.sujeong-->
+				<!--<li>
+					<span class="dot_text">지주사 분리</span><br />
+ 					<Dropdown v-model="selectedCompanysCd" :options="this.companysCdList" optionLabel="cdNm"  />				
+				</li>-->
+ 				<li>
 					<span class="dot_text">시행년도</span><br />
 					<Dropdown
 						v-model="selectedSrvyEnfcYy"
@@ -125,7 +130,9 @@
 				<ColumnGroup type="header">
 					<Row>
 						<!-- <Column header="순번"               field="srvyNo" /> -->
-						<Column header="시행년도" field="srvyEnfcYy" style="width: 7%" />
+						<Column header="시행년도" field="srvyEnfcYy" style="width: 4%" />
+						<!--지주사전환.sujeong-->
+						<Column header="지주사구분" field="comOrgNm" style="width: 4%" />
 						<Column header="설문구분" field="srvyDivNm" style="width: 8%" />
 						<Column header="설문명" field="srvyNm" style="width: 14%" />
 						<Column header="설문기간(Fr)" field="srvyPerFr" style="width: 8%" />
@@ -159,7 +166,9 @@
 					</Row>
 				</ColumnGroup>
 				<!-- <Column field="srvyNo"></Column> -->
-				<Column field="srvyEnfcYy" style="width: 7.02%"></Column>
+				<Column field="srvyEnfcYy" style="width: 4%"></Column>
+				<!--지주사전환.sujeong-->
+				<Column field="comOrgNm" style="width: 4%"></Column>
 				<Column field="srvyDivNm" style="width: 8.02%"></Column>
 				<Column field="srvyNm" style="width: 13.98%"></Column>
 				<Column field="srvyPerFr" style="width: 8.03%"></Column>
@@ -253,6 +262,8 @@
 </template>
 
 <script>
+import { SessionUtil } from '@/utils/sessionUtil.js';
+
 import { WebUtil } from '@/utils/webUtil.js';
 import { DateUtil } from '@/utils/dateUtil.js';
 import router from '@/router';
@@ -304,6 +315,10 @@ export default {
 				totalCount: 0,
 				rowCount: 5,
 				currentIndex: 0,
+
+				//지주사전환.sujeong
+				comOrgId: '',
+				comOrgNm: '',
 			},
 			srvyMngList: [],
 			srvyEnfcYyList: [],
@@ -316,6 +331,10 @@ export default {
 			noData: '',
 			trgtShowYn: false,
 			srchShowYn: false,
+
+			//지주사전환.sujeong
+			companysCdList: [], //지주사 
+			selectedCompanysCd: { cdVal: '', cdNm: '' },
 		};
 	},
 	methods: {
@@ -323,7 +342,14 @@ export default {
 			let $this = this;
 
 			$this.initData();
+
+			//지주사전환.sujeong
+			$this.getCompanysCdList($this.companysCdList)
+ 
+
 		},
+ 
+		
 		async initData() {
 			let $this = this;
 
@@ -331,6 +357,12 @@ export default {
 			await $this.searchCmonCdList();
 			$this.selectedSrvyDiv.cdNm = '전체';
 			$this.selectedSrvyEnfcYy.val = '전체';
+
+		 	//지주사전환.sujeong
+			$this.params.comOrgNm = SessionUtil.getUserInfo().comOrgNm;
+			$this.params.comOrgId = SessionUtil.getUserInfo().comOrgId;
+
+			
 		},
 		enterKey: function () {
 			let $this = this;
@@ -378,9 +410,9 @@ export default {
 			);
 		},
 		btnSearch: function (clickYn) {
+ 
 			let $this = this;
-
-			$this.scrollAble();
+ 			$this.scrollAble();
 
 			// 조회 조건 '진행상태' 체크 여부에 따른 데이터 셋팅
 			$this.setPrgsStatCd();
@@ -400,6 +432,9 @@ export default {
 			params.srvyEnfcYy = $this.selectedSrvyEnfcYy.key;
 			params.srvyDivCd = $this.selectedSrvyDiv.cdVal;
 
+			//지주사전환.sujeong
+			params.comOrgId = SessionUtil.getUserInfo().comOrgId
+			 
 			if (WebUtil.isNotNull(params)) {
 				$this.doPost('/ses/stnd/srvyMng/searchSrvyMngList.ss', params).then(
 					function (response) {
@@ -445,6 +480,10 @@ export default {
 						} else {
 							$this.alert(response.data['rtnMsg']);
 						}
+
+
+
+						//console.log($this.srvyMngList)
 					},
 					function (error) {
 						$this.alert(error.response.data['rtnMsg']);
@@ -516,7 +555,7 @@ export default {
 			WebUtil.setStorageData('srvyMngQust', row);
 		},
 		trgtReg(row) {
-			router.push({
+ 			router.push({
 				name: 'ses/stnd/srvyTrgtMng',
 			});
 			WebUtil.setStorageData('srvyMngTrgt', row);
@@ -535,6 +574,7 @@ export default {
 		},
 		//설문대상 팝업
 		async srvyTrgtDetlPopup(row) {
+
 			let $this = this;
 
 			await $this.preTrgtShowSet();
@@ -547,24 +587,27 @@ export default {
 		openTrgtDetlPop(row) {
 			let $this = this;
 			$this.scrollDisable();
-			$this.$refs.srvyTrgtDetl.openPopup(row.srvyNo, row.srvyDivCd);
+		 
+			//지주사전환.sujeong
+ 			$this.$refs.srvyTrgtDetl.openPopup(row.srvyNo, row.srvyDivCd, row.comOrgId);
+			//$this.$refs.srvyTrgtDetl.openPopup(row.srvyNo, row.srvyDivCd);
 		},
 		//조회권한 팝업
 		async rsltSrchAuthDetlPopup(row) {
 			let $this = this;
-
+ 
 			await $this.preSrchAuthShowSet();
 			$this.openRsltSrchAuthPop(row);
 		},
 		async preSrchAuthShowSet() {
 			let $this = this;
 			$this.srchShowYn = true;
-		},
+		}, 
 		openRsltSrchAuthPop(row) {
 			let $this = this;
 			$this.scrollDisable();
-
-			$this.$refs.rsltSrchAuthDetl.openPopup(row.srvyNo, row.srvyDivCd);
+ 			//sujeong.지주사
+			$this.$refs.rsltSrchAuthDetl.openPopup(row.srvyNo, row.srvyDivCd, row.comOrgId, row.comOrgNm);
 		},
 		//팝업 닫기
 		async closePopup() {
@@ -575,7 +618,11 @@ export default {
 		},
 	},
 	updated: function () {},
-	computed: {},
+	computed: {
+		userInfo() {
+			return SessionUtil.getUserInfo();
+		},
+	},
 	watch: {},
 	mounted: function () {
 		let $this = this;

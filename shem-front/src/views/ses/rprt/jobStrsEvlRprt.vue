@@ -30,7 +30,7 @@
 						:resizableColumns="true"
 					>
 						<!-- 엑셀 다운로드 -->
-						<template #header>
+						<template #header>			
 							<div style="overflow: hidden">
 								<div class="excel_btn">
 									<span>정렬개수 : </span>
@@ -41,6 +41,8 @@
 									></Button>
 								</div>
 								<div class="search_area">
+									<!--지주사전환,sujeong-->
+									{{ this.params.comOrgNm }} >
 									<!-- 시행 연도 제거 -->
 									<!-- <Dropdown v-model="params.srvyEnfcYy"     :options="codeList.srvyEnfcYyList"     optionLabel="cdNm"   optionValue="cdVal"  placeholder="시행년도" v-on:change="selectSrvyEnfcYy"/> -->
 									<Dropdown
@@ -135,6 +137,9 @@ import Button from 'primevue/button';
 import OrgPersonTree from '@/components/orgPersonTree.vue';
 import JobStrsEvlAnal from '@/views/ses/srvy/jobStrsEvlAnal.vue';
 
+import { WebUtil } from '@/utils/webUtil.js';
+import { SessionUtil } from '@/utils/sessionUtil.js';
+
 export default {
 	components: {
 		Dropdown,
@@ -164,6 +169,10 @@ export default {
 				empNm: '', //사원 이름
 				empNo: '', //사원 번호
 				srvyPrcsStatCd: '', //설문진행상태코드
+
+				//지주사전환.sujeong
+				comOrgNm: '',
+				comOrgId: '',
 			},
 			codeList: {
 				srvyEnfcYyList: [], //설문 시행 년
@@ -190,6 +199,15 @@ export default {
 			let $this = this;
 			//시행 연도 제거
 			//$this.params.srvyEnfcYy = $this.codeList.srvyEnfcYyList[0].cdVal;
+			
+			//지주사전환.sujeong
+			let userInfo = SessionUtil.getUserInfo();
+			if (WebUtil.isNotNull(userInfo)) {
+				$this.params.comOrgNm = userInfo.comOrgNm;
+				$this.params.comOrgId = userInfo.comOrgId;
+
+			}
+
 		},
 		initCdList: function () {
 			let $this = this;

@@ -81,13 +81,27 @@ export default {
 		},
 	},
 	mounted() {
+		this.checkRoleCd();
 		this.init();
 	},
 	methods: {
-		async init() {
-			await this.initCodeList();
-			await this.initData();
 
+		//23.02.15.sujeong.지주사 
+		checkRoleCd() {
+			if (this.userInfo.roleCd == "OPER" || this.userInfo.roleCd == "SYS") {
+				this.allAddYn = "ALL"
+			} else {
+				this.allAddYn = "N"
+			}
+		},
+
+
+
+
+		async init() {
+
+ 			await this.initCodeList();
+			await this.initData();
 			await this.getList();
 		},
 		async initCodeList() {
@@ -98,12 +112,25 @@ export default {
 					null,
 					'ALL',
 				),
-				this.getCmonCdList(
+				/*this.getCmonCdList(
 					'PLACE1_CD',
 					this.commonCode.place1CdList,
 					null,
 					'ALL',
+				),*/
+
+
+				//sujeong.지주사 
+				, this.getCheckCodeList(
+					'PLACE1_CD',
+					this.commonCode.place1CdList,
+					this.userInfo.roleCd,
+					this.userInfo.comOrgId,
+					'N'
 				),
+
+
+
 				this.getCmonCdList(
 					'PLACE2_CD',
 					this.commonCode.place2CdList,
@@ -151,7 +178,7 @@ export default {
 						: this.searchParam.prpsTypeCd,
 				place1Cd:
 					this.searchParam.place1Cd === 'ALL'
-						? null
+						? this.searchParam.place1Cd = ""
 						: this.searchParam.place1Cd,
 				place2Cd:
 					this.searchParam.place2Cd === 'ALL'
@@ -160,6 +187,7 @@ export default {
 				startDt: this.getDateFormat(this.searchParam.startDt),
 				endDt: this.getDateFormat(this.searchParam.endDt),
 			};
+ 
 			await this.doPost('/sps/api/proposal/getList.sp', p).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
@@ -494,6 +522,7 @@ export default {
 						option-value="cdVal"
 						placeholder="장소"
 					/>
+					{{ this.userInfo.comOrgId }} /{{ this.userInfo.comOrgNm }}
 				</li>
 				<li>
 					<span class="dot_text">라인</span><br />

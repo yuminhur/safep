@@ -1,13 +1,25 @@
 <template>
 	<div class="w1800 center">
 		<div class="border_box_n">
-			<div class="tit_d">결과 조회 권한 관리</div>
+			<div class="tit_d">결과 조회 권한 관리  >  {{ this.params.comOrgNm }}</div>
 			<ul class="input_lg search_area_a rsltsrchauth">
 				<!-- 시행 연도 제거
                         <li>
                         <span class="dot_text">시행연도</span><br>
                         <Dropdown v-model="params.srvyEnfcYy" :options="codes.srvyEnfcYyList" optionLabel="cdNm" optionValue="cdVal" placeholder="시행연도"/>
                     </li> -->
+			
+				<!--지주사전환.sujeong-->
+				<!--<li>
+					<span class="dot_text">지주사 구분</span><br />
+					<Dropdown
+						v-model="params.comOrgId"
+						:options="codes.companysCdList"
+						optionLabel="cdNm"
+						optionValue="cdVal"
+						v-on:change="changeSrvyDivCd"
+					/>
+				</li>-->
 				<li>
 					<span class="dot_text">설문구분</span><br />
 					<Dropdown
@@ -233,6 +245,10 @@ export default {
 				trgtUserOrgFullNm: '', //대상_자_부서_전체_명
 				trgtUserNm: '', //대상_자_명
 				trgtUserId: '', //대상_자_ID
+
+				//지주사전환.sujeong
+				comOrgId: '',  
+				comOrgNm: '',  
 			},
 			codes: {
 				srvyEnfcYyList: [], //설문_시행_년_리스트
@@ -242,6 +258,9 @@ export default {
 				delList: [], //삭제 리스트
 				colModelsSrchBase: '',
 				srvyNmList: [], //설문_명_리스트
+
+				//지주사전환.sujeong
+				companysCdList: [], //지주사
 			},
 		};
 	},
@@ -257,6 +276,11 @@ export default {
 
 			//사용자 id
 			let userInfo = SessionUtil.getUserInfo();
+
+			$this.params.comOrgNm = userInfo.comOrgNm;
+			$this.params.comOrgId = userInfo.comOrgId;
+
+
 			if (WebUtil.isNotNull(userInfo)) {
 				$this.params.userId = userInfo.userId;
 			}
@@ -265,16 +289,26 @@ export default {
 				console.log(srvyMngSrchAuth);
 				$this.params.srvyNo = srvyMngSrchAuth.srvyNo;
 				$this.params.srvyDivCd = srvyMngSrchAuth.srvyDivCd;
+
+				//지주사전환.sujeong
+				$this.params.comOrgId = srvyMngSrchAuth.comOrgId;
+
 				$this.searchRsltSrchAuthBaseList(true);
 
 				SessionUtil.removeStorageData('srvyMngSrchAuth');
 			}
+
+
 		},
 		initCdList() {
 			let $this = this;
 			//$this.getCurYrList(5,$this.codes.srvyEnfcYyList);             //설문_시행_년_목록
 			$this.getCmonCdList('SRVY_DIV_CD', $this.codes.srvyDivCdList, null, 'Y'); //설문_구분_코드_리스트
 			$this.searchSrvyNm();
+
+			//지주사전환.sujeong
+			$this.getCompanysCdList($this.codes.companysCdList);
+
 		},
 		//설문_명 조회
 		async searchSrvyNm() {
@@ -282,6 +316,7 @@ export default {
 			const params = _.extend({}, $this.params);
 
 			$this.codes.srvyNmList = [];
+ 
 
 			await $this
 				.doPost('/ses/stnd/rsltSrchAuthMng/searchSrvyNm.ss', params)
@@ -292,13 +327,21 @@ export default {
 							srvyNo: '',
 							srvyDivCd: '',
 						});
-						response.data.rtnData.srvyNmList.forEach((item) =>
-							$this.codes.srvyNmList.push({
-								srvyNm: item.srvyNm,
-								srvyNo: item.srvyNo,
-								srvyDivCd: item.srvyDivCd,
-							}),
-						);
+
+						if (response.data.rtnData.srvyNmList.length == 0) {
+							alert("해당 설문에 관한 설문명이 존재하지 않습니다.");
+							return false;
+						} else {
+							response.data.rtnData.srvyNmList.forEach((item) =>
+								$this.codes.srvyNmList.push({
+									srvyNm: item.srvyNm,
+									srvyNo: item.srvyNo,
+									srvyDivCd: item.srvyDivCd,
+								}),
+							);
+
+						}
+					 
 					} else {
 						//$this.alert(response.data.rtnMsg);
 					}
@@ -420,6 +463,7 @@ export default {
 				$this.params.first = 0;
 			}
 			let params = _.extend({}, $this.params, $this.paging);
+
 			$this
 				.doPost(
 					'/ses/stnd/rsltSrchAuthMng/searchRsltSrchAuthBaseList.ss',
@@ -543,6 +587,9 @@ export default {
 			$this.$refs.rsltSrchAuthDetl.openPopup(
 				$this.params.srvyNo,
 				$this.params.srvyDivCd,
+				//지주사전환.sujeong
+				$this.params.comOrgId,
+				$this.params.comOrgNm,
 			);
 		},
 		maxSrvyNo() {
@@ -596,6 +643,11 @@ export default {
 				$this.scrollAble();
 			}
 		},
+	},
+
+	//지주사전환.sujeong
+	selectComOrgId() {
+		let $this = this;
 	},
 	mounted() {
 		let $this = this;

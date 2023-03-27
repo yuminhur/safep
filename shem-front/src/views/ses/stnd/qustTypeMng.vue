@@ -3,7 +3,7 @@
 		<div class="box_wrap">
 			<div class="left">
 				<div class="border_box" style="margin-bottom: 13px">
-					<div class="tit_d">질문 유형 관리</div>
+					<div class="tit_d">질문 유형 관리 > {{ this.userInfo.comOrgNm }}</div>
 					<ul class="input_lg qusttypemng">
 						<li style="margin-right: 15px">
 							<span class="dot_text">설문구분</span>
@@ -246,6 +246,8 @@
 </template>
 
 <script>
+
+import { SessionUtil } from '@/utils/sessionUtil.js';
 import { WebUtil } from '@/utils/webUtil.js';
 
 import Dropdown from 'primevue/dropdown';
@@ -273,6 +275,9 @@ export default {
 				qustTypeGrpNo: null,
 				qustTypeGrpNm: '',
 				srvyDivCd: '',
+
+				///sujeong.지주사 
+				comOrgId:'',
 			},
 			rsltBase: [
 				{
@@ -673,6 +678,9 @@ export default {
 			params.srvyDivCd = $this.srchSrvyDivCd;
 			params.qustTypeGrpNm = $this.srchQustTypeGrpNm;
 
+			//지주사전환.sujeong
+			params.comOrgId = this.userInfo.comOrgId;
+
 			$this.doPost('/ses/stnd/qustTypeMng/searchQustBaseList.ss', params).then(
 				function (response) {
 					$this.initData();
@@ -829,6 +837,9 @@ export default {
 				return false;
 			}
 
+
+			$this.params.comOrgId = this.userInfo.comOrgId;
+ 
 			let params = $this.reqDataBase.concat($this.gridBase);
 			$this.doPost('/ses/stnd/qustTypeMng/saveQustBaseList.ss', params).then(
 				function (response) {
@@ -943,7 +954,11 @@ export default {
 		},
 	},
 	updated: function () {},
-	computed: {},
+	computed: {
+		userInfo() {
+			return SessionUtil.getUserInfo();
+		},
+	},
 	watch: {},
 	mounted: function () {
 		let $this = this;

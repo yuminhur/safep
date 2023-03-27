@@ -51,6 +51,7 @@ export default {
 			}
 		},
 		gotoLink(srvyDivCd) {
+
 			const srvyInfo = ComUtil.getSrvyInfo(srvyDivCd);
 			if (srvyInfo) {
 				this.$router.push({

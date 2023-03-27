@@ -4,9 +4,9 @@
 			<div class="tit_a">
 				{{ srvyInfo.srvyTitle }}<br />
 				<p class="sub_tit_c">
-					본 조사는 전 근로자를 대상으로 실시하는 동국제강의 안전보건 특성 및
+					본 조사는 전 근로자를 대상으로 실시하는 <!--//지주사전환.sujeong -->{{ this.userInfo.comOrgNm }}의 안전보건 특성 및
 					수준에 관한 조사입니다.<br />
-					근로자의 소중한 설문조사를 통해 동국제강의 안전보건 수준 향상에
+					근로자의 소중한 설문조사를 통해 <!--//지주사전환.sujeong -->{{ this.userInfo.comOrgNm }}의 안전보건 수준 향상에
 					활용하고자 하오니 적극적인 협조바랍니다.<br />
 					<span
 						v-if="srvyInfo.srvyDivCd == 'JOB_STRS'"
@@ -60,7 +60,7 @@
 					</li>
 				</ul>
 				<div class="guide_caution">
-					※ 본 설문은 동국제강 내 안전보건의 목적으로만 활용됩니다.
+					※ 본 설문은 <!--//지주사전환.sujeong -->{{ this.userInfo.comOrgNm }} 내 안전보건의 목적으로만 활용됩니다.
 				</div>
 			</div>
 			<br />
@@ -119,11 +119,14 @@ export default {
 			let $this = this;
 			$this.initData();
 			$this.searchSrvyInfo();
+ 
 		},
 		initData: function () {
 			let $this = this;
 			$this.srvyInfo.srvyDivCd = $this.$route.params.srvyDivCds;
 
+	 
+ 
 			if (WebUtil.isNotNull(WebUtil.getStorageData('timeOutInfo'))) {
 				setTimeout(function () {
 					$this.alert('설문 제한 시간이 만료되었습니다');
@@ -137,8 +140,8 @@ export default {
 				$this.params.userId = userInfo.userId;
 			}
 
-			$this.validSrvyPrcs();
-
+			$this.validSrvyPrcs(); 
+			
 			//설문_타이틀
 			if ($this.srvyInfo.srvyDivCd == 'WORK_CHAR') {
 				$this.srvyInfo.srvyTitle = '근로자 안전특성 평가';
@@ -158,12 +161,12 @@ export default {
 		},
 		// 설문_정보_조회
 		searchSrvyInfo: function () {
-			let $this = this;
+ 			let $this = this;
 			let params = {
 				srvyNo: $this.srvyInfo.srvyNo,
 				srvyDivCd: $this.srvyInfo.srvyDivCd,
 			};
-
+ 
 			$this
 				.doPost('/ses/srvy/srvyGuide/searchSrvyInfo.ss', params)
 				.then(function (response) {
@@ -221,5 +224,15 @@ export default {
 		let $this = this;
 		$this.init();
 	},
+
+	//23.02.20.지주사전환.sujeong
+	computed: {
+		userInfo() {
+			return SessionUtil.getUserInfo();
+		},
+
+	},
+
+
 };
 </script>

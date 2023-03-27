@@ -113,6 +113,8 @@
 								</div>
 								<div class="search_area">
 									<!-- <Dropdown v-model="selectedSrvyEnfcYy"   :options="srvyEnfcYyList"      optionLabel="val"  @keyup.enter="enterKey()"/> -->
+									<!--지주사전환,sujeong-->
+									{{ this.params.comOrgNm }} >		
 									<Dropdown
 										v-model="selectedSrvyNm"
 										:options="srvyNmList"
@@ -314,6 +316,10 @@ export default {
 				totalCount: 0,
 				rowCount: 5,
 				currentIndex: 0,
+
+				//지주사전환.sujeong
+				comOrgNm: '',
+				comOrgId: '',
 			},
 			anal: {
 				srvyNo: '',
@@ -336,6 +342,7 @@ export default {
 	},
 	methods: {
 		async init() {
+ 
 			let $this = this;
 
 			await $this.initData();
@@ -358,6 +365,10 @@ export default {
 					$this.params.userId = $this.params.loginUserId;
 				}
 				$this.params.orgId = $this.params.loginOrgId;
+
+				$this.params.comOrgNm = userInfo.comOrgNm;
+				$this.params.comOrgId = userInfo.comOrgId;
+
 			} else {
 				alert('사용자 정보 조회 실패');
 			}
@@ -388,33 +399,42 @@ export default {
 		},
 		async searchCdList() {
 			let $this = this;
+			const params = _.cloneDeep($this.params);
+
+			console.log(JSON.stringify(params))
 
 			$this.srvyNmList = [];
 			$this.srvyEnfcYyList = [];
 
-			await $this.doPost('/ses/srvy/jobStrsEvlRsltSrch/searchCdList.ss').then(
+			await $this.doPost('/ses/srvy/jobStrsEvlRsltSrch/searchCdList.ss', params).then(
 				function (response) {
 					if (response.data['rtnCd'] == '00') {
 						if (!!response.data['rtnData']) {
-							$.each(
-								response.data['rtnData']['srvyNmList'],
-								function (index, item) {
-									$this.srvyNmList.push({ key: item.srvyNo, val: item.srvyNm });
-								},
-							);
-							$this.selectedSrvyNm = $this.srvyNmList[0];
+				
+							if (response.data['rtnData']['srvyNmList'].length == 0) {
+								alert("등록된 평가 결과가 존재하지 않습니다.")
+								
+							} else {
+								$.each(
+									response.data['rtnData']['srvyNmList'],
+									function (index, item) {
+										$this.srvyNmList.push({ key: item.srvyNo, val: item.srvyNm });
+									},
+								);
+								$this.selectedSrvyNm = $this.srvyNmList[0];
 
-							$.each(
-								response.data['rtnData']['srvyEnfcYyList'],
-								function (index, item) {
-									$this.srvyEnfcYyList.push({
-										key: item.srvyEnfcYy,
-										val: item.srvyEnfcYy + '년',
-									});
-								},
-							);
-							$this.selectedSrvyEnfcYy = $this.srvyEnfcYyList[0];
-						}
+								$.each(
+									response.data['rtnData']['srvyEnfcYyList'],
+									function (index, item) {
+										$this.srvyEnfcYyList.push({
+											key: item.srvyEnfcYy,
+											val: item.srvyEnfcYy + '년',
+										});
+									},
+								);
+								$this.selectedSrvyEnfcYy = $this.srvyEnfcYyList[0];	
+							}	 
+						} 
 					} else {
 						console.log('CodeList 조회 실패 :: ', response.data['rtnCd']);
 					}
@@ -425,8 +445,13 @@ export default {
 			);
 		},
 		searchJobStrsEvlRslt: function (clickYn) {
+			 
 			let $this = this;
 
+			if ($this.srvyNmList.length == 0) {
+				return false;
+			}
+			
 			if (!$this.chkValid()) {
 				return false;
 			}
@@ -475,6 +500,7 @@ export default {
 									//$this.noData = '조회된 데이터가 없습니다.  ' + DateUtil.getCurrDateTime('YYYY-MM-DD  HH시mm분ss초');
 									$this.noData = '조회 권한이 없습니다.';
 									$this.alert($this.noData);
+									return false;
 								}
 							} else {
 								$this.alert('설문 결과 조회 실패 :: ', response.data['rtnCd']);

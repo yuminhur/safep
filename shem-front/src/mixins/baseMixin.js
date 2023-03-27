@@ -36,9 +36,38 @@ const baseMixin = {
 				rowsPerPageOptions: [20, 50, 100],
 				noData: '조회된 데이터가 없습니다',
 			},
+
+			
+			//지주사전환.sujeong
+			companysCd: [
+ 				{ 'cdVal': "DKH", 'cdNm': "동국홀딩스", 'sortOrd': "1"},
+				{ 'cdVal': "DKS", 'cdNm': "동국제강", 'sortOrd': "2"},
+				{ 'cdVal': "DKW", 'cdNm': "동국씨엠", 'sortOrd': "3"}
+			], 
+			 
 		};
 	},
 	methods: {
+
+		
+		//지주사전환.sujeong
+		getCompanysCdList(arrayObject) {
+ 	 
+			if (Array.isArray(arrayObject)) {
+				this.companysCd.forEach((o) => {
+					arrayObject.push({
+						cdVal: o.cdVal,
+						cdNm: o.cdNm,
+						sortOrd: o.sortOrd,
+ 					});
+				});
+			}
+
+			arrayObject.unshift({ cdVal: 'ALL', cdNm: '전체' });
+ 
+		},
+
+
 		getDateFormat(date) {
 			return moment(date).format('YYYY-MM-DD');
 		},
@@ -83,18 +112,99 @@ const baseMixin = {
 				},
 			);
 		},
+
+
+
+		//sujeong.지주사
+		async getCheckCodeList(cdGrp, arrayObject, roleCd, comOrgId, allAddYn) {
+			 
+			let params = {
+				cdGrp: cdGrp,
+				roleCd: roleCd,
+				comOrgId: comOrgId,
+			};
+ 
+			await this.doPost('/cmon/code/searchCheckCodeList.sm', params).then(
+				function (response) {
+					if (response.data.rtnCd === '00') {
+						const dataList = response.data.rtnData.result;
+
+ 						if (Array.isArray(arrayObject)) {
+							dataList.forEach((o) => {
+
+								//sujeong.지주사 
+								if (comOrgId == 'DKS') {
+									
+									if (o.cdVal == '0001' || o.cdVal == '1200' || o.cdVal == '1300' || o.cdVal == '1400'|| o.cdVal == '1500') {
+										arrayObject.push({
+											cdVal: o.cdVal,
+											cdNm: o.cdNm,
+											sortOrd: o.sortOrd,
+											filtVal1: o.filtVal1,
+										});
+									}
+								} else if (comOrgId == 'DKW'){
+									
+									if (o.cdVal == '1600' || o.cdVal == '1800'  ) {
+										arrayObject.push({
+											cdVal: o.cdVal,
+											cdNm: o.cdNm,
+											sortOrd: o.sortOrd,
+											filtVal1: o.filtVal1,
+										});
+									}
+
+								} else {
+									arrayObject.push({
+										cdVal: o.cdVal,
+										cdNm: o.cdNm,
+										sortOrd: o.sortOrd,
+										filtVal1: o.filtVal1,
+									});
+								}
+								 
+							});
+						}
+						if (typeof callback === 'function') {
+							callback(dataList);
+						}
+						if (allAddYn === 'Y') {
+							arrayObject.unshift({ cdVal: '', cdNm: '전체' });
+						} else if (allAddYn === 'ALL') {
+							arrayObject.unshift({ cdVal: 'ALL', cdNm: '전체' });
+						}
+					} else {
+						return arrayObject;
+					}
+				},
+			);
+		},
+
+
+ 
+
 		/* 공통 코드 리스트 구하기
 		 *  cdGrp       : 코드 그룹
 		 *  arrayObject : 코드 리스트 넣을 리스트
 		 */
 		async getCmonCdList(cdGrp, arrayObject, callback, allAddYn) {
+ 
 			let params = {
 				cdGrp: cdGrp,
 			};
-			await this.doPost('/cmon/code/searchCmonCdList.sm', params).then(
-				function (response) {
-					if (response.data.rtnCd === '00') {
-						const dataList = response.data.rtnData.result;
+
+  			await this.doPost('/cmon/code/searchCmonCdList.sm', params).then(
+					function (response) {
+
+  						if (response.data.rtnCd === '00') {
+ 						const dataList = response.data.rtnData.result;
+						
+ 						//console.log("arrayObject="+  arrayObject)
+
+
+						//console.log("dataList="+ JSON.stringify( dataList))
+
+
 						if (Array.isArray(arrayObject)) {
 							dataList.forEach((o) => {
 								arrayObject.push({
@@ -113,11 +223,12 @@ const baseMixin = {
 						} else if (allAddYn === 'ALL') {
 							arrayObject.unshift({ cdVal: 'ALL', cdNm: '전체' });
 						}
-					} else {
-						return arrayObject;
+						} else {
+ 						return arrayObject;
 					}
 				},
 			);
+ 
 		},
 		doPost: function (url, data) {
 			return axios.post(url, data);

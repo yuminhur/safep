@@ -40,6 +40,7 @@ export default {
 				myProposalYn: 'Y',
 				myChargeYn: 'Y',
 				stepCd: '10',
+				comOrgId: '',
 			},
 			commonCode: {
 				prpsTypeCdList: [], // 신고유형
@@ -50,6 +51,8 @@ export default {
 			popup: {
 				proposalSeq: null,
 			},
+
+			allAddYn: ''
 		};
 	},
 	computed: {
@@ -79,9 +82,22 @@ export default {
 	},
 	mounted() {
 		console.log(this.userInfo);
+		this.checkRoleCd();
 		this.init();
 	},
 	methods: {
+
+		//23.02.15.sujeong.지주사 
+		checkRoleCd() {
+			if (this.userInfo.roleCd == "OPER" || this.userInfo.roleCd == "SYS") {
+				this.allAddYn = "ALL"
+			} else {
+				this.allAddYn = "N"
+			}
+		},
+		 
+
+
 		async init() {
 			await this.initCodeList();
 			await this.initData();
@@ -96,12 +112,23 @@ export default {
 					null,
 					'ALL',
 				),
-				this.getCmonCdList(
+				/*this.getCmonCdList(
 					'PLACE1_CD',
 					this.commonCode.place1CdList,
 					null,
 					'ALL',
+				),*/
+				 
+				//23.02.15.sujeong.지주사 
+				, this.getCheckCodeList(
+					'PLACE1_CD',
+					this.commonCode.place1CdList,
+					this.userInfo.roleCd,
+					this.userInfo.comOrgId,
+					'N'
 				),
+
+
 				this.getCmonCdList(
 					'PLACE2_CD',
 					this.commonCode.place2CdList,
@@ -114,11 +141,16 @@ export default {
 					null,
 					'ALL',
 				),
+
+ 			 
+
 			]);
 		},
 		async initData() {
 			this.searchParam.place1Cd = this.userInfo.prpsPlace1Cd;
 			this.searchParam.size = this.paging.rowCount;
+ 
+
 		},
 		// 목록 조회
 		async getList(page = 1) {
@@ -130,6 +162,7 @@ export default {
 				this.searchParam.myChargeYn = 'Y';
 			}
 
+ 
 			this.searchParam.page = page;
 			const p = {
 				...this.searchParam,
@@ -139,7 +172,7 @@ export default {
 						: this.searchParam.prpsTypeCd,
 				place1Cd:
 					this.searchParam.place1Cd === 'ALL'
-						? null
+						? this.searchParam.place1Cd = ""
 						: this.searchParam.place1Cd,
 				place2Cd:
 					this.searchParam.place2Cd === 'ALL'
@@ -151,11 +184,14 @@ export default {
 				endDt: this.getDateFormat(this.searchParam.endDt),
 				myProposalYn: this.searchParam.myProposalYn,
 				myChargeYn: this.searchParam.myChargeYn,
+				comOrgId: this.userInfo.comOrgId,
 			};
 
+			 console.log("p=" + JSON.stringify(p));
 			this.doPost('/sps/api/proposal/getList.sp', p).then(
 				(response) => {
-					if (response.data.rtnCd === '00') {
+
+ 					if (response.data.rtnCd === '00') {
 						this.list = response.data.rtnData.resultList;
 						this.ui.totalCount = response.data.totalCount;
 						if (response.data.rtnData.resultList.length) {
@@ -177,6 +213,10 @@ export default {
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						this.ui.status = response.data.rtnData;
+
+						 
+
+
 					} else {
 						this.alert(response.data.rtnMsg);
 					}
@@ -527,7 +567,7 @@ export default {
 			</li>
 			<li>
 				<div
-					class="prgrs_completion"
+					class="prgrs_completion" 
 					:class="{ active: searchParam.stepCd == '40' }"
 					@click="changeStepCd('40')"
 				></div>
@@ -559,6 +599,7 @@ export default {
 						option-label="cdNm"
 						option-value="cdVal"
 					/>
+					{{ this.userInfo.comOrgId }} /{{ this.userInfo.comOrgNm }}
 				</li>
 				<li style="width: 120px">
 					<span class="dot_text">라인</span><br />

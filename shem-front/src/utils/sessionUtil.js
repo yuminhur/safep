@@ -29,9 +29,9 @@ export const SessionUtil = {
 	},
 
 	getStorageData: function (key, useCache) {
-		var nowTime = new Date().getTime();
+ 		var nowTime = new Date().getTime();
 		var dataObj = JSON.parse(window.sessionStorage.getItem(key));
-
+	 
 		if (dataObj == null) {
 			return null;
 		}

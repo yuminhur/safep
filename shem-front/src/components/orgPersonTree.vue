@@ -54,6 +54,12 @@ export default {
 			selectedKeys: {},
 			expandedKeys: {},
 			loading: false,
+
+			params: {
+				///sujeong.지주사 
+				comOrgId: '',
+			},
+
 		};
 	},
 	methods: {
@@ -61,6 +67,7 @@ export default {
 			const $this = this;
 			$this.initData();
 			$this.searchOrgTree();
+ 
 		},
 		initData() {
 			let $this = this;
@@ -74,8 +81,15 @@ export default {
 			this.isOpen = false;
 		},
 		async searchOrgTree() {
+			 
 			const $this = this;
-			await $this.doGet('/ses/cmon/searchOrgPersonTree.sm', {}).then(
+
+			//지주사전환.sujeong
+			const params = $this.params;
+			params.comOrgId = this.userInfo.comOrgId;
+
+
+			await $this.doGet('/ses/cmon/searchOrgPersonTree.sm', params).then(
 				function (response) {
 					$this.rawDataList = response.data.rtnData;
 					$this.setOrgList();
@@ -113,7 +127,7 @@ export default {
 			let idx_7 = -1;
 
 			for (let i = 0; i < $this.rawDataList.length; i++) {
-				console.log(i, this.rawDataList[i]);
+				//console.log(i, this.rawDataList[i]);
 				if ($this.rawDataList[i].level === 1) {
 					orgList.push({
 						key: $this.rawDataList[i].orgId,
@@ -267,7 +281,7 @@ export default {
 			return findItemList;
 		},
 		setSelectKeys(orgList, key) {
-			for (let orgInfo of orgList) {
+ 			for (let orgInfo of orgList) {
 				if (orgInfo.key === key) {
 					this.selectedKeys[orgInfo.key] = true;
 					return;
@@ -321,6 +335,11 @@ export default {
 	mounted() {
 		let $this = this;
 		$this.init();
+	},
+	computed: {
+		userInfo() {
+			return SessionUtil.getUserInfo();
+		},
 	},
 };
 </script>

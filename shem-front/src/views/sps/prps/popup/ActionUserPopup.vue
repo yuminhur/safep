@@ -77,6 +77,7 @@ export default {
 			this.selectedNode = node;
 		},
 		select() {
+
 			this.$emit('select', {
 				userId: this.selectedNode.key,
 				userNm: this.selectedNode.label,

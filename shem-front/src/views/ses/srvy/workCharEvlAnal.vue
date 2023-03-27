@@ -20,7 +20,7 @@
 				<tbody>
 					<tr>
 						<th>소속</th>
-						<td>{{ trgtUserInfo.blngOrg }}</td>
+						<td>{{ params.comOrgNm }} > {{ trgtUserInfo.blngOrg }}</td>
 						<th>성명</th>
 						<td>{{ trgtUserInfo.empNm }}</td>
 						<th>직급</th>
@@ -594,7 +594,7 @@
 						<tbody>
 							<tr>
 								<th>소속</th>
-								<td>{{ trgtUserInfo.blngOrg }}</td>
+								<td>{{ params.comOrgNm }} {{ trgtUserInfo.blngOrg }}</td>
 								<th>성명</th>
 								<td>{{ trgtUserInfo.empNm }}</td>
 								<th>직급</th>
@@ -1166,6 +1166,9 @@ export default {
 				srvyNo: '',
 				srvyRd: '',
 				trgtUserId: null,
+
+				//sujeong.지주사 
+				comOrgNm:'',
 			},
 			roleCd: '',
 			trgtUserInfo: {
@@ -1303,6 +1306,8 @@ export default {
 			if (WebUtil.isNotNull(userInfo)) {
 				$this.roleCd = userInfo.roleCd;
 			}
+			$this.params.comOrgNm = userInfo.comOrgNm
+		 
 			$this.clearData();
 		},
 		searchWorkCharEvlChrt: function () {

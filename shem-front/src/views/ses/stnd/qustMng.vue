@@ -1,7 +1,7 @@
 <template>
 	<div class="w1800 center">
 		<div class="border_box_n">
-			<div class="tit_d">질문 관리</div>
+			<div class="tit_d">질문 관리 > {{ this.userInfo.comOrgNm }}</div>
 			<ul class="input_lg search_area_a">
 				<li style="margin-right: 15px">
 					<span class="dot_text">설문구분</span>
@@ -203,12 +203,13 @@
 			>
 				질문유형을 선택해주세요
 			</div>
-			<a v-if="isQustChng" class="btn_save" @click="saveData">저장</a>
+ 			<a v-if="isQustChng" class="btn_save" @click="saveData">저장</a>
 		</div>
 	</div>
 </template>
 
 <script>
+import { SessionUtil } from '@/utils/sessionUtil.js';
 import { WebUtil } from '@/utils/webUtil.js';
 
 import Panel from 'primevue/panel';
@@ -239,6 +240,10 @@ export default {
 				srvyEnfcYy: '',
 				srvyDivCd: '',
 				qustTypeGrpNo: '',
+
+				///sujeong.지주사 
+				comOrgId:'',
+ 
 			},
 			codes: {
 				srvyEnfcYyList: [],
@@ -250,6 +255,7 @@ export default {
 					{ cdVal: 'Y', cdNm: 'Y' },
 					{ cdVal: 'N', cdNm: 'N' },
 				],
+ 
 			},
 			qustChngYn: 'N',
 			qustTypeGrpList: [],
@@ -271,6 +277,7 @@ export default {
 				$this.params.srvyEnfcYy = srvyInfo.srvyEnfcYy;
 				$this.params.srvyDivCd = srvyInfo.srvyDivCd;
 				$this.params.qustTypeGrpNo = srvyInfo.qustTypeGrpNo;
+ 
 				$this.searchQustInfo();
 			}
 		},
@@ -284,7 +291,7 @@ export default {
 			$this.getCmonCdList('SRVY_DIV_CD', $this.codes.srvyDivCdList);
 
 			// 설문유형그룹
-			$this.getQustTypeGrpList();
+			$this.getQustTypeGrpList(); 
 		},
 
 		//시행_연도-선택
@@ -308,7 +315,9 @@ export default {
 			$this.qustTypeGrpList = [];
 			$this.codes.qustTypeGrpList = [];
 
-			$this
+			//지주사전환.sujeong
+			params.comOrgId = this.userInfo.comOrgId;
+ 			$this
 				.doPost('/ses/stnd/qustMng/searchQustTypeGrp.ss', params)
 				.then(function (response) {
 					if (response.data.rtnCd === '00') {
@@ -327,11 +336,17 @@ export default {
 					return qustTypeGrp.srvyDivCd === $this.params.srvyDivCd;
 				},
 			);
-		},
+
+			if ($this.codes.qustTypeGrpList.length <= 0) {
+				alert("해당하는 질문유형이 존재하지 않습니다. 질문유형관리에서 질문유형을 추가해주세요.");
+				return false;
+			}
+ 		},
 		searchQustInfo: function () {
 			let $this = this;
 			const params = _.cloneDeep($this.params);
-
+ 
+			
 			if (WebUtil.isNull(params.srvyDivCd)) {
 				$this.alert('설문구분을 선택하세요');
 				return false;
@@ -343,13 +358,16 @@ export default {
 			}
 
 			$this.qustTypeList = [];
-
+	   
 			$this
 				.doPost('/ses/stnd/qustMng/searchQustInfo.ss', params)
 				.then(function (response) {
 					if (response.data.rtnCd === '00') {
-						if (response.data.rtnData.qustTypeList.length > 0) {
+
+ 						if (response.data.rtnData.qustTypeList.length > 0) {
 							$this.qustTypeList = response.data.rtnData.qustTypeList;
+ 
+
 							_.forEach($this.qustTypeList, function (qustType) {
 								let qustList = _.filter(
 									response.data.rtnData.qustList,
@@ -373,6 +391,7 @@ export default {
 							});
 						} else {
 							$this.noData = '조회된 데이터가 없습니다.';
+							alert("조회된 데이터가 없습니다");
 						}
 
 						$this.codes.examList = response.data.rtnData.examList;
@@ -516,12 +535,19 @@ export default {
 	},
 	computed: {
 		isQustChng: function () {
-			if (this.qustTypeList.length > 0 && this.qustChngYn === 'Y') {
+
+			//설문기간이 지나면 수정할 수 없음
+   			if (this.qustTypeList.length > 0 && this.qustChngYn === 'Y') {
 				return true;
 			} else {
 				return false;
 			}
 		},
+
+		userInfo() {
+			return SessionUtil.getUserInfo();
+		},
+
 	},
 	mounted: function () {
 		let $this = this;

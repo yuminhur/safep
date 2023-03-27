@@ -2,7 +2,7 @@
 	<div class="wrap treetable_wrap">
 		<div class="wrap_cont">
 			<div class="border_box" style="margin-left: 0 !important">
-				<div class="tit_d">평가 실시 현황 및 이력</div>
+				<div class="tit_d">평가 실시 현황 및 이력 > {{ this.userInfo.comOrgNm }}</div>
 				<div class="wrap_chart">
 					<TreeTable
 						:resizableColumns="true"
@@ -33,6 +33,12 @@
 									></Button>
 								</div>
 								<div class="search_area">
+									<!--지주사전환.sujeong-->
+									<!--<Dropdown v-model="params.comOrgId" 
+										:options="codes.companysCdList" 
+										optionLabel="cdNm" 
+										optionValue="cdVal"
+										v-on:change="selectComOrgId" />-->
 									<Dropdown
 										v-model="params.srvyDivCd"
 										:options="codes.srvyDivCdList"
@@ -61,6 +67,19 @@
 							</div>
 						</template>
 						<!-- 리스트 -->
+						<!--23.02.20.지주사전환.sujeong-->
+						<Column
+								field="comOrgNm"
+								header="지주사구분"
+ 								bodyStyle="text-align: center"
+							/>
+
+ 						<Column
+								field="srvyNm"
+								header="설문 명"
+								:expander="true"
+								style="min-width: 200px"
+							/>
 						<Column
 							field="srvyNm"
 							header="설문 명"
@@ -145,6 +164,9 @@
 	</div>
 </template>
 <script>
+
+import { SessionUtil } from '@/utils/sessionUtil.js';
+
 import Dropdown from 'primevue/dropdown';
 import InputText from 'primevue/inputtext';
 import Column from 'primevue/column';
@@ -177,6 +199,11 @@ export default {
 				expandedKeys: {},
 				stat: 'stat',
 				jobDivCd: '', //직무_구분_코드
+
+				//지주사전환.sujeong
+				comOrgId: '',
+				comOrgNm: '',
+ 
 			},
 			codes: {
 				evlExecStatList: [], //평가_실시_현황_리스트
@@ -185,28 +212,51 @@ export default {
 				srvyNmList: [], //설문_명_리스트
 				notiDivCdList: [],
 				jobDivCdList: [], //직무_구분_코드_리스트
+
+				//지주사전환.sujeong
+ 				companysCdList: [], //지주사 
+
 			},
 		};
+	},
+
+	computed: {
+		userInfo() {
+			return SessionUtil.getUserInfo();
+		},
 	},
 	methods: {
 		init() {
 			let $this = this;
 			$this.initData();
 			$this.initCodeList();
-			$this.searchEvlExecStat(true);
+			$this.searchEvlExecStat(true);	 
 		},
 		async initData() {
 			let $this = this;
 			$this.params.todayDt = DateUtil.getCurrDate(
 				DATE_FORMAT_WITHOUT_DELIMETER,
 			);
+
+			//지주사전환.sujeong
+			$this.params.comOrgNm = SessionUtil.getUserInfo().comOrgNm;
+			$this.params.comOrgId = SessionUtil.getUserInfo().comOrgId; 
 		},
 		initCodeList: function () {
 			let $this = this;
 			$this.getCmonCdList('SRVY_DIV_CD', $this.codes.srvyDivCdList, null, 'Y');
 			$this.getCmonCdList('NOTI_TYPE_CD', $this.codes.notiDivCdList);
 			$this.getCmonCdList('JOB_DIV_CD', $this.codes.jobDivCdList, null, 'Y');
+
+			//지주사전환.sujeong
+			$this.getCompanysCdList($this.codes.companysCdList);
+ 
+			 
+
 		},
+
+ 
+
 		//평가실시현황 조회
 		async searchEvlExecStat(isSearch) {
 			let $this = this;
@@ -218,6 +268,8 @@ export default {
 			}
 			let params = _.extend({}, $this.params, $this.paging);
 			$this.codes.evlExecStatList = [];
+
+			//console.log("params="+JSON.stringify(params))
 			await $this
 				.doPost('/ses/stnd/evlExecStat/searchEvlExecStat.ss', params)
 				.then(function (response) {
@@ -226,6 +278,8 @@ export default {
 					if (!!params.jobDivCd) {
 						jobDivCd = params.jobDivCd == 'DKSM' ? '관리직' : '기능직';
 					}
+
+
 					if (response.data.rtnCd === '00') {
 						_.forEach(response.data.rtnData.evlExecStatList, function (item) {
 							if (item.sendDt) {
@@ -252,6 +306,9 @@ export default {
 									trgtUserCnt: item.trgtUserCnt,
 									workAreaNm: jobDivCd,
 									workArea: item.workArea,
+									//지주사전환.sujeong
+									comOrgNm: item.comOrgNm,
+									comOrgId: item.comOrgId,   
 								},
 								children: [
 									{
@@ -269,6 +326,9 @@ export default {
 											trgtUserCnt: '',
 											workArea: '',
 											srvyNo: item.srvyNo,
+											//지주사전환.sujeong
+											comOrgNm: '',
+											comOrgId: ''
 										},
 									},
 								],
@@ -331,7 +391,16 @@ export default {
 		//설문구분코드 선택
 		selectSrvyDivCd() {
 			let $this = this;
+ 
 		},
+
+		//지주사전환.sujeong
+		selectComOrgId() {
+			let $this = this;
+ 
+		},
+
+
 		//알림 전송
 		async sendAlim(node) {
 			let $this = this;
@@ -418,7 +487,9 @@ export default {
 		},
 		//엑셀다운로드
 		downExcel: function (data) {
+ 
 			let $this = this;
+		 
 			let excelFileNm = '평가실시현황및이력_' + $this.params.todayDt + '.xls';
 			let params = { stat: 'stat', jobDivCd: $this.params.jobDivCd };
 
@@ -437,6 +508,9 @@ export default {
 					srvyNo: data.key,
 					workArea: data.data.workArea,
 					jobDivCd: $this.params.jobDivCd,
+
+					//지주사전환.sujeong
+					comOrgId : $this.codes.evlExecStatList.find((item) => item.key == data.key).data.comOrgId,
 				};
 			}
 			this.doDownExcel(

@@ -4,6 +4,12 @@
 		<div class="border_box_n">
 			<div class="tit_d">사용자 관리</div>
 			<ul class="input_lg search_area_a">
+				<!--지주사전환,sujeong-->
+				<li>
+					<span class="dot_text">지주사구분</span>
+					<Dropdown v-model="params.comOrgId" :options="codes.companysCdList" optionLabel="cdNm" optionValue="cdVal"
+					v-on:change="selectComOrgId" style="width: 10px; margin-right: 10px" />
+				</li>
 				<li>
 					<span class="dot_text">소속</span>
 					<InputText
@@ -66,7 +72,9 @@
 			>
 				<ColumnGroup type="header">
 					<Row>
-						<Column header="소속" style="width: 39%" />
+						<!--지주사전환,sujeong-->
+						<Column header="지주사" style="width: 12.75%" />
+						<Column header="소속" style="width: 27%" />
 						<Column header="성명" style="width: 12.75%" />
 						<Column header="직급" style="width: 12.7%" />
 						<Column header="ID" style="width: 12.75%" />
@@ -74,11 +82,12 @@
 						<Column header="패스워드" style="width: 10.75%" />
 					</Row>
 				</ColumnGroup>
-				<Column field="unitFullName" style="text-align: left; width: 39.94%" />
-				<Column field="displayName" style="text-align: center; width: 13.05%" />
-				<Column field="titleName" style="text-align: center; width: 12.98%" />
-				<Column field="socialPerId" style="text-align: left; width: 13.05%" />
-				<Column field="shareYn" style="text-align: left; width: 10%" />
+				<Column field="comOrgNm" style="text-align: left; width: 13%" />
+				<Column field="unitFullName" style="text-align: left; width: 27.4%" />
+				<Column field="displayName" style="text-align: center; width: 12.95%" />
+				<Column field="titleName" style="text-align: center; width: 12.9%" />
+				<Column field="socialPerId" style="text-align: left; width: 12.9%" />
+				<Column field="shareYn" style="text-align: left; width: 9.95%" />
 				<Column style="width: 10%; text-align: center">
 					<template #body="{ data }">
 						<Button
@@ -103,6 +112,7 @@
 </template>
 <script>
 import InputText from 'primevue/inputtext';
+import Dropdown from 'primevue/dropdown';
 import DataTable from 'primevue/datatable';
 import Button from 'primevue/button';
 import ColumnGroup from 'primevue/columngroup';
@@ -110,7 +120,7 @@ import Column from 'primevue/column';
 import Row from 'primevue/row';
 
 export default {
-	components: { InputText, DataTable, Button, ColumnGroup, Column, Row },
+	components: { InputText, Dropdown, DataTable, Button, ColumnGroup, Column, Row },
 	data() {
 		return {
 			params: {
@@ -121,9 +131,15 @@ export default {
 				unitFullName: '', //사용자_부서
 				displayName: '', //사용자_명
 				socialPerId: '', //사용자_ID
+
+				//지주사전환.sujeong
+				comOrgId: '', //지주사
 			},
 			codes: {
 				userList: [], //사용자_목록
+
+				//지주사전환.sujeong
+				companysCdList: [], //지주사
 			},
 		};
 	},
@@ -131,6 +147,15 @@ export default {
 		init() {
 			let $this = this;
 			$this.searchUserList(true);
+
+			$this.initCodesList();
+ 
+		},
+		//지주사전환.sujeong
+		initCodesList() {
+ 
+			let $this = this;
+			$this.getCompanysCdList($this.codes.companysCdList);
 		},
 		//사용자 조회
 		searchUserList(isSearch) {
@@ -178,6 +203,11 @@ export default {
 			let $this = this;
 			$this.params.currentIndex = event.page;
 			$this.searchUserList(false);
+		},
+
+		//지주사전환.sujeong
+		selectComOrgId() {
+			let $this = this;
 		},
 	},
 	mounted() {

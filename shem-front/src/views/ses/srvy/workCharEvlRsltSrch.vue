@@ -1,5 +1,5 @@
 <template>
-	<div class="wrap">
+	<div class="wrap"> 
 		<div class="wrap_cont">
 			<div class="group_tree_wrap left">
 				<div class="group_tree">
@@ -43,6 +43,10 @@
 								</div>
 								<div class="search_area">
 									<!-- <Dropdown v-model="selectedSrvyEnfcYy"   :options="srvyEnfcYyList"      optionLabel="val"  @keyup.enter="enterKey()"/> -->
+									
+									<!--지주사전환.sujeong-->
+									{{ this.params.comOrgNm }} >
+
 									<Dropdown
 										v-model="selectedSrvyNm"
 										:options="srvyNmList"
@@ -347,6 +351,10 @@ export default {
 				totalCount: 0,
 				rowCount: 5,
 				currentIndex: 0,
+
+				//지주사전환.sujeong
+				comOrgNm: '',
+				comOrgId: '',
 			},
 			anal: {
 				srvyNo: '',
@@ -364,6 +372,7 @@ export default {
 			srvyPrcsStatList: [],
 			cmonSrchAuth: [],
 			noData: '',
+ 
 		};
 	},
 	methods: {
@@ -371,6 +380,8 @@ export default {
 			let $this = this;
 			await $this.initData();
 			$this.searchWorkCharEvlRslt(true);
+ 
+
 		},
 		async initData() {
 			let $this = this;
@@ -387,10 +398,18 @@ export default {
 					$this.params.userId = $this.params.loginUserId;
 				}
 				$this.params.orgId = $this.params.loginOrgId;
+
+				//지주사전환.sujeong
+				$this.params.comOrgNm = userInfo.comOrgNm;
+				$this.params.comOrgId = userInfo.comOrgId;
 			}
 			await $this.searchCdList();
-			await $this.searchCmonCdList();
+
+ 			await $this.searchCmonCdList();
+	 
+
 		},
+ 
 		enterKey: function () {
 			let $this = this;
 			$this.searchWorkCharEvlRslt(true);
@@ -409,41 +428,51 @@ export default {
 					});
 				},
 			);
+ 
 			await $this.getCmonCdList(
 				'SRVY_PRCS_STAT_CD',
 				$this.srvyPrcsStatList,
 				null,
 				'Y',
 			);
-		},
+
+ 		},
 		async searchCdList() {
 			let $this = this;
+			const params = _.cloneDeep($this.params);
 
 			$this.srvyNmList = [];
 			$this.srvyEnfcYyList = [];
-
-			await $this.doPost('/ses/srvy/workCharEvlRsltSrch/searchCdList.ss').then(
+ 
+			await $this.doPost('/ses/srvy/workCharEvlRsltSrch/searchCdList.ss', params).then(
 				function (response) {
 					if (response.data['rtnCd'] == '00') {
 						if (!!response.data['rtnData']) {
-							$.each(
-								response.data['rtnData']['srvyNmList'],
-								function (index, item) {
-									$this.srvyNmList.push({ key: item.srvyNo, val: item.srvyNm });
-								},
-							);
-							$this.selectedSrvyNm = $this.srvyNmList[0];
 
-							$.each(
-								response.data['rtnData']['srvyEnfcYyList'],
-								function (index, item) {
-									$this.srvyEnfcYyList.push({
-										key: item.srvyEnfcYy,
-										val: item.srvyEnfcYy + '년',
-									});
-								},
-							);
-							$this.selectedSrvyEnfcYy = $this.srvyEnfcYyList[0];
+							if (response.data['rtnData']['srvyNmList'].length == 0) {
+								alert("등록된 평가 결과가 존재하지 않습니다.")
+
+							} else {
+								$.each(
+									response.data['rtnData']['srvyNmList'],
+									function (index, item) {
+										$this.srvyNmList.push({ key: item.srvyNo, val: item.srvyNm });
+									},
+								);
+								$this.selectedSrvyNm = $this.srvyNmList[0];
+
+								$.each(
+									response.data['rtnData']['srvyEnfcYyList'],
+									function (index, item) {
+										$this.srvyEnfcYyList.push({
+											key: item.srvyEnfcYy,
+											val: item.srvyEnfcYy + '년',
+										});
+									},
+								);
+								$this.selectedSrvyEnfcYy = $this.srvyEnfcYyList[0];
+							}
+							 
 						}
 					} else {
 						console.log('CodeList 조회 실패 :: ', response.data['rtnCd']);
@@ -457,6 +486,10 @@ export default {
 		searchWorkCharEvlRslt: function (clickYn) {
 			let $this = this;
 
+			if ($this.srvyNmList.length == 0) {
+				return false;
+			}
+		
 			if (!$this.chkValid()) {
 				return false;
 			}
@@ -477,6 +510,12 @@ export default {
 			params.srvyEnfcYy = $this.selectedSrvyEnfcYy.key;
 			params.srvyNo = $this.selectedSrvyNm.key;
 			params.srvyPrcsStatCd = $this.selectedSrvyPrcsStat;
+
+
+			//지주사전환.sujeong
+		 
+			//console.log("test="+JSON.stringify(params));
+
 
 			if (WebUtil.isNotNull(params)) {
 				$this
@@ -629,6 +668,8 @@ export default {
 
 			$this.searchWorkCharEvlRslt(true);
 		},
+
+ 
 	},
 	computed: {},
 	watch: {
