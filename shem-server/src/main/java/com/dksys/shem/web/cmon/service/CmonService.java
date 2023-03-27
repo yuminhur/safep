@@ -11,4 +11,7 @@ public interface CmonService {
 
     List<Map<String, String>> searchCmonCdList(Map<String, String> params);
 
+    List<Map<String, String>> searchCheckCodeList(Map<String, String> params);
+    
+    
 }

@@ -92,7 +92,7 @@ public class AuthServiceImpl implements AuthService {
 
         // **** encUserPw 파라미터가 없을 경우 로그인되는 로직이니 주의!! ****
         // 사용자정보 확인
-        AccountVO userInfo = this.searchUserInfo(params);
+        AccountVO userInfo = this.searchUserInfo(params); 
 
         if (userInfo == null) {
             throw new BizException("ECOM007"); // 사용자 또는 Password가 일치하지 않습니다
@@ -116,15 +116,87 @@ public class AuthServiceImpl implements AuthService {
                     log.warn("ERP 사원조회 실패");
                 }
             }
-            if (roleCd == null || "".equals(roleCd)) {
+            
+            //23.02.14. sujeong.지주사 전환 
+           /* if (roleCd == null || "".equals(roleCd)) {
                 throw new BizException("ECOM999", new String[]{"사용자의 역할이 할당되지 않았습니다.\n시스템관리자에게 문의바랍니다."});
-            }
+            }*/
 
-            // 안전신문고 > 사용자 기본 장소 설정
+            //23.02.14. sujeong.안전신문고 > 사용자 기본 장소 설정 시작
             {
                 String workArea = userInfo.getWorkArea();
                 String prpsPlace1Cd;
-                if (workArea != null) {
+                
+                
+                //23.02.15.sujeong. 지주사 전환 
+                String comOrgId = userInfo.getComOrgId();
+                
+                String blngOrg = userInfo.getBlngOrg();
+                
+                
+                if (comOrgId != null) {
+                	
+                	if("SYS".equals(roleCd) || "OPER".equals(roleCd)) {
+                		
+                		 prpsPlace1Cd = "0001";
+                		
+                	}else{
+                	   	if(comOrgId.equals("DKW")) {
+                    		
+                    		if(blngOrg.contains("부산")) {
+                    			 prpsPlace1Cd = "1600";
+                    		}else if(blngOrg.contains("도성")) {
+                    			 prpsPlace1Cd = "1800";
+                    		}else {
+                    			 prpsPlace1Cd = "1600";
+                    		}
+                    		
+                    	}else if(comOrgId.equals("DKS")) {
+                    		
+                    		if(blngOrg.contains("포항")) {
+                    			prpsPlace1Cd = "1200";
+                    		}else if(blngOrg.contains("인천")) {
+                    			prpsPlace1Cd = "1300";
+                    		}else if(blngOrg.contains("당진")) {
+                    			prpsPlace1Cd = "1500";
+                    		}else if(blngOrg.contains("신평")) {
+                    			prpsPlace1Cd = "1400";
+                    		}else {
+    	               			 prpsPlace1Cd = "1200";
+    	               		}
+                    		
+                    	}else {
+                    		 prpsPlace1Cd = "0001";
+                    	}
+                	}
+        
+                	
+                }else {
+                	// 협력사는 workArea 정보가 없어 강제 설정
+                    String unitFullId = userInfo.getUnitFullId();
+                    if (StringUtils.hasText(unitFullId)) {
+                        if (unitFullId.contains("DKSP50106489")) {
+                            // 인천공장(협)
+                            prpsPlace1Cd = "1300";
+                        } else if (unitFullId.contains("DKSP50106494")) {
+                            // 부산공장(협)
+                            prpsPlace1Cd = "1600";
+                        } else if (unitFullId.contains("DKSP50118165")) {
+                            // 당진공장(협)
+                            prpsPlace1Cd = "1500";
+                        } else if (unitFullId.contains("DKSP50118164")) {
+                            // 포항공장(협)
+                            prpsPlace1Cd = "1200";
+                        } else {
+                            prpsPlace1Cd = "0001";
+                        }
+                    } else {
+                        prpsPlace1Cd = "0001";
+                    }
+                }
+               //23.02.14. sujeong.지주사 전환 끝
+                
+                /*if (workArea != null) {
                     switch (workArea) {
                         case "0001":
                         case "1600":
@@ -161,7 +233,7 @@ public class AuthServiceImpl implements AuthService {
                     } else {
                         prpsPlace1Cd = "0001";
                     }
-                }
+                }*/
 
                 userInfo.setPrpsPlace1Cd(prpsPlace1Cd);
             }

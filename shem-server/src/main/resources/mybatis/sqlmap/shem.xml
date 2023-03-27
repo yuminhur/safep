@@ -264,6 +264,7 @@
     WHERE  ROLE_CD NOT IN ('SYS', 'PRPS_OBSERVER')
     </delete>
 
+	<!-- //23.02.14. sujeong.지주사 전환 
 	<insert id="saveOperTbShemUserRole">
 	INSERT INTO SHEM_MAIN.TB_SHEM_USER_ROLE
 	(
@@ -282,12 +283,85 @@
            ,'SYSTEM'      AS UPDATE_USER_ID
 	FROM    SHEM_MAIN.ORG_PERSON
 	WHERE   1 = 1
-	AND     ORG_ID      = 'DKS50143379' -- 안전환경기획팀
+	AND     ORG_ID      = 'DKS50143379'  
 	AND     USAGE_STATE = 'A'
 	AND     COM_ORG_ID  = 'DKS'
     AND     MEM_TYPE_CD = 'EMP'
+	</insert>-->
+	
+	<insert id="saveOperTbShemUserRole">
+	INSERT INTO SHEM_MAIN.TB_SHEM_USER_ROLE
+	(
+         USER_ID
+        ,ROLE_CD
+        ,CREAT_DT
+        ,CREAT_USER_ID
+        ,UPDATE_DT
+        ,UPDATE_USER_ID
+    )
+	SELECT  SOCIAL_PER_ID AS USER_ID
+	       ,'OPER'        AS ROLE_CD
+	       ,SYSDATE       AS CREAT_DT
+           ,'SYSTEM'      AS CREAT_USER_ID
+           ,SYSDATE       AS UPDATE_DT
+           ,'SYSTEM'      AS UPDATE_USER_ID
+	FROM    SHEM_MAIN.ORG_PERSON
+	WHERE   1 = 1
+	AND     ORG_NM  LIKE '%안전환경%' 
+	AND     USAGE_STATE = 'A'
+	AND     (COM_ORG_ID  = 'DKH' OR COM_ORG_ID  = 'DKS' OR COM_ORG_ID  = 'DKW')
+    AND     MEM_TYPE_CD = 'EMP'
 	</insert>
 	
+	
+	<insert id="saveSoperTbShemUserRole">
+	INSERT INTO SHEM_MAIN.TB_SHEM_USER_ROLE
+	(
+         USER_ID
+        ,ROLE_CD
+        ,CREAT_DT
+        ,CREAT_USER_ID
+        ,UPDATE_DT
+        ,UPDATE_USER_ID
+    )
+    WITH TMP AS
+    (
+    	SELECT B.SOCIAL_PER_ID AS USER_ID
+		FROM   SHEM_MAIN.TB_SHEM_CD_DETL A
+		       INNER JOIN SHEM_MAIN.ORG_PERSON B
+		       ON  B.ORG_ID     = A.CD_VAL
+		WHERE  1 = 1
+		AND    A.CD_GRP      = 'SOPER'
+		AND    A.FILT_VAL_1  = 'ORG'
+		AND    B.USAGE_STATE = 'A'
+		AND    (B.COM_ORG_ID  = 'DKS' OR B.COM_ORG_ID  = 'DKH' OR B.COM_ORG_ID  = 'DKW')
+		AND    B.SHARE_YN    = 'N'
+		AND    B.MEM_TYPE_CD = 'EMP'
+		UNION
+		SELECT B.SOCIAL_PER_ID AS USER_ID
+		FROM   SHEM_MAIN.TB_SHEM_CD_DETL A
+		       INNER JOIN SHEM_MAIN.ORG_PERSON B
+		       ON  B.SOCIAL_PER_ID = A.CD_VAL
+		WHERE  1 = 1
+		AND    A.CD_GRP      = 'SOPER'
+		AND    A.FILT_VAL_1  = 'USER'
+		AND    B.USAGE_STATE = 'A'
+		AND    (B.COM_ORG_ID  = 'DKS' OR B.COM_ORG_ID  = 'DKH' OR B.COM_ORG_ID  = 'DKW') 
+		AND    B.SHARE_YN    = 'N'
+		AND    B.MEM_TYPE_CD = 'EMP'
+    )
+	SELECT  USER_ID  AS USER_ID
+	       ,'SOPER'   AS ROLE_CD
+	       ,SYSDATE  AS CREAT_DT
+           ,'SYSTEM' AS CREAT_USER_ID
+           ,SYSDATE  AS UPDATE_DT
+           ,'SYSTEM' AS UPDATE_USER_ID
+	FROM    TMP
+	WHERE   1 = 1
+	</insert>
+	
+	
+	<!-- //23.02.14. sujeong.지주사 전환 
 	<insert id="saveSoperTbShemUserRole">
 	INSERT INTO SHEM_MAIN.TB_SHEM_USER_ROLE
 	(
@@ -332,8 +406,9 @@
            ,'SYSTEM' AS UPDATE_USER_ID
 	FROM    TMP
 	WHERE   1 = 1
-	</insert>
+	</insert>-->
 
+	<!-- //23.02.14. sujeong.지주사 전환 
 	<insert id="saveUserTbShemUserRole">
     INSERT INTO SHEM_MAIN.TB_SHEM_USER_ROLE
     (
@@ -353,13 +428,41 @@
     FROM   SHEM_MAIN.ORG_PERSON A
     WHERE  1 = 1
     AND    A.COM_ORG_ID  = 'DKS'
-    AND    A.USAGE_STATE = 'A'           --A[정상]
+    AND    A.USAGE_STATE = 'A'           A[정상]
     AND    A.MEM_TYPE_CD = 'EMP'
+    AND    NOT EXISTS(SELECT 1
+                      FROM   SHEM_MAIN.TB_SHEM_USER_ROLE
+                      WHERE  USER_ID = A.SOCIAL_PER_ID)
+	</insert>-->
+
+	<insert id="saveUserTbShemUserRole">
+    INSERT INTO SHEM_MAIN.TB_SHEM_USER_ROLE
+    (
+         USER_ID
+        ,ROLE_CD
+        ,CREAT_DT
+        ,CREAT_USER_ID
+        ,UPDATE_DT
+        ,UPDATE_USER_ID
+    )
+    SELECT SOCIAL_PER_ID AS USER_ID
+          ,'USER'        AS ROLE_CD
+          ,SYSDATE       AS CREAT_DT
+          ,'SYSTEM'      AS CREAT_USER_ID
+          ,SYSDATE       AS UPDATE_DT
+          ,'SYSTEM'      AS UPDATE_USER_ID
+    FROM   SHEM_MAIN.ORG_PERSON A
+    WHERE  1 = 1
+    AND    (A.COM_ORG_ID  = 'DKS' OR A.COM_ORG_ID  = 'DKH' OR A.COM_ORG_ID  = 'DKW')
+    AND    A.USAGE_STATE = 'A'           
+    AND    A.MEM_TYPE_CD = 'EMP'
+    AND    A.ORG_NM  NOT LIKE '%안전환경%'
     AND    NOT EXISTS(SELECT 1
                       FROM   SHEM_MAIN.TB_SHEM_USER_ROLE
                       WHERE  USER_ID = A.SOCIAL_PER_ID)
 	</insert>
 
+	<!-- //23.02.14. sujeong.지주사 전환 
 	<insert id="savePtnTbShemUserRole">
     INSERT INTO SHEM_MAIN.TB_SHEM_USER_ROLE
     (
@@ -379,12 +482,41 @@
     FROM   SHEM_MAIN.ORG_PERSON A
     WHERE  1 = 1
     AND    A.COM_ORG_ID  = 'DKS'
-    AND    A.USAGE_STATE = 'A'           --A[정상]
+    AND    A.USAGE_STATE = 'A'           A[정상]
     AND    A.MEM_TYPE_CD = 'PTN'
     AND    NOT EXISTS(SELECT 1
                       FROM   SHEM_MAIN.TB_SHEM_USER_ROLE
                       WHERE  USER_ID = A.SOCIAL_PER_ID)
 	</insert>
+	-->
+	
+	<insert id="savePtnTbShemUserRole">
+    INSERT INTO SHEM_MAIN.TB_SHEM_USER_ROLE
+    (
+         USER_ID
+        ,ROLE_CD
+        ,CREAT_DT
+        ,CREAT_USER_ID
+        ,UPDATE_DT
+        ,UPDATE_USER_ID
+    )
+    SELECT SOCIAL_PER_ID AS USER_ID
+          ,'PTN'        AS ROLE_CD
+          ,SYSDATE       AS CREAT_DT
+          ,'SYSTEM'      AS CREAT_USER_ID
+          ,SYSDATE       AS UPDATE_DT
+          ,'SYSTEM'      AS UPDATE_USER_ID
+    FROM   SHEM_MAIN.ORG_PERSON A
+    WHERE  1 = 1
+    AND    (A.COM_ORG_ID  = 'DKS' OR A.COM_ORG_ID  = 'DKH' OR A.COM_ORG_ID  = 'DKW')
+    AND    A.USAGE_STATE = 'A'            
+    AND    A.MEM_TYPE_CD = 'PTN'
+    AND     A.ORG_NM  NOT LIKE '%안전환경%' 
+    AND    NOT EXISTS(SELECT 1
+                      FROM   SHEM_MAIN.TB_SHEM_USER_ROLE
+                      WHERE  USER_ID = A.SOCIAL_PER_ID)
+	</insert>
+	
 
 	<insert id="saveVipTbShemUserRole">
     INSERT INTO SHEM_MAIN.TB_SHEM_USER_ROLE

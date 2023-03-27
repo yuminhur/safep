@@ -58,5 +58,26 @@ public class CmonController {
 
         return rtnMsg;
     }
+    
+    @RequestMapping("/cmon/code/searchCheckCodeList.sm")
+    public RtnMsg searchCheckCodeList(@RequestBody Map<String, String> params) throws BizException {
+        List<Map<String, String>> result = cmonService.searchCheckCodeList(params);
+
+        Map<String, Object> rtnMap = new HashMap<>();
+        rtnMap.put("result", result);
+
+        RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
+        rtnMsg.setRtnData(rtnMap);
+
+        return rtnMsg;
+    }
+    
+     
+    
+    
+    
+    
+    
+    
 
 }

@@ -19,27 +19,43 @@
 		         )                                                                AS TITLE_NAME       --직급_명 
 		       , OP.SOCIAL_PER_ID                                                 AS SOCIAL_PER_ID    --사용자_ID
 		       , OP.SHARE_YN                                                      AS SHARE_YN         --공용_여부
+		       
+	         <!--지주사전환,sujeong-->
+             , OP.COM_ORG_ID							      AS COM_ORG_ID   --사용자_ID
+		     , CASE WHEN OP.COM_ORG_ID ='DKG' THEN '동국제강그룹'
+			   		WHEN OP.COM_ORG_ID = 'DKH' THEN '동국홀딩스'
+			   		WHEN OP.COM_ORG_ID = 'DKS' THEN '동국제강'
+			   		WHEN OP.COM_ORG_ID = 'DKW' THEN '동국씨엠'
+			   		WHEN OP.COM_ORG_ID = 'ITG' THEN '인터시스'
+			   		WHEN OP.COM_ORG_ID = 'UNC' THEN '동국시스템즈'
+			   		WHEN OP.COM_ORG_ID = 'FEI' THEN '페럼인프라'
+			   		ELSE '동국제강그룹'
+				END 	AS    COM_ORG_NM 
 		FROM     SHEM_MAIN.ORG_PERSON OP
 		         LEFT OUTER JOIN SHEM_MAIN.ORG_UNIT OU 
 		                    ON OP.ORG_ID = OU.ORG_ID 
 		WHERE    1=1
 		AND      OP.USAGE_STATE = 'A'                                               --계정의 활성(A : 정상, T : 등록, I : 승인불가 )
 		AND      OP.MEM_TYPE_CD = 'EMP'                                             --임직원 여부(임직원/협력사/외부사용자 여부(EMP/PTN/EXT))
-		AND	     OP.COM_ORG_ID  = 'DKS'                                             --회사_코드;
+		--AND	     OP.COM_ORG_ID  = 'DKS'                                             --회사_코드;	
+    <!--지주사전환,sujeong-->
+    <if test=' comOrgId != "" and comOrgId != null and comOrgId != "ALL" '>
+     	 	AND         OP.COM_ORG_ID = #{comOrgId}
+    </if> 
 	<if test ="unitFullName != null and unitFullName != ''">
 	    AND      OU.UNIT_FULL_NAME LIKE '%'||#{unitFullName}||'%'</if>
 	<if test ="displayName  != null and displayName  != ''">
 	    AND      OP.DISPLAY_NAME  = #{displayName}                </if>    
 	<if test ="socialPerId  != null and socialPerId  != ''">
 	    AND      OP.SOCIAL_PER_ID LIKE '%'||#{socialPerId}||'%'   </if>    
-	    ORDER BY TO_NUMBER(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', 1, INSTR(OU.UNIT_FULL_SORT_KEY||'\', '\', 1)-1))
-		       , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 1)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)-INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 1))-1), 0))
-		       , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)-INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 2))-1), 0))
-		       , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)-INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 3))-1), 0))
-		       , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)-INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 4))-1), 0))
-		       , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)-INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 5))-1), 0))
-		       , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)-INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 6))-1), 0))
-		       , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 8)-INSTR( OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 7))-1), 0))
+	    ORDER BY TO_NUMBER(SUBSTR(OU.UNIT_FULL_SORT_KEY||';', 1, INSTR(OU.UNIT_FULL_SORT_KEY||';', ';', 1)-1))
+		       , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||';', INSTR( OU.UNIT_FULL_SORT_KEY||';', ';', 1, 1)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||';', ';', 1, 2)-INSTR( OU.UNIT_FULL_SORT_KEY||';', ';', 1, 1))-1), 0))
+		       , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||';', INSTR( OU.UNIT_FULL_SORT_KEY||';', ';', 1, 2)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||';', ';', 1, 3)-INSTR( OU.UNIT_FULL_SORT_KEY||';', ';', 1, 2))-1), 0))
+		       , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||';', INSTR( OU.UNIT_FULL_SORT_KEY||';', ';', 1, 3)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||';', ';', 1, 4)-INSTR( OU.UNIT_FULL_SORT_KEY||';', ';', 1, 3))-1), 0))
+		       , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||';', INSTR( OU.UNIT_FULL_SORT_KEY||';', ';', 1, 4)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||';', ';', 1, 5)-INSTR( OU.UNIT_FULL_SORT_KEY||';', ';', 1, 4))-1), 0))
+		       , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||';', INSTR( OU.UNIT_FULL_SORT_KEY||';', ';', 1, 5)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||';', ';', 1, 6)-INSTR( OU.UNIT_FULL_SORT_KEY||';', ';', 1, 5))-1), 0))
+		       , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||';', INSTR( OU.UNIT_FULL_SORT_KEY||';', ';', 1, 6)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||';', ';', 1, 7)-INSTR( OU.UNIT_FULL_SORT_KEY||';', ';', 1, 6))-1), 0))
+		       , TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||';', INSTR( OU.UNIT_FULL_SORT_KEY||';', ';', 1, 7)+1, (INSTR( OU.UNIT_FULL_SORT_KEY||';', ';', 1, 8)-INSTR( OU.UNIT_FULL_SORT_KEY||';', ';', 1, 7))-1), 0))
 		       , OU.SORT_KEY
 		       , OP.ORG_ID
 		       , CASE WHEN ( SELECT COUNT(*)

@@ -50,5 +50,9 @@ public class AccountVO {
     private Boolean isSafetyEnvTeam = false; // 안전환경팀 여부
     private Boolean isSafetyEnvHeadTeam = false; // 본사 안전환경기획팀 여부
     private List<String> safetyEnvTeamPlace1Cds; // 안전환경팀 권한을 가지고 있는 장소
+    
+    //지주사전환.sujeong
+    private String comOrgNm;    // 회사이름
+    
 
 }

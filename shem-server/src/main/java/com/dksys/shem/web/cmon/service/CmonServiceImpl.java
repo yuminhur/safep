@@ -25,4 +25,11 @@ public class CmonServiceImpl implements CmonService {
         return dao.selectList("cmon.searchCmonCdList", params);
     }
 
+    
+    public List<Map<String, String>> searchCheckCodeList(Map<String, String> params){
+    	return dao.selectList("cmon.searchCheckCodeList", params);
+    };
+    
+    
+    
 }

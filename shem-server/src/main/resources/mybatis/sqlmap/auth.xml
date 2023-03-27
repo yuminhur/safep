@@ -8,6 +8,18 @@
 			   ,A.SABUN                             AS EMP_NO
 			   ,A.DISPLAY_NAME                      AS EMP_NM
 			   ,A.COM_ORG_ID
+			   
+			  <!--지주사전환.sujeong -->
+		      , CASE WHEN A.COM_ORG_ID ='DKG' THEN '동국제강그룹'
+			   		WHEN A.COM_ORG_ID = 'DKH' THEN '동국홀딩스'
+			   		WHEN A.COM_ORG_ID = 'DKS' THEN '동국제강'
+			   		WHEN A.COM_ORG_ID = 'DKW' THEN '동국씨엠'
+			   		WHEN A.COM_ORG_ID = 'ITG' THEN '인터시스'
+			   		WHEN A.COM_ORG_ID = 'UNC' THEN '동국시스템즈'
+			   		WHEN A.COM_ORG_ID = 'FEI' THEN '페럼인프라'
+			   		ELSE '동국제강그룹'
+				END 	AS    COM_ORG_NM 
+				
 			   ,A.ORG_ID
 			   ,A.ORG_NM
 			   ,A.PSTN_CODE                         AS PSTN_CD   -- 직위코드

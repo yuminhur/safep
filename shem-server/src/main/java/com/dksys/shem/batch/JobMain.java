@@ -159,7 +159,7 @@ public class JobMain {
     public void saveOrgPersonJob() throws Exception {
         startTime = System.currentTimeMillis();
         jobNm = "saveOrgPersonJob";
-
+        
         stndDt = XUtil.getCurrDate();
         orgPersonJob.process(stndDt);
 
@@ -209,7 +209,7 @@ public class JobMain {
      * 비밀번호 초기화 1234로 변경
      */
     @Scheduled(cron = "0 55 4 * * ?")
-//	@Scheduled(cron="0 0/1 * * * ?")
+ 	//@Scheduled(cron="0 0/1 * * * ?")
     public void updatePswd() throws Exception {
         final String SYS_DIV = System.getProperty("spring.profiles.active");
 
