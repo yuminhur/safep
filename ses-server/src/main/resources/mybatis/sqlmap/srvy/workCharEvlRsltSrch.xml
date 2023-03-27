@@ -10,6 +10,10 @@
 	WHERE		1=1
 	AND			SRVY_DIV_CD = 'WORK_CHAR'
 	AND         DEL_YN = 'N'
+    <!--지주사전환,sujeong-->
+    <if test=' comOrgId != "" and comOrgId != null and comOrgId != "ALL" '>
+	AND    		COM_ORG_ID = #{comOrgId}
+    </if> 
 	ORDER BY    SRVY_PER_FR DESC
 	</select>
 	
@@ -20,7 +24,11 @@
 	            FROM        SHEM_HEALTH.TB_SES_SRVY_BASE
 	            WHERE       1=1
 	            AND         SRVY_DIV_CD = 'WORK_CHAR'
-	            AND         DEL_YN = 'N'                        
+	            AND         DEL_YN = 'N'    
+			    <!--지주사전환,sujeong-->
+			    <if test=' comOrgId != "" and comOrgId != null and comOrgId != "ALL" '>
+				AND    		COM_ORG_ID = #{comOrgId}
+			    </if>                    
 	            ORDER BY    SRVY_PER_FR DESC
 	            )
 	WHERE       1=1
@@ -121,7 +129,7 @@
 	                        ON  OP.PSTN_CODE = JP.PSTN_CODE
 	            WHERE       1=1             
 	            <!-- AND         OP.USAGE_STATE     = 'A' -->
-	            AND         OP.COM_ORG_ID     = 'DKS'
+	           -- AND         OP.COM_ORG_ID     = 'DKS'
 	            AND         OP.MEM_TYPE_CD    = 'EMP'
 	            <if test=' orgId != "" and orgId != null '>
 	            AND         OU.ORG_ID       = #{orgId}
@@ -158,7 +166,7 @@
 				            	SHEM_MAIN.ORG_PERSON B
 				            	ON  B.ORG_ID = A.ORG_ID
 					WHERE       1 = 1
-					AND         A.COM_ORG_ID    = 'DKS'
+					--AND         A.COM_ORG_ID    = 'DKS'
 					AND         A.UNIT_TYPE_CD  = 'EMP'
 					AND         B.SHARE_YN      = 'N'
 					START WITH  A.ORG_ID        =   (
@@ -184,7 +192,7 @@
 					            SHEM_MAIN.ORG_PERSON B
 					            ON  A.ORG_ID = B.ORG_ID
 					WHERE       1 = 1
-					AND         A.COM_ORG_ID    = 'DKS'
+					--AND         A.COM_ORG_ID    = 'DKS'
 					AND         A.UNIT_TYPE_CD  = 'EMP'
 					AND         B.SHARE_YN      = 'N'
 					START WITH  A.ORG_ID        =   (
@@ -214,7 +222,7 @@
                     WHERE       1 = 1
                     --AND         OP.USAGE_STATE  = 'A'
                     --AND         A.USAGE_STATE   = 'A' 
-                    AND         A.COM_ORG_ID    = 'DKS'
+                    --AND         A.COM_ORG_ID    = 'DKS'
                     AND         A.UNIT_TYPE_CD  = 'EMP'
                     START WITH	A.ORG_ID		= #{loginOrgId} /* 로그인한 사람이 팀장일 경우 본인 부서 */
                     CONNECT BY PRIOR A.ORG_ID   = A.UP_ORG_ID
@@ -228,7 +236,7 @@
                     AND         B.USAGE_STATE   	= 'A'
                     AND         B.SHARE_YN      	= 'N'
                     AND         A.USAGE_STATE       = 'A' 
-                    AND         A.COM_ORG_ID        = 'DKS'
+                    --AND         A.COM_ORG_ID        = 'DKS'
                     AND         A.UNIT_TYPE_CD      = 'EMP'
                     START WITH 	A.ORG_ID = ( SELECT     CASE WHEN A.SOCIAL_PER_ID = B.MANAGER_PER_ID THEN 'DKSC' || SUBSTR(A.ORG_ID, 4) ELSE '' END
                                              FROM        SHEM_MAIN.ORG_PERSON A
@@ -295,6 +303,11 @@
 	            <if test=' trgtUserId != null and trgtUserId != "" '>
 	            AND         JSER.TRGT_USER_ID = #{trgtUserId} 
 	            </if>
+	            <!--지주사전환,sujeong-->
+			    <if test=' comOrgId != "" and comOrgId != null and comOrgId != "ALL" '>
+		    	AND     SB.COM_ORG_ID = #{comOrgId}
+	 		    </if> 
+
 	            ),
 	            _TMP AS
 	            (

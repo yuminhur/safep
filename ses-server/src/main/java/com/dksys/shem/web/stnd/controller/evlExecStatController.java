@@ -103,7 +103,10 @@ public class evlExecStatController {
   		return new ModelAndView("excelXlsView", "stat".equals(stat)? getExcelMap(result) : getTrgtExcelMap(result) );
   	}
   	private Map<String, Object> getExcelMap(List<Map<String, String>> list) {
-  		String[] arrHeader = {   "설문 명"            
+  		String[] arrHeader = {  
+  							   //지주사전환.sujeong
+  								"지주사 분류"
+  							   , "설문 명"            
 				   			   , "설문 기한"   
   							   //, "남은 일자"         
   							   , "대상"    
@@ -123,6 +126,8 @@ public class evlExecStatController {
   		for (Map<String, String> info : list) 	
   		{
   			data = new ArrayList<String>();
+  			//지주사전환.sujeong
+  			data.add(info.get("comOrgNm"));                          //지주사 명
   			data.add(info.get("srvyNm"));                          //설문 명       
   			data.add(XUtil.changeDate(String.valueOf(info.get("srvyPerTo")),10));       //설문 기한      
   			//data.add(String.valueOf(info.get("remdProd")));        //남은 일자      
@@ -145,7 +150,10 @@ public class evlExecStatController {
   	} 
   	
   	private Map<String, Object> getTrgtExcelMap(List<Map<String, String>> list) {
-		String[] arrHeader = {   "시행 연도"    
+		String[] arrHeader = { 
+								//지주사전환.sujeong
+								"지주사 분류"
+							   , "시행 연도"    
 							   , "설문 명"  
 							   , "설문 회차" 
 							   , "직무 구분" 
@@ -168,6 +176,8 @@ public class evlExecStatController {
   		for (Map<String, String> info : list) 	
   		{
   			data = new ArrayList<String>();
+  			//지주사전환.sujeong
+  			data.add(info.get("comOrgNm"));                          //지주사 명
 			data.add(info.get("srvyEnfcYy"));
 			data.add(info.get("srvyNm"));
 			data.add(XUtil.nvl(String.valueOf(info.get("srvyRd"))));

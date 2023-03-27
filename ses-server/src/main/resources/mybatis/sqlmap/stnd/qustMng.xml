@@ -12,14 +12,47 @@
 	AND    SRVY_PER_FR  &lt;= TO_CHAR(SYSDATE, 'YYYYMMDD')
 	</select>
 
-	<select id="searchQustTypeGrp" resultType="MybatisMap">
+
+	<!--<select id="searchQustTypeGrp" resultType="MybatisMap">
     SELECT  QUST_TYPE_GRP_NO
            ,QUST_TYPE_GRP_NM
            ,SRVY_DIV_CD
     FROM    TB_SES_QUST_TYPE_BASE
     WHERE   DEL_YN = 'N'
-	</select>
+	</select>-->
 	
+	
+	<!-- 지주사분리.sujeong-->
+	<select id="searchQustTypeGrp" resultType="MybatisMap">
+    WITH SRVY_INFO AS
+		(
+		SELECT      QB.QUST_TYPE_GRP_NO
+					, MIN(SB.SRVY_PER_FR) AS SRVY_PER_FR
+					, TO_CHAR(SYSDATE, 'YYYYMMDD') AS CUR_DATE
+        FROM        SHEM_HEALTH.TB_SES_SRVY_BASE SB
+                    INNER JOIN
+                    SHEM_HEALTH.TB_SES_QUST_BASE QB
+                    ON  SB.QUST_TYPE_GRP_NO = QB.QUST_TYPE_GRP_NO            
+        WHERE       1=1
+        AND         SB.DEL_YN = 'N'
+        AND         QB.DEL_YN = 'N'
+         GROUP BY  QB.QUST_TYPE_GRP_NO, TO_CHAR(SYSDATE, 'YYYYMMDD')
+		)
+	SELECT 
+		QB.QUST_TYPE_GRP_NO
+		,QB.QUST_TYPE_GRP_NM
+		,QB.SRVY_DIV_CD
+	FROM  SHEM_HEALTH.TB_SES_QUST_TYPE_BASE QB 
+    LEFT OUTER JOIN SRVY_INFO SI
+    ON SI.QUST_TYPE_GRP_NO = QB.QUST_TYPE_GRP_NO 
+    WHERE       1=1
+	AND         QB.DEL_YN = 'N'
+	<!--지주사전환,sujeong -->
+    <if test=' comOrgId != "" and comOrgId != null and comOrgId != "ALL" '>
+	 	AND     QB.COM_ORG_ID = #{comOrgId}
+    </if>  
+	</select> 
+
     <!-- 질문유형 분류조회 -->
 	<select id="searchQustType" resultType="MybatisMap">
 	WITH QUST_TYPE_TMP AS

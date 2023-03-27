@@ -22,11 +22,11 @@
 								FROM   SHEM_HEALTH.TB_SES_SRVY_TRGT X
 								WHERE  X.SRVY_NO = ST.SRVY_NO
 								AND    X.TRGT_USER_ID = ST.TRGT_USER_ID)
-		<if test = 'jobDivCd == "DKSM"'>
+		<if test='jobDivCd == "DKSM"'>
 			AND    OP.EMP_TYPE IN (0,1)  </if>
-		<if test = 'jobDivCd == "DKSC"'>
+		<if test='jobDivCd == "DKSC"'>
 			AND    OP.EMP_TYPE = 2       </if>
-			GROUP  BY ST.SRVY_NO
+		GROUP  BY ST.SRVY_NO
 		)
 		, _SRVY_TMP AS
 		(
@@ -60,7 +60,18 @@
 			          AND CD.CD_VAL = NH.NOTI_TYPE_CD)                                                                                    AS NOTI_TYPE_NM    --전송_구분_코드_명
 			       , NH.SEND_DT                                                                                                            AS SEND_DT --전송_일시
 			       , NH.SEND_USER_ID                                                                                                       AS SEND_USER_ID --전송자_ID
-			       , NH.NOTI_HIST_NO                                                                                                       AS NOTI_HIST_NO --알림_이력_번호
+			       , NH.NOTI_HIST_NO 																										AS NOTI_HIST_NO --알림_이력_번호
+		<!--지주사전환.sujeong-->
+		,SB.COM_ORG_ID 
+                   ,CASE WHEN SB.COM_ORG_ID ='DKG' THEN '동국제강그룹'
+				   		WHEN SB.COM_ORG_ID = 'DKH' THEN '동국홀딩스'
+				   		WHEN SB.COM_ORG_ID = 'DKS' THEN '동국제강'
+				   		WHEN SB.COM_ORG_ID = 'DKW' THEN '동국씨엠'
+				   		WHEN SB.COM_ORG_ID = 'ITG' THEN '인터시스'
+				   		WHEN SB.COM_ORG_ID = 'UNC' THEN '동국시스템즈'
+				   		WHEN SB.COM_ORG_ID = 'FEI' THEN '페럼인프라'
+				   		ELSE '동국제강그룹'
+				   END 	AS    COM_ORG_NM                                                                                                        
 	        FROM     SHEM_HEALTH.TB_SES_SRVY_BASE SB                                   --TB_SES_설문_기본
 	                 LEFT OUTER JOIN SRVY_RD_TEMP SRT                                  
 	                              ON SB.SRVY_NO = SRT.SRVY_NO                          --설문_번호
@@ -72,11 +83,16 @@
 			         	         AND SB.SRVY_DIV_CD = CD.CD_VAL
 			WHERE    1=1
 			AND      SB.DEL_YN = 'N'
-		<if test  = "srvyDivCd != null and srvyDivCd != '' ">
+		<!--지주사전환.sujeong-->
+		<if test=' comOrgId != "" and comOrgId != null and comOrgId != "ALL" '>
+     	 	AND      SB.COM_ORG_ID = #{comOrgId}
+ 		</if>
+
+		<if test="srvyDivCd != null and srvyDivCd != '' ">
 			         AND SB.SRVY_DIV_CD = #{srvyDivCd}</if>
-		<if test  = "srvyNm != null and srvyNm != '' ">
+		<if test="srvyNm != null and srvyNm != '' ">
 			AND      SB.SRVY_NM LIKE '%'||#{srvyNm}||'%'</if>
-			ORDER BY CD.SORT_ORDR ,SB.SRVY_NO DESC
+		ORDER BY CD.SORT_ORDR ,SB.SRVY_NO DESC
 		)
 		, _TMP AS
 		(
@@ -92,7 +108,10 @@
 			       , CPL_PER 
 			       , NOTI_TYPE_CD  
 			       , MAX(SEND_DT)          AS SEND_DT
-				   , SEND_USER_ID 
+				   , SEND_USER_ID
+		<!--지주사전환.sujeong-->
+		, COM_ORG_ID 
+				   , COM_ORG_NM
 	        FROM     _SRVY_TMP
 			WHERE    1=1
 			GROUP BY SRVY_NO
@@ -106,7 +125,10 @@
 			       , INCPL_USER_CNT
 				   , CPL_PER 
 				   , NOTI_TYPE_CD   
-				   , SEND_USER_ID 
+				   , SEND_USER_ID
+		<!--지주사전환.sujeong-->
+		, COM_ORG_ID 
+				   , COM_ORG_NM
 		  )
 	</sql>
 
@@ -170,10 +192,10 @@
 			                     WHERE  X.SRVY_NO      = ST.SRVY_NO
 			                     AND    X.TRGT_USER_ID = ST.TRGT_USER_ID)
 			AND   ST.SRVY_NO = #{srvyNo}
-			<if test='jobDivCd == "DKSM"'>
+		<if test='jobDivCd == "DKSM"'>
 				AND OP.EMP_TYPE IN (0,1)
 			</if>
-			<if test='jobDivCd == "DKSC"'>
+		<if test='jobDivCd == "DKSC"'>
 				AND OP.EMP_TYPE = 2
 			</if>
 		)
@@ -298,16 +320,16 @@
 		                     AND    X.TRGT_USER_ID = ST.TRGT_USER_ID)
 		AND ST.SRVY_PRCS_STAT_CD = 'INCPL'
 		AND ST.SRVY_NO = #{srvyNo}
-	<if test='empType == "DKSM"'>
+		<if test='empType == "DKSM"'>
 	    AND OP.EMP_TYPE  IN (0,1)</if>
-	<if test='empType == "DKSC"'>
+		<if test='empType == "DKSC"'>
 	    AND OP.EMP_TYPE = 2</if>
-	<if test="trgtDivCd != '00' and trgtDivCd != '9900' ">
+		<if test="trgtDivCd != '00' and trgtDivCd != '9900' ">
 		AND OP.WORK_AREA = #{trgtDivCd}              </if>
-	<if test="trgtDivCd == '9900' ">
+		<if test="trgtDivCd == '9900' ">
 		AND (OP.WORK_AREA NOT IN('01','1100','1200','1300','1400','1500','1600') OR OP.WORK_AREA IS NULL)</if>
 	</select>
-	
+
 	<!--알림이력 insert -->
 	<insert id="insertNotiHist">
 		<selectKey keyProperty="notiHistNo" resultType="int" order="BEFORE">
@@ -373,6 +395,7 @@
 			FROM     SHEM_HEALTH.TB_SES_SRVY_BASE SB
 		  	         CROSS JOIN SHEM_MAIN.TB_SHEM_CD_DETL CD
 			WHERE    SB.DEL_YN = 'N'
+		 
 			AND      CD.CD_GRP     = 'WORK_AREA_CD'
 			AND      CD.FILT_VAL_1 = 'Y'
 			ORDER BY CD.SORT_ORDR
@@ -400,13 +423,13 @@
 			FROM SHEM_HEALTH.TB_SES_SRVY_TRGT X
 			WHERE X.SRVY_NO = ST.SRVY_NO
 			AND X.TRGT_USER_ID = ST.TRGT_USER_ID)
-			<if test='jobDivCd == "DKSM"'>
+		<if test='jobDivCd == "DKSM"'>
 				AND OP.EMP_TYPE IN (0,1)
 			</if>
-			<if test='jobDivCd == "DKSC"'>
+		<if test='jobDivCd == "DKSC"'>
 				AND OP.EMP_TYPE = 2
 			</if>
-			)
+		)
 			, SRVY_TRGT_CNT AS
 			(
 			SELECT   ST.SRVY_NO                                                   AS SRVY_NO      --설문_번호
@@ -478,7 +501,20 @@
 			       , TS.CPL_PER                  AS CPL_PER         
 			       , TS.NOTI_TYPE_CD_NM          AS NOTI_TYPE_CD_NM 
 			       , TS.SEND_DT                  AS SEND_DT         
-			       , TS.SEND_USER_ID             AS SEND_USER_ID    
+			       , TS.SEND_USER_ID             AS SEND_USER_ID
+		<!--지주사전환.sujeong-->
+		, SB.COM_ORG_ID               AS COM_ORG_ID 
+                   ,CASE WHEN SB.COM_ORG_ID ='DKG' THEN '동국제강그룹'
+				   		WHEN SB.COM_ORG_ID = 'DKH' THEN '동국홀딩스'
+				   		WHEN SB.COM_ORG_ID = 'DKS' THEN '동국제강'
+				   		WHEN SB.COM_ORG_ID = 'DKW' THEN '동국씨엠'
+				   		WHEN SB.COM_ORG_ID = 'ITG' THEN '인터시스'
+				   		WHEN SB.COM_ORG_ID = 'UNC' THEN '동국시스템즈'
+				   		WHEN SB.COM_ORG_ID = 'FEI' THEN '페럼인프라'
+				   		ELSE '동국제강그룹'
+				   END 	AS    COM_ORG_NM 
+				   
+				   
 			FROM     TRGT_STAT TS
 			         INNER JOIN SHEM_HEALTH.TB_SES_SRVY_BASE SB
 			                 ON TS.SRVY_NO = SB.SRVY_NO
@@ -486,7 +522,11 @@
 			                      ON CD.CD_GRP = 'SRVY_DIV_CD'
 			                     AND SB.SRVY_DIV_CD = CD.CD_VAL
 			WHERE    SB.DEL_YN = 'N'
-			ORDER BY CD.SORT_ORDR , SB.SRVY_NO DESC
+		<!--지주사전환.sujeong-->
+		<if test=' comOrgId != "" and comOrgId != null and comOrgId != "ALL" '>
+     	 	AND         SB.COM_ORG_ID = #{comOrgId}
+ 		</if>
+		ORDER BY CD.SORT_ORDR , SB.SRVY_NO DESC
 		)
 		, PARENT_TMP AS
 		(
@@ -511,7 +551,11 @@
 			         AND    CD.CD_GRP = 'NOTI_TYPE_CD'
 			         AND    CD.CD_VAL = NH.NOTI_TYPE_CD)                                     AS NOTI_TYPE_NM --전송_구분_코드_명
 			       , NH.SEND_DT                                                              AS SEND_DT       
-			       , NH.SEND_USER_ID                                                         AS SEND_USER_ID  
+			       , NH.SEND_USER_ID                                                         AS SEND_USER_ID
+		<!--지주사전환.sujeong-->
+		, RT.COM_ORG_ID                                                         AS COM_ORG_ID 
+			        , RT.COM_ORG_NM                                                         AS COM_ORG_NM 
+				   
 			FROM     RESULT_TMP RT
 			         INNER JOIN SHEM_HEALTH.TB_SES_SRVY_BASE SB
 			                 ON RT.SRVY_NO = SB.SRVY_NO
@@ -528,7 +572,10 @@
 			       , NH.SEND_DT
 			       , NH.SEND_USER_ID
 			       , SB.SRVY_DIV_CD
-		)
+			       , SB.COM_ORG_ID 
+			       , RT.COM_ORG_ID
+			       ,RT.COM_ORG_NM
+ 		)
 		, UNION_TMP AS
 		(
 			SELECT   SRVY_NO
@@ -545,6 +592,9 @@
 			       , NOTI_TYPE_NM
 			       , MAX(SEND_DT) AS SEND_DT
 			       , SEND_USER_ID
+		<!--지주사전환.sujeong-->
+		, COM_ORG_ID
+			       , COM_ORG_NM
 			FROM     PARENT_TMP
 			GROUP BY  SRVY_NO
 			       , SRVY_DIV_CD
@@ -559,6 +609,9 @@
 			       , CPL_PER
 			       , NOTI_TYPE_NM
 			       , SEND_USER_ID
+		<!--지주사전환.sujeong-->
+		, COM_ORG_ID
+			       , COM_ORG_NM
 			UNION ALL
 			SELECT   *
 			FROM     RESULT_TMP
@@ -576,6 +629,9 @@
 		       , NOTI_TYPE_NM
 		       , SEND_DT
 		       , SEND_USER_ID
+		<!--지주사전환.sujeong-->
+		, COM_ORG_ID
+		       , COM_ORG_NM
 		FROM     UNION_TMP
 		         LEFT OUTER JOIN SHEM_MAIN.TB_SHEM_CD_DETL CD
 		                      ON CD.CD_GRP   ='SRVY_DIV_CD'
@@ -619,6 +675,18 @@
 		          AND    CG.USE_YN = 'Y'
 		          AND    CG.CD_GRP = 'SRVY_PRCS_STAT_CD'
 		          AND    CD.CD_VAL = ST.SRVY_PRCS_STAT_CD)                AS SRVY_PRCS_STAT_CD_NM
+		<!--지주사전환.sujeong-->
+		, SB.COM_ORG_ID               AS COM_ORG_ID 
+               , CASE WHEN SB.COM_ORG_ID ='DKG' THEN '동국제강그룹'
+			   		WHEN SB.COM_ORG_ID = 'DKH' THEN '동국홀딩스'
+			   		WHEN SB.COM_ORG_ID = 'DKS' THEN '동국제강'
+			   		WHEN SB.COM_ORG_ID = 'DKW' THEN '동국씨엠'
+			   		WHEN SB.COM_ORG_ID = 'ITG' THEN '인터시스'
+			   		WHEN SB.COM_ORG_ID = 'UNC' THEN '동국시스템즈'
+			   		WHEN SB.COM_ORG_ID = 'FEI' THEN '페럼인프라'
+			   		ELSE '동국제강그룹'
+			   END 	AS    COM_ORG_NM 
+		          
 		FROM     SHEM_MAIN.ORG_PERSON OP
 		         INNER JOIN SHEM_HEALTH.TB_SES_SRVY_TRGT ST
 		                 ON OP.SOCIAL_PER_ID = ST.TRGT_USER_ID
@@ -631,24 +699,29 @@
 		                     AND JSER.TRGT_USER_ID = ST.TRGT_USER_ID
 		                     AND JSER.SRVY_RD      = ST.SRVY_RD
 		WHERE    1=1
-	<if test="srvyNo   != null and srvyNo   != ''">
+		<!--지주사전환.sujeong-->
+		 <if test=' comOrgId != "" and comOrgId != null and comOrgId != "ALL" '>
+     	 	AND         SB.COM_ORG_ID = #{comOrgId}
+ 		</if>
+
+		<if test="srvyNo   != null and srvyNo   != ''">
 		AND      SB.SRVY_NO   = #{srvyNo} </if>
-	<if test='workArea != null and workArea != "" and workArea != "00" and workArea !="9900"'>
+		<if test='workArea != null and workArea != "" and workArea != "00" and workArea !="9900"'>
 		AND      OP.WORK_AREA = #{workArea}	</if>
-	<if test="workArea == '9900' ">
+		<if test="workArea == '9900' ">
 		AND      (OP.WORK_AREA NOT IN('01','1100','1200','1300','1400','1500','1600') OR OP.WORK_AREA IS NULL)</if>
-	<if test='jobDivCd == "DKSM"'>
+		<if test='jobDivCd == "DKSM"'>
 		AND      OP.EMP_TYPE IN (0,1) </if>
-	<if test='jobDivCd == "DKSC"'>
+		<if test='jobDivCd == "DKSC"'>
 		AND      OP.EMP_TYPE = 2 </if>
-		ORDER BY TO_NUMBER(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', 1, INSTR(OU.UNIT_FULL_SORT_KEY||'\', '\', 1)-1))
-			, TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR(OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 1)+1, (INSTR(OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)-INSTR(OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 1))-1), 0))
-			, TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR(OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)+1, (INSTR(OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)-INSTR(OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 2))-1), 0))
-			, TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR(OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)+1, (INSTR(OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)-INSTR(OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 3))-1), 0))
-			, TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR(OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)+1, (INSTR(OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)-INSTR(OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 4))-1), 0))
-			, TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR(OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)+1, (INSTR(OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)-INSTR(OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 5))-1), 0))
-			, TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR(OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)+1, (INSTR(OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)-INSTR(OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 6))-1), 0))
-			, TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||'\', INSTR(OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)+1, (INSTR(OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 8)-INSTR(OU.UNIT_FULL_SORT_KEY||'\', '\', 1, 7))-1), 0))
+		ORDER BY TO_NUMBER(SUBSTR(OU.UNIT_FULL_SORT_KEY||';', 1, INSTR(OU.UNIT_FULL_SORT_KEY||';', ';', 1)-1))
+			, TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||';', INSTR(OU.UNIT_FULL_SORT_KEY||';', ';', 1, 1)+1, (INSTR(OU.UNIT_FULL_SORT_KEY||';', ';', 1, 2)-INSTR(OU.UNIT_FULL_SORT_KEY||';', ';', 1, 1))-1), 0))
+			, TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||';', INSTR(OU.UNIT_FULL_SORT_KEY||';', ';', 1, 2)+1, (INSTR(OU.UNIT_FULL_SORT_KEY||';', ';', 1, 3)-INSTR(OU.UNIT_FULL_SORT_KEY||';', ';', 1, 2))-1), 0))
+			, TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||';', INSTR(OU.UNIT_FULL_SORT_KEY||';', ';', 1, 3)+1, (INSTR(OU.UNIT_FULL_SORT_KEY||';', ';', 1, 4)-INSTR(OU.UNIT_FULL_SORT_KEY||';', ';', 1, 3))-1), 0))
+			, TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||';', INSTR(OU.UNIT_FULL_SORT_KEY||';', ';', 1, 4)+1, (INSTR(OU.UNIT_FULL_SORT_KEY||';', ';', 1, 5)-INSTR(OU.UNIT_FULL_SORT_KEY||';', ';', 1, 4))-1), 0))
+			, TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||';', INSTR(OU.UNIT_FULL_SORT_KEY||';', ';', 1, 5)+1, (INSTR(OU.UNIT_FULL_SORT_KEY||';', ';', 1, 6)-INSTR(OU.UNIT_FULL_SORT_KEY||';', ';', 1, 5))-1), 0))
+			, TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||';', INSTR(OU.UNIT_FULL_SORT_KEY||';', ';', 1, 6)+1, (INSTR(OU.UNIT_FULL_SORT_KEY||';', ';', 1, 7)-INSTR(OU.UNIT_FULL_SORT_KEY||';', ';', 1, 6))-1), 0))
+			, TO_NUMBER(NVL(SUBSTR(OU.UNIT_FULL_SORT_KEY||';', INSTR(OU.UNIT_FULL_SORT_KEY||';', ';', 1, 7)+1, (INSTR(OU.UNIT_FULL_SORT_KEY||';', ';', 1, 8)-INSTR(OU.UNIT_FULL_SORT_KEY||';', ';', 1, 7))-1), 0))
 			, OU.SORT_KEY
 			, OP.ORG_ID
 			, CASE WHEN ( SELECT COUNT(*)

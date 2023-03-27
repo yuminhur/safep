@@ -8,6 +8,10 @@
 		SELECT      REF_NO, REF_NM
 		FROM        SHEM_HEALTH.TB_SES_REF_BASE
 		WHERE       1=1
+		<!--지주사전환,sujeong -->
+	    <if test=' comOrgId != "" and comOrgId != null and comOrgId != "ALL" '>
+		 	AND     COM_ORG_ID = #{comOrgId}
+	    </if>  
 	
 	</select>
 	
@@ -17,6 +21,10 @@
 		FROM        SHEM_HEALTH.TB_SES_QUST_TYPE_BASE
 		WHERE       1=1
 		AND         DEL_YN = 'N'
+		<!--지주사전환,sujeong -->
+	    <if test=' comOrgId != "" and comOrgId != null and comOrgId != "ALL" '>
+		 	AND     COM_ORG_ID = #{comOrgId}
+	    </if>  
 	
 	</select>
 	
@@ -120,7 +128,20 @@
 	                        SB.CREAT_DT,
 	                        SB.CREAT_USER_ID,
 	                        SB.UPDATE_DT,
-	                        SB.UPDATE_USER_ID
+	                        SB.UPDATE_USER_ID,
+	                         
+	                       <!--23.02.20.지주사전환.sujeong-->
+	                       SB.COM_ORG_ID, 
+	                       CASE WHEN SB.COM_ORG_ID ='DKG' THEN '동국제강그룹'
+						   		WHEN SB.COM_ORG_ID = 'DKH' THEN '동국홀딩스'
+						   		WHEN SB.COM_ORG_ID = 'DKS' THEN '동국제강'
+						   		WHEN SB.COM_ORG_ID = 'DKW' THEN '동국씨엠'
+						   		WHEN SB.COM_ORG_ID = 'ITG' THEN '인터시스'
+						   		WHEN SB.COM_ORG_ID = 'UNC' THEN '동국시스템즈'
+						   		WHEN SB.COM_ORG_ID = 'FEI' THEN '페럼인프라'
+						   		ELSE '동국제강그룹'
+						   END 	AS    COM_ORG_NM 
+	                       
 	            FROM        SHEM_HEALTH.TB_SES_SRVY_BASE SB
 	                        LEFT OUTER JOIN
 	                        QUST_BASE QB
@@ -136,6 +157,11 @@
 	                        ON  1=1
 	            WHERE       1=1
 	            AND         SB.DEL_YN = 'N'
+	            <!--지주사전환.sujeong-->
+	           <if test=' comOrgId != "" and comOrgId != null and comOrgId != "ALL" '>
+            	 	AND         SB.COM_ORG_ID = #{comOrgId}
+ 	            </if>
+
 	            <if test=' srvyEnfcYy != "" and srvyEnfcYy != null '>            
 	            AND         SB.SRVY_ENFC_YY = #{srvyEnfcYy}
 	            </if>
@@ -178,7 +204,9 @@
 				            CREAT_DT,
 				            CREAT_USER_ID,
 				            UPDATE_DT,
-				            UPDATE_USER_ID
+				            UPDATE_USER_ID,
+				            COM_ORG_ID,
+				            COM_ORG_NM
 				FROM        OBJ
 				WHERE       1=1
 				<if test=' prgsStatCd.size > 0 and prgsStatCd != null '>
@@ -228,7 +256,11 @@
 	            CREAT_DT,
 	            CREAT_USER_ID,
 	            UPDATE_DT,
-	            UPDATE_USER_ID
+	            UPDATE_USER_ID,
+	            <!--//23.02.20.지주사전환.sujeong-->
+	            <if test=' comOrgId != "" and comOrgId != null '>
+	            COM_ORG_ID
+	            </if>
 	            )
 	            VALUES
 	            (
@@ -270,7 +302,9 @@
 	            SYSDATE,
 	            #{creatUserId},
 	            SYSDATE,	            
-				#{updateUserId}
+				#{updateUserId},
+				 <!--//지주사전환.sujeong-->
+				 #{comOrgId}
 	            )
 	</insert>
 	
@@ -296,7 +330,9 @@
 	            QUST_TYPE_GRP_NO 	= ${qustTypeGrpNo},
 	            DEL_YN 				= 'N',
 	            UPDATE_DT 			= SYSDATE,
-	            UPDATE_USER_ID 		= #{updateUserId}
+	            UPDATE_USER_ID 		= #{updateUserId},
+	            <!--//지주사전환.sujeong-->
+				COM_ORG_ID			= #{comOrgId} 
 	WHERE       1=1
 	AND         SRVY_NO 			= ${srvyNo}
 	AND         DEL_YN 				= 'N'
@@ -331,7 +367,8 @@
 	            PAUS_YN AS CHK_PAUS_YN,
 	            LMIT_TM,
 	            REF_NO,
-	            QUST_TYPE_GRP_NO
+	            QUST_TYPE_GRP_NO,
+	            COM_ORG_ID
 	FROM        SHEM_HEALTH.TB_SES_SRVY_BASE
 	WHERE       1=1
 	AND         SRVY_NO = #{srvyNo}

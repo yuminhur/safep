@@ -14,10 +14,10 @@ public interface WorkCharEvlRsltSrchService
 	int searchWorkCharEvlRsltTotalCount(Map<String, Object> params) throws BizException;
 	
 	// 근로자_특성_평가_결과 조건 리스트 조회 :: 설문명
-	List<Map<String, Object>> searchSrvyNmList() throws BizException;
+	List<Map<String, Object>> searchSrvyNmList(Map<String, Object> params) throws BizException;
 	
 	// 근로자_특성_평가_결과 조건 리스트 조회 :: 시행연도
-	List<Map<String, Object>> searchSrvyEnfcYyList() throws BizException;
+	List<Map<String, Object>> searchSrvyEnfcYyList(Map<String, Object> params) throws BizException;
 	
 	// 근로자_특성_평가_결과 재평가
 	void saveSrvyRetry(Map<String, Object> params) throws BizException;

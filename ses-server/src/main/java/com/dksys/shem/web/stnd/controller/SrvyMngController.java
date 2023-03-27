@@ -110,11 +110,11 @@ public class SrvyMngController
 	
 	// 설문_관리 등록 팝업 :: 기타 코드 조회
 	@RequestMapping("/ses/stnd/srvyMng/searchCdList.ss")
-	public RtnMsg<Map<String, Object>> searchCdList() throws BizException
+	public RtnMsg<Map<String, Object>> searchCdList(@RequestBody Map<String, Object> params) throws BizException
 	{	
 		
-		List<Map<String, Object>> refList 			= srvyMngService.searchRefList();
-		List<Map<String, Object>> qustTypeGrpList 	= srvyMngService.searchQustTypeGrpList();
+		List<Map<String, Object>> refList 			= srvyMngService.searchRefList(params);
+		List<Map<String, Object>> qustTypeGrpList 	= srvyMngService.searchQustTypeGrpList(params);
 		
 		Map<String, Object> rtnMap = new HashMap<>();
 		rtnMap.put("refList", refList);

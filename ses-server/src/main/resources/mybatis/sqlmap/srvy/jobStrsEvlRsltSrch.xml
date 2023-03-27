@@ -10,6 +10,10 @@
 	WHERE		1=1
 	AND			SRVY_DIV_CD = 'JOB_STRS'
 	AND         DEL_YN = 'N'
+	<!--지주사전환,sujeong-->
+    <if test=' comOrgId != "" and comOrgId != null and comOrgId != "ALL" '>
+	AND    		COM_ORG_ID = #{comOrgId}
+    </if> 
 	ORDER BY    SRVY_PER_FR DESC	
 	</select>
 	
@@ -20,7 +24,11 @@
 	            FROM        SHEM_HEALTH.TB_SES_SRVY_BASE
 	            WHERE       1=1
 	            AND         SRVY_DIV_CD = 'JOB_STRS'
-	            AND         DEL_YN = 'N'                        
+	            AND         DEL_YN = 'N'      
+	            <!--지주사전환,sujeong-->
+			    <if test=' comOrgId != "" and comOrgId != null and comOrgId != "ALL" '>
+				AND    		COM_ORG_ID = #{comOrgId}
+			    </if>                     
 	            ORDER BY    SRVY_PER_FR DESC
 	            )
 	WHERE       1=1
@@ -817,14 +825,14 @@
     <if test = "srvyPrcsStatCd != '' and srvyPrcsStatCd != null">
     AND         TI.SRVY_PRCS_STAT_CD = #{srvyPrcsStatCd}
     </if>
-    ORDER BY    TO_NUMBER(SUBSTR(UI.UNIT_FULL_SORT_KEY||'\', 1, INSTR(UI.UNIT_FULL_SORT_KEY||'\', '\', 1)-1)),
-				TO_NUMBER(NVL(SUBSTR(UI.UNIT_FULL_SORT_KEY||'\', INSTR( UI.UNIT_FULL_SORT_KEY||'\', '\', 1, 1)+1, (INSTR( UI.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)-INSTR( UI.UNIT_FULL_SORT_KEY||'\', '\', 1, 1))-1), 0)),
-				TO_NUMBER(NVL(SUBSTR(UI.UNIT_FULL_SORT_KEY||'\', INSTR( UI.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)+1, (INSTR( UI.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)-INSTR( UI.UNIT_FULL_SORT_KEY||'\', '\', 1, 2))-1), 0)),
-				TO_NUMBER(NVL(SUBSTR(UI.UNIT_FULL_SORT_KEY||'\', INSTR( UI.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)+1, (INSTR( UI.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)-INSTR( UI.UNIT_FULL_SORT_KEY||'\', '\', 1, 3))-1), 0)),
-				TO_NUMBER(NVL(SUBSTR(UI.UNIT_FULL_SORT_KEY||'\', INSTR( UI.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)+1, (INSTR( UI.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)-INSTR( UI.UNIT_FULL_SORT_KEY||'\', '\', 1, 4))-1), 0)),
-				TO_NUMBER(NVL(SUBSTR(UI.UNIT_FULL_SORT_KEY||'\', INSTR( UI.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)+1, (INSTR( UI.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)-INSTR( UI.UNIT_FULL_SORT_KEY||'\', '\', 1, 5))-1), 0)),
-				TO_NUMBER(NVL(SUBSTR(UI.UNIT_FULL_SORT_KEY||'\', INSTR( UI.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)+1, (INSTR( UI.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)-INSTR( UI.UNIT_FULL_SORT_KEY||'\', '\', 1, 6))-1), 0)),
-				TO_NUMBER(NVL(SUBSTR(UI.UNIT_FULL_SORT_KEY||'\', INSTR( UI.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)+1, (INSTR( UI.UNIT_FULL_SORT_KEY||'\', '\', 1, 8)-INSTR( UI.UNIT_FULL_SORT_KEY||'\', '\', 1, 7))-1), 0)),
+    ORDER BY    TO_NUMBER(SUBSTR(UI.UNIT_FULL_SORT_KEY||';', 1, INSTR(UI.UNIT_FULL_SORT_KEY||';', ';', 1)-1)),
+				TO_NUMBER(NVL(SUBSTR(UI.UNIT_FULL_SORT_KEY||';', INSTR( UI.UNIT_FULL_SORT_KEY||';', ';', 1, 1)+1, (INSTR( UI.UNIT_FULL_SORT_KEY||';', ';', 1, 2)-INSTR( UI.UNIT_FULL_SORT_KEY||';', ';', 1, 1))-1), 0)),
+				TO_NUMBER(NVL(SUBSTR(UI.UNIT_FULL_SORT_KEY||';', INSTR( UI.UNIT_FULL_SORT_KEY||';', ';', 1, 2)+1, (INSTR( UI.UNIT_FULL_SORT_KEY||';', ';', 1, 3)-INSTR( UI.UNIT_FULL_SORT_KEY||';', ';', 1, 2))-1), 0)),
+				TO_NUMBER(NVL(SUBSTR(UI.UNIT_FULL_SORT_KEY||';', INSTR( UI.UNIT_FULL_SORT_KEY||';', ';', 1, 3)+1, (INSTR( UI.UNIT_FULL_SORT_KEY||';', ';', 1, 4)-INSTR( UI.UNIT_FULL_SORT_KEY||';', ';', 1, 3))-1), 0)),
+				TO_NUMBER(NVL(SUBSTR(UI.UNIT_FULL_SORT_KEY||';', INSTR( UI.UNIT_FULL_SORT_KEY||';', ';', 1, 4)+1, (INSTR( UI.UNIT_FULL_SORT_KEY||';', ';', 1, 5)-INSTR( UI.UNIT_FULL_SORT_KEY||';', ';', 1, 4))-1), 0)),
+				TO_NUMBER(NVL(SUBSTR(UI.UNIT_FULL_SORT_KEY||';', INSTR( UI.UNIT_FULL_SORT_KEY||';', ';', 1, 5)+1, (INSTR( UI.UNIT_FULL_SORT_KEY||';', ';', 1, 6)-INSTR( UI.UNIT_FULL_SORT_KEY||';', ';', 1, 5))-1), 0)),
+				TO_NUMBER(NVL(SUBSTR(UI.UNIT_FULL_SORT_KEY||';', INSTR( UI.UNIT_FULL_SORT_KEY||';', ';', 1, 6)+1, (INSTR( UI.UNIT_FULL_SORT_KEY||';', ';', 1, 7)-INSTR( UI.UNIT_FULL_SORT_KEY||';', ';', 1, 6))-1), 0)),
+				TO_NUMBER(NVL(SUBSTR(UI.UNIT_FULL_SORT_KEY||';', INSTR( UI.UNIT_FULL_SORT_KEY||';', ';', 1, 7)+1, (INSTR( UI.UNIT_FULL_SORT_KEY||';', ';', 1, 8)-INSTR( UI.UNIT_FULL_SORT_KEY||';', ';', 1, 7))-1), 0)),
 --				UI.SORT_KEY,
 				UI.ORG_ID,
                 CASE 

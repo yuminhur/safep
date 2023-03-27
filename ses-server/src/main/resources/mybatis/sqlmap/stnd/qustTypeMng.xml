@@ -16,7 +16,8 @@
 	<select id="searchQustBaseList" resultType="MybatisMap">
 	WITH        SRVY_INFO AS
 	            (
-	            SELECT      QB.QUST_TYPE_GRP_NO, MIN(SB.SRVY_PER_FR) AS SRVY_PER_FR, TO_CHAR(SYSDATE, 'YYYYMMDD') AS CUR_DATE
+	            SELECT      QB.QUST_TYPE_GRP_NO, MIN(SB.SRVY_PER_FR) AS SRVY_PER_FR, TO_CHAR(SYSDATE, 'YYYYMMDD') AS CUR_DATE,
+	             			SB.COM_ORG_ID	AS	COM_ORG_ID
 	            FROM        SHEM_HEALTH.TB_SES_SRVY_BASE SB
 	                        INNER JOIN
 	                        SHEM_HEALTH.TB_SES_QUST_BASE QB
@@ -24,12 +25,13 @@
 	            WHERE       1=1
 	            AND         SB.DEL_YN = 'N'
 	            AND         QB.DEL_YN = 'N'
-	            GROUP BY    QB.QUST_TYPE_GRP_NO, TO_CHAR(SYSDATE, 'YYYYMMDD')
+	            GROUP BY    SB.COM_ORG_ID, QB.QUST_TYPE_GRP_NO, TO_CHAR(SYSDATE, 'YYYYMMDD')
 	            )
 	SELECT      QTB.QUST_TYPE_GRP_NO,
 	            QTB.QUST_TYPE_GRP_NM,
 	            QTB.SRVY_DIV_CD,
 	            SI.SRVY_PER_FR,
+	            SI.COM_ORG_ID,
 	            CASE
 	                WHEN SI.SRVY_PER_FR &lt;= SI.CUR_DATE THEN 'N'
 	                ELSE 'Y'
@@ -40,6 +42,10 @@
 	            ON  QTB.QUST_TYPE_GRP_NO = SI.QUST_TYPE_GRP_NO
 	WHERE       1=1
 	AND         QTB.DEL_YN = 'N'
+	<!--지주사전환,sujeong-->
+    <if test=' comOrgId != "" and comOrgId != null and comOrgId != "ALL" '>
+	 	AND     QTB.COM_ORG_ID = #{comOrgId}
+    </if> 
 	<if test=' qustTypeGrpNm != "" and qustTypeGrpNm != null '>
 	AND         QTB.QUST_TYPE_GRP_NM LIKE '%'||#{qustTypeGrpNm}||'%'
 	</if>
@@ -134,7 +140,8 @@
 	            CREAT_DT,
 	            CREAT_USER_ID,
 	            UPDATE_DT,
-	            UPDATE_USER_ID
+	            UPDATE_USER_ID,
+	            COM_ORG_ID
 	            )
 	            VALUES
 	            (
@@ -145,7 +152,8 @@
 	            SYSDATE,
 	            #{creatUserId},
 	            SYSDATE,
-	            #{updateUserId}
+	            #{updateUserId},
+	            #{comOrgId}
 	            )
 	</insert>
 	
@@ -154,7 +162,8 @@
 	SET         QUST_TYPE_GRP_NM= TRIM(#{qustTypeGrpNm}),
 	            SRVY_DIV_CD     = #{srvyDivCd},
 	            UPDATE_DT       = SYSDATE,
-	            UPDATE_USER_ID  = #{updateUserId}
+	            UPDATE_USER_ID  = #{updateUserId},
+	            COM_ORG_ID  	= #{comOrgId}
 	WHERE       1=1
 	AND         QUST_TYPE_GRP_NO= ${qustTypeGrpNo}
 	</update>

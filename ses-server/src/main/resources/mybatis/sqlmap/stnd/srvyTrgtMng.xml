@@ -20,7 +20,7 @@
 	              LEFT OUTER JOIN SHEM_MAIN.ORG_UNIT OU                                 
 	                           ON  SST.TRGT_USER_ORG_FULL_ID = OU.UNIT_FULL_ID           
 							  AND  OU.USAGE_STATE            = 'A'                          
-							  AND  OU.COM_ORG_ID             = 'DKS'                        
+							  --AND  OU.COM_ORG_ID             = 'DKS'                        
  		 WHERE    1=1                                                                 
 	     AND      SST.DEL_YN = 'N'                                                      
 	     GROUP BY SST.SRVY_NO                                                           --설문_번호	   
@@ -46,7 +46,17 @@
 	            , TT.SRVY_NO                               AS SRVY_NO                   --조회_자_명              
          	    , OJ.NAME                                  AS TITLE_NM                  --직책_명
 	            , TT.TRGT_USER_ID                          AS TRGT_USER_ID                                  
-	            , TT.TRGT_USER_ORG_FULL_NM                 AS TRGT_USER_ORG_FULL_NM                         
+	            , TT.TRGT_USER_ORG_FULL_NM                 AS TRGT_USER_ORG_FULL_NM                  
+	            <!--지주사전환,sujeong-->  
+                , CASE WHEN OP.COM_ORG_ID ='DKG' THEN '동국제강그룹'
+		   		WHEN OP.COM_ORG_ID = 'DKH' THEN '동국홀딩스'
+		   		WHEN OP.COM_ORG_ID = 'DKS' THEN '동국제강'
+		   		WHEN OP.COM_ORG_ID = 'DKW' THEN '동국씨엠'
+		   		WHEN OP.COM_ORG_ID = 'ITG' THEN '인터시스'
+		   		WHEN OP.COM_ORG_ID = 'UNC' THEN '동국시스템즈'
+		   		WHEN OP.COM_ORG_ID = 'FEI' THEN '페럼인프라'
+		   		ELSE '동국제강그룹'
+				END 	AS    COM_ORG_NM        
          FROM     SHEM_HEALTH.TB_SES_SRVY_BASE SB                                       --TB_SES_설문_기본
 	              INNER JOIN TRGT_TEMP TT
 	                      ON TT.SRVY_NO       = SB.SRVY_NO
@@ -69,18 +79,22 @@
 	     <if test="trgtUserNm != null and trgtUserNm != '' ">
 	     AND      OP.DISPLAY_NAME = #{trgtUserNm}                              </if>   --대상_자_이름
 	     <if test="trgtUserId != null and trgtUserId != '' "> 
-	     AND      TT.TRGT_USER_ID = #{trgtUserId}                              </if>   --대상_자_ID          
+	     AND      TT.TRGT_USER_ID = #{trgtUserId}                              </if>   --대상_자_ID     
+        <!--지주사전환,sujeong-->
+	   	<if test=' comOrgId != "" and comOrgId != null and comOrgId != "ALL" '>
+    	 	AND   SB.COM_ORG_ID = #{comOrgId}
+ 	   	</if> 
          ORDER BY SB.SRVY_ENFC_YY DESC
                 , SB.SRVY_DIV_CD  
                 , SB.SRVY_NM
-                , TO_NUMBER(SUBSTR(TT.UNIT_FULL_SORT_KEY||'\', 1, INSTR(TT.UNIT_FULL_SORT_KEY||'\', '\', 1)-1))
-                , TO_NUMBER(NVL(SUBSTR(TT.UNIT_FULL_SORT_KEY||'\', INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 1)+1, (INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)-INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 1))-1), 0))
-                , TO_NUMBER(NVL(SUBSTR(TT.UNIT_FULL_SORT_KEY||'\', INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)+1, (INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)-INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 2))-1), 0))
-                , TO_NUMBER(NVL(SUBSTR(TT.UNIT_FULL_SORT_KEY||'\', INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)+1, (INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)-INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 3))-1), 0))
-                , TO_NUMBER(NVL(SUBSTR(TT.UNIT_FULL_SORT_KEY||'\', INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)+1, (INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)-INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 4))-1), 0))
-                , TO_NUMBER(NVL(SUBSTR(TT.UNIT_FULL_SORT_KEY||'\', INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)+1, (INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)-INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 5))-1), 0))
-                , TO_NUMBER(NVL(SUBSTR(TT.UNIT_FULL_SORT_KEY||'\', INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)+1, (INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)-INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 6))-1), 0))
-                , TO_NUMBER(NVL(SUBSTR(TT.UNIT_FULL_SORT_KEY||'\', INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)+1, (INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 8)-INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 7))-1), 0))
+                , TO_NUMBER(SUBSTR(TT.UNIT_FULL_SORT_KEY||';', 1, INSTR(TT.UNIT_FULL_SORT_KEY||';', ';', 1)-1))
+                , TO_NUMBER(NVL(SUBSTR(TT.UNIT_FULL_SORT_KEY||';', INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 1)+1, (INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 2)-INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 1))-1), 0))
+                , TO_NUMBER(NVL(SUBSTR(TT.UNIT_FULL_SORT_KEY||';', INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 2)+1, (INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 3)-INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 2))-1), 0))
+                , TO_NUMBER(NVL(SUBSTR(TT.UNIT_FULL_SORT_KEY||';', INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 3)+1, (INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 4)-INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 3))-1), 0))
+                , TO_NUMBER(NVL(SUBSTR(TT.UNIT_FULL_SORT_KEY||';', INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 4)+1, (INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 5)-INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 4))-1), 0))
+                , TO_NUMBER(NVL(SUBSTR(TT.UNIT_FULL_SORT_KEY||';', INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 5)+1, (INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 6)-INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 5))-1), 0))
+                , TO_NUMBER(NVL(SUBSTR(TT.UNIT_FULL_SORT_KEY||';', INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 6)+1, (INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 7)-INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 6))-1), 0))
+                , TO_NUMBER(NVL(SUBSTR(TT.UNIT_FULL_SORT_KEY||';', INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 7)+1, (INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 8)-INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 7))-1), 0))
                 , TT.SORT_KEY
                 , OP.ORG_ID
                 , CASE WHEN ( SELECT COUNT(*)
@@ -152,10 +166,10 @@
 			       , OU.UNIT_FULL_NAME                  AS UNIT_FULL_NAME       --부서_전체_명                 
 			FROM     SHEM_MAIN.ORG_UNIT OU                                                                
 			WHERE    1 = 1                                                      --부서                      
-			AND      OU.USAGE_STATE   = 'A'                                                               
-			AND      OU.COM_ORG_ID    = 'DKS'                                   --계정_상태       (A  :사용     
-			AND      OU.UNIT_TYPE_CD  = 'EMP'                                   --회사_코드       (DKS:동국제강)  
-		),                                                                      --부서_구분_코드(EMP:임직원)       
+			AND      OU.USAGE_STATE   = 'A'                                     --계정_상태       (A  :사용)                            
+			--AND      OU.COM_ORG_ID    = 'DKS'                                   --회사_코드       (DKS:동국제강)     
+			AND      OU.UNIT_TYPE_CD  = 'EMP'                                   --부서_구분_코드(EMP:임직원)    
+		),                                                                          
 		_TMP AS                                                                                          
 		(
 			SELECT   OT.UNIT_FULL_ID                   AS TRGT_USER_ORG_FULL_ID --대상자_부서_전체_ID           
@@ -163,12 +177,22 @@
 				   , OP.DISPLAY_NAME                   AS TRGT_USER_NM          --대상자_명          
 				   , OJ.NAME                           AS TITLE_NM              --직책_명       
 				   , OP.SOCIAL_PER_ID                  AS TRGT_USER_ID          --대상자_ID                 
-				   , ST.SRVY_RD                        AS SRVY_RD               --설문_회차                    
+				   , ST.SRVY_RD                        AS SRVY_RD               --설문_회차      
+				   <!--지주사전환,sujeong-->
+		         , OP.COM_ORG_ID					   AS COM_ORG_ID   			--사용자_ID
+			     , CASE WHEN OP.COM_ORG_ID ='DKG' THEN '동국제강그룹'
+				   		WHEN OP.COM_ORG_ID = 'DKH' THEN '동국홀딩스'
+				   		WHEN OP.COM_ORG_ID = 'DKS' THEN '동국제강'
+				   		WHEN OP.COM_ORG_ID = 'DKW' THEN '동국씨엠'
+				   		WHEN OP.COM_ORG_ID = 'ITG' THEN '인터시스'
+				   		WHEN OP.COM_ORG_ID = 'UNC' THEN '동국시스템즈'
+				   		WHEN OP.COM_ORG_ID = 'FEI' THEN '페럼인프라'
+				   		ELSE '동국제강그룹'    END 	AS    COM_ORG_NM    
 			FROM     ORG_TMP OT                                                                  
 			         INNER JOIN  SHEM_MAIN.ORG_PERSON OP
 					               ON OP.ORG_ID      = OT.ORG_ID
 						          AND OP.USAGE_STATE = 'A'                      --계정_상태       
-							      AND OP.COM_ORG_ID  = 'DKS'                    --회사_코드       
+							     -- AND OP.COM_ORG_ID  = 'DKS'                    --회사_코드       
 							      AND OP.MEM_TYPE_CD = 'EMP'                    --멤버_구분_코드(데이터 NULL)    
 							      AND OP.SHARE_YN    = 'N'                      --공용_여부       
 							      --AND OP.LOCAL_EMP_YN = 'N'                     --지역_구분       
@@ -176,7 +200,10 @@
 					               ON OP.SOCIAL_PER_ID = ST.TRGT_USER_ID
 				     LEFT OUTER JOIN SHEM_MAIN.ORG_JOBTITLE OJ
 						   		   ON OP.TITLE_CODE     = OJ.TITLE_CODE                              
-							      AND OJ.USAGE_STATE   = 'A'            
+							      AND OJ.USAGE_STATE   = 'A'          
+					 <!--지주사전환,sujeong--> 
+					 LEFT JOIN SHEM_HEALTH.TB_SES_SRVY_BASE SB
+					 			   ON ST.SRVY_NO = SB.SRVY_NO	      					  
 			WHERE    1 = 1
 			AND      ST.DEL_YN = 'N'
 			AND      ST.SRVY_RD = ( SELECT MAX(SRVY_RD)
@@ -184,20 +211,28 @@
 			                        WHERE  X.SRVY_NO      = ST.SRVY_NO
 			                        AND    X.TRGT_USER_ID = ST.TRGT_USER_ID)
 			AND      ST.SRVY_NO = #{srvyNo} 
+				<!--지주사전환,sujeong-->
+				<if test=' comOrgId != "" and comOrgId != null and comOrgId != "ALL" '>
+			    	 AND         SB.COM_ORG_ID = #{comOrgId}
+			    </if> 
+			    <!--지주사전환,sujeong-->
+				<if test=' trgtComOrgId != "" and trgtComOrgId != null and trgtComOrgId != "ALL" '>
+			    	 AND         OP.COM_ORG_ID = #{trgtComOrgId}
+			    </if> 
 				<if test="trgtUserOrgFullNm != null and trgtUserOrgFullNm != '' ">
 					 AND OT.UNIT_FULL_NAME LIKE '%'||#{trgtUserOrgFullNm}||'%'                </if>
 				<if test="trgtUserNm        != null and trgtUserNm        != '' ">            
 					 AND OP.DISPLAY_NAME  = #{trgtUserNm}                                     </if>
 				<if test="trgtUserId        != null and trgtUserId        != '' ">            
 					 AND OP.SOCIAL_PER_ID = #{trgtUserId}                                     </if>
-			ORDER BY TO_NUMBER(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', 1, INSTR(OT.UNIT_FULL_SORT_KEY||'\', '\', 1)-1)),
-					 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 1)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 1))-1), 0)),
-					 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 2))-1), 0)),
-					 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 3))-1), 0)),
-					 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 4))-1), 0)),
-					 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 5))-1), 0)),
-					 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 6))-1), 0)),
-					 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 8)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 7))-1), 0)),
+			ORDER BY TO_NUMBER(SUBSTR(OT.UNIT_FULL_SORT_KEY||';', 1, INSTR(OT.UNIT_FULL_SORT_KEY||';', ';', 1)-1)),
+					 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||';', INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 1)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 2)-INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 1))-1), 0)),
+					 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||';', INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 2)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 3)-INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 2))-1), 0)),
+					 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||';', INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 3)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 4)-INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 3))-1), 0)),
+					 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||';', INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 4)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 5)-INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 4))-1), 0)),
+					 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||';', INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 5)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 6)-INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 5))-1), 0)),
+					 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||';', INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 6)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 7)-INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 6))-1), 0)),
+					 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||';', INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 7)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 8)-INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 7))-1), 0)),
 					 OT.SORT_KEY,
 					 OT.ORG_ID
 		           , CASE WHEN (   SELECT COUNT(*)                                          
@@ -281,10 +316,12 @@
 	      	       LEFT OUTER JOIN SHEM_MAIN.ORG_UNIT OU 
 	      	                    ON OP.ORG_ID = OU.ORG_ID 
 	      	                   AND OU.USAGE_STATE = 'A'
-	      							 AND OU.COM_ORG_ID  = 'DKS'
+	      							 <!--지주사전환.sujeong-->
+	      							 --AND OU.COM_ORG_ID  = 'DKS'
 	      	WHERE  1=1
 	      	AND    OP.SOCIAL_PER_ID IN <foreach collection="insertList" item="item" open="(" separator="," close=")">#{item.socialPerId}</foreach>
-	      	AND    OP.COM_ORG_ID  = 'DKS'
+	      	<!--지주사전환.sujeong-->
+	      	--AND    OP.COM_ORG_ID  = 'DKS'
 	      	AND    OP.MEM_TYPE_CD = 'EMP'
 	      	AND    OP.SHARE_YN    = 'N'
 	      	AND    OP.USAGE_STATE = 'A'

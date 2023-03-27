@@ -44,16 +44,16 @@ public class JobStrsEvlRsltSrchServiceImpl implements JobStrsEvlRsltSrchService
 	}
 	
 	// 직무_스트레스_평가_결과 조건 리스트 조회 :: 설문명
-	public List<Map<String, Object>> searchSrvyNmList() throws BizException
+	public List<Map<String, Object>> searchSrvyNmList(Map<String, Object> params) throws BizException
 	{
 		
-		return dao.selectList("srvy.jobStrsEvlRsltSrch.searchSrvyNmList");
+		return dao.selectList("srvy.jobStrsEvlRsltSrch.searchSrvyNmList", params);
 	}
 	
 	// 직무_스트레스_평가_결과 조건 리스트 조회 :: 시행연도
-	public List<Map<String, Object>> searchSrvyEnfcYyList() throws BizException
+	public List<Map<String, Object>> searchSrvyEnfcYyList(Map<String, Object> params) throws BizException
 	{
-		return dao.selectList("srvy.jobStrsEvlRsltSrch.searchSrvyEnfcYyList");
+		return dao.selectList("srvy.jobStrsEvlRsltSrch.searchSrvyEnfcYyList", params);
 	}
 	
 	// 직무_스트레스_평가_결과 재평가

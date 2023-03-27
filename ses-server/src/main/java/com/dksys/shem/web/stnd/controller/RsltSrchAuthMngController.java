@@ -61,7 +61,7 @@ public class RsltSrchAuthMngController {
         Map<String, Object> rtnMap = new HashMap<>();
 		
         List<Map<String, Object>> srvyNmList = rsltSrchAuthMngService.searchSrvyNm(params);
-        
+
 		rtnMap.put("srvyNmList", srvyNmList);
         rtnMsg.setRtnData(rtnMap);
                 

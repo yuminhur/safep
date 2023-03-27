@@ -17,10 +17,10 @@ public interface SrvyMngService
 	int searchSrvyMngListTotalCount(Map<String, Object> params) throws BizException;
 		
 	// 설문_관리 조회 : 참조치 (직무스트레스)
-	List<Map<String, Object>> searchRefList() throws BizException;
+	List<Map<String, Object>> searchRefList(Map<String, Object> params) throws BizException;
 		
 	// 설문_관리 조회 : 질문유형
-	List<Map<String, Object>> searchQustTypeGrpList() throws BizException;
+	List<Map<String, Object>> searchQustTypeGrpList(Map<String, Object> params) throws BizException;
 	
 	// 설문_관리 저장 : 신규등록
 	void insertSrvyBase(Map<String, Object> params) throws BizException;

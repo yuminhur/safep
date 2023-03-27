@@ -46,7 +46,24 @@
 				NVL(SUM(CASE WHEN P.STEP_CD = '20' THEN 1 ELSE 0 END), 0) AS STATUS_CD_20,
 				NVL(SUM(CASE WHEN P.STEP_CD = '30' THEN 1 ELSE 0 END), 0) AS STATUS_CD_30,
 				NVL(SUM(CASE WHEN P.STEP_CD = '40' THEN 1 ELSE 0 END), 0) AS STATUS_CD_40
-		FROM	(SELECT A.*, GET_PRPS_STEP_CD(A.STATUS_CD) AS STEP_CD FROM SHEM_SAFETY.PROPOSAL A) P
+		FROM	(SELECT A.*, GET_PRPS_STEP_CD(A.STATUS_CD) AS STEP_CD FROM SHEM_SAFETY.PROPOSAL A WHERE 1=1 
+			<!--지주사전환,sujeong-->
+		    <if test=' comOrgId == "DKS" OR comOrgId == "DKW"'>
+		    	AND A.COM_ORG_ID= #{comOrgId}
+		    	<choose>
+		    		<when test=' comOrgId == "DKS"'>
+		    			AND PLACE1_CD IN ('1200','1300','1400','1500')
+		    		</when> 
+		    		<when test=' comOrgId == "DKW"'>
+		    			AND PLACE1_CD IN ('1600','1800')
+		    		</when> 
+		    		<otherwise>
+			 	     	AND 1=1
+			 	    </otherwise>
+		    	</choose>
+		    	
+		    </if>
+		) P
 		<where>
 			<choose>
 				<!-- 전체 신고 현황 -->

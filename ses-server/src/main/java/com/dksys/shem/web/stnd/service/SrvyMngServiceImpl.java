@@ -40,15 +40,15 @@ public class SrvyMngServiceImpl implements SrvyMngService
 	}
 	
 	// 설문_관리 조회 : 참조치 (직무스트레스)
-	public List<Map<String, Object>> searchRefList() throws BizException
+	public List<Map<String, Object>> searchRefList(Map<String, Object> params) throws BizException
 	{
-		return dao.selectList("stnd.srvyMng.searchRefList");
+		return dao.selectList("stnd.srvyMng.searchRefList", params);
 	}
 	
 	// 설문_관리 조회 : 질문유형
-	public List<Map<String, Object>> searchQustTypeGrpList() throws BizException
+	public List<Map<String, Object>> searchQustTypeGrpList(Map<String, Object> params) throws BizException
 	{
-		return dao.selectList("stnd.srvyMng.searchQustTypeGrpList");
+		return dao.selectList("stnd.srvyMng.searchQustTypeGrpList", params);
 	}
 	
 	// 설문_관리 저장 : 신규등록

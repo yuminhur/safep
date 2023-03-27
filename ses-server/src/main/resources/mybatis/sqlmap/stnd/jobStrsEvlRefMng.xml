@@ -20,7 +20,7 @@
 		            WHEN MIN(SB.SRVY_PER_FR) &lt;= (SELECT TO_CHAR(SYSDATE,'YYYYMMDD')FROM DUAL)
 		            THEN 'N'
 		            ELSE 'A'
-		            END DEL_YN_DIV
+		            END DEL_YN_DIV		            
 		FROM     SHEM_HEALTH.TB_SES_SRVY_BASE SB 
 		         INNER JOIN SHEM_HEALTH.TB_SES_REF_BASE RB
 		                 ON SB.REF_NO = RB.REF_NO
@@ -44,7 +44,11 @@
 	 <if test =" refDivCd != null and refDivCd != '' ">
 	    AND      RB.REF_DIV_CD = #{refDivCd}</if>
 	 <if test =" refNm    != null and refNm    != '' ">
-	    AND      RB.REF_NM LIKE '%'||#{refNm}||'%'</if>
+	    AND      RB.REF_NM LIKE '%'||#{refNm}||'%'</if>   
+	 <!--지주사전환,sujeong -->
+     <if test=' comOrgId != "" and comOrgId != null and comOrgId != "ALL" '>
+	 	AND 	RB.COM_ORG_ID LIKE #{comOrgId}
+     </if>  
 	    ORDER BY RB.REF_NO   
 	</select>
 	
@@ -56,6 +60,10 @@
 	   WHERE    1=1
 	   AND      QTB.DEL_YN = 'N'
 	   AND      QTB.SRVY_DIV_CD = 'JOB_STRS'
+	  <!--지주사전환,sujeong--> 
+      <if test=' comOrgId != "" and comOrgId != null and comOrgId != "ALL" '>
+	 	AND 	QTB.COM_ORG_ID LIKE #{comOrgId}
+      </if>  
 	   ORDER BY QTB.QUST_TYPE_GRP_NO
 	</select>
 	
@@ -153,7 +161,8 @@
 	       , SYSDATE                                 
 	       , #{creatUserId}                          
 	       , SYSDATE                                 
-	       , #{updateUserId}                 
+	       , #{updateUserId}     
+	       , #{comOrgId}             
 	       )       
 	</insert>	
 	

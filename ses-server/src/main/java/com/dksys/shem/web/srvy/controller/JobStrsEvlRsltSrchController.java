@@ -55,12 +55,12 @@ public class JobStrsEvlRsltSrchController
 	
 	// 직무_스트레스_평가_결과 조건 리스트 조회
 	@RequestMapping("/ses/srvy/jobStrsEvlRsltSrch/searchCdList.ss")
-	public RtnMsg<Map<String, Object>> searchCdList() throws BizException
+	public RtnMsg<Map<String, Object>> searchCdList(@RequestBody Map<String, Object> params) throws BizException
 	{
 		// 직무_스트레스_평가_결과 조건 리스트 조회 :: 설문명
-		List<Map<String, Object>> srvyNmList = jobStrsEvlRsltSrchService.searchSrvyNmList();
+		List<Map<String, Object>> srvyNmList = jobStrsEvlRsltSrchService.searchSrvyNmList(params);
 		// 직무_스트레스_평가_결과 조건 리스트 조회 :: 시행연도
-		List<Map<String, Object>> srvyEnfcYyList = jobStrsEvlRsltSrchService.searchSrvyEnfcYyList();
+		List<Map<String, Object>> srvyEnfcYyList = jobStrsEvlRsltSrchService.searchSrvyEnfcYyList(params);
 		
 		Map<String, Object> rtnMap = new HashMap<>();
 		rtnMap.put("srvyNmList", srvyNmList);
