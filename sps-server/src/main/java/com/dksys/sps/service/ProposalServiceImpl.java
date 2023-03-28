@@ -53,7 +53,7 @@ public class ProposalServiceImpl implements ProposalService {
 		String safetyTeamOrgId = null;
 		String safetyTeamOrgNm = null;
 
-		switch (place1Cd) {
+		/*switch (place1Cd) {
 		case "0001":
 			safetyTeamOrgId = "DKS50143379";
 			safetyTeamOrgNm = "안전환경기획팀";
@@ -82,7 +82,53 @@ public class ProposalServiceImpl implements ProposalService {
 			safetyTeamOrgId = "DKS50149869";
 			safetyTeamOrgNm = "빌딩솔루션생산팀";
 			break;
+		}*/
+		
+		
+		
+		//지주사 전환.sujeong
+		switch (place1Cd) {
+		case "0001":
+			safetyTeamOrgId = "DKS50143379";
+			safetyTeamOrgNm = "안전환경기획팀";
+			break;
+		case "1200":
+			//동국제강
+			safetyTeamOrgId = "DKS10005050";
+			safetyTeamOrgNm = "안전환경팀(포항)";
+			break;
+		case "1300":
+			//동국제강
+			safetyTeamOrgId = "DKS10005113";
+			safetyTeamOrgNm = "안전환경팀(인천)";
+			break;
+		case "1400":
+			//동국제강
+			safetyTeamOrgId = "DKS10005135";
+			safetyTeamOrgNm = "신평형강생산팀";
+			break;
+		case "1500":
+			//동국제강
+			safetyTeamOrgId = "DKS50095884";
+			safetyTeamOrgNm = "안전환경팀(당진)";
+			break;
+		case "1600":
+			//동국씨엠
+			safetyTeamOrgId = "DKW50106510";
+			safetyTeamOrgNm = "안전환경팀(부산)";
+			break;
+		case "1800":
+			//동국씨엠
+			safetyTeamOrgId = "DKW50149869";
+			safetyTeamOrgNm = "빌딩솔루션생산팀";
+			break;
 		}
+		
+		
+		
+		
+		
+		
 		paramMap.put("safetyTeamOrgId", safetyTeamOrgId);
 		paramMap.put("safetyTeamOrgNm", safetyTeamOrgNm);
 

@@ -47,22 +47,46 @@
 				NVL(SUM(CASE WHEN P.STEP_CD = '30' THEN 1 ELSE 0 END), 0) AS STATUS_CD_30,
 				NVL(SUM(CASE WHEN P.STEP_CD = '40' THEN 1 ELSE 0 END), 0) AS STATUS_CD_40
 		FROM	(SELECT A.*, GET_PRPS_STEP_CD(A.STATUS_CD) AS STEP_CD FROM SHEM_SAFETY.PROPOSAL A WHERE 1=1 
-			<!--지주사전환,sujeong-->
-		    <if test=' comOrgId == "DKS" || comOrgId == "DKW"'>
-		    	AND A.COM_ORG_ID= #{comOrgId}
-		    	<choose>
-		    		<when test=' comOrgId == "DKS"'>
-		    			AND PLACE1_CD IN ('1200','1300','1400','1500')
-		    		</when> 
-		    		<when test=' comOrgId == "DKW"'>
-		    			AND PLACE1_CD IN ('1600','1800')
-		    		</when> 
-		    		<otherwise>
-			 	     	AND 1=1
-			 	    </otherwise>
-		    	</choose>
-		    	
-		    </if>
+			<!--지주사전환,sujeong-->	    
+		    <choose>
+ 				<when test=' comOrgId == "DKS" || comOrgId == "DKW"'>
+ 			    	<choose>
+			    		<when test=' comOrgId == "DKS"'>
+			    			<choose>
+				    			<when test="place1Cd != null and place1Cd != '' and place1Cd != '0001'">
+				    				AND PLACE1_CD = #{place1Cd}
+				    			</when>
+				    			<otherwise>
+				    				AND PLACE1_CD IN ('1200','1300','1400','1500')
+				    			</otherwise>
+			    			</choose>
+			    		</when> 
+			    		<when test=' comOrgId == "DKW"'>
+			    			<choose>
+				    			<when test="place1Cd != null and place1Cd != '' and place1Cd != '0001'">
+				    				AND PLACE1_CD = #{place1Cd}
+				    			</when>
+				    			<otherwise>
+				    				AND PLACE1_CD IN ('1600','1800')
+				    			</otherwise>
+			    			</choose>
+			    			 
+			    		</when> 
+			    		<otherwise>
+				 	     	AND 1=1
+				 	    </otherwise>
+			    	</choose>
+ 				</when>
+ 				<otherwise>
+					<if test="place1Cd != null and place1Cd != ''">
+						AND PLACE1_CD = #{place1Cd}
+					</if>
+					<if test="place1Nm != null and place1Nm != ''">
+						AND GETCDNM('PLACE1_CD', P.PLACE1_CD) LIKE '%' || #{place1Nm} || '%'
+					</if>
+				</otherwise>
+ 			</choose>
+
 		) P
 		<where>
 			<choose>
@@ -144,9 +168,7 @@
 					</otherwise>
 				</choose>
 			</if>
-			<if test="place1Cd != null and place1Cd != ''">
-				AND P.PLACE1_CD = #{place1Cd}
-			</if>
+		
 			<if test="place1Nm != null and place1Nm != ''">
 				AND GETCDNM('PLACE1_CD', P.PLACE1_CD) LIKE '%' || #{place1Nm} || '%'
 			</if>
@@ -264,6 +286,7 @@
 								</choose>
 							</otherwise>
 						</choose>
+				 
 					</when>
 					<!-- 나의 신고 현황 -->
 					<otherwise>
@@ -289,12 +312,50 @@
 						</otherwise>
 					</choose>
 				</if>
-				<if test="place1Cd != null and place1Cd != ''">
-				AND P.PLACE1_CD = #{place1Cd}
-				</if>
-				<if test="place1Nm != null and place1Nm != ''">
-				AND GETCDNM('PLACE1_CD', P.PLACE1_CD) LIKE '%' || #{place1Nm} || '%'
-				</if>
+	 			<!--지주사전환,sujeong-->
+	 			<choose>
+	 				<when test=' comOrgId == "DKS" || comOrgId == "DKW"'>
+			 			
+				    	<choose>
+				    		<when test=' comOrgId == "DKS"'>
+				    			<choose>
+					    			<when test="place1Cd != null and place1Cd != '' and place1Cd != '0001'">
+					    				AND P.PLACE1_CD = #{place1Cd}
+					    			</when>
+					    			<otherwise>
+					    				AND P.PLACE1_CD IN ('1200','1300','1400','1500')
+					    			</otherwise>
+				    			</choose>
+				    		</when> 
+				    		<when test=' comOrgId == "DKW"'>
+				    			<choose>
+					    			<when test="place1Cd != null and place1Cd != '' and place1Cd != '0001'">
+					    				AND P.PLACE1_CD = #{place1Cd}
+					    			</when>
+					    			<otherwise>
+					    				AND P.PLACE1_CD IN ('1600','1800')
+					    			</otherwise>
+				    			</choose>
+				    			 
+				    		</when> 
+				    		<otherwise>
+					 	     	AND 1=1
+					 	    </otherwise>
+				    	</choose>
+	 				</when>
+	 				<otherwise>
+						<if test="place1Cd != null and place1Cd != ''">
+							AND P.PLACE1_CD = #{place1Cd}
+						</if>
+						<if test="place1Nm != null and place1Nm != ''">
+							AND GETCDNM('PLACE1_CD', P.PLACE1_CD) LIKE '%' || #{place1Nm} || '%'
+						</if>
+					</otherwise>
+	 			</choose>
+	 
+	 
+	 
+				 
 				<if test="place2Cd != null and place2Cd != ''">
 				AND P.PLACE2_CD = #{place2Cd}
 				</if>
