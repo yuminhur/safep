@@ -244,7 +244,7 @@ public class AuthServiceImpl implements AuthService {
                 String orgId = userInfo.getOrgId();
                 List<String> safetyEnvTeamPlace1Cds = new ArrayList<>();
 
-                if ("SYS".equals(roleCd)
+                /*if ("SYS".equals(roleCd)
                         || "OPER".equals(roleCd)
                         || "minseok1.kim".equals(userId)) {
                     // 김민석 과장님 슈퍼권한 요청.(2023.04월 정도 이후 삭제)
@@ -269,7 +269,40 @@ public class AuthServiceImpl implements AuthService {
                 } else if ("DKS50149869".equals(orgId)) {
                     // 도성센터 -> 빌딩솔루션생산팀
                     safetyEnvTeamPlace1Cds.add("1800");
+                }*/
+                
+                //지주사 전환.sujeong 
+                if ("SYS".equals(roleCd)
+                        || "OPER".equals(roleCd)
+                        || "minseok1.kim".equals(userId)) {
+                    // 김민석 과장님 슈퍼권한 요청.(2023.04월 정도 이후 삭제)
+                    // 본사 -> 안전환경기획팀(본사)
+                    safetyEnvTeamPlace1Cds.add("0001");
+                    userInfo.setIsSafetyEnvHeadTeam(true);
+                } else if ("DKS10005050".equals(orgId)) {
+                    // 포항공장 -> 안전환경팀(포항) /동국제강
+                    safetyEnvTeamPlace1Cds.add("1200");
+                } else if ("DKS10005113".equals(orgId)) {
+                    // 인천공장 -> 안전환경팀(인천) /동국제강
+                    safetyEnvTeamPlace1Cds.add("1300");
+                } else if ("DKS10005135".equals(orgId)) {
+                    // 신평공장 -> 신평형강생산팀 /동국제강
+                    safetyEnvTeamPlace1Cds.add("1400");
+                } else if ("DKS50095884".equals(orgId)) {
+                    // 당진공장 -> 안전환경팀(당진) /동국제강
+                    safetyEnvTeamPlace1Cds.add("1500");
+                } else if ("DKW50106510".equals(orgId) || "DKW50106535".equals(orgId)) {
+                    // 부산공장 -> 안전환경팀(부산), 안전조 /동국씨엠
+                    safetyEnvTeamPlace1Cds.add("1600");
+                } else if ("DKW50149869".equals(orgId)) {
+                    // 도성센터 -> 빌딩솔루션생산팀 /동국씨엠
+                    safetyEnvTeamPlace1Cds.add("1800");
                 }
+                
+                
+                
+                
+                
                 userInfo.setSafetyEnvTeamPlace1Cds(safetyEnvTeamPlace1Cds);
                 userInfo.setIsSafetyEnvTeam(safetyEnvTeamPlace1Cds.size() > 0);
             }
