@@ -186,9 +186,11 @@ export default {
 						: this.searchParam.place2Cd,
 				startDt: this.getDateFormat(this.searchParam.startDt),
 				endDt: this.getDateFormat(this.searchParam.endDt),
+
+				comOrgId: this.userInfo.comOrgId,
 			};
- 
-			await this.doPost('/sps/api/proposal/getList.sp', p).then(
+
+ 			await this.doPost('/sps/api/proposal/getList.sp', p).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						this.list = response.data.rtnData.resultList;
