@@ -1,6 +1,6 @@
 <script>
 import { ComUtil } from '@/utils/commonUtil.js';
-
+import { SessionUtil } from '@/utils/sessionUtil.js';
 export default {
 	components: {},
 	props: ['userId'],
@@ -23,6 +23,10 @@ export default {
 	computed: {
 		isPtn() {
 			return this.$store.getters.roleCd === 'PTN';
+		},
+
+		userInfo() {
+			return SessionUtil.getUserInfo();
 		},
 	},
 	mounted() {
@@ -117,7 +121,7 @@ export default {
 				<img src="@/static/img/custom/menu3.png" class="logo" />
 				<br />
 				<router-link :to="{ name: 'ProposalRegister' }">
-					<PButton
+					<PButton v-if="this.userInfo.comOrgId != 'DKH'"
 						type="button"
 						label="신고하기"
 						class="p-button-primary prps_btns"

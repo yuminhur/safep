@@ -43,6 +43,15 @@ router.beforeEach(function (to, from, next) {
 			const record = to.matched.find((data) => data.meta.requiresAuth);
 			if (record) {
 				if (SessionUtil.getToken()) {
+				
+ 
+					//지주사.sujeong- 동국홀딩스 감사코드("comOrgId":"DKH"/ roleCd":"MONITOR") 외엔 접근불가
+					if (SessionUtil.getUserInfo().comOrgId == "DKH" && SessionUtil.getUserInfo().roleCd != "MONITOR") {
+						alert("관리자에게 문의 바랍니다.");
+						return false;
+					} 
+
+
 					// 권한체크
 					const menuList = SessionUtil.getMenuAuthList();
 					if (!menuList || menuList.length === 0) {
@@ -54,7 +63,7 @@ router.beforeEach(function (to, from, next) {
 							},
 						});
 					}
-
+ 
 					if (
 						!record.meta.menuNo ||
 						!menuList.some((data) => data.menuNo === record.meta.menuNo)
