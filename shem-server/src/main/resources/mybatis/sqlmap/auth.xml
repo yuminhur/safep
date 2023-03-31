@@ -7,7 +7,7 @@
 		SELECT  A.SOCIAL_PER_ID                     AS USER_ID
 			   ,A.SABUN                             AS EMP_NO
 			   ,A.DISPLAY_NAME                      AS EMP_NM
-			   ,A.COM_ORG_ID
+			   ,A.COM_ORG_ID						AS COM_ORG_ID
 			   
 			  <!--지주사전환.sujeong -->
 		      , CASE WHEN A.COM_ORG_ID ='DKG' THEN '동국제강그룹'
