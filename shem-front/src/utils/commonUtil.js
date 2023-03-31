@@ -773,7 +773,7 @@ export const ComUtil = {
 				WebUtil.alert('비밀번호를 입력해주시기 바랍니다.');
 				return false;
 			}
-		}
+		} 
 
 		await axios.post('/shem/login.sm', params).then(
 			function (response) {
@@ -784,6 +784,8 @@ export const ComUtil = {
 					store.commit(types.ROLE_CD, response.data.rtnData.userInfo.roleCd);
 					store.commit(types.USER_ID, response.data.rtnData.userInfo.userId);
 					store.commit(types.USER_NM, response.data.rtnData.userInfo.empNm);
+					store.commit(types.COMORG_ID, response.data.rtnData.userInfo.comOrgId);
+
 					router.replace({ name: 'home' });
 				} else {
 					WebUtil.alert(response.data.rtnMsg);

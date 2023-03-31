@@ -22,3 +22,4 @@ export const TOKN = 'TOKN';
 export const USER_ID = 'USER_ID';
 export const USER_NM = 'USER_NM';
 export const ROLE_CD = 'ROLE_CD';
+export const COMORG_ID = 'COMORG_ID';

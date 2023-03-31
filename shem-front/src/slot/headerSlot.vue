@@ -28,16 +28,23 @@ export default {
 		userInfo() {
 			return SessionUtil.getUserInfo();
 		},
+
+		isLogin() {
+			return this.$store.getters.userId != '';
+		},
+
+		getComOrgId() {
+			return this.$store.getters.comOrgId;
+		}
 	},
 	mounted() {
 		this.init();
 	},
 	methods: {
 		init() {
-			//
-
+			// 
 			//alert(JSON.stringify(SessionUtil.getUserInfo()))
- 
+			 
 		},
 		onMouseEnter(e) {
 			$($(e.target).children('.sub_menu')[0]).stop().slideDown();
@@ -80,8 +87,8 @@ export default {
 				<ul class="menu">
 					<li @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
 						<a href="#">안전신문고</a>
-						<div class="sub_menu">
-							<router-link :to="{ name: 'ProposalRegister' }" v-if="this.userInfo.comOrgId != 'DKH'">
+						<div class="sub_menu" v-if="isLogin">
+							<router-link v-if="getComOrgId != 'DKH'" :to="{ name: 'ProposalRegister' }">
 								신고하기
 							</router-link>
 							<router-link
@@ -90,7 +97,7 @@ export default {
 							>
 								사업장 신고현황 통계
 							</router-link>
-							<router-link :to="{ name: 'ProposalList' }" v-if="this.userInfo.comOrgId != 'DKH'">
+							<router-link v-if="getComOrgId != 'DKH'" :to="{ name: 'ProposalList' }" >
 								나의 신고현황
 							</router-link>
 							<router-link :to="{ name: 'ProposalWholeList' }">
@@ -104,14 +111,14 @@ export default {
 						@mouseleave="onMouseLeave"
 					>
 						<a href="#">근로자 안전특성 평가</a>
-						<div class="sub_menu">
-							<router-link to="/ses/srvy/srvyGuide/WORK_CHAR"  v-if="this.userInfo.comOrgId != 'DKH'" 
+						<div class="sub_menu" v-if="isLogin">
+							<router-link v-if="getComOrgId != 'DKH'" to="/ses/srvy/srvyGuide/WORK_CHAR"
 								>평가하기</router-link
 							>
-							<router-link to="/ses/srvy/workCharEvlRsltSrch"   
+							<router-link to="/ses/srvy/workCharEvlRsltSrch"
 								>결과보기
 							</router-link>
-							<router-link v-if="isOper" to="/ses/rprt/workCharEvlRprt"   
+							<router-link v-if="isOper" to="/ses/rprt/workCharEvlRprt"
 								>리포트
 							</router-link>
 						</div>
@@ -122,14 +129,14 @@ export default {
 						@mouseleave="onMouseLeave"
 					>
 						<a href="#">직무스트레스 평가</a>
-						<div class="sub_menu">
-							<router-link to="/ses/srvy/srvyGuide/JOB_STRS"  v-if="this.userInfo.comOrgId != 'DKH'"
+						<div class="sub_menu" v-if="isLogin">
+							<router-link v-if="getComOrgId != 'DKH'" to="/ses/srvy/srvyGuide/JOB_STRS"
 								>평가하기
 							</router-link>
-							<router-link to="/ses/srvy/jobStrsEvlRsltSrch"   
+							<router-link to="/ses/srvy/jobStrsEvlRsltSrch"
 								>결과보기
 							</router-link>
-							<router-link v-if="isOper" to="/ses/rprt/jobStrsEvlRprt"  
+							<router-link v-if="isOper" to="/ses/rprt/jobStrsEvlRprt"
 								>리포트
 							</router-link>
 						</div>

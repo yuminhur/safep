@@ -1,10 +1,11 @@
 import * as types from '@/store/mutation-types';
 
-const state = {
+const state = { 
 	tokn: '',
 	userId: '', // 아이디ID
 	userNm: '', // 아이디명
 	roleCd: '', // 역할코드
+	comOrgId:'',
 };
 
 const getters = {
@@ -12,6 +13,7 @@ const getters = {
 	userId: (state) => state.userId, // 아이디ID
 	userNm: (state) => state.userNm, // 아이디명
 	roleCd: (state) => state.roleCd, // 역할코드
+	comOrgId: (state) => state.comOrgId, //지주사명
 };
 
 const mutations = {
@@ -27,6 +29,11 @@ const mutations = {
 	[types.ROLE_CD](state, value) {
 		state.roleCd = value;
 	},
+
+	[types.COMORG_ID](state, value) {
+		state.comOrgId = value;
+	},
+
 };
 
 export default {
