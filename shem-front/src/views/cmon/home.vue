@@ -28,6 +28,11 @@ export default {
 		userInfo() {
 			return SessionUtil.getUserInfo();
 		},
+
+		getComOrgId() {
+			return this.$store.getters.comOrgId;
+		}
+
 	},
 	mounted() {
 		this.init();
@@ -127,8 +132,15 @@ export default {
 						class="p-button-primary prps_btns"
 					/>
 				</router-link>
-				<router-link :to="{ name: 'ProposalList' }">
-					<PButton
+				<router-link v-if="this.userInfo.comOrgId == 'DKH'" :to="{ name: 'ProposalWholeList' }">
+					<PButton  
+						type="button"
+						label="신고현황"
+						class="p-button-primary prps_btns"
+					/>
+				</router-link>
+				<router-link v-else :to="{ name: 'ProposalList' }">
+					<PButton  
 						type="button"
 						label="신고현황"
 						class="p-button-primary prps_btns"
