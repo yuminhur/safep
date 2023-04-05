@@ -178,7 +178,7 @@ export default {
 						: this.searchParam.prpsTypeCd,
 				place1Cd:
 					this.searchParam.place1Cd === 'ALL'
-						? this.searchParam.place1Cd = ""
+						? this.searchParam.place1Cd = "ALL"
 						: this.searchParam.place1Cd,
 				place2Cd:
 					this.searchParam.place2Cd === 'ALL'
