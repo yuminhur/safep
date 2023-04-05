@@ -165,6 +165,10 @@ const baseMixin = {
 								 
 							});
 						}
+						
+
+						arrayObject.unshift({ cdVal: 'ALL', cdNm: '전체' });
+						
 						if (typeof callback === 'function') {
 							callback(dataList);
 						}

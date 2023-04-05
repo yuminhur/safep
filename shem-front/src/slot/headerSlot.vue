@@ -34,6 +34,11 @@ export default {
 		},
 
 		getComOrgId() {
+			let comOrgId = this.$store.getters.comOrgId;
+
+			if (comOrgId == null) {
+				comOrgId = 'DKS'
+			} 
 			return this.$store.getters.comOrgId;
 		}
 	},
@@ -97,7 +102,7 @@ export default {
 							>
 								사업장 신고현황 통계
 							</router-link>
-							<router-link v-if="getComOrgId != 'DKH'" :to="{ name: 'ProposalList' }" >
+							<router-link   :to="{ name: 'ProposalList' }" >
 								나의 신고현황
 							</router-link>
 							<router-link :to="{ name: 'ProposalWholeList' }">
