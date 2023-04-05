@@ -52,25 +52,29 @@
  				<when test=' comOrgId == "DKS" || comOrgId == "DKW"'>
  			    	<choose>
 			    		<when test=' comOrgId == "DKS"'>
-			    			<choose>
-				    			<when test="place1Cd != null and place1Cd != ''">
-				    				AND PLACE1_CD = #{place1Cd}
-				    			</when>
-				    			<otherwise>
-				    				AND PLACE1_CD IN ('1200','1300','1400','1500')
-				    			</otherwise>
-			    			</choose>
+			    			<if test="place1Cd != null and place1Cd != 'ALL'"> 
+				    			<choose>
+									<when test="place1Cd != null and place1Cd != ''">
+					    				AND PLACE1_CD = #{place1Cd}
+					    			</when>
+					    			<otherwise>
+					    				AND PLACE1_CD IN ('1200','1300','1400','1500')
+					    			</otherwise>
+	 			    			</choose>
+ 			    			</if>
+
 			    		</when> 
 			    		<when test=' comOrgId == "DKW"'>
-			    			<choose>
-				    			<when test="place1Cd != null and place1Cd != '' and place1Cd != '0001'">
-				    				AND PLACE1_CD = #{place1Cd}
-				    			</when>
-				    			<otherwise>
-				    				AND PLACE1_CD IN ('1600','1800')
-				    			</otherwise>
-			    			</choose>
-			    			 
+			    			<if test="place1Cd != null and place1Cd != 'ALL'">
+				    			<choose>
+					    			<when test="place1Cd != null and place1Cd != '' and place1Cd != '0001'">
+					    				AND PLACE1_CD = #{place1Cd}
+					    			</when>
+					    			<otherwise>
+					    				AND PLACE1_CD IN ('1600','1800')
+					    			</otherwise>
+				    			</choose>
+			    			</if>
 			    		</when> 
 			    		<otherwise>
 				 	     	AND 1=1
@@ -315,28 +319,30 @@
 	 			<!--지주사전환,sujeong-->
 	 			<choose>
 	 				<when test=' comOrgId == "DKS" || comOrgId == "DKW"'>
-			 			
 				    	<choose>
 				    		<when test=' comOrgId == "DKS"'>
-				    			<choose>
-					    			<when test="place1Cd != null and place1Cd != ''">
-					    				AND P.PLACE1_CD = #{place1Cd}
-					    			</when>
-					    			<otherwise>
-					    				AND P.PLACE1_CD IN ('1200','1300','1400','1500')
-					    			</otherwise>
-				    			</choose>
+				    			<if test="place1Cd != null and place1Cd != 'ALL'"> 
+					    			<choose>
+						    			<when test="place1Cd != null and place1Cd != ''">
+						    				AND P.PLACE1_CD = #{place1Cd}
+						    			</when>
+						    			<otherwise>
+						    				AND P.PLACE1_CD IN ('1200','1300','1400','1500')
+						    			</otherwise>
+					    			</choose>
+				    			</if>
 				    		</when> 
 				    		<when test=' comOrgId == "DKW"'>
-				    			<choose>
-					    			<when test="place1Cd != null and place1Cd != '' and place1Cd != '0001'">
-					    				AND P.PLACE1_CD = #{place1Cd}
-					    			</when>
-					    			<otherwise>
-					    				AND P.PLACE1_CD IN ('1600','1800')
-					    			</otherwise>
-				    			</choose>
-				    			 
+				    			<if test="place1Cd != null and place1Cd != 'ALL'"> 
+					    			<choose>
+						    			<when test="place1Cd != null and place1Cd != '' and place1Cd != '0001'">
+						    				AND P.PLACE1_CD = #{place1Cd}
+						    			</when>
+						    			<otherwise>
+						    				AND P.PLACE1_CD IN ('1600','1800')
+						    			</otherwise>
+					    			</choose>
+				    			</if>
 				    		</when> 
 				    		<otherwise>
 					 	     	AND 1=1
