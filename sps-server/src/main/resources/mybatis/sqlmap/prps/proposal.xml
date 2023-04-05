@@ -319,7 +319,7 @@
 				    	<choose>
 				    		<when test=' comOrgId == "DKS"'>
 				    			<choose>
-					    			<when test="place1Cd != null and place1Cd != '' and place1Cd != '0001'">
+					    			<when test="place1Cd != null and place1Cd != ''">
 					    				AND P.PLACE1_CD = #{place1Cd}
 					    			</when>
 					    			<otherwise>
