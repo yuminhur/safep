@@ -230,9 +230,16 @@ export default {
 			if (place1Cd === '0001' || this.isSafetyEnvHeadTeam) {
 
 
+				if (this.userInfo.comOrgId == 'DKW') {
+					this.orgPopup.upOrgId = 'DKW';
+					this.orgPopup.upOrgNm = '동국씨엠';
+				} else {
+					this.orgPopup.upOrgId = 'DKS';
+					this.orgPopup.upOrgNm = '동국제강';
+				}
 
-				this.orgPopup.upOrgId = 'DKS';
-				this.orgPopup.upOrgNm = '동국제강';
+
+ 
 				/*
 				if (place1Cd === '0001' || this.isSafetyEnvHeadTeam) {
 						this.orgPopup.upOrgId = 'DKSM';
@@ -433,7 +440,7 @@ export default {
 			@close="ui.isRefusalReasonPopupOpen = false"
 		/>
 	</div>
-
+  
 	<!-- 상세 팝업 -->
 	<OrgPopup
 		v-if="ui.isOrgPopupOpen"

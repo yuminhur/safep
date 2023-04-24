@@ -73,7 +73,7 @@ export default {
 				//23.02.17. sujeong 지주사 전환
 				comOrgId: this.userInfo.comOrgId
 
-			};
+				};
 			this.doGet('/ses/cmon/searchOrgTree.sm', params).then(
 				(response) => {
 					this.orgList = response.data.rtnData;
@@ -96,7 +96,7 @@ export default {
 				tree.insert(data.upOrgId, data.orgId, data.orgNm);
 			});
 
-			console.log("tree=" + JSON.stringify((tree)));
+			//console.log("tree=" + JSON.stringify((tree)));
 			 
 			const arr = [tree.get()];
 			arr[0].selectable = false;
