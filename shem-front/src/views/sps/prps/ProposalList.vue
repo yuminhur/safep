@@ -125,7 +125,7 @@ export default {
 					this.commonCode.place1CdList,
 					this.userInfo.roleCd,
 					this.userInfo.comOrgId,
-					'N'
+					'Y'
 				),
 
 
@@ -599,7 +599,6 @@ export default {
 						option-label="cdNm"
 						option-value="cdVal"
 					/>
-					{{ this.userInfo.comOrgId }} /{{ this.userInfo.comOrgNm }}
 				</li>
 				<li style="width: 120px">
 					<span class="dot_text">라인</span><br />

@@ -1,7 +1,7 @@
 <template>
 	<div class="w1800 center strseevlref">
 		<div class="border_box_n" style="margin-bottom: 12px">
-			<div class="tit_d">직무스트레스 참고치 관리 > {{ this.userInfo.comOrgNm }}</div>
+			<div class="tit_d">직무스트레스 참고치 관리</div>
 			<ul class="input_lg search_area_a">
 				<li style="margin-right: 15px">
 					<span class="dot_text">참고치 구분</span>
@@ -19,7 +19,7 @@
 						class="p-inputtext-sm"
 						type="text"
 						v-model.trim="params.refNm"
-						placeholder="2022 공단 참고치"
+						placeholder="2023 공단 참고치"
 					/>
 				</li>
 				<li>

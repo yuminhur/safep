@@ -236,8 +236,10 @@ export default {
 		//사용자기본목록 조회
 		searchUserBaseList(isSearch) {
 			let $this = this;
- 
-			if (isSearch) {
+
+
+	 
+			if (isSearch) { 
 				$this.params.currentIndexBase = 0;
 				$this.params.firstBase = 0;
 				$this.codes.userBaseList = [];
@@ -255,6 +257,8 @@ export default {
 				//지주사전환.sujeong
 				comOrgId: $this.params.comOrgId,
 			};
+
+			 
 			$this
 				.doPost('/sys/stnd/userRoleMng/searchUserBaseList.sm', params)
 				.then(function (response) {

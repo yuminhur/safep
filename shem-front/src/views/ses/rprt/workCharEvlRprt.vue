@@ -47,8 +47,8 @@
 								<div class="search_area">
 									<!-- 시행 연도 제거 -->
 									<!-- <Dropdown v-model="params.srvyEnfcYy"     :options="codeList.srvyEnfcYyList"     optionLabel="cdNm"  selectedValue="''" optionValue="cdVal"  v-on:change="selectSrvyEnfcYy" placeholder="시행년도" /> -->		
-									<!--지주사전환,sujeong-->
-									{{ this.params.comOrgNm }} >
+									<!--지주사전환.sujeong 
+									{{ this.params.comOrgNm }} >-->
 									<Dropdown
 										v-model="params.srvyNo"
 										:options="codeList.srvyNmList"

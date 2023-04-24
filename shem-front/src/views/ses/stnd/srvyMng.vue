@@ -1,7 +1,7 @@
 <template>
 	<div class="w1800 center">
 		<div class="border_box_n">
-			<div class="tit_d">설문 관리 > {{ this.userInfo.comOrgNm }}</div>
+			<div class="tit_d">설문 관리</div>
 			<ul class="search_list srvymug">
 				<!--지주사전환.sujeong-->
 				<!--<li>

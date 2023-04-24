@@ -2,7 +2,7 @@
 	<div class="w1800 center srvytrgtmg">
 		<!-- 설문대상 조회 영역-->
 		<div class="border_box_n">
-			<div class="tit_d">설문 대상 관리  >  {{ this.params.comOrgNm }}</div>
+			<div class="tit_d">설문 대상 관리</div>
 			<ul class="input_lg search_area_a">
 				<!--지주사전환.sujeong-->
 				<!--<li>

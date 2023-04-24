@@ -126,7 +126,7 @@ export default {
 					this.commonCode.place1CdList,
 					this.userInfo.roleCd,
 					this.userInfo.comOrgId,
-					'N'
+					'Y'
 				),
 
 
@@ -523,8 +523,7 @@ export default {
 						option-label="cdNm"
 						option-value="cdVal"
 						placeholder="장소"
-					/>
-					{{ this.userInfo.comOrgId }} /{{ this.userInfo.comOrgNm }}
+					/> 
 				</li>
 				<li>
 					<span class="dot_text">라인</span><br />

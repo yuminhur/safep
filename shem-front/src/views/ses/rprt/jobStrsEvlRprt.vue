@@ -41,8 +41,8 @@
 									></Button>
 								</div>
 								<div class="search_area">
-									<!--지주사전환,sujeong-->
-									{{ this.params.comOrgNm }} >
+									<!--지주사전환.sujeong 
+									{{ this.params.comOrgNm }} >-->
 									<!-- 시행 연도 제거 -->
 									<!-- <Dropdown v-model="params.srvyEnfcYy"     :options="codeList.srvyEnfcYyList"     optionLabel="cdNm"   optionValue="cdVal"  placeholder="시행년도" v-on:change="selectSrvyEnfcYy"/> -->
 									<Dropdown

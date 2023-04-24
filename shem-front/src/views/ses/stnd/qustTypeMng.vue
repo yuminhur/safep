@@ -3,7 +3,7 @@
 		<div class="box_wrap">
 			<div class="left">
 				<div class="border_box" style="margin-bottom: 13px">
-					<div class="tit_d">질문 유형 관리 > {{ this.userInfo.comOrgNm }}</div>
+					<div class="tit_d">질문 유형 관리</div>
 					<ul class="input_lg qusttypemng">
 						<li style="margin-right: 15px">
 							<span class="dot_text">설문구분</span>

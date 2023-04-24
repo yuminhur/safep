@@ -44,8 +44,8 @@
 								<div class="search_area">
 									<!-- <Dropdown v-model="selectedSrvyEnfcYy"   :options="srvyEnfcYyList"      optionLabel="val"  @keyup.enter="enterKey()"/> -->
 									
-									<!--지주사전환.sujeong-->
-									{{ this.params.comOrgNm }} >
+									<!--지주사전환.sujeong 
+									{{ this.params.comOrgNm }} >-->
 
 									<Dropdown
 										v-model="selectedSrvyNm"

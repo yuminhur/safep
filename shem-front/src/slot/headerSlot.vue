@@ -102,7 +102,7 @@ export default {
 							>
 								사업장 신고현황 통계
 							</router-link>
-							<router-link   :to="{ name: 'ProposalList' }" >
+							<router-link  v-if="getComOrgId != 'DKH'" :to="{ name: 'ProposalList' }" >
 								나의 신고현황
 							</router-link>
 							<router-link :to="{ name: 'ProposalWholeList' }">

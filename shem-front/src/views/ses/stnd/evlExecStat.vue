@@ -2,7 +2,7 @@
 	<div class="wrap treetable_wrap">
 		<div class="wrap_cont">
 			<div class="border_box" style="margin-left: 0 !important">
-				<div class="tit_d">평가 실시 현황 및 이력 > {{ this.userInfo.comOrgNm }}</div>
+				<div class="tit_d">평가 실시 현황 및 이력</div>
 				<div class="wrap_chart">
 					<TreeTable
 						:resizableColumns="true"

@@ -44,6 +44,7 @@
 						</template>
 					</Column>
 					<template #empty>
+ 
 						{{ paging.noData }}
 					</template>
 				</DataTable>
@@ -86,7 +87,8 @@
 								:min="0"
 								:max="100"
 							></InputNumber>
-						</template>
+
+ 						</template>
 					</Column>
 					<template #empty>
 						{{ paging.noData }}
@@ -230,7 +232,7 @@ export default {
 							});
 							mDetl.valueList = valList;
 						});
-					}
+ 					}
 				});
 		},
 		//참고치상세 저장
@@ -246,9 +248,12 @@ export default {
 			}
 
 			let params = { refNo: $this.params.refNo, refDetlList: refDetlList };
+ 
 			$this
 				.doPost('/ses/stnd/jobStrsEvlRefMng/saveRefDetlList.ss', params)
 				.then(function (response) {
+
+					alert(response.data.rtnCd)
 					if (response.data.rtnCd == '00') {
 						$this.alert('저장되었습니다');
 					} else {

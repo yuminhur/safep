@@ -1,7 +1,7 @@
 <template>
 	<div class="w1800 center">
 		<div class="border_box_n">
-			<div class="tit_d">질문 관리 > {{ this.userInfo.comOrgNm }}</div>
+			<div class="tit_d">질문 관리</div>
 			<ul class="input_lg search_area_a">
 				<li style="margin-right: 15px">
 					<span class="dot_text">설문구분</span>
@@ -272,6 +272,8 @@ export default {
 		initData() {
 			let $this = this;
 			let srvyInfo = $this.WebUtil.getStorageData('srvyMngQust');
+
+		 
 			if (!!srvyInfo) {
 				$this.WebUtil.removeStorageData('srvyMngQust');
 				$this.params.srvyEnfcYy = srvyInfo.srvyEnfcYy;
@@ -358,7 +360,13 @@ export default {
 			}
 
 			$this.qustTypeList = [];
-	   
+
+			//지주사전환.sujeong
+			params.comOrgId = this.userInfo.comOrgId;
+
+
+
+			console.log("params===="+JSON.stringify(params))
 			$this
 				.doPost('/ses/stnd/qustMng/searchQustInfo.ss', params)
 				.then(function (response) {
@@ -531,7 +539,7 @@ export default {
 					$this.qustTypeList[idx].delList.splice(fidx, 1);
 				}
 			});
-		},
+		}, 
 	},
 	computed: {
 		isQustChng: function () {

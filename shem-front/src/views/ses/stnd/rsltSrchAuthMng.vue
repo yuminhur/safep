@@ -1,7 +1,7 @@
 <template>
 	<div class="w1800 center">
 		<div class="border_box_n">
-			<div class="tit_d">결과 조회 권한 관리  >  {{ this.params.comOrgNm }}</div>
+			<div class="tit_d">결과 조회 권한 관리</div>
 			<ul class="input_lg search_area_a rsltsrchauth">
 				<!-- 시행 연도 제거
                         <li>

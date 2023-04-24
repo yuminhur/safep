@@ -58,7 +58,7 @@ export default {
 			await this.initCodeList();
 			this.initData();
  
-		},
+		}, 
  
 
 		async initCodeList() {
