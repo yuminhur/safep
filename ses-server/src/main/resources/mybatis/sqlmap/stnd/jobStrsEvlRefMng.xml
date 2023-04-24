@@ -218,20 +218,74 @@
 	
 	<!--참고치상세 수정 -->
 	<update id="updateRefDetlData">
-		UPDATE SHEM_HEALTH.TB_SES_REF_DETL RD
-		SET
-			   RD.UPDATE_DT        = SYSDATE         --수정_일자
-			 , RD.UPDATE_USER_ID   = #{updateUserId} --수정자
-			  <if test = "valFr != null and valFr != '' ">
-		     , RD.VAL_FR           = ${valFr}        --값_FR</if>
-		      <if test = "valTo != null  and valTo != '' ">
-		     , RD.VAL_TO           = ${valTo}        --값_TO</if>
-		WHERE  1=1
-		AND    RD.REF_NO            = ${refNo}        --참고치_번호
-		AND    RD.QUST_TYPE_GRP_NO  = ${qustTypeGrpNo}--질문_유형_그룹_번호
-		AND    RD.SEX_CD            = #{sexCd}        --성별_코드
-		AND    RD.QUST_TYPE_CD      = #{qustTypeCd}   --질문_유형_코드
-		AND    RD.QUTY_DIV_CD       = #{qutyDivCd}    --사분위_구분_코드
-		 
+	
+		MERGE
+		INTO SHEM_HEALTH.TB_SES_REF_DETL RD
+		USING DUAL
+		ON (RD.REF_NO = ${refNo}
+		AND RD.QUST_TYPE_GRP_NO  = ${qustTypeGrpNo}  
+		AND RD.SEX_CD            = #{sexCd}
+		AND RD.QUST_TYPE_CD      = #{qustTypeCd}
+		AND RD.QUTY_DIV_CD       = #{qutyDivCd})
+		WHEN MATCHED THEN
+			UPDATE  
+			SET
+				   RD.UPDATE_DT        = SYSDATE         --수정_일자
+				 , RD.UPDATE_USER_ID   = #{updateUserId} --수정자
+				  <if test = "valFr != null and valFr != '' ">
+			     , RD.VAL_FR           = ${valFr}        --값_FR</if>
+			      <if test = "valTo != null  and valTo != '' ">
+			     , RD.VAL_TO           = ${valTo}        --값_TO</if>
+			WHERE  1=1
+			AND    RD.REF_NO            = ${refNo}        --참고치_번호
+			AND    RD.QUST_TYPE_GRP_NO  = ${qustTypeGrpNo}--질문_유형_그룹_번호
+			AND    RD.SEX_CD            = #{sexCd}        --성별_코드
+			AND    RD.QUST_TYPE_CD      = #{qustTypeCd}   --질문_유형_코드
+			AND    RD.QUTY_DIV_CD       = #{qutyDivCd}    --사분위_구분_코드			
+		WHEN NOT MATCHED THEN
+		INSERT (
+			RD.REF_NO
+			, RD.QUST_TYPE_GRP_NO
+			, RD.SEX_CD
+			, RD.QUST_TYPE_CD
+			, RD.QUTY_DIV_CD
+			, RD.VAL_FR
+			, RD.VAL_TO
+			, CREAT_DT
+			, CREAT_USER_ID
+			, UPDATE_DT
+			, UPDATE_USER_ID
+		) 
+		VALUES(
+             ${refNo}
+           , ${qustTypeGrpNo}
+           , #{sexCd}                                        
+           , #{qustTypeCd}                                
+ 		   , #{qutyDivCd}                                
+ 		   , ${valFr}                                
+ 		   , ${valTo}
+	       , SYSDATE                                 
+	       , #{creatUserId}                          
+	       , SYSDATE                                 
+	       , #{updateUserId}                 
+	       )  
+	       
+	      <!--
+	      UPDATE SHEM_HEALTH.TB_SES_REF_DETL RD
+			SET
+				   RD.UPDATE_DT        = SYSDATE         
+				 , RD.UPDATE_USER_ID   = #{updateUserId}
+				  <if test = "valFr != null and valFr != '' ">
+			     , RD.VAL_FR           = ${valFr}      </if>
+			      <if test = "valTo != null  and valTo != '' ">
+			     , RD.VAL_TO           = ${valTo}       </if>
+			WHERE  1=1
+			AND    RD.REF_NO            = ${refNo}        
+			AND    RD.QUST_TYPE_GRP_NO  = ${qustTypeGrpNo}
+			AND    RD.SEX_CD            = #{sexCd}       
+			AND    RD.QUST_TYPE_CD      = #{qustTypeCd}   
+			AND    RD.QUTY_DIV_CD       = #{qutyDivCd}          
+	      -->
+
 	</update>
 </mapper>
