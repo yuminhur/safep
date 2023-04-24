@@ -307,7 +307,7 @@
            ,'SYSTEM'      AS UPDATE_USER_ID
 	FROM    SHEM_MAIN.ORG_PERSON
 	WHERE   1 = 1
-	AND     ORG_NM  LIKE '%안전환경%' 
+	AND     ORG_NM  LIKE '%안전환경%' AND NOT SOCIAL_PER_ID = 'she.cmn' 
 	AND     USAGE_STATE = 'A'
 	AND     (COM_ORG_ID  = 'DKH' OR COM_ORG_ID  = 'DKS' OR COM_ORG_ID  = 'DKW')
     AND     MEM_TYPE_CD = 'EMP'
