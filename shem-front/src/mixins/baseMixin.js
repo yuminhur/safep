@@ -117,8 +117,7 @@ const baseMixin = {
 
 		//sujeong.지주사
 		async getCheckCodeList(cdGrp, arrayObject, roleCd, comOrgId, allAddYn) {
-			 
-			let params = {
+ 			let params = {
 				cdGrp: cdGrp,
 				roleCd: roleCd,
 				comOrgId: comOrgId,
@@ -165,18 +164,16 @@ const baseMixin = {
 								 
 							});
 						}
-						
-
-						arrayObject.unshift({ cdVal: 'ALL', cdNm: '전체' });
-						
-						if (typeof callback === 'function') {
-							callback(dataList);
-						}
 						if (allAddYn === 'Y') {
-							arrayObject.unshift({ cdVal: '', cdNm: '전체' });
+ 							arrayObject.unshift({ cdVal: 'ALL', cdNm: '전체' });
 						} else if (allAddYn === 'ALL') {
 							arrayObject.unshift({ cdVal: 'ALL', cdNm: '전체' });
 						}
+ 	
+						if (typeof callback === 'function') {
+							callback(dataList);
+						}
+					 
 					} else {
 						return arrayObject;
 					}
