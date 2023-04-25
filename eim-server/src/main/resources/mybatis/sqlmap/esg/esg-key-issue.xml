@@ -11,17 +11,26 @@
 			 , K.ORDER_NO
 			 , K.USE_YN
 			 , K.DEL_YN
-			 , K.CREATE_ID
+			 , K.CREATE_ID 
 			 , K.UPDATE_ID
+			 , C.COM_ORG_ID 
+		     , CASE WHEN C.COM_ORG_ID ='DKG' THEN '동국제강그룹'
+			   		WHEN C.COM_ORG_ID = 'DKH' THEN '동국홀딩스'
+			   		WHEN C.COM_ORG_ID = 'DKS' THEN '동국제강'
+			   		WHEN C.COM_ORG_ID = 'DKW' THEN '동국씨엠'
+			   		WHEN C.COM_ORG_ID = 'ITG' THEN '인터시스'
+			   		WHEN C.COM_ORG_ID = 'UNC' THEN '동국시스템즈'
+			   		WHEN C.COM_ORG_ID = 'FEI' THEN '페럼인프라'
+			 ELSE '동국제강그룹' END 	AS    COM_ORG_NM   
 		FROM SHEM_EIM.ESG_CATEGORY C
 			INNER JOIN SHEM_EIM.ESG_KEY_ISSUE K ON K.CATEGORY_SEQ = C.CATEGORY_SEQ
 		<where>
-			<if test="categorySeq != null">
+			<if test="categorySeq != null and categorySeq != 0">
 				C.CATEGORY_SEQ = #{categorySeq}
 			</if>
 			AND C.USE_YN = 'Y'
 			AND C.DEL_YN = 'N'
-			<if test="keyIssueSeq != null">
+			<if test="keyIssueSeq != null and keyIssueSeq != 0">
 				AND K.KEY_ISSUE_SEQ = #{keyIssueSeq}
 			</if>
 			<if test="keyIssueNm != null and keyIssueNm != ''">
@@ -32,6 +41,10 @@
 			</if>
 			<if test="delYn != null">
 				AND K.DEL_YN = #{delYn}
+			</if>
+			<!--지주사전환,sujeong-->
+		    <if test=' comOrgId == "DKS" || comOrgId == "DKW"'>
+		    	AND C.COM_ORG_ID= #{comOrgId}
 			</if>
 		</where>
 		ORDER BY C.ORDER_NO, C.CATEGORY_NM, K.ORDER_NO, K.KEY_ISSUE_NM

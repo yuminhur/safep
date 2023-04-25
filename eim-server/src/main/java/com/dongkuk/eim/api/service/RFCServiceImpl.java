@@ -1,5 +1,6 @@
 package com.dongkuk.eim.api.service;
 
+import com.dongkuk.eim.api.domain.ErpDkwVO;
 import com.dongkuk.eim.api.domain.ErpVO;
 import com.dongkuk.eim.api.domain.HrVO;
 import com.sap.conn.jco.JCoException;
@@ -27,9 +28,35 @@ public class RFCServiceImpl implements RFCService {
 
     @Autowired
     private ErpVO erpVO;
+    
+    @Autowired
+    private ErpDkwVO erpDkwVO;
+
+    
+    
+    private SapManager getSapDkwManager() throws JCoException, IOException {
+        log.debug("host/sysnr/lang/client/user/passwd={}/{}/{}/{}/{}/{}", erpDkwVO.getHost(), erpDkwVO.getSysnr(), erpDkwVO.getLang(), erpDkwVO.getClient(), erpDkwVO.getUser(), erpDkwVO.getPasswd());
+
+        return SapManager.builder()
+                .set(SapManagerBuilderOption.ASHOST, erpDkwVO.getHost())        // AS host
+                .set(SapManagerBuilderOption.SYSNR, erpDkwVO.getSysnr())        // system number
+                .set(SapManagerBuilderOption.LANG, erpDkwVO.getLang())        // language code
+                .set(SapManagerBuilderOption.CLIENT, erpDkwVO.getClient())    // client number
+                .set(SapManagerBuilderOption.USER, erpDkwVO.getUser())        // user
+                .set(SapManagerBuilderOption.PASSWD, erpDkwVO.getPasswd())    // password
+                .set(SapManagerBuilderOption.POOL_CAPACITY, "0")                    // Maximum number of idle connections kept open by the destination. A value of 0 has the effect that there is no connection pooling
+                .set(SapManagerBuilderOption.PEAK_LIMIT, "1000")                // Maximum number of active connections that can be created for a destination simultaneously
+                .set(SapManagerBuilderOption.EXPIRATION_TIME, "10000")
+                .build();
+    }
+
+    
+    
 
     private SapManager getSapManager() throws JCoException, IOException {
+        System.out.println("========================getSapManager시작=====================");
         log.debug("host/sysnr/lang/client/user/passwd={}/{}/{}/{}/{}/{}", erpVO.getHost(), erpVO.getSysnr(), erpVO.getLang(), erpVO.getClient(), erpVO.getUser(), erpVO.getPasswd());
+        System.out.println("========================getSapManager끝=====================");
 
         return SapManager.builder()
                 .set(SapManagerBuilderOption.ASHOST, erpVO.getHost())        // AS host
@@ -46,20 +73,31 @@ public class RFCServiceImpl implements RFCService {
 
     
     @Override
-    public List<Map<String, Object>> getSapinfoData(String years) {
+    public List<Map<String, Object>> getSapinfoData(Map<String, Object> param) {
     	List<Map<String, Object>> resultTable = null; 
-    	log.debug("years:{}", years);
+    	log.debug("years:{}", (String) param.get("years"));
     	
     	  try {
- 
-              // RFC 연결
-              SapManager sap = getSapManager();
+    		  // RFC 연결
+              SapManager sap = null;
+              
+              System.out.println("============================================="+param.get("comOrgId"));
+              
+              
+              
+    		  if(param.get("comOrgId").equals("DKS")) {
+    			   // RFC 연결
+                   sap = getSapManager();
+    		  }else{
+    			  sap = getSapDkwManager();
+    		  }
+            
 
               // RFC Function 호출
               SapFunction function = sap.getFunction("ZHR_1843");
 
               // SAP 사번 파라미터
-              function.getImportParameterList().setValue("I_DATE", years);
+              function.getImportParameterList().setValue("I_DATE", (String) param.get("years"));
 
              
               SapFunctionResult result = function.execute();
@@ -68,6 +106,11 @@ public class RFCServiceImpl implements RFCService {
  	 
               // print result table
               System.out.println("print SAP_RESULT_TABLE_NAME");
+              
+             
+               System.out.println("resultTable=="+resultTable.size());
+               System.out.println("resultTable.toString=="+resultTable.toString());
+              
               resultTable.forEach(row -> {
                   System.out.println("=============================================");
                   row.forEach( (key, value) -> System.out.println(key + " : " + value) );
@@ -178,5 +221,6 @@ public class RFCServiceImpl implements RFCService {
 
         return hrVO;
     }
+ 
 
 }

@@ -69,8 +69,34 @@ public class IndexController {
 
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
 		rtnMsg.setRtnData(rtnMap);
+		return rtnMsg; 
+	}
+	
+
+	// 인덱스별 데이터 관리 > 월별 저장.sujeong
+	@RequestMapping("/saveIndexMonthData.eim")
+	public RtnMsg<Map<String, Object>> saveIndexMonthData(@RequestBody Map<String, Object> param) throws BizException {
+		Map<String, Object> rtnMap = new HashMap<>();
+ 			
+		service.saveIndexMonthData((List<Map<String, Object>>) param.get("list"));
+
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+		rtnMsg.setRtnData(rtnMap);
+		return rtnMsg;
+	} 
+	
+	// 인덱스별 데이터 관리 > 월별 데이터 가져오기.sujeong
+	@RequestMapping("/getMonthDataList.eim")  
+	public RtnMsg<Map<String, Object>> getMonthDataList(@RequestBody Map<String, Object> param) throws BizException {
+		
+		Map<String, Object> rtnMap = new HashMap<>();
+		List<Map<String, Object>> list = service.getMonthDataList(param);
+ 		rtnMap.put("list", list); 
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+		rtnMsg.setRtnData(rtnMap);
 		return rtnMsg;
 	}
+ 
 
 	// 인덱스별 데이터 관리 > 연도별 데이터 조회
 	@RequestMapping("/getManagerIdByUserId.eim")
@@ -100,7 +126,7 @@ public class IndexController {
 		rtnMsg.setRtnData(rtnMap);
 		return rtnMsg;
 	}
-
+ 
 	// 인덱스별 데이터 관리 > 결재 완료 처리
 	@RequestMapping("/api/public/completeApprovalData.eim")
 	public RtnMsg<Map<String, Object>> completeApprovalData(@RequestBody Map<String, Object> param) throws BizException {
@@ -115,8 +141,8 @@ public class IndexController {
 	@RequestMapping("/getSapinfoData.eim")
 	public List<Map<String, Object>> getSapinfoData(@RequestBody Map<String, Object> param) throws BizException {
 		List<Map<String, Object>> resultTable = null;
- 		String years = (String) param.get("years");
- 		resultTable = service.getSapinfoData(years);
+ 		//String years = (String) param.get("years");
+ 		resultTable = service.getSapinfoData(param);
  	 
 		return resultTable;
 	}

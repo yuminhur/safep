@@ -11,6 +11,15 @@
 			 , C.DEL_YN
 			 , C.CREATE_ID
 			 , C.UPDATE_ID
+			 , C.COM_ORG_ID 
+		     , CASE WHEN C.COM_ORG_ID ='DKG' THEN '동국제강그룹'
+			   		WHEN C.COM_ORG_ID = 'DKH' THEN '동국홀딩스'
+			   		WHEN C.COM_ORG_ID = 'DKS' THEN '동국제강'
+			   		WHEN C.COM_ORG_ID = 'DKW' THEN '동국씨엠'
+			   		WHEN C.COM_ORG_ID = 'ITG' THEN '인터시스'
+			   		WHEN C.COM_ORG_ID = 'UNC' THEN '동국시스템즈'
+			   		WHEN C.COM_ORG_ID = 'FEI' THEN '페럼인프라'
+			 ELSE '동국제강그룹' END 	AS    COM_ORG_NM    		
 		FROM SHEM_EIM.ESG_CATEGORY C
 		<where>
 			<if test="categorySeq != null">
@@ -24,14 +33,18 @@
 			</if>
 			<if test="delYn != null">
 			AND C.DEL_YN = #{delYn}
+			</if>	
+			<!--지주사전환,sujeong-->
+		    <if test=' comOrgId == "DKS" || comOrgId == "DKW"'>
+		    	AND C.COM_ORG_ID= #{comOrgId}
 			</if>
 		</where>
 		ORDER BY C.ORDER_NO, C.CATEGORY_NM
 	</select>
 
 	<insert id="insertCategory" parameterType="MybatisMap">
-		INSERT INTO SHEM_EIM.ESG_CATEGORY (CATEGORY_SEQ, CATEGORY_NM, ORDER_NO, USE_YN, CREATE_ID)
-		VALUES (SHEM_EIM.SEQ_ESG_CATEGORY_CATEGORY_SEQ.NEXTVAL, #{categoryNm}, #{orderNo}, #{useYn}, #{createId})
+		INSERT INTO SHEM_EIM.ESG_CATEGORY (CATEGORY_SEQ, CATEGORY_NM, ORDER_NO, USE_YN, CREATE_ID, COM_ORG_ID )
+		VALUES (SHEM_EIM.SEQ_ESG_CATEGORY_CATEGORY_SEQ.NEXTVAL, #{categoryNm}, #{orderNo}, #{useYn}, #{createId}, #{comOrgId})
 	</insert>
 
 	<update id="updateCategory" parameterType="MybatisMap">

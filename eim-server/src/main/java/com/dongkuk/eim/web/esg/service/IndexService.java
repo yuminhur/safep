@@ -12,6 +12,9 @@ public interface IndexService {
     void saveIndexList(Map<String, Object> param) throws BizException;
 
     List<Map<String, Object>> getIndexYears(Map<String, Object> params) throws BizException;
+    
+    //월별인덱스 데이터 
+    List<Map<String, Object>> getIndexMonths(Map<String, Object> params) throws BizException;
 
     void saveIndexData(List<Map<String, Object>> list, List<String> years) throws BizException;
 
@@ -21,9 +24,15 @@ public interface IndexService {
 
     void completeApprovalData(Map<String, Object> param) throws BizException;
 
-    List<Map<String, Object>> getSapinfoData(String years) throws BizException;
+    List<Map<String, Object>> getSapinfoData(Map<String, Object> param) throws BizException;
 
     //sap 데이터 저장(인사)
     void saveSapDataList(List<Map<String, Object>> param) throws BizException;
+    
+    //인덱스별 데이터 관리 > 월별 저장.sujeong
+    void saveIndexMonthData(List<Map<String, Object>> list) throws BizException;
+    
+    // 인덱스별 데이터 관리 > 월별 데이터 가져오기.sujeong
+    List<Map<String, Object>> getMonthDataList(Map<String, Object> param) throws BizException;
 
 }

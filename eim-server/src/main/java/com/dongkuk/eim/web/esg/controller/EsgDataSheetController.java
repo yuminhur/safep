@@ -25,124 +25,156 @@ import java.util.stream.Collectors;
 @RequestMapping("/esg")
 public class EsgDataSheetController {
 
-    @Autowired
-    private YearService yearService;
+	@Autowired
+	private YearService yearService;
 
-    @Autowired
-    private CategoryService categoryService;
+	@Autowired
+	private CategoryService categoryService;
 
-    @Autowired
-    private IndexService indexService;
+	@Autowired
+	private IndexService indexService;
 
-    @Autowired
-    private CommonCodeService commonCodeService;
+	@Autowired
+	private CommonCodeService commonCodeService;
 
-    @Autowired
-    private FileService fileService;
+	@Autowired
+	private FileService fileService;
 
-    @Autowired
-    private UserRoleMngService userRoleMngService;
+	@Autowired
+	private UserRoleMngService userRoleMngService;
 
-    @RequestMapping("/api/public/getDataSheetInfo.eim")
-    public RtnMsg<Map<String, Object>> getDataSheetInfo(@RequestBody Map<String, Object> params) throws BizException {
-        Map<String, Object> paramMap = new HashMap<>();
+	// 인덱스별 데이터 관리 > 월별 데이터 가져오기.sujeong
+	@RequestMapping("/api/public/getMonthDataList.eim")
+	public RtnMsg<Map<String, Object>> getMonthDataList(@RequestBody Map<String, Object> param) throws BizException {
 
-        paramMap.put("announceYn", "Y");
-        paramMap.put("useYn", "Y");
-        List<Map<String, Object>> years = yearService.getYears(paramMap);
+		Map<String, Object> rtnMap = new HashMap<>();
+		List<Map<String, Object>> list = indexService.getMonthDataList(param);
+		rtnMap.put("list", list);
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+		rtnMsg.setRtnData(rtnMap);
+		return rtnMsg;
+	}
 
-        paramMap = new HashMap<>();
-        paramMap.put("useYn", "Y");
-        paramMap.put("delYn", "N");
-        List<Map<String, Object>> categories = categoryService.getCategories(paramMap);
+	@RequestMapping("/api/public/getDataSheetInfo.eim")
+	public RtnMsg<Map<String, Object>> getDataSheetInfo(@RequestBody Map<String, Object> params) throws BizException {
+		Map<String, Object> paramMap = new HashMap<>();
 
-        paramMap = new HashMap<>();
-        paramMap.put("parentCodeId", "UNIT");
-        List<Map<String, Object>> unitCodes = commonCodeService.getCodeList(paramMap);
+		paramMap.put("announceYn", "Y");
+		paramMap.put("useYn", "Y");
+		paramMap.put("comOrgId", params.get("comOrgId"));
+		List<Map<String, Object>> years = yearService.getYears(paramMap);
 
-        paramMap = new HashMap<>();
-        paramMap.put("useYn", "Y");
-        paramMap.put("delYn", "N");
-        List<Map<String, Object>> indexList = indexService.getIndexList(paramMap);
+		paramMap = new HashMap<>();
+		paramMap.put("useYn", "Y");
+		paramMap.put("delYn", "N");
+		paramMap.put("comOrgId", params.get("comOrgId"));
+		List<Map<String, Object>> categories = categoryService.getCategories(paramMap);
 
-        paramMap = new HashMap<>();
-        List<Integer> paramIndexSeq = indexList.stream().map(m -> Integer.valueOf(m.get("indexSeq").toString())).collect(Collectors.toList());
-        List<String> paramYears = years.stream().map(m -> (String) m.get("year")).collect(Collectors.toList());
-        paramMap.put("indexSeqs", paramIndexSeq);
-        paramMap.put("years", paramYears);
-        List<Map<String, Object>> indexYears = indexService.getIndexYears(paramMap);
+		paramMap = new HashMap<>();
+		paramMap.put("parentCodeId", "UNIT");
+		List<Map<String, Object>> unitCodes = commonCodeService.getCodeList(paramMap);
 
-        paramMap = new HashMap<>();
-        paramMap.put("fileGroupCodeCd", "ESG_INDEX");
-        paramMap.put("useYn", "Y");
-        paramMap.put("delYn", "N");
-        List<Map<String, Object>> files = fileService.getFiles(paramMap);
+		paramMap = new HashMap<>();
+		paramMap.put("useYn", "Y");
+		paramMap.put("delYn", "N");
+		paramMap.put("comOrgId", params.get("comOrgId"));
 
-        Map<String, Object> rtnMap = new HashMap<>();
-        rtnMap.put("years", years);
-        rtnMap.put("categories", categories);
-        rtnMap.put("indexList", indexList);
-        rtnMap.put("indexYears", indexYears);
-        rtnMap.put("unitCodes", unitCodes);
-        rtnMap.put("files", files);
+		List<Map<String, Object>> indexList = indexService.getIndexList(paramMap);
 
-        RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
-        rtnMsg.setRtnData(rtnMap);
-        return rtnMsg;
-    }
+		paramMap = new HashMap<>();
+		List<Integer> paramIndexSeq = indexList.stream().map(m -> Integer.valueOf(m.get("indexSeq").toString()))
+				.collect(Collectors.toList());
+		List<String> paramYears = years.stream().map(m -> (String) m.get("year")).collect(Collectors.toList());
+		paramMap.put("indexSeqs", paramIndexSeq);
+		paramMap.put("years", paramYears);
 
-    // EIM Guide 화면 > 관리자 여부 판별
-    @GetMapping("/api/public/getIsAdmin.eim")
-    public RtnMsg<Map<String, Object>> getDataSheetInfo(@RequestParam String encUserId) throws BizException {
-        RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+		paramMap.put("comOrgId", params.get("comOrgId"));
+		List<Map<String, Object>> indexYears = indexService.getIndexYears(paramMap);
 
-        Map<String, Object> rtnMap = new HashMap<>();
-        rtnMap.put("isAdmin", userRoleMngService.getIsAdmin(encUserId));
+		// 월별인덱스 데이터
+		paramMap = new HashMap<>();
+		List<Integer> paramIndexForMonthDataSeq = indexList.stream()
+				.map(m -> Integer.valueOf(m.get("indexSeq").toString())).collect(Collectors.toList());
+		List<String> paramYearsForMonthData = years.stream().map(m -> (String) m.get("year"))
+				.collect(Collectors.toList());
+		paramMap.put("indexSeqs", paramIndexForMonthDataSeq);
+		paramMap.put("years", paramYearsForMonthData);
 
-        rtnMsg.setRtnData(rtnMap);
-        return rtnMsg;
-    }
-    
-    
-    
-    @RequestMapping("/api/public/getHrdIndexList.eim")
-    public RtnMsg<Map<String, Object>> getHrdIndexList(@RequestBody Map<String, Object> params) throws BizException {
-        Map<String, Object> paramMap = new HashMap<>();
+		paramMap.put("comOrgId", params.get("comOrgId"));
+		List<Map<String, Object>> indexMonths = indexService.getIndexMonths(paramMap);
 
-        
-        
-        paramMap = new HashMap<>();
-        paramMap.put("useYn", "Y");
-        paramMap.put("delYn", "N");
-        
-  
-        List<Map<String, Object>> indexList = indexService.getIndexList(paramMap);
+		paramMap = new HashMap<>();
+		paramMap.put("fileGroupCodeCd", "ESG_INDEX");
+		paramMap.put("useYn", "Y");
+		paramMap.put("delYn", "N");
+		List<Map<String, Object>> files = fileService.getFiles(paramMap);
 
-   
-        Map<String, Object> rtnMap = new HashMap<>();
- 
-        rtnMap.put("indexList", indexList);
-    
+		Map<String, Object> rtnMap = new HashMap<>();
+		rtnMap.put("years", years);
+		rtnMap.put("categories", categories);
+		rtnMap.put("indexList", indexList);
+		rtnMap.put("indexYears", indexYears);
+		rtnMap.put("unitCodes", unitCodes);
+		rtnMap.put("files", files);
 
-        RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
-        rtnMsg.setRtnData(rtnMap);
-        return rtnMsg;
-    }
-    
-     
-    
-    //sap 데이터 저장(인사)
-    @RequestMapping("/api/public/saveSapDataList.eim")
-    public RtnMsg<Map<String, Object>> saveSapDataList(@RequestBody List<Map<String, Object>> params) throws BizException {
-     
-    	indexService.saveSapDataList(params);
+		rtnMap.put("indexMonths", indexMonths);
+
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+		rtnMsg.setRtnData(rtnMap);
+		return rtnMsg;
+	}
+
+	// EIM Guide 화면 > sujeong.지주사.회사 코드 조회
+	@GetMapping("/api/public/getIsComOrgId.eim")
+	public RtnMsg<Map<String, Object>> getIsComOrgId(@RequestParam String encUserId) throws BizException {
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+
+		Map<String, Object> rtnMap = new HashMap<>();
+		rtnMap.put("comOrgId", userRoleMngService.getIsComOrgId(encUserId));
+
+		rtnMsg.setRtnData(rtnMap);
+		return rtnMsg;
+	}
+
+	// EIM Guide 화면 > 관리자 여부 판별
+	@GetMapping("/api/public/getIsAdmin.eim")
+	public RtnMsg<Map<String, Object>> getDataSheetInfo(@RequestParam String encUserId) throws BizException {
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+
+		Map<String, Object> rtnMap = new HashMap<>();
+		rtnMap.put("isAdmin", userRoleMngService.getIsAdmin(encUserId));
+
+		rtnMsg.setRtnData(rtnMap);
+		return rtnMsg;
+	}
+
+	@RequestMapping("/api/public/getHrdIndexList.eim")
+	public RtnMsg<Map<String, Object>> getHrdIndexList(@RequestBody Map<String, Object> params) throws BizException {
+		Map<String, Object> paramMap = new HashMap<>();
+
+		paramMap = new HashMap<>();
+		paramMap.put("useYn", "Y");
+		paramMap.put("delYn", "N");
+
+		List<Map<String, Object>> indexList = indexService.getIndexList(paramMap);
+
+		Map<String, Object> rtnMap = new HashMap<>();
+
+		rtnMap.put("indexList", indexList);
+
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+		rtnMsg.setRtnData(rtnMap);
+		return rtnMsg;
+	}
+
+	// sap 데이터 저장(인사)
+	@RequestMapping("/api/public/saveSapDataList.eim")
+	public RtnMsg<Map<String, Object>> saveSapDataList(@RequestBody List<Map<String, Object>> params)
+			throws BizException {
+
+		indexService.saveSapDataList(params);
 		return new RtnMsg<>();
-    
-    }
-    
-    
-    
-    
-    
+
+	}
 
 }

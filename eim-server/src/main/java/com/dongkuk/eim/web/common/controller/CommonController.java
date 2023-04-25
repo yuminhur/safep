@@ -23,7 +23,9 @@ public class CommonController {
 	private CommonService service;
 
 	@RequestMapping("/common/getOrgTree.eim")
-	public RtnMsg getOrgTree(Map<String, String> params) throws BizException {
+	public RtnMsg getOrgTree(@RequestBody Map<String, String> params) throws BizException {
+		
+  
 		List<Map<String, String>> orgTree = service.getOrgTree(params);
 		RtnMsg vo = new RtnMsg();
 		vo.setRtnData(orgTree);
@@ -38,7 +40,7 @@ public class CommonController {
 		vo.setRtnData(orgTree);
 
 		return vo;
-	}
+	} 
 
 	@RequestMapping("/cmon/code/searchCmonCdList.eim")
 	public RtnMsg searchCmonCdList(@RequestBody Map<String, String> params) throws BizException {

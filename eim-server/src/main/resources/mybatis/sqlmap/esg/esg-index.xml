@@ -28,16 +28,26 @@
 				I.DEL_YN,
 				I.CREATE_ID,
 				I.UPDATE_ID,
-				I.INDEX_ID
+				I.INDEX_ID,
+				C.COM_ORG_ID, 
+		        CASE WHEN C.COM_ORG_ID ='DKG' THEN '동국제강그룹'
+			   		WHEN C.COM_ORG_ID = 'DKH' THEN '동국홀딩스'
+			   		WHEN C.COM_ORG_ID = 'DKS' THEN '동국제강'
+			   		WHEN C.COM_ORG_ID = 'DKW' THEN '동국씨엠'
+			   		WHEN C.COM_ORG_ID = 'ITG' THEN '인터시스'
+			   		WHEN C.COM_ORG_ID = 'UNC' THEN '동국시스템즈'
+			   		WHEN C.COM_ORG_ID = 'FEI' THEN '페럼인프라'
+			 	ELSE '동국제강그룹' END 	AS    COM_ORG_NM,
+			 	I.REGISTER_TYPE 
 		FROM SHEM_EIM.ESG_CATEGORY C
 			INNER JOIN SHEM_EIM.ESG_KEY_ISSUE K ON K.CATEGORY_SEQ = C.CATEGORY_SEQ AND K.USE_YN = 'Y' AND K.DEL_YN = 'N'
 			INNER JOIN SHEM_EIM.ESG_INDEX I ON I.KEY_ISSUE_SEQ = K.KEY_ISSUE_SEQ
 		<where>
-			<if test="categorySeq != null">
+			<if test="categorySeq != null and categorySeq != 0">
 				C.CATEGORY_SEQ = #{categorySeq}
 			</if>
 			AND (C.USE_YN = 'Y' AND C.DEL_YN = 'N')
-			<if test="keyIssueSeq != null">
+			<if test="keyIssueSeq != null and keyIssueSeq != 0">
 				AND K.KEY_ISSUE_SEQ = #{keyIssueSeq}
 			</if>
 			<if test="indexSeq != null">
@@ -56,6 +66,17 @@
 			<if test="delYn != null">
 				AND I.DEL_YN = #{delYn}
 			</if>
+			<!--지주사전환,sujeong-->
+			<if test=' comOrgId == "DKS" || comOrgId == "DKW"'>
+				 <choose>
+				 	<when test=' comOrgId == "DKS"'>
+				 	  AND C.COM_ORG_ID= #{comOrgId} AND (I.INDEX_NM NOT LIKE '%부산%' AND I.INDEX_NM NOT LIKE '%도성%')
+				 	</when>
+			 	    <otherwise>
+	                  AND C.COM_ORG_ID= #{comOrgId} AND (I.INDEX_NM NOT LIKE '%포항%' AND I.INDEX_NM NOT LIKE '%인천%' AND I.INDEX_NM NOT LIKE '%신평%' AND I.INDEX_NM NOT LIKE '%당진%')
+	                </otherwise>
+				 </choose>
+			</if>
 		</where>
 		ORDER BY C.ORDER_NO, K.ORDER_NO, I.ORDER_NO
 	</select>
@@ -70,33 +91,34 @@
 			APPROVAL_YN, USE_YN, CREATE_ID, INDEX_ID
 		) VALUES (
 			#{newIndexSeq}, #{keyIssueSeq}, TRIM(#{indexNm}), TRIM(#{indexDesc}),
-			#{unitCodeCd}, NVL(#{dataType}, 'TXT'), TRIM(#{linkUrl}), #{orderNo}, #{orgId},
+			#{unitCodeCd},  NVL(#{dataType}, 'TXT'), TRIM(#{linkUrl}), #{orderNo}, #{orgId},
 			#{approvalYn}, #{useYn}, #{userId}, #{indexId}
 		)
 	</insert>
 
 	<update id="updateIndex">
 		UPDATE SHEM_EIM.ESG_INDEX
-		SET INDEX_NM     = TRIM(#{indexNm}),
-			INDEX_DESC   = TRIM(#{indexDesc}),
-			UNIT_CODE_CD = #{unitCodeCd},
-			LINK_URL     = TRIM(#{linkUrl}),
-			ORDER_NO     = #{orderNo},
-			ORG_ID       = #{orgId},
-			USE_YN       = #{useYn},
-			DEL_YN       = #{delYn},
-			UPDATE_DT    = CURRENT_TIMESTAMP,
-			UPDATE_ID    = #{userId}
+		SET INDEX_NM    	= TRIM(#{indexNm}),
+			INDEX_DESC   	= TRIM(#{indexDesc}),
+			UNIT_CODE_CD 	= #{unitCodeCd},
+			LINK_URL     	= TRIM(#{linkUrl}),
+			ORDER_NO     	= #{orderNo},
+			ORG_ID       	= #{orgId},
+			USE_YN       	= #{useYn},
+			DEL_YN       	= #{delYn},
+			UPDATE_DT    	= CURRENT_TIMESTAMP,
+			UPDATE_ID    	= #{userId} 
 		WHERE INDEX_SEQ = #{indexSeq}
 	</update>
 
 	<!-- 인덱스별 데이터 관리 > 데이터 타입 수정 -->
 	<update id="updateIndexForIndexData">
 		UPDATE SHEM_EIM.ESG_INDEX
-		SET DATA_TYPE = #{dataType},
+		SET DATA_TYPE = NVL(#{dataType}, 'TXT'),
 			LINK_URL  = TRIM(#{linkUrl}),
 			UPDATE_DT = CURRENT_TIMESTAMP,
-			UPDATE_ID = #{userId}
+			UPDATE_ID = #{userId},
+			REGISTER_TYPE   = #{registerType}
 		WHERE INDEX_SEQ = #{indexSeq}
 	</update>
 
@@ -107,8 +129,7 @@
 			UPDATE_DT = CURRENT_TIMESTAMP,
 			UPDATE_ID = #{drafterId}
 		WHERE INDEX_SEQ IN
-		<foreach item="item" index="index" collection="approvalIndexSeqs"
-				 open="(" separator="," close=")">
+		<foreach item="item" index="index" collection="approvalIndexSeqs" open="(" separator="," close=")">
 			#{item}
 		</foreach>
 	</update>
@@ -121,8 +142,7 @@
 			UPDATE_DT = CURRENT_TIMESTAMP,
 			UPDATE_ID = #{drafterId}
 		WHERE INDEX_SEQ IN
-		<foreach item="item" index="index" collection="approvalNewIndexSeqs"
-				 open="(" separator="," close=")">
+		<foreach item="item" index="index" collection="approvalNewIndexSeqs" open="(" separator="," close=")">
 			#{item}
 		</foreach>
 	</update>
@@ -140,20 +160,46 @@
 				Y.INDEX_SEQ = #{indexSeq}
 			</if>
 			<if test="indexSeqs != null">
-				<foreach item="item" index="index" collection="indexSeqs"
-						 open="AND Y.INDEX_SEQ IN (" separator="," close=")">
+				<foreach item="item" index="index" collection="indexSeqs" open="AND Y.INDEX_SEQ IN (" separator="," close=")">
 					#{item}
 				</foreach>
 			</if>
 			<if test="years != null">
-				<foreach item="item" index="index" collection="years"
-						 open="AND Y.YEAR IN (" separator="," close=")">
+				<foreach item="item" index="index" collection="years" open="AND Y.YEAR IN (" separator="," close=")">
 					#{item}
 				</foreach>
 			</if>
 		</where>
 		ORDER BY Y.INDEX_SEQ, Y.YEAR
 	</select>
+
+	<!--월별인덱스 데이터-->
+	<select id="getIndexMonths" resultType="MybatisMap">
+		SELECT 
+		 		M.INDEX_SEQ,
+				M.YEAR,
+				M.MONTH,
+				M.DATA_TEXT,
+				M.CREATE_ID,
+				M.UPDATE_ID
+		 FROM ESG_INDEX_MONTH M
+		<where>
+			<if test="indexSeq != null">
+				M.INDEX_SEQ = #{indexSeq}
+			</if>
+			<if test="indexSeqs != null">
+				<foreach item="item" index="index" collection="indexSeqs" open="AND M.INDEX_SEQ IN (" separator="," close=")">
+					#{item}
+				</foreach>
+			</if>
+			<if test="years != null">
+				<foreach item="item" index="index" collection="years" open="AND M.YEAR IN (" separator="," close=")">
+					#{item}
+				</foreach>
+			</if>
+		</where>
+	</select>
+
 
 	<insert id="insertIndexYear">
 		INSERT INTO SHEM_EIM.ESG_INDEX_YEAR (INDEX_SEQ, YEAR, DATA_TEXT, CREATE_ID)
@@ -176,6 +222,64 @@
 		  AND YEAR = #{year}
 	</update>
 
+	<!--인덱스별 데이터 관리 > 월별 저장.sujeong-->
+	<update id="saveIndexMonth">
+		MERGE
+		INTO SHEM_EIM.ESG_INDEX_MONTH M
+		USING DUAL
+		ON (M.INDEX_SEQ = #{indexSeq} AND M.YEAR = #{year} AND M.MONTH = #{month})
+		WHEN MATCHED THEN
+			UPDATE
+			SET M.DATA_TEXT = TRIM(#{dataText}),
+				M.UPDATE_DT = CURRENT_TIMESTAMP,
+				M.UPDATE_ID = #{userId},
+				M.DATA_TYPE = #{dataType},
+				M.CRUD = #{crud}
+		WHEN NOT MATCHED THEN
+			INSERT (M.INDEX_SEQ, M.YEAR, M.MONTH, M.DATA_TEXT, M.DATA_TYPE, M.CREATE_ID, M.CRUD)
+			VALUES (#{indexSeq}, #{year}, #{month}, TRIM(#{dataText}), #{dataType}, #{userId}, #{crud})
+	</update>
+
+	<!--인덱스별 데이터 관리 > 월별 데이터 가져오기.sujeong-->
+	<select id="getMonthDataList" resultType="MybatisMap">
+		SELECT  
+			M.INDEX_SEQ
+			, M.YEAR
+			, M.MONTH
+			, M.DATA_TEXT
+			, M.DATA_TYPE
+			, M.CRUD
+		FROM SHEM_EIM.ESG_INDEX_MONTH M
+		WHERE M.INDEX_SEQ = #{indexSeq}
+	</select>
+
+	<!--월별 저장시 연도별 데이터 삭제처리 -->
+	<update id="updateIndexDataForMonthData">
+	 	UPDATE SHEM_EIM.ESG_INDEX
+		SET DATA_TYPE = #{dataType},
+			LINK_URL  = '',
+			UPDATE_DT = CURRENT_TIMESTAMP,
+			UPDATE_ID = #{userId},
+			REGISTER_TYPE   = 'M'
+		WHERE INDEX_SEQ = #{indexSeq}
+	</update>
+	<update id="updateYearDataForMonthData">
+	 	UPDATE SHEM_EIM.ESG_INDEX_YEAR
+		SET DATA_TEXT = '',
+			UPDATE_DT = CURRENT_TIMESTAMP,
+			UPDATE_ID = #{userId}
+		WHERE INDEX_SEQ = #{indexSeq}
+	</update>
+	<select id="getRegisterType" resultType="String">
+		SELECT  
+			REGISTER_TYPE
+		FROM SHEM_EIM.ESG_INDEX
+		WHERE INDEX_SEQ = #{indexSeq}
+	</select>
+	<delete id="deleteMonthData">
+		DELETE FROM SHEM_EIM.ESG_INDEX_MONTH M WHERE INDEX_SEQ =  #{indexSeq}
+	</delete>
+
 	<update id="saveIndexYear">
 		MERGE
 		INTO SHEM_EIM.ESG_INDEX_YEAR Y
@@ -191,6 +295,7 @@
 			VALUES (#{indexSeq}, #{year}, TRIM(#{dataText}), #{userId})
 	</update>
 
+
 	<update id="updateSapDataList">
 		UPDATE SHEM_EIM.ESG_INDEX_YEAR
 		SET DATA_TEXT = TRIM(#{indexValue}),
@@ -200,7 +305,7 @@
 		  AND INDEX_SEQ = #{indexSeq}
 	</update>
 
-	<select id="getIndexyearCnt"  resultType="int">
+	<select id="getIndexyearCnt" resultType="int">
 		SELECT count(*) FROM SHEM_EIM.ESG_INDEX_YEAR  WHERE YEAR = #{year} AND INDEX_SEQ = #{indexSeq}
 	</select>
 

@@ -8,7 +8,16 @@
 			   ANNOUNCE_YN,
 			   USE_YN,
 			   CREATE_ID,
-			   UPDATE_ID
+			   UPDATE_ID,
+			   COM_ORG_ID,
+		       CASE WHEN COM_ORG_ID ='DKG' THEN '동국제강그룹'
+			   		WHEN COM_ORG_ID = 'DKH' THEN '동국홀딩스'
+			   		WHEN COM_ORG_ID = 'DKS' THEN '동국제강'
+			   		WHEN COM_ORG_ID = 'DKW' THEN '동국씨엠'
+			   		WHEN COM_ORG_ID = 'ITG' THEN '인터시스'
+			   		WHEN COM_ORG_ID = 'UNC' THEN '동국시스템즈'
+			   		WHEN COM_ORG_ID = 'FEI' THEN '페럼인프라'
+			   		ELSE '동국제강그룹' END 	AS    COM_ORG_NM 
 		FROM SHEM_EIM.ESG_YEAR
 		<where>
 			<if test="year != null">
@@ -20,6 +29,10 @@
 			<if test="useYn != null">
 				AND USE_YN = #{useYn}
 			</if>
+			<!--지주사전환,sujeong-->
+		    <if test=' comOrgId == "DKS" || comOrgId == "DKW"'>
+		    	AND COM_ORG_ID= #{comOrgId}
+			</if>
 		</where>
 		ORDER BY YEAR
 	</select>
@@ -28,7 +41,7 @@
 		MERGE
 		INTO SHEM_EIM.ESG_YEAR Y
 		USING DUAL
-		ON (Y.YEAR = #{year})
+		ON (Y.YEAR = #{year} AND Y.COM_ORG_ID= #{comOrgId})
 		WHEN MATCHED THEN
 			UPDATE
 			SET Y.ANNOUNCE_YN = #{announceYn}

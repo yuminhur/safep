@@ -9,5 +9,6 @@ public interface RFCService
 {
 	HrVO getHrInfo(String empNo);
 
-	List<Map<String, Object>> getSapinfoData(String years);
+
+	List<Map<String, Object>> getSapinfoData(Map<String, Object> param);
 }

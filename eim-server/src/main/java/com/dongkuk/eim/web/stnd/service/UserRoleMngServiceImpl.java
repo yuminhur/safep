@@ -111,5 +111,13 @@ public class UserRoleMngServiceImpl implements UserRoleMngService {
 
         return (int) dao.selectOne("user.countAdminUserByUserId", decUserId) > 0;
     }
+    
+    
+    
+    // EIM Guide 화면 > sujeong.지주사.회사 코드 조회
+    public String getIsComOrgId(String encUserId) throws BizException{
+    	 return dao.selectOne("user.getIsComOrgId", encUserId);
+    };
+    
 
 }

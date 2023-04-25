@@ -26,5 +26,9 @@ public interface UserRoleMngService {
 
     // 관리자 여부 판별
     boolean getIsAdmin(String encUserId) throws BizException;
+    
+    
+    String getIsComOrgId(String encUserId) throws BizException;
+    
 
 }
