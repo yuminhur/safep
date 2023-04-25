@@ -147,6 +147,11 @@ export default {
 			]);
 		},
 		async initData() {
+
+			if (this.userInfo.workArea != '') {
+				this.userInfo.prpsPlace1Cd = this.userInfo.workArea
+			}
+
 			this.searchParam.place1Cd = this.userInfo.prpsPlace1Cd;
 			this.searchParam.size = this.paging.rowCount;
  

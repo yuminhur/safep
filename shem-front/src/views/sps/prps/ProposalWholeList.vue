@@ -70,7 +70,7 @@ export default {
 	},
 	watch: {
 		'searchParam.place1Cd'(cd) {
-			if (cd !== 'ALL') {
+ 			if (cd !== 'ALL') {
 				this.ui.places2Options = this.commonCode.place2CdList.filter((o) => {
 					return o.cdVal === 'ALL' || o.filtVal1 === cd;
 				});
@@ -95,11 +95,7 @@ export default {
 			}
 		},
 
-
-
-
 		async init() {
-
  			await this.initCodeList();
 			await this.initData();
 			await this.getList();
@@ -160,9 +156,15 @@ export default {
 			]);
 		},
 		async initData() {
+ 
+			if (this.userInfo.workArea != '') {
+				this.userInfo.prpsPlace1Cd = this.userInfo.workArea
+			}
+
 			this.searchParam.place1Cd = this.userInfo.prpsPlace1Cd;
 			this.searchParam.size = this.paging.rowCount;
 		},
+
 		// 목록 조회
 		async getList(page = 1) {
 			const p = {
@@ -685,7 +687,7 @@ export default {
 						text-align: center;
 					" />
 				<PColumn field="actionDt" style="width: 7%" />
-				<template #empty>
+				<template #empty> 
 					<div
 						class="nodata_alret"
 						style="background-color: #fff; margin-top: 20px"
