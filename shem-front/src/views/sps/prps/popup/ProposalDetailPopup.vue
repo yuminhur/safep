@@ -451,7 +451,6 @@ export default {
 		:org-id="item.actionOrgId"
 		:org-nm="item.actionOrgNm"
 		:com-org-id="item.comOrgId"
-
 		@select="updateActionUser"
 		@close="ui.isOrgPersonPopupOpen = false"
 	/>

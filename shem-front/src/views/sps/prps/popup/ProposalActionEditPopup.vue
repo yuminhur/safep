@@ -464,12 +464,13 @@ export default {
 			@close="ui.isRefusalReasonPopupOpen = false"
 		/>
 	</div>
-
+ 
 	<!-- 조치자 변경 팝업 -->
 	<ActionUserPopup
 		v-if="ui.isOrgPersonPopupOpen"
 		:org-id="item.actionOrgId"
 		:org-nm="item.actionOrgNm"
+		:com-org-id="item.comOrgId"
 		@select="updateActionUser"
 		@close="ui.isOrgPersonPopupOpen = false"
 	/>

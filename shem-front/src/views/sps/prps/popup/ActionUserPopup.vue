@@ -41,15 +41,13 @@ export default {
 			this.getTreeData();
 		},
 		getTreeData() {
-			
-			const params = {
+ 			const params = {
 				//orgId: this.orgId,
 				// place1Cd: '01300',
 				comOrgId: this.comOrgId
 
 			};
-
- 			this.doGet('/ses/cmon/searchOrgPersonTree.sm', params).then(
+  			this.doGet('/ses/cmon/searchOrgPersonTree.sm', params).then(
 				(response) => {
 					let personList = response.data.rtnData;
 					personList = personList.filter(
