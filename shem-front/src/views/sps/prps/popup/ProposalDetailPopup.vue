@@ -61,7 +61,7 @@ export default {
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						this.item = response.data.rtnData.detail;
-						console.log("this.item)==="+JSON.stringify( this.item));
+						//console.log(JSON.stringify( this.item));
 					} else {
 						this.alert(response.data.rtnMsg);
 					}
