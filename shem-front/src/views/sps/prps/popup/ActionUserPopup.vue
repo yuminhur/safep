@@ -12,6 +12,12 @@ export default {
 			type: String,
 			required: true,
 		},
+
+		comOrgId: {
+			type: String,
+			required: true,
+		},
+
 	},
 	emits: ['select', 'close'],
 	data() {
@@ -28,18 +34,22 @@ export default {
 	},
 	methods: {
 		init() {
-			if (this.orgId) {
+ 			if (this.orgId) {
 				this.expandedKeys['_' + this.orgId] = true;
 			}
 
 			this.getTreeData();
 		},
 		getTreeData() {
+			
 			const params = {
-				// orgId: this.orgId,
+				//orgId: this.orgId,
 				// place1Cd: '01300',
+				comOrgId: this.comOrgId
+
 			};
-			this.doGet('/ses/cmon/searchOrgPersonTree.sm', params).then(
+
+ 			this.doGet('/ses/cmon/searchOrgPersonTree.sm', params).then(
 				(response) => {
 					let personList = response.data.rtnData;
 					personList = personList.filter(

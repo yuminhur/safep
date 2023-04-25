@@ -61,7 +61,7 @@ export default {
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						this.item = response.data.rtnData.detail;
-						console.log(this.item);
+						console.log("this.item)==="+JSON.stringify( this.item));
 					} else {
 						this.alert(response.data.rtnMsg);
 					}
@@ -152,7 +152,7 @@ export default {
 		async updateActionOrg(list) {
 
 
-			alert(JSON.stringify (list))
+			//alert(JSON.stringify (list))
 			//const orgId = list[0].upOrgId;
 			//const orgNm = list[0].upOrgNm;
 
@@ -226,9 +226,8 @@ export default {
  
 
 			const place1Cd = this.item.place1Cd;
- 		 
+ 
 			if (place1Cd === '0001' || this.isSafetyEnvHeadTeam) {
-
 
 				if (this.userInfo.comOrgId == 'DKW') {
 					this.orgPopup.upOrgId = 'DKW';
@@ -238,8 +237,6 @@ export default {
 					this.orgPopup.upOrgNm = '동국제강';
 				}
 
-
- 
 				/*
 				if (place1Cd === '0001' || this.isSafetyEnvHeadTeam) {
 						this.orgPopup.upOrgId = 'DKSM';
@@ -439,8 +436,7 @@ export default {
 			@refuse="refuse"
 			@close="ui.isRefusalReasonPopupOpen = false"
 		/>
-	</div>
-  
+	</div>  
 	<!-- 상세 팝업 -->
 	<OrgPopup
 		v-if="ui.isOrgPopupOpen"
@@ -454,6 +450,8 @@ export default {
 		v-if="ui.isOrgPersonPopupOpen"
 		:org-id="item.actionOrgId"
 		:org-nm="item.actionOrgNm"
+		:com-org-id="item.comOrgId"
+
 		@select="updateActionUser"
 		@close="ui.isOrgPersonPopupOpen = false"
 	/>
