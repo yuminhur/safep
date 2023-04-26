@@ -39,7 +39,8 @@
     <sql id="searchUserBase">
         WITH "_TMP" AS (  
         SELECT OP.DISPLAY_NAME                       AS USER_NM --사용자_명
-             , OU.UNIT_FULL_NAME                     AS ORG_NM  --부서_명
+             --, OU.UNIT_FULL_NAME                     AS ORG_NM  --부서_명
+             , SUBSTRING(UNIT_FULL_NAME, 1, INSTR(UNIT_FULL_NAME, ';',1.1) -1)  AS ORG_NM 
              , (SELECT OJ.NAME
                 FROM SHEM_MAIN.ORG_JOBTITLE OJ
                 WHERE OJ.USAGE_STATE = 'A'
@@ -179,7 +180,8 @@
     <!-- 사용자 기본 정보 조회 -->
     <select id="selectUserInfo" resultType="MybatisMap">
         SELECT OP.DISPLAY_NAME                       AS USER_NM --사용자_명
-             , OU.UNIT_FULL_NAME                     AS ORG_NM  --부서_명
+             --, OU.UNIT_FULL_NAME                     AS ORG_NM  --부서_명
+             , SUBSTRING(UNIT_FULL_NAME, 1, INSTR(UNIT_FULL_NAME, ';',1.1) -1)  AS ORG_NM 
              , (SELECT OJ.NAME
                 FROM SHEM_MAIN.ORG_JOBTITLE OJ
                 WHERE OJ.USAGE_STATE = 'A'
