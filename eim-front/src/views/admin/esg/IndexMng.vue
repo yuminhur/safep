@@ -15,6 +15,8 @@ import PTextarea from 'primevue/textarea';
 import PDialog from 'primevue/dialog';
 import OrgTree from '@/components/common/popup/OrgTree';
 
+import { SessionUtil } from '@/utils/sessionUtil';
+
 export default {
 	components: {
 		InputText,
@@ -57,6 +59,15 @@ export default {
 					val: '아니오',
 				},
 			],
+
+			//지주사전환.sujeong
+			codes: {
+				companysCdList: [], //지주사
+			},
+			params: {
+				comOrgId: 'ALL',
+			}
+
 		};
 	},
 	computed: {
@@ -86,6 +97,11 @@ export default {
 		modifiedIndexList() {
 			return this.indexList.filter((o) => 'CUD'.includes(o.crud));
 		},
+
+		//지주사전환.sujeong
+		userInfo() {
+			return SessionUtil.getUserInfo();
+		},
 	},
 	watch: {
 		categorySeq() {
@@ -102,8 +118,29 @@ export default {
 		async init() {
 			this.unitCodeCds = await this.getCommonCodes('UNIT');
 			await this.getOrgTree();
+
+			//지주사전환.sujeong
+			this.initCodesList();
+
 			await this.getCategories();
+ 
 		},
+
+		
+		//지주사전환.sujeong
+		initCodesList() {
+			let $this = this;
+			$this.getCompanysCdList($this.codes.companysCdList);
+
+			$this.params.comOrgId= $this.codes.companysCdList[0].cdVal
+		},
+
+		//지주사전환.sujeong
+		selectComOrgId() {
+			let $this = this;
+			this.getCategories();
+ 		},
+
 		// 단위 공통코드 조회
 		async getUnitCodeCds() {
 			const p = {
@@ -126,7 +163,14 @@ export default {
 		},
 		// 부서 목록 조회
 		async getOrgTree() {
-			this.doPostJson('/common/getOrgTree.eim', {}).then(
+
+			const params = {
+				//지주사분리.sujeong
+				comOrgId: this.userInfo.comOrgId,
+			}
+
+		 	 
+			 this.doPostJson('/common/getOrgTree.eim', params).then(
 				(response) => {
 					this.orgList = response.data.rtnData;
 				},
@@ -134,7 +178,8 @@ export default {
 					console.log(error);
 				},
 			);
-		},
+
+ 		},
 		getRowObject() {
 			return {
 				crud: 'C',
@@ -156,20 +201,53 @@ export default {
 				createId: this.userId,
 				updateId: null,
 				userId: this.userId,
+
+				comOrgNm: this.userInfo.comOrgId,
 			};
 		},
 		// 카테고리 목록 조회
 		async getCategories() {
+
+			
+			//지주사관리.sujeong
+			let comOrgId = '';
+
+			if ((this.params.comOrgId == '' || this.params.comOrgId == 'ALL') && this.userInfo.comOrgId != "DKH") {
+				comOrgId = this.userInfo.comOrgId;
+			} else if (this.params.comOrgId == 'DKS' && this.userInfo.comOrgId == 'DKW') {
+				comOrgId = this.userInfo.comOrgId;
+			} else {
+				comOrgId = this.params.comOrgId;
+			}
+ 
 			const p = {
 				useYn: 'Y',
 				delYn: 'N',
+				//지주사분리.sujeong
+				comOrgId: comOrgId,
 			};
 			await this.doPostJson('/esg/getCategories.eim', p).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						const list = response.data.rtnData.list;
-						this.categories = list;
-						this.categorySeq = list[0].categorySeq;
+						//this.categories = list;
+						this.categories = [];
+						if (this.params.comOrgId == "ALL") {
+							this.categories.push({ categorySeq: 0, categoryNm: '전체' });
+
+							list.forEach((o) => {
+								this.categories.push({
+									categorySeq: o.categorySeq,
+									categoryNm: o.categoryNm,
+								});
+							});
+
+							this.categorySeq = this.categories[0].categorySeq;
+
+						} else {
+							this.categories = list;
+							this.categorySeq = list[0].categorySeq;
+						}
 					} else {
 						this.alert(response.data.rtnMsg);
 					}
@@ -183,10 +261,12 @@ export default {
 		},
 		// 키 이슈 목록 조회
 		async getKeyIssues() {
-			const p = {
+   			const p = {
 				categorySeq: this.categorySeq,
 				useYn: 'Y',
 				delYn: 'N',
+				//지주사분리.sujeong
+				comOrgId: this.userInfo.comOrgId,
 			};
 			await this.doPostJson('/esg/getKeyIssues.eim', p).then(
 				(response) => {
@@ -211,7 +291,11 @@ export default {
 				keyIssueSeq: this.keyIssueSeq,
 				indexNm: this.searchParam.indexNm,
 				delYn: 'N',
+				//지주사분리.sujeong
+				comOrgId: this.userInfo.comOrgId,
 			};
+
+ 
 			await this.doPostJson('/esg/getIndexList.eim', p).then(
 				(response) => {
 					this.noDataBase = '';
@@ -228,6 +312,7 @@ export default {
 							});
 							this.indexList = list;
 						} else {
+							alert('조회된 데이터가 없습니다.')
 							this.noDataBase = '조회된 데이터가 없습니다.';
 						}
 					} else {
@@ -294,6 +379,8 @@ export default {
 			const param = {
 				indexList: this.modifiedIndexList,
 			};
+
+			
 			await this.doPostJson('/esg/saveIndexList.eim', param).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
@@ -374,15 +461,15 @@ export default {
 		// 주관부서 선택 팝업
 		openOrgPopup(row) {
 			this.orgPopupRow = row;
+ 
 			this.isOpenOrgPopup = true;
 		},
 		closeOrgPopup() {
 			this.isOpenOrgPopup = false;
 		},
 		selectOrg() {
-			this.changeRowState(this.orgPopupRow);
-
-			this.orgPopupRow.orgId = this.selectedOrgs[0].orgId;
+ 			this.changeRowState(this.orgPopupRow);
+ 			this.orgPopupRow.orgId = this.selectedOrgs[0].orgId;
 			this.orgPopupRow.orgNm = this.selectedOrgs[0].orgNm;
 			this.closeOrgPopup();
 		},
@@ -395,6 +482,18 @@ export default {
 		<div class="border_box_n">
 			<div class="tit_d">인덱스 관리</div>
 			<div class="input_lg">
+				<span v-if="this.userInfo.comOrgId == 'DKH'"  class="dot_text">지주사구분</span>
+					<Dropdown v-if="this.userInfo.comOrgId == 'DKH'" 
+						type="text"
+						class="p-inputtext-sm mr-2"
+						v-model="params.comOrgId"
+						:options="codes.companysCdList"
+						option-value="cdVal"
+						option-label="cdNm"
+						scroll-height="300px"
+						style="width: 14em"
+						@change="selectComOrgId"
+					/>
 				<span class="dot_text">카테고리</span>
 				<Dropdown
 					v-model="categorySeq"
@@ -421,7 +520,7 @@ export default {
 		</div>
 
 		<div class="border_box" style="height: calc(100vh - 345px)">
-			<div class="header_btns" style="text-align: right">
+			<div v-if="this.userInfo.comOrgId != 'DKH'"  class="header_btns" style="text-align: right">
 				<a href="#none" class="table_icons" @click.prevent="addRow()"
 					><i class="pi pi-plus"></i
 				></a>
@@ -434,7 +533,8 @@ export default {
 				<DataTable :value="indexList" @row-reorder="onRowReorder">
 					<ColumnGroup type="header">
 						<Row>
-							<Column style="width: 3%" />
+							<Column header="지주사" style="width: 5rem" />
+							<!--<Column style="width: 3%" />
 							<Column style="width: 3%">
 								<template #header>
 									<Checkbox
@@ -443,9 +543,9 @@ export default {
 										:disabled="!newList.length"
 									/>
 								</template>
-							</Column>
+							</Column>-->
 							<Column header="상태" style="width: 3%" />
-							<Column header="카테고리명" style="width: 8%" />
+							<Column header="카테고리명" style="width: 5%" />
 							<Column header="키 이슈명" style="width: 8%" />
 							<Column header="인덱스명" style="width: 14%" />
 							<Column header="Index 정의 및 참고사항" style="width: 22%" />
@@ -456,7 +556,7 @@ export default {
 							<Column header="수정자" style="width: 8%" />
 						</Row>
 					</ColumnGroup>
-					<Column
+					<!--<Column
 						:row-reorder="true"
 						header-style="width: 3rem"
 						:reorderable-column="false"
@@ -471,7 +571,8 @@ export default {
 								:binary="true"
 							/>
 						</template>
-					</Column>
+					</Column>-->
+					<Column field="comOrgNm" />
 					<Column field="crud" style="color: red">
 						<template #body="row">
 							{{ getStateText(row.data) }}
@@ -482,7 +583,14 @@ export default {
 					<Column field="keyIssueNm" />
 					<Column field="indexNm">
 						<template #body="row">
-							<InputText
+							<InputText  v-if="this.userInfo.comOrgId == 'DKH'" readonly="readonly"
+								v-model="row.data.indexNm"
+								class="p-inputtext-sm"
+								type="text"
+								maxlength="100"
+								@change="changeRowState(row.data)"
+							/>
+							<InputText  v-else
 								v-model="row.data.indexNm"
 								class="p-inputtext-sm"
 								type="text"
@@ -493,7 +601,15 @@ export default {
 					</Column>
 					<Column field="indexDesc">
 						<template #body="row">
-							<PTextarea
+							<PTextarea v-if="this.userInfo.comOrgId == 'DKH'" readonly
+								v-model="row.data.indexDesc"
+								:auto-resize="true"
+								rows="1"
+								cols="30"
+								maxlength="1000"
+								@change="changeRowState(row.data)"
+							/>
+							<PTextarea v-else
 								v-model="row.data.indexDesc"
 								:auto-resize="true"
 								rows="1"
@@ -505,7 +621,17 @@ export default {
 					</Column>
 					<Column field="unitCodeCd">
 						<template #body="row">
-							<Dropdown
+							<Dropdown v-if="this.userInfo.comOrgId == 'DKH'" disabled
+								v-model="row.data.unitCodeCd"
+								class="p-inputtext-sm"
+								type="text"
+								:options="unitCodeCds"
+								option-value="codeCd"
+								option-label="codeNm"
+								placeholder="선택"
+								@change="changeRowState(row.data)"
+							/>
+							<Dropdown v-else
 								v-model="row.data.unitCodeCd"
 								class="p-inputtext-sm"
 								type="text"
@@ -519,14 +645,27 @@ export default {
 					</Column>
 					<Column :exportable="false">
 						<template #body="row">
-							<InputText
+							<InputText v-if="this.userInfo.comOrgId == 'DKH'" readonly
 								v-model="row.data.orgNm"
 								class="p-inputtext-sm txtbx-margin"
 								type="text"
 								disabled
 								style="width: 12em"
 							/>
-							<PButton
+							<InputText v-else
+								v-model="row.data.orgNm"
+								class="p-inputtext-sm txtbx-margin"
+								type="text"
+								disabled
+								style="width: 12em"
+							/>
+
+							<PButton v-if="this.userInfo.comOrgId == 'DKH'" disabled
+								label="선택"
+								class="p-button-sm p-button-secondary p-button-outlined"
+								@click="openOrgPopup(row.data)"
+							/>
+							<PButton v-else
 								label="선택"
 								class="p-button-sm p-button-secondary p-button-outlined"
 								@click="openOrgPopup(row.data)"
@@ -535,7 +674,16 @@ export default {
 					</Column>
 					<Column field="useYn">
 						<template #body="row">
-							<Dropdown
+							<Dropdown v-if="this.userInfo.comOrgId == 'DKH'" disabled
+								v-model="row.data.useYn"
+								class="p-inputtext-sm"
+								type="text"
+								:options="ynCdList"
+								option-value="key"
+								option-label="val"
+								@change="changeRowState(row.data)"
+							/>
+							<Dropdown v-else
 								v-model="row.data.useYn"
 								class="p-inputtext-sm"
 								type="text"
@@ -553,7 +701,7 @@ export default {
 					</template>
 				</DataTable>
 			</div>
-			<a href="#none" class="btn_save" @click.prevent="saveIndexList()">저장</a>
+			<a v-if="this.userInfo.comOrgId != 'DKH'"  href="#none" class="btn_save" @click.prevent="saveIndexList()">저장</a>
 		</div>
 	</div>
 

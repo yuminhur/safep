@@ -20,9 +20,8 @@ const baseMixin = {
 			//지주사전환.sujeong
 			companysCd: [
  				{ 'cdVal': "DKS", 'cdNm': "동국제강", 'sortOrd': "1"},
-				{ 'cdVal': "DKW", 'cdNm': "동국씨엠", 'sortOrd': "2" }
-				
-			], 
+				{ 'cdVal': "DKW", 'cdNm': "동국씨엠", 'sortOrd': "2" },
+ 			], 
 
 
 
@@ -97,7 +96,6 @@ const baseMixin = {
 
 		//지주사전환.sujeong
 		getCompanysCdList(arrayObject) {
- 	 
 			if (Array.isArray(arrayObject)) {
 				
 				this.companysCd.forEach((o) => {
@@ -107,7 +105,7 @@ const baseMixin = {
 						sortOrd: o.sortOrd,
  					});
 				});
-				arrayObject.unshift({ cdVal: 'ALL', cdNm: '전체' });								
+				//arrayObject.unshift({ cdVal: 'ALL', cdNm: '전체' });								
 			}
 		},
 

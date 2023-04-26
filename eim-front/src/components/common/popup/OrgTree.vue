@@ -2,6 +2,8 @@
 import Tree from 'primevue/tree';
 import Trees from '@/utils/TreeNode.js';
 
+import { SessionUtil } from '@/utils/sessionUtil';
+
 export default {
 	components: {
 		Tree,
@@ -19,6 +21,12 @@ export default {
 			selectedKeys: {},
 			expandedKeys: { DKS: true },
 		};
+	},
+	computed: {
+	//지주사전환.sujeong
+		userInfo() {
+			return SessionUtil.getUserInfo();
+		},	
 	},
 	watch: {
 		selectedKeys(v) {
@@ -41,7 +49,13 @@ export default {
 			this.getOrgTree();
 		},
 		getOrgTree() {
-			const params = {};
+
+			
+			const params = {
+				//지주사분리.sujeong
+				comOrgId: this.userInfo.comOrgId,
+			}
+
 			this.doPostJson('/common/getOrgTree.eim', params).then(
 				(response) => {
 					this.orgList = response.data.rtnData;
@@ -53,7 +67,16 @@ export default {
 			);
 		},
 		setOrgs(rawDataList) {
-			let tree = new Trees('DKS', '동국제강');
+			let tree = null;
+			const comOrgId = this.userInfo.comOrgId
+			if (comOrgId == 'DKS') {
+				tree = new Trees('DKS', '동국제강');
+			} else if (comOrgId == 'DKW') {
+				tree =new Trees('DKW', '동국씨엠');
+			} else {
+				tree = new Trees('DKH', '동국홀딩스');
+			}
+ 
 			rawDataList.forEach((data) => {
 				tree.insert(data.upOrgId, data.orgId, data.orgNm);
 			});

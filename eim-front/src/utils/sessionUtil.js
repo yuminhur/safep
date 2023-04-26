@@ -61,7 +61,7 @@ export const SessionUtil = {
 		window.localStorage.setItem(key, JSON.stringify(obj));
 	},
 	getLocalStorageData(key, useCache) {
-		var nowTime = new Date().getTime();
+ 		var nowTime = new Date().getTime();
 		var dataObj = JSON.parse(window.localStorage.getItem(key));
 
 		if (dataObj == null) {

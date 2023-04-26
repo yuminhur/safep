@@ -5,7 +5,7 @@ export default {
 	install(app, options) {
 		// 로그인
 		app.config.globalProperties.$login = function (param) {
-			if (param.userId === '') {
+ 			if (param.userId === '') {
 				this.alert('아이디를 입력해 주세요.');
 				return false;
 			}
@@ -21,8 +21,30 @@ export default {
 						const menuList = response.data.rtnData.menuAuthList;
 						this.userInfo = userInfo;
 						this.menuList = menuList;
-
 						SessionUtil.setUserInfo(userInfo);
+						 
+					 
+						//지주사관리.sujeong
+						menuList.forEach((item) => {
+
+							if (item.menuCd == "I600") {
+								
+								if (userInfo.comOrgId == "DKS") {
+									item.menuUrl = "/public/dksEsgDataSheet"
+								}else if(userInfo.comOrgId == "DKW"){
+									item.menuUrl = "/public/dkwEsgDataSheet"
+								} else {
+									item.menuUrl = "/public/esgDataSheet"
+								}
+							}
+
+	
+						});
+
+
+							//console.log("menuList=" + JSON.stringify(menuList))
+						
+
 						SessionUtil.setMenuAuthList(menuList);
 						this.$store.commit(types.ROLE_CD, userInfo.roleCd);
 						this.$store.commit(types.USER_ID, userInfo.userId);
@@ -30,6 +52,15 @@ export default {
 						this.$store.commit(types.MENU_LIST, menuList);
 
 						this.$router.replace('/esg/dataMng');
+						//sujeong.지주사전환
+						/*if (this.userInfo.comOrgId == 'DKS') {
+							this.$router.replace('/esg/dksdataMng');
+						} else if(this.userInfo.comOrgId == 'DKW') {
+							this.$router.replace('/esg/dkwdataMng');
+						} else {
+							this.$router.replace('/esg/dataMng');
+						}*/
+		 
 					} else {
 						this.alert(response.data.rtnMsg);
 					}

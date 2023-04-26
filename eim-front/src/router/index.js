@@ -47,9 +47,9 @@ const router = createRouter({
 });
 
 router.beforeEach((to, from, next) => {
-	// console.log(from.path + '->' + to.path);
+	//console.log(from.path + '->' + to.path);
 	// console.log(to);
-
+ 
 	if (!to.matched.some((data) => data.meta)) {
 		alert('라우트 정보에 메타정보를 입력하시기 바랍니다.');
 		next(false);
@@ -57,10 +57,13 @@ router.beforeEach((to, from, next) => {
 
 	const record = to.matched.find((data) => data.meta.requiresAuth);
 	if (record) {
+		 
 		if (SessionUtil.getToken()) {
 			// 권한체크
 			const menuList = SessionUtil.getMenuAuthList();
-			if (!menuList || menuList.length === 0) {
+
+			//console.log("menuList="+JSON.stringify(menuList))
+ 			if (!menuList || menuList.length === 0) {
 				ComUtil.clearSession();
 				next({
 					name: 'login',

@@ -12,6 +12,8 @@ import ColumnGroup from 'primevue/columngroup';
 import Column from 'primevue/column';
 import Checkbox from 'primevue/checkbox';
 
+import { SessionUtil } from '@/utils/sessionUtil';
+
 export default {
 	components: {
 		InputText,
@@ -27,6 +29,7 @@ export default {
 			searchParam: {
 				categoryNm: '',
 				delYn: 'N',
+				comOrgId: '',
 			},
 			categories: [],
 			noDataBase: '',
@@ -40,6 +43,14 @@ export default {
 					val: '아니오',
 				},
 			],
+			
+			//지주사전환.sujeong
+			codes: {
+				companysCdList: [], //지주사
+			},
+			params: {
+				comOrgId: 'ALL',
+			}
 		};
 	},
 	computed: {
@@ -58,6 +69,12 @@ export default {
 				this.newList.forEach((o) => (o.chkYn = b ? 'Y' : 'N'));
 			},
 		},
+
+		//지주사전환.sujeong
+		userInfo() {
+			return SessionUtil.getUserInfo();
+		},
+
 	},
 	watch: {},
 	mounted() {
@@ -66,7 +83,20 @@ export default {
 	methods: {
 		init() {
 			this.getList();
+			//지주사전환.sujeong
+			this.initCodesList();
 		},
+		//지주사전환.sujeong
+		initCodesList() {
+			let $this = this;
+			$this.getCompanysCdList($this.codes.companysCdList);
+		},
+		
+		//지주사전환.sujeong
+		selectComOrgId() {
+			let $this = this;
+ 		},
+
 		getRowObject() {
 			return {
 				crud: 'C',
@@ -81,7 +111,16 @@ export default {
 			};
 		},
 		async getList() {
-			await this.doPostJson('/esg/getCategories.eim', this.searchParam).then(
+			//지주사관리.sujeong
+			let userInfo = SessionUtil.getUserInfo();
+
+ 			if ((this.params.comOrgId == '' || this.params.comOrgId == 'ALL') && this.userInfo.comOrgId != "DKH") {
+				this.searchParam.comOrgId = userInfo.comOrgId;
+			} else {
+				this.searchParam.comOrgId = this.params.comOrgId;
+			}
+		 
+ 			await this.doPostJson('/esg/getCategories.eim', this.searchParam).then(
 				(response) => {
 					this.noDataBase = '';
 
@@ -94,7 +133,8 @@ export default {
 							});
 							this.categories = list;
 						} else {
-							this.noDataBase = '조회된 데이터가 없습니다.';
+							alert("조회된 데이터가 없습니다.");
+ 							this.noDataBase = '조회된 데이터가 없습니다.';
 						}
 					} else {
 						this.alert(response.data.rtnMsg);
@@ -114,10 +154,14 @@ export default {
 				return false;
 			}
 
+			let userInfo = SessionUtil.getUserInfo();
+			
 			this.categories.forEach((o, i) => {
 				o.orderNo = i + 1;
 				if (o.crud === 'U') o.updateId = this.userId;
+				o.comOrgId = userInfo.comOrgId;
 			});
+ 
 
 			await this.doPostJson('/esg/saveCategories.eim', this.categories).then(
 				(response) => {
@@ -164,7 +208,19 @@ export default {
 	<div class="w1000 center">
 		<div class="border_box_n">
 			<div class="tit_d">카테고리 관리</div>
-			<div class="input_lg">
+				<div class="input_lg">
+					<span v-if="this.userInfo.comOrgId == 'DKH'"  class="dot_text">지주사구분</span>
+						<Dropdown v-if="this.userInfo.comOrgId == 'DKH'" 
+							type="text"
+							class="p-inputtext-sm mr-2"
+							v-model="params.comOrgId"
+							:options="codes.companysCdList"
+							option-value="cdVal"
+							option-label="cdNm"
+							scroll-height="300px"
+							style="width: 14em"
+							@change="selectComOrgId"
+						/>
 				<span class="dot_text">카테고리명</span>
 				<InputText
 					type="text"
@@ -177,7 +233,7 @@ export default {
 		</div>
 
 		<div class="border_box" style="height: calc(100vh - 345px)">
-			<div class="header_btns" style="text-align: right">
+			<div v-if="this.userInfo.comOrgId != 'DKH'" class="header_btns" style="text-align: right">
 				<a href="#none" class="table_icons" @click.prevent="addRow()"
 					><i class="pi pi-plus"></i
 				></a>
@@ -190,7 +246,8 @@ export default {
 				<DataTable :value="categories" @row-reorder="onRowReorder">
 					<ColumnGroup type="header">
 						<Row>
-							<Column style="width: 4rem" />
+							<Column header="지주사" style="width: 5rem" />
+							<!--<Column style="width: 4rem" /> 
 							<Column style="width: 4rem">
 								<template #header>
 									<Checkbox
@@ -199,15 +256,15 @@ export default {
 										:disabled="!newList.length"
 									/>
 								</template>
-							</Column>
+							</Column>-->
 							<Column header="카테고리명" />
 							<Column header="사용여부" style="width: 8rem" />
 							<Column header="등록자" style="width: 8rem" />
 							<Column header="수정자" style="width: 8rem" />
 						</Row>
 					</ColumnGroup>
-					<Column :row-reorder="true" :reorderable-column="false" />
-					<Column>
+					<!--<Column :row-reorder="true" :reorderable-column="false" />-->
+					<!--<Column>
 						<template #body="row">
 							<Checkbox
 								v-model="row.data.chkYn"
@@ -217,11 +274,18 @@ export default {
 								:binary="true"
 							/>
 						</template>
-					</Column>
+					</Column>-->
 					<!-- <Column field="categorySeq" header="번호"></Column>-->
+					<Column field="comOrgNm" />
 					<Column field="categoryNm">
 						<template #body="row">
-							<InputText
+							<InputText  v-if="this.userInfo.comOrgId == 'DKH'" readonly
+								v-model="row.data.categoryNm"
+								class="p-inputtext-sm"
+								type="text"
+								maxlength="20"
+							/>
+							<InputText v-else
 								v-model="row.data.categoryNm"
 								class="p-inputtext-sm"
 								type="text"
@@ -231,7 +295,15 @@ export default {
 					</Column>
 					<Column field="useYn">
 						<template #body="row">
-							<Dropdown
+							<Dropdown v-if="this.userInfo.comOrgId == 'DKH'" disabled
+								v-model="row.data.useYn"
+								class="p-inputtext-sm"
+								type="text"
+								:options="ynCdList"
+								option-value="key"
+								option-label="val"
+							/>
+							<Dropdown v-else 
 								v-model="row.data.useYn"
 								class="p-inputtext-sm"
 								type="text"
@@ -248,7 +320,7 @@ export default {
 					</template>
 				</DataTable>
 			</div>
-			<a href="#none" class="btn_save" @click.prevent="saveList()">저장</a>
+			<a v-if="this.userInfo.comOrgId != 'DKH'"  href="#none" class="btn_save" @click.prevent="saveList()">저장</a>
 		</div>
 	</div>
 </template>

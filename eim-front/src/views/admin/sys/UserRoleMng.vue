@@ -5,6 +5,8 @@ import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
 // import Row from 'primevue/row';
 
+import { SessionUtil } from '@/utils/sessionUtil';
+
 export default {
 	components: {
 		InputText,
@@ -26,6 +28,9 @@ export default {
 				userNm: '', //사용자_명
 				orgNm: '', //소속_명
 				roleCd: '', //역할_코드
+				//지주사전환.sujeong
+				comOrgId: '', //지주사
+				comOrgNm: '',
 			},
 			codes: {
 				userBaseList: [], //사용자_기본_목록
@@ -34,9 +39,17 @@ export default {
 				selectUserData: [], //선택_사용자_데이터
 				selectRoleData: [], //선택_역할_데이터
 				deleteList: [], //삭제_목록
+				//지주사전환.sujeong
+				companysCdList: [], //지주사
 			},
 		};
 	},
+	computed: {
+		//지주사전환.sujeong
+		userInfo() {
+			return SessionUtil.getUserInfo();
+		},
+	},	
 	mounted() {
 		this.init();
 	},
@@ -47,6 +60,13 @@ export default {
 		initCodesList() {
 			this.searchUserBaseList(); //사용자_기본_목록
 			this.searchRoleCdList(); //역할_코드_목록
+
+
+			//지주사전환.sujeong
+			let $this = this;
+ 			$this.getCompanysCdList($this.codes.companysCdList);
+
+
 		},
 		//사용자기본목록 조회
 		searchUserBaseList(isSearch = true) {
@@ -65,11 +85,16 @@ export default {
 				userNm: this.params.userNm,
 				orgNm: this.params.orgNm,
 				roleCd: this.params.roleCd,
+				//지주사분리.sujeong
+				comOrgId: this.params.comOrgId,
 			};
+		 
 			this.doPostJson('/sys/userRoleMng/searchUserBaseList.eim', params).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						this.codes.userBaseList = response.data.rtnData.resultList;
+
+						console.log("this.codes.userBaseList="+JSON.stringify(this.codes.userBaseList))
 						this.codes.userBaseList.forEach((item) => {
 							item['crud'] = 'C';
 						});
@@ -236,6 +261,13 @@ export default {
 				<div class="border_box" style="margin-bottom: 13px">
 					<div class="tit_d">사용자 역할 관리</div>
 					<ul class="input_lg qusttypemng">
+						<!--지주사전환,sujeong	-->	
+						<li>
+							<span class="dot_text">지주사</span>
+							<Dropdown v-model="params.comOrgId" :options="codes.companysCdList" optionLabel="cdNm" optionValue="cdVal"
+							v-on:change="selectComOrgId" style="width: 120px; margin-right: 10px" />
+							<a class="tree_btn" v-on:click="showYn= true">검색</a> 
+						</li> 
 						<li>
 							<span class="dot_text">소속</span>
 							<InputText
@@ -243,7 +275,7 @@ export default {
 								class="p-inputtext"
 								type="text"
 								placeholder="소속 명"
-								style="width: 165px; margin-right: 10px"
+								style="width: 150px; margin-right: 10px"
 								@keyup.enter="searchUserBaseList()"
 							/>
 						</li>
@@ -254,7 +286,7 @@ export default {
 								class="p-inputtext-sm"
 								type="text"
 								placeholder="사용자 명"
-								style="width: 165px"
+								style="width: 130px"
 								@keyup.enter="searchUserBaseList()"
 							/>
 						</li>
@@ -286,6 +318,11 @@ export default {
 							@page="onPageBase($event)"
 						>
 							<Column selection-mode="multiple" header-style="width: 3em" />
+							<Column
+									field="comOrgNm"
+									header="지주사"
+									style="width: 60%; text-align: left"
+								/>
 							<Column
 								field="orgNm"
 								header="소속"
@@ -347,6 +384,11 @@ export default {
 						@page="onPageRole($event)"
 					>
 						<Column selection-mode="multiple" header-style="width: 3em" />
+						<Column
+							field="comOrgNm"
+							header="지주사"
+							style="width: 30%; text-align: left"
+						/>
 						<Column
 							field="orgNm"
 							header="소속"

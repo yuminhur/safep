@@ -52,4 +52,14 @@ export default [
 			menuNm: '인덱스별 데이터 관리',
 		},
 	},
+	{
+		path: '/esg/dksdataMng',
+		component: () => import('@/views/admin/esg/DksdataMng.vue'),
+		props: true,
+		meta: {
+			requiresAuth: true,
+			menuCd: 'I400',
+			menuNm: '동국제강 인덱스별 데이터 관리',
+		},
+	},
 ];
