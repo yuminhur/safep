@@ -21,7 +21,7 @@ const baseMixin = {
 			companysCd: [
  				{ 'cdVal': "DKS", 'cdNm': "동국제강", 'sortOrd': "1"},
 				{ 'cdVal': "DKW", 'cdNm': "동국씨엠", 'sortOrd': "2" },
-				{ 'cdVal': "DKH", 'cdNm': "동국홀딩스", 'sortOrd': "2" },
+				 
  			], 
 
 
@@ -94,6 +94,24 @@ const baseMixin = {
 	},
 	mount() {},
 	methods: {
+
+		 
+		getCompanysCdUserList(arrayObject) {
+			if (Array.isArray(arrayObject)) {
+				
+				this.companysCd.forEach((o) => {
+					arrayObject.push({
+						cdVal: o.cdVal,
+						cdNm: o.cdNm,
+						sortOrd: o.sortOrd,
+ 					});
+				});
+
+			 
+				 arrayObject.unshift({ cdVal: 'DKH', cdNm: '동국홀딩스' });								
+			}
+		},
+
 
 		//지주사전환.sujeong
 		getCompanysCdList(arrayObject) {

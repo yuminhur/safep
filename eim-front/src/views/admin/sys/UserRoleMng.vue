@@ -61,12 +61,9 @@ export default {
 			this.searchUserBaseList(); //사용자_기본_목록
 			this.searchRoleCdList(); //역할_코드_목록
 
-
 			//지주사전환.sujeong
 			let $this = this;
- 			$this.getCompanysCdList($this.codes.companysCdList);
-
-
+ 			$this.getCompanysCdUserList($this.codes.companysCdList);
 		},
 		//사용자기본목록 조회
 		searchUserBaseList(isSearch = true) {

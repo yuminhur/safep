@@ -146,7 +146,7 @@ export default {
 	<div class="w800 center">
 		<div class="border_box_n">
 			<div class="tit_d">연도 관리</div>
-			<div v-if="this.userInfo.comOrgId == 'DKH'" class="input_lg">
+			<div v-if="this.userInfo.comOrgId == 'DKH' || this.userInfo.roleCd == 'SYS'" class="input_lg">
 				<span class="dot_text">지주사구분</span>
 					<Dropdown
 						type="text"

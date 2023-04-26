@@ -271,8 +271,8 @@ export default {
 		<div class="border_box_n">
 			<div class="tit_d">키 이슈 관리</div>
 			<div class="input_lg">
-				<span v-if="this.userInfo.comOrgId == 'DKH'"  class="dot_text">지주사구분</span>
-					<Dropdown v-if="this.userInfo.comOrgId == 'DKH'" 
+				<span v-if="this.userInfo.comOrgId == 'DKH' || this.userInfo.roleCd == 'SYS'"  class="dot_text">지주사구분</span>
+					<Dropdown v-if="this.userInfo.comOrgId == 'DKH' || this.userInfo.roleCd == 'SYS'" 
 						type="text"
 						class="p-inputtext-sm mr-2"
 						v-model="params.comOrgId"
