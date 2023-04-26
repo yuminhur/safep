@@ -32,6 +32,7 @@ export default {
 	},
 	data() {
 		return {
+			monthBasicDataList: [],
 			yearList: [],
 			categories: [],
 			categorySeq: null,
@@ -60,7 +61,44 @@ export default {
 			ui: {
 				isOpenApprovalPopup: false,
 				isOpenSapInfoPopup: false,
+				isOpenMonthDataPopup: false,
+
+
+				isOpenApprovalMonthPopup: false,
 			},
+
+			//지주사전환.sujeong
+			codes: {
+				companysCdList: [], //지주사
+			},
+			params: {
+				comOrgId: '',
+				registType: '',
+			},
+
+			//지주사전환.sujeong
+			companysCd: [
+ 				{ 'cdVal': "DKS", 'cdNm': "동국제강", 'sortOrd': "1"},
+				{ 'cdVal': "DKW", 'cdNm': "동국씨엠", 'sortOrd': "2" }
+				
+			], 
+
+			monthDataPopupRow: null,
+			monthDataList: [],
+
+			//sujeong.등록방식
+			registerTypeList: [
+				{ 'cdVal': "Y", 'cdNm': "연도별", 'sortOrd': "1" },
+				{ 'cdVal': "M", 'cdNm': "월별", 'sortOrd': "2" }
+			],
+
+			// 월별 결재 예정 목록.sujeong
+			approvalMonthList: [],
+			approvalMonthIndexSeqs: null,
+			approvalMonthNewIndexSeqs: null,
+
+			approval: false,
+ 
 		};
 	},
 	computed: {
@@ -68,7 +106,7 @@ export default {
 			return this.yearList.map((o) => o.year);
 		},
 		modifiedIndexList() {
-			return this.indexList.filter((o) => 'CUD'.includes(o.crud));
+ 			return this.indexList.filter((o) => 'CUD'.includes(o.crud));
 		},
 		roleCd() {
 			return this.$store.getters.roleCd;
@@ -76,34 +114,256 @@ export default {
 		isSysRole() {
 			return this.roleCd === 'SYS';
 		},
+
 		isOperRole() {
 			return this.roleCd === 'OPER';
 		},
 		isTeamRole() {
-			return this.roleCd === 'TEAM';
+			return this.roleCd === 'TEAM'|| this.roleCd === 'OPER';
+		},
+
+		//지주사전환.sujeong
+		userInfo() {
+			return SessionUtil.getUserInfo();
+		},
+
+		isMoniter() {
+ 			return this.roleCd === 'MONITOR';
+		},
+
+		//월별데이터저장.sujeong
+		modifiedMonthDataList() {
+			return this.monthBasicDataList.filter((o) => 'CUD'.includes(o.crud));
+		},
+
+		keyIssueNm() {
+			return this.keyIssues.find((o) => o.keyIssueSeq === this.keyIssueSeq)
+				.keyIssueNm;
+		},
+
+		categoryNm() {
+			return this.categories.find((o) => o.categorySeq === this.categorySeq)
+				.categoryNm;
 		},
 	},
 	watch: {
-		categorySeq(seq) {
+		/*categorySeq(seq) {
 			this.filteredKeyIssues = this.keyIssues.filter(
 				(o) => o.categorySeq === seq,
 			);
 			this.keyIssueSeq = this.filteredKeyIssues[0].value;
-		},
+		},*/
 		keyIssueSeq() {
 			this.getList();
+ 
 		},
+
+	 
+
+
 	},
 	mounted() {
+		//지주사전환.sujeong
+		this.initCodesList();
 		this.init();
+		this.saveMonthBasicDataList();
+
+
+		 
+		 
 	},
 	methods: {
+
+		//sujeong.등록방식
+		selectRegistType(row) {
+			let registerType = row.registerType;
+ 			if (registerType == 'M') {
+				row.dataType = 'NON'
+ 				document.getElementById('monthDataRegistBtn').disabled = false;
+				document.getElementById('dataTypeDropdown').disabled = false;
+				 
+			} else {
+				row.dataType = 'NUM'
+				document.getElementById('monthDataRegistBtn').disabled = true;
+				document.getElementById('dataTypeDropdown').disabled = true;
+			}
+			 
+		},
+
+	 
+
+		//월별 데이터 넣기.sujeong
+		saveMonthBasicDataList() {
+	 
+			for (var i = 0; i < 12; i++){
+				this.monthBasicDataList.push({
+					yer: i+1,
+					header: (i+1) +'월',
+					field: 'data_' + (i + 1),
+					index: i,
+					  
+				});
+			}
+ 		},
+
+
+		//지주사전환.sujeong
+		initCodesList() {
+			let $this = this;
+			$this.getCompanysCdList($this.codes.companysCdList);
+		},
+
+		//지주사전환.sujeong
+		selectComOrgId() {
+			let $this = this;
+
+			//카테고리 가져오기
+			this.getCategories();
+			//키이슈 가져오기
+			this.getKeyIssues(); 
+		 
+		},
+
+
+		// 키 이슈 목록 조회
+		async getKeyIssues() {
+
+			//지주사관리.sujeong
+			let comOrgId = '';
+
+			if ((this.params.comOrgId == '' || this.params.comOrgId == 'ALL') && this.userInfo.comOrgId != "DKH") {
+				comOrgId = this.userInfo.comOrgId;
+			} else if (this.params.comOrgId == 'DKS' && this.userInfo.comOrgId == 'DKW') {
+				comOrgId = this.userInfo.comOrgId;
+
+			} else {
+				comOrgId = this.params.comOrgId;
+			}
+
+   			const p = {
+				categorySeq: this.categorySeq,
+				useYn: 'Y',
+				delYn: 'N',
+				//지주사분리.sujeong
+				comOrgId: comOrgId,
+			};
+			await this.doPostJson('/esg/getKeyIssues.eim', p).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						const list = response.data.rtnData.list;
+						//this.keyIssues = list;
+						//this.keyIssueSeq = list[0].keyIssueSeq;
+						const tempArr = [],
+							keyIssues = [];
+
+						let chkCategorySeq = '';
+						list.forEach((o) => {
+							if (!tempArr.includes(o.keyIssueSeq)) {
+ 								keyIssues.push({
+ 									keyIssueSeq: o.keyIssueSeq,
+									keyIssueNm: o.keyIssueNm,
+								});
+							}
+
+						})
+						this.keyIssues = keyIssues;
+						this.keyIssueSeq = keyIssues[0].keyIssueSeq   ;
+	 
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+				(error) => {
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
+				},
+			);
+		},
+
+
+
+		// 카테고리 목록 조회
+		async getCategories() {
+
+			//지주사관리.sujeong
+			let comOrgId = '';
+
+			if ((this.params.comOrgId == '' || this.params.comOrgId == 'ALL') && this.userInfo.comOrgId != "DKH") {
+				comOrgId = this.userInfo.comOrgId;
+			} else if (this.params.comOrgId == 'DKS' && this.userInfo.comOrgId == 'DKW') {  
+				comOrgId = this.userInfo.comOrgId;
+
+			} else{
+				comOrgId = this.params.comOrgId;
+			}
+
+			const p = {
+				useYn: 'Y',
+				delYn: 'N',
+				//지주사분리.sujeong
+				comOrgId: comOrgId,
+			};
+
+
+ 			await this.doPostJson('/esg/getCategories.eim', p).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						const list = response.data.rtnData.list;
+						//this.categories = list;
+						this.categories = [];
+						if (this.params.comOrgId == "ALL") {
+							this.categories.push({ categorySeq: 0, categoryNm: '전체' });
+
+							list.forEach((o) => {
+								this.categories.push({
+									categorySeq: o.categorySeq,
+									categoryNm: o.categoryNm,
+								});
+							});
+
+							this.categorySeq = this.categories[0].categorySeq;
+						 
+						} else {
+							this.categories = list;
+							this.categorySeq = list[0].categorySeq;
+							
+						}
+
+					 
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+				(error) => {
+					alert(error.response.data.rtnMsg);
+				},
+			);
+		},
+		//지주사전환.sujeong
+		getCompanysCdList(arrayObject) {
+ 	 
+			if (Array.isArray(arrayObject)) {
+				this.companysCd.forEach((o) => {
+					arrayObject.push({
+						cdVal: o.cdVal,
+						cdNm: o.cdNm,
+						sortOrd: o.sortOrd,
+ 					});
+				});
+			}
+
+			this.params.comOrgId= this.codes.companysCdList[0].cdVal;
+  
+		},
+  
+
 		async saveSapData() {
 			if (this.sapList == '') {
 				this.alert('데이터를 조회해주세요.');
 				return false;
 			}
-
+		 
 			if (
 				!this.confirm(
 					'* 기존데이터는 삭제됨으로 참고드립니다.\n* 결재 상신된 건이 있을시 결재 완료후 해당 결재 상신된 데이터로 변경됩니다.',
@@ -111,9 +371,8 @@ export default {
 			) {
 				return false;
 			}
-
-			console.log('sapList=' + JSON.stringify(this.sapList));
-			await this.doPostJson(
+			//console.log('sapList=' + JSON.stringify(this.sapList));
+ 			await this.doPostJson(
 				'/esg/api/public/saveSapDataList.eim',
 				this.sapList,
 			).then(
@@ -140,12 +399,17 @@ export default {
 		// 카테고리 목록 조회
 		async getIndexandHrinfo(indexId) {
 			let indexList;
-			await this.doPostJson('/esg/api/public/getHrdIndexList.eim', {}).then(
+
+			//지주사관리.sujeong
+ 			const params = {
+				comOrgId: this.userInfo.comOrgId,
+			};
+
+			await this.doPostJson('/esg/api/public/getHrdIndexList.eim', params).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
-						indexList = response.data.rtnData.indexList;
-
-						indexList.forEach((row) => {
+						indexList = response.data.rtnData.indexList; 
+ 						indexList.forEach((row) => {
 							if (row.indexSeq == indexId) {
 								console.log('row=' + JSON.stringify(row));
 								console.log('indexSeq=' + row.indexSeq);
@@ -179,10 +443,13 @@ export default {
 			const list = await this.getDataSheetInfo();
 
 			var years = year + '1231';
+			var comOrgId = this.userInfo.comOrgId;
 
 			const data = {
 				years: years,
+				comOrgId: comOrgId,
 			};
+
 
 			await this.doPostJson('/esg/getSapinfoData.eim', data).then(
 				(response) => {
@@ -199,7 +466,10 @@ export default {
 								var data_year = 'data_' + checkYear;
 
 								this.checkSapList[i].indexValue =
-									this.checkSapList[i][data_year];
+								this.checkSapList[i][data_year];
+
+								this.checkSapList[i].indexValue = this.checkSapList[i][data_year];
+
 
 								this.sapList[j].categoryNm = this.checkSapList[i].categoryNm;
 								this.sapList[j].keyIssueNm = this.checkSapList[i].keyIssueNm;
@@ -212,7 +482,6 @@ export default {
 								this.sapList[j].year = checkYear;
 
 								this.sapList[j].userId = this.userId;
-
 								this.checkSapList[i].num = j + 1;
 								this.matchSapList.push(this.checkSapList[i]);
 							}
@@ -231,8 +500,16 @@ export default {
 			);
 		},
 
-		async init() {
-			await Promise.all([this.getYears(), this.getInitData()]);
+		async init() { 
+
+  			//await Promise.all([this.getYears(), this.getInitData()]);
+			await Promise.all([this.getYears()]);
+			
+			//카테고리 가져오기
+			this.getCategories();
+			// 키 이슈 목록 조회
+			this.getKeyIssues();
+
 		},
 		// 목록 조회
 		async getList() {
@@ -241,7 +518,8 @@ export default {
 		},
 		// 카테고리 변경 시
 		onChangeCategory(event) {
-			const val = event.value;
+		 
+ 			const val = event.value;
 			const isModified = this.indexList.some((o) => o.crud !== 'R');
 			if (isModified) {
 				const b = this.confirm(
@@ -252,6 +530,8 @@ export default {
 				}
 			}
 			this.categorySeq = val;
+
+			this.getKeyIssues();
 		},
 		// 키 이슈 변경 시
 		onChangeKeyIssue(event) {
@@ -269,18 +549,59 @@ export default {
 		},
 		// 연도 정보 조회
 		async getYears() {
-			await this.doPostJson('/esg/getYears.eim', {
+
+			const userInfo = SessionUtil.getUserInfo();
+
+			let comOrgId = '';
+
+
+			if ((this.params.comOrgId == '' || this.params.comOrgId == 'ALL') && this.userInfo.comOrgId != "DKH") {
+				comOrgId = this.userInfo.comOrgId;
+			} else if (this.params.comOrgId == 'DKS' && this.userInfo.comOrgId == 'DKW') {
+				comOrgId = this.userInfo.comOrgId;
+			} else {
+				comOrgId = this.params.comOrgId;
+			}
+ 
+			const params = {
 				useYn: 'Y',
-			}).then(
+				//지주사분리.sujeong
+				comOrgId: comOrgId,
+
+			}
+ 			let approvalYearList = [];
+			await this.doPostJson('/esg/getYears.eim', params).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						if (response.data.rtnData.list.length) {
 							const list = response.data.rtnData.list;
-							this.yearList = list.map((o) => ({
-								year: o.year,
-								header: o.year,
-								field: 'data_' + o.year,
-							}));
+							 
+
+
+							if (this.approval) {
+
+								alert("approval="+this.approval)
+								this.approvalYearList = list.map((o) => ({
+									year: o.year,
+									header: o.year,
+									field: 'data_' + o.year,
+									crud: 'R'
+								}));
+							} else {
+								this.yearList = list.map((o) => ({
+									year: o.year,
+									header: o.year,
+									field: 'data_' + o.year,
+									crud: 'R'
+								}));
+								
+							}
+							 
+						}
+
+					 
+						if (this.approval) {
+							return this.approvalYearList;
 						}
 					} else {
 						this.alert(response.data.rtnMsg);
@@ -293,15 +614,30 @@ export default {
 				},
 			);
 		},
-		// 인덱스 목록 조회
+		// 인덱스 목록 조회(사용안함)
 		async getInitData() {
+ 
 			const userInfo = SessionUtil.getUserInfo();
-			const p = {
+
+			//지주사관리.sujeong
+			let comOrgId = '';
+
+ 			if ((this.params.comOrgId == '' || this.params.comOrgId == 'ALL') && this.userInfo.comOrgId != 'DKH') {
+				comOrgId = this.userInfo.comOrgId;
+			} else if (comOrgId == '') {
+				comOrgId = this.params.comOrgId
+			} else {
+				comOrgId = this.params.comOrgId;
+			}
+  			const p = {
 				useYn: 'Y',
 				delYn: 'N',
 				roleCd: userInfo.roleCd,
 				orgId: userInfo.orgId,
+				//지주사분리.sujeong
+				comOrgId: comOrgId,
 			};
+ 	 
 			await this.doPostJson('/esg/getIndexList.eim', p).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
@@ -313,13 +649,24 @@ export default {
 								tempArr2 = [],
 								categories = [],
 								keyIssues = [];
-							list.forEach((o) => {
-								if (!tempArr.includes(o.categorySeq)) {
-									tempArr.push(o.categorySeq);
-									categories.push({
-										text: o.categoryNm,
-										value: o.categorySeq,
-									});
+
+							let chkCategorySeq = '';
+ 							list.forEach((o) => {	
+ 								if (!tempArr.includes(o.categorySeq)) {
+									if (chkCategorySeq == '') {
+ 										categories.push({
+											categoryNm: o.categoryNm,
+											categorySeq: o.categorySeq, 					
+										});
+									} else {
+											if (chkCategorySeq != o.categorySeq) {
+											categories.push({
+												categoryNm: o.categoryNm,
+												categorySeq: o.categorySeq,
+											});
+										}
+									}
+									chkCategorySeq = o.categorySeq
 								}
 								if (!tempArr2.includes(o.keyIssueSeq)) {
 									tempArr2.push(o.keyIssueSeq);
@@ -330,10 +677,13 @@ export default {
 									});
 								}
 							});
+					 
+
 							this.categories = categories;
 							this.keyIssues = keyIssues;
+							this.categorySeq = categories[0].categorySeq;
 
-							this.categorySeq = categories[0].value;
+  
 						}
 					} else {
 						this.alert(response.data.rtnMsg);
@@ -349,6 +699,18 @@ export default {
 		// 인덱스 목록 조회
 		async getIndexList() {
 			const userInfo = SessionUtil.getUserInfo();
+
+			//지주사관리.sujeong
+			let comOrgId = '';
+
+ 			if ((this.params.comOrgId == '' || this.params.comOrgId == 'ALL') && this.userInfo.comOrgId != "DKH") {
+				comOrgId = this.userInfo.comOrgId;
+			} else if (this.params.comOrgId == 'DKS' && this.userInfo.comOrgId == 'DKW') {
+				comOrgId = this.userInfo.comOrgId;
+			} else {
+				comOrgId = this.params.comOrgId;
+			}
+ 
 			const p = {
 				categorySeq: this.categorySeq,
 				keyIssueSeq: this.keyIssueSeq,
@@ -356,7 +718,10 @@ export default {
 				delYn: 'N',
 				roleCd: userInfo.roleCd,
 				orgId: userInfo.orgId,
+				//지주사분리.sujeong
+				comOrgId: comOrgId,
 			};
+ 
 			await this.doPostJson('/esg/getIndexList.eim', p).then(
 				(response) => {
 					this.noDataBase = '';
@@ -367,14 +732,22 @@ export default {
 							list.forEach((item) => {
 								item.crud = 'R';
 								item.userId = this.userId;
-							});
+
+								//등록 방식.sujeong
+								//item.registType = 'Y';
+								if (item.registerType == 'M') {
+									item.dataType = 'NON'
+								}
+  							});
 							this.indexList = list;
+ 							//console.log("this.indexList="+ JSON.stringify(this.indexList))
 						} else {
 							this.noDataBase = '조회된 데이터가 없습니다.';
 						}
 					} else {
 						this.alert(response.data.rtnMsg);
 					}
+ 
 				},
 				(error) => {
 					if (error.response?.data?.rtnMsg) {
@@ -424,6 +797,7 @@ export default {
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						const list = response.data.rtnData.list;
+ 
 						this.indexList.forEach((o) => {
 							this.yearList.forEach((year) => {
 								const data = list.find(
@@ -460,7 +834,8 @@ export default {
 		},
 		// 저장
 		async saveIndexData() {
-			if (!this.modifiedIndexList.length) {
+
+ 			if (!this.modifiedIndexList.length) {
 				this.alert('수정된 항목이 없습니다.');
 				return;
 			}
@@ -469,6 +844,9 @@ export default {
 				list: this.modifiedIndexList,
 				years: this.years,
 			};
+
+			//console.log("param=========="+JSON.stringify(param))
+
 			await this.doPostJson('/esg/saveIndexData.eim', param).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
@@ -485,8 +863,217 @@ export default {
 				},
 			);
 		},
+
+		//월별 데이터 저장.sujeong
+		async saveMonthData() {
+ 
+			let modifiedMonthDataList = [];
+
+ 			for (var i = 0; i < this.yearList.length; i++){
+
+				if (this.yearList[i].crud == 'U') {
+ 
+					modifiedMonthDataList.push({
+						userId: this.userId,
+						registerType: this.monthDataPopupRow.registerType,
+						categorySeq: this.monthDataPopupRow.categorySeq,
+						keyIssueSeq: this.monthDataPopupRow.keyIssueSeq,
+						indexSeq: this.monthDataPopupRow.indexSeq,
+						year: this.yearList[i].year,
+						field: this.yearList[i].field,
+						dataType: this.yearList[i].dataType, 
+						crud: this.yearList[i].crud,
+						monthDataList: [this.yearList[i].monthDataList[0].dataText, this.yearList[i].monthDataList[1].dataText,
+							this.yearList[i].monthDataList[2].dataText, this.yearList[i].monthDataList[3].dataText, this.yearList[i].monthDataList[4].dataText,
+							this.yearList[i].monthDataList[5].dataText, this.yearList[i].monthDataList[6].dataText, this.yearList[i].monthDataList[7].dataText,
+							this.yearList[i].monthDataList[8].dataText, this.yearList[i].monthDataList[9].dataText,this.yearList[i].monthDataList[10].dataText, this.yearList[i].monthDataList[11].dataText
+						],
+
+					});
+				}
+			}
+	 
+			if (!modifiedMonthDataList.length) {
+				this.alert('수정된 항목이 없습니다.');
+				return;
+			}
+
+			const param = {
+				list: modifiedMonthDataList,
+			};
+ 
+			await this.doPostJson('/esg/saveIndexMonthData.eim', param).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						this.alert('저장되었습니다.');
+
+						//저장후 인덱스 값에 상태값을 수정 
+						let changeIndex = this.monthDataPopupRow.indexSeq
+
+						for (var i = 0; i < this.indexList.length; i++){
+
+							if (changeIndex == this.indexList[i].indexSeq) {
+								this.indexList[i].crud = 'U';
+								this.ui.isOpenMonthDataPopup = false;
+							}
+						}
+
+						//this.getList();
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+				(error) => {
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
+				},
+			);
+	
+ 		},
+
+ 
+		//sujeong.월별 데이터 가져오기
+		async getMonthDataList(row) {
+
+ 			const param = {
+				indexSeq: row.indexSeq,
+			};
+ 			await this.doPostJson('/esg/getMonthDataList.eim', param).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {	 
+						//let list = response.data.rtnData.list;
+ 						this.monthDataList = response.data.rtnData.list;
+   						if (this.monthDataList.length > 0) {
+
+							for (var i = 0; i < this.yearList.length; i++) {
+
+								if (this.yearList[i].monthDataList != undefined) {
+									this.yearList[i].monthDataList = undefined
+ 								}
+							 
+								for (var j = 0; j < this.monthDataList.length; j++) {
+
+									if (this.yearList[i].year == this.monthDataList[j].year) {
+
+										if ((this.yearList[i].monthDataList == undefined || this.yearList[i].monthDataList.length == 12) && this.monthDataList[j].month != "12" && this.monthDataList[j].month == 1) {
+
+											this.yearList[i].monthDataList = [];
+											this.yearList[i].monthDataList.push(this.monthDataList[j]);
+
+											this.yearList[i].dataType = this.monthDataList[j].dataType;
+											this.yearList[i].indexSeq = row.indexSeq;
+
+										} else {
+											if (this.yearList[i].monthDataList.length < 12) {
+												this.yearList[i].monthDataList.push(this.monthDataList[j]);
+												this.yearList[i].dataType = this.monthDataList[j].dataType;
+												this.yearList[i].indexSeq = row.indexSeq;
+											}
+
+										}
+										if (this.monthDataList[j].dataType == "NUM") {
+											this.monthDataList[j].dataText = parseInt(this.monthDataList[j].dataText);
+										}
+ 
+									} else {
+										if (this.yearList[i].monthDataList == undefined) {
+											this.yearList[i].monthDataList = [];
+											this.yearList[i].monthDataList.push({
+												indexSeq: '',
+												year: '',
+												month: '',
+												dataText: '',
+												dataType: '',
+ 											});
+
+											this.yearList[i].dataType ='';
+											this.yearList[i].indexSeq = row.indexSeq;
+											
+
+											this.yearList[i].crud = 'R';
+
+										} else {
+											if (this.yearList[i].monthDataList.length < 12) {
+												this.yearList[i].monthDataList.push({
+													indexSeq: '',
+													year: '',
+													month: '',
+													dataText: '',
+													dataType: '',
+ 												});
+
+												this.yearList[i].dataType = '';
+												this.yearList[i].indexSeq = row.indexSeq;
+												this.yearList[i].crud = 'R';
+											}
+
+										}
+									}
+								}
+							}
+
+						} else {
+
+							for (var i = 0; i < this.yearList.length; i++) {
+								let monthSize = 12;
+ 								if (this.yearList[i].monthDataList != undefined) {
+									this.yearList[i].monthDataList = undefined
+								}
+
+								for (var j = 0; j < monthSize; j++){
+
+									if (this.yearList[i].monthDataList == undefined) {
+										this.yearList[i].monthDataList = [];
+										this.yearList[i].monthDataList.push({
+											indexSeq: '',
+											year: '',
+											month: '',
+											dataText: '',
+											dataType: '',
+											crud: 'R',
+										});
+
+										 
+									} else {
+										if (this.yearList[i].monthDataList.length < 12) {
+											this.yearList[i].monthDataList.push({
+												indexSeq: '',
+												year: '',
+												month: '',
+												dataText: '',
+												dataType: '',
+												crud: 'R',
+											});
+											
+										}
+ 									}
+								}
+
+								this.yearList[i].dataType = '';
+							}
+							
+						}	
+ 						// console.log("this.yearList====="+JSON.stringify(this.yearList))  
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+
+				},
+				(error) => {
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
+				},
+			);
+
+
+
+		},
+
 		// 상태 텍스트
 		getStateText(item) {
+ 
 			let t = '';
 			switch (item.crud) {
 				case 'C':
@@ -505,10 +1092,39 @@ export default {
 		},
 		// 데이터 변경 시 행 상태 변경
 		changeRowState(row) {
-			if (row.crud === 'R') row.crud = 'U';
+	 
+ 			if (row.crud === 'R') row.crud = 'U';
+		}, 
+
+		// 데이터 타입 변경
+		onChangeMonthDataType(item) {
+ 
+  			this.monthBasicDataList.forEach((yearData) => {
+  				let val = null;
+				switch (item.dataType) {
+					case 'TXT':
+						val = '';
+						break;
+					case 'NUM':
+						val = null;
+						break;
+					case 'CHK':
+						val = 'N';
+						break;
+					case 'NON':
+						val = null;
+						break;
+				}
+				item.monthDataList[yearData.index].dataType = item.dataType;
+				item.monthDataList[yearData.index].dataText = val;
+ 
+			});
+
+			//.log(JSON.stringify(this.yearDataList))
 		},
 		// 데이터 타입 변경
 		onChangeDataType(item) {
+			
 			this.yearList.forEach((year) => {
 				let val = null;
 				switch (item.dataType) {
@@ -557,6 +1173,7 @@ export default {
 			// row.fileSeq = null;
 			row.fileNm = null;
 		},
+ 
 		// 결재 예정 목록에 추가
 		async addApprovalRows() {
 			let newList = this.indexList.filter((o) => o.crud === 'U');
@@ -567,9 +1184,9 @@ export default {
 			}
 
 			newList = newList.map((o) => ({ ...o }));
-
+ 
 			const newListSeqs = newList.map((o) => o.indexSeq);
-
+ 
 			const list = this.approvalList
 				.filter((o) => !newListSeqs.includes(o.indexSeq))
 				.concat(newList);
@@ -588,11 +1205,70 @@ export default {
 			);
 
 			await this.getList();
+
 		},
 
+		// 월별 결재 예정 목록에 추가
+		async addApprovalMonthRows() {
+			let netMonthList = this.yearList.filter((o) => o.crud === 'U');
+
+
+			if (!netMonthList.length) {
+				this.alert('수정된 데이터가 없습니다.');
+				return;
+			}
+
+			netMonthList = netMonthList.map((o) => ({ ...o }));
+
+ 
+			const newListSeqs = netMonthList.map((o) => o.indexSeq);
+ 
+			
+			const list = this.approvalMonthList
+				.filter((o) => !newListSeqs.includes(o.indexSeq))
+				.concat(netMonthList);
+
+ 
+
+			// eslint-disable-next-line no-undef
+			const approvalMonthList = _.sortBy(list, [
+				'categoryOrderNo',
+				'keyIssueOrderNo',
+				'orderNo',
+			]);
+
+			this.approvalMonthList = approvalMonthList;
+
+			this.alert(
+				'결재 예정 목록에 추가되었습니다.\n우측 상단 [결재 예정 목록] 버튼을 눌러서 확인하세요.',
+			);
+
+			await this.getList();
+		},
+
+
+		 
 		/**
 		 * 팝업
 		 */
+
+
+		//sujeong.월별 데이터 팝업 > 열기
+		openMonthDataPopup(row) {
+
+			//환경 키 이슈 가져오기
+			this.monthDataPopupRow = row;
+
+			this.getMonthDataList(row);
+			this.ui.isOpenMonthDataPopup = true;
+			
+		},
+
+		getMonthData(row) {
+
+ 			this.getMonthDataList(row);
+		},
+
 
 		//sap연동 목록 팝업 > 열기
 		openSapinfoPopup() {
@@ -611,6 +1287,18 @@ export default {
 		openApprovalPopup() {
 			this.ui.isOpenApprovalPopup = true;
 		},
+
+		// 월별 결재 예정 목록 팝업 > 열기.sujeong
+		openApprovalMonthPopup() {
+			this.ui.isOpenApprovalMonthPopup = true;
+		},
+
+		// 월별 결재 예정 목록 팝업 > 닫기.sujeong
+		closeApprovalMonthPopup() {
+			this.ui.isOpenApprovalMonthPopup = false;
+		},
+
+
 		// 결재 예정 목록 팝업 > 닫기
 		closeApprovalPopup() {
 			this.ui.isOpenApprovalPopup = false;
@@ -624,23 +1312,116 @@ export default {
 		deleteApprovalRow(row) {
 			this.approvalList.splice(row.index, 1);
 		},
+
+		// 월별 결재 예정 목록 팝업 > 행 삭제.sujeong
+		deleteApprovalMonthRow(row) {
+			console.log("row==="+ console.log(row))
+			this.approvalList.splice(row.index, 1);
+		},
+
 		// 결재 예정 목록 팝업 > 결재하기 버튼
 		async doApproval() {
 			await this.saveApprovalData();
 		},
+
+		async getAprrovalYear() {
+			await Promise.all([this.getYears()]);
+		},
+	 
+
+		async getMonthDataForApprovalTest(row) {
+
+ 			const param = {
+				indexSeq: row.indexSeq,
+			};
+
+			await this.doPostJson('/esg/getMonthDataList.eim', param).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						this.monthDataList = response.data.rtnData.list;
+							for (var i = 0; i < row[0].monthDataList.length; i++) {
+								if (row[0].monthDataList != undefined) {
+									row[0].monthDataList[i].indexSeq = ''
+									row[0].monthDataList[i].dataText = ''
+									row[0].monthDataList[i].dataType =''
+									row[0].monthDataList[i].crud = ''
+								}
+								row[0].monthDataList[i].indexSeq = this.monthDataList[i].indexSeq
+								row[0].monthDataList[i].dataText = this.monthDataList[i].dataText
+								row[0].monthDataList[i].dataType = this.monthDataList[i].dataType
+								row[0].monthDataList[i].crud = 'R'
+							}
+						return row;
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+				(error) => {
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
+				},
+			);
+
+
+		},
+
+
+
+
 		// 결재 예정 목록 팝업 > 목록 저장
 		async saveApprovalData() {
+
+			//console.log("row.approvalList=" + JSON.stringify(this.approvalList))
+
+
 			if (!this.approvalList.length) {
 				this.alert('결재할 항목이 없습니다.');
 				return;
 			}
+ 
+			 
+			//월별 체크
+			for await (let row of this.approvalList) {
+				let approvalYearResultList = [];
 
+				this.approval = true;
+				await this.getYears();
+ 				
+				for (var i = 0; i < this.approvalYearList.length; i++) {
+					this.approvalYearList[i].monthDataList = [];
+
+					for (var j = 0; j < 12; j++){		 
+						this.approvalYearList[i].monthDataList.push({
+							indexSeq: row.indexSeq,
+							year: this.approvalYearList[i].year,
+							month: j +1,
+							dataText: '',
+							dataType: '',
+							crud: '',
+						});
+					}			 
+				}
+			 
+				if (row.registerType == "M") {
+					this.approvalYearList.indexSeq = row.indexSeq;
+ 					await this.getMonthDataForApprovalTest(this.approvalYearList);
+
+ 					row.approvalYearList = this.approvalYearList;
+
+ 				} else {
+					row.yearList = this.yearList;
+				}
+
+ 			}
 			const param = {
 				years: this.years,
 				approvalList: this.approvalList,
 			};
+
 			await this.doPostJson('/esg/saveApprovalData.eim', param).then(
 				async (response) => {
+
 					if (response.data.rtnCd === '00') {
 						this.approvalIndexSeqs = response.data.rtnData.approvalList.map(
 							(o) => o.indexSeq,
@@ -695,6 +1476,9 @@ export default {
 				domain = 'https://iris.dongkuk.com/';
 			}
 			const url = `${domain}approval/legacy/goFormLink.do`;
+			//const url = 'http://localhost:8080/approval/legacy/goFormLink.do';
+			// const url = "https://irisdev.dongkuk.com/approval/legacy/goFormLink.do";
+			// const url = 'https://iris.dongkuk.com/approval/legacy/goFormLink.do';
 			const legacyKey = document.createElement('input');
 			const mode = document.createElement('input');
 			const subject = document.createElement('input');
@@ -749,7 +1533,14 @@ export default {
 			approvalForm.appendChild(logonId);
 
 			//6. legacyFormID 통합결재 양식 키 : 필수
-			legacyFormID.value = 'ESG_EIM_INDEX_CHANGE_DATA';
+			if (this.userInfo.comOrgId == 'DKS') {
+ 
+				legacyFormID.value = 'DKS_ESG_EIM_INDEX_CHANGE_DATA';
+			}else{
+				legacyFormID.value = 'DKW_ESG_EIM_INDEX_CHANGE_DATA';
+			}
+
+			 
 			legacyFormID.type = 'hidden';
 			legacyFormID.name = 'legacyFormID';
 			approvalForm.appendChild(legacyFormID);
@@ -759,8 +1550,11 @@ export default {
 			dataType.type = 'hidden';
 			dataType.name = 'dataType';
 			approvalForm.appendChild(dataType);
-
+			
+ 
 			//8. BodyContext : 필수
+
+			//registerType -> "Y"는 연
 			const bodyJson = {
 				years: this.years,
 				approvalList: this.approvalList,
@@ -773,7 +1567,8 @@ export default {
 			bodyContext.value = JSON.stringify(bodyJson);
 			bodyContext.type = 'hidden';
 			bodyContext.name = 'bodyContext';
-			approvalForm.appendChild(bodyContext);
+ 			approvalForm.appendChild(bodyContext);
+ 
 
 			//9. 언어 코드(ko) : 필수
 			lang.value = 'ko';
@@ -952,8 +1747,14 @@ export default {
 		},
 		// 카테고리 목록 조회
 		async getDataSheetInfo() {
-			let indexList;
-			await this.doPostJson('/esg/api/public/getDataSheetInfo.eim', {}).then(
+ 			let indexList;
+ 
+			//지주사분리.sujeong
+			const params = {
+				comOrgId: this.userInfo.comOrgId,
+			}
+
+			await this.doPostJson('/esg/api/public/getDataSheetInfo.eim', params).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						const years = response.data.rtnData.years;
@@ -961,22 +1762,46 @@ export default {
 						indexList = response.data.rtnData.indexList;
 						const indexYears = response.data.rtnData.indexYears;
 						const files = response.data.rtnData.files;
-
+ 
+						const indexMonths = response.data.rtnData.indexMonths;
+ 
 						//비교할 리스트
 						this.checkSapList = indexList;
 
 						indexList.forEach((row) => {
-							years.forEach((y) => {
-								const item = indexYears.find(
-									(iy) => iy.indexSeq === row.indexSeq && iy.year === y.year,
-								);
-								// row.unitNm = this.getUnitCodeNm(item);
-								row['data_' + y.year] = this.getIndexYearText(
-									row.dataType,
-									item?.dataText,
-								);
-							});
-							const file = files.find(
+
+							if (row['registerType'] === "M") {
+ 
+								years.forEach((y) => {
+
+									for (var i = 0; i < indexMonths.length; i++){
+
+										if (indexMonths[i].indexSeq === row.indexSeq && indexMonths[i].year === y.year) {
+ 
+											row['월_' + (i+1)] = indexMonths[i].dataText
+
+										 } 
+
+										
+									}	
+								});
+							} else {
+								years.forEach((y) => {
+
+									const item = indexYears.find(
+										(iy) => iy.indexSeq === row.indexSeq && iy.year === y.year,
+									);
+									// row.unitNm = this.getUnitCodeNm(item);
+									row['data_' + y.year] = this.getIndexYearText(
+										row.dataType,
+										item?.dataText,
+									);
+
+
+								});
+
+							}
+ 							const file = files.find(
 								(o) => Number(o.fileGroupKey) === row.indexSeq,
 							);
 							row.fileSeq = file?.fileSeq ?? null;
@@ -1024,14 +1849,26 @@ export default {
 		<div class="border_box_n">
 			<div class="tit_d">인덱스별 데이터 관리</div>
 			<div class="input_lg">
+				<span v-if="this.userInfo.comOrgId == 'DKH'" class="dot_text">지주사구분</span>
+					<Dropdown v-if="this.userInfo.comOrgId == 'DKH'"
+						type="text"
+						class="p-inputtext-sm mr-2"
+						v-model="params.comOrgId"
+						:options="codes.companysCdList"
+						option-value="cdVal"
+						option-label="cdNm"
+						scroll-height="300px"
+						style="width: 14em"
+						@change="selectComOrgId"
+					/>
 				<span class="dot_text">카테고리</span>
 				<Dropdown
 					type="text"
 					class="p-inputtext-sm mr-2"
 					:model-value="categorySeq"
-					:options="categories"
-					option-value="value"
-					option-label="text"
+ 					:options="categories"
+					option-value="categorySeq"
+					option-label="categoryNm"
 					scroll-height="300px"
 					style="width: 14em"
 					@change="onChangeCategory"
@@ -1041,9 +1878,9 @@ export default {
 					type="text"
 					class="p-inputtext-sm"
 					:model-value="keyIssueSeq"
-					:options="filteredKeyIssues"
-					option-value="value"
-					option-label="text"
+					:options="keyIssues"
+					option-value="keyIssueSeq"
+					option-label="keyIssueNm"
 					scroll-height="300px"
 					style="width: 16em"
 					@change="onChangeKeyIssue"
@@ -1051,15 +1888,25 @@ export default {
 			</div>
 
 			<div style="text-align: right">
-				<PButton
-					v-if="isTeamRole"
-					type="button"
-					class="p-button-sm p-button-outlined"
-					:badge="'' + approvalList.length"
-					badge-class="p-badge-danger"
-					label="결재 예정 목록"
-					@click="openApprovalPopup"
-				/>
+				<!--<PButton
+						v-if="isTeamRole"
+						type="button"
+						class="p-button-sm p-button-outlined"
+						:badge="'' + approvalList.length"
+						badge-class="p-badge-danger"
+						label="결재 예정 목록"
+						@click="openApprovalPopup"
+					/>-->
+					<PButton
+						v-if="isTeamRole"
+ 						type="button"
+						class="p-button-sm p-button-outlined"
+						:badge="'' + approvalList.length"
+						badge-class="p-badge-danger"
+						label="결재 예정 목록"
+						@click="openApprovalPopup"
+					/>
+ 
 				<PButton
 					type="button"
 					class="p-button-sm p-button-success p-button-outlined"
@@ -1067,14 +1914,15 @@ export default {
 					style="margin-left: 0.4rem"
 					@click="exportFile"
 				/>
-				<PButton
-					v-if="isSysRole || isOperRole"
-					type="button"
-					class="p-button-sm p-button-success p-button-outlined"
-					label="SAP연동"
-					style="margin-left: 0.4rem"
-					@click="openSapinfoPopup"
-				/>
+ 				<PButton
+						v-if="(isSysRole || isOperRole) && this.userInfo.comOrgId != 'DKH'" 
+						type="button"
+						class="p-button-sm p-button-success p-button-outlined"
+						label="SAP연동"
+						style="margin-left: 0.4rem"
+						@click="openSapinfoPopup"
+					/>
+  
 			</div>
 		</div>
 
@@ -1099,30 +1947,65 @@ export default {
 						</template>
 					</Column>
 					<Column
+							field="comOrgNm"
+							header="지주사"
+							header-style="width: 3%"
+						/>
+					<Column
 						field="categoryNm"
 						header="카테고리"
-						header-style="width: 8%"
+						header-style="width: 4%"
 					/>
 					<Column
 						field="keyIssueNm"
 						header="키 이슈"
-						header-style="width: 8%"
+						header-style="width: 5%"
 					/>
 					<Column
 						field="indexNm"
 						header="인덱스"
 						body-style="text-align:left"
-						header-style="width: 12%"
+						header-style="width: 10%"
 					/>
 					<!-- <Column field="indexDesc" header="Index 정의 및 참고사항" />-->
-					<Column field="unitCodeNm" header="단위" header-style="width: 6%" />
+					<Column field="unitCodeNm" header="단위" header-style="width: 4%" />
+					<Column
+							field="registerType"
+							header="등록 방식"
+							header-style="width: 3%"
+					>
+						<template #body="row">
+							<Dropdown v-if="row.data.categoryNm != '환경'" disabled
+								v-model="row.data.registerType"
+								class="p-inputtext-sm"
+								:options="registerTypeList"
+								option-value="cdVal"
+								option-label="cdNm"
+								placeholder="선택"
+								@change="
+									selectRegistType(row.data);
+									changeRowState(row.data);"
+							/>
+							<Dropdown v-if="row.data.categoryNm === '환경'" 
+								v-model="row.data.registerType"
+								class="p-inputtext-sm"
+								:options="registerTypeList"
+								option-value="cdVal"
+								option-label="cdNm"
+								placeholder="선택"
+								@change="
+									selectRegistType(row.data);
+									changeRowState(row.data);"
+							/>
+						</template>
+					</Column>
 					<Column
 						field="dataType"
 						header="데이터 형식"
-						header-style="width: 7%"
+						header-style="width: 5%"
 					>
 						<template #body="row">
-							<Dropdown
+							<Dropdown v-if="row.data.registerType === 'M' || this.userInfo.comOrgId === 'DKH'" id="dataTypeDropdown" disabled   
 								v-model="row.data.dataType"
 								class="p-inputtext-sm"
 								:options="SELECT_OPTION.INDEX_DATA_TYPES"
@@ -1131,19 +2014,63 @@ export default {
 								placeholder="선택"
 								@change="
 									onChangeDataType(row.data);
-									changeRowState(row.data);
-								"
+									changeRowState(row.data);"
 							/>
+					 
+							<Dropdown v-if="row.data.registerType === 'Y' && this.userInfo.comOrgId != 'DKH'" id="dataTypeDropdown"  
+								v-model="row.data.dataType"
+								class="p-inputtext-sm"
+								:options="SELECT_OPTION.INDEX_DATA_TYPES"
+								option-value="value"
+								option-label="text"
+								placeholder="선택"
+								@change="
+									onChangeDataType(row.data);
+									changeRowState(row.data);	"
+							/>
+
+
 						</template>
 					</Column>
-					<Column
+					<Column  
 						v-for="col in yearList"
 						:key="col.field"
 						:field="col.field"
 						:header="col.header"
-						header-style="width: 7%"
+						header-style="width: 4%"
 					>
-						<template #body="row">
+						<template #body="row" v-if="this.userInfo.comOrgId == 'DKH'">
+							<InputText
+								v-if="row.data.dataType === 'TXT'"
+								v-model="row.data[col.field]"
+								class="p-inputtext-sm"
+								type="text"
+								@change="changeRowState(row.data)"
+								readonly
+							/>
+							<InputNumber
+								v-if="row.data.dataType === 'NUM'"
+								v-model="row.data[col.field]"
+								mode="decimal"
+								:min-fraction-digits="0"
+								:max-fraction-digits="3"
+								input-class="p-inputtext-sm"
+								input-style="text-align: right"
+								@input="changeRowState(row.data)"
+								readonly
+							/>
+							<Checkbox
+								v-else-if="row.data.dataType === 'CHK'"
+								v-model="row.data[col.field]"
+								:binary="true"
+								true-value="Y"
+								false-value="N"
+								@change="changeRowState(row.data)"
+								disabled
+							/>
+						</template>
+
+						<template #body="row" v-else>
 							<InputText
 								v-if="row.data.dataType === 'TXT'"
 								v-model="row.data[col.field]"
@@ -1168,6 +2095,22 @@ export default {
 								true-value="Y"
 								false-value="N"
 								@change="changeRowState(row.data)"
+							/>
+						</template>
+
+
+					</Column>
+					<Column field="monthDataPopup" header="월별등록" header-style="width: 4%">
+						<template #body="row"    >
+							<PButton id="monthDataRegistBtn" v-if="row.data.registerType === 'Y'"  disabled  
+								label="월별"
+								class="p-button-sm p-button-secondary p-button-outlined"
+								@click="openMonthDataPopup(row.data)"
+							/>
+							<PButton id="monthDataRegistBtn"  v-else  
+								label="월별"
+								class="p-button-sm p-button-secondary p-button-outlined"
+								@click="openMonthDataPopup(row.data)"
 							/>
 						</template>
 					</Column>
@@ -1200,7 +2143,17 @@ export default {
 									/>
 								</div>
 								<div class="f_icon_bx">
-									<FileUpload
+									<FileUpload v-if="this.userInfo.comOrgId == 'DKH'" disabled
+										mode="basic"
+										name="demo[]"
+										:multiple="false"
+										:auto="true"
+										:custom-upload="true"
+										:max-file-size="100000000"
+										choose-label="파일선택"
+										@uploader="uploadFile($event, row.data)"
+									/>
+									<FileUpload v-else
 										mode="basic"
 										name="demo[]"
 										:multiple="false"
@@ -1214,9 +2167,16 @@ export default {
 							</div>
 						</template>
 					</Column>
-					<Column field="linkUrl" header="링크" header-style="width: 10%">
+					<Column field="linkUrl" header="링크" header-style="width: 20%">
 						<template #body="row">
-							<InputText
+							<InputText v-if="this.userInfo.comOrgId == 'DKH'" readonly
+								v-model="row.data.linkUrl"
+								class="p-inputtext-sm"
+								type="text"
+								maxlength="400"
+								@change="changeRowState(row.data)"
+							/>
+							<InputText v-else
 								v-model="row.data.linkUrl"
 								class="p-inputtext-sm"
 								type="text"
@@ -1233,14 +2193,39 @@ export default {
 				</DataTable>
 			</div>
 			<a
-				v-if="isSysRole || isOperRole"
+				v-if="(isSysRole || isOperRole) && this.userInfo.comOrgId != 'DKH'"   
 				href="#none"
 				class="btn_save"
 				@click.prevent="saveIndexData()"
 			>
 				저장
 			</a>
-			<a
+ 
+		<!--	<a
+					v-if="isTeamRole"
+					href="#none"
+					class="btn_save"
+					@click.prevent="addApprovalRows"
+					style="margin-left: 0.4rem"
+				>
+					결재 예정 목록에 추가
+				</a>-->
+
+				<a
+					v-if="isTeamRole"
+ 					href="#none"
+					class="btn_save"
+					@click.prevent="addApprovalRows"
+					style="margin-left: 0.4rem"
+				>
+					결재 예정 목록에 추가
+				</a>
+
+
+ 			<!--<a href="#none" class="btn_save" @click.prevent="addApprovalRows">
+				결재 예정 목록에 추가
+			</a>-->
+ 			<a
 				v-if="isTeamRole"
 				href="#none"
 				class="btn_save"
@@ -1249,8 +2234,128 @@ export default {
 			>
 				결재 예정 목록에 추가
 			</a>
-		</div>
+ 		</div>
 	</div>
+	<PDialog
+		v-model:visible="ui.isOpenMonthDataPopup"
+		header="월별 데이터등록"
+		:modal="true"> 
+		<div class="input_lg">
+			<!--{{ monthDataPopupRow }}-->
+			<span class="dot_text">카테고리 ></span>
+			<span>{{ monthDataPopupRow.categoryNm }}</span>
+ 			<span class="dot_text">키이슈 ></span>
+			<span>{{ monthDataPopupRow.keyIssueNm }}</span>
+ 			<span class="dot_text">인덱스 ></span>
+			<span>{{ monthDataPopupRow.indexNm }}</span>
+		</div>
+		<div style="height: 30px"></div>
+			<div class="border_box" style="width: 70vw; height: 40vh">
+				<div class="list_area"  >
+ 					<br />
+					<DataTable
+						:value="yearList"
+						responsive-layout="scroll"
+						scroll-height="flex"
+						:resizable-columns="true"
+					>
+						<Column field="year" header="년도" header-style="width: 5%" />
+						<Column
+							field="crud"
+							header="상태"
+							header-style="width: 3%"
+							body-style="color: red"
+						>
+							<template #body="row">
+								{{ getStateText(row.data) }}
+							</template>
+						</Column>						
+						<Column
+							field="dataType"
+							header="데이터 형식"
+							header-style="width: 5%"
+						>
+							<template #body="row">
+								<Dropdown
+									v-model="row.data.dataType"
+									class="p-inputtext-sm"
+									:options="SELECT_OPTION.INDEX_DATA_TYPES"
+									option-value="value"
+									option-label="text"
+									placeholder="선택"
+									@change="
+										onChangeMonthDataType(row.data);
+										changeRowState(row.data);"
+								/>
+							</template>
+						</Column>
+						<Column
+							v-for="col in monthBasicDataList"
+							:key="col.field"
+							:field="col.field"
+							:header="col.header"
+							header-style="width: 4%"
+						>
+							<template #body="row">
+								<InputText
+									v-if="row.data.monthDataList?.[col.index].dataType === 'TXT'"
+									v-model="row.data.monthDataList[col.index].dataText"
+									class="p-inputtext-sm"
+									type="text"
+								 	@change="changeRowState(row.data)"
+								/>
+								<InputNumber
+									v-if="row.data.monthDataList?.[col.index].dataType === 'NUM'"
+									v-model="row.data.monthDataList[col.index].dataText"
+									mode="decimal"
+									:min-fraction-digits="0"
+									:max-fraction-digits="3"
+									input-class="p-inputtext-sm"
+									input-style="text-align: right"
+									@input="changeRowState(row.data)"
+								/>
+								<Checkbox
+									v-else-if="row.data.monthDataList?.[col.index].dataType === 'CHK'"
+									v-model="row.data.monthDataList[col.index].dataText"
+									:binary="true"
+									true-value="Y"
+									false-value="N"
+								 	@change="changeRowState(row.data)"
+								/>
+							</template>
+						</Column>
+						<template #empty>항목이 없습니다.</template>
+					</DataTable>
+				</div>
+			 
+			</div>
+			<template #footer>
+				<!--<PButton
+					type="button"
+					class="p-button-sm p-button-outlined"
+					:badge="'' + approvalMonthList.length"
+					badge-class="p-badge-danger"
+					label="결재 예정 목록"
+					@click="openApprovalMonthPopup"
+				/>
+				<a
+					href="#none"
+					class="btn_save"
+					@click.prevent="addApprovalMonthRows"
+					style="margin-left: 0.4rem"
+				>
+					결재 예정 목록에 추가
+				</a> &nbsp;&nbsp;-->
+				<!-- <PButton label="결재하기" icon="pi pi-check" class="p-button-sm p-btn-color-s" @click="doApproval" /> -->
+				<PButton
+					label="저장"
+					icon="pi pi-check"
+					class="p-button-text p-button-sm p-btn-color-c"
+					@click="saveMonthData"
+				/>
+
+			</template>
+ 	</PDialog>
 
 	<PDialog
 		v-model:visible="ui.isOpenSapInfoPopup"
@@ -1315,7 +2420,7 @@ export default {
 				</DataTable>
 			</div>
 		</div>
-		<template #footer>
+		<template #footer> 
 			<PButton
 				label="적용"
 				icon="pi pi-check"
@@ -1358,7 +2463,7 @@ export default {
 					<Column
 						field="indexNm"
 						header="인덱스"
-						body-style="text-align:left"
+						bod-style="text-align:left"
 						header-style="width: 12%"
 					/>
 					<Column field="unitCodeNm" header="단위" header-style="width: 6%" />
@@ -1380,9 +2485,24 @@ export default {
 					>
 						<template #body="row">
 							{{ getIndexYearText(row.data.dataType, row.data[col.field]) }}
+						 
 						</template>
 					</Column>
-					<Column
+					<Column field="monthDataPopup" header="월별등록" header-style="width: 4%">
+						<template #body="row"    >
+							<PButton id="monthDataRegistBtn" v-if="row.data.registerType === 'Y'"  disabled  
+								label="월별"
+								class="p-button-sm p-button-secondary p-button-outlined"
+								@click="openMonthDataPopup(row.data)"
+							/>
+							<PButton id="monthDataRegistBtn"  v-else  
+								label="월별"
+								class="p-button-sm p-button-secondary p-button-outlined"
+								@click="openMonthDataPopup(row.data)"
+							/>
+						</template>
+					</Column>
+ 					<Column
 						field="fileNm"
 						header="파일"
 						header-style="width: 10%"
@@ -1418,4 +2538,126 @@ export default {
 			/>
 		</template>
 	</PDialog>
+
+
+	<PDialog
+		v-model:visible="ui.isOpenApprovalMonthPopup"
+		header="결재 예정 목록(월별)"
+		:modal="true"
+	>
+		<div class="input_lg">
+			<!--{{ monthDataPopupRow }}-->
+			<span class="dot_text">카테고리 ></span>
+			<span>{{ monthDataPopupRow.categoryNm }}</span>
+			<span class="dot_text">키이슈 ></span>
+			<span>{{ monthDataPopupRow.keyIssueNm }}</span>
+			<span class="dot_text">인덱스 ></span>
+			<span>{{ monthDataPopupRow.indexNm }}</span>
+		</div>
+		<div class="border_box"  style="width: 80vw; height: 60vh">
+			<div class="list_area"  >
+				<br />
+				<DataTable
+					:value="approvalMonthList"
+					responsive-layout="scroll"
+					scroll-height="flex"
+					:resizable-columns="true"
+				>
+					<Column field="year" header="년도" header-style="width: 5%" />
+					<Column
+						field="crud"
+						header="상태"
+						header-style="width: 3%"
+						body-style="color: red"
+					>
+						<template #body="row">
+							{{ getStateText(row.data) }}
+						</template>
+					</Column>						
+					<Column
+						field="dataType"
+						header="데이터 형식"
+						header-style="width: 5%"
+					>
+						<template #body="row">
+							<Dropdown
+								v-model="row.data.dataType"
+								class="p-inputtext-sm"
+								:options="SELECT_OPTION.INDEX_DATA_TYPES"
+								option-value="value"
+								option-label="text"
+								placeholder="선택"
+								@change="
+									onChangeMonthDataType(row.data);
+								changeRowState(row.data);"
+							/>
+						</template>
+					</Column>
+					<Column
+						v-for="col in monthBasicDataList"
+						:key="col.field"
+						:field="col.field"
+						:header="col.header"
+						header-style="width: 4%"
+					>
+						<template #body="row">
+							<InputText
+								v-if="row.data.monthDataList?.[col.index].dataType === 'TXT'"
+								v-model="row.data.monthDataList[col.index].dataText"
+								class="p-inputtext-sm"
+								type="text"
+								@change="changeRowState(row.data)"
+							/>
+							<InputNumber
+								v-if="row.data.monthDataList?.[col.index].dataType === 'NUM'"
+								v-model="row.data.monthDataList[col.index].dataText"
+								mode="decimal"
+								:min-fraction-digits="0"
+								:max-fraction-digits="3"
+								input-class="p-inputtext-sm"
+								input-style="text-align: right"
+								@input="changeRowState(row.data)"
+							/>
+							<Checkbox
+								v-else-if="row.data.monthDataList?.[col.index].dataType === 'CHK'"
+								v-model="row.data.monthDataList[col.index].dataText"
+								:binary="true"
+								true-value="Y"
+								false-value="N"
+								@change="changeRowState(row.data)"
+							/>
+						</template>
+					</Column>
+					<Column field="linkUrl" header="삭제" header-style="width: 2%">
+						<template #body="row">
+							<PButton
+								icon="pi pi-times"
+								class="p-button-rounded p-button-danger p-button-text"
+								@click="deleteApprovalMonthRow(row)"
+							/>
+						</template>
+					</Column>
+					<template #empty>결재할 항목이 없습니다.</template>
+				</DataTable>
+			</div>
+		</div>
+ 
+		<template #footer>
+			<PButton
+				label="결재하기"
+				icon="pi pi-check"
+				class="p-button-sm p-btn-color-s"
+				:disabled="!approvalList.length"
+				@click="doApproval"
+			/>
+			<PButton
+				label="닫기"
+				icon="pi pi-times"
+				class="p-button-text p-button-sm p-btn-color-c"
+				@click="closeApprovalMonthPopup"
+			/>
+		</template>
+	</PDialog>
+
+
 </template>
