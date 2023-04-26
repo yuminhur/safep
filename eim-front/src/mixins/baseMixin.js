@@ -21,6 +21,7 @@ const baseMixin = {
 			companysCd: [
  				{ 'cdVal': "DKS", 'cdNm': "동국제강", 'sortOrd': "1"},
 				{ 'cdVal': "DKW", 'cdNm': "동국씨엠", 'sortOrd': "2" },
+				{ 'cdVal': "DKH", 'cdNm': "동국홀딩스", 'sortOrd': "2" },
  			], 
 
 

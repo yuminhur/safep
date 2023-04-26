@@ -49,7 +49,7 @@ export default {
 		userInfo() {
 			return SessionUtil.getUserInfo();
 		},
-	},	
+	},	 
 	mounted() {
 		this.init();
 	},
@@ -76,6 +76,13 @@ export default {
 				this.codes.userBaseList = [];
 				this.codes.selectBaseData = [];
 			}
+
+
+			if (this.userInfo.roleCd != 'SYS') {
+				this.params.comOrgId = this.userInfo.comOrgId;
+			} 
+		 
+
 			let params = {
 				paging: this.params.paging,
 				currentIndex: this.params.currentIndexBase,
@@ -113,6 +120,13 @@ export default {
 				this.codes.userRoleList = [];
 				this.codes.selectRoleData = [];
 			}
+
+
+			if (this.userInfo.roleCd != 'SYS') {
+				this.params.comOrgId = this.userInfo.comOrgId;
+			}
+
+
 			const params = {
 				paging: this.params.paging,
 				currentIndex: this.params.currentIndexRole,
@@ -122,6 +136,7 @@ export default {
 				userNm: this.params.userNm,
 				orgNm: this.params.orgNm,
 				roleCd: this.params.roleCd,
+				comOrgId: this.params.comOrgId,
 			};
 			await this.doPostJson(
 				'/sys/userRoleMng/searchUserRoleList.eim',
@@ -261,14 +276,14 @@ export default {
 				<div class="border_box" style="margin-bottom: 13px">
 					<div class="tit_d">사용자 역할 관리</div>
 					<ul class="input_lg qusttypemng">
-						<!--지주사전환,sujeong	-->	
-						<li>
+						<!--지주사전환,sujeong	  -->
+						<li v-if="this.userInfo.roleCd == 'SYS'"  >
 							<span class="dot_text">지주사</span>
 							<Dropdown v-model="params.comOrgId" :options="codes.companysCdList" optionLabel="cdNm" optionValue="cdVal"
 							v-on:change="selectComOrgId" style="width: 120px; margin-right: 10px" />
 							<a class="tree_btn" v-on:click="showYn= true">검색</a> 
-						</li> 
-						<li>
+						</li> 	
+						<li> 
 							<span class="dot_text">소속</span>
 							<InputText
 								v-model="params.orgNm"
