@@ -714,7 +714,8 @@ export default {
 			}
  
 
-			if (userInfo.roleCd = 'OPER') {
+		 
+			if (userInfo.roleCd =='OPER') {
 				userInfo.orgId = '';
 			}
 			const p = {
@@ -727,8 +728,7 @@ export default {
 				//지주사분리.sujeong
 				comOrgId: comOrgId,
 			};
-
-			 
+ 
 		  
 			await this.doPostJson('/esg/getIndexList.eim', p).then(
 				(response) => {
