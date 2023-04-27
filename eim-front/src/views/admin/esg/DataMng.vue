@@ -259,7 +259,8 @@ export default {
 						let chkCategorySeq = '';
 						list.forEach((o) => {
 							if (!tempArr.includes(o.keyIssueSeq)) {
- 								keyIssues.push({
+								keyIssues.push({
+									categorySeq: o.categorySeq,
  									keyIssueSeq: o.keyIssueSeq,
 									keyIssueNm: o.keyIssueNm,
 								});
@@ -310,6 +311,8 @@ export default {
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						const list = response.data.rtnData.list;
+ 
+
 						//this.categories = list;
 						this.categories = [];
 						if (this.params.comOrgId == "ALL") {
@@ -637,13 +640,12 @@ export default {
 				//지주사분리.sujeong
 				comOrgId: comOrgId,
 			};
- 	 
-			await this.doPostJson('/esg/getIndexList.eim', p).then(
+ 			await this.doPostJson('/esg/getIndexList.eim', p).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						if (response.data.rtnData.list.length) {
 							let list = response.data.rtnData.list;
-
+								  
 							// 카테고리/키 이슈 추출
 							const tempArr = [],
 								tempArr2 = [],
@@ -711,6 +713,10 @@ export default {
 				comOrgId = this.params.comOrgId;
 			}
  
+
+			if (userInfo.roleCd = 'OPER') {
+				userInfo.orgId = '';
+			}
 			const p = {
 				categorySeq: this.categorySeq,
 				keyIssueSeq: this.keyIssueSeq,
@@ -721,7 +727,9 @@ export default {
 				//지주사분리.sujeong
 				comOrgId: comOrgId,
 			};
- 
+
+			 
+		  
 			await this.doPostJson('/esg/getIndexList.eim', p).then(
 				(response) => {
 					this.noDataBase = '';
@@ -729,6 +737,63 @@ export default {
 					if (response.data.rtnCd === '00') {
 						if (response.data.rtnData.list.length) {
 							let list = response.data.rtnData.list;
+  
+
+							if (userInfo.roleCd != 'OPER') {
+
+								// 카테고리/키 이슈 추출
+								const tempArr = [],
+									tempArr2 = [],
+									categories = [],
+									keyIssues = [];
+
+								let chkCategorySeq = '';
+								list.forEach((o) => {
+									if (!tempArr.includes(o.categorySeq)) {
+										if (chkCategorySeq == '') {
+											categories.push({
+												categoryNm: o.categoryNm,
+												categorySeq: o.categorySeq,
+											});
+										} else {
+											if (chkCategorySeq != o.categorySeq) {
+												categories.push({
+													categoryNm: o.categoryNm,
+													categorySeq: o.categorySeq,
+												});
+											}
+										}
+										chkCategorySeq = o.categorySeq
+									}
+
+								});
+
+								let chkKeyIssueSeq = '';
+								categories.forEach((o) => {
+
+									this.keyIssues.forEach((p) => {
+
+										if (o.categorySeq == p.categorySeq) {
+
+											if (chkKeyIssueSeq != p.keyIssueSeq) {
+												keyIssues.push({
+													categorySeq: p.categorySeq,
+													keyIssueSeq: p.keyIssueSeq,
+													keyIssueNm: p.keyIssueNm,
+												});
+											}
+										}
+										chkKeyIssueSeq = p.keyIssueSeq
+									});
+								});
+
+								this.keyIssues = keyIssues
+								this.categories = categories;
+								this.categorySeq = categories[0].categorySeq;
+								
+							}
+						 
+
 							list.forEach((item) => {
 								item.crud = 'R';
 								item.userId = this.userId;

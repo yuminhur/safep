@@ -66,6 +66,8 @@ export default {
 		},
 		filteredIndexList() {
 			return this.indexList.filter((o) => {
+				 
+				//o.categorySeq 환경/인권보호
 				if (o.categorySeq === 2 || o.categorySeq === 3) {
 					const nm = o.indexNm;
 					let id;
@@ -98,6 +100,8 @@ export default {
 					} else {
 						return true;
 					}*/
+
+					
 					return this.ui.esgEnvFilter.includes(id);
 				}
 				return true;
@@ -611,7 +615,7 @@ export default {
 							scroll-height="flex"
 							:resizable-columns="true"
 						>
-							<Column field="year" header="년도" header-style="width: 5%" />
+							<Column field="year" header="년도" header-style="width: 5%" /> 
 					 						
 							<Column
 								field="dataType"

@@ -48,10 +48,10 @@ export default {
 		},
 		filteredIndexList() {
 			return this.indexList.filter((o) => {
-				if (o.categorySeq === 2) {
+				if (o.categorySeq === 2 || o.categorySeq === 3) {
 					const nm = o.indexNm;
 					let id;
-					if (nm.indexOf(': Total') !== -1) {
+					if (nm.indexOf(': 본사') !== -1) {
 						id = '1';
 					} else if (nm.indexOf(': 인천') !== -1) {
 						id = '2';
@@ -59,10 +59,8 @@ export default {
 						id = '3';
 					} else if (nm.indexOf(': 당진') !== -1) {
 						id = '4';
-					} else if (nm.indexOf(': 부산') !== -1) {
-						id = '5';
 					} else if (nm.indexOf(': 신평') !== -1) {
-						id = '6';
+						id = '5';
 					} else {
 						return true;
 					}
@@ -74,13 +72,13 @@ export default {
 
 		filteredIndexListForDkw() {
 			return this.indexListForDkw.filter((o) => {
-				if (o.categorySeq === 2 || o.categorySeq === 3) {
+				if (o.categorySeq === 102 || o.categorySeq === 103) {
 					const nm = o.indexNm;
 					let id;
 					if (nm.indexOf(': 본사') !== -1) {
-						id = '7';
+						id = '6';
 					} else if (nm.indexOf(': 부산') !== -1) {
-						id = '8';
+						id = '7';
 					} else {
 						return false;
 					}
@@ -276,7 +274,7 @@ export default {
 					/>
 					<label for="esg-filter-e">환경</label>
 
-					<!-- 환경 > 전체,인천,포항,당진,부산,신평-->
+					<!-- 환경 > 전체,인천,포항,당진,신평-->
 					<div class="checkbx_color_red">
 						<PCheckbox
 							v-model="ui.esgEnvFilter"
@@ -284,7 +282,7 @@ export default {
 							name="esgEnvFilter"
 							value="1"
 						/>
-						<label for="esg-filter-e-1">Total</label>
+						<label for="esg-filter-e-1">본사</label>
 
 						<PCheckbox
 							v-model="ui.esgEnvFilter"
@@ -309,22 +307,13 @@ export default {
 							value="4"
 						/>
 						<label for="esg-filter-e-4">당진</label>
-
 						<PCheckbox
 							v-model="ui.esgEnvFilter"
 							input-id="esg-filter-e-5"
 							name="esgEnvFilter"
 							value="5"
 						/>
-						<label for="esg-filter-e-5">부산</label>
-
-						<PCheckbox
-							v-model="ui.esgEnvFilter"
-							input-id="esg-filter-e-6"
-							name="esgEnvFilter"
-							value="6"
-						/>
-						<label for="esg-filter-e-6">신평</label>
+						<label for="esg-filter-e-5">신평</label>
 					</div>
 				</div>
 
@@ -461,21 +450,23 @@ export default {
 						value="E"
 					/>
 					<label for="esg-filter-e">환경</label>
-					<PCheckbox
-						v-model="ui.esgEnvFilter"
-						input-id="esg-filter-e-7"
-						name="esgEnvFilter"
-						value="7"
-					/>
-					<label for="esg-filter-e-7">본사</label>
-
-					<PCheckbox
+					<div class="checkbx_color_red">
+						<PCheckbox
 							v-model="ui.esgEnvFilter"
-							input-id="esg-filter-e-8"
+							input-id="esg-filter-e-6"
 							name="esgEnvFilter"
-							value="8"
-					/> 
-					<label for="esg-filter-e-8">부산</label>
+							value="6"
+						/>
+						<label for="esg-filter-e-6">본사</label>
+
+						<PCheckbox
+								v-model="ui.esgEnvFilter"
+								input-id="esg-filter-e-7"
+								name="esgEnvFilter"
+								value="7"
+						/> 
+						<label for="esg-filter-e-7">부산</label>
+					</div>
 				</div>
 
 				<div class="field-checkbox">
