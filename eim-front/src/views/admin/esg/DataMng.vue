@@ -754,12 +754,16 @@ export default {
 											categories.push({
 												categoryNm: o.categoryNm,
 												categorySeq: o.categorySeq,
+
+												keyIssueSeq: o.keyIssueSeq,
 											});
 										} else {
 											if (chkCategorySeq != o.categorySeq) {
 												categories.push({
 													categoryNm: o.categoryNm,
 													categorySeq: o.categorySeq,
+
+													keyIssueSeq: o.keyIssueSeq,
 												});
 											}
 										}
@@ -769,12 +773,10 @@ export default {
 								});
 
 								let chkKeyIssueSeq = '';
+ 
 								categories.forEach((o) => {
-
 									this.keyIssues.forEach((p) => {
-
-										if (o.categorySeq == p.categorySeq) {
-
+										if (o.categorySeq == p.categorySeq && o.keyIssueSeq == p.keyIssueSeq) {
 											if (chkKeyIssueSeq != p.keyIssueSeq) {
 												keyIssues.push({
 													categorySeq: p.categorySeq,
@@ -786,7 +788,7 @@ export default {
 										chkKeyIssueSeq = p.keyIssueSeq
 									});
 								});
-
+									 
 								this.keyIssues = keyIssues
 								this.categories = categories;
 								this.categorySeq = categories[0].categorySeq;
