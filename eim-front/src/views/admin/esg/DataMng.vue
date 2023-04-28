@@ -709,14 +709,45 @@ export default {
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						let list = response.data.rtnData.list;
- 						let categories = [];
+ 						  
+						const tempArr = [],
+						tempArr2 = [],
+						categories = [],
+						keyIssues = [];
+
+						let chkCategorySeq = '';
 						list.forEach((o) => {
+							if (!tempArr.includes(o.categorySeq)) {
+								if (chkCategorySeq == '') {
+									categories.push({
+										categoryNm: o.categoryNm,
+										categorySeq: o.categorySeq,
+
+										keyIssueSeq: o.keyIssueSeq,
+									});
+								} else {
+									if (chkCategorySeq != o.categorySeq) {
+										categories.push({
+											categoryNm: o.categoryNm,
+											categorySeq: o.categorySeq,
+
+											keyIssueSeq: o.keyIssueSeq,
+										});
+									}
+								}
+								chkCategorySeq = o.categorySeq
+							}
+
+						});
+
+
+						/*list.forEach((o) => {
 							categories.push({
 								categoryNm: o.categoryNm,
 								categorySeq: o.categorySeq,
 								keyIssueSeq: o.keyIssueSeq,
 							});
-						});
+						});*/
 						this.categories = categories;
 
 						if (this.categorySeq == '') {
@@ -827,8 +858,7 @@ export default {
 							
 							/*if (userInfo.roleCd != 'OPER') {
 
- 								//this.checkCategories();
- 								// 카테고리/키 이슈 추출
+  								// 카테고리/키 이슈 추출
 								const tempArr = [],
 									tempArr2 = [],
 									categories = [],
