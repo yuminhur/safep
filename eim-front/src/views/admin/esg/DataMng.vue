@@ -154,7 +154,7 @@ export default {
 			this.keyIssueSeq = this.filteredKeyIssues[0].value;
 		},*/
 		keyIssueSeq() {
-			this.getList();
+ 			this.getList();
  
 		},
 
@@ -218,7 +218,7 @@ export default {
 			let $this = this;
 
 			//카테고리 가져오기
-			this.getCategories();
+			this.getCategories();			 
 			//키이슈 가져오기
 			this.getKeyIssues(); 
 		 
@@ -306,13 +306,10 @@ export default {
 				comOrgId: comOrgId,
 			};
 
-
- 			await this.doPostJson('/esg/getCategories.eim', p).then(
+  			await this.doPostJson('/esg/getCategories.eim', p).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						const list = response.data.rtnData.list;
- 
-
 						//this.categories = list;
 						this.categories = [];
 						if (this.params.comOrgId == "ALL") {
@@ -333,7 +330,7 @@ export default {
 							
 						}
 
-					 
+ 
 					} else {
 						this.alert(response.data.rtnMsg);
 					}
@@ -533,7 +530,6 @@ export default {
 				}
 			}
 			this.categorySeq = val;
-
 			this.getKeyIssues();
 		},
 		// 키 이슈 변경 시
@@ -618,7 +614,7 @@ export default {
 			);
 		},
 		// 인덱스 목록 조회(사용안함)
-		async getInitData() {
+		/*async getInitData() {
  
 			const userInfo = SessionUtil.getUserInfo();
 
@@ -697,9 +693,103 @@ export default {
 					}
 				},
 			);
+		},*/
+
+
+		async checkCategories() {
+
+			 const params = {
+				useYn: 'Y',
+				delYn: 'N',
+ 				orgId: this.userInfo.orgId,
+			 };
+
+ 
+ 			await this.doPostJson('/esg/checkCategories.eim', params).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						let list = response.data.rtnData.list;
+ 						let categories = [];
+						list.forEach((o) => {
+							categories.push({
+								categoryNm: o.categoryNm,
+								categorySeq: o.categorySeq,
+								keyIssueSeq: o.keyIssueSeq,
+							});
+						});
+						this.categories = categories;
+
+						if (this.categorySeq == '') {
+							this.categorySeq = categories[0].categorySeq;
+						}
+						 		 
+ 					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+				(error) => {
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
+				},
+			);
+		 
+ 		},
+		async checkKeyIssues() {
+ 			const params = {
+				useYn: 'Y',
+				delYn: 'N',
+				orgId: this.userInfo.orgId,
+				categorySeq: this.categorySeq,
+			};
+   			await this.doPostJson('/esg/checkKeyIssues.eim', params).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						let list = response.data.rtnData.list;
+						//this.checkCategoriesForTeam = list;
+						let keyIssues = [];
+						list.forEach((o) => {
+							keyIssues.push({
+								categorySeq: o.categorySeq,
+								keyIssueSeq: o.keyIssueSeq,
+								keyIssueNm: o.keyIssueNm,
+							});
+							 
+ 						}); 
+
+						this.keyIssues = keyIssues
+
+						if (this.keyIssueSeq == '') {
+								this.keyIssueSeq = keyIssues[0].keyIssueSeq;
+						}
+
+
+					 
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+				(error) => {
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
+				},
+			);
+
+
+
+
 		},
+
 		// 인덱스 목록 조회
 		async getIndexList() {
+
+			if (this.userInfo.roleCd == 'TEAM') {
+				await this.checkCategories();   
+				await this.checkKeyIssues();
+			}
+
+
 			const userInfo = SessionUtil.getUserInfo();
 
 			//지주사관리.sujeong
@@ -712,9 +802,7 @@ export default {
 			} else {
 				comOrgId = this.params.comOrgId;
 			}
- 
-
-		 
+			
 			if (userInfo.roleCd =='OPER') {
 				userInfo.orgId = '';
 			}
@@ -728,8 +816,7 @@ export default {
 				//지주사분리.sujeong
 				comOrgId: comOrgId,
 			};
- 
-		  
+ 			 
 			await this.doPostJson('/esg/getIndexList.eim', p).then(
 				(response) => {
 					this.noDataBase = '';
@@ -737,18 +824,18 @@ export default {
 					if (response.data.rtnCd === '00') {
 						if (response.data.rtnData.list.length) {
 							let list = response.data.rtnData.list;
-  
+							
+							/*if (userInfo.roleCd != 'OPER') {
 
-							if (userInfo.roleCd != 'OPER') {
-
-								// 카테고리/키 이슈 추출
+ 								//this.checkCategories();
+ 								// 카테고리/키 이슈 추출
 								const tempArr = [],
 									tempArr2 = [],
 									categories = [],
 									keyIssues = [];
 
 								let chkCategorySeq = '';
-								list.forEach((o) => {
+								 list.forEach((o) => {
 									if (!tempArr.includes(o.categorySeq)) {
 										if (chkCategorySeq == '') {
 											categories.push({
@@ -770,7 +857,7 @@ export default {
 										chkCategorySeq = o.categorySeq
 									}
 
-								});
+								}); 
 
 								let chkKeyIssueSeq = '';
  
@@ -793,7 +880,7 @@ export default {
 								this.categories = categories;
 								this.categorySeq = categories[0].categorySeq;
 								
-							}
+							}*/
 						 
 
 							list.forEach((item) => {
