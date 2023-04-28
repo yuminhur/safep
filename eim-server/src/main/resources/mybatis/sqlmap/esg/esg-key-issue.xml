@@ -66,4 +66,39 @@
 			UPDATE_ID    = #{updateId}
 		WHERE KEY_ISSUE_SEQ = #{keyIssueSeq}
 	</update>
+	
+	<select id="checkCategories" resultType="MybatisMap">
+		SELECT 
+			C.CATEGORY_SEQ
+			 , C.CATEGORY_NM
+			 , K.KEY_ISSUE_SEQ
+			 , K.KEY_ISSUE_NM
+			 , I.ORG_ID
+		FROM SHEM_EIM.ESG_CATEGORY C
+		INNER JOIN SHEM_EIM.ESG_KEY_ISSUE K ON K.CATEGORY_SEQ = C.CATEGORY_SEQ AND K.USE_YN = 'Y' AND K.DEL_YN = 'N'
+		INNER JOIN SHEM_EIM.ESG_INDEX I ON I.KEY_ISSUE_SEQ = K.KEY_ISSUE_SEQ
+		WHERE (C.USE_YN = 'Y' AND C.DEL_YN = 'N')
+		AND I.ORG_ID = #{orgId}
+		ORDER BY C.ORDER_NO, C.CATEGORY_NM, K.ORDER_NO, K.KEY_ISSUE_NM
+	</select>
+	
+	<select id="checkKeyIssues" resultType="MybatisMap">
+		SELECT 
+			K.CATEGORY_SEQ
+ 			 , K.KEY_ISSUE_SEQ
+			 , K.KEY_ISSUE_NM
+			 
+		FROM SHEM_EIM.ESG_CATEGORY C
+		INNER JOIN SHEM_EIM.ESG_KEY_ISSUE K ON K.CATEGORY_SEQ = C.CATEGORY_SEQ AND K.USE_YN = 'Y' AND K.DEL_YN = 'N'
+		INNER JOIN SHEM_EIM.ESG_INDEX I ON I.KEY_ISSUE_SEQ = K.KEY_ISSUE_SEQ
+		WHERE (C.USE_YN = 'Y' AND C.DEL_YN = 'N')
+		AND I.ORG_ID = #{orgId} AND  K.CATEGORY_SEQ  = #{categorySeq}
+		ORDER BY C.ORDER_NO, C.CATEGORY_NM, K.ORDER_NO, K.KEY_ISSUE_NM
+		
+		
+ 	</select>
+	
+	
+	
+	 
 </mapper>

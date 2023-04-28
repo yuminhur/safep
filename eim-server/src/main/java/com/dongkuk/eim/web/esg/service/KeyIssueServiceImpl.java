@@ -37,4 +37,14 @@ public class KeyIssueServiceImpl implements KeyIssueService {
 		}
 	}
 
+	
+	@Override
+	public List<Map<String, Object>> checkCategories(Map<String, Object> params) throws BizException {
+		return dao.selectList("esg.keyIssue.checkCategories", params);
+	}
+
+	@Override
+	public List<Map<String, Object>> checkKeyIssues(Map<String, Object> params) throws BizException {
+		return dao.selectList("esg.keyIssue.checkKeyIssues", params);
+	}
 }

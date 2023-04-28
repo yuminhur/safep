@@ -47,5 +47,37 @@ public class KeyIssueController {
 		service.saveKeyIssues(params);
 		return new RtnMsg<>();
 	}
+	
+	
+	// 카테고리 체크
+	@RequestMapping("/checkCategories.eim")
+	public RtnMsg<Map<String, Object>> checkCategories(@RequestBody Map<String, Object> params) throws BizException {
+		List<Map<String, Object>> list = service.checkCategories(params);
+
+		Map<String, Object> rtnMap = new HashMap<>();
+		rtnMap.put("list", list);
+
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
+		rtnMsg.setRtnData(rtnMap);
+
+		return rtnMsg;
+	}
+	
+	
+	
+	// 인덱스 체크
+	@RequestMapping("/checkKeyIssues.eim")
+	public RtnMsg<Map<String, Object>> checkKeyIssues(@RequestBody Map<String, Object> params) throws BizException {
+		List<Map<String, Object>> list = service.checkKeyIssues(params);
+
+		Map<String, Object> rtnMap = new HashMap<>();
+		rtnMap.put("list", list);
+
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<Map<String, Object>>();
+		rtnMsg.setRtnData(rtnMap);
+
+		return rtnMsg;
+	}
+	
 
 }

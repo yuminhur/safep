@@ -11,4 +11,8 @@ public interface KeyIssueService {
 
 	public void saveKeyIssues(List<Map<String, Object>> params) throws BizException;
 
+	public List<Map<String, Object>> checkCategories(Map<String, Object> params) throws BizException;
+
+	public List<Map<String, Object>> checkKeyIssues(Map<String, Object> params) throws BizException;    
+
 }
