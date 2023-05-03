@@ -25,6 +25,14 @@
                 WHERE ORG_ID = B.UP_ORG_ID) || ' > ' || B.ORG_NM AS BLNG_ORG -- 소속부서
              , A.EMAIL
              , A.MOBILE_TEL
+             , CASE WHEN A.COM_ORG_ID ='DKG' THEN '동국제강그룹'
+		   		WHEN A.COM_ORG_ID = 'DKH' THEN '동국홀딩스'
+		   		WHEN A.COM_ORG_ID = 'DKS' THEN '동국제강'
+		   		WHEN A.COM_ORG_ID = 'DKW' THEN '동국씨엠'
+		   		WHEN A.COM_ORG_ID = 'ITG' THEN '인터시스'
+		   		WHEN A.COM_ORG_ID = 'UNC' THEN '동국시스템즈'
+		   		WHEN A.COM_ORG_ID = 'FEI' THEN '페럼인프라'
+		 	  ELSE '동국제강그룹' END 	AS    COM_ORG_NM    
         FROM SHEM_MAIN.ORG_PERSON A
                  INNER JOIN SHEM_MAIN.ORG_UNIT B ON B.ORG_ID = A.ORG_ID
         WHERE A.SOCIAL_PER_ID = #{userId}
