@@ -141,7 +141,7 @@ export default {
 	},
 };
 </script>
-
+ 
 <template>
 	<div class="w800 center">
 		<div class="border_box_n">

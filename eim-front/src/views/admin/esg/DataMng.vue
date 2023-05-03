@@ -253,22 +253,31 @@ export default {
 						const list = response.data.rtnData.list;
 						//this.keyIssues = list;
 						//this.keyIssueSeq = list[0].keyIssueSeq;
-						const tempArr = [],
+
+						if (list.length > 0) {
+							const tempArr = [],
 							keyIssues = [];
 
-						let chkCategorySeq = '';
-						list.forEach((o) => {
-							if (!tempArr.includes(o.keyIssueSeq)) {
-								keyIssues.push({
-									categorySeq: o.categorySeq,
- 									keyIssueSeq: o.keyIssueSeq,
-									keyIssueNm: o.keyIssueNm,
-								});
-							}
+							let chkCategorySeq = '';
+							list.forEach((o) => {
+								if (!tempArr.includes(o.keyIssueSeq)) {
+									keyIssues.push({
+										categorySeq: o.categorySeq,
+										keyIssueSeq: o.keyIssueSeq,
+										keyIssueNm: o.keyIssueNm,
+									});
+								}
 
-						})
-						this.keyIssues = keyIssues;
-						this.keyIssueSeq = keyIssues[0].keyIssueSeq   ;
+							})
+							this.keyIssues = keyIssues;
+							this.keyIssueSeq = keyIssues[0].keyIssueSeq;
+						} else {
+							alert("등록된 키 이슈가 존재하지 않습니다. 키 이슈를 등록해주세요.");
+
+							this.categorySeq = this.categories[0].categorySeq;
+							this.getKeyIssues();
+						}
+				 
 	 
 					} else {
 						this.alert(response.data.rtnMsg);
@@ -1602,7 +1611,8 @@ export default {
 				years: this.years,
 				approvalList: this.approvalList,
 			};
-
+ 
+			
 			await this.doPostJson('/esg/saveApprovalData.eim', param).then(
 				async (response) => {
 

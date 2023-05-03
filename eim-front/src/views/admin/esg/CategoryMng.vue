@@ -32,6 +32,10 @@ export default {
 				comOrgId: '',
 			},
 			categories: [],
+
+			delYnCategories: [],
+
+
 			noDataBase: '',
 			ynCdList: [
 				{
@@ -51,6 +55,7 @@ export default {
 			params: {
 				comOrgId: 'ALL',
 			}
+
 		};
 	},
 	computed: {
@@ -132,6 +137,8 @@ export default {
 								item.chkYn = 'N';
 							});
 							this.categories = list;
+
+							//console.log("this.categories======"+JSON.stringify(this.categories))
 						} else {
 							alert("조회된 데이터가 없습니다.");
  							this.noDataBase = '조회된 데이터가 없습니다.';
@@ -160,9 +167,19 @@ export default {
 				o.orderNo = i + 1;
 				if (o.crud === 'U') o.updateId = this.userId;
 				o.comOrgId = userInfo.comOrgId;
-			});
  
+			});
 
+
+			if (this.delYnCategories != '[]') {
+				this.delYnCategories.forEach((o) => {
+					o.delYn = 'Y'
+					o.crud = 'U'
+					this.categories.push(o)
+				});
+			}
+	 
+ 
 			await this.doPostJson('/esg/saveCategories.eim', this.categories).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
@@ -188,14 +205,23 @@ export default {
 				}
 			});
 			return !b;
-		},
+		}, 
 		// 행추가
 		addRow() {
 			this.categories.push(this.getRowObject());
 		},
 		delRow() {
+
+			this.categories.forEach((o) => {
+				if (o.chkYn === 'Y') {
+						this.delYnCategories.push(o);
+				}
+			});
+
 			this.categories = this.categories.filter((item) => item.chkYn === 'N');
-		},
+
+ 
+ 		},
 		// row 드래그 시
 		onRowReorder(event) {
 			this.categories = event.value;
@@ -247,7 +273,7 @@ export default {
 					<ColumnGroup type="header">
 						<Row>
 							<Column header="지주사" style="width: 5rem" />
-							<!--<Column style="width: 4rem" /> 
+							<!--<Column style="width: 4rem" /> -->
 							<Column style="width: 4rem">
 								<template #header>
 									<Checkbox
@@ -256,7 +282,7 @@ export default {
 										:disabled="!newList.length"
 									/>
 								</template>
-							</Column>-->
+							</Column> 
 							<Column header="카테고리명" />
 							<Column header="사용여부" style="width: 8rem" />
 							<Column header="등록자" style="width: 8rem" />
@@ -264,19 +290,19 @@ export default {
 						</Row>
 					</ColumnGroup>
 					<!--<Column :row-reorder="true" :reorderable-column="false" />-->
-					<!--<Column>
+					<Column field="comOrgNm" /> 
+					<Column>
 						<template #body="row">
-							<Checkbox
+							<Checkbox  
 								v-model="row.data.chkYn"
 								true-value="Y"
 								false-value="N"
-								v-if="row.data.crud == 'C'"
+								v-if="row.data.crud == 'U' && this.userInfo.comOrgId != 'DKH'"
 								:binary="true"
-							/>
+							/>		 
 						</template>
-					</Column>-->
+					</Column> 
 					<!-- <Column field="categorySeq" header="번호"></Column>-->
-					<Column field="comOrgNm" />
 					<Column field="categoryNm">
 						<template #body="row">
 							<InputText  v-if="this.userInfo.comOrgId == 'DKH'" readonly

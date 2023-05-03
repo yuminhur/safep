@@ -30,6 +30,8 @@ export default {
 				keyIssueNm: '',
 			},
 			categories: [],
+			delYnKeyIssues: [],
+
 			categorySeq: null,
 			keyIssues: [],
 			noDataBase: '',
@@ -223,6 +225,15 @@ export default {
 				if (o.crud === 'U') o.updateId = this.userId;
 			});
 
+			if (this.delYnKeyIssues != '[]') {
+				this.delYnKeyIssues.forEach((o) => {
+					o.delYn = 'Y'
+					o.crud = 'U'
+					this.keyIssues.push(o)
+				});
+			}
+
+
 			await this.doPostJson('/esg/saveKeyIssues.eim', this.keyIssues).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
@@ -251,10 +262,29 @@ export default {
 		},
 		// 행추가
 		addRow() {
+			//전체인 경우 카테고리 선택후 수정 가능
+			if (this.categorySeq == 0) {
+				alert("카테고리 선택 후 수정 가능합니다.");
+				return false;
+			}
 			this.keyIssues.push(this.getRowObject());
 		},
 		// 행삭제
 		delRow() {
+
+			//전체인 경우 카테고리 선택후 수정 가능
+			if (this.categorySeq == 0) {
+				alert("카테고리 선택 후 수정 가능합니다.");
+				return false;
+			}
+
+			
+			this.keyIssues.forEach((o) => {
+				if (o.chkYn === 'Y') {
+					this.delYnKeyIssues.push(o);
+				}
+			});
+
 			this.keyIssues = this.keyIssues.filter((item) => item.chkYn === 'N');
 		},
 		// row 드래그 시
@@ -311,7 +341,7 @@ export default {
 					<ColumnGroup type="header">
 						<Row>
 							<Column header="지주사" style="width: 5rem" />
-							<!--<Column style="width: 4rem" />
+							<!--<Column style="width: 4rem" />-->
 							<Column style="width: 4rem">
 								<template #header>
 									<Checkbox
@@ -320,7 +350,7 @@ export default {
 										:disabled="!newList.length"
 									/>
 								</template>
-							</Column>-->
+							</Column> 
 							<Column header="카테고리명" style="width: 10rem" />
 							<Column header="키 이슈명" />
 							<Column header="사용여부" style="width: 8rem" />
@@ -346,6 +376,17 @@ export default {
 					</Column>-->
 					<!-- <Column field="categorySeq" header="번호"></Column>-->
 					<Column field="comOrgNm" />
+					<Column>
+						<template #body="row">
+							<Checkbox  
+								v-model="row.data.chkYn"
+								true-value="Y"
+								false-value="N"
+								v-if="row.data.crud == 'U' && this.userInfo.comOrgId != 'DKH'"
+								:binary="true"
+							/>		 
+						</template>
+					</Column> 
 					<Column field="categoryNm"></Column>
 					<Column field="keyIssueNm">
 						<template #body="row">

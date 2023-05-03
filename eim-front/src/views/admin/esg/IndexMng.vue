@@ -41,6 +41,9 @@ export default {
 			keyIssues: [],
 			keyIssueSeq: null,
 			indexList: [],
+
+			delYnIndexList: [],
+
 			noDataBase: '',
 			// 단위
 			unitCodeCds: [],
@@ -75,15 +78,16 @@ export default {
 			return this.indexList.filter((o) => o.crud === 'C');
 		},
 		allChecked: {
+			
 			get: function () {
 				return (
-					this.newList.length &&
-					this.newList.length ===
-						this.newList.filter((o) => o.chkYn === 'Y').length
+					this.indexList.length &&
+					this.indexList.length ===
+					this.indexList.filter((o) => o.chkYn === 'Y').length
 				);
 			},
 			set: function (b) {
-				this.newList.forEach((o) => (o.chkYn = b ? 'Y' : 'N'));
+				this.indexList.forEach((o) => (o.chkYn = b ? 'Y' : 'N'));
 			},
 		},
 		categoryNm() {
@@ -115,6 +119,12 @@ export default {
 		this.init();
 	},
 	methods: {
+
+		initData() {
+			this.indexList = [];
+		},
+
+
 		async init() {
 			this.unitCodeCds = await this.getCommonCodes('UNIT');
 			await this.getOrgTree();
@@ -123,7 +133,6 @@ export default {
 			this.initCodesList();
 
 			await this.getCategories();
- 
 		},
 
 		
@@ -201,8 +210,8 @@ export default {
 				createId: this.userId,
 				updateId: null,
 				userId: this.userId,
-
-				comOrgNm: this.userInfo.comOrgId,
+				comOrgId: this.userInfo.comOrgId,
+				comOrgNm: this.userInfo.comOrgNm,
 			};
 		},
 		// 카테고리 목록 조회
@@ -298,6 +307,9 @@ export default {
  
 			await this.doPostJson('/esg/getIndexList.eim', p).then(
 				(response) => {
+
+					this.initData();
+
 					this.noDataBase = '';
 
 					if (response.data.rtnCd === '00') {
@@ -311,6 +323,7 @@ export default {
 								item.userId = this.userId;
 							});
 							this.indexList = list;
+ 							//console.log(JSON.stringify(this.indexList))
 						} else {
 							alert('조회된 데이터가 없습니다.')
 							this.noDataBase = '조회된 데이터가 없습니다.';
@@ -362,6 +375,17 @@ export default {
 		 */
 		// 저장
 		async saveIndexList() {
+
+			if (this.delYnIndexList != '[]') {
+				this.delYnIndexList.forEach((o) => {
+					o.delYn = 'Y'
+					o.crud = 'U'
+					this.modifiedIndexList.push(o)
+				});
+			}
+
+
+
 			if (!this.modifiedIndexList.length) {
 				this.alert('수정된 항목이 없습니다.');
 				return;
@@ -376,11 +400,12 @@ export default {
 				o.orderNo = i + 1;
 			});
 
+
+		 
 			const param = {
 				indexList: this.modifiedIndexList,
 			};
-
-			
+ 
 			await this.doPostJson('/esg/saveIndexList.eim', param).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
@@ -417,6 +442,12 @@ export default {
 		},
 		// 행삭제
 		delRow() {
+			this.indexList.forEach((o) => {
+				if (o.chkYn === 'Y') {
+					this.delYnIndexList.push(o);
+				}
+			});
+				
 			this.indexList = this.indexList.filter((item) => item.chkYn === 'N');
 		},
 		// row 드래그 시
@@ -534,16 +565,16 @@ export default {
 					<ColumnGroup type="header">
 						<Row>
 							<Column header="지주사" style="width: 5rem" />
-							<!--<Column style="width: 3%" />
+							<!--<Column style="width: 3%" />-->
 							<Column style="width: 3%">
 								<template #header>
 									<Checkbox
 										v-model="allChecked"
 										:binary="true"
-										:disabled="!newList.length"
+										:disabled="!indexList.length"
 									/>
 								</template>
-							</Column>-->
+							</Column> 
 							<Column header="상태" style="width: 3%" />
 							<Column header="카테고리명" style="width: 5%" />
 							<Column header="키 이슈명" style="width: 8%" />
@@ -573,6 +604,17 @@ export default {
 						</template>
 					</Column>-->
 					<Column field="comOrgNm" />
+					<Column>
+						<template #body="row">
+							<Checkbox
+								v-if="this.userInfo.comOrgId != 'DKH'"
+								v-model="row.data.chkYn"
+								true-value="Y"
+								false-value="N"
+								:binary="true"
+ 							/>
+						</template>
+					</Column>
 					<Column field="crud" style="color: red">
 						<template #body="row">
 							{{ getStateText(row.data) }}
