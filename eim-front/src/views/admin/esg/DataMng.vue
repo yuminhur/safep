@@ -1064,8 +1064,13 @@ export default {
 
  			for (var i = 0; i < this.yearList.length; i++){
 
+					if (i == 0) {
+						let modifiedDataText = this.yearList[i].monthDataList[0].dataText;
+						this.years.dataText = this.yearList[i].monthDataList[0].dataText;
+					}
+		 
 				if (this.yearList[i].crud == 'U') {
- 
+
 					modifiedMonthDataList.push({
 						userId: this.userId,
 						registerType: this.monthDataPopupRow.registerType,
@@ -1532,7 +1537,11 @@ export default {
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						this.monthDataList = response.data.rtnData.list;
+
 							for (var i = 0; i < row[0].monthDataList.length; i++) {
+
+								row[0].dataType = this.monthDataList[0].dataType;
+ 
 								if (row[0].monthDataList != undefined) {
 									row[0].monthDataList[i].indexSeq = ''
 									row[0].monthDataList[i].dataText = ''
@@ -1544,7 +1553,7 @@ export default {
 								row[0].monthDataList[i].dataType = this.monthDataList[i].dataType
 								row[0].monthDataList[i].crud = 'R'
 							}
-						return row;
+ 						return row;
 					} else {
 						this.alert(response.data.rtnMsg);
 					}
@@ -1598,11 +1607,11 @@ export default {
 			 
 				if (row.registerType == "M") {
 					this.approvalYearList.indexSeq = row.indexSeq;
+					this.approvalYearList.dataType = "";
  					await this.getMonthDataForApprovalTest(this.approvalYearList);
 
  					row.approvalYearList = this.approvalYearList;
-
- 				} else {
+  				} else {
 					row.yearList = this.yearList;
 				}
 
@@ -1664,12 +1673,12 @@ export default {
 			const approvalForm = document.createElement('form');
 			let domain = 'http://localhost:8080/';
 			if (this.isDev) {
-				// domain = 'http://localhost:8080/';
-				domain = 'https://irisdev.dongkuk.com/';
+				 domain = 'http://localhost:8080/';
+				//domain = 'https://irisdev.dongkuk.com/';
 			} else {
 				domain = 'https://iris.dongkuk.com/';
 			}
-			const url = `${domain}approval/legacy/goFormLink.do`;
+ 			const url = `${domain}approval/legacy/goFormLink.do`;
 			//const url = 'http://localhost:8080/approval/legacy/goFormLink.do';
 			// const url = "https://irisdev.dongkuk.com/approval/legacy/goFormLink.do";
 			// const url = 'https://iris.dongkuk.com/approval/legacy/goFormLink.do';
@@ -1728,7 +1737,6 @@ export default {
 
 			//6. legacyFormID 통합결재 양식 키 : 필수
 			if (this.userInfo.comOrgId == 'DKS') {
- 
 				legacyFormID.value = 'DKS_ESG_EIM_INDEX_CHANGE_DATA';
 			}else{
 				legacyFormID.value = 'DKW_ESG_EIM_INDEX_CHANGE_DATA';
@@ -1744,11 +1752,11 @@ export default {
 			dataType.type = 'hidden';
 			dataType.name = 'dataType';
 			approvalForm.appendChild(dataType);
-			
- 
+
+			 
 			//8. BodyContext : 필수
 
-			//registerType -> "Y"는 연
+ 			//registerType -> "Y"는 연
 			const bodyJson = {
 				years: this.years,
 				approvalList: this.approvalList,
