@@ -1189,8 +1189,7 @@ export default {
 											this.yearList[i].indexSeq = row.indexSeq;
 											
 
-											this.yearList[i].crud = 'R';
-
+ 
 										} else {
 											if (this.yearList[i].monthDataList.length < 12) {
 												this.yearList[i].monthDataList.push({
@@ -1203,11 +1202,12 @@ export default {
 
 												this.yearList[i].dataType = '';
 												this.yearList[i].indexSeq = row.indexSeq;
-												this.yearList[i].crud = 'R';
-											}
+ 											}
 
 										}
 									}
+
+									this.yearList[i].crud = 'R';
 								}
 							}
 
@@ -1396,7 +1396,8 @@ export default {
 				'orderNo',
 			]);
 
-			this.approvalList = approvalList;
+
+ 			this.approvalList = approvalList;
 
 			this.alert(
 				'결재 예정 목록에 추가되었습니다.\n우측 상단 [결재 예정 목록] 버튼을 눌러서 확인하세요.',
@@ -1513,7 +1514,7 @@ export default {
 
 		// 월별 결재 예정 목록 팝업 > 행 삭제.sujeong
 		deleteApprovalMonthRow(row) {
-			console.log("row==="+ console.log(row))
+			//console.log("row==="+ console.log(row))
 			this.approvalList.splice(row.index, 1);
 		},
 
@@ -1533,27 +1534,40 @@ export default {
 				indexSeq: row.indexSeq,
 			};
 
+			
 			await this.doPostJson('/esg/getMonthDataList.eim', param).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						this.monthDataList = response.data.rtnData.list;
 
-							for (var i = 0; i < row[0].monthDataList.length; i++) {
+						let newRowList = [];
+  
 
-								row[0].dataType = this.monthDataList[0].dataType;
- 
-								if (row[0].monthDataList != undefined) {
-									row[0].monthDataList[i].indexSeq = ''
-									row[0].monthDataList[i].dataText = ''
-									row[0].monthDataList[i].dataType =''
-									row[0].monthDataList[i].crud = ''
-								}
-								row[0].monthDataList[i].indexSeq = this.monthDataList[i].indexSeq
-								row[0].monthDataList[i].dataText = this.monthDataList[i].dataText
-								row[0].monthDataList[i].dataType = this.monthDataList[i].dataType
-								row[0].monthDataList[i].crud = 'R'
+						for (var i = 0; i < row.length; i++) {
+							 for (var j = 0; j < row[i].monthDataList.length; j++) {
+								newRowList.push(row[i].monthDataList[j]);
 							}
- 						return row;
+						}
+					 
+						for (var i = 0; i < this.monthDataList.length; i++) {
+							for (var j = 0; j < newRowList.length; j++) {
+								if (this.monthDataList[i].year == newRowList[j].year && this.monthDataList[i].month == newRowList[j].month) {
+									newRowList[j].dataType = this.monthDataList[i].dataType;
+									newRowList[j].dataText = this.monthDataList[i].dataText;
+								}
+							}
+						}
+						for (var i = 0; i < row.length; i++) {
+							for (var j = 0; j < row[i].monthDataList.length; j++) {	
+								for (var k = 0; k < newRowList.length; k++) {
+									if (row[i].monthDataList[j].year == newRowList[k].year && row[i].monthDataList[j].month == newRowList[k].month) {
+										row[i].dataType = newRowList[k].dataType; 
+										row[i].monthDataList[j] = newRowList[k];
+ 									}
+								}
+							}
+						}
+  						return row;
 					} else {
 						this.alert(response.data.rtnMsg);
 					}
@@ -1574,26 +1588,27 @@ export default {
 		// 결재 예정 목록 팝업 > 목록 저장
 		async saveApprovalData() {
 
-			//console.log("row.approvalList=" + JSON.stringify(this.approvalList))
-
+	 
 
 			if (!this.approvalList.length) {
 				this.alert('결재할 항목이 없습니다.');
 				return;
 			}
  
-			 
+ 			  
 			//월별 체크
 			for await (let row of this.approvalList) {
 				let approvalYearResultList = [];
 
 				this.approval = true;
 				await this.getYears();
- 				
+ 
+
 				for (var i = 0; i < this.approvalYearList.length; i++) {
 					this.approvalYearList[i].monthDataList = [];
 
-					for (var j = 0; j < 12; j++){		 
+					for (var j = 0; j < 12; j++){
+
 						this.approvalYearList[i].monthDataList.push({
 							indexSeq: row.indexSeq,
 							year: this.approvalYearList[i].year,
@@ -1606,22 +1621,26 @@ export default {
 				}
 			 
 				if (row.registerType == "M") {
+
 					this.approvalYearList.indexSeq = row.indexSeq;
 					this.approvalYearList.dataType = "";
  					await this.getMonthDataForApprovalTest(this.approvalYearList);
 
  					row.approvalYearList = this.approvalYearList;
+ 
   				} else {
 					row.yearList = this.yearList;
 				}
 
- 			}
+			}
+
+			
 			const param = {
 				years: this.years,
 				approvalList: this.approvalList,
 			};
  
-			
+
 			await this.doPostJson('/esg/saveApprovalData.eim', param).then(
 				async (response) => {
 
@@ -1678,6 +1697,8 @@ export default {
 			} else {
 				domain = 'https://iris.dongkuk.com/';
 			}
+
+		
  			const url = `${domain}approval/legacy/goFormLink.do`;
 			//const url = 'http://localhost:8080/approval/legacy/goFormLink.do';
 			// const url = "https://irisdev.dongkuk.com/approval/legacy/goFormLink.do";
@@ -1755,8 +1776,8 @@ export default {
 
 			 
 			//8. BodyContext : 필수
-
- 			//registerType -> "Y"는 연
+ 
+			//registerType -> "Y"는 연
 			const bodyJson = {
 				years: this.years,
 				approvalList: this.approvalList,
@@ -2424,18 +2445,7 @@ export default {
 				</a>
 
 
- 			<!--<a href="#none" class="btn_save" @click.prevent="addApprovalRows">
-				결재 예정 목록에 추가
-			</a>-->
- 			<a
-				v-if="isTeamRole"
-				href="#none"
-				class="btn_save"
-				@click.prevent="addApprovalRows"
-				style="margin-left: 0.4rem"
-			>
-				결재 예정 목록에 추가
-			</a>
+ 		 
  		</div>
 	</div>
 	<PDialog
@@ -2571,8 +2581,7 @@ export default {
 				scroll-height="300px"
 				style="width: 14em"
 				name="saphryear"
-			>
-				<option v-for="item in yearList">{{ item.year }}</option>
+			><option v-for="item in yearList">{{ item.year }}</option>
 			</select>
 			<PButton
 				label="검색"
