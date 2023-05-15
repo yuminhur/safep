@@ -1534,7 +1534,7 @@ export default {
 				indexSeq: row.indexSeq,
 			};
 
-			
+			 
 			await this.doPostJson('/esg/getMonthDataList.eim', param).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
