@@ -1528,7 +1528,7 @@ export default {
 		},
 	 
 
-		async getMonthDataForApprovalTest(row) {
+		async getMonthDataForApproval(row) {
 
  			const param = {
 				indexSeq: row.indexSeq,
@@ -1588,14 +1588,11 @@ export default {
 		// 결재 예정 목록 팝업 > 목록 저장
 		async saveApprovalData() {
 
-	 
-
 			if (!this.approvalList.length) {
 				this.alert('결재할 항목이 없습니다.');
 				return;
 			}
  
- 			  
 			//월별 체크
 			for await (let row of this.approvalList) {
 				let approvalYearResultList = [];
@@ -1608,7 +1605,6 @@ export default {
 					this.approvalYearList[i].monthDataList = [];
 
 					for (var j = 0; j < 12; j++){
-
 						this.approvalYearList[i].monthDataList.push({
 							indexSeq: row.indexSeq,
 							year: this.approvalYearList[i].year,
@@ -1624,7 +1620,7 @@ export default {
 
 					this.approvalYearList.indexSeq = row.indexSeq;
 					this.approvalYearList.dataType = "";
- 					await this.getMonthDataForApprovalTest(this.approvalYearList);
+ 					await this.getMonthDataForApproval(this.approvalYearList);
 
  					row.approvalYearList = this.approvalYearList;
  
@@ -1692,8 +1688,8 @@ export default {
 			const approvalForm = document.createElement('form');
 			let domain = 'http://localhost:8080/';
 			if (this.isDev) {
-				 domain = 'http://localhost:8080/';
-				//domain = 'https://irisdev.dongkuk.com/';
+				// domain = 'http://localhost:8080/';
+				domain = 'https://irisdev.dongkuk.com/';
 			} else {
 				domain = 'https://iris.dongkuk.com/';
 			}
