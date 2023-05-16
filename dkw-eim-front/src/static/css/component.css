@@ -1,0 +1,519 @@
+/* 초기화면 타이틀 및 컨텐츠 서식 */
+.conts{
+    width: 100vw;
+    height: calc(100vh - 60px);
+    display: flex;
+    align-items: center;
+    padding: 0px 50px;
+    background-color: #ffffff;
+}
+.conts .h_center{
+    margin: 0 auto;
+}
+
+.conts .main_title{
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+/* 초기화면 버튼서식 */
+.manager_btn{
+    position: absolute;
+    right: 50px;
+    top: 140px;
+}
+.manager_btn button{
+    width: 200px;
+    height: 40px;
+    border: 1px solid #5d5d5d;
+    color: #5d5d5d;
+    background-color: transparent;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+.manager_btn button:hover{
+    background-color: #5d5d5d;
+    color: #ffffff;
+}
+
+/* 초기화면 메인타이틀서식 */
+.conts .main_title h3{
+    font-size:40px;
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: 0;
+    color: #2d2d2d;
+}
+
+/* 초기화면 컨텐츠서식 */
+.conts .main_title p{
+    font-size: 16px;
+    line-height: 28px;
+    color: #787878;
+    margin-top: 24px;
+    margin-bottom: 0;
+}
+/* 초기화면 바로가기 박스서식 */
+.Shortcut_bx{
+
+}
+.Shortcut_bx .Shortcut_data{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.Shortcut_bx .Shortcut_data li{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;  
+    width: 400px;
+    height: 250px;
+    border-top: 8px solid #002452;
+    background-color: #f2f2f2;
+    margin: 0px 20px 0px 20px;
+    text-align: center;
+}
+/* 초기화면 바로가기 박스 내 타이틀서식 */
+.Shortcut_bx .Shortcut_data li h5{
+    font-size: 20px;
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: 40px;
+}
+/* 초기화면 바로가기 박스 내 버튼서식 */
+.Shortcut_bx .Shortcut_data li button{
+    width: 200px;
+    height: 48px;
+    border: none;
+    border-radius: 5px;
+    color: #ffffff;
+    background-color: #002452;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+}
+/* 초기화면 예정일 안내 멘트 서식 */
+.Shortcut_bx .Shortcut_data li:last-child{
+    position: relative;
+}
+.Shortcut_bx .Shortcut_data li:last-child p{
+    position: absolute;
+    bottom: -21px;
+    right: 0;
+    margin: 0;
+    width: 120px;
+    font-size: 14px;
+    text-align: right;
+    color: #787878;
+}
+
+
+
+/* eimDataSheet 페이지 서식 */
+.conts02{
+    max-height: 100%;
+    padding: 35px 50px;
+    background-color: #ffffff;
+}
+
+/* eimDataSheet 타이틀 및 내용 서식 */
+.conts02 .main_title{
+    text-align: left;
+    margin-bottom: 80px;
+}
+
+.conts02 .main_title h3{
+    font-size: 40px;
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: 0;
+    margin-right: 40px;
+    color: #2d2d2d;
+    display: inline-block;
+}
+
+.conts02 .main_title p{
+    font-size: 16px;
+    line-height: 24px;
+    color: #787878;
+    margin-top: 20px;
+    margin-bottom: 15px;
+}
+
+/* panel 테두리 박스 */
+.pn_border_box{
+    border:1px solid #e6e6e6;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.pn_border_box .p-panel{
+    margin-bottom: 0;
+}
+
+.pi{
+    font-size: 12px;
+}
+/* panel 설정 아이콘 정렬 */
+.pn_border_box .p-panel-icons{
+    display: flex;
+    align-items: center;
+}
+/* 숨기기 버튼 서식 */
+.pn_border_box .hide_btn{
+    background-color: #002452;
+    color: #ffffff;
+    border-radius: 5px;
+    border: none;
+    width: 45px;
+    height: 20px;
+    margin-right: 15px;
+    cursor: pointer;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+
+.pn_border_box .hide_btn:hover{
+    background-color: #f8f9fa;
+    color: #002452;
+    border: 1px solid #002452;
+}
+
+/* panel 헤더 */
+.pn_border_box .p-panel .p-panel-header{
+    border-style: solid;
+    border-width: 0px 0px 1px 0px;
+    border-color: #e6e6e6;
+}
+.pn_border_box .p-panel:last-child .p-panel-header{
+    border: 0;
+}
+
+.pn_border_box .p-panel.p-panel-toggleable .p-panel-header{
+    padding: 15px 20px;
+    cursor: pointer;
+}
+.pn_border_box .p-panel .p-panel-header .p-panel-title{
+    font-size: 16px;
+    font-weight: 500;
+    font-family: "SUIT";
+}
+.pn_border_box .p-panel .p-panel-header .p-panel-header-icon{
+    color: #ffffff;
+    background-color: #002452;
+    width: 20px;
+    height: 20px;
+}
+.pn_border_box .p-panel .p-panel-header .p-panel-header-icon:enabled:hover{
+    color: #002452;
+    background-color: #ffffff;
+    border:1px solid #002452;
+}
+/* panel 내용 서식*/
+.pn_border_box .p-panel .p-panel-content{
+    border: none;
+    padding: 20px 20px 40px 20px;
+}
+
+/* table태그 서식 */
+.pn_border_box .p-panel .table_scroll{
+    overflow-x: auto;
+}
+.pn_border_box .p-panel .table_scroll table{
+    width: 100%;
+    min-width: 800px;
+    border-collapse: collapse;
+}
+
+/* table 내 index 정의 및 참고사항 버튼 서식 */
+.pn_border_box .p-panel .table_scroll table thead th.index_btn_minus::after{
+    content: "숨기기";
+    position: absolute;
+    top: calc(50% - 10px);
+    right: 10px;
+    width: 45px;
+    height: 20px;
+    font-size: 10px;
+    line-height: 20px;
+    text-align: center;
+    background-color: #002452;
+    color: #ffffff;
+    border-radius: 5px;
+    /* background-image: url(../img/custom/index_btn_minus.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center; */
+    cursor: pointer;
+}
+
+.pn_border_box .p-panel .table_scroll table thead th.index_btn_plus::after{
+    content: "보이기";
+    width: 45px;
+    height: 20px;
+    position: absolute;
+    top: calc(50% - 10px);
+    right: 10px;
+    font-size: 10px;
+    line-height: 20px;
+    text-align: center;
+    background-color: #002452;
+    color: #ffffff;
+    border-radius: 5px;
+    /* background-image: url(../img/custom/index_btn_plus.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    cursor: pointer; */
+}
+
+/* 테이블 타이틀(th)서식 */
+.pn_border_box .p-panel .table_scroll table{
+    font-family: "SUIT";
+}
+
+.pn_border_box .p-panel .table_scroll table thead th{
+    padding: 8px 10px;
+    border-top: none;
+    border-bottom: 2px solid #002452;
+    background-color: transparent;
+    font-size: 15px;
+    font-weight: 600;
+    color: #333333;
+    position: relative;
+}
+
+/* 테이블 목록(td)서식 */
+.pn_border_box .p-panel .table_scroll table tbody td{
+    padding: 8px 10px;
+    font-size: 15px;
+    color: #333333;
+    border-left: none;
+    border-right: none;
+    border-bottom: 1px solid #e6e6e6;
+}
+.pn_border_box .p-panel .table_scroll table tbody tr:hover{
+    background-color: #f6f6f6;
+}
+.pn_border_box .p-panel .table_scroll table tbody td:nth-child(2){
+    background-color: #f6f6f6;
+}
+
+/* 테이블 내 link 아이콘 서식 */
+.pn_border_box .p-panel .table_scroll table tbody td.link_btn{
+    text-align: center;
+}
+
+.pn_border_box .p-panel .table_scroll table tbody td.link_btn a{
+    display: inline-block;
+    width: 22px;
+    height: 12px;
+}
+
+.pn_border_box .p-panel .table_scroll table tbody td.link_btn a img{
+    width: 100%;
+}
+
+/* 테이블 내 files 아이콘 서식 */
+.pn_border_box .p-panel .table_scroll table tbody td.files_btn{
+    text-align: center;
+}
+.pn_border_box .p-panel .table_scroll table tbody td.files_btn a .pi-file{
+    font-size: 14px;
+    font-weight: bold;
+    color: #002452;
+}
+
+/* 전체 펼치고 닫기 버튼 */
+.allview_btn{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 15px;
+}
+
+.allview_btn .p-togglebutton.p-button.p-highlight{
+    background-color: #002452;
+    border-color: #002452;
+}
+
+.allview_btn .p-togglebutton.p-button{
+    border: 1px solid #002452;
+}
+
+.allview_btn .p-togglebutton.p-button .pi-arrow-up{
+    color: #002452;
+}
+
+.allview_btn .p-togglebutton.p-button:not(.p-disabled):not(.p-highlight) .p-button-label{
+    color: #002452;
+}
+
+.allview_btn .p-togglebutton.p-button:not(.p-disabled):not(.p-highlight):hover{
+    border: 1px solid #002452;
+    background-color: none;
+    color: #002452;
+}
+
+.allview_btn .p-togglebutton.p-button:not(.p-disabled):not(.p-highlight):hover .pi-arrow-up{
+    color: #002452;
+}
+
+/* 상단 esg 체크박스 서식 */
+.allview_btn .esg_checkbx{
+    display: inline-block;
+}
+
+.allview_btn .esg_checkbx div{
+    display: inline-block;
+    margin-right: 4px;
+}
+
+.allview_btn .esg_checkbx div label{
+    margin-right: 10px;
+    color: #787878;
+}
+
+.allview_btn .esg_checkbx div .p-checkbox .p-checkbox-box{
+    border: 1.5px solid #e6e6e6;
+}
+
+.allview_btn .esg_checkbx div .p-checkbox .p-checkbox-box .p-checkbox-icon{
+    font-size: 15px;
+}
+
+.allview_btn .esg_checkbx div .p-checkbox:not(.p-checkbox-disabled) .p-checkbox-box:hover{
+    border-color: #002452;
+}
+
+.allview_btn .esg_checkbx div .p-checkbox:not(.p-checkbox-disabled) .p-checkbox-box.p-focus{
+    border-color: #002452;
+}
+
+
+/* 파일선택 버튼 서식 */
+.f_upload_btn{
+    display: flex;
+    align-items: center;
+    justify-content: right;
+    border: 1px solid #e3e3e3;
+    border-radius: 4px;
+}
+
+.f_upload_btn span.f_name{
+    font-size: 12px;
+    /* border-bottom: 1px solid #333333; */
+    cursor: pointer;
+    margin-right: 4px;
+}
+
+.f_upload_btn .p-fileupload{
+    display: inline-block;
+}
+
+.f_upload_btn .f_icon_bx .p-fileupload .p-button{
+    background-color: #002452;
+    border: none;
+    border-radius: 0px 3px 3px 0px;
+    width: 100px;
+}
+
+.f_upload_btn .p-fileupload .p-button-label{
+    font-size: 12px;
+}
+
+/* 파일삭제버튼 서식 */
+.f_upload_btn .f_txt_bx .pi-times{
+    background-color: #ffffff;
+    color: #C51F2A;
+}
+.f_upload_btn .f_txt_bx .p-button{
+    border: none;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    justify-content: center;
+    padding: 8px 12px;
+}
+.f_upload_btn .f_txt_bx .p-button-label{
+    display: none;
+}
+
+.f_upload_btn .p-button.p-button-icon-only{
+    padding: 0 !important;
+}
+
+/* 파일 이름 박스 서식 */
+.f_upload_btn .f_txt_bx{
+    text-align: right;
+    margin-right: 4px;
+    display: flex;
+    align-items: center;
+}
+
+/* 데이터형식 드롭다운 내 텍스트 크기 */
+.p-dropdown-items{
+    font-size: 13px;
+}
+
+
+.p-button.p-button-danger:enabled:hover, .p-buttonset.p-button-danger > .p-button:enabled:hover, .p-splitbutton.p-button-danger > .p-button:enabled:hover{
+    border:1px solid #D32F2F;
+}
+
+
+/* 체크박스 방향 번경 */
+.conts02 .allview_btn .esg_checkbx.direction_checkbox{
+    display: flex;
+    flex-direction: column;
+}
+
+.conts02 .allview_btn .esg_checkbx.direction_checkbox div{
+    margin-bottom: 10px;
+}
+
+.conts02 .allview_btn .esg_checkbx.direction_checkbox div:last-child{
+    margin-bottom: 0px;
+}
+
+.conts02 .allview_btn .esg_checkbx div .p-checkbox.p-component.p-checkbox-checked, .conts02 .allview_btn .esg_checkbx div .p-checkbox.p-component{
+    margin-bottom: 0px;
+}
+
+/* 하위 체크박스 색상변경 */
+
+.allview_btn .esg_checkbx div div .p-checkbox:not(.p-checkbox-disabled) .p-checkbox-box:hover{
+    border-color: #C51F2A;
+}
+
+.allview_btn .esg_checkbx div div .p-checkbox:not(.p-checkbox-disabled) .p-checkbox-box.p-focus{
+    border-color: #C51F2A;
+}
+
+.allview_btn .esg_checkbx div .checkbx_color_red{
+    margin-left: 20px;
+}
+
+.allview_btn .esg_checkbx div .checkbx_color_red .p-checkbox-box.p-highlight{
+    background-color: #C51F2A !important;
+    border-color: #C51F2A !important;
+}
+
+/* 처음화면 바로가기 및 esg data dashboard 서식 */
+
+.conts02 .main_title a{
+    text-decoration: underline;
+}
+
+.conts02 .main_title a:hover{
+    color: #C51F2A;
+}
+
+.conts02 .main_title a:first-of-type{
+    margin-right: 10px;
+}
