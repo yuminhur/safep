@@ -1,0 +1,51 @@
+<template>
+     <div v-cloak>
+        <div>
+            <h3>퍼블</h3>
+        </div>
+        <div style="width: 600px; height: 500px; margin:0 auto">
+            <ul style="display:inline-block">
+                <li><router-link to="/pub/srvyMng">설문관리2222</router-link></li>
+                <li><router-link to="/pub/qustTypeMng">질문유형관리</router-link></li>
+                <li><router-link to="/pub/examTypeMng">보기유형관리</router-link></li>
+                <li><router-link to="/pub/qustMng">질문관리</router-link></li>
+                <li><router-link to="/pub/rsltSrchAtrtMng">결과조회 권한관리</router-link></li>
+                <li><router-link to="/pub/srvyTrgtMng">설문대상관리</router-link></li>
+                <li><router-link to="/pub/jobStrsEvlRefMng">직무스트레스평가 참고치관리</router-link></li>
+            </ul>
+            <ul style="display:inline-block; float:right">
+                <li><router-link to="/pub/srvyGuide">설문시작</router-link></li>
+                <li><router-link to="/pub/srvyPrcs">설문진행</router-link></li>
+                <li><router-link to="/pub/surveyEnd">설문종료</router-link></li>
+                <li><router-link to="/pub/workCharEvlRsltSrch">근로자특성평가 결과조회</router-link></li>
+                <li><router-link to="/pub/workCharEvlAnal">근로자특성평가 분석표</router-link></li>
+                <li><router-link to="/pub/jobStrsEvlRsltSrch">직무 스트레스 평가 결과조회</router-link></li>
+                <li><router-link to="/pub/jobStrsEvlAnal">직무 스트레스 평가 분석표</router-link></li>
+                <li><router-link to="/pub/workCharEvlRprt">근로자 특성 평가 리포트</router-link></li>
+                <li><router-link to="/pub/jobStrsEvlRprt">직무 스트레스 평가 리포트</router-link></li>
+            </ul>
+        </div>
+    </div>
+</template>
+
+<style scoped>
+li {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+</style>
+
+<script>
+    import RadioButton from 'primevue/radiobutton';
+
+    export default {
+        components: {
+            RadioButton: RadioButton
+        },
+        data() {
+            return {
+                list: 'none'
+            }
+        }
+    };
+</script>
