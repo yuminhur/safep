@@ -24,7 +24,7 @@ import Toast from 'primevue/toast';
 export default {
 	components: {
 		InputNumber,
-		Toast,
+		Toast,  
 	},
 	data() {
 		return {};
