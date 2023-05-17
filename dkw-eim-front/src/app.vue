@@ -22,7 +22,7 @@ import InputNumber from 'primevue/inputnumber';
 import Toast from 'primevue/toast';
 
 export default {
-	components: {
+	components: {   
 		InputNumber,
 		Toast,  
 	},
