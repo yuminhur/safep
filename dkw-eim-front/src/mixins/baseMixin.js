@@ -30,7 +30,7 @@ const baseMixin = {
 	},
 	computed: {
 		isDev() {
-			return location.hostname !== 'she.dongkuk.com';
+			return location.hostname !== 'she.dongkukcm.com';
 		},
 		userId() {
 			return this.$store.getters.userId;
