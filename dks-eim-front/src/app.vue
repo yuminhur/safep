@@ -25,7 +25,7 @@ export default {
 	components: {
 		InputNumber,
 		Toast,
-	},
+	},  
 	data() {
 		return {};
 	},
