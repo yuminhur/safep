@@ -1,0 +1,659 @@
+<script>
+/**
+ * 동국제강 홈페이지 > ESG Data Sheet /public/dksEsgDataSheet
+ */
+ 
+import InputText from 'primevue/inputtext';
+import Dropdown from 'primevue/dropdown';
+import DataTable from 'primevue/datatable';
+import Column from 'primevue/column';
+import Checkbox from 'primevue/checkbox';
+import InputNumber from 'primevue/inputnumber';
+import PButton from 'primevue/button';
+import FileUpload from 'primevue/fileupload';
+import PDialog from 'primevue/dialog';
+import Badge from 'primevue/badge';
+
+export default {
+	components: {
+		InputText,
+		InputNumber,
+		Dropdown,
+		DataTable,
+		Column,
+		Checkbox,
+		PButton,
+		FileUpload,
+		PDialog,
+		Badge,
+	},
+	data() {
+		return {
+			ui: {
+				isAllCollapsed: false,
+				isCollapsedList: [],
+				esgFilter: ['E', 'S', 'G'],
+				esgEnvFilter: ['1', '2', '3', '4', '5', '6'],
+ 
+				isOpenMonthDataPopup: false,
+
+			},
+			// data
+			years: [],
+			categories: [],
+			keyIssues: [],
+			indexList: [],
+			noDataBase: '',
+
+			yearList: [],
+ 			monthBasicDataList: [],
+		};
+	},
+	computed: {
+		filteredCategories() {
+	 
+			return this.categories.filter((c) => {
+ 				if (c.categorySeq === 2) {			 
+					return this.ui.esgFilter.includes('E');
+				} else if (c.categorySeq >= 3 && c.categorySeq <= 11) {
+					return this.ui.esgFilter.includes('S');
+				} else if (c.categorySeq >= 12) {
+					return this.ui.esgFilter.includes('G');
+				} else {
+					return true;
+				}
+			});
+		},
+		filteredIndexList() {
+			return this.indexList.filter((o) => {
+				 
+				//o.categorySeq 환경/인권보호
+				if (o.categorySeq === 2 || o.categorySeq === 3) {
+					const nm = o.indexNm;
+					let id;
+					if (nm.indexOf(': 본사') !== -1) {
+						id = '1';
+					}else if (nm.indexOf(': 인천') !== -1) {
+						id = '2';
+					} else if (nm.indexOf(': 포항') !== -1) {
+						id = '3';
+					} else if (nm.indexOf(': 당진') !== -1) {
+						id = '4';
+					} else if (nm.indexOf(': 신평') !== -1) {
+						id = '6';
+					} else {
+						return false;
+					}
+
+					/*if (nm.indexOf(': Total') !== -1) {
+						id = '1';
+					} else if (nm.indexOf(': 인천') !== -1) {
+						id = '2';
+					} else if (nm.indexOf(': 포항') !== -1) {
+						id = '3';
+					} else if (nm.indexOf(': 당진') !== -1) {
+						id = '4';
+					} else if (nm.indexOf(': 부산') !== -1) {
+						id = '5';
+					} else if (nm.indexOf(': 신평') !== -1) {
+						id = '6';
+					} else {
+						return true;
+					}*/
+
+					
+					return this.ui.esgEnvFilter.includes(id);
+				}
+				return true;
+			});
+		},
+	},
+	watch: {
+		'ui.isAllCollapsed'(b) {
+			this.ui.isCollapsedList = this.categories.map(() => b);
+		},
+	},
+	mounted() {
+		console.log(process.env.NODE_ENV);
+		this.init();
+	},
+	methods: { 
+		/**
+		 * 팝업
+		 */
+		//sujeong.월별 데이터 팝업 > 열기
+		openMonthDataPopup(row) {
+ 
+			this.yearList = [];
+			for (var i = 0; i < this.years.length; i++) {
+				this.yearList.push({
+					year :  this.years[i].year
+
+				});
+			}
+			this.saveMonthBasicDataList();		
+  			this.getMonthDataList(row);
+			this.ui.isOpenMonthDataPopup = true;
+
+		},
+
+		//월별 데이터 넣기.sujeong
+		saveMonthBasicDataList() {
+
+			this.monthBasicDataList = [];
+			for (var i = 0; i < 12; i++) {
+				this.monthBasicDataList.push({
+					yer: i + 1,
+					header: (i + 1) + '월',
+					field: 'data_' + (i + 1),
+					index: i,
+
+				});
+			}
+		},
+		//sujeong.월별 데이터 가져오기
+		async getMonthDataList(row) {
+
+			const param = {
+				indexSeq: row.indexSeq,
+			};
+			await this.doPostJson('/esg/api/public/getMonthDataList.eim', param).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						//let list = response.data.rtnData.list;
+						this.monthDataList = response.data.rtnData.list;
+
+ 
+						if (this.monthDataList.length > 0) {
+
+							for (var i = 0; i < this.yearList.length; i++) {
+
+								if (this.yearList[i].monthDataList != undefined) {
+									this.yearList[i].monthDataList = undefined
+								}
+
+								for (var j = 0; j < this.monthDataList.length; j++) {
+
+									if (this.yearList[i].year == this.monthDataList[j].year) {
+
+										if ((this.yearList[i].monthDataList == undefined || this.yearList[i].monthDataList.length == 12) && this.monthDataList[j].month != "12" && this.monthDataList[j].month == 1) {
+
+											this.yearList[i].monthDataList = [];
+											this.yearList[i].monthDataList.push(this.monthDataList[j]);
+
+											this.yearList[i].dataType = this.monthDataList[j].dataType;
+											this.yearList[i].indexSeq = row.indexSeq;
+
+										} else {
+											if (this.yearList[i].monthDataList.length < 12) {
+												this.yearList[i].monthDataList.push(this.monthDataList[j]);
+												this.yearList[i].dataType = this.monthDataList[j].dataType;
+												this.yearList[i].indexSeq = row.indexSeq;
+											}
+
+										}
+										if (this.monthDataList[j].dataType == "NUM") {
+											this.monthDataList[j].dataText = parseInt(this.monthDataList[j].dataText);
+										}
+
+									} else {
+										if (this.yearList[i].monthDataList == undefined) {
+											this.yearList[i].monthDataList = [];
+											this.yearList[i].monthDataList.push({
+												indexSeq: '',
+												year: '',
+												month: '',
+												dataText: '',
+												dataType: '',
+											});
+
+											this.yearList[i].dataType = '';
+											this.yearList[i].indexSeq = row.indexSeq;
+
+
+											this.yearList[i].crud = 'R';
+
+										} else {
+											if (this.yearList[i].monthDataList.length < 12) {
+												this.yearList[i].monthDataList.push({
+													indexSeq: '',
+													year: '',
+													month: '',
+													dataText: '',
+													dataType: '',
+												});
+
+												this.yearList[i].dataType = '';
+												this.yearList[i].indexSeq = row.indexSeq;
+												this.yearList[i].crud = 'R';
+											}
+
+										}
+									}
+								}
+							}
+
+						} else {
+
+							for (var i = 0; i < this.yearList.length; i++) {
+								let monthSize = 12;
+								if (this.yearList[i].monthDataList != undefined) {
+									this.yearList[i].monthDataList = undefined
+								}
+
+								for (var j = 0; j < monthSize; j++) {
+
+									if (this.yearList[i].monthDataList == undefined) {
+										this.yearList[i].monthDataList = [];
+										this.yearList[i].monthDataList.push({
+											indexSeq: '',
+											year: '',
+											month: '',
+											dataText: '',
+											dataType: '',
+											crud: 'R',
+										});
+
+
+									} else {
+										if (this.yearList[i].monthDataList.length < 12) {
+											this.yearList[i].monthDataList.push({
+												indexSeq: '',
+												year: '',
+												month: '',
+												dataText: '',
+												dataType: '',
+												crud: 'R',
+											});
+
+										}
+									}
+								}
+
+								this.yearList[i].dataType = '';
+							}
+
+						}
+						// console.log("this.yearList====="+JSON.stringify(this.yearList))  
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+
+				},
+				(error) => {
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
+				},
+			);
+		},
+
+
+		async init() {
+			await this.getDataSheetInfo();
+
+			var link = document.location.href
+
+			//dashboard 클릭시 링크 이동
+			if (link.includes('indexId')) {
+				var result = link.split("indexId=")
+ 				document.getElementById(result[1]).scrollIntoView();
+			}
+  
+		},
+		// 카테고리 목록 조회
+		async getDataSheetInfo() {
+
+			const params = {
+				comOrgId : 'DKS',
+			}
+
+			await this.doPostJson('/esg/api/public/getDataSheetInfo.eim', params).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						const years = response.data.rtnData.years;
+						const categories = response.data.rtnData.categories;
+						const indexList = response.data.rtnData.indexList;
+						const indexYears = response.data.rtnData.indexYears;
+						const files = response.data.rtnData.files;
+
+						//console.log("indexList=" + JSON.stringify(indexList));
+						indexList.forEach((row) => {
+							years.forEach((y) => {
+								const data = indexYears.find(
+									(iy) => iy.indexSeq === row.indexSeq && iy.year === y.year,
+								);
+								row['data_' + y.year] = data?.dataText ?? null;
+							});
+							const file = files.find(
+								(o) => Number(o.fileGroupKey) === row.indexSeq,
+							);
+							row.fileSeq = file?.fileSeq ?? null;
+							row.fileNm = file?.originalFileNm ?? null;
+						});
+
+						categories.map(() => {
+							this.ui.isCollapsedList.push(false);
+						});
+
+						this.years = years;
+						this.categories = categories;
+						this.keyIssues = response.data.rtnData.keyIssues;
+						this.indexList = indexList;
+
+
+						console.log(JSON.stringify(this.categories))
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+				},
+				(error) => {
+					if (error.response?.data?.rtnMsg) {
+						this.alert(error.response.data.rtnMsg);
+					}
+				},
+			);
+		},
+		getUnitCodeNm(row) {
+			return row.unitCodeCd === 'NONE' ? '' : row.unitCodeNm;
+		},
+		getIndexYearText(item, year) {
+			const data = item['data_' + year];
+			let r;
+			switch (item.dataType) {
+				case 'TXT':
+					r = data;
+					break;
+				case 'NUM':
+					r = this.$numeral(data).format('0,0[.][000]');
+					break;
+				case 'CHK':
+					r = data === 'Y' ? '✓' : '';
+					break;
+				case 'NON':
+					r = '';
+					break;
+			}
+			return r;
+		},
+	},
+};
+</script>
+ 
+<template>
+	<div class="conts02">
+		<div class="main_title">
+			<h3>동국제강 ESG Data</h3>
+			<router-link to="/public/eimGuide">처음화면 바로가기</router-link>
+			<a href="#" title="처음화면 바로가기" @click.prevent="goEISDashboard">
+				ESG Data Dashboard 바로가기
+			</a>
+			<p>
+				ESG Data는 ESG 평가기관 등에서 기업에 공개할 것을 권고하는 기업의 ESG
+				경영에 대한 현황 정보이며,<br />기업 ESG 경영의 성과는 객관적인 Data로
+				입증해야 합니다.<br />체계적이고 투명한 동국제강 ESG Data 관리를 위해
+				ESG Data 시스템을 시작합니다.
+			</p>
+		</div>
+
+		<div class="allview_btn">
+			<div class="esg_checkbx direction_checkbox">
+				<div class="field-checkbox">
+					<PCheckbox
+						v-model="ui.esgFilter"
+						input-id="esg-filter-e"
+						name="esgFilter"
+						value="E"
+					/>
+					<label for="esg-filter-e">환경</label>
+
+					<!-- 환경 > 전체,인천,포항,당진,부산,신평-->
+					<div class="checkbx_color_red">
+						<!--<PCheckbox
+							v-model="ui.esgEnvFilter"
+							input-id="esg-filter-e-1"
+							name="esgEnvFilter"
+							value="1"
+						/>
+						<label for="esg-filter-e-1">Total</label>-->
+						<PCheckbox
+							v-model="ui.esgEnvFilter"
+							input-id="esg-filter-e-2"
+							name="esgEnvFilter"
+							value="1"
+						/>
+						<label for="esg-filter-e-1">본사</label>
+
+						<PCheckbox
+							v-model="ui.esgEnvFilter"
+							input-id="esg-filter-e-2"
+							name="esgEnvFilter"
+							value="2"
+						/>
+						<label for="esg-filter-e-2">인천</label>
+
+						<PCheckbox
+							v-model="ui.esgEnvFilter"
+							input-id="esg-filter-e-3"
+							name="esgEnvFilter"
+							value="3"
+						/>
+						<label for="esg-filter-e-3">포항</label>
+
+						<PCheckbox
+							v-model="ui.esgEnvFilter"
+							input-id="esg-filter-e-4"
+							name="esgEnvFilter"
+							value="4"
+						/>
+						<label for="esg-filter-e-4">당진</label>
+
+						<!--<PCheckbox
+							v-model="ui.esgEnvFilter"
+							input-id="esg-filter-e-5"
+							name="esgEnvFilter"
+							value="5"
+						/>
+						<label for="esg-filter-e-5">부산</label>-->
+
+						<PCheckbox
+							v-model="ui.esgEnvFilter"
+							input-id="esg-filter-e-6"
+							name="esgEnvFilter"
+							value="6"
+						/>
+						<label for="esg-filter-e-6">신평</label>
+					</div>
+				</div>
+
+				<div class="field-checkbox">
+					<PCheckbox
+						v-model="ui.esgFilter"
+						input-id="esg-filter-s"
+						name="esgFilter"
+						value="S"
+					/>
+					<label for="esg-filter-s">사회</label>
+				</div>
+
+				<div class="field-checkbox">
+					<PCheckbox
+						v-model="ui.esgFilter"
+						input-id="esg-filter-g"
+						name="esgFilter"
+						value="G"
+					/>
+					<label for="esg-filter-g">지배구조</label>
+				</div>
+			</div>
+
+			<PToggleButton
+				v-model="ui.isAllCollapsed"
+				class="w-full sm:w-10rem"
+				on-label="전체 펼치기"
+				off-label="전체 닫기"
+				on-icon="pi pi-arrow-down"
+				off-icon="pi pi-arrow-up"
+				@click="ui.isAllCollapsed !== ui.isAllCollapsed"
+			/>
+		</div>
+
+		<div class="pn_border_box">
+			<!-- 일반 -->
+			<PPanel
+				v-for="(c, i) in filteredCategories"
+				:key="c.categorySeq"
+				v-model:collapsed="ui.isCollapsedList[i]"
+				:header="c.categoryNm"
+				:toggleable="true"
+			>
+				<!--				:collapsed="false"-->
+				<!-- <template #icons>-->
+				<!-- <button class="hide_btn">보기</button>-->
+				<!-- </template>-->
+				<div class="table_scroll">
+					<table>
+						<colgroup>
+							<col style="width: 170px" />
+							<col style="width: 275px" />
+							<col style="min-width: 400px" />
+							<col style="width: 90px" />
+							<col style="width: 103px" />
+							<col style="width: 103px" />
+							<col style="width: 103px" />
+							<col style="width: 50px" />
+							<col style="width: 50px" />
+							<col style="width: 50px" />
+						</colgroup>
+						<thead>
+							<tr>
+								<th class="align_left">Key Issue</th>
+								<th class="align_left">Index</th>
+								<th class="align_left">Index 정의 및 참고사항</th>
+								<th class="align_center">단위</th>
+								<th v-for="y in years" :key="y.year" class="align_center">
+									{{ y.year }}
+								</th>
+								<th class="align_center">월별</th>
+								<th class="align_center">Files</th>
+								<th class="align_center">Link</th>
+							</tr>
+						</thead>
+						<tbody>
+							<template v-for="item in filteredIndexList">
+								 
+								<tr
+									v-if="item.categorySeq === c.categorySeq"
+									:key="item.indexSeq"
+									:id="item.indexId"
+ 								>
+									<td class="align_left">{{ item.keyIssueNm }}</td>
+									<td class="align_left">{{ item.indexNm }}</td>
+									<td class="align_left">
+										{{ item.indexDesc }}
+									</td>
+									<td class="align_center">
+										{{ getUnitCodeNm(item) }}
+									</td>
+									<td v-for="y in years" :key="y.year" class="align_right">
+										{{ getIndexYearText(item, y.year) }}
+									</td>
+									<td class="align_center link_btn">
+										<PButton id="monthDataRegistBtn" v-if="item.registerType == 'M'"
+											label="월별"
+											class="p-button-sm p-button-secondary p-button-outlined"
+											@click="openMonthDataPopup(item)"
+										/>
+										 
+									</td>
+									<td class="align_center files_btn">
+										<a
+											v-if="item.fileSeq"
+											:href="`/common/api/public/downloadFile.eim?fileSeq=${item.fileSeq}`"
+											class="f_name"
+											:title="item.fileNm"
+											:download="item.fileNm"
+										>
+											<i class="pi pi-file"></i>
+										</a>
+									</td>
+									<td class="align_center link_btn">
+										<a
+											v-if="item.linkUrl"
+											:href="item.linkUrl"
+											target="_blank"
+											title="링크 바로가기"
+										>
+											<img
+												src="@/static/img/custom/link_btn.png"
+												alt="linkicon"
+											/>
+										</a>
+									</td>
+								</tr>
+ 							</template>
+						</tbody>
+					</table>
+				</div>
+			</PPanel>
+		</div>
+	</div>
+
+
+	<PDialog
+			v-model:visible="ui.isOpenMonthDataPopup"
+			header="월별 데이터"
+			:modal="true"> 
+		 
+			<div style="height: 30px"></div>
+				<div class="border_box" style="width: 70vw; height: 40vh">
+					<div class="list_area"  >
+	 					<br />
+						<DataTable
+							:value="yearList"
+							responsive-layout="scroll"
+							scroll-height="flex"
+							:resizable-columns="true"
+						>
+							<Column field="year" header="년도" header-style="width: 5%" /> 
+					 						
+							<Column
+								field="dataType"
+								header="데이터 형식"
+								header-style="width: 5%"
+							>
+								 
+							</Column>
+							<Column
+								v-for="col in monthBasicDataList"
+								:key="col.field"
+								:field="col.field"
+								:header="col.header"
+								header-style="width: 4%"
+							>	
+							<template #body="row"> 
+									<span
+										v-if="row.data.monthDataList?.[col.index].dataType === 'TXT'"
+									>{{ row.data.monthDataList[col.index].dataText }}</span>
+									<number
+										v-if="row.data.monthDataList?.[col.index].dataType === 'NUM'"
+									>{{ row.data.monthDataList[col.index].dataText }}</number> 
+									<Checkbox
+										v-else-if="row.data.monthDataList?.[col.index].dataType === 'CHK'"
+										v-model="row.data.monthDataList[col.index].dataText"
+										:binary="true"
+										true-value="Y"
+										false-value="N"
+										disabled 
+									/>
+								</template>
+							</Column>
+							<template #empty>항목이 없습니다.</template>
+						</DataTable>
+					</div>
+			 
+				</div>
+				<template #footer>
+				</template>
+	 	</PDialog>
+</template>
