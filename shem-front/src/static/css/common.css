@@ -569,3 +569,51 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .statsdetail_wrap .left .border_box {height:100%;}
 .statsdetail_wrap .right {height:calc(100vh - 187px);width:72%;}
 .statsdetail_wrap .right > div:last-child {height: calc(100vh - 320px); overflow-y: auto}
+
+
+/*table 처리*/
+.p-datatable-responsive-scroll>.p-datatable-wrapper>table,
+.p-datatable-auto-layout>.p-datatable-wrapper>table{
+    table-layout: auto;
+}
+
+.p-datatable-scrollable.p-datatable-grouped-header .p-datatable-thead,
+.p-datatable-scrollable.p-datatable-grouped-footer .p-datatable-tfoot{
+    display: table;
+    border-collapse: collapse;
+    width: 100%;
+    table-layout: fixed;
+}
+
+
+.p-datatable-scrollable.p-datatable-grouped-header .p-datatable-thead>tr,
+.p-datatable-scrollable.p-datatable-grouped-footer .p-datatable-tfoot>tr{
+    display: table-row;
+}
+
+.p-datatable-scrollable.p-datatable-grouped-header .p-datatable-thead>tr>th,
+.p-datatable-scrollable.p-datatable-grouped-footer .p-datatable-tfoot>tr>td{
+    display: table-cell;
+}
+
+.p-datatable-scrollable .p-datatable-thead,
+.p-datatable-scrollable .p-datatable-tbody,
+.p-datatable-scrollable .p-datatable-tfoot{
+    display: block;
+}
+
+.p-datatable-scrollable .p-datatable-thead>tr,
+.p-datatable-scrollable .p-datatable-tbody>tr,
+.p-datatable-scrollable .p-datatable-tfoot>tr{
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+}
+
+.p-datatable-scrollable .p-datatable-thead>tr>th,
+.p-datatable-scrollable .p-datatable-tbody>tr>td,
+.p-datatable-scrollable .p-datatable-tfoot>tr>td{
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+}
