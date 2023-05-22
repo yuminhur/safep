@@ -22,7 +22,7 @@ export default {
 				month: [now.toISOString().substring(5, 7)],
 			},
 			commonCode: {
-				place1CdList: [], // 장소
+				place1CdList: [], // 장소t
 			},
 			searchParam: {
 				year: now.toISOString().substring(0, 4),
