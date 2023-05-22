@@ -337,7 +337,7 @@ table tr td {padding:10px 12px;border:1px solid #DADADA;text-align:left;}
 .strseevlref .box_wrap .right {height:calc(100vh - 345px)}
 .strseevlref .box_wrap .right .p-tabview-panels {height:460px !important;overflow-y: auto;}
 
-/*리포트, 결과조회*/
+/*리포트, 결과조회*/ /*test*/
 .wrap {position:relative;padding:20px;text-align: center;margin:auto;}
 .wrap .wrap_cont {overflow:hidden;}
 .wrap .wrap_cont .p-datatable .p-datatable-tbody > tr > td {border:0px;border-right:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;}
