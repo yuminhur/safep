@@ -585,7 +585,7 @@ export default {
 			</li>
 		</ul>
 		<div class="border_box_n">
-			<div class="tit_d">나의 신고현황</div>
+			<div class="tit_d">나의 신고현황 test</div>
 			<ul class="search_list prpsstat">
 				<li style="width: 200px">
 					<span class="dot_text">제목</span><br />
