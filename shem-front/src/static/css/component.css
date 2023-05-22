@@ -28,6 +28,7 @@
 /*table*/
 .vue-html2pdf .layout-container[data-v-1bae9565] {background-color:none;}
 .p-datatable-scrollable.p-datatable-grouped-header .p-datatable-thead {table-layout: auto !important;}
+/*test*/
 .p-datatable-scrollable .p-datatable-tbody > tr > td {flex:none !important;align-items: center;justify-content: center;flex-direction: column;}
 .p-datatable-resizable > .p-datatable-wrapper {overflow-x: hidden !important;}
 .p-datatable .p-datatable-header {background-color:#fff;border:none;padding:0 0 0.6rem;}
