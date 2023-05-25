@@ -64,11 +64,11 @@ export default {
 	<div class="conts">
 		<div class="h_center">
 			<div class="main_title">
-				<h3>동국제강 ESG Data</h3>
+				<h3>동국홀딩스 ESG Data</h3>
 				<p>
 					ESG Data는 ESG 평가기관 등에서 기업에 공개할 것을 권고하는 기업의 ESG
 					경영에 대한 현황 정보이며,<br />기업 ESG 경영의 성과는 객관적인 Data로
-					입증해야 합니다.<br />체계적이고 투명한 동국제강 ESG Data 관리를 위해
+					입증해야 합니다.<br />체계적이고 투명한 동국홀딩스 ESG Data 관리를 위해
 					ESG Data 시스템을 시작합니다.
 				</p>
 			</div>
@@ -77,7 +77,7 @@ export default {
 				<ul class="Shortcut_data">
 					<li>
 						<h5>ESG Data Sheet</h5>
-						<button type="button" @click="$router.push('/public/dksEsgDataSheet')">
+						<button type="button" @click="$router.push('/public/esgDataSheet')">
 							바로가기
 						</button>
 					</li>
