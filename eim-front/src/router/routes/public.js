@@ -31,46 +31,7 @@ export default [
 			popup: {},
 		},
 	},
-
-
-	//sujeong.지주사전환
-	{
-		path: '/public/dksEimGuide',
-		name: 'dksEimGuide',
-		component: () => import('@/views/public/DksEimGuide.vue'),
-		meta: {
-			layout: 'Public',
-			requiresAuth: false,
-		},
-	},
-	{
-		path: '/public/dksEimGuide/:userId?',
-		name: 'eimGuideUserId',
-		component: () => import('@/views/public/DksEimGuide.vue'),
-		meta: {
-			layout: 'Public',
-			requiresAuth: false,
-		},
-	},
-	{
-		path: '/public/dkwEimGuide',
-		name: 'dkwEimGuide',
-		component: () => import('@/views/public/DkwEimGuide.vue'),
-		meta: {
-			layout: 'Public',
-			requiresAuth: false,
-		},
-	},
-	{
-		path: '/public/dkwEimGuide/:userId?',
-		name: 'eimGuideUserId',
-		component: () => import('@/views/public/DkwEimGuide.vue'),
-		meta: {
-			layout: 'Public',
-			requiresAuth: false,
-		},
-	},
-
+ 
 
 	{
 		path: '/public/dksEsgDataSheet',
