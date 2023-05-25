@@ -23,7 +23,8 @@ export default {
 		init: function () {
 			// let $this = this;
 			this.comOrgId = this.getComOrgId();
- 		},
+
+  		},
 	},
 	computed: {
 	},

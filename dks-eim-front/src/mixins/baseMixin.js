@@ -411,11 +411,11 @@ const baseMixin = {
 
 		getComOrgId() {
 			let url = window.location.href;
-
+			this.alert(url)
 			let comOrgId = '';
-			if (url.includes("dksEsgDataSheet")) {
+			if (url.includes("dksEsgDataSheet") || url.includes("steel") || url.includes("localhost")) {
 				comOrgId = 'DKS'
-			} else if (url.includes("dkwEsgDataSheet")){
+			} else if (url.includes("dkwEsgDataSheet") || url.includes("cm")){
 				comOrgId = 'DKW'
 			} else {
 				comOrgId = 'DKH'
