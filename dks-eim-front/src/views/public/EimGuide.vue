@@ -57,7 +57,7 @@ export default {
 <template>
 	<div class="manager_btn">
 		<button v-if="ui.isShowAdminBtn" type="button" @click="goAdmin">
-			ESG Data 관리자로 이동11
+			ESG Data 관리자로 이동
 		</button>
 	</div>
 
