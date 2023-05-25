@@ -1,7 +1,7 @@
 /**
  * 공개 페이지
  */
-export default [
+export default [ 
 	{
 		path: '/public/eimGuide',
 		name: 'eimGuide',
@@ -44,8 +44,26 @@ export default [
 		},
 	},
 	{
+		path: '/public/dksEimGuide/:userId?',
+		name: 'eimGuideUserId',
+		component: () => import('@/views/public/DksEimGuide.vue'),
+		meta: {
+			layout: 'Public',
+			requiresAuth: false,
+		},
+	},
+	{
 		path: '/public/dkwEimGuide',
 		name: 'dkwEimGuide',
+		component: () => import('@/views/public/DkwEimGuide.vue'),
+		meta: {
+			layout: 'Public',
+			requiresAuth: false,
+		},
+	},
+	{
+		path: '/public/dkwEimGuide/:userId?',
+		name: 'eimGuideUserId',
 		component: () => import('@/views/public/DkwEimGuide.vue'),
 		meta: {
 			layout: 'Public',
