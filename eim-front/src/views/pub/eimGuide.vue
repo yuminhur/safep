@@ -1,7 +1,7 @@
 <template>
 	<div v-cloak>
 		<div class="manager_btn">
-			<button>ESG Data 관리자로 이동</button>
+			<button>ESG Data 관리자로 이동11</button>
 		</div>
 
 		<div class="conts">
