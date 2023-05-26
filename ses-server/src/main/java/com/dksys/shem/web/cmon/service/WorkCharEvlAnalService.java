@@ -12,5 +12,5 @@ public interface WorkCharEvlAnalService
 	Map<String, Object> getWorkCharEvlRsltTdo(String srvyNo, String srvyRd, String trgtUserId, String sexCd);
 	
 	// 근로자_특성_평가_결과 저장
-	void saveWorkCharEvlRsltTdo(String srvyNo, String srvyRd, String trgtUserId, String sexCd) throws BizException;
+	void saveWorkCharEvlRsltTdo(String srvyNo, String srvyRd, String trgtUserId, String sexCd, String comOrgId) throws BizException;
 }

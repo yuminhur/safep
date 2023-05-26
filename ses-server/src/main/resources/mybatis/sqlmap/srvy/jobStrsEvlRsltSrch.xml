@@ -47,7 +47,7 @@
 		SELECT COUNT(1)
 		FROM   _TMP
 	</select>
-	
+	 
 	<!-- 직무_스트레스_평가_결과 조회 query OBJ-->
 	<sql id ="jobStrsEvlRslt">
                 WITH EMP_INFO AS
@@ -130,7 +130,8 @@
                             ON  OP.PSTN_CODE = JP.PSTN_CODE
                 WHERE       1=1             
                 <!-- AND         OP.USAGE_STATE     = 'A' -->
-                AND         OP.COM_ORG_ID     = 'DKS'
+                /*AND         OP.COM_ORG_ID     = 'DKS'*/
+                AND         OP.COM_ORG_ID     = #{comOrgId}
                 AND         OP.MEM_TYPE_CD    = 'EMP'
                 <if test=' orgId != "" and orgId != null '>
                 AND         OU.ORG_ID       = #{orgId}
@@ -208,7 +209,8 @@
 							            SHEM_MAIN.ORG_PERSON B
 							            ON  B.ORG_ID = A.ORG_ID
 							WHERE       1 = 1
-							AND         A.COM_ORG_ID    = 'DKS'
+							/* AND         A.COM_ORG_ID    = 'DKS'*/
+							AND         A.COM_ORG_ID    =  #{comOrgId}
 							AND         A.UNIT_TYPE_CD  = 'EMP'
 							AND         B.SHARE_YN      = 'N'
 							START WITH  A.ORG_ID        =   (
@@ -233,7 +235,8 @@
 							            SHEM_MAIN.ORG_PERSON B
 							            ON  A.ORG_ID = B.ORG_ID
 							WHERE       1 = 1
-							AND         A.COM_ORG_ID    = 'DKS'
+							/* AND         A.COM_ORG_ID    = 'DKS' */
+							AND         A.COM_ORG_ID    =  #{comOrgId}
 							AND         A.UNIT_TYPE_CD  = 'EMP'
 							AND         B.SHARE_YN      = 'N'
 							START WITH  A.ORG_ID        =   (
@@ -262,7 +265,8 @@
                             WHERE       1 = 1
                             <!-- AND         OP.USAGE_STATE  = 'A' -->
                             <!-- AND         A.USAGE_STATE   = 'A' -->
-                            AND         A.COM_ORG_ID    = 'DKS'
+                            /* AND         A.COM_ORG_ID    = 'DKS' */
+                            AND         A.COM_ORG_ID    = #{comOrgId}
                             AND         A.UNIT_TYPE_CD  = 'EMP'
                             START WITH 	A.ORG_ID         = #{loginOrgId} /* 로그인한 사람이 팀장일 경우 본인 부서 */
                             CONNECT BY PRIOR A.ORG_ID   = A.UP_ORG_ID							
@@ -275,7 +279,8 @@
 	                        AND         B.USAGE_STATE   	= 'A'
 	                        AND         B.SHARE_YN      	= 'N'
 	                        AND         A.USAGE_STATE       = 'A' 
-	                        AND         A.COM_ORG_ID        = 'DKS'
+	                        /* AND         A.COM_ORG_ID        = 'DKS' */
+	                        AND         A.COM_ORG_ID        = #{comOrgId}
 	                        AND         A.UNIT_TYPE_CD      = 'EMP'
 	                        START WITH 	A.ORG_ID = ( SELECT     CASE WHEN A.SOCIAL_PER_ID = B.MANAGER_PER_ID THEN 'DKSC' || SUBSTR(A.ORG_ID, 4) ELSE '' END
 	                                                FROM        SHEM_MAIN.ORG_PERSON A
@@ -402,7 +407,8 @@
                             END,
                             UI.PSTN_CODE,
                             CASE
-                                WHEN    UI.COM_ORG_ID = 'DKS' 
+                                /* WHEN    UI.COM_ORG_ID = 'DKS' */
+                                WHEN    UI.COM_ORG_ID = #{comOrgId}
                                     AND (SELECT COUNT(*)
                                         FROM   SHEM_MAIN.ORG_JOBLEVEL_SORT_MAPPING B
                                         WHERE  B.USE_YN     = 'Y'
@@ -566,8 +572,9 @@
 	                        ON  OP.PSTN_CODE = JP.PSTN_CODE
 	            WHERE       1=1
 	            <!-- AND         OP.USAGE_STATE   = 'A' -->
-	            AND         OP.COM_ORG_ID     = 'DKS'
-	            AND         OP.MEM_TYPE_CD    = 'EMP'
+	             /*AND         OP.COM_ORG_ID     = 'DKS'*/
+                AND         OP.COM_ORG_ID     = #{comOrgId}
+  	            AND         OP.MEM_TYPE_CD    = 'EMP'
 	            <if test=' trgtUserId != null and trgtUserId != "" '>
 	            AND         OP.SOCIAL_PER_ID = #{trgtUserId}
 	            </if>
@@ -638,7 +645,8 @@
 							            SHEM_MAIN.ORG_PERSON B
 							            ON  B.ORG_ID = A.ORG_ID
 							WHERE       1 = 1
-							AND         A.COM_ORG_ID    = 'DKS'
+							/*AND         A.COM_ORG_ID    = 'DKS'*/
+							AND         A.COM_ORG_ID    = #{comOrgId}
 							AND         A.UNIT_TYPE_CD  = 'EMP'
 							AND         B.SHARE_YN      = 'N'
 							START WITH  A.ORG_ID        =   (
@@ -663,7 +671,8 @@
 							            SHEM_MAIN.ORG_PERSON B
 							            ON  A.ORG_ID = B.ORG_ID
 							WHERE       1 = 1
-							AND         A.COM_ORG_ID    = 'DKS'
+							/*AND         A.COM_ORG_ID    = 'DKS'*/
+							AND         A.COM_ORG_ID    = #{comOrgId}
 							AND         A.UNIT_TYPE_CD  = 'EMP'
 							AND         B.SHARE_YN      = 'N'
 							START WITH  A.ORG_ID        =   (
@@ -692,7 +701,8 @@
 	                        WHERE       1 = 1
 	                        <!-- AND         OP.USAGE_STATE  = 'A' -->
 	                        <!-- AND         A.USAGE_STATE   = 'A' -->
-	                        AND         A.COM_ORG_ID    = 'DKS'
+	                        /* AND         A.COM_ORG_ID    = 'DKS' */	                        
+	                        AND         A.COM_ORG_ID    = #{comOrgId} 
 	                        AND         A.UNIT_TYPE_CD  = 'EMP'
 	                        START WITH A.ORG_ID         = #{loginOrgId} /* 로그인한 사람이 팀장일 경우 본인 부서 */
 	                        CONNECT BY PRIOR A.ORG_ID   = A.UP_ORG_ID
@@ -705,7 +715,8 @@
 	                        AND         B.USAGE_STATE   	= 'A'
 	                        AND         B.SHARE_YN      	= 'N'
 	                        AND         A.USAGE_STATE       = 'A' 
-	                        AND         A.COM_ORG_ID        = 'DKS'
+	                        /*AND         A.COM_ORG_ID        = 'DKS'*/
+	                        AND         A.COM_ORG_ID        = #{comOrgId}
 	                        AND         A.UNIT_TYPE_CD      = 'EMP'
 	                        START WITH 	A.ORG_ID = ( SELECT     CASE WHEN A.SOCIAL_PER_ID = B.MANAGER_PER_ID THEN 'DKSC' || SUBSTR(A.ORG_ID, 4) ELSE '' END
 	                                                FROM        SHEM_MAIN.ORG_PERSON A
@@ -849,7 +860,8 @@
                 END,
                 UI.PSTN_CODE,
                 CASE
-                    WHEN    UI.COM_ORG_ID = 'DKS' 
+                    /*WHEN    UI.COM_ORG_ID = 'DKS'*/
+                    WHEN    UI.COM_ORG_ID = #{comOrgId}
                         AND (SELECT COUNT(*)
                             FROM   SHEM_MAIN.ORG_JOBLEVEL_SORT_MAPPING B
                             WHERE  B.USE_YN     = 'Y'

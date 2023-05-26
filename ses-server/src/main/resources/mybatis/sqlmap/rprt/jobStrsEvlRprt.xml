@@ -126,7 +126,8 @@
 	                      ELSE  OP.TITLE_CODE
 	                      END
 	                , OP.PSTN_CODE
-	                , CASE WHEN OP.COM_ORG_ID = 'DKS'
+	                /*, CASE WHEN OP.COM_ORG_ID = 'DKS'*/
+	                , CASE WHEN OP.COM_ORG_ID = #{comOrgId}
 	                       AND  ( SELECT COUNT(*)
 	                              FROM   SHEM_MAIN.ORG_JOBLEVEL_SORT_MAPPING B
 	                              WHERE  B.USE_YN     = 'Y'
@@ -288,7 +289,8 @@
 	                      ELSE  OP.TITLE_CODE
 	                      END
 	                , OP.PSTN_CODE
-	                , CASE WHEN OP.COM_ORG_ID = 'DKS'
+	                /* CASE WHEN OP.COM_ORG_ID = 'DKS' */
+	                , CASE WHEN OP.COM_ORG_ID = #{comOrgId}
 	                       AND  ( SELECT COUNT(*)
 	                              FROM   SHEM_MAIN.ORG_JOBLEVEL_SORT_MAPPING B
 	                              WHERE  B.USE_YN     = 'Y'

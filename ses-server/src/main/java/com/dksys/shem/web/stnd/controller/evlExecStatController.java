@@ -95,7 +95,7 @@ public class evlExecStatController {
   	@RequestMapping("/stnd/evlExecStat/evlExecStatExcelDownload/excel.ss")
   	public ModelAndView downloadExcel(@RequestBody Map<String, String> params) throws BizException {
   	
-  		log.debug("params얌"+params);
+  		//log.debug("params얌"+params);
   		
   		String stat = params.get("stat");
   		List<Map<String, String>> result = "stat".equals(stat)? dao.selectList("stnd.evlExecStat.excelDownLoadEvlStatExecStatList", params) : dao.selectList("stnd.evlExecStat.excelDownLoadEvlTrgtExecStatList", params) ;

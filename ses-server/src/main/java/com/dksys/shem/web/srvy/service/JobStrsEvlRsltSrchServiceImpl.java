@@ -87,10 +87,10 @@ public class JobStrsEvlRsltSrchServiceImpl implements JobStrsEvlRsltSrchService
 	}
 	
 	// jcw test logic :: 직무_스트레스_평가_결과 저장
-	public void saveJobStrsEvlRslt (String srvyNo, String srvyRd, String trgtUserId, String sexCd) throws BizException
+	public void saveJobStrsEvlRslt (String srvyNo, String srvyRd, String trgtUserId, String sexCd, String comOrgId) throws BizException
 	{
 		
-		jobStrsEvlAnalService.saveJobStrsEvlRsltTdo(srvyNo, srvyRd, trgtUserId, sexCd);
+		jobStrsEvlAnalService.saveJobStrsEvlRsltTdo(srvyNo, srvyRd, trgtUserId, sexCd, comOrgId);
 		
 	}
 	

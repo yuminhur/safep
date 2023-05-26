@@ -39,7 +39,7 @@ public class JobStrsEvlAnalServiceImpl implements JobStrsEvlAnalService
 	}
 	
 	// 직무_스트레스_평가_결과 저장
-	public void saveJobStrsEvlRsltTdo (String srvyNo, String srvyRd, String trgtUserId, String sexCd) throws BizException {
+	public void saveJobStrsEvlRsltTdo (String srvyNo, String srvyRd, String trgtUserId, String sexCd, String comOrgId) throws BizException {
 		
 		if (srvyNo.isEmpty() || srvyRd.isEmpty() || trgtUserId.isEmpty() || sexCd.isEmpty()) {
 			throw new BizException("ECOM999", new String[]{"설문번호, 설문회차, 사용자id 중 필수 값이 누락되었습니다."});
@@ -53,6 +53,10 @@ public class JobStrsEvlAnalServiceImpl implements JobStrsEvlAnalService
 		params.put("trgtUserId", trgtUserId);
 		params.put("sexCd", sexCd);
 		params.put("userId", vo.getUserId());
+		
+		
+		params.put("comOrgId", comOrgId);
+		
 		
 		int saveCnt = 0;
 		saveCnt = dao.insert("cmon.anal.saveJobStrsEvlRsltTdo", params);

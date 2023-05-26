@@ -22,7 +22,7 @@ public class WorkCharEvlAnalServiceImpl implements WorkCharEvlAnalService
 	private final Logger log = LogManager.getLogger(this.getClass());
 	
 	@Resource(name="sqlSessionTemplate")
-	private SqlSessionTemplate dao;
+	private SqlSessionTemplate dao; 
 	
 
 	// 근로자_특성_평가_결과 조회
@@ -39,7 +39,7 @@ public class WorkCharEvlAnalServiceImpl implements WorkCharEvlAnalService
 	}
 	
 	// 근로자_특성_평가_결과 저장
-	public void saveWorkCharEvlRsltTdo (String srvyNo, String srvyRd, String trgtUserId, String sexCd) throws BizException {
+	public void saveWorkCharEvlRsltTdo (String srvyNo, String srvyRd, String trgtUserId, String sexCd, String comOrgId) throws BizException {
 		
 		if (srvyNo.isEmpty() || srvyRd.isEmpty() || trgtUserId.isEmpty()) {
 			throw new BizException("ECOM999", new String[]{"설문번호, 설문회차, 사용자id 중 필수 값이 누락되었습니다."});
@@ -53,7 +53,9 @@ public class WorkCharEvlAnalServiceImpl implements WorkCharEvlAnalService
 		params.put("trgtUserId", trgtUserId);
 		params.put("sexCd", sexCd);
 		params.put("userId", vo.getUserId());		
-		
+
+		params.put("comOrgId", comOrgId);	
+			
 		int saveCnt = 0;
 		saveCnt = dao.insert("cmon.anal.saveWorkCharEvlRsltTdo", params);
 		if ( saveCnt == 0 ) {

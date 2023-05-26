@@ -10,8 +10,7 @@
 	AND    DEL_YN           = 'N'
 	AND    QUST_TYPE_GRP_NO = #{qustTypeGrpNo}
 	AND    SRVY_PER_FR  &lt;= TO_CHAR(SYSDATE, 'YYYYMMDD')
-	
-	--AND    COM_ORG_ID =  #{comOrgId}
+	<!--AND    COM_ORG_ID =  #{comOrgId}-->
 	</select>
 
 

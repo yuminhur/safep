@@ -182,7 +182,9 @@ public class JobStrsEvlRsltSrchController
 		String trgtUserId	= String.valueOf(params.get("trgtUserId"));
 		String sexCd		= String.valueOf(params.get("sexCd"));
 		
-		jobStrsEvlRsltSrchService.saveJobStrsEvlRslt(srvyNo, srvyRd, trgtUserId, sexCd);
+		String comOrgId		= String.valueOf(params.get("comOrgId"));
+		
+		jobStrsEvlRsltSrchService.saveJobStrsEvlRslt(srvyNo, srvyRd, trgtUserId, sexCd, comOrgId);
 	}
 	
 }

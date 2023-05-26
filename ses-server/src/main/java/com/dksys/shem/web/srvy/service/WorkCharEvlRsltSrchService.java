@@ -23,5 +23,5 @@ public interface WorkCharEvlRsltSrchService
 	void saveSrvyRetry(Map<String, Object> params) throws BizException;
 	
 	// jcw test logic :: 근로자_특성_평가_결과 저장
-	void saveWorkCharEvlRslt(String srvyNo, String srvyRd, String trgtUserId, String sexCd) throws BizException;
+	void saveWorkCharEvlRslt(String srvyNo, String srvyRd, String trgtUserId, String sexCd, String comOrgId) throws BizException;
 }

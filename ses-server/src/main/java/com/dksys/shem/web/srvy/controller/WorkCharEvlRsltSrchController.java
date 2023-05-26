@@ -93,8 +93,11 @@ public class WorkCharEvlRsltSrchController
 		String trgtUserId	= String.valueOf(params.get("trgtUserId"));
 		String sexCd		= String.valueOf(params.get("sexCd"));
 		
-		workCharEvlRsltSrchService.saveWorkCharEvlRslt(srvyNo, srvyRd, trgtUserId, sexCd);
-	}
+		String comOrgId		= String.valueOf(params.get("comOrgId"));
+		 
+		
+		workCharEvlRsltSrchService.saveWorkCharEvlRslt(srvyNo, srvyRd, trgtUserId, sexCd, comOrgId);
+	} 
 	
 	// 근로자_특성_평가_결과 excelDownload
 	@RequestMapping("/ses/srvy/workCharEvlRsltSrch/excel.ss")

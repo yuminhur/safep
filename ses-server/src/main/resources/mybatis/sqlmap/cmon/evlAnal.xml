@@ -7,7 +7,7 @@
 	<!-- 근로자_특성_평가_결과 저장용 데이터 조회 -->
 	<select id ="searchWorkCharEvlRsltTdo" resultType="MybatisMap">
 	
-	WITH		USER_INFO AS
+	WITH		USER_INFO AS 
 				(
 				SELECT		M_OP.SOCIAL_PER_ID, M_OP.SABUN, M_OP.LEVEL_CODE, M_OP.DISPLAY_NAME, M_JT.NAME AS JT_NAME, M_JP.NAME AS JP_NAME, M_OU.ORG_NM AS ORG_ID, M_OU2.ORG_NM AS UPPR_ORG_ID_1,  M_OU3.ORG_NM AS UPPR_ORG_ID_2, M_OU4.ORG_NM AS UPPR_ORG_ID_3, M_OU.UNIT_FULL_NAME, M_OU2.ORG_NM || ' &gt; '  ||  M_OU.ORG_NM AS BLNG_ORG,
 							TRUNC(MONTHS_BETWEEN(SYSTIMESTAMP, M_OP.ENTER_DT)/12) AS IN_DT,
@@ -289,7 +289,7 @@
 				A.ISCR_BHVR_AVG_VAL,
 				B.SAFE_KNLG_VAL
 	
-	</select>
+	</select> 
 	
 	
 	<!-- 근로자_특성_평가_결과 저장 -->
@@ -374,7 +374,8 @@
 	                        ON  OP.PSTN_CODE = JP.PSTN_CODE
 	            WHERE       1=1             
 	            /*AND         OP.USAGE_STATE = 'A'*/
-	            AND         OP.COM_ORG_ID = 'DKS'
+	            /*AND         OP.COM_ORG_ID = 'DKS'*/
+	            AND         OP.COM_ORG_ID = #{comOrgId}
 	            AND         OP.SOCIAL_PER_ID  = #{trgtUserId}
 	            ),
 	            SAFE_KNLG AS
@@ -962,7 +963,8 @@
 	                        ON  M_OP.PSTN_CODE = JP.PSTN_CODE
 	            WHERE       1=1             
 	            /*AND           M_OP.USAGE_STATE = 'A'*/
-	            AND         M_OP.COM_ORG_ID     = 'DKS'
+	            /*AND         M_OP.COM_ORG_ID     = 'DKS' */
+	            AND         M_OP.COM_ORG_ID     = #{comOrgId}
 	            AND         M_OP.SOCIAL_PER_ID  = #{trgtUserId}
 	            )
 	SELECT      SI.SRVY_NO,

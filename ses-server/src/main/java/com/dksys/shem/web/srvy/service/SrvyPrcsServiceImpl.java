@@ -105,15 +105,17 @@ public class SrvyPrcsServiceImpl implements SrvyPrcsService
 	 
 	 //근로자 특성 평가 결과 insert
 	 private void insertWorkCharEvlRslt(Map<String, Object> params) throws BizException
-	 {
+	 { 
 		 Map<String, Object> map = (Map<String, Object>)params.get("srvyInfo");
 		 String srvyNo     = String.valueOf(map.get("srvyNo"));
 		 String srvyRd     = String.valueOf(map.get("srvyRd"));
 		 String trgtUserId = String.valueOf(map.get("trgtUserId"));
 		 String sexCd = String.valueOf(map.get("sexCd"));
 		 
-		 workCharEvlAnalService.saveWorkCharEvlRsltTdo(srvyNo, srvyRd, trgtUserId, sexCd);
-	 }	
+		 String comOrgId = String.valueOf(map.get("comOrgId"));
+		 
+		 workCharEvlAnalService.saveWorkCharEvlRsltTdo(srvyNo, srvyRd, trgtUserId, sexCd, comOrgId);
+	 }	 
 	 
 	 @Autowired
 	 private JobStrsEvlAnalService jobStrsEvlAnalService; //분석표
@@ -125,7 +127,10 @@ public class SrvyPrcsServiceImpl implements SrvyPrcsService
 		 String srvyRd     = String.valueOf(map.get("srvyRd"));
 		 String trgtUserId = String.valueOf(map.get("trgtUserId"));
 		 String sexCd = String.valueOf(map.get("sexCd"));
-            
-		 jobStrsEvlAnalService.saveJobStrsEvlRsltTdo(srvyNo, srvyRd, trgtUserId, sexCd);
+          
+		 String comOrgId = String.valueOf(map.get("comOrgId"));
+		 
+		 
+		 jobStrsEvlAnalService.saveJobStrsEvlRsltTdo(srvyNo, srvyRd, trgtUserId, sexCd, comOrgId);
 	 }
 }
