@@ -19,9 +19,9 @@ logging:
 sap:
    dks:
     host:  172.31.2.151
-    sysnr: 40
+    sysnr: 00
     lang: KO
-    client: 110 
+    client: 100 
     user: NRPGWUSR
     passwd: DK#iris30@123
     
@@ -29,7 +29,7 @@ sap:
     host:  10.93.2.91 
     sysnr: 00
     lang: KO
-    client: 110 
+    client: 100 
     user: NRPGWUSR
     passwd: DK#iris30@123
 
