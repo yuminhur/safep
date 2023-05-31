@@ -2066,7 +2066,7 @@ export default {
 <template>
 	<div class="w1800 center">
 		<div class="border_box_n">
-			<div class="tit_d">인덱스별 데이터 관리-테스트</div>
+			<div class="tit_d">인덱스별 데이터 관리</div>
 			<div class="input_lg">
 				<span v-if="this.userInfo.comOrgId == 'DKH' || this.userInfo.roleCd == 'SYS'" class="dot_text">지주사구분</span>
 					<Dropdown v-if="this.userInfo.comOrgId == 'DKH' || this.userInfo.roleCd == 'SYS'"
