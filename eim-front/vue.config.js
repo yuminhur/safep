@@ -24,7 +24,8 @@ module.exports = defineConfig({
 		proxy: {
 			'.eim$': {
 				//target: 'http://localhost:8450',
-				target: 'https://dev_she.dongkuk.com:8450',
+				//target: 'https://dev_she.dongkuk.com:8450',
+				target: 'https://she.dongkuk.com:8450',
 			},
 		},
 	},
