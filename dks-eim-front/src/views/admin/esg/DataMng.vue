@@ -1684,7 +1684,7 @@ export default {
 					}
 				},
 			);
-
+  
 			const approvalForm = document.createElement('form');
 			let domain = 'http://localhost:8080/';
 			if (this.isDev) {
