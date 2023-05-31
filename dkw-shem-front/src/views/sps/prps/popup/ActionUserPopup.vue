@@ -53,6 +53,8 @@ export default {
 				orgId = "DKW50106510";
 			} else if (this.orgId == 'DKS50149869') {
 				orgId = 'DKW50149869'
+			} else {
+				orgId = this.orgId
 			}
 
 			this.doGet('/ses/cmon/searchOrgPersonTree.sm', params).then(
