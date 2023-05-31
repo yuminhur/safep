@@ -23,13 +23,21 @@ logging:
   config: classpath:log4j2-default.xml
 
 sap:
-  dks:
-    host: 172.31.2.166
+   dks:
+    host:  172.31.2.151
     sysnr: 00
     lang: KO
-    client: 100
+    client: 100 
     user: NRPGWUSR
-    passwd: 123456
+    passwd: DK#iris30@123
+    
+   dkw:
+    host:  10.93.2.91 
+    sysnr: 00
+    lang: KO
+    client: 100 
+    user: NRPGWUSR
+    passwd: DK#iris30@123
   
 mail: 
   smtp: 
