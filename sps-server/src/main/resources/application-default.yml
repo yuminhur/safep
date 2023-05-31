@@ -4,14 +4,14 @@ spring:
       on-profile: default
   datasource:
     hikari:
-      driver-class-name: com.tmax.tibero.jdbc.TbDriver
-      jdbc-url: jdbc:tibero:thin:@172.31.1.25:5858:DASSET
-      #      jdbc-url: jdbc:tibero:thin:@172.31.1.9:4848:ASSET
-      #      driver-class-name: net.sf.log4jdbc.sql.jdbcapi.DriverSpy
+      #driver-class-name: com.tmax.tibero.jdbc.TbDriver
+      #jdbc-url: jdbc:tibero:thin:@172.31.1.25:5858:DASSET
+      jdbc-url: jdbc:tibero:thin:@172.31.1.9:4848:ASSET
+      driver-class-name: net.sf.log4jdbc.sql.jdbcapi.DriverSpy
       #      jdbc-url: jdbc:log4jdbc:tibero:thin:@172.31.1.25:5858:DASSET
       username: SHEM_SAFETY
-      password: shem_sdev
-      #      password: shem_health_2022
+      #password: shem_sdev
+      password: shem_health_2022
       connection-test-query: SELECT 1 FROM DUAL
 
 logging:
