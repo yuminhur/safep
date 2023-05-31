@@ -20,7 +20,7 @@ jwt:
 server:
   port: 8310
 
-enc:
+enc: 
   public-key: ssopublickey
   charset: euc-kr
 
@@ -31,4 +31,4 @@ upload:
 
 # NFS 이미지 경로
 images:
-  path: /she_files/sps/images/
+  path: /WAS/JEUS/she_files/sps/images/
