@@ -59,11 +59,11 @@ export default {
 				(response) => {
 
 					let personList = response.data.rtnData;
-
+					console.log("personList1="+JSON.stringify(personList))
 					personList = personList.filter(
 						(o) => o.orgId === orgId && o.socialPerId,
 					);
-
+					console.log("personList2=" + JSON.stringify(personList))
 					this.personList = personList;
 					this.setTree(personList);
 				},
