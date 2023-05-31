@@ -51,8 +51,9 @@ public class JobMain {
      * 데이터 건수 2건
      * 처리시간   0초
      */
-    @Scheduled(cron = "0 0 4 * * ?")
-//	@Scheduled(cron="0 0/1 * * * ?")
+        @Scheduled(cron = "0 1 20 * * ?")
+        //@Scheduled(cron = "0 0 4 * * ?")
+        //@Scheduled(cron="0 0/1 * * * ?")
     public void saveOrgJobtitleSortMappingJob() throws Exception {
         startTime = System.currentTimeMillis();
         jobNm = "saveOrgJobtitleSortMappingJob";
@@ -69,8 +70,9 @@ public class JobMain {
      * 처리시간   0초
      */
     //
-    @Scheduled(cron = "0 5 4 * * ?")
-//	@Scheduled(cron="0 0/1 * * * ?")
+ 	     @Scheduled(cron = "0 2 20 * * ?")
+ 	    //@Scheduled(cron = "0 5 4 * * ?")
+ 	    //@Scheduled(cron="0 0/1 * * * ?")
     public void saveOrgJoblevelSortMappingJob() throws Exception {
         startTime = System.currentTimeMillis();
         jobNm = "saveOrgJoblevelSortMappingJob";
@@ -86,8 +88,9 @@ public class JobMain {
      * 데이터 건수 1316건
      * 처리시간   14초
      */
-    @Scheduled(cron = "0 10 4 * * ?")
-//	@Scheduled(cron="0 0/1 * * * ?")
+ 	    @Scheduled(cron = "0 3 20 * * ?")
+ 	   //@Scheduled(cron = "0 10 4 * * ?")
+ 	   //@Scheduled(cron="0 0/1 * * * ?")
     public void saveOrgJobtitleJob() throws Exception {
         startTime = System.currentTimeMillis();
         jobNm = "saveOrgJobtitleJob";
@@ -103,8 +106,9 @@ public class JobMain {
      * 데이터 건수 1196건
      * 처리시간   0초
      */
-    @Scheduled(cron = "0 15 4 * * ?")
-//	@Scheduled(cron="0 0/1 * * * ?")
+ 	    @Scheduled(cron = "0 4 20 * * ?")
+ 	   //@Scheduled(cron = "0 15 4 * * ?")
+ 	   //@Scheduled(cron="0 0/1 * * * ?")
     public void saveOrgJobpsitionJob() throws Exception {
         startTime = System.currentTimeMillis();
         jobNm = "saveOrgJobpsitionJob";
@@ -137,8 +141,9 @@ public class JobMain {
      * 데이터 건수 3757건
      * 처리시간   4초
      */
-    @Scheduled(cron = "0 25 4 * * ?")
-//	@Scheduled(cron="0 0/1 * * * ?")
+       @Scheduled(cron = "0 5 20 * * ?")
+       //@Scheduled(cron = "0 25 4 * * ?")
+       //@Scheduled(cron="0 0/1 * * * ?")
     public void saveOrgUnitJob() throws Exception {
         startTime = System.currentTimeMillis();
         jobNm = "saveOrgUnitJob";
@@ -154,8 +159,9 @@ public class JobMain {
      * 데이터 건수 13007건
      * 처리시간   39초
      */
-    @Scheduled(cron = "0 35 4 * * ?")
-//	@Scheduled(cron="0 0/1 * * * ?")
+ 	    @Scheduled(cron = "0 6 20 * * ?")
+ 	   //@Scheduled(cron = "0 35 4 * * ?")
+ 	   //@Scheduled(cron="0 0/1 * * * ?")
     public void saveOrgPersonJob() throws Exception {
         startTime = System.currentTimeMillis();
         jobNm = "saveOrgPersonJob";
@@ -170,8 +176,9 @@ public class JobMain {
      * 사용자 권한 추가
      * 사원테이블 동기화 작업이 종료된 후에 실행이 되어야 함
      */
-    @Scheduled(cron = "0 50 4 * * ?")
-//	@Scheduled(cron="0 0/1 * * * ?")
+ 	    @Scheduled(cron = "0 7 20 * * ?")
+ 	   //@Scheduled(cron = "0 50 4 * * ?")
+ 	   //@Scheduled(cron="0 0/1 * * * ?")
     public void saveTbShemUserRoleJob() throws Exception {
         startTime = System.currentTimeMillis();
         jobNm = "saveTbShemUserRoleJob";
@@ -208,7 +215,7 @@ public class JobMain {
     /**
      * 비밀번호 초기화 1234로 변경
      */
-    @Scheduled(cron = "0 55 4 * * ?")
+   // @Scheduled(cron = "0 55 4 * * ?")
  	//@Scheduled(cron="0 0/1 * * * ?")
     public void updatePswd() throws Exception {
         final String SYS_DIV = System.getProperty("spring.profiles.active");
