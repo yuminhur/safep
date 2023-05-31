@@ -1689,7 +1689,7 @@ export default {
 			let domain = 'http://localhost:8080/';
 			if (this.isDev) {
 				// domain = 'http://localhost:8080/';
-				domain = 'https://irisdev.dongkuk.com/';
+				domain = 'https://iris.dongkuk.com/';
 			} else {
 				domain = 'https://iris.dongkuk.com/';
 			}
