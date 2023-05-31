@@ -16,10 +16,18 @@ logging:
   config: classpath:log4j2-local.xml
 
 sap:
-  dks:
-    host: 172.31.2.166
-    sysnr: 00
+   dks:
+    host:  172.31.2.171 
+    sysnr: 91
     lang: KO
-    client: 100
+    client: 520 
     user: NRPGWUSR
     passwd: 123456
+    
+   dkw:
+    host:  10.93.3.48 
+    sysnr: 00
+    lang: KO
+    client: 620 
+    user: NRPGWUSR
+    passwd: DK#iris30@123
