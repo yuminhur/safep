@@ -1693,7 +1693,7 @@ export default {
 			} else {
 				domain = 'https://iris.dongkuk.com/';
 			}
-			console.log("domain=="+domain)
+			console.log("domain=="+domain) 
 		
  			const url = `${domain}approval/legacy/goFormLink.do`;
 			//const url = 'http://localhost:8080/approval/legacy/goFormLink.do';
