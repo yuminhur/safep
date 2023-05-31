@@ -18,7 +18,7 @@ jwt:
     expirySeconds: 14400
 
 server:
-  port: 8310
+  port: 8310 
 
 enc: 
   public-key: ssopublickey
