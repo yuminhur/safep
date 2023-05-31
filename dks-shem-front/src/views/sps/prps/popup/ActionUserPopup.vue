@@ -1,13 +1,12 @@
 <script>
 import Tree from 'primevue/tree';
-
+import { SessionUtil } from '@/utils/sessionUtil.js';
 export default {
 	components: { Tree },
 	props: {
 		orgId: {
 			type: String,
-			required: true,
-		},
+ 		},
 		orgNm: {
 			type: String,
 			required: true,
@@ -44,15 +43,27 @@ export default {
  			const params = {
 				//orgId: this.orgId,
 				// place1Cd: '01300',
-				comOrgId: this.comOrgId
+				comOrgId: SessionUtil.getUserInfo().comOrgId
 
-			};
-  			this.doGet('/ses/cmon/searchOrgPersonTree.sm', params).then(
-				(response) => {
-					let personList = response.data.rtnData;
-					personList = personList.filter(
-						(o) => o.orgId === this.orgId && o.socialPerId,
-					);
+				};
+  
+				let orgId = "";
+				
+				if (this.orgId == 'DKS50106510') {
+ 					orgId = "DKW50106510";	
+				}else if(this.orgId == 'DKS50149869') {
+					orgId = 'DKW50149869'
+				}
+
+  				this.doGet('/ses/cmon/searchOrgPersonTree.sm', params).then(
+					(response) => {
+
+ 						let personList = response.data.rtnData;
+
+						personList = personList.filter(
+							(o) => o.orgId === orgId && o.socialPerId,
+						);
+
 					this.personList = personList;
 					this.setTree(personList);
 				},
