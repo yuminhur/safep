@@ -1,12 +1,11 @@
 <script>
 import Tree from 'primevue/tree';
-
+import { SessionUtil } from '@/utils/sessionUtil.js';
 export default {
 	components: { Tree },
 	props: {
 		orgId: {
 			type: String,
-			required: true,
 		},
 		orgNm: {
 			type: String,
@@ -34,25 +33,37 @@ export default {
 	},
 	methods: {
 		init() {
- 			if (this.orgId) {
+			if (this.orgId) {
 				this.expandedKeys['_' + this.orgId] = true;
 			}
 
 			this.getTreeData();
 		},
 		getTreeData() {
- 			const params = {
+			const params = {
 				//orgId: this.orgId,
 				// place1Cd: '01300',
-				comOrgId: this.comOrgId
+				comOrgId: SessionUtil.getUserInfo().comOrgId
 
 			};
-  			this.doGet('/ses/cmon/searchOrgPersonTree.sm', params).then(
+
+			let orgId = "";
+
+			if (this.orgId == 'DKS50106510') {
+				orgId = "DKW50106510";
+			} else if (this.orgId == 'DKS50149869') {
+				orgId = 'DKW50149869'
+			}
+
+			this.doGet('/ses/cmon/searchOrgPersonTree.sm', params).then(
 				(response) => {
+
 					let personList = response.data.rtnData;
+
 					personList = personList.filter(
-						(o) => o.orgId === this.orgId && o.socialPerId,
+						(o) => o.orgId === orgId && o.socialPerId,
 					);
+
 					this.personList = personList;
 					this.setTree(personList);
 				},
@@ -107,19 +118,10 @@ export default {
 			</a>
 			<div class="tit_c">조치자 지정</div>
 			<div class="group_tree">
-				<Tree
-					v-model:selectionKeys="selectedNodes"
-					:value="treeData"
-					selection-mode="single"
-					:expanded-keys="expandedKeys"
-					@node-select="nodeSelect"
-				/>
+				<Tree v-model:selectionKeys="selectedNodes" :value="treeData" selection-mode="single"
+					:expanded-keys="expandedKeys" @node-select="nodeSelect" />
 			</div>
-			<PButton
-				label="지정"
-				class="p-button-sm search_btn stat_btn"
-				@click.prevent="select"
-			/>
+			<PButton label="지정" class="p-button-sm search_btn stat_btn" @click.prevent="select" />
 		</div>
 	</div>
 </template>
