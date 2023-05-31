@@ -1688,13 +1688,13 @@ export default {
 			const approvalForm = document.createElement('form');
 			let domain = 'http://localhost:8080/';
 			if (this.isDev) {
-				// domain = 'http://localhost:8080/';
+				 //domain = 'http://localhost:8080/';
 				domain = 'https://irisdev.dongkuk.com/';
 			} else {
 				domain = 'https://iris.dongkuk.com/';
 			}
 
-		
+			 
  			const url = `${domain}approval/legacy/goFormLink.do`;
 			//const url = 'http://localhost:8080/approval/legacy/goFormLink.do';
 			// const url = "https://irisdev.dongkuk.com/approval/legacy/goFormLink.do";
