@@ -694,6 +694,22 @@
 		FROM (SELECT GET_PRPS_STEP_CD(A.STATUS_CD) AS STEP_CD
 				FROM SHEM_SAFETY.PROPOSAL A
 				WHERE (A.STATUS_CD &gt;= '0200' AND A.STATUS_CD &lt;= '0700')
+					<!--지주사별 구분 -->
+				 
+					<choose>
+	    				<when test="comOrgId != null and comOrgId != '' and comOrgId == 'DKW'">
+	    					AND A.PLACE1_CD IN ('1600','1800') 
+	    				</when>
+		    			<when test="comOrgId != null and comOrgId != '' and comOrgId == 'DKS'">
+		    				AND (A.PLACE1_CD  != '1600' and A.PLACE1_CD != '1800')   
+		    			</when>
+		    			<otherwise>
+		    				AND 1=1 
+		    			</otherwise>
+	    			</choose>
+	    			
+			    			
+			    			
 					AND A.REG_DT &gt;= TO_DATE(#{year} || #{month} || '01', 'YYYYMMDD')
 					AND A.REG_DT &lt;  TO_DATE(#{year} || #{month} || '01', 'YYYYMMDD') + INTERVAL '1' MONTH
 					AND A.DEL_YN = 'N'
