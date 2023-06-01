@@ -31,4 +31,4 @@ upload:
 
 # NFS 이미지 경로
 images:
-  path: /WAS/JEUS/she_files/sps/images/
+  path: /she_files/sps/images/
