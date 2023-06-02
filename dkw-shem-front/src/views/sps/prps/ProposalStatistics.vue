@@ -183,7 +183,43 @@ export default {
 			await this.initData();
 		},
 		async initCodeList() {
-			await this.getCmonCdList('PLACE1_CD', this.commonCode.place1CdList);
+			await this.getCmonCdList('PLACE1_CD', this.commonCode.place1CdList)
+
+			if (this.userInfo.comOrgId == 'DKW') {
+
+				let testList = this.commonCode.place1CdList
+				this.commonCode.place1CdList =[];
+				//부산 도성
+				testList.forEach((o) => {
+					if(o.cdVal == "1600" || o.cdVal == "1800"){
+						this.commonCode.place1CdList .push({
+							cdVal: o.cdVal,
+							cdNm: o.cdNm,
+							filtVal1: null,
+						});
+					}	 
+				});
+ 
+
+			} else if (this.userInfo.comOrgId == 'DKS') {
+				
+				let testList = this.commonCode.place1CdList
+				this.commonCode.place1CdList =[];
+				//부산 도성 외
+				testList.forEach((o) => {
+					if(o.cdVal != "1600" &&  o.cdVal != "1800"){
+						this.commonCode.place1CdList .push({
+							cdVal: o.cdVal,
+							cdNm: o.cdNm,
+							filtVal1: null,
+						});
+					}	 
+				});
+
+			} 
+
+		 
+ 
 		},
 		initBarChart() {
 			this.barChart = Array.from({ length: 7 }, () => ({
@@ -256,26 +292,33 @@ export default {
 			const p = {
 				year: this.searchParam.year,
 				month: this.ui.month[0],
+				comOrgId: this.userInfo.comOrgId,
 			};
-			await this.doPost('/sps/api/proposal/getWorkAreaStepStatus.sp', p).then(
+
+
+ 			await this.doPost('/sps/api/proposal/getWorkAreaStepStatus.sp', p).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						const data = response.data.rtnData;
-
-						// 전체 사업장 합산
+ 
+ 						// 전체 사업장 합산
 						const doughnutChartData = [
 							data.status1.find((o) => o.stepCd === '20')?.cnt ?? 0,
 							data.status1.find((o) => o.stepCd === '30')?.cnt ?? 0,
 							data.status1.find((o) => o.stepCd === '40')?.cnt ?? 0,
 						];
+
+					 
 						this.doughnutChartData = doughnutChartData;
 						this.doughnutChart.data.datasets[0].data = doughnutChartData;
 
-						// 사업장 별 통계
+ 						// 사업장 별 통계
 						const arr2 = data.status2;
+ 
 						this.stackedBarChart.data.labels = this.workAreas.map(
-							(o) => o.cdNm,
-						);
+							(o) => o.cdNm,			
+						); 
+	 
 						this.stackedBarChart.data.datasets[0].data = this.workAreas.map(
 							(o) =>
 								arr2.find((a) => a.place1Cd === o.cdVal && a.stepCd === '20')
