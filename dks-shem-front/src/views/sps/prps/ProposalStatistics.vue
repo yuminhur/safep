@@ -183,7 +183,43 @@ export default {
 			await this.initData();
 		},
 		async initCodeList() {
-			await this.getCmonCdList('PLACE1_CD', this.commonCode.place1CdList);
+			await this.getCmonCdList('PLACE1_CD', this.commonCode.place1CdList)
+
+			if (this.userInfo.comOrgId == 'DKW') {
+
+				let testList = this.commonCode.place1CdList
+				this.commonCode.place1CdList = [];
+				//부산 도성
+				testList.forEach((o) => {
+					if (o.cdVal == "1600" || o.cdVal == "1800") {
+						this.commonCode.place1CdList.push({
+							cdVal: o.cdVal,
+							cdNm: o.cdNm,
+							filtVal1: null,
+						});
+					}
+				});
+
+
+			} else if (this.userInfo.comOrgId == 'DKS') {
+
+				let testList = this.commonCode.place1CdList
+				this.commonCode.place1CdList = [];
+				//부산 도성 외
+				testList.forEach((o) => {
+					if (o.cdVal != "1600" && o.cdVal != "1800") {
+						this.commonCode.place1CdList.push({
+							cdVal: o.cdVal,
+							cdNm: o.cdNm,
+							filtVal1: null,
+						});
+					}
+				});
+
+			}
+
+
+
 		},
 		initBarChart() {
 			this.barChart = Array.from({ length: 7 }, () => ({
@@ -256,7 +292,10 @@ export default {
 			const p = {
 				year: this.searchParam.year,
 				month: this.ui.month[0],
+				comOrgId: this.userInfo.comOrgId,
 			};
+
+
 			await this.doPost('/sps/api/proposal/getWorkAreaStepStatus.sp', p).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
@@ -268,14 +307,18 @@ export default {
 							data.status1.find((o) => o.stepCd === '30')?.cnt ?? 0,
 							data.status1.find((o) => o.stepCd === '40')?.cnt ?? 0,
 						];
+
+
 						this.doughnutChartData = doughnutChartData;
 						this.doughnutChart.data.datasets[0].data = doughnutChartData;
 
 						// 사업장 별 통계
 						const arr2 = data.status2;
+
 						this.stackedBarChart.data.labels = this.workAreas.map(
 							(o) => o.cdNm,
 						);
+
 						this.stackedBarChart.data.datasets[0].data = this.workAreas.map(
 							(o) =>
 								arr2.find((a) => a.place1Cd === o.cdVal && a.stepCd === '20')
@@ -349,27 +392,14 @@ export default {
 			<div class="tit_d">사업장 신고현황 통계</div>
 			<div class="chart_search">
 				<div class="year">
-					<PDropdown
-						v-model="searchParam.year"
-						:options="yearList"
-						option-label="name"
-						option-value="code"
-						placeholder="운영년도"
-						@change="updateChart"
-					/>
+					<PDropdown v-model="searchParam.year" :options="yearList" option-label="name" option-value="code"
+						placeholder="운영년도" @change="updateChart" />
 				</div>
 				<ul class="month">
 					<li v-for="m in monthList" :key="m.code">
-						<PCheckbox
-							v-model="ui.month"
-							:value="m.code"
-							:input-id="'search-param-month-' + m.code"
-							@change="changeMonth(m.code)"
-						/>
-						<label
-							:for="'search-param-month-' + m.code"
-							style="margin-left: 4px"
-						>
+						<PCheckbox v-model="ui.month" :value="m.code" :input-id="'search-param-month-' + m.code"
+							@change="changeMonth(m.code)" />
+						<label :for="'search-param-month-' + m.code" style="margin-left: 4px">
 							{{ m.name }}
 						</label>
 					</li>
@@ -382,15 +412,8 @@ export default {
 						전체 사업장 합산
 					</div>
 					<div class="chart_cont doughnut">
-						<div
-							class="doughnut_chart"
-							style="width: 300px; height: 300px; margin-left: 2%"
-						>
-							<vue3-chart-js
-								v-if="ui.isReady"
-								ref="doughnutChart"
-								v-bind="{ ...doughnutChart }"
-							/>
+						<div class="doughnut_chart" style="width: 300px; height: 300px; margin-left: 2%">
+							<vue3-chart-js v-if="ui.isReady" ref="doughnutChart" v-bind="{ ...doughnutChart }" />
 						</div>
 						<ul v-if="ui.isReady" class="doughnut_legend">
 							<li>
@@ -414,11 +437,7 @@ export default {
 					</div>
 					<div class="chart_cont">
 						<div style="width: 100%; height: 300px">
-							<vue3-chart-js
-								v-if="ui.isReady"
-								ref="stackedBarChart"
-								v-bind="{ ...stackedBarChart }"
-							/>
+							<vue3-chart-js v-if="ui.isReady" ref="stackedBarChart" v-bind="{ ...stackedBarChart }" />
 						</div>
 					</div>
 				</div>
@@ -434,11 +453,7 @@ export default {
 					</div>
 					<div class="chart_cont">
 						<div class="status_chart">
-							<vue3-chart-js
-								v-if="ui.isReady"
-								ref="barChartRef"
-								v-bind="{ ...barChart[i] }"
-							/>
+							<vue3-chart-js v-if="ui.isReady" ref="barChartRef" v-bind="{ ...barChart[i] }" />
 						</div>
 					</div>
 				</div>
