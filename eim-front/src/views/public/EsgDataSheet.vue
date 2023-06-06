@@ -61,6 +61,8 @@ export default {
 						id = '4';
 					} else if (nm.indexOf(': 신평') !== -1) {
 						id = '5';
+					} else if (nm.indexOf('예방교육') !== -1 || nm.indexOf('인식교육') !== -1) {
+						id = '1';
 					} else {
 						return true;
 					}
@@ -261,7 +263,7 @@ export default {
 		</div>
 
 		<div class="main_title" style="margin-bottom:2%">
-			<h2>동국제강 ESG Data</h2>
+			<h2>동국홀딩스 ESG Data</h2>
 		</div>
 		<div class="allview_btn">
 			<div class="esg_checkbx direction_checkbox">
