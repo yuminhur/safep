@@ -65,7 +65,8 @@ export default {
 			});
 		},
 		filteredIndexList() {
-			return this.indexList.filter((o) => {
+
+ 			return this.indexList.filter((o) => {
 				 
 				//o.categorySeq 환경/인권보호
 				if (o.categorySeq === 2 || o.categorySeq === 3) {
@@ -80,7 +81,10 @@ export default {
 					} else if (nm.indexOf(': 당진') !== -1) {
 						id = '4';
 					} else if (nm.indexOf(': 신평') !== -1) {
-						id = '6';
+						id = '5';
+					} else if (nm.indexOf('예방교육') !== -1 || nm.indexOf('  인식교육') !== -1) {
+ 
+						id = '1';
 					} else {
 						return false;
 					}
@@ -316,7 +320,7 @@ export default {
 						const indexList = response.data.rtnData.indexList;
 						const indexYears = response.data.rtnData.indexYears;
 						const files = response.data.rtnData.files;
-
+						//console.log("categories=" + this.comOrgId + JSON.stringify(categories));
 						//console.log("indexList=" + JSON.stringify(indexList));
 						indexList.forEach((row) => {
 							years.forEach((y) => {
@@ -341,8 +345,8 @@ export default {
 						this.keyIssues = response.data.rtnData.keyIssues;
 						this.indexList = indexList;
 
-
-						console.log(JSON.stringify(this.categories))
+						console.log("indexList후=" + JSON.stringify(indexList));
+						//console.log(JSON.stringify(this.categories))
 					} else {
 						this.alert(response.data.rtnMsg);
 					}
@@ -418,7 +422,7 @@ export default {
 						<label for="esg-filter-e-1">Total</label>-->
 						<PCheckbox
 							v-model="ui.esgEnvFilter"
-							input-id="esg-filter-e-2"
+							input-id="esg-filter-e-1"
 							name="esgEnvFilter"
 							value="1"
 						/>
@@ -448,21 +452,13 @@ export default {
 						/>
 						<label for="esg-filter-e-4">당진</label>
 
-						<!--<PCheckbox
+						<PCheckbox
 							v-model="ui.esgEnvFilter"
 							input-id="esg-filter-e-5"
 							name="esgEnvFilter"
-							value="5"
-						/>
-						<label for="esg-filter-e-5">부산</label>-->
-
-						<PCheckbox
-							v-model="ui.esgEnvFilter"
-							input-id="esg-filter-e-6"
-							name="esgEnvFilter"
 							value="6"
 						/>
-						<label for="esg-filter-e-6">신평</label>
+						<label for="esg-filter-e-5">신평</label>
 					</div>
 				</div>
 

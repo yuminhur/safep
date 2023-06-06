@@ -61,6 +61,8 @@ export default {
 						id = '4';
 					} else if (nm.indexOf(': 신평') !== -1) {
 						id = '5';
+					} else if (nm.indexOf('예방교육') !== -1 || nm.indexOf('  인식교육') !== -1) {
+						id = '1';
 					} else {
 						return true;
 					}
@@ -164,8 +166,8 @@ export default {
 						const indexList = response.data.rtnData.indexList;
 						const indexYears = response.data.rtnData.indexYears;
 						const files = response.data.rtnData.files;
-
-						//console.log("indexList=" + JSON.stringify(indexList));
+						console.log("categories=" + this.comOrgId + JSON.stringify(categories));
+						console.log("indexList="+ this.comOrgId + JSON.stringify(indexList));
 						indexList.forEach((row) => {
 							years.forEach((y) => {
 								const data = indexYears.find(
