@@ -61,7 +61,7 @@ export default {
 						id = '4';
 					} else if (nm.indexOf(': 신평') !== -1) {
 						id = '5';
-					} else if (nm.indexOf('예방교육') !== -1 || nm.indexOf('  인식교육') !== -1) {
+					} else if (nm.indexOf('예방교육') !== -1 || nm.indexOf('인식교육') !== -1) {
 						id = '1';
 					} else {
 						return true;
