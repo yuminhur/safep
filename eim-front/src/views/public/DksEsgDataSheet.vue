@@ -81,10 +81,11 @@ export default {
 						id = '4';
 					} else if (nm.indexOf(': 신평') !== -1) {
 						id = '6';
+					} else if (nm.indexOf('예방교육') !== -1 || nm.indexOf('인식교육') !== -1) {
+						id = '1';
 					} else {
-						return false;
+						return true;
 					}
-
 					/*if (nm.indexOf(': Total') !== -1) {
 						id = '1';
 					} else if (nm.indexOf(': 인천') !== -1) {
