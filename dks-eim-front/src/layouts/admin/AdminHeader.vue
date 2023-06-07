@@ -2,12 +2,31 @@
 /**
  * 관리자 레이아웃 > 헤더
  */
-
+import Dropdown from 'primevue/dropdown';
 import { ComUtil } from '@/utils/commonUtil.js';
+import { SessionUtil } from '@/utils/sessionUtil';
 
 export default {
+	components: {
+		Dropdown,
+	} ,
+
 	data() {
-		return {};
+		return {
+
+			params: {
+				companySite: 'https://she.dongkuk.com:8450/public/eimGuide',
+			},
+
+			codes: {
+				companySiteList: [	
+					{ 'cdVal' : 'https://she.dongkuk.com:8450/public/eimGuide', 'cdNm' :'동국홀딩스', 'sortOrd': "1" },
+					{ 'cdVal': 'https://she.dongkuksteel.com:8450/public/eimGuide', 'cdNm': '동국제강', 'sortOrd': "2" },
+					{ 'cdVal': 'https://she.dongkukcm.com:8450/public/eimGuide', 'cdNm': '동국씨엠', 'sortOrd': "3" }
+				],
+			}
+
+		};
 	},
 	computed: {
 		menuList() {
@@ -21,6 +40,10 @@ export default {
 				(o) => o.parentMenuCd && o.parentMenuCd !== '0',
 			);
 		},
+
+		userInfo() {
+			return SessionUtil.getUserInfo();
+		}
 	},
 	mounted() {
 		// console.log(SessionUtil.getMenuAuthList());
@@ -42,6 +65,12 @@ export default {
 				this.$router.push(lnb.menuUrl);
 			}
 		},
+
+
+		moveToSite() {
+			location.href = this.params.companySite;
+		}
+
 	},
 };
 </script>
@@ -67,6 +96,26 @@ export default {
 						</router-link>
 						<a><span v-show="userNm" @click="logout">로그아웃</span></a>
 					</div>
+				</div>
+				<br>
+		 	 
+			</div>
+			<div class="right">
+				<div>
+					<div v-if="this.userInfo.roleCd == 'OPER' || this.userInfo.roleCd == 'SYS'"  class="input_lg">
+					<span class="dot_text">사이트이동</span>
+						<Dropdown
+							type="text"
+							class="p-inputtext-sm mr-2"
+							v-model="params.companySite"
+							:options="codes.companySiteList"
+							option-value="cdVal"
+							option-label="cdNm"
+							scroll-height="300px"
+							style="width: 14em"
+						/>
+						<a  href="#none" class="btn_save" @click.prevent="moveToSite()" style="margin-left: -3%;margin-top: 0%;">이동</a>
+					</div>	 
 				</div>
 			</div>
 		</div>
