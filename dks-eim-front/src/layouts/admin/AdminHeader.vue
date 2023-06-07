@@ -95,8 +95,8 @@ export default {
 				<br>
 
 			</div>
-			<div v-if="this.userInfo != ''" class="right">
-				<div>
+			<div v-if="userId" class="right">
+				<div >
 					<div v-if="this.userInfo.roleCd == 'OPER' || this.userInfo.roleCd == 'SYS'" class="input_lg">
 						<span class="dot_text">사이트이동</span>
 						<Dropdown type="text" class="p-inputtext-sm mr-2" v-model="params.companySite"
