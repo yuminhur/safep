@@ -66,6 +66,7 @@ export default {
 		},
 	},
 	mounted() {
+ 
 		this.getDetail();
 	},
 	methods: {
@@ -74,13 +75,17 @@ export default {
 			const p = {
 				proposalSeq: this.proposalSeq,
 			};
-			await this.doPost('/sps/api/proposal/getDetail.sp', p).then(
+
+ 			await this.doPost('/sps/api/proposal/getDetail.sp', p).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						const item = response.data.rtnData.detail;
 						this.item = item;
 
-						console.log(this.item);
+						if (this.item.actionContent == null) {
+							this.item.actionContent = '내용없음'   
+						}
+						console.log(JSON.stringify(this.item));
 					} else {
 						this.alert(response.data.rtnMsg);
 					}
