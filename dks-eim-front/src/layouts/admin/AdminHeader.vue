@@ -9,7 +9,7 @@ import { SessionUtil } from '@/utils/sessionUtil';
 export default {
 	components: {
 		Dropdown,
-	} ,
+	},
 
 	data() {
 		return {
@@ -19,8 +19,8 @@ export default {
 			},
 
 			codes: {
-				companySiteList: [	
-					{ 'cdVal' : 'https://she.dongkuk.com:8450/public/eimGuide', 'cdNm' :'동국홀딩스', 'sortOrd': "1" },
+				companySiteList: [
+					{ 'cdVal': 'https://she.dongkuk.com:8450/public/eimGuide', 'cdNm': '동국홀딩스', 'sortOrd': "1" },
 					{ 'cdVal': 'https://she.dongkuksteel.com:8450/public/eimGuide', 'cdNm': '동국제강', 'sortOrd': "2" },
 					{ 'cdVal': 'https://she.dongkukcm.com:8450/public/eimGuide', 'cdNm': '동국씨엠', 'sortOrd': "3" }
 				],
@@ -86,36 +86,25 @@ export default {
 					<img v-if="userId" :src="IMAGE_URL + userId" alt="사진" />
 					<div>
 						<span>{{ userNm }}</span>
-						<router-link
-							v-show="!userNm"
-							to="/login"
-							class="navi_home"
-							style="color: #002452 !important"
-						>
+						<router-link v-show="!userNm" to="/login" class="navi_home" style="color: #002452 !important">
 							로그인
 						</router-link>
 						<a><span v-show="userNm" @click="logout">로그아웃</span></a>
 					</div>
 				</div>
 				<br>
-		 	 
+
 			</div>
-			<div class="right">
+			<div v-if="this.userInfo != ''" class="right">
 				<div>
-					<div v-if="this.userInfo.roleCd == 'OPER' || this.userInfo.roleCd == 'SYS'"  class="input_lg">
-					<span class="dot_text">사이트이동</span>
-						<Dropdown
-							type="text"
-							class="p-inputtext-sm mr-2"
-							v-model="params.companySite"
-							:options="codes.companySiteList"
-							option-value="cdVal"
-							option-label="cdNm"
-							scroll-height="300px"
-							style="width: 14em"
-						/>
-						<a  href="#none" class="btn_save" @click.prevent="moveToSite()" style="margin-left: -3%;margin-top: 0%;">이동</a>
-					</div>	 
+					<div v-if="this.userInfo.roleCd == 'OPER' || this.userInfo.roleCd == 'SYS'" class="input_lg">
+						<span class="dot_text">사이트이동</span>
+						<Dropdown type="text" class="p-inputtext-sm mr-2" v-model="params.companySite"
+							:options="codes.companySiteList" option-value="cdVal" option-label="cdNm" scroll-height="300px"
+							style="width: 14em" />
+						<a href="#none" class="btn_save" @click.prevent="moveToSite()"
+							style="margin-left: -3%;margin-top: 0%;">이동</a>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -123,20 +112,11 @@ export default {
 		<nav v-if="$layout.hasMenu">
 			<div class="t1200">
 				<ul class="menu">
-					<li
-						@mouseenter="onMouseEnter"
-						@mouseleave="onMouseLeave"
-						v-for="gnb in gnbList"
-						:key="gnb.menuCd"
-					>
+					<li @mouseenter="onMouseEnter" @mouseleave="onMouseLeave" v-for="gnb in gnbList" :key="gnb.menuCd">
 						<a href="#none" @click.prevent>{{ gnb.menuNm }}</a>
 						<div class="sub_menu">
 							<template v-for="lnb in lnbList" :key="lnb.menuCd">
-								<a
-									v-if="lnb.parentMenuCd === gnb.menuCd"
-									href="#none"
-									@click.prevent="onMenuClick(lnb)"
-								>
+								<a v-if="lnb.parentMenuCd === gnb.menuCd" href="#none" @click.prevent="onMenuClick(lnb)">
 									{{ lnb.menuNm }}
 								</a>
 							</template>
