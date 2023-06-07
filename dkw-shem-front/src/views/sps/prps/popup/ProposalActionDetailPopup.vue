@@ -85,7 +85,7 @@ export default {
 						if (this.item.actionContent == null) {
 							this.item.actionContent = '내용없음'   
 						}
-						console.log(JSON.stringify(this.item));
+						//console.log(JSON.stringify(this.item));
 					} else {
 						this.alert(response.data.rtnMsg);
 					}
