@@ -80,7 +80,10 @@ export default {
 						const item = response.data.rtnData.detail;
 						this.item = item;
 
-						console.log(this.item);
+						if (this.item.actionContent == null) {
+							this.item.actionContent = '내용없음'
+						}
+						//console.log(JSON.stringify(this.item));
 					} else {
 						this.alert(response.data.rtnMsg);
 					}
