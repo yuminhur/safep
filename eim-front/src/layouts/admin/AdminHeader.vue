@@ -95,7 +95,7 @@ export default {
 				<br>
 
 			</div>
-			<div v-if ="this.userInfo != ''" class="right">
+			<div  v-if="userId" class="right">
 				<div>
 					<div v-if="this.userInfo.roleCd == 'OPER' || this.userInfo.roleCd == 'SYS'" class="input_lg">
 						<span class="dot_text">사이트이동</span>
