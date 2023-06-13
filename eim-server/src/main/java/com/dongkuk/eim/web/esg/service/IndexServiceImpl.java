@@ -24,12 +24,21 @@ public class IndexServiceImpl implements IndexService {
 
 	@Resource(name = "userSqlSessionTemplate")
 	private SqlSessionTemplate userDao;
-
+ 
 	@Override
 	public List<Map<String, Object>> getIndexList(Map<String, Object> params) throws BizException {
 		return dao.selectList("esg.index.getIndexList", params);
 	}
 
+	
+	@Override
+	public List<Map<String, Object>> getTotalList(Map<String, Object> params) throws BizException {
+		return dao.selectList("esg.index.getTotalList", params);
+	} 
+	
+ 	  
+	  
+	  
 	@Override
 	public void saveSapDataList(List<Map<String, Object>> param) throws BizException {
 		for (int i = 0; i < param.size(); i++) {
@@ -77,6 +86,12 @@ public class IndexServiceImpl implements IndexService {
 		return dao.selectList("esg.index.getIndexYears", params);
 	}
 	
+	@Override
+	public List<Map<String, Object>> getDataSheetIndexYears(Map<String, Object> params) throws BizException {
+		return dao.selectList("esg.index.getDataSheetIndexYears", params);
+	};   
+	 
+  
 	//월별인덱스 데이터
 	@Override
 	public List<Map<String, Object>> getIndexMonths(Map<String, Object> params) throws BizException {

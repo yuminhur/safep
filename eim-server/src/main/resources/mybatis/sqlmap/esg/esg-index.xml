@@ -146,8 +146,94 @@
 			#{item}
 		</foreach>
 	</update>
-
-	<!-- 지표별 연도별 데이터 조회 -->
+	
+ 
+	
+	<select id="getDataSheetIndexYears" resultType="MybatisMap">
+	SELECT 
+	 		C.INDEX_SEQ
+			,C.YEAR
+			,C.DATA_TEXT
+			,C.CREATE_ID
+			,C.UPDATE_ID 
+			,C.INDEX_NM
+			,C.TEST
+			,C.KEY_ISSUE_SEQ
+	 	FROM 	
+			(
+			SELECT 
+				Y.INDEX_SEQ
+				,Y.YEAR
+				,Y.DATA_TEXT
+				,Y.CREATE_ID
+				,Y.UPDATE_ID 
+				,I.INDEX_NM AS INDEX_NM
+				,'TEST_00' AS TEST
+				, I.KEY_ISSUE_SEQ  AS KEY_ISSUE_SEQ
+			FROM SHEM_EIM.ESG_INDEX_YEAR Y
+			LEFT JOIN SHEM_EIM.ESG_INDEX I ON I.INDEX_SEQ = Y.INDEX_SEQ 	
+			<where>
+				<if test="indexSeq != null">
+					Y.INDEX_SEQ = #{indexSeq}
+				</if>
+				<if test="indexSeqs != null">
+					<foreach item="item" index="index" collection="indexSeqs" open="AND Y.INDEX_SEQ IN (" separator="," close=")">
+						#{item}
+					</foreach>
+				</if>
+				<if test="years != null">
+					<foreach item="item" index="index" collection="years" open="AND Y.YEAR IN (" separator="," close=")">
+						#{item}
+					</foreach>
+				</if>
+			</where>
+			UNION ALL
+			SELECT
+	 			NULL AS INDEX_SEQ 
+	 			,A.YEAR
+	 			,TO_CHAR(SUM(A.DATA_TEXT))	AS DATA_TEXT
+	 			, NULL AS CREATE_ID
+	 			, NULL AS UPDATE_ID
+	 			,A.INDEX_NM
+	 			,'TEST_99' AS TEST
+	 			, NULL AS KEY_ISSUE_SEQ 
+	  		FROM (
+			 		SELECT 
+			 			SUBSTR(I.INDEX_NM,1,INSTR(I.INDEX_NM,':',1,1)-1)	AS INDEX_NM
+			 			,Y.DATA_TEXT
+			 			,Y.YEAR
+			 			,I.KEY_ISSUE_SEQ 
+			 		FROM SHEM_EIM.ESG_INDEX_YEAR Y 
+					LEFT JOIN SHEM_EIM.ESG_INDEX I ON I.INDEX_SEQ = Y.INDEX_SEQ 	
+  					<where>
+						<if test="indexSeq != null">
+							Y.INDEX_SEQ = #{indexSeq}
+						</if>
+						<if test="indexSeqs != null">
+							<foreach item="item" index="index" collection="indexSeqs" open="AND Y.INDEX_SEQ IN (" separator="," close=")">
+								#{item}
+							</foreach>
+						</if>
+						<if test="years != null">
+							<foreach item="item" index="index" collection="years" open="AND Y.YEAR IN (" separator="," close=")">
+								#{item}
+							</foreach>
+						</if>					
+						<if test="comOrgId == 'DKS'">						
+					 	AND (I.INDEX_NM LIKE '%본사%' OR I.INDEX_NM LIKE '%인천%' OR I.INDEX_NM LIKE '%포항%' OR I.INDEX_NM LIKE '%당진%' OR I.INDEX_NM LIKE '%신평%')
+						</if>
+						<if test="comOrgId == 'DKW'">
+					 	AND	(I.INDEX_NM LIKE '%본사%' OR I.INDEX_NM LIKE '%부산%')
+						</if>
+						 AND I.USE_YN ='Y' AND I.DEL_YN ='N'
+					</where>
+				) A 
+			GROUP BY A.INDEX_NM, A.YEAR, ''
+			)C
+		ORDER BY C.INDEX_SEQ, C.YEAR  
+	</select>
+	
+	<!-- 지표별 연도별 데이터 조회-->  
 	<select id="getIndexYears" resultType="MybatisMap">
 		SELECT Y.INDEX_SEQ,
 				Y.YEAR,
@@ -171,8 +257,51 @@
 			</if>
 		</where>
 		ORDER BY Y.INDEX_SEQ, Y.YEAR
+	</select> 
+
+
+	<!-- 지표별 연도별 데이터 조회 -->
+	<select id="getTotalList" resultType="MybatisMap">
+		SELECT
+ 			A.YEAR				AS YEAR
+ 			,SUM(A.DATA_TEXT)	AS DATA_TEXT
+ 			,A.INDEX_NM			AS INDEX_NM	
+  		FROM (
+		 		SELECT 
+		 			SUBSTR(I.INDEX_NM,1,INSTR(I.INDEX_NM,':',1,1)-1)	AS INDEX_NM
+		 			,Y.DATA_TEXT
+		 			,Y.YEAR
+		 			,I.KEY_ISSUE_SEQ 
+		 		FROM SHEM_EIM.ESG_INDEX_YEAR Y 
+				LEFT JOIN SHEM_EIM.ESG_INDEX I ON I.INDEX_SEQ = Y.INDEX_SEQ 
+				
+				<where>
+					<if test="indexSeq != null">
+						Y.INDEX_SEQ = #{indexSeq}
+					</if>
+					<if test="indexSeqs != null">
+						<foreach item="item" index="index" collection="indexSeqs" open="AND Y.INDEX_SEQ IN (" separator="," close=")">
+							#{item}
+						</foreach>
+					</if>
+					<if test="years != null">
+						<foreach item="item" index="index" collection="years" open="AND Y.YEAR IN (" separator="," close=")">
+							#{item}
+						</foreach>
+					</if>					
+					<if test="comOrgId != DKS">						
+				 		AND I.INDEX_NM LIKE '%본사%' OR I.INDEX_NM LIKE '%인천%' OR I.INDEX_NM LIKE '%포항%' OR I.INDEX_NM LIKE '%당진%' OR I.INDEX_NM LIKE '%신평%'
+					</if>
+					<if test="comOrgId != DKW">
+				 		AND I.INDEX_NM LIKE '%본사%' OR I.INDEX_NM LIKE '%부산%'  
+					</if>
+					 AND I.USE_YN ='Y' AND I.DEL_YN ='N'
+				</where>
+		) A 
+		GROUP BY A.INDEX_NM, A.YEAR	
 	</select>
 
+	
 	<!--월별인덱스 데이터-->
 	<select id="getIndexMonths" resultType="MybatisMap">
 		SELECT 

@@ -78,8 +78,8 @@ public class EsgDataSheetController {
 		paramMap.put("useYn", "Y");
 		paramMap.put("delYn", "N");
 		paramMap.put("comOrgId", params.get("comOrgId"));
-
 		List<Map<String, Object>> indexList = indexService.getIndexList(paramMap);
+		
 
 		paramMap = new HashMap<>();
 		List<Integer> paramIndexSeq = indexList.stream().map(m -> Integer.valueOf(m.get("indexSeq").toString()))
@@ -87,9 +87,26 @@ public class EsgDataSheetController {
 		List<String> paramYears = years.stream().map(m -> (String) m.get("year")).collect(Collectors.toList());
 		paramMap.put("indexSeqs", paramIndexSeq);
 		paramMap.put("years", paramYears);
+		paramMap.put("comOrgId", params.get("comOrgId"));	
+		List<Map<String, Object>> indexYears =null;
+
+		if(params.get("url") != null) {
+			indexYears = indexService.getDataSheetIndexYears(paramMap);
+		}else {
+			indexYears = indexService.getIndexYears(paramMap);
+		}
+	 
+		paramMap.put("indexSeqs", paramIndexSeq);
+		paramMap.put("years", paramYears);
 
 		paramMap.put("comOrgId", params.get("comOrgId"));
-		List<Map<String, Object>> indexYears = indexService.getIndexYears(paramMap);
+
+		List<Map<String, Object>> totalList = indexService.getTotalList(paramMap);
+		
+		
+		
+		
+		
 
 		// 월별인덱스 데이터
 		paramMap = new HashMap<>();
@@ -118,6 +135,11 @@ public class EsgDataSheetController {
 		rtnMap.put("files", files);
 
 		rtnMap.put("indexMonths", indexMonths);
+		
+		
+		rtnMap.put("totalList", totalList);
+		
+		
 
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
 		rtnMsg.setRtnData(rtnMap);
