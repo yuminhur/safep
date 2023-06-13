@@ -308,8 +308,16 @@ export default {
 		// 카테고리 목록 조회
 		async getDataSheetInfo() {
 
-			const params = {
-				comOrgId : 'DKS',
+			var url = window.location.href;
+
+			if (url.includes("dksesgDataSheet")) {
+				url='dksesgDataSheet'
+			} 
+
+ 
+ 			const params = {
+				comOrgId: 'DKS',
+				url: url,
 			}
 
 			await this.doPostJson('/esg/api/public/getDataSheetInfo.eim', params).then(
@@ -320,14 +328,22 @@ export default {
 						const indexList = response.data.rtnData.indexList;
 						const indexYears = response.data.rtnData.indexYears;
 						const files = response.data.rtnData.files;
-						//console.log("categories=" + this.comOrgId + JSON.stringify(categories));
-						//console.log("indexList=" + JSON.stringify(indexList));
+ 
+						//const totalList = response.data.rtnData.totalList;
+ 
 						indexList.forEach((row) => {
 							years.forEach((y) => {
 								const data = indexYears.find(
-									(iy) => iy.indexSeq === row.indexSeq && iy.year === y.year,
+				 					(iy) => iy.indexSeq === row.indexSeq && iy.year === y.year, 
 								);
+
+ 								const data2 = indexYears.find(
+									(ty) =>ty.test === "TEST_99" && ty.year === y.year && row.indexNm.includes(ty.indexNm),
+								);
+ 
 								row['data_' + y.year] = data?.dataText ?? null;
+
+								row['data_합계' + y.year] = data2?.dataText ?? null;
 							});
 							const file = files.find(
 								(o) => Number(o.fileGroupKey) === row.indexSeq,
@@ -345,8 +361,7 @@ export default {
 						this.keyIssues = response.data.rtnData.keyIssues;
 						this.indexList = indexList;
 
-						console.log("indexList후=" + JSON.stringify(indexList));
-						//console.log(JSON.stringify(this.categories))
+ 
 					} else {
 						this.alert(response.data.rtnMsg);
 					}
@@ -360,6 +375,28 @@ export default {
 		},
 		getUnitCodeNm(row) {
 			return row.unitCodeCd === 'NONE' ? '' : row.unitCodeNm;
+		},
+
+		getIndexYearTotalText(item, year) {
+			const data = item['data_합계' + year];
+
+			//console.log("data========="+ item['data_합계' + year])
+			let r;
+			switch (item.dataType) {
+				case 'TXT':
+					r = data;
+					break;
+				case 'NUM':
+					r = this.$numeral(data).format('0,0[.][000]');
+					break;
+				case 'CHK':
+					r = data === 'Y' ? '✓' : '';
+					break;
+				case 'NON':
+					r = '';
+					break;
+			}
+			return r;
 		},
 		getIndexYearText(item, year) {
 			const data = item['data_' + year];
@@ -536,8 +573,9 @@ export default {
 							</tr>
 						</thead>
 						<tbody>
+						 
 							<template v-for="item in filteredIndexList">
-								 
+								
 								<tr
 									v-if="item.categorySeq === c.categorySeq"
 									:key="item.indexSeq"
@@ -551,9 +589,12 @@ export default {
 									<td class="align_center">
 										{{ getUnitCodeNm(item) }}
 									</td>
+
+								
 									<td v-for="y in years" :key="y.year" class="align_right">
 										{{ getIndexYearText(item, y.year) }}
 									</td>
+									 
 									<td class="align_center link_btn">
 										<PButton id="monthDataRegistBtn" v-if="item.registerType == 'M'"
 											label="월별"
@@ -586,6 +627,55 @@ export default {
 											/>
 										</a>
 									</td>
+								</tr>
+								<tr v-if="item.categorySeq === c.categorySeq && item.indexNm.indexOf('신평') !== -1"
+										:key="item.indexSeq"
+										:id="item.indexId">
+									<td class="align_left">합계</td>
+									<td class="align_left"></td>
+									<td class="align_left">
+										-
+									</td>
+									<td class="align_center">
+										{{ getUnitCodeNm(item) }}
+									</td>
+									<td v-for="y in years" :key="y.year" class="align_right">
+										{{ getIndexYearTotalText(item, y.year) }}
+									</td>
+								
+									<td class="align_center link_btn">
+										<PButton id="monthDataRegistBtn" v-if="item.registerType == 'M'"
+											label="월별"
+											class="p-button-sm p-button-secondary p-button-outlined"
+											@click="openMonthDataPopup(item)"
+										/>
+									
+									</td>
+									<td class="align_center files_btn">
+										<a
+											v-if="item.fileSeq"
+											:href="`/common/api/public/downloadFile.eim?fileSeq=${item.fileSeq}`"
+											class="f_name"
+											:title="item.fileNm"
+											:download="item.fileNm"
+										>
+											<i class="pi pi-file"></i>
+										</a>
+									</td>
+									<td class="align_center link_btn">
+										<a
+											v-if="item.linkUrl"
+											:href="item.linkUrl"
+											target="_blank"
+											title="링크 바로가기"
+										>
+											<img
+												src="@/static/img/custom/link_btn.png"
+												alt="linkicon"
+											/>
+										</a>
+									</td>
+								
 								</tr>
  							</template>
 						</tbody>

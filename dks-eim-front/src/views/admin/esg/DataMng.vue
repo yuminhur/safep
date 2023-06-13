@@ -554,6 +554,8 @@ export default {
 				}
 			}
 			this.keyIssueSeq = val;
+
+			alert(this.keyIssueSeq)
 		},
 		// 연도 정보 조회
 		async getYears() {
@@ -1688,13 +1690,12 @@ export default {
 			const approvalForm = document.createElement('form');
 			let domain = 'http://localhost:8080/';
 			if (this.isDev) {
-				// domain = 'http://localhost:8080/';
-				domain = 'https://iris.dongkuk.com/';
+				domain = 'http://localhost:8080/';
+				//domain = 'https://iris.dongkuk.com/';
 			} else {
 				domain = 'https://iris.dongkuk.com/';
 			}
-			console.log("domain=="+domain) 
-		
+			 
  			const url = `${domain}approval/legacy/goFormLink.do`;
 			//const url = 'http://localhost:8080/approval/legacy/goFormLink.do';
 			// const url = "https://irisdev.dongkuk.com/approval/legacy/goFormLink.do";
