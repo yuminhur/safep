@@ -228,7 +228,7 @@
 						 AND I.USE_YN ='Y' AND I.DEL_YN ='N'
 					</where>
 				) A 
-			GROUP BY A.INDEX_NM, A.YEAR, ''
+			GROUP BY A.YEAR, A.INDEX_NM, ''
 			)C
 		ORDER BY C.INDEX_SEQ, C.YEAR  
 	</select>
