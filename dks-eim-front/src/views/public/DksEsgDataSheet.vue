@@ -314,16 +314,20 @@ export default {
 						const files = response.data.rtnData.files;
   
 
+						console.log("온실가스 집약도indexYears==="+JSON.stringify(indexYears))
+
+						//console.log("indexList===" + JSON.stringify(indexList))
+
+						
 						indexList.forEach((row) => {
 							years.forEach((y) => {
 								const data = indexYears.find(
-				 					(iy) => iy.indexSeq === row.indexSeq && iy.year === y.year, 
+									(iy) => iy.indexSeq === row.indexSeq && iy.year === y.year,
 								);
 
- 								const data2 = indexYears.find(
-									(ty) =>ty.test === "TEST_99" && ty.year === y.year && row.indexNm.includes(ty.indexNm),
-								);
- 
+								const data2 = indexYears.find(
+ 									(ty) => ty.test === "TEST_99" && ty.year === y.year && row.indexNm.replace(/\s/gi, "").indexOf(ty.indexNm.replace(/\s/gi, "")) != -1 && row.indexNm.replace(/\s/gi, "").split(ty.indexNm.replace(/\s/gi, ""))[1].length <= 3
+  								);
  
 								row['data_' + y.year] = data?.dataText ?? null;
 
