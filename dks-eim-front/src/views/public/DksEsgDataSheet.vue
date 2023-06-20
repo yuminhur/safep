@@ -312,13 +312,7 @@ export default {
 						const indexList = response.data.rtnData.indexList;
 						const indexYears = response.data.rtnData.indexYears;
 						const files = response.data.rtnData.files;
-  
-
-						console.log("온실가스 집약도indexYears==="+JSON.stringify(indexYears))
-
-						//console.log("indexList===" + JSON.stringify(indexList))
-
-						
+   		
 						indexList.forEach((row) => {
 							years.forEach((y) => {
 								const data = indexYears.find(
