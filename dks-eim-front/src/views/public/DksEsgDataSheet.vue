@@ -88,23 +88,7 @@ export default {
 					} else {
 						return false;
 					}
-
-					/*if (nm.indexOf(': Total') !== -1) {
-						id = '1';
-					} else if (nm.indexOf(': 인천') !== -1) {
-						id = '2';
-					} else if (nm.indexOf(': 포항') !== -1) {
-						id = '3';
-					} else if (nm.indexOf(': 당진') !== -1) {
-						id = '4';
-					} else if (nm.indexOf(': 부산') !== -1) {
-						id = '5';
-					} else if (nm.indexOf(': 신평') !== -1) {
-						id = '6';
-					} else {
-						return true;
-					}*/
-
+ 
 					
 					return this.ui.esgEnvFilter.includes(id);
 				}
@@ -328,9 +312,8 @@ export default {
 						const indexList = response.data.rtnData.indexList;
 						const indexYears = response.data.rtnData.indexYears;
 						const files = response.data.rtnData.files;
- 
-						//const totalList = response.data.rtnData.totalList;
- 
+  
+
 						indexList.forEach((row) => {
 							years.forEach((y) => {
 								const data = indexYears.find(
@@ -340,6 +323,7 @@ export default {
  								const data2 = indexYears.find(
 									(ty) =>ty.test === "TEST_99" && ty.year === y.year && row.indexNm.includes(ty.indexNm),
 								);
+ 
  
 								row['data_' + y.year] = data?.dataText ?? null;
 
