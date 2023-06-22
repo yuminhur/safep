@@ -69,6 +69,9 @@ export default {
 
 		moveToSite() {
 			location.href = this.params.companySite;
+		},
+		moveToMain() {
+			this.$router.push('/public/eimGuide');
 		}
 
 	},
@@ -78,9 +81,12 @@ export default {
 <template>
 	<header>
 		<div class="top t1200">
-			<router-link to="/home">
+			<!--<router-link to="/home">
 				<img class="logo" src="@/static/img/admin/main_logo.png" alt="로고" />
-			</router-link>
+			</router-link>-->
+			<a href="#" @click="moveToMain()" >
+					<img class="logo" src="@/static/img/admin/main_logo.png" alt="로고" />
+				</a>
 			<div class="right">
 				<div class="user_info">
 					<img v-if="userId" :src="IMAGE_URL + userId" alt="사진" />
