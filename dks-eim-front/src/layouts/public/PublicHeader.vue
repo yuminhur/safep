@@ -12,6 +12,7 @@
 </template> 
 <script>
 import { ComUtil } from '@/utils/commonUtil.js';
+import { SessionUtil } from '@/utils/sessionUtil';
 export default {
 	data: function () {
 		return {
@@ -22,7 +23,7 @@ export default {
 	methods: {
 		init: function () {
 			// let $this = this;
-			this.comOrgId = this.getComOrgId();
+			this.comOrgId = SessionUtil.getUserInfo().comOrgId;
 
   		},
 	},
