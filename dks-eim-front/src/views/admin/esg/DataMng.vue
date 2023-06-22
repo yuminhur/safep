@@ -554,8 +554,7 @@ export default {
 				}
 			}
 			this.keyIssueSeq = val;
-
-			alert(this.keyIssueSeq)
+ 
 		},
 		// 연도 정보 조회
 		async getYears() {
@@ -1638,7 +1637,7 @@ export default {
 				approvalList: this.approvalList,
 			};
  
-
+ 
 			await this.doPostJson('/esg/saveApprovalData.eim', param).then(
 				async (response) => {
 
