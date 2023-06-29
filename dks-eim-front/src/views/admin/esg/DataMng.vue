@@ -584,13 +584,9 @@ export default {
 					if (response.data.rtnCd === '00') {
 						if (response.data.rtnData.list.length) {
 							const list = response.data.rtnData.list;
-							 
-
-
 							if (this.approval) {
 
-								alert("approval="+this.approval)
-								this.approvalYearList = list.map((o) => ({
+ 								this.approvalYearList = list.map((o) => ({
 									year: o.year,
 									header: o.year,
 									field: 'data_' + o.year,
