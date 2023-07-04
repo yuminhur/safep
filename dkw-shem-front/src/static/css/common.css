@@ -1034,6 +1034,11 @@ footer .w1200 {
     box-shadow: 0px 0px 35px 35px rgb(0 0 0 / 30%);
 }
 
+.popup_cont {
+    height:650px;
+    overflow-y:auto;
+}
+
 .popup_wrap .popup_box .btn_next_lg {
     margin-top: 10px !important;
 }
@@ -1116,6 +1121,89 @@ footer .w1200 {
 
 .popup_close .pi-times {
     font-size: 18px !important;
+}
+
+/*팝업창 댓글기능*/
+.comment_wrap {
+    margin:30px 0px 20px 0px;
+    font-size:14px;
+}
+
+.liked_com_wrap {
+    display: flex;
+    margin-bottom:15px;
+}
+
+.liked_com_wrap a:first-child {
+    margin-right:15px;
+}
+
+.liked_com i {
+    border:1px solid #d8d8d8;
+    padding:6px;
+    border-radius:100%;
+    background-color:#FAFAFA;
+    margin-right:6px;
+    font-size:12px;
+    color:#6a6a6a;
+}
+
+.com_pf {
+    border:1px solid #d8d8d8;
+    width:25px;
+    height:25px;
+    border-radius: 100%;
+}
+
+.comment_txt {
+    border:1px solid #e2e2e2;
+    border-radius:5px;
+    display:flex;
+}
+
+.comment_txt a {
+    margin:0px 6px;
+    padding-top:7px;
+}
+
+.comment_list {
+    margin:15px 0px 20px 0px;
+    position:relative;
+    text-align:left;
+}
+
+.comment_list .comment_pf {
+    display:flex;
+}
+
+.comment_list .comment_pf div:first-child {
+    margin-right:10px;
+}
+
+.comment_list .comment_pf div:last-child span {
+    color:#999;
+    font-size:12px;
+    line-height:30px;
+}
+
+.comment_cont {
+    margin-left:35px;
+}
+
+.comment_btn {
+    /*border:1px solid #e2e2e2;*/
+    text-decoration: underline;
+    border-radius:3px;
+    padding:3px 8px;
+    position:absolute;right:0;top:0;
+    font-size:12px;
+}
+
+.comment_reply {
+    text-align:left;
+    border-top:1px solid #e2e2e2;
+    background-color:#F5F5F5;
+    padding:15px;
 }
 
 /*table 공통*/
