@@ -284,114 +284,173 @@ export default {
 			<a href="#" class="popup_close" @click.prevent="close">
 				<i class="pi pi-times" style="font-size: 24px"></i>
 			</a>
-			<div class="tit_c">신고내용  </div>
-			<table class="table_b" style="margin-bottom: 0px">
-				<colgroup>
-					<col width="105px" />
-					<col width="110px" />
-					<col width="105px" />
-					<col width="110px" />
-					<col width="105px" />
-					<col width="110px" />
-				</colgroup>
-				<tbody>
-					<tr>
-						<th>등록일자</th>
-						<td>{{ item.regDt }}</td>
-						<th>진행상태</th>
-						<td>{{ item.stepNm }}</td>
-						<th>신고유형</th>
-						<td>{{ item.prpsTypeNm }}  </td>
-					</tr>
-					<tr>
-						<th>신고자</th>
-						<td colspan="5" class="report_table">
-							{{ item.teamNm }} / {{ item.userNm }}
-						</td>
-					</tr>
-					<tr>
-						<th>제목</th>
-						<td colspan="5" class="report_table">
-							{{ item.title }}
-						</td>
-					</tr>
-					<tr>
-						<th>장소</th>
-						<td colspan="5" class="report_table">
-							{{ item.place1Nm }} / {{ item.place2Nm }} / {{ item.placeDetail }}
-						</td>
-					</tr>
-					<tr>
-						<th>제목</th>
-						<td colspan="5" class="report_table">
-							{{ item.title }}
-						</td>
-					</tr>
-					<tr class="report_cont">
-						<th>신고사항</th>
-						<td colspan="5" class="report_table">
-							<div
-								style="height: 160px; overflow: auto"
-								v-html="getContent(item.content)"
-							/>
-						</td>
-					</tr>
-					<tr>
-						<th>신고사진</th>
-						<td
-							colspan="5"
-							class="report_table table_imgs"
-							style="padding: 10px; max-height: 180px; overflow-y: auto"
-						>
-							<template v-for="(image, i) in item.images">
-								<PImage
-									v-if="image.typeCd === '10'"
-									:key="i"
-									:src="`/she_files/sps/images/${image.serverFileNm}`"
-									alt="사진"
-									preview
+			<div class="popup_cont">
+				<div class="tit_c">신고내용</div>
+				<table class="table_b" style="margin-bottom: 0px">
+					<colgroup>
+						<col width="105px" />
+						<col width="110px" />
+						<col width="105px" />
+						<col width="110px" />
+						<col width="105px" />
+						<col width="110px" />
+					</colgroup>
+					<tbody>
+						<tr>
+							<th>등록일자</th>
+							<td>{{ item.regDt }}</td>
+							<th>진행상태</th>
+							<td>{{ item.stepNm }}</td>
+							<th>신고유형</th>
+							<td>{{ item.prpsTypeNm }}  </td>
+						</tr>
+						<tr>
+							<th>신고자</th>
+							<td colspan="5" class="report_table">
+								{{ item.teamNm }} / {{ item.userNm }}
+							</td>
+						</tr>
+						<tr>
+							<th>제목</th>
+							<td colspan="5" class="report_table">
+								{{ item.title }}
+							</td>
+						</tr>
+						<tr>
+							<th>장소</th>
+							<td colspan="5" class="report_table">
+								{{ item.place1Nm }} / {{ item.place2Nm }} / {{ item.placeDetail }}
+							</td>
+						</tr>
+						<tr>
+							<th>제목</th>
+							<td colspan="5" class="report_table">
+								{{ item.title }}
+							</td>
+						</tr>
+						<tr class="report_cont">
+							<th>신고사항</th>
+							<td colspan="5" class="report_table">
+								<div
+									style="height: 160px; overflow: auto"
+									v-html="getContent(item.content)"
 								/>
-							</template>
-						</td>
-					</tr>
-					<tr v-if="item.actionOrgId">
-						<th>조치부서</th>
-						<td colspan="5" class="report_table">
-							{{ item.actionOrgNm }}
-							<a
-								v-if="item.actionOrgChangeBtnYn === 'Y'"
-								href="#"
-								class="report_view"
-								style="margin-left: 10px"
-								@click.prevent="openOrgPopup"
+							</td>
+						</tr>
+						<tr>
+							<th>신고사진</th>
+							<td
+								colspan="5"
+								class="report_table table_imgs"
+								style="padding: 10px; max-height: 180px; overflow-y: auto"
 							>
-								조치부서 변경
-							</a>
-						</td>
-					</tr>
-					<tr v-if="item.actionUserId">
-						<th>조치자</th>
-						<td colspan="5" class="report_table">
-							{{ item.actionUserNm }}
-							<a
-								v-if="item.actionUserChangeBtnYn === 'Y'"
-								href="#"
-								class="report_view"
-								style="margin-left: 10px"
-								@click.prevent="ui.isOrgPersonPopupOpen = true"
-							>
-								조치자 변경
-							</a>
-						</td>
-					</tr>
-					<tr v-if="item.refusalReason">
-						<th>미승인 사유</th>
-						<td colspan="5" class="report_table">
-							{{ item.refusalReason }}
-						</td>
-					</tr>
-				</tbody>
-			</table>
+								<template v-for="(image, i) in item.images">
+									<PImage
+										v-if="image.typeCd === '10'"
+										:key="i"
+										:src="`/she_files/sps/images/${image.serverFileNm}`"
+										alt="사진"
+										preview
+									/>
+								</template>
+							</td>
+						</tr>
+						<tr v-if="item.actionOrgId">
+							<th>조치부서</th>
+							<td colspan="5" class="report_table">
+								{{ item.actionOrgNm }}
+								<a
+									v-if="item.actionOrgChangeBtnYn === 'Y'"
+									href="#"
+									class="report_view"
+									style="margin-left: 10px"
+									@click.prevent="openOrgPopup"
+								>
+									조치부서 변경
+								</a>
+							</td>
+						</tr>
+						<tr v-if="item.actionUserId">
+							<th>조치자</th>
+							<td colspan="5" class="report_table">
+								{{ item.actionUserNm }}
+								<a
+									v-if="item.actionUserChangeBtnYn === 'Y'"
+									href="#"
+									class="report_view"
+									style="margin-left: 10px"
+									@click.prevent="ui.isOrgPersonPopupOpen = true"
+								>
+									조치자 변경
+								</a>
+							</td>
+						</tr>
+						<tr v-if="item.refusalReason">
+							<th>미승인 사유</th>
+							<td colspan="5" class="report_table">
+								{{ item.refusalReason }}
+							</td>
+						</tr>
+					</tbody>
+				</table>
+				<!--댓글기능 추가-->
+				<div class="comment_wrap">
+					<div class="liked_com_wrap">
+						<a href="" class="liked_com">
+							<i class="pi pi-heart-fill"></i>
+							<span>좋아요 </span>
+							<span>1</span>
+						</a>
+						<div class="liked_com">
+							<i class="pi pi-comments"></i>
+							<span >댓글 </span>
+							<span>1</span>
+						</div>
+					</div>
+					<div class="comment_txt">
+						<input class="p-inputtext p-component" style="border:#fff;width:90%;" type="text" placeholder="댓글을 입력해주세요.">
+						<a href=""><i class="pi pi-images" style="font-size:16px;color:#6A6A6A;"></i></a>
+						<a href=""><i class="pi pi-paperclip" style="font-size:16px;color:#6A6A6A;"></i></a>
+					</div>
+					<div class="comment_list">
+						<div class="comment_pf">
+							<div><img class="com_pf" src="https://band.dongkuk.com/service/getProfileImage.action?socialPerId=she.cmn"></div>
+							<div>
+								<strong>천기윤 부장</strong>&nbsp;
+								<span>(에스엘이엠씨)</span>&nbsp;
+								<span style="color:#999;">2023-02-0210:54:33(GMT+9)</span>
+							</div>
+						</div>
+						<div class="comment_cont">
+							댓글본문
+						</div>
+						<a href="" class="comment_btn">답글(0)</a>
+					</div>
+					<!--댓글-->
+					<div class="comment_reply">
+						<!--답글 입력창-->
+						<div class="comment_txt" style="background-color:#fff;">
+							<input class="p-inputtext p-component" style="border:#fff;width:90%;" type="text" placeholder="답글을 입력해주세요.">
+							<a href=""><i class="pi pi-images" style="font-size:16px;color:#6A6A6A;"></i></a>
+							<a href=""><i class="pi pi-paperclip" style="font-size:16px;color:#6A6A6A;"></i></a>
+						</div>
+						<!--답글-->
+						<div class="comment_list">
+							<div class="comment_pf">
+								<div><img class="com_pf" src="https://band.dongkuk.com/service/getProfileImage.action?socialPerId=she.cmn"></div>
+								<div>
+									<strong>천기윤 부장</strong>&nbsp;
+									<span>(에스엘이엠씨)</span>&nbsp;
+									<span>2023-02-0210:54:33(GMT+9)</span>
+								</div>
+							</div>
+							<div class="comment_cont">
+								답글본문
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
 
 			<PButton
 				v-if="item.withdrawBtnYn === 'Y'"
