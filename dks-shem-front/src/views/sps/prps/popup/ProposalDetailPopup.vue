@@ -284,8 +284,8 @@ export default {
 			<a href="#" class="popup_close" @click.prevent="close">
 				<i class="pi pi-times" style="font-size: 24px"></i>
 			</a>
+			<div class="tit_c">신고내용</div>
 			<div class="popup_cont">
-				<div class="tit_c">신고내용</div>
 				<table class="table_b" style="margin-bottom: 0px">
 					<colgroup>
 						<col width="105px" />
