@@ -395,62 +395,68 @@ export default {
 				</table>
 				<!--댓글기능 추가-->
 				<div class="comment_wrap">
-						<div class="liked_com_wrap">
-							<a href="" class="liked_com">
-								<i class="pi pi-heart-fill"></i>
-								<span>좋아요 </span>
-								<span>1</span>
-							</a>
-							<div class="liked_com">
-								<i class="pi pi-comments"></i>
-								<span >댓글 </span>
-								<span>1</span>
-							</div>
+					<div class="liked_com_wrap">
+						<a href="" class="liked_com">
+							<i class="pi pi-heart-fill"></i>
+							<span>좋아요 </span>
+							<span>1</span>
+						</a>
+						<div class="liked_com">
+							<i class="pi pi-comments"></i>
+							<span >댓글 </span>
+							<span>1</span>
 						</div>
-						<div class="comment_txt">
+					</div>
+					<div class="comment_txt_wrap">
+						<div class="comment_txt" style="width:89%;">
 							<input class="p-inputtext p-component" style="border:#fff;width:90%;" type="text" placeholder="댓글을 입력해주세요.">
 							<a href=""><i class="pi pi-images" style="font-size:16px;color:#6A6A6A;"></i></a>
 							<a href=""><i class="pi pi-paperclip" style="font-size:16px;color:#6A6A6A;"></i></a>
 						</div>
+						<a href="" class="submit_btn">등록</a>
+					</div>
+					<div class="comment_list">
+						<div class="comment_pf">
+							<div><img class="com_pf" src="https://band.dongkuk.com/service/getProfileImage.action?socialPerId=she.cmn"></div>
+							<div>
+								<strong>천기윤 부장</strong>&nbsp;
+								<span>(에스엘이엠씨)</span>&nbsp;
+								<span style="color:#999;">2023-02-0210:54:33(GMT+9)</span>
+							</div>
+						</div>
+						<div class="comment_cont">
+							댓글본문
+						</div>
+						<a href="" class="comment_btn">답글(0)</a>
+					</div>
+					<!--댓글-->
+					<div class="comment_reply">
+						<!--답글 입력창-->
+						<div class="comment_txt_wrap">
+							<div class="comment_txt" style="width:89%;background-color:#fff;">
+								<input class="p-inputtext p-component" style="border:#fff;width:90%;" type="text" placeholder="답글을 입력해주세요.">
+								<a href=""><i class="pi pi-images" style="font-size:16px;color:#6A6A6A;"></i></a>
+								<a href=""><i class="pi pi-paperclip" style="font-size:16px;color:#6A6A6A;"></i></a>
+							</div>
+							<a href="" class="submit_btn">등록</a>
+						</div>
+						<!--답글-->
 						<div class="comment_list">
 							<div class="comment_pf">
 								<div><img class="com_pf" src="https://band.dongkuk.com/service/getProfileImage.action?socialPerId=she.cmn"></div>
 								<div>
 									<strong>천기윤 부장</strong>&nbsp;
 									<span>(에스엘이엠씨)</span>&nbsp;
-									<span style="color:#999;">2023-02-0210:54:33(GMT+9)</span>
+									<span>2023-02-0210:54:33(GMT+9)</span>
 								</div>
 							</div>
 							<div class="comment_cont">
-								댓글본문
-							</div>
-							<a href="" class="comment_btn">답글(0)</a>
-						</div>
-						<!--댓글-->
-						<div class="comment_reply">
-							<!--답글 입력창-->
-							<div class="comment_txt" style="background-color:#fff;">
-								<input class="p-inputtext p-component" style="border:#fff;width:90%;" type="text" placeholder="답글을 입력해주세요.">
-								<a href=""><i class="pi pi-images" style="font-size:16px;color:#6A6A6A;"></i></a>
-								<a href=""><i class="pi pi-paperclip" style="font-size:16px;color:#6A6A6A;"></i></a>
-							</div>
-							<!--답글-->
-							<div class="comment_list">
-								<div class="comment_pf">
-									<div><img class="com_pf" src="https://band.dongkuk.com/service/getProfileImage.action?socialPerId=she.cmn"></div>
-									<div>
-										<strong>천기윤 부장</strong>&nbsp;
-										<span>(에스엘이엠씨)</span>&nbsp;
-										<span>2023-02-0210:54:33(GMT+9)</span>
-									</div>
-								</div>
-								<div class="comment_cont">
-									답글본문
-								</div>
+								답글본문
 							</div>
 						</div>
 					</div>
 				</div>
+			</div>
 
 			<PButton
 				v-if="item.withdrawBtnYn === 'Y'"
