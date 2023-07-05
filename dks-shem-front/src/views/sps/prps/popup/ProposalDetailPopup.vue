@@ -407,10 +407,13 @@ export default {
 							<span>1</span>
 						</div>
 					</div>
-					<div class="comment_txt">
-						<input class="p-inputtext p-component" style="border:#fff;width:90%;" type="text" placeholder="댓글을 입력해주세요.">
-						<a href=""><i class="pi pi-images" style="font-size:16px;color:#6A6A6A;"></i></a>
-						<a href=""><i class="pi pi-paperclip" style="font-size:16px;color:#6A6A6A;"></i></a>
+					<div class="comment_txt_wrap">
+						<div class="comment_txt" style="width:89%;">
+							<input class="p-inputtext p-component" style="border:#fff;width:90%;" type="text" placeholder="댓글을 입력해주세요.">
+							<a href=""><i class="pi pi-images" style="font-size:16px;color:#6A6A6A;"></i></a>
+							<a href=""><i class="pi pi-paperclip" style="font-size:16px;color:#6A6A6A;"></i></a>
+						</div>
+						<a href="" class="submit_btn">등록</a>
 					</div>
 					<div class="comment_list">
 						<div class="comment_pf">
@@ -429,10 +432,13 @@ export default {
 					<!--댓글-->
 					<div class="comment_reply">
 						<!--답글 입력창-->
-						<div class="comment_txt" style="background-color:#fff;">
-							<input class="p-inputtext p-component" style="border:#fff;width:90%;" type="text" placeholder="답글을 입력해주세요.">
-							<a href=""><i class="pi pi-images" style="font-size:16px;color:#6A6A6A;"></i></a>
-							<a href=""><i class="pi pi-paperclip" style="font-size:16px;color:#6A6A6A;"></i></a>
+						<div class="comment_txt_wrap">
+							<div class="comment_txt" style="width:89%;background-color:#fff;">
+								<input class="p-inputtext p-component" style="border:#fff;width:90%;" type="text" placeholder="답글을 입력해주세요.">
+								<a href=""><i class="pi pi-images" style="font-size:16px;color:#6A6A6A;"></i></a>
+								<a href=""><i class="pi pi-paperclip" style="font-size:16px;color:#6A6A6A;"></i></a>
+							</div>
+							<a href="" class="submit_btn">등록</a>
 						</div>
 						<!--답글-->
 						<div class="comment_list">
@@ -451,7 +457,6 @@ export default {
 					</div>
 				</div>
 			</div>
-
 			<PButton
 				v-if="item.withdrawBtnYn === 'Y'"
 				label="신고철회"
