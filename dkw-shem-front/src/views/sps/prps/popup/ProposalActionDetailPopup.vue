@@ -247,6 +247,12 @@ export default {
 		//댓글 등록 
 		async registerComment() {
 			//if (!this.validateForm()) return;
+
+			if (!this.commentInfo.commentTxt) {
+				alert("내용을 입력해주세요.")
+				return false;
+			}
+			
 			const b = confirm('등록하시겠습니까?');
 			if (!b) return;
 	
@@ -679,7 +685,7 @@ export default {
 					<div class="comment_txt_no_flex" style="width:89%;">
 						<div class="txtArearBox" style="position:relative;width: 100%;">
 							<input class="p-inputtext p-component" style="border:#fff;width:90%;" type="text"
-								placeholder="댓글을 입력해주세요." v-model.trim="commentInfo.commentTxt" />
+								placeholder="댓글을 입력해주세요." v-model.trim="commentInfo.commentTxt" @keyup.enter="registerComment()"/>
 							<div class="filebox" style="display: inline-block;padding-top: 8px;"> 
 								<input  type="file" id="image_filename_c" class="upload-hidden" v-on:change="changeFiles($event, 'c', 'i')"><label for="image_filename_c"><i class="pi pi-images" style="font-size:16px;color:#6A6A6A;"></i></label>
 								<input  type="file" id="ex_filename_c" class="upload-hidden" v-on:change="changeFiles($event, 'c', 'f')"><label for="ex_filename_c"><i class="pi pi-paperclip" style="font-size:16px;color:#6A6A6A;"></i></label>
@@ -774,7 +780,7 @@ export default {
 							<div class="comment_txt" style="width:89%;background-color:#fff;">
 								<div class="txtArearBox" style="position:relative;width: 100%;"> 
 									<input class="p-inputtext p-component" style="border:#fff;width:80%;" type="text"
-										placeholder="답글을 입력해주세요." v-model.trim="commentInfo.replyTxt">
+										placeholder="답글을 입력해주세요." v-model.trim="commentInfo.replyTxt" @keyup.enter="registerReply(comment.commentSeq)">
 									<div class="filebox" style="display: inline-block;padding-top: 8px;width: 18%;"> 
 										<input  type="file" id="image_filename_r" class="upload-hidden" v-on:change="changeFiles($event, 'r', 'i')"><label for="image_filename_r"><i class="pi pi-images" style="font-size:16px;color:#6A6A6A;"></i></label>
 										<input  type="file" id="ex_filename_r" class="upload-hidden" v-on:change="changeFiles($event, 'r', 'f')"><label for="ex_filename_r"><i class="pi pi-paperclip" style="font-size:16px;color:#6A6A6A;"></i></label>

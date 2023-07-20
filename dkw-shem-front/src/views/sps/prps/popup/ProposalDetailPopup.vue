@@ -90,10 +90,7 @@ export default {
 		//console.log(this.userInfo);
 		this.getDetail();
 	},
-	methods: {
- 
-
-		 
+	methods: {	 
 		// 신고 상세 조회
 		async getDetail() {
 
@@ -108,6 +105,9 @@ export default {
 						this.item = response.data.rtnData.detail;
 						this.itemCnt = response.data.rtnData.detailCnts;
 						this.commentList = response.data.rtnData.commentList;
+
+						console.log("this.itemCnt ==="+ JSON.stringify(this.itemCnt))
+						console.log("this.commentList===" + JSON.stringify(this.commentList)) 
 
    					} else {
 						this.alert(response.data.rtnMsg);
@@ -327,16 +327,22 @@ export default {
 		async registerComment() {
  			//if (!this.validateForm()) return;
 
- 
+ 			if (!this.commentInfo.commentTxt) {
+				alert("내용을 입력해주세요.")
+				return false;
+			}
 			const b = confirm('등록하시겠습니까?');
 
 			if (!b) return;
+
+	 
 
   			const formData = new FormData();
 			formData.append('files', this.commentFile);
 			formData.append('images', this.commentImages);
 			formData.append('commentTxt', this.commentInfo.commentTxt);
  			formData.append('proposalSeq',  this.proposalSeq);
+ 
 
 			await this.doPostForm('/sps/api/proposal/registerComment.sp', formData).then(
 				(response) => {
@@ -712,7 +718,7 @@ export default {
 						<div class="comment_txt_no_flex" style="width:89%;">
 							<div class="txtArearBox" style="position:relative;width: 100%;">
  								<input class="p-inputtext p-component" style="border:#fff;width:80%;" type="text"
-									placeholder="댓글을 입력해주세요." v-model.trim="commentInfo.commentTxt" />
+									placeholder="댓글을 입력해주세요." v-model.trim="commentInfo.commentTxt"  @keyup.enter="registerComment()"/>
 								<div class="filebox" style="display: inline-block;padding-top: 8px;"> 
 									<input  type="file" id="image_filename_c" class="upload-hidden" v-on:change="changeFiles($event,'c', 'i')"><label for="image_filename_c"><i class="pi pi-images" style="font-size:16px;color:#6A6A6A;"></i></label>
 									<input  type="file" id="ex_filename_c" class="upload-hidden" v-on:change="changeFiles($event, 'c', 'f')"><label for="ex_filename_c"><i class="pi pi-paperclip" style="font-size:16px;color:#6A6A6A;"></i></label>
@@ -733,7 +739,7 @@ export default {
 							</ul>
  						</div>
  						 
-						<a href='javascript:void(0);' class="submit_btn" @click="registerComment">등록</a>
+						<a href='javascript:void(0);' class="submit_btn"   @click="registerComment">등록</a>
 					</div>
 					<div v-for="(comment, index) in commentList" :key="index">
 						<div class="comment_list">
@@ -807,7 +813,7 @@ export default {
 								<div class="comment_txt" style="width:89%;background-color:#fff;">
 									<div class="txtArearBox" style="position:relative;width: 100%;"> 
 										<input class="p-inputtext p-component" style="border:#fff;width:80%;" type="text"
-											placeholder="답글을 입력해주세요." v-model.trim="commentInfo.replyTxt">
+											placeholder="답글을 입력해주세요." v-model.trim="commentInfo.replyTxt" @keyup.enter="registerReply(comment.commentSeq)">
 										<div class="filebox" style="display: inline-block;padding-top: 8px;width: 18%;"> 
 											<input  type="file" id="image_filename_r" class="upload-hidden" v-on:change="changeFiles($event,'r', 'i')"><label for="image_filename_r"><i class="pi pi-images" style="font-size:16px;color:#6A6A6A;"></i></label>
 											<input  type="file" id="ex_filename_r" class="upload-hidden" v-on:change="changeFiles($event,'r', 'f')"><label for="ex_filename_r"><i class="pi pi-paperclip" style="font-size:16px;color:#6A6A6A;"></i></label>
