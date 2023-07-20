@@ -33,6 +33,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 "/swagger-ui/*");
     }
 
+    //AUTH_SKIP_URIS 제외하고 호출 restapi
     @Override
     protected void configure(HttpSecurity http) throws Exception {
         http.headers().frameOptions().disable()

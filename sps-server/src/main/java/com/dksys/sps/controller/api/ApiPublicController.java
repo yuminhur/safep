@@ -6,6 +6,10 @@ import com.dksys.sps.service.ProposalService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
+
+import org.springframework.core.io.FileUrlResource;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.UrlResource;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -14,14 +18,22 @@ import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.client.RestTemplate;
+import org.springframework.web.util.UriUtils;
 
 import java.io.BufferedReader;
+import java.io.File;
+import java.io.IOException;
 import java.io.InputStreamReader;
+import java.net.MalformedURLException;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
+
+import javax.servlet.http.HttpServletResponse;
 
 @Log4j2
 @RequiredArgsConstructor
@@ -31,6 +43,49 @@ public class ApiPublicController {
 
     private final ProposalService service;
 
+    //파일 다운로드 
+    @RequestMapping("/download.sp")
+    public ResponseEntity<Resource> download(HttpServletResponse response, @RequestParam Map<String, Object> param) throws BizException, IOException {
+        // 직접 파일 정보를 변수에 저장해 놨지만, 이 부분이 db에서 읽어왔다고 가정한다.
+    	
+    	
+		//this.service.download(response, paramMap);
+ 		
+		Map<String, Object> fileInfo = this.service.getFileInfo(param);
+	   	 
+		String serverFilePath = (String) fileInfo.get("serverFilePath");
+        String saveFileName = (String)fileInfo.get("serverFileNm");
+	    String originalFileName = (String)fileInfo.get("originNm"); 
+	    
+		/*String serverFilePath = "C:\\WAS\\JEUS\\she_files\\sps\\files\\20230718\\";
+	    String originalFileName = "test.PNG";    
+       String saveFileName = "test.PNG";*/
+	       
+	       
+	       
+	    System.out.println("serverFilePath + File.separator + saveFileName=="+serverFilePath + File.separator + saveFileName);
+	       
+	    UrlResource resource = null;
+        try {
+            resource = new FileUrlResource(serverFilePath + File.separator + saveFileName);
+            //resource = new FileUrlResource(serverFilePath + saveFileName);
+        } catch (MalformedURLException e) {
+            e.printStackTrace();
+            log.error("파일 다운로드 중 오류가 발생하였습니다.", e);
+            return ResponseEntity.notFound().build();
+        }
+
+	    System.out.println("완료=="+resource);
+	       
+
+        String encodedFileName = UriUtils.encode(originalFileName, StandardCharsets.UTF_8);
+        String contentDisposition = "attachment; filename=\"" + encodedFileName + "\"";
+        return ResponseEntity.ok().header(HttpHeaders.CONTENT_DISPOSITION, contentDisposition).body(resource);
+        
+         
+    }
+    
+    
     // 모바일 앱 > 버전 조회 API
     @RequestMapping("/v1/getAppInfo.sp")
     public ApiRtnMsg getAppInfo() throws BizException {

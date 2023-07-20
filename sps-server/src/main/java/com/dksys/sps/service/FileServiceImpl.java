@@ -13,6 +13,7 @@ import javax.annotation.Resource;
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.File;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -34,6 +35,83 @@ public class FileServiceImpl implements FileService {
 
     private final int IMAGE_MAX_WITDH = 1600;
 
+    
+    @Value("${upload.path.files}")
+    private String FILES_PATH;
+    
+    public List<Map<String, Object>> uploadFiles(MultipartFile[] files) throws BizException {
+    	
+    	 List<Map<String, Object>> returnList = new ArrayList<>();
+
+    	 LocalDateTime now = LocalDateTime.now(ZoneId.of("Asia/Seoul"));
+         DateTimeFormatter ymdFormatter = DateTimeFormatter.ofPattern("yyyyMMdd");
+         String ymd = now.format(ymdFormatter);
+         String dir = FILES_PATH + File.separator + ymd;
+         
+         // parent directory를 찾는다.
+         Path directory = Paths.get(dir).toAbsolutePath().normalize();
+          
+         try {
+             // directory 해당 경로까지 디렉토리를 모두 만든다.
+             Files.createDirectories(directory);
+         } catch (IOException e) {
+             log.error("파일 저장 중 오류가 발생하였습니다.", e);
+             throw new BizException("ECOM999", new String[]{"파일 저장 중 오류가 발생하였습니다."});
+         }
+
+      
+	     for(var i = 0; i <files.length; i++) {
+   	 
+	    	String originalFilename = files[i].getOriginalFilename(); //파일명을 얻어낼 수 있는 메서드!
+	 		long size =  files[i].getSize(); //파일 사이즈
+	 		
+	 		System.out.println("파일명 : "  + originalFilename);
+	 		System.out.println("용량크기(byte) : " + size);
+	 		//서버에 저장할 파일이름 fileextension으로 .jsp이런식의  확장자 명을 구함
+	 		String fileExtension = originalFilename.substring(originalFilename.lastIndexOf("."),originalFilename.length());
+	 		String uploadFolder = dir;
+	 		
+	 		
+	 		/*
+	 		  파일 업로드시 파일명이 동일한 파일이 이미 존재할 수도 있고 사용자가 
+	 		  업로드 하는 파일명이 언어 이외의 언어로 되어있을 수 있습니다. 
+	 		  타인어를 지원하지 않는 환경에서는 정산 동작이 되지 않습니다.(리눅스가 대표적인 예시)
+	 		  고유한 랜던 문자를 통해 db와 서버에 저장할 파일명을 새롭게 만들어 준다.
+	 		 */
+	 		
+	 		UUID uuid = UUID.randomUUID();
+	 		System.out.println(uuid.toString());
+	 		String[] uuids = uuid.toString().split("-");
+	 		
+	 		String uniqueName = uuids[0];
+	 		System.out.println("생성된 고유문자열" + uniqueName);
+	 		System.out.println("확장자명" + fileExtension);
+
+	 		File saveFile = new File(uploadFolder+ File.separator +uniqueName + fileExtension);  // 적용 후
+	 		try {
+	 			FileWriter fis = new FileWriter(saveFile);
+ 	 			//files[i].transferTo(saveFile); // 실제 파일 저장메서드(filewriter 작업을 손쉽게 한방에 처리해준다.)
+		 
+	 		} catch (IllegalStateException e) {
+	 			e.printStackTrace();
+	 		} catch (IOException e) {
+	 			e.printStackTrace();
+	 		} 
+	    	 
+			Map<String, Object> map = new HashMap<>();
+			map.put("orderNo", i);
+			map.put("serverFilePath", FILES_PATH);
+			map.put("serverFileNm", ymd + File.separator + uniqueName + fileExtension);
+			
+			map.put("originalFilename", originalFilename);
+			 
+			
+			returnList.add(map);
+
+	     }
+	      
+	     return returnList;
+    }
     // 이미지 업로드
     public List<Map<String, Object>> uploadImages(MultipartFile[] images) throws BizException {
         List<Map<String, Object>> returnList = new ArrayList<>();
@@ -42,9 +120,10 @@ public class FileServiceImpl implements FileService {
         DateTimeFormatter ymdFormatter = DateTimeFormatter.ofPattern("yyyyMMdd");
         String ymd = now.format(ymdFormatter);
         String dir = IMAGES_PATH + File.separator + ymd;
-
+  
         // parent directory를 찾는다.
         Path directory = Paths.get(dir).toAbsolutePath().normalize();
+       
 
         try {
             // directory 해당 경로까지 디렉토리를 모두 만든다.
@@ -67,6 +146,10 @@ public class FileServiceImpl implements FileService {
             int width = bufferedImage.getWidth();
             int height = bufferedImage.getHeight();
 
+            
+       	 	String originalFilename = file.getOriginalFilename(); 
+       	 
+       	 
             if (width > IMAGE_MAX_WITDH) {
                 bufferedImage = Scalr.resize(bufferedImage, IMAGE_MAX_WITDH);
             }
@@ -84,6 +167,7 @@ public class FileServiceImpl implements FileService {
 
             try {
                 File img = new File(dir + File.separator + fileNm);
+         
                 ImageIO.write(bufferedImage, "jpg", img);
 
             } catch (IOException e) {
@@ -95,6 +179,9 @@ public class FileServiceImpl implements FileService {
             map.put("orderNo", i);
             map.put("serverFilePath", IMAGES_PATH);
             map.put("serverFileNm", ymd + File.separator + fileNm);
+            
+            map.put("originalFilename", originalFilename);  
+            
             returnList.add(map);
             i++;
         }

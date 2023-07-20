@@ -28,6 +28,7 @@ upload:
   path:
     absolute: /WAS/JEUS/she_files/sps
     images: /WAS/JEUS/she_files/sps/images
+    files: /WAS/JEUS/she_files/sps/files
 
 # NFS 이미지 경로
 images:

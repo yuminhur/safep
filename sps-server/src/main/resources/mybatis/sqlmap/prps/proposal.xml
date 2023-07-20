@@ -2,7 +2,206 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <mapper namespace="proposal">
-
+	
+	<!--파일다운로드 -->
+	 
+	<select id="getFileInfo" resultType="MybatisMap">
+		SELECT
+			FILE_SEQ,
+			PROPOSAL_SEQ,
+			COMMENT_SEQ,
+			SERVER_FILE_PATH,
+			SERVER_FILE_NM,
+			STATE,
+			ORIGIN_NM
+		FROM  SHEM_SAFETY.COMMENT_REPLY_FILE
+		WHERE FILE_SEQ = #{fileSeq}
+	</select>
+	<!--댓글 이미지-->
+	<select id="getCommentFiles" resultType="MybatisMap">
+		SELECT
+			FILE_SEQ,
+			PROPOSAL_SEQ,
+			COMMENT_SEQ,
+			SERVER_FILE_PATH,
+			SERVER_FILE_NM,
+			STATE,
+			ORIGIN_NM
+		FROM  SHEM_SAFETY.COMMENT_REPLY_FILE
+		WHERE COMMENT_SEQ = #{commentSeq} AND REPLY_SEQ IS NULL
+		
+	</select>
+	
+	<!--대댓글 이미지-->
+	<select id="getReplyFiles" resultType="MybatisMap">
+		SELECT
+			FILE_SEQ,
+			PROPOSAL_SEQ,
+			REPLY_SEQ,
+			SERVER_FILE_PATH,
+			SERVER_FILE_NM,
+			STATE,
+			ORIGIN_NM
+		FROM  SHEM_SAFETY.COMMENT_REPLY_FILE
+		WHERE REPLY_SEQ = #{replySeq}
+	</select>
+	
+	
+	<!--댓글 등록-->
+	<insert id="registerComment">
+		<selectKey keyProperty="newSeq" resultType="int" order="BEFORE">
+			SELECT SHEM_SAFETY.SEQ_PROPOSAL_COMMENT.NEXTVAL FROM DUAL
+		</selectKey>
+		INSERT INTO SHEM_SAFETY.PROPOSAL_COMMENT (
+			PROPOSAL_SEQ, 
+			COMMENT_SEQ, 
+			COMMENT_CONTENT, 
+ 		    CREATE_ID
+		) VALUES (
+			#{proposalSeq},
+			#{newSeq},
+			#{commentTxt},
+ 			#{userId}
+		)
+	</insert>
+	
+	<!--대댓글 등록-->
+	<insert id="registerReply">
+		<selectKey keyProperty="newSeq" resultType="int" order="BEFORE">
+			SELECT SHEM_SAFETY.SEQ_PROPOSAL_REPLY.NEXTVAL FROM DUAL
+		</selectKey>
+		INSERT INTO SHEM_SAFETY.PROPOSAL_REPLY   (
+			COMMENT_SEQ,
+			REPLY_SEQ ,
+			REPLY_CONTENT, 
+ 		    CREATE_ID
+		) VALUES (
+			#{commentSeq},
+			#{newSeq},
+			#{replyTxt},
+ 			#{userId}
+		)
+	</insert>
+	
+	<!--댓글이미지 등록-->
+	<insert id="registerCommentFile">
+		<selectKey keyProperty="newSeq" resultType="int" order="BEFORE">
+			SELECT SHEM_SAFETY.SEQ_COMMENT_REPLY_FILE.NEXTVAL FROM DUAL
+		</selectKey>
+		INSERT INTO SHEM_SAFETY.COMMENT_REPLY_FILE (
+			FILE_SEQ, 	
+			PROPOSAL_SEQ, 
+			COMMENT_SEQ, 
+			SERVER_FILE_PATH, 
+			SERVER_FILE_NM, 
+			CREATE_ID,
+			STATE,
+			ORIGIN_NM
+		) VALUES (
+			#{newSeq}, 
+			#{proposalSeq}, 
+			#{commentSeq}, 
+			#{serverFilePath}, 
+			#{serverFileNm}, 
+			#{userId},
+			#{state},
+			#{originalFilename}
+		)
+	</insert>
+	
+	<!--대댓글이미지 등록-->
+	<insert id="registerReplyFile">
+		<selectKey keyProperty="newSeq" resultType="int" order="BEFORE">
+			SELECT SHEM_SAFETY.SEQ_COMMENT_REPLY_FILE.NEXTVAL FROM DUAL
+		</selectKey>
+		INSERT INTO SHEM_SAFETY.COMMENT_REPLY_FILE (
+			FILE_SEQ, 	
+			PROPOSAL_SEQ, 
+			COMMENT_SEQ, 
+			REPLY_SEQ,
+			SERVER_FILE_PATH, 
+			SERVER_FILE_NM, 
+			CREATE_ID,
+			STATE,
+			ORIGIN_NM
+		) VALUES (
+			#{newSeq}, 
+			#{proposalSeq}, 
+			#{commentSeq}, 
+			#{replySeq},
+			#{serverFilePath}, 
+			#{serverFileNm}, 
+			#{userId},
+			#{state},
+			#{originalFilename}
+		)
+	</insert>
+	
+	
+	
+	<!--좋아요-->
+	<insert id="addLike">
+		<selectKey keyProperty="newSeq" resultType="int" order="BEFORE">
+			SELECT SHEM_SAFETY.SEQ_PROPOSAL_FEEL.NEXTVAL FROM DUAL
+		</selectKey>
+		INSERT INTO SHEM_SAFETY.PROPOSAL_FEEL (
+			FEEL_SEQ, 
+			PROPOSAL_SEQ, 
+			LIKE_NO, 
+			CREATE_ID
+		)VALUES (
+			#{newSeq}, 
+			#{proposalSeq}, 
+			1, 
+			#{userId}
+		)
+	</insert>
+	
+	<!--댓글삭제-->
+	<update id="updateComment">  
+		UPDATE SHEM_SAFETY.PROPOSAL_COMMENT 
+			SET DEL_YN = 'Y', UPDATE_ID = #{userId}, UPDATE_DT = CURRENT_TIMESTAMP
+		WHERE COMMENT_SEQ = #{seq}
+	</update>
+	<!--대댓글삭제-->
+	<update id="updateReplys">  
+		UPDATE SHEM_SAFETY.PROPOSAL_REPLY 
+			SET DEL_YN = 'Y', UPDATE_ID = #{userId}, UPDATE_DT = CURRENT_TIMESTAMP
+		WHERE COMMENT_SEQ = #{seq}
+	</update>
+	<!--대댓글삭제-->
+	<update id="updateReply">  
+		UPDATE SHEM_SAFETY.PROPOSAL_REPLY 
+			SET DEL_YN = 'Y', UPDATE_ID = #{userId}, UPDATE_DT = CURRENT_TIMESTAMP
+		WHERE REPLY_SEQ = #{seq}
+	</update>
+	
+	<delete id="commentDeleteFiles">
+		DELETE FROM SHEM_SAFETY.COMMENT_REPLY_FILE WHERE COMMENT_SEQ = #{seq}
+	</delete>
+	
+	<delete id="replyDeleteFiles">
+		DELETE FROM SHEM_SAFETY.COMMENT_REPLY_FILE WHERE REPLY_SEQ = #{seq}
+	</delete>
+	
+	
+	
+	
+	
+	
+	<!--좋아요삭제-->
+	<delete id= "deleteFeel">
+		DELETE FROM SHEM_SAFETY.PROPOSAL_FEEL WHERE PROPOSAL_SEQ = #{proposalSeq} AND CREATE_ID = #{userId}
+	</delete>
+	<!--종아요 개수-->
+	<select id="getLike" resultType="int" >
+		SELECT
+			COUNT(*)
+		FROM SHEM_SAFETY.PROPOSAL_FEEL
+		WHERE CREATE_ID = #{userId} AND PROPOSAL_SEQ  = #{proposalSeq}
+	</select>
+	
+	<!--신고 등록-->
 	<insert id="register">
 		<selectKey keyProperty="newSeq" resultType="int" order="BEFORE">
 			SELECT SHEM_SAFETY.SEQ_PROPOSAL.NEXTVAL FROM DUAL
@@ -388,10 +587,6 @@
 						</if>
  					</otherwise>
 	 			</choose>
-	 
-	 
-	 
-				 
 				<if test="place2Cd != null and place2Cd != ''">
 				AND P.PLACE2_CD = #{place2Cd}
 				</if>
@@ -505,6 +700,66 @@
 			AND P.DEL_YN = 'N'
 	</select>
 
+	<!--신고 현황 > 상세 팝업 > 종아요 및 댓글 개수-->
+	<select id="getDetailCnts" resultType="MybatisMap">
+		SELECT
+			(SELECT count(*) FROM SHEM_SAFETY.PROPOSAL_FEEL WHERE PROPOSAL_SEQ = #{proposalSeq}) AS FEEL_CNT,
+			(SELECT count(*) FROM SHEM_SAFETY.PROPOSAL_COMMENT WHERE PROPOSAL_SEQ = #{proposalSeq} AND DEL_YN = 'N') AS COMMENT_CNT
+		FROM DUAL
+	</select>
+	
+	<!--신고 현황 > 상세 팝업 > 댓글 리스트-->
+	<select id="getCommentList" resultType="MybatisMap">
+		SELECT
+			 DISTINCT A.COMMENT_SEQ 
+		 	, A.CREATE_ID
+			,A.PROPOSAL_SEQ
+			,B.DISPLAY_NAME 
+			,B.ORG_NM
+			,A.CREATE_DT 
+			,A.COMMENT_CONTENT 
+	  		, (SELECT OJ.NAME 
+	           FROM   SHEM_MAIN.ORG_JOBTITLE OJ 
+	           WHERE  1=1
+	           AND    OJ.USAGE_STATE ='A'
+	           AND   B.TITLE_CODE = OJ.TITLE_CODE )         AS TITLE
+ 		FROM SHEM_SAFETY.PROPOSAL_COMMENT A
+		LEFT JOIN SHEM_MAIN.ORG_PERSON B ON A.CREATE_ID = B.SOCIAL_PER_ID
+		LEFT JOIN SHEM_SAFETY.COMMENT_REPLY_FILE C ON C.COMMENT_SEQ =A.COMMENT_SEQ 
+		WHERE A.PROPOSAL_SEQ = #{proposalSeq} AND A.DEL_YN = 'N'  
+		ORDER BY A.CREATE_DT 
+	</select>
+	
+	<!--신고 현황 > 상세 팝업 > 대댓글 리스트 -->
+	<select id="getReplyList" resultType="MybatisMap">
+		SELECT
+			A.CREATE_ID
+			,A.COMMENT_SEQ
+			,A.REPLY_SEQ 
+			,A.REPLY_CONTENT 
+			,A.CREATE_DT 
+			,B.DISPLAY_NAME 
+			,B.ORG_NM
+			,C.ORIGIN_NM
+			,C.STATE
+			,C.SERVER_FILE_PATH 
+			,C.SERVER_FILE_NM 
+			, (SELECT OJ.NAME 
+	           FROM   SHEM_MAIN.ORG_JOBTITLE OJ 
+	           WHERE  1=1
+	           AND    OJ.USAGE_STATE ='A'
+	           AND   B.TITLE_CODE = OJ.TITLE_CODE )         AS TITLE   
+		FROM SHEM_SAFETY.PROPOSAL_REPLY  A
+		LEFT JOIN SHEM_MAIN.ORG_PERSON B ON A.CREATE_ID = B.SOCIAL_PER_ID
+		LEFT JOIN SHEM_SAFETY.COMMENT_REPLY_FILE C ON C.REPLY_SEQ =A.REPLY_SEQ 
+		WHERE A.COMMENT_SEQ = #{commentSeq} AND A.DEL_YN = 'N' 
+		ORDER BY A.CREATE_DT 
+	</select>
+	
+	<select id="getReplyCnt"  resultType="int">
+		SELECT COUNT(*) FROM SHEM_SAFETY.PROPOSAL_REPLY WHERE COMMENT_SEQ = #{commentSeq} AND DEL_YN = 'N'
+	</select>
+	
 	<!-- 신고 현황 > 상세 팝업 > 신고 건별 이미지 조회 -->
 	<select id="getImages" resultType="MybatisMap">
 		SELECT	PROPOSAL_SEQ,

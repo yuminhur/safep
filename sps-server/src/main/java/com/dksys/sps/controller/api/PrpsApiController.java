@@ -11,15 +11,30 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
+
+import org.springframework.core.io.FileUrlResource;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.UrlResource;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.ResponseEntity;
 import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.util.UriUtils;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.net.MalformedURLException;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import javax.servlet.http.HttpServletResponse;
 
 @Log4j2
 @RequiredArgsConstructor
@@ -36,6 +51,90 @@ public class PrpsApiController {
             @ApiResponse(responseCode = "404", description = "NOT FOUND !!"),
             @ApiResponse(responseCode = "500", description = "INTERNAL SERVER ERROR !!")
     })
+    
+     
+    @PostMapping(value = "registerComment.sp")
+    public ApiRtnMsg<Map<String, Object>> registerComment(@RequestParam Map<String, Object> paramMap, @RequestPart MultipartFile[] files, @RequestPart MultipartFile[] images) throws BizException{
+    
+	  SessionVO session = GEUtil.getSessionVO();
+	  log.debug("#### 댓글 등록 session: {}", session);
+	  Date now = new Date();
+
+	  paramMap.put("regDt", now);
+      paramMap.put("delYn", "N");
+      paramMap.put("createDt", now);
+      
+      paramMap.put("userId", session.getUserId());
+      
+      log.debug("#### 댓글 등록 paramMap: \n{}", paramMap);
+      
+ 	  
+      //댓글 등록
+      this.service.registerComment(paramMap, files, images);
+
+	  ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
+      return rtnMsg;
+   
+    }
+    
+    
+    
+    
+    @PostMapping(value = "registerReply.sp")
+    public ApiRtnMsg<Map<String, Object>> registerReply(@RequestParam Map<String, Object> paramMap, @RequestPart MultipartFile[] files, @RequestPart MultipartFile[] images) throws BizException{
+    
+	  SessionVO session = GEUtil.getSessionVO();
+	  log.debug("#### 대댓글 등록 session: {}", session);
+	  Date now = new Date();
+
+	  paramMap.put("regDt", now);
+      paramMap.put("delYn", "N");
+      paramMap.put("createDt", now);
+      
+      paramMap.put("userId", session.getUserId());
+      
+      log.debug("#### 대댓글 등록 paramMap: \n{}", paramMap);
+      
+      //댓글 등록
+      this.service.registerReply(paramMap, files, images);
+
+	  ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
+      return rtnMsg;
+   
+    }
+
+    //좋아요 기능
+    @PostMapping(value = "addLike.sp")
+    public ApiRtnMsg<Map<String, Object>> addLike(@RequestBody Map<String, Object> paramMap) throws BizException{
+  	
+    	//좋아요 기능  
+         ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
+         Map<String, Object> rtnMap = this.service.addLike(paramMap);
+         rtnMsg.setRtnData(rtnMap);
+         return rtnMsg;       
+    }
+    
+    //좋아요 기능
+    @PostMapping(value = "deleteFeel.sp")
+    public ApiRtnMsg<Map<String, Object>> updateFeel(@RequestBody Map<String, Object> paramMap) throws BizException{
+  	
+    	//좋아요 기능  
+         ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
+         Map<String, Object> rtnMap = this.service.deleteFeel(paramMap);
+         rtnMsg.setRtnData(rtnMap);
+         return rtnMsg;       
+    }
+    
+    //댓글 삭제 기능
+    @PostMapping(value = "updateReply.sp")
+    public ApiRtnMsg<Map<String, Object>> updateReply(@RequestBody Map<String, Object> paramMap) throws BizException{
+  	    	  
+    	//좋아요 기능  
+         ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
+         Map<String, Object> rtnMap = this.service.updateReply(paramMap);
+         rtnMsg.setRtnData(rtnMap);
+         return rtnMsg;       
+    }    
     @PostMapping(value = "register.sp")
     public ApiRtnMsg<Map<String, Object>> register(@RequestParam Map<String, Object> paramMap, @RequestPart MultipartFile[] images, @RequestPart MultipartFile[] actionImages) throws BizException {
 
@@ -125,7 +224,14 @@ public class PrpsApiController {
 
         ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
         Map<String, Object> rtnMap = new HashMap<>();
+        //신고내용 세부 정보
         rtnMap.put("detail", this.service.getDetail(paramMap));
+        //종아요 및 댓글 개수
+        rtnMap.put("detailCnts", this.service.getDetailCnts(paramMap));
+        //댓글 리스트 
+        rtnMap.put("commentList", this.service.getCommentList(paramMap));
+        
+        
         rtnMsg.setRtnData(rtnMap);
         return rtnMsg;
     }
