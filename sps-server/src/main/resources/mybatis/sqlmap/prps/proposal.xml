@@ -740,10 +740,6 @@
 			,A.CREATE_DT 
 			,B.DISPLAY_NAME 
 			,B.ORG_NM
-			,C.ORIGIN_NM
-			,C.STATE
-			,C.SERVER_FILE_PATH 
-			,C.SERVER_FILE_NM 
 			, (SELECT OJ.NAME 
 	           FROM   SHEM_MAIN.ORG_JOBTITLE OJ 
 	           WHERE  1=1
