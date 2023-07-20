@@ -107,8 +107,10 @@ export default {
 					if (response.data.rtnCd === '00') {
 						this.item = response.data.rtnData.detail;
 						this.itemCnt = response.data.rtnData.detailCnts;
+						console.log("itemCnt=="+JSON.stringify(this.itemCnt))
 						this.commentList = response.data.rtnData.commentList;
-  
+  						console.log("commentList==" + JSON.stringify(this.commentList))
+
    					} else {
 						this.alert(response.data.rtnMsg);
 					}
