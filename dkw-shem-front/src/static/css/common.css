@@ -1166,6 +1166,12 @@ footer .w1200 {
     display:flex;
 }
 
+.comment_txt_no_flex {
+    border: 1px solid #e2e2e2;
+    border-radius: 5px;
+ }
+
+
 .comment_txt a {
     margin-right:10px;
     padding-top:7px;
@@ -1176,9 +1182,10 @@ footer .w1200 {
     background-color: #1f1f1f;
     width:9%;
     border-radius:5px;
-    line-height:33px;
-    font-size:12px;
+    line-height:41px;
+    font-size:14px;
     text-align: center;
+    height: 41px;
 }
 
 .comment_list {
@@ -2933,4 +2940,44 @@ table tr td {
     display: flex;
     flex: 1 1 0;
     align-items: center;
+}
+
+
+.filebox label {
+    display: inline-block;
+    padding: .5em .75em;
+    color: #999;
+    font-size: inherit;
+    line-height: normal;
+    vertical-align: middle;
+    background-color: #fdfdfd;
+    cursor: pointer;
+ }
+
+.filebox input[type="file"] {
+    /* 파일 필드 숨기기 */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+.btnPhotoRemove {
+    background: #0C234F url('../img/custom/bul_photo_remove.png') no-repeat center center;
+}
+
+  
+.btnPhotoRemove {
+    position: relative;
+    top: -215px;
+    left: 30%;
+    display: block;
+    width: 24px;
+    height: 24px;
+    border-radius: 12px;
+    text-indent: -9999px;
+    box-shadow: 0 3px 10px 0 rgba(0, 0, 0, 0.2);
 }

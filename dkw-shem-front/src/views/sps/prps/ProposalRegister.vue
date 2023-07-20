@@ -470,7 +470,7 @@ export default {
 									&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;이는 자칫하면 배관 손상으로
 									이어질 수 있습니다
 								</div>
-							</td>
+							</td> 
 						</tr>
 						<tr>
 							<th>
