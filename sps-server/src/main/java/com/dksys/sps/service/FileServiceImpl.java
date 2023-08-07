@@ -122,7 +122,7 @@ public class FileServiceImpl implements FileService {
         String dir = IMAGES_PATH + File.separator + ymd;
   
         // parent directory를 찾는다.
-        Path directory = Paths.get(dir).toAbsolutePath().normalize();
+        Path directory = Paths.get(dir).toAbsolutePath().normalize(); 
        
 
         try {
@@ -165,9 +165,11 @@ public class FileServiceImpl implements FileService {
             // 파일이 이미 존재하는지 확인하여 존재한다면 오류를 발생하고 없다면 저장한다.
             Assert.state(!Files.exists(targetPath), fileNm + " File already exists.");
 
+      
             try {
-                File img = new File(dir + File.separator + fileNm);
-         
+                //File img = new File(dir + File.separator + fileNm);
+                File img = new File(dir + '/' + fileNm);
+        
                 ImageIO.write(bufferedImage, "jpg", img);
 
             } catch (IOException e) {
@@ -178,10 +180,10 @@ public class FileServiceImpl implements FileService {
             Map<String, Object> map = new HashMap<>();
             map.put("orderNo", i);
             map.put("serverFilePath", IMAGES_PATH);
-            map.put("serverFileNm", ymd + File.separator + fileNm);
-            
+            //map.put("serverFileNm", ymd + File.separator + fileNm);
+            map.put("serverFileNm", ymd + '/' + fileNm);
             map.put("originalFilename", originalFilename);  
-            
+                                   
             returnList.add(map);
             i++;
         }
