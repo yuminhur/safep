@@ -79,7 +79,7 @@ public class ProposalServiceImpl implements ProposalService {
  
     
     
-    
+     
 
     //댓글 등록
     @Override
@@ -110,7 +110,7 @@ public class ProposalServiceImpl implements ProposalService {
 		}
     
 	      
-		if (files != null && files.length > 0) {				
+		/*if (files != null && files.length > 0) {				
 			//파일, 파일 등록 구분   
 			List<Map<String, Object>> fileList = this.fileService.uploadFiles(files);
 
@@ -122,7 +122,7 @@ public class ProposalServiceImpl implements ProposalService {
  				
 				dao.insert("proposal.registerCommentFile", map);
 			}
-		}
+		}*/
 		
 		
     }
@@ -156,11 +156,8 @@ public class ProposalServiceImpl implements ProposalService {
  			}
 	 	}
     	 
-    	 System.out.println("files.length======="+files.length);
-    	 
-    	 
-    	 
-		if (files != null && files.length > 0) {			
+	 
+		/*if (files != null && files.length > 0) {			
 			List<Map<String, Object>> fileList = this.fileService.uploadFiles(files);
 
 			for (Map<String, Object> map : fileList) {
@@ -172,7 +169,7 @@ public class ProposalServiceImpl implements ProposalService {
  				
 				dao.insert("proposal.registerReplyFile", map);
 			}
-		}
+		}*/
 		
     }
     
@@ -448,7 +445,7 @@ public class ProposalServiceImpl implements ProposalService {
 	public List<Map<String, Object>> getImages(Map<String, Object> paramMap) throws BizException {
 		return dao.selectList("proposal.getImages", paramMap);
 	}
-
+ 
 	// 신고 현황 > 상세 팝업 > 신고 철회
 	@Override
 	public void withdraw(Map<String, Object> paramMap) throws BizException {
@@ -464,7 +461,7 @@ public class ProposalServiceImpl implements ProposalService {
 		this.insertProposalStatusHistory(Long.valueOf(paramMap.get("proposalSeq").toString()),
 				(String) paramMap.get("statusCd"), "0910");
 
-		// 미승인 메일 발송
+		// 미승인 메일 발송 
 		try {
 			Map<String, Object> detail = this.dao.selectOne("proposal.getDetail", paramMap);
 
@@ -479,10 +476,14 @@ public class ProposalServiceImpl implements ProposalService {
 			try {
 				link = "https://she.dongkuk.com/home/" + EncryptUtil.get3DESEncrypt((String) param.get("userId"));
 			} catch (Exception e) {
-				log.error("메일 발송 중 오류 발생. 자동 로그인 링크 생성 오류 발생.", e);
+				log.error("                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    발송 중 오류 발생. 자동 로그인 링크 생성 오류 발생.", e);
 			}
 			param.put("link", link);
 
+			
+			
+ 			
+			
 			// 이메일 발송
 			this.sendRefusedEmail(param);
 			// 챗봇 발송
@@ -701,7 +702,9 @@ public class ProposalServiceImpl implements ProposalService {
 			log.error("메일 발송 중 오류 발생. 자동 로그인 링크 생성 오류 발생.", e);
 		}
 
-		String content = "";
+		
+
+ 		String content = "";
 		content += "<html>";
 		content += "   <body>";
 		content += "      <div style=\"padding-left:20px;\">";
@@ -728,6 +731,11 @@ public class ProposalServiceImpl implements ProposalService {
 
 		param.put("title", "안전신문고 신고건이 미승인되었습니다.");
 		param.put("content", content);
+		
+		
+		
+		
+		
 		this.mainDao.insert("proposal.insertNoti", param);
 	}
 

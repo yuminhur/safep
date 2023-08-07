@@ -165,12 +165,20 @@ public class FileServiceImpl implements FileService {
             // 파일이 이미 존재하는지 확인하여 존재한다면 오류를 발생하고 없다면 저장한다.
             Assert.state(!Files.exists(targetPath), fileNm + " File already exists.");
 
-      
+            System.out.println("dir=="+dir);
+            
+            System.out.println("fileNm=="+fileNm);
+            
             try {
                 //File img = new File(dir + File.separator + fileNm);
                 File img = new File(dir + '/' + fileNm);
-        
                 ImageIO.write(bufferedImage, "jpg", img);
+                
+                System.out.println("dir2=="+dir);
+                System.out.println("fileN2m=="+fileNm);
+                
+             
+                
 
             } catch (IOException e) {
                 log.error("파일 저장 중 오류가 발생하였습니다.", e);
@@ -183,7 +191,7 @@ public class FileServiceImpl implements FileService {
             //map.put("serverFileNm", ymd + File.separator + fileNm);
             map.put("serverFileNm", ymd + '/' + fileNm);
             map.put("originalFilename", originalFilename);  
-                                   
+            
             returnList.add(map);
             i++;
         }
