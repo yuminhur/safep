@@ -348,9 +348,7 @@ export default {
 
 			const formData = new FormData();
 			//formData.append('files', this.commentFile);
-			//formData.append('images', this.commentImages);
-			formData.append('images', await imageCompression(this.commentImages, options));
-
+ 			formData.append('images', await imageCompression(this.commentImages, options));
 			formData.append('commentTxt', this.commentInfo.commentTxt);
 			formData.append('proposalSeq', this.proposalSeq);
 
@@ -372,7 +370,7 @@ export default {
 			);
 		},
 
-
+ 
 
 		//답글 등록 
 		async registerReply(commentSeq) {
@@ -382,9 +380,7 @@ export default {
 
 			const formData = new FormData();
 			//formData.append('files', this.replyFile);
-			//formData.append('images', this.replyImages);
-			formData.append('images', await imageCompression(this.replyImages, options));
-
+ 			formData.append('images', await imageCompression(this.replyImages, options));
 			formData.append('replyTxt', this.commentInfo.replyTxt);
 			formData.append('commentSeq', commentSeq);
 			formData.append('proposalSeq', this.proposalSeq);
