@@ -334,12 +334,9 @@ export default {
 			const b = confirm('등록하시겠습니까?');
 
 			if (!b) return;
-
-	 
-
-  			const formData = new FormData();
-			formData.append('files', this.commentFile);
-			formData.append('images', this.commentImages);
+			const formData = new FormData();
+			//formData.append('files', this.commentFile);
+			formData.append('images', await imageCompression(this.commentImages, options));
 			formData.append('commentTxt', this.commentInfo.commentTxt);
  			formData.append('proposalSeq',  this.proposalSeq);
  
@@ -370,8 +367,8 @@ export default {
 			if (!b) return;
  
 			const formData = new FormData();
-			formData.append('files', this.replyFile);
-			formData.append('images', this.replyImages);
+			//formData.append('files', this.replyFile);
+			formData.append('images', await imageCompression(this.replyImages, options));
  			formData.append('replyTxt', this.commentInfo.replyTxt);
  			formData.append('commentSeq', commentSeq);
 			formData.append('proposalSeq', this.proposalSeq);
