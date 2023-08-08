@@ -256,6 +256,14 @@ export default {
 			const b = confirm('등록하시겠습니까?');
 			if (!b) return;
 
+			// 이미지 사이즈/용량 줄임
+			const options = {
+				maxSizeMB: 1,
+				maxWidthOrHeight: 1600,
+				useWebWorker: true,
+			};
+
+
 			const formData = new FormData();
 			//formData.append('files', this.commentFile);
 			formData.append('images', await imageCompression(this.commentImages, options));
@@ -285,6 +293,14 @@ export default {
 			//if (!this.validateForm()) return;
 			const b = confirm('등록하시겠습니까?');
 			if (!b) return;
+
+			// 이미지 사이즈/용량 줄임
+			const options = {
+				maxSizeMB: 1,
+				maxWidthOrHeight: 1600,
+				useWebWorker: true,
+			};
+
 
 			const formData = new FormData();
 			//formData.append('files', this.replyFile);
