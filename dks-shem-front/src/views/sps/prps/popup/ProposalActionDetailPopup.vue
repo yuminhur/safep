@@ -19,10 +19,42 @@ export default {
 	data() {
 		return {
 			item: null,
+			itemCnt: null,
+			commentList: [],
+
 			ui: {
 				isOrgPersonPopupOpen: false,
 				isRefusalReasonPopupOpen: false,
 			},
+
+			showYn: false,
+			commentInfo: {
+				commentTxt: '',
+				replyTxt: '',
+			},
+
+			commentImageData: "",
+			replyImageData: "",
+			commentImgviewYn: false,
+			replyImgviewYn: false,
+
+			commentFileYn: false,
+			replyFileYn: false,
+
+			commentFile: '',
+			replyFile: '',
+
+			commentImages: '',
+			replyImages: '',
+
+			originalImg: '',
+			resizedImg: '',
+
+			selected: undefined,
+
+			fileName: '',
+
+
 		};
 	},
 	computed: {
@@ -66,24 +98,30 @@ export default {
 		},
 	},
 	mounted() {
+
 		this.getDetail();
 	},
 	methods: {
 		// 신고 상세 조회
 		async getDetail() {
+
+			this.selected = undefined;
+
 			const p = {
 				proposalSeq: this.proposalSeq,
 			};
+
 			await this.doPost('/sps/api/proposal/getDetail.sp', p).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						const item = response.data.rtnData.detail;
 						this.item = item;
+						this.itemCnt = response.data.rtnData.detailCnts;
+						this.commentList = response.data.rtnData.commentList;
 
 						if (this.item.actionContent == null) {
 							this.item.actionContent = '내용없음'
 						}
-						//console.log(JSON.stringify(this.item));
 					} else {
 						this.alert(response.data.rtnMsg);
 					}
@@ -205,9 +243,283 @@ export default {
 		close() {
 			this.$emit('close');
 		},
+
+		//댓글 등록 
+		async registerComment() {
+			//if (!this.validateForm()) return;
+
+			if (!this.commentInfo.commentTxt) {
+				alert("내용을 입력해주세요.")
+				return false;
+			}
+
+			const b = confirm('등록하시겠습니까?');
+			if (!b) return;
+
+			const formData = new FormData();
+			formData.append('files', this.commentFile);
+			formData.append('images', this.commentImages);
+			formData.append('commentTxt', this.commentInfo.commentTxt);
+			formData.append('proposalSeq', this.proposalSeq);
+
+			await this.doPostForm('/sps/api/proposal/registerComment.sp', formData).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						this.alert('등록되었습니다.');
+						//댓글 내용 초기화
+						this.resetCommentContents();
+						this.selected = undefined;
+
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+
+					this.getDetail();
+				},
+			);
+		},
+
+
+		//답글 등록 
+		async registerReply(commentSeq) {
+			//if (!this.validateForm()) return;
+			const b = confirm('등록하시겠습니까?');
+			if (!b) return;
+
+			const formData = new FormData();
+			formData.append('files', this.replyFile);
+			formData.append('images', this.replyImages);
+			formData.append('replyTxt', this.commentInfo.replyTxt);
+			formData.append('commentSeq', commentSeq);
+			formData.append('proposalSeq', this.proposalSeq);
+
+			await this.doPostForm('/sps/api/proposal/registerReply.sp', formData).then(
+				(response) => {
+					if (response.data.rtnCd === '00') {
+						this.alert('등록되었습니다.');
+						this.commentInfo.replyTxt = "";
+
+						this.resetReplyContents();
+						this.selected = undefined;
+					} else {
+						this.alert(response.data.rtnMsg);
+					}
+
+					this.getDetail();
+				},
+			);
+		},
+
+		validateForm() {
+			const p = this.commentInfo;
+			let b = true;
+			if (!p.commentTxt) {
+				this.alert('댓글을 입력해주세요');
+				b = false;
+			}
+		},
+		//내용 초기화
+		resetReplyContents() {
+			this.commentInfo.replyTxt = "";
+
+			this.replyImages = '';
+			this.replyImageData = '';
+			this.replyImgviewYn = false;
+
+			this.replyFile = '';
+			this.fileName = '';
+			this.replyFileYn = false;
+		},
+
+		resetCommentContents() {
+			this.commentInfo.commentTxt = "";
+
+			this.commentImages = '';
+			this.commentImageData = '';
+			this.commentImgviewYn = false;
+
+			this.commentFile = '';
+			this.fileName = '';
+			this.commentFileYn = false;
+		},
+		//답글 추가
+		addReply(commentSeq) {
+
+			this.resetReplyContents();
+
+			if (this.selected == undefined || this.selected != commentSeq) {
+				this.selected = commentSeq;
+			} else {
+				this.selected = undefined;
+			}
+		},
+
+
+		//이미지 변경
+		changeFiles(event, str, state) {
+
+			const file = event.target.files[0];
+
+			if (file == undefined) {
+				removeFiles(str, state);
+				return false;
+			}
+
+			if (state == 'i') {
+				if (file && file.type.match(/^image\/(png|jpeg)$/)) {
+
+					if (str == 'c') {
+						this.commentImages = file;
+						this.commentImageData = window.URL.createObjectURL(file);
+						this.commentImgviewYn = true;
+					} else {
+						this.replyImages = file;
+						this.replyImageData = window.URL.createObjectURL(file);
+						this.replyImgviewYn = true;
+					}
+
+				} else {
+					alert("이미지 파일을 등록해주세요.")
+				}
+
+			} else {
+
+				if (str == 'c') {
+					this.commentFile = file;
+					this.commentFileYn = true;
+				} else {
+					this.replyFile = file;
+					this.replyFileYn = true;
+				}
+
+				this.fileName = file.name;
+
+			}
+
+		},
+
+		//이미지 삭제
+		removeFiles(str, state) {
+
+			if (state == 'i') {
+				if (str == 'c') {
+					this.commentImages = '';
+					this.commentImageData = '';
+					this.commentImgviewYn = false;
+				} else {
+					this.replyImages = '';
+					this.replyImageData = '';
+					this.replyImgviewYn = false;
+				}
+
+
+			} else {
+				if (str == 'c') {
+					this.commentFile = '';
+					this.commentFileYn = false;
+				} else {
+					this.replyFile = '';
+					this.replyFileYn = false;
+				}
+
+				this.fileName = '';
+			}
+
+		},
+
+		//좋아요
+		async addLike() {
+			const params = {
+				proposalSeq: this.proposalSeq,
+				userId: this.userInfo.userId
+			};
+
+			//console.log(JSON.stringify(params))
+			let flag = false;
+
+			await this.doPost('/sps/api/proposal/addLike.sp', params).then(
+				function (response) {
+					if (response.data.rtnCd === '00') {
+						if (response.data.rtnData.status == "성공") {
+							alert("좋아요 완료되었습니다.");
+						} else {
+							const b = confirm('이미 좋아요를 눌렀습니다. 좋아요를 취소하시겠습니까?');
+							if (b) {
+								flag = true;
+							} else {
+								flag = false;
+							}
+						}
+					}
+				},
+				function (error) {
+					console.log(error);
+				},
+			);
+
+			if (flag) {
+				this.deleteFeel(params);
+			} else {
+				this.getDetail();
+			}
+		},
+
+		//좋아요 취소
+		async deleteFeel(params) {
+			await this.doPost('/sps/api/proposal/deleteFeel.sp', params).then(
+				function (response) {
+					if (response.data.rtnCd === '00') {
+						if (response.data.rtnData.status == "성공") {
+							alert("삭제 완료되었습니다.");
+						} else {
+							alert("관리자에게 문의 바랍니다.");
+						}
+					}
+				},
+				function (error) {
+					console.log(error);
+				},
+			);
+			this.getDetail();
+		},
+
+		//댓글 삭제 
+		async updateReply(seq, str) {
+			const params = {
+				seq: seq,
+				str: str,
+				userId: this.userInfo.userId
+			};
+			await this.doPost('/sps/api/proposal/updateReply.sp', params).then(
+				function (response) {
+					if (response.data.rtnCd === '00') {
+						if (response.data.rtnData.status == "성공") {
+							alert("삭제 완료되었습니다.");
+						} else {
+							alert("관리자에게 문의 바랍니다.");
+						}
+					}
+				},
+				function (error) {
+					console.log(error);
+				},
+			);
+			this.getDetail();
+		},
+
 	},
 };
 </script>
+
+<style scoped>
+.showY {
+	display: block;
+}
+
+.showN {
+	display: none;
+}
+</style>
 
 <template>
 	<div v-if="item != null" class="popup_wrap prpspops">
@@ -215,328 +527,296 @@ export default {
 			<a href="#" class="popup_close" @click.prevent="close">
 				<i class="pi pi-times" style="font-size: 24px"></i>
 			</a>
-			<div class="action_wrap">
-				<div>
-					<div class="tit_c">신고내용</div>
-					<div class="popup_cont">
-					<table class="table_b" style="margin-bottom: 0px">
-						<colgroup>
-							<col width="14.3%" />
-							<col width="19%" />
-							<col width="14.3%" />
-							<col width="19%" />
-							<col width="14.3%" />
-							<col width="19%" />
-						</colgroup>
-						<tbody>
-							<tr>
-								<th>등록일자</th>
-								<td>{{ item.regDt }}</td>
-								<th>진행상태</th>
-								<td>{{ item.stepNm }}</td>
-								<th>신고유형</th>
-								<td>{{ item.prpsTypeNm }}</td>
-							</tr>
-							<tr>
-								<th>신고자</th>
-								<td colspan="5" class="report_table">
-									{{ item.teamNm }} / {{ item.userNm }}
-								</td>
-							</tr>
-							<tr>
-								<th>장소</th>
-								<td colspan="5" class="report_table">
-									{{ item.place1Nm }} / {{ item.place2Nm }} /
-									{{ item.placeDetail }}
-								</td>
-							</tr>
-							<tr>
-								<th>제목</th>
-								<td colspan="5" class="report_table">
-									{{ item.title }}
-								</td>
-							</tr>
-							<tr class="report_cont">
-								<th>신고사항</th>
-								<td colspan="5" class="report_table">
-									<div style="height: 160px; overflow: auto">
-										{{ item.content }}
+			<div style="height:650px;overflow-y: auto; ">
+				<div class="action_wrap">
+					<div>
+						<div class="tit_c">신고내용</div>
+						<div class="">
+							<table class="table_b" style="margin-bottom: 0px">
+								<colgroup>
+									<col width="14.3%" />
+									<col width="19%" />
+									<col width="14.3%" />
+									<col width="19%" />
+									<col width="14.3%" />
+									<col width="19%" />
+								</colgroup>
+								<tbody>
+									<tr>
+										<th>등록일자</th>
+										<td>{{ item.regDt }}</td>
+										<th>진행상태</th>
+										<td>{{ item.stepNm }}</td>
+										<th>신고유형</th>
+										<td>{{ item.prpsTypeNm }}</td>
+									</tr>
+									<tr>
+										<th>신고자</th>
+										<td colspan="5" class="report_table">
+											{{ item.teamNm }} / {{ item.userNm }}
+										</td>
+									</tr>
+									<tr>
+										<th>장소</th>
+										<td colspan="5" class="report_table">
+											{{ item.place1Nm }} / {{ item.place2Nm }} /
+											{{ item.placeDetail }}
+										</td>
+									</tr>
+									<tr>
+										<th>제목</th>
+										<td colspan="5" class="report_table">
+											{{ item.title }}
+										</td>
+									</tr>
+									<tr class="report_cont">
+										<th>신고사항</th>
+										<td colspan="5" class="report_table">
+											<div style="height: 160px; overflow: auto">
+												{{ item.content }}
+											</div>
+										</td>
+									</tr>
+									<tr>
+										<th>신고사진</th>
+										<td colspan="5" class="report_table table_imgs"
+											style="padding: 10px; max-height: 180px; overflow-y: auto">
+											<template v-for="(image, i) in item.images">
+												<PImage v-if="image.typeCd === '10'" :key="i"
+													:src="`/she_files/sps/images/${image.serverFileNm}`" alt="사진" preview />
+											</template>
+										</td>
+									</tr>
+									<tr v-if="item.refusalReason">
+										<th>미승인 사유</th>
+										<td colspan="5" class="report_table">
+											{{ item.refusalReason }}
+										</td>
+									</tr>
+								</tbody>
+							</table>
+
+						</div>
+					</div>
+					<div>
+						<div class="tit_c">
+							조치내용<span v-if="item.selfActionYn === 'Y'">(자가조치)</span>
+						</div>
+						<div class="">
+							<table class="table_b" style="margin-bottom: 0px">
+								<colgroup>
+									<col width="14.3%" />
+									<col width="35.7%" />
+									<col width="14.3%" />
+									<col width="35.7%" />
+								</colgroup>
+								<tbody>
+									<tr>
+										<th>조치일자</th>
+										<td colspan="3" style="text-align: left">
+											{{ item.actionDt }}
+										</td>
+									</tr>
+									<tr>
+										<th>조치부서</th>
+										<td class="report_table">
+											{{ item.actionOrgNm }}
+										</td>
+										<th>조치자</th>
+										<td class="report_table">
+											{{ item.actionUserNm }}
+										</td>
+									</tr>
+									<tr style="height: 257px">
+										<th>조치사항</th>
+										<td colspan="3" class="report_table">
+											<div v-html="getContent(item.actionContent)"
+												style="height: 235px; overflow: auto" />
+										</td>
+									</tr>
+									<tr>
+										<th>조치사진</th>
+										<td colspan="3" class="report_table table_imgs"
+											style="padding: 10px; max-height: 180px; overflow-y: auto">
+											<template v-for="(image, i) in item.images">
+												<PImage v-if="image.typeCd === '20'" :key="i"
+													:src="`/she_files/sps/images/${image.serverFileNm}`" alt="사진" preview />
+											</template>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+				<!--댓글기능 추가-->
+				<div class="comment_wrap">
+					<div class="liked_com_wrap">
+						<a href='javascript:void(0);' class="liked_com" @click="addLike">
+							<i class="pi pi-heart-fill"></i>
+							<span>좋아요 </span>
+							<span>{{ itemCnt.feelCnt }}</span>
+						</a>
+						<div class="liked_com">
+							<i class="pi pi-comments"></i>
+							<span>댓글 </span>
+							<span>{{ itemCnt.commentCnt }}</span>
+						</div>
+					</div>
+					<div class="comment_txt_wrap">
+						<div class="comment_txt_no_flex" style="width:90%;">
+							<div class="txtArearBox" style="position:relative;width: 100%;">
+								<input class="p-inputtext p-component" style="border:#fff;width:90%;" type="text"
+									placeholder="댓글을 입력해주세요." v-model.trim="commentInfo.commentTxt"
+									@keyup.enter="registerComment()" />
+								<div class="filebox" style="display: inline-block;padding-top: 8px;">
+									<input type="file" id="image_filename_c" class="upload-hidden"
+										v-on:change="changeFiles($event, 'c', 'i')"><label for="image_filename_c"><i
+											class="pi pi-images" style="font-size:16px;color:#6A6A6A;"></i></label>
+									<!--<input  type="file" id="ex_filename_c" class="upload-hidden" v-on:change="changeFiles($event, 'c', 'f')"><label for="ex_filename_c"><i class="pi pi-paperclip" style="font-size:16px;color:#6A6A6A;"></i></label>-->
+								</div>
+							</div>
+							<!--<a href='javascript:void(0);'><i class="pi pi-images" style="font-size:16px;color:#6A6A6A;"></i></a>
+						<a href='javascript:void(0);'><i class="pi pi-paperclip" style="font-size:16px;color:#6A6A6A;"></i></a>-->
+							<ul class="clearFloat fileUpview main c" style="margin-left: 2%;text-align: left;">
+								<li v-show="commentImgviewYn">
+									<div class="imgThum">
+										<img v-bind:src="commentImageData" style="width: 180px;height: 200px;">
 									</div>
-								</td>
-							</tr>
-							<tr>
-								<th>신고사진</th>
-								<td
-									colspan="5"
-									class="report_table table_imgs"
-									style="padding: 10px; max-height: 180px; overflow-y: auto"
-								>
-									<template v-for="(image, i) in item.images">
-										<PImage
-											v-if="image.typeCd === '10'"
-											:key="i"
-											:src="`/she_files/sps/images/${image.serverFileNm}`"
-											alt="사진"
-											preview
-										/>
-									</template>
-								</td>
-							</tr>
-							<tr v-if="item.refusalReason">
-								<th>미승인 사유</th>
-								<td colspan="5" class="report_table">
-									{{ item.refusalReason }}
-								</td>
-							</tr>
-						</tbody>
-					</table>
-					<!--댓글기능 추가-->
-					<div class="comment_wrap">
-						<div class="liked_com_wrap">
-							<a href="" class="liked_com">
-								<i class="pi pi-heart-fill"></i>
-								<span>좋아요 </span>
-								<span>1</span>
-							</a>
-							<div class="liked_com">
-								<i class="pi pi-comments"></i>
-								<span >댓글 </span>
-								<span>1</span>
-							</div>
+									<a href="javascript:;" class="btnPhotoRemove" style="left:19%"
+										v-on:click="removeFiles('c', 'i')">사진 삭제</a>
+								</li>
+								<li v-show="commentFileYn">
+									<div>{{ this.fileName }}&nbsp;<a href="javascript:;" style="color: gray;"
+											v-on:click="removeFiles('c', 'f')">X</a></div>
+								</li>
+							</ul>
 						</div>
-						<div class="comment_txt_wrap">
-							<div class="comment_txt" style="width:89%;">
-								<input class="p-inputtext p-component" style="border:#fff;width:90%;" type="text" placeholder="댓글을 입력해주세요.">
-								<a href=""><i class="pi pi-images" style="font-size:16px;color:#6A6A6A;"></i></a>
-								<a href=""><i class="pi pi-paperclip" style="font-size:16px;color:#6A6A6A;"></i></a>
-							</div>
-							<a href="" class="submit_btn">등록</a>
-						</div>
+
+						<a href='javascript:void(0);' class="submit_btn" @click="registerComment">등록</a>
+					</div>
+
+					<div v-for="(comment, index) in commentList" :key="index">
 						<div class="comment_list">
 							<div class="comment_pf">
-								<div><img class="com_pf" src="https://band.dongkuk.com/service/getProfileImage.action?socialPerId=she.cmn"></div>
+								<div><img class="com_pf" :src="IMAGE_URL + userInfo.userId"></div>
 								<div>
-									<strong>천기윤 부장</strong>&nbsp;
-									<span>(에스엘이엠씨)</span>&nbsp;
-									<span style="color:#999;">2023-02-0210:54:33(GMT+9)</span>
+									<strong>{{ comment.displayName }}&nbsp;{{ comment.title }}</strong>&nbsp;
+									<span>({{ comment.orgNm }})</span>&nbsp;
+									<span style="color:#999;">{{ comment.createDt }}</span>&nbsp;
+									<a v-if="this.userInfo.userId == comment.createId" href='javascript:void(0);'
+										style="text-decoration: underline;font-size: 12px;"
+										@click="updateReply(comment.commentSeq, 'comment')">삭제</a>
 								</div>
 							</div>
 							<div class="comment_cont">
-								댓글본문
+								{{ comment.commentContent }}
+								<div v-for="(file, index) in comment.commentfiles" :key="index" class="imgThum">
+									<div v-if="file.state == '' || file.state == 'I'">
+										<img :src="`/she_files/sps/images/${file.serverFileNm}`"
+											style="width: 180px;height: 200px;">
+									</div>
+									<div v-else>
+										<!--<div style="cursor: pointer;text-decoration: underline;"  @click="fildDownload(file.fileSeq)">{{ file.originNm }}</div>-->
+										<a :href="`/api/public/download.sp?fileSeq=${file.fileSeq}`"
+											:download="file.originNm" :title="file.originNm"
+											style="text-decoration: underline;">{{ file.originNm }}</a>
+									</div>
+								</div>
 							</div>
-							<a href="" class="comment_btn">답글(0)</a>
+							<a href='javascript:void(0);' class="comment_btn" @click="addReply(comment.commentSeq)">답글({{
+								comment.replycnt }})</a>
 						</div>
 						<!--댓글-->
-						<div class="comment_reply">
-							<!--답글 입력창-->
-							<div class="comment_txt_wrap">
-								<div class="comment_txt" style="width:89%;background-color:#fff;">
-									<input class="p-inputtext p-component" style="border:#fff;width:90%;" type="text" placeholder="답글을 입력해주세요.">
-									<a href=""><i class="pi pi-images" style="font-size:16px;color:#6A6A6A;"></i></a>
-									<a href=""><i class="pi pi-paperclip" style="font-size:16px;color:#6A6A6A;"></i></a>
-								</div>
-								<a href="" class="submit_btn">등록</a>
-							</div>
-							<!--답글-->
-							<div class="comment_list">
+						<div v-if="comment.getreplylist.length > 0" class="comment_reply">
+							<div v-for="(reply, index) in comment.getreplylist" :key="index" class="comment_list"
+								style="font-size: 12px;">
 								<div class="comment_pf">
-									<div><img class="com_pf" src="https://band.dongkuk.com/service/getProfileImage.action?socialPerId=she.cmn"></div>
+									<div><img class="com_pf" :src="IMAGE_URL + userInfo.userId">
+									</div>
 									<div>
-										<strong>천기윤 부장</strong>&nbsp;
-										<span>(에스엘이엠씨)</span>&nbsp;
-										<span>2023-02-0210:54:33(GMT+9)</span>
+										<strong>{{ reply.displayName }}&nbsp;{{ reply.title }}</strong>&nbsp;
+										<span>({{ reply.orgNm }})</span>&nbsp;
+										<span>{{ reply.createDt }}</span>&nbsp;
+										<a v-if="this.userInfo.userId == reply.createId" href='javascript:void(0);'
+											style="text-decoration: underline;font-size: 12px;"
+											@click="updateReply(reply.replySeq, 'reply')">삭제</a>
 									</div>
 								</div>
 								<div class="comment_cont">
-									답글본문
-								</div>
-							</div>
-						</div>
-					</div>
-					<!---->
-				</div>
-				</div>
-				
-				<div>
-					<div class="tit_c">
-						조치내용<span v-if="item.selfActionYn === 'Y'">(자가조치)</span>
-					</div>
-					<div class="popup_cont">
-					<table class="table_b" style="margin-bottom: 0px">
-						<colgroup>
-							<col width="14.3%" />
-							<col width="35.7%" />
-							<col width="14.3%" />
-							<col width="35.7%" />
-						</colgroup>
-						<tbody>
-							<tr>
-								<th>조치일자</th>
-								<td colspan="3" style="text-align: left">
-									{{ item.actionDt }}
-								</td>
-							</tr>
-							<tr>
-								<th>조치부서</th>
-								<td class="report_table">
-									{{ item.actionOrgNm }}
-								</td>
-								<th>조치자</th>
-								<td class="report_table">
-									{{ item.actionUserNm }}
-								</td>
-							</tr>
-							<tr style="height: 257px">
-								<th>조치사항</th>
-								<td colspan="3" class="report_table">
-									<div
-										v-html="getContent(item.actionContent)"
-										style="height: 235px; overflow: auto"
-									/>
-								</td>
-							</tr>
-							<tr>
-								<th>조치사진</th>
-								<td
-									colspan="3"
-									class="report_table table_imgs"
-									style="padding: 10px; max-height: 180px; overflow-y: auto"
-								>
-									<template v-for="(image, i) in item.images">
-										<PImage
-											v-if="image.typeCd === '20'"
-											:key="i"
-											:src="`/she_files/sps/images/${image.serverFileNm}`"
-											alt="사진"
-											preview
-										/>
-									</template>
-								</td>
-							</tr>
-						</tbody>
-					</table>
-					<!--댓글기능 추가-->
-					<div class="comment_wrap">
-						<div class="liked_com_wrap">
-							<a href="" class="liked_com">
-								<i class="pi pi-heart-fill"></i>
-								<span>좋아요 </span>
-								<span>1</span>
-							</a>
-							<div class="liked_com">
-								<i class="pi pi-comments"></i>
-								<span >댓글 </span>
-								<span>1</span>
-							</div>
-						</div>
-						<div class="comment_txt_wrap">
-							<div class="comment_txt" style="width:89%;">
-								<input class="p-inputtext p-component" style="border:#fff;width:90%;" type="text" placeholder="댓글을 입력해주세요.">
-								<a href=""><i class="pi pi-images" style="font-size:16px;color:#6A6A6A;"></i></a>
-								<a href=""><i class="pi pi-paperclip" style="font-size:16px;color:#6A6A6A;"></i></a>
-							</div>
-							<a href="" class="submit_btn">등록</a>
-						</div>
-						<div class="comment_list">
-							<div class="comment_pf">
-								<div><img class="com_pf" src="https://band.dongkuk.com/service/getProfileImage.action?socialPerId=she.cmn"></div>
-								<div>
-									<strong>천기윤 부장</strong>&nbsp;
-									<span>(에스엘이엠씨)</span>&nbsp;
-									<span style="color:#999;">2023-02-0210:54:33(GMT+9)</span>
-								</div>
-							</div>
-							<div class="comment_cont">
-								댓글본문
-							</div>
-							<a href="" class="comment_btn">답글(0)</a>
-						</div>
-						<!--댓글-->
-						<div class="comment_reply">
-							<!--답글 입력창-->
-							<div class="comment_txt_wrap">
-								<div class="comment_txt" style="width:89%;background-color:#fff;">
-									<input class="p-inputtext p-component" style="border:#fff;width:90%;" type="text" placeholder="답글을 입력해주세요.">
-									<a href=""><i class="pi pi-images" style="font-size:16px;color:#6A6A6A;"></i></a>
-									<a href=""><i class="pi pi-paperclip" style="font-size:16px;color:#6A6A6A;"></i></a>
-								</div>
-								<a href="" class="submit_btn">등록</a>
-							</div>
-							<!--답글-->
-							<div class="comment_list">
-								<div class="comment_pf">
-									<div><img class="com_pf" src="https://band.dongkuk.com/service/getProfileImage.action?socialPerId=she.cmn"></div>
-									<div>
-										<strong>천기윤 부장</strong>&nbsp;
-										<span>(에스엘이엠씨)</span>&nbsp;
-										<span>2023-02-0210:54:33(GMT+9)</span>
+									{{ reply.replyContent }}
+									<div v-for="(file, index) in reply.replyfiles" :key="index" class="imgThum">
+										<div v-if="file.state == '' || file.state == 'I'">
+											<img :src="`/she_files/sps/images/${file.serverFileNm}`"
+												style="width: 180px;height: 200px;">
+										</div>
+										<div v-else>
+											<!--<div style="cursor: pointer;text-decoration: underline;"  @click="fildDownload(file.fileSeq)">{{ file.originNm }}</div>-->
+											<a :href="`/api/public/download.sp?fileSeq=${file.fileSeq}`"
+												:download="file.originNm" :title="file.originNm"
+												style="text-decoration: underline;">{{ file.originNm }}</a>
+										</div>
 									</div>
 								</div>
-								<div class="comment_cont">
-									답글본문
-								</div>
 							</div>
 						</div>
-					</div>
-					<!---->
+						<div :class="[comment.commentSeq === selected ? 'showY' : 'showN']">
+							<div class="comment_txt_wrap">
+								<div class="comment_txt" style="width:89%;background-color:#fff;">
+									<div class="txtArearBox" style="position:relative;width: 100%;">
+										<input class="p-inputtext p-component" style="border:#fff;width:90%;" type="text"
+											placeholder="답글을 입력해주세요." v-model.trim="commentInfo.replyTxt"
+											@keyup.enter="registerReply(comment.commentSeq)">
+										<div class="filebox" style="display: inline-block;padding-top: 8px;width: 5%;">
+											<input type="file" id="image_filename_r" class="upload-hidden"
+												v-on:change="changeFiles($event, 'r', 'i')"><label for="image_filename_r"><i
+													class="pi pi-images" style="font-size:16px;color:#6A6A6A;"></i></label>
+											<!--<input  type="file" id="ex_filename_r" class="upload-hidden" v-on:change="changeFiles($event, 'r', 'f')"><label for="ex_filename_r"><i class="pi pi-paperclip" style="font-size:16px;color:#6A6A6A;"></i></label>-->
+										</div>
+										<ul class="clearFloat fileUpview main r" style="text-align: left;">
+											<li v-show="replyImgviewYn">
+												<div class="imgThum">
+													<img v-bind:src="replyImageData" style="width: 180px;height: 200px;">
+												</div>
+												<a href="javascript:;" class="btnPhotoRemove"
+													v-on:click="removeFiles('r', 'i')">사진 삭제</a>
+											</li>
+											<li v-show="replyFileYn">
+												<div>{{ this.fileName }}&nbsp;<a href="javascript:;" style="color: gray;"
+														v-on:click="removeFiles('r', 'f')">X</a></div>
+											</li>
+										</ul>
+									</div>
+
+								</div>
+								<a href='javascript:void(0);' class="submit_btn"
+									@click="registerReply(comment.commentSeq)">등록</a>
+							</div>
+						</div>
 					</div>
 				</div>
 			</div>
-
 			<!-- 조치부서 팀장 승인 버튼 -->
-			<PButton
-				v-if="isShowActionOrgApproveBtn"
-				label="승인"
-				class="p-button-sm search_btn stat_btn"
-				style="margin-right: 5px"
-				@click="updateActionOrgApproved"
-			/>
+			<PButton v-if="isShowActionOrgApproveBtn" label="승인" class="p-button-sm search_btn stat_btn"
+				style="margin-right: 5px" @click="updateActionOrgApproved" />
 			<!-- 안전환경팀 확인 버튼 -->
-			<PButton
-				v-if="isShowSafetyTeamApproveBtn"
-				label="확인"
-				class="p-button-sm search_btn stat_btn"
-				style="margin-right: 5px"
-				@click="updateToComplete"
-			/>
+			<PButton v-if="isShowSafetyTeamApproveBtn" label="확인" class="p-button-sm search_btn stat_btn"
+				style="margin-right: 5px" @click="updateToComplete" />
 			<!-- 조치자 수정 버튼 -->
-			<PButton
-				v-if="isShowEditBtn"
-				label="수정"
-				class="p-button-sm registration_btn"
-				style="margin: 0px 5px; padding: 0.3rem 0.875rem"
-				@click="edit"
-			/>
+			<PButton v-if="isShowEditBtn" label="수정" class="p-button-sm registration_btn"
+				style="margin: 0px 5px; padding: 0.3rem 0.875rem" @click="edit" />
 			<!-- 자가조치건 확인(안전환경팀) 버튼 -->
-			<PButton
-				v-if="item.selfActionConfirmBtnYn === 'Y'"
-				label="자가조치건 확인"
-				class="p-button-sm search_btn stat_btn"
-				style="margin-right: 5px"
-				@click="updateToComplete"
-			/>
+			<PButton v-if="item.selfActionConfirmBtnYn === 'Y'" label="자가조치건 확인" class="p-button-sm search_btn stat_btn"
+				style="margin-right: 5px" @click="updateToComplete" />
 			<!-- 자가조치건 미승인(안전환경팀) 버튼 -->
-			<PButton
-				v-if="item.rejectBtnYn === 'Y'"
-				label="미승인"
-				class="p-button-sm registration_btn"
-				style="margin-right: 5px; padding: 0.3rem 0.875rem"
-				@click="ui.isRefusalReasonPopupOpen = true"
-			/>
-			<PButton
-				v-if="item.deleteBtnYn === 'Y'"
-				label="삭제"
-				class="p-button-sm search_btn stat_btn"
-				style="margin-top: 10px; margin-right: 5px"
-				@click="deleteProposal"
-			/>
+			<PButton v-if="item.rejectBtnYn === 'Y'" label="미승인" class="p-button-sm registration_btn"
+				style="margin-right: 5px; padding: 0.3rem 0.875rem" @click="ui.isRefusalReasonPopupOpen = true" />
+			<PButton v-if="item.deleteBtnYn === 'Y'" label="삭제" class="p-button-sm search_btn stat_btn"
+				style="margin-top: 10px; margin-right: 5px" @click="deleteProposal" />
 		</div>
 
 		<!-- 미승인 사유 입력 팝업 -->
-		<RefusalReasonPopup
-			v-if="ui.isRefusalReasonPopupOpen"
-			@refuse="refuse"
-			@close="ui.isRefusalReasonPopupOpen = false"
-		/>
+		<RefusalReasonPopup v-if="ui.isRefusalReasonPopupOpen" @refuse="refuse"
+			@close="ui.isRefusalReasonPopupOpen = false" />
 	</div>
 </template>

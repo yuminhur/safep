@@ -190,13 +190,13 @@ export default {
 				myProposalYn: this.searchParam.myProposalYn,
 				myChargeYn: this.searchParam.myChargeYn,
 				comOrgId: this.userInfo.comOrgId,
-			};
+ 			};
 
-			 console.log("p=" + JSON.stringify(p));
+			console.log("p=" + JSON.stringify(p));
 			this.doPost('/sps/api/proposal/getList.sp', p).then(
 				(response) => {
 
- 					if (response.data.rtnCd === '00') {
+					if (response.data.rtnCd === '00') {
 						this.list = response.data.rtnData.resultList;
 						this.ui.totalCount = response.data.totalCount;
 						if (response.data.rtnData.resultList.length) {
@@ -219,7 +219,7 @@ export default {
 					if (response.data.rtnCd === '00') {
 						this.ui.status = response.data.rtnData;
 
-						 
+
 
 
 					} else {
@@ -532,11 +532,7 @@ export default {
 	<div class="w1800 center">
 		<ul class="progress_status">
 			<li>
-				<div
-					class="prgrs_report"
-					:class="{ active: searchParam.stepCd == '10' }"
-					@click="changeStepCd('10')"
-				></div>
+				<div class="prgrs_report" :class="{ active: searchParam.stepCd == '10' }" @click="changeStepCd('10')"></div>
 				<div>
 					<span>신고</span>
 					<a href="#" @click.prevent="changeStepCd('10')">
@@ -545,11 +541,7 @@ export default {
 				</div>
 			</li>
 			<li>
-				<div
-					class="prgrs_accept"
-					:class="{ active: searchParam.stepCd == '20' }"
-					@click="changeStepCd('20')"
-				></div>
+				<div class="prgrs_accept" :class="{ active: searchParam.stepCd == '20' }" @click="changeStepCd('20')"></div>
 				<div>
 					<span>접수</span>
 					<a href="#" @click.prevent="changeStepCd('20')">
@@ -558,11 +550,7 @@ export default {
 				</div>
 			</li>
 			<li>
-				<div
-					class="prgrs_action"
-					:class="{ active: searchParam.stepCd == '30' }"
-					@click="changeStepCd('30')"
-				></div>
+				<div class="prgrs_action" :class="{ active: searchParam.stepCd == '30' }" @click="changeStepCd('30')"></div>
 				<div>
 					<span>조치</span>
 					<a href="#" @click.prevent="changeStepCd('30')">
@@ -571,11 +559,8 @@ export default {
 				</div>
 			</li>
 			<li>
-				<div
-					class="prgrs_completion" 
-					:class="{ active: searchParam.stepCd == '40' }"
-					@click="changeStepCd('40')"
-				></div>
+				<div class="prgrs_completion" :class="{ active: searchParam.stepCd == '40' }" @click="changeStepCd('40')">
+				</div>
 				<div>
 					<span>완료</span>
 					<a href="#" @click.prevent="changeStepCd('40')">
@@ -589,41 +574,22 @@ export default {
 			<ul class="search_list prpsstat">
 				<li style="width: 200px">
 					<span class="dot_text">제목</span><br />
-					<PInputText
-						v-model="searchParam.title"
-						type="text"
-						placeholder="제목"
-					/>
+					<PInputText v-model="searchParam.title" type="text" placeholder="제목" />
 				</li>
 				<li style="width: 120px">
 					<span class="dot_text">장소</span><br />
-					<PDropdown
-						v-model="searchParam.place1Cd"
-						placeholder="장소"
-						:options="commonCode.place1CdList"
-						option-label="cdNm"
-						option-value="cdVal"
-					/>
+					<PDropdown v-model="searchParam.place1Cd" placeholder="장소" :options="commonCode.place1CdList"
+						option-label="cdNm" option-value="cdVal" />
 				</li>
 				<li style="width: 120px">
 					<span class="dot_text">라인</span><br />
-					<PDropdown
-						v-model="searchParam.place2Cd"
-						placeholder="장소"
-						:options="ui.places2Options"
-						option-label="cdNm"
-						option-value="cdVal"
-					/>
+					<PDropdown v-model="searchParam.place2Cd" placeholder="장소" :options="ui.places2Options"
+						option-label="cdNm" option-value="cdVal" />
 				</li>
 				<li>
 					<span class="dot_text">신고유형</span><br />
-					<PDropdown
-						v-model="searchParam.prpsTypeCd"
-						placeholder="신고유형"
-						:options="commonCode.prpsTypeCdList"
-						option-label="cdNm"
-						option-value="cdVal"
-					/>
+					<PDropdown v-model="searchParam.prpsTypeCd" placeholder="신고유형" :options="commonCode.prpsTypeCdList"
+						option-label="cdNm" option-value="cdVal" />
 				</li>
 				<!--				<li>-->
 				<!--					<span class="dot_text">진행상태</span><br />-->
@@ -637,101 +603,51 @@ export default {
 				<!--				</li>-->
 				<li>
 					<span class="dot_text">조치부서</span><br />
-					<PInputText
-						v-model="searchParam.actionOrgNm"
-						type="text"
-						placeholder="조치부서"
-					/>
+					<PInputText v-model="searchParam.actionOrgNm" type="text" placeholder="조치부서" />
 				</li>
 				<li>
 					<span class="dot_text">등록일자</span><br />
-					<PCalendar
-						v-model="searchParam.startDt"
-						class="period"
-						date-format="yy-mm-dd"
-						:max-date="searchParam.endDt"
-						selection-mode="single"
-						placeholder="신고등록일자(From)"
-					/>
+					<PCalendar v-model="searchParam.startDt" class="period" date-format="yy-mm-dd"
+						:max-date="searchParam.endDt" selection-mode="single" placeholder="신고등록일자(From)" />
 				</li>
 				<li>
-					<PCalendar
-						v-model="searchParam.endDt"
-						class="period"
-						date-format="yy-mm-dd"
-						:min-date="searchParam.startDt"
-						selection-mode="single"
-						style="margin-top: 29px"
-						placeholder="신고등록일자(To)"
-					/>
+					<PCalendar v-model="searchParam.endDt" class="period" date-format="yy-mm-dd"
+						:min-date="searchParam.startDt" selection-mode="single" style="margin-top: 29px"
+						placeholder="신고등록일자(To)" />
 				</li>
 				<li class="checkbox_list">
 					<div class="checkbox_wrap">
 						<div class="p-field-checkbox">
-							<PCheckbox
-								v-model="searchParam.myProposalYn"
-								input-id="myProposalYn"
-								:binary="true"
-								true-value="Y"
-								false-value="N"
-							/>
+							<PCheckbox v-model="searchParam.myProposalYn" input-id="myProposalYn" :binary="true"
+								true-value="Y" false-value="N" />
 							<label for="myProposalYn">나의 신고</label>
 						</div>
 						<div class="p-field-checkbox">
-							<PCheckbox
-								v-model="searchParam.myChargeYn"
-								input-id="myChargeYn"
-								:binary="true"
-								true-value="Y"
-								false-value="N"
-							/>
+							<PCheckbox v-model="searchParam.myChargeYn" input-id="myChargeYn" :binary="true" true-value="Y"
+								false-value="N" />
 							<label for="myChargeYn">담당 신고</label>
 						</div>
 					</div>
 				</li>
 				<li>
-					<PButton
-						label="검색"
-						class="p-button-sm search_btn"
-						@click="getList()"
-					/>
+					<PButton label="검색" class="p-button-sm search_btn" @click="getList()" />
 				</li>
 			</ul>
 		</div>
-		<div
-			class="border_box test"
-			style="height: calc(100vh - 470px); overflow-y: auto"
-		>
-			<PDataTable
-				ref="table"
-				v-model:rows="searchParam.size"
-				:value="list"
-				data-key="proposalSeq"
-				:paginator="true"
-				:rows-per-page-options="paging.rowsPerPageOptions"
-				responsive-layout="scroll"
-				:scrollable="true"
-				scroll-height="flex"
-				:lazy="true"
-				:total-records="ui.totalCount"
-				:resizable-columns="true"
-				:row-hover="true"
-				@page="onPage"
-			>
+		<div class="border_box test" style="height: calc(100vh - 470px); overflow-y: auto">
+			<PDataTable ref="table" v-model:rows="searchParam.size" :value="list" data-key="proposalSeq" :paginator="true"
+				:rows-per-page-options="paging.rowsPerPageOptions" responsive-layout="scroll" :scrollable="true"
+				scroll-height="flex" :lazy="true" :total-records="ui.totalCount" :resizable-columns="true" :row-hover="true"
+				@page="onPage">
 				<template #header>
 					<div class="excel_btn" style="float: right">
-						<PButton
-							v-if="isSafetyEnvTeam"
-							type="button"
-							label="Excel download"
-							icon="pi pi-file-excel"
-							@click="exportFile"
-						/>
+						<PButton v-if="isSafetyEnvTeam" type="button" label="Excel download" icon="pi pi-file-excel"
+							@click="exportFile" />
 					</div>
 				</template>
 				<PColumnGroup type="header">
 					<PRow>
-						<PColumn header="번호" style="width: 3.5%" />
+						<PColumn header="번호" style="width: 2%" />
 						<PColumn header="등록일자" style="width: 7%" />
 						<PColumn header="진행상태" style="width: 5.3%" />
 						<PColumn header="신고유형" style="width: 5.3%" />
@@ -745,7 +661,7 @@ export default {
 					</PRow>
 				</PColumnGroup>
 
-				<PColumn field="proposalSeq" style="width: 3.53%" />
+				<PColumn field="proposalSeq" style="width: 2%" />
 				<PColumn field="regDt" style="width: 7%" />
 				<PColumn field="stepNm" style="width: 5.3%" />
 				<PColumn field="prpsTypeNm" style="width: 5.3%" />
@@ -757,21 +673,18 @@ export default {
 						text-align: center;
 				" />
 				<PColumn field="place1Nm" style="width: 6%" />
-				<PColumn
-					style="
+				<PColumn style="
 						width: 17%;
 						align-items: baseline;
 						display: block;
 						text-overflow: ellipsis;
 						text-align: left;
-					"
-				>
+					">
 					<template #body="{ data }">
 						{{ data.place2Nm }} / {{ data.placeDetail }}
 					</template>
 				</PColumn>
-				<PColumn
-					style="
+				<PColumn style="
 						width: 28.6%;
 						font-weight: bold;
 						text-decoration: underline;
@@ -779,8 +692,7 @@ export default {
 						text-overflow: ellipsis;
 						display: block;
 						text-align: left;
-					"
-				>
+					">
 					<template #body="{ data }">
 						<a href="#none" @click.prevent="openDetailPopup(data)">
 							{{ data.title }}
@@ -797,10 +709,7 @@ export default {
 				" />
 				<PColumn field="actionDt" style="width: 7%" />
 				<template #empty>
-					<div
-						class="nodata_alret"
-						style="background-color: #fff; margin-top: 20px"
-					>
+					<div class="nodata_alret" style="background-color: #fff; margin-top: 20px">
 						{{ paging.noData }}
 					</div>
 				</template>
@@ -809,37 +718,24 @@ export default {
 	</div>
 
 	<!-- 상세 팝업 -->
-	<ProposalDetailPopup
-		v-if="ui.isDetailPopupOpen"
-		:proposal-seq="popup.proposalSeq"
-		@close="
-			getList(searchParam.page);
-			ui.isDetailPopupOpen = false;
-		"
-	/>
+	<ProposalDetailPopup v-if="ui.isDetailPopupOpen" :proposal-seq="popup.proposalSeq" @close="
+		getList(searchParam.page);
+	ui.isDetailPopupOpen = false;
+	" />
 	<!-- 조치 팝업 -->
-	<ProposalActionEditPopup
-		v-if="ui.isActionEditPopupOpen"
-		:proposal-seq="popup.proposalSeq"
-		:is-update="ui.isActionEditPopupOpenWithUpdateMode"
-		@close="
+	<ProposalActionEditPopup v-if="ui.isActionEditPopupOpen" :proposal-seq="popup.proposalSeq"
+		:is-update="ui.isActionEditPopupOpenWithUpdateMode" @close="
 			getList(searchParam.page);
-			ui.isActionEditPopupOpen = false;
-			ui.isActionEditPopupOpenWithUpdateMode = false;
-		"
-	/>
+		ui.isActionEditPopupOpen = false;
+		ui.isActionEditPopupOpenWithUpdateMode = false;
+		" />
 	<!-- 조치 팝업 -->
-	<ProposalActionDetailPopup
-		v-if="ui.isActionDetailPopupOpen"
-		:proposal-seq="popup.proposalSeq"
-		@edit="
-			ui.isActionDetailPopupOpen = false;
-			ui.isActionEditPopupOpen = true;
-			ui.isActionEditPopupOpenWithUpdateMode = true;
-		"
-		@close="
-			getList(searchParam.page);
-			ui.isActionDetailPopupOpen = false;
-		"
-	/>
+	<ProposalActionDetailPopup v-if="ui.isActionDetailPopupOpen" :proposal-seq="popup.proposalSeq" @edit="
+		ui.isActionDetailPopupOpen = false;
+	ui.isActionEditPopupOpen = true;
+	ui.isActionEditPopupOpenWithUpdateMode = true;
+	" @close="
+	getList(searchParam.page);
+ui.isActionDetailPopupOpen = false;
+" />
 </template>

@@ -1023,7 +1023,7 @@ footer .w1200 {
 
 .popup_wrap .popup_box {
     background: #fff;
-    max-height:960px !important;
+    max-height: 960px;
     border-radius: 10px;
     position: absolute;
     padding: 50px;
@@ -1035,8 +1035,8 @@ footer .w1200 {
 }
 
 .popup_cont {
-    height:600px;
-    overflow-y:auto;
+    height: 650px;
+    overflow-y: auto;
 }
 
 .popup_wrap .popup_box .btn_next_lg {
@@ -1125,33 +1125,33 @@ footer .w1200 {
 
 /*팝업창 댓글기능*/
 .comment_wrap {
-    margin:20px 0px 20px 0px;
-    font-size:14px;
+    margin: 20px 0px 20px 0px;
+    font-size: 14px;
 }
 
 .liked_com_wrap {
     display: flex;
-    margin-bottom:15px;
+    margin-bottom: 15px;
 }
 
 .liked_com_wrap a:first-child {
-    margin-right:15px;
+    margin-right: 15px;
 }
 
 .liked_com i {
-    border:1px solid #d8d8d8;
-    padding:6px;
-    border-radius:100%;
-    background-color:#FAFAFA;
-    margin-right:6px;
-    font-size:12px;
-    color:#6a6a6a;
+    border: 1px solid #d8d8d8;
+    padding: 6px;
+    border-radius: 100%;
+    background-color: #FAFAFA;
+    margin-right: 6px;
+    font-size: 12px;
+    color: #6a6a6a;
 }
 
 .com_pf {
-    border:1px solid #d8d8d8;
-    width:25px;
-    height:25px;
+    border: 1px solid #d8d8d8;
+    width: 25px;
+    height: 25px;
     border-radius: 100%;
 }
 
@@ -1161,66 +1161,74 @@ footer .w1200 {
 }
 
 .comment_txt {
-    border:1px solid #e2e2e2;
-    border-radius:5px;
-    display:flex;
+    border: 1px solid #e2e2e2;
+    border-radius: 5px;
+    display: flex;
 }
 
+.comment_txt_no_flex {
+    border: 1px solid #e2e2e2;
+    border-radius: 5px;
+}
+
+
 .comment_txt a {
-    margin-right:10px;
-    padding-top:7px;
+    margin-right: 10px;
+    padding-top: 7px;
 }
 
 .submit_btn {
-    color:#fff;
+    color: #fff;
     background-color: #1f1f1f;
-    width:9%;
-    border-radius:5px;
-    line-height:33px;
-    font-size:12px;
+    width: 9%;
+    border-radius: 5px;
+    line-height: 41px;
+    font-size: 14px;
     text-align: center;
+    height: 41px;
 }
 
 .comment_list {
-    margin:15px 0px 20px 0px;
-    position:relative;
-    text-align:left;
+    margin: 15px 0px 20px 0px;
+    position: relative;
+    text-align: left;
 }
 
 .comment_list .comment_pf {
-    display:flex;
+    display: flex;
 }
 
 .comment_list .comment_pf div:first-child {
-    margin-right:10px;
+    margin-right: 10px;
 }
 
 .comment_list .comment_pf div:last-child span {
-    color:#999;
-    font-size:12px;
-    line-height:30px;
+    color: #999;
+    font-size: 12px;
+    line-height: 30px;
 }
 
 .comment_cont {
-    margin-left:35px;
+    margin-left: 35px;
 }
 
 .comment_btn {
     /*border:1px solid #e2e2e2;*/
     text-decoration: underline;
-    border-radius:3px;
-    padding:3px 8px;
-    position:absolute;right:0;top:0;
-    font-size:12px;
+    border-radius: 3px;
+    padding: 3px 8px;
+    position: absolute;
+    right: 0;
+    top: 0;
+    font-size: 12px;
 }
 
 .comment_reply {
-    text-align:left;
-    border-top:1px solid #e2e2e2;
-    background-color:#F5F5F5;
-    padding:15px;
+    text-align: left;
+    border-top: 1px solid #e2e2e2;
+    background-color: #F5F5F5;
+    padding: 15px;
 }
-
 
 /*table 공통*/
 table,
@@ -2934,4 +2942,45 @@ table tr td {
     display: flex;
     flex: 1 1 0;
     align-items: center;
+}
+
+
+.filebox label {
+    display: inline-block;
+    padding: .5em .75em;
+    color: #999;
+    font-size: inherit;
+    line-height: normal;
+    vertical-align: middle;
+    background-color: #fdfdfd;
+    cursor: pointer;
+}
+
+.filebox input[type="file"] {
+    /* 파일 필드 숨기기 */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+.btnPhotoRemove {
+    background: #0C234F url('../img/custom/bul_photo_remove.png') no-repeat center center;
+}
+
+
+.btnPhotoRemove {
+    position: relative;
+    top: -215px;
+    left: 30%;
+    display: block;
+    width: 24px;
+    height: 24px;
+    border-radius: 12px;
+    text-indent: -9999px;
+    box-shadow: 0 3px 10px 0 rgba(0, 0, 0, 0.2);
 }
