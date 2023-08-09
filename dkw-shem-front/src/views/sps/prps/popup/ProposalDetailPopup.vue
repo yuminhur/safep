@@ -542,13 +542,16 @@ export default {
 					if (response.data.rtnCd === '00') {
 						if (response.data.rtnData.status == "성공") {
 							alert("좋아요 완료되었습니다."); 
-						} else {
+						} else if (response.data.rtnData.status == 1) { 
 							const b = confirm('이미 좋아요를 눌렀습니다. 좋아요를 취소하시겠습니까?');
 							if (b) {
 								flag = true;
 							} else {
 								flag = false;
 							}
+
+						} else {
+							alert("관리자에게 문의바랍니다.");
   						}
 					} 
  				},
