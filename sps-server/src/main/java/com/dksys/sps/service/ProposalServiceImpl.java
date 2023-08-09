@@ -184,7 +184,12 @@ public class ProposalServiceImpl implements ProposalService {
    	 	Map<String, Object> returnMap = new HashMap<>();
    	 
     	if(cnt > 0 ) {
-    		returnMap.put("status", "실패");    		
+    		
+    		if(cnt == 1) {
+    			returnMap.put("status", cnt); 
+    		}else {
+    			returnMap.put("status", "실패"); 
+    		}    		
     	}else {
     		dao.insert("proposal.addLike", paramMap);
     		returnMap.put("status","성공");
