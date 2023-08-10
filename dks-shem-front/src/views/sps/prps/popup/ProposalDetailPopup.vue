@@ -99,6 +99,7 @@ export default {
 
 			const p = {
 				proposalSeq: this.proposalSeq,
+				userId: this.userInfo.userId
 			};
 			await this.doPost('/sps/api/proposal/getDetail.sp', p).then(
 				(response) => {
@@ -107,9 +108,7 @@ export default {
 						this.itemCnt = response.data.rtnData.detailCnts;
 						this.commentList = response.data.rtnData.commentList;
 
-						console.log("this.itemCnt ===" + JSON.stringify(this.itemCnt))
-						console.log("this.commentList===" + JSON.stringify(this.commentList))
-
+						 
 					} else {
 						this.alert(response.data.rtnMsg);
 					}
@@ -718,7 +717,7 @@ export default {
 						</tr>
 						<tr v-if="item.refusalReason">
 							<th>미승인 사유</th>
-							<td colspan="5" class="report_table">
+				 			<td colspan="5" class="report_table">
 								{{ item.refusalReason }}
 							</td>
 						</tr>
@@ -727,7 +726,7 @@ export default {
 				<!--댓글기능 추가-->
 				<div class="comment_wrap">
 					<div class="liked_com_wrap">
-						<div :class="{ active :isBind}" class="heart" @click="addLike">
+						<div  :class="{ 'active': itemCnt.userFeelCnt == 1 }"  class="heart" @click="addLike">
 							<a href='javascript:void(0);' >
 								<!--<i class="pi pi-heart-fill"></i>-->
 								<i class="fa fa-heart-o fa-2x" aria-hidden="true"></i>
