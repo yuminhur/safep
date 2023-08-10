@@ -677,7 +677,7 @@ export default {
 					<div class="liked_com_wrap">
 						<a href='javascript:void(0);' class="liked_com" @click="addLike">
 							<i class="pi pi-heart-fill"></i>
-							<span>좋아요 </span>
+ 							<span>좋아요 </span>
 							<span>{{ itemCnt.feelCnt }}</span>
 						</a>
 						<div class="liked_com">

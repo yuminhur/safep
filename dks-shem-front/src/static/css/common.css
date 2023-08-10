@@ -2984,3 +2984,17 @@ table tr td {
     text-indent: -9999px;
     box-shadow: 0 3px 10px 0 rgba(0, 0, 0, 0.2);
 }
+ 
+.fa-heart-o:before {
+    content: '';
+    display: inline-block;
+    width: 29px;
+    height: 29px;
+    vertical-align: middle;
+    background: #cfcfcf url('../img/custom/ic_heart.png') no-repeat center center;
+    border-radius: 15px;
+    margin-right: 6px;
+}
+.heart.active .fa-heart-o:before {
+    background: #0C234F url('../img/custom/ic_heart.png') no-repeat center center;
+}

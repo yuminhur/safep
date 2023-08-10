@@ -26,6 +26,7 @@ export default {
 	emits: ['close'],
 	data() {
 		return {
+			isBind: false,
 			item: null,
 			itemCnt: null,
 			commentList: [],
@@ -531,6 +532,7 @@ export default {
 
 		//좋아요
 		async addLike() {
+			  
 			const params = {
 				proposalSeq: this.proposalSeq,
 				userId: this.userInfo.userId
@@ -538,13 +540,13 @@ export default {
 
 			//console.log(JSON.stringify(params))
 			let flag = false;
-
+			 
 			await this.doPost('/sps/api/proposal/addLike.sp', params).then(
-				function (response) {
+				function (response) { 
 					if (response.data.rtnCd === '00') {
 						if (response.data.rtnData.status == "성공") {
 							alert("좋아요 완료되었습니다.");
-						} else if (response.data.rtnData.status == 1) {
+ 						} else if (response.data.rtnData.status == 1) {
 							const b = confirm('이미 좋아요를 눌렀습니다. 좋아요를 취소하시겠습니까?');
 							if (b) {
 								flag = true;
@@ -565,6 +567,7 @@ export default {
 			if (flag) {
 				this.deleteFeel(params);
 			} else {
+
 				this.getDetail();
 			}
 		},
@@ -575,7 +578,7 @@ export default {
 					if (response.data.rtnCd === '00') {
 						if (response.data.rtnData.status == "성공") {
 							alert("삭제가 완료되었습니다.");
-						} else {
+ 						} else {
 							alert("관리자에게 문의 바랍니다.");
 						}
 					}
@@ -724,11 +727,14 @@ export default {
 				<!--댓글기능 추가-->
 				<div class="comment_wrap">
 					<div class="liked_com_wrap">
-						<a href='javascript:void(0);' class="liked_com" @click="addLike">
-							<i class="pi pi-heart-fill"></i>
-							<span>좋아요 </span>
-							<span>{{ itemCnt.feelCnt }}</span>
-						</a>
+						<div :class="{ active :isBind}" class="heart" @click="addLike">
+							<a href='javascript:void(0);' >
+								<!--<i class="pi pi-heart-fill"></i>-->
+								<i class="fa fa-heart-o fa-2x" aria-hidden="true"></i>
+								<span>좋아요 </span>
+								<span>{{ itemCnt.feelCnt }}</span>
+							</a>
+						</div>
 						<div class="liked_com">
 							<i class="pi pi-comments"></i>
 							<span>댓글 </span>
