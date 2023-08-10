@@ -704,6 +704,7 @@
 	<select id="getDetailCnts" resultType="MybatisMap">
 		SELECT
 			(SELECT count(*) FROM SHEM_SAFETY.PROPOSAL_FEEL WHERE PROPOSAL_SEQ = #{proposalSeq}) AS FEEL_CNT,
+			(SELECT count(*) FROM SHEM_SAFETY.PROPOSAL_FEEL WHERE PROPOSAL_SEQ = #{proposalSeq} AND CREATE_ID =  #{userId}) AS USER_FEEL_CNT,
 			(SELECT count(*) FROM SHEM_SAFETY.PROPOSAL_COMMENT WHERE PROPOSAL_SEQ = #{proposalSeq} AND DEL_YN = 'N') AS COMMENT_CNT
 		FROM DUAL
 	</select>
