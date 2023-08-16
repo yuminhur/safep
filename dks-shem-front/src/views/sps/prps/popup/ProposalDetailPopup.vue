@@ -1038,13 +1038,15 @@ export default {
 									<strong> {{ comment.displayName }}&nbsp;{{ comment.title }}</strong>&nbsp;
 									<span>({{ comment.orgNm }})</span>&nbsp;
 									<span style="color:#999;">{{ comment.createDt }}</span>&nbsp;
-									<a v-if="this.userInfo.userId == comment.createId" href='javascript:void(0);'
-										style="text-decoration: underline;font-size: 12px;"
-										@click="updateReply(comment.commentSeq, 'comment', comment)">수정</a>
-										/
-									<a v-if="this.userInfo.userId == comment.createId" href='javascript:void(0);'
-										style="text-decoration: underline;font-size: 12px;"
-										@click="removeReply(comment.commentSeq, 'comment')">삭제</a>
+									<span v-if="this.userInfo.userId == comment.createId" >
+										<a href='javascript:void(0);'
+											style="text-decoration: underline;font-size: 12px;"
+											@click="updateReply(comment.commentSeq, 'comment', comment)">수정</a>
+											/
+										<a  href='javascript:void(0);'
+											style="text-decoration: underline;font-size: 12px;"
+											@click="removeReply(comment.commentSeq, 'comment')">삭제</a>
+									</span>
 								</div>
 								
 							</div>
@@ -1106,13 +1108,17 @@ export default {
 										<strong>{{ reply.displayName }}&nbsp;{{ reply.title }}</strong>&nbsp;
 										<span>({{ reply.orgNm }})</span>&nbsp;
 										<span>{{ reply.createDt }}</span>&nbsp;
-										<a v-if="this.userInfo.userId == reply.createId" href='javascript:void(0);'
+										<span v-if="this.userInfo.userId == reply.createId" >
+											<a  href='javascript:void(0);'
+													style="text-decoration: underline;font-size: 12px;"
+													@click="updateReply(reply.replySeq, 'reply', reply)">수정</a>
+											/
+											<a  href='javascript:void(0);'
 												style="text-decoration: underline;font-size: 12px;"
-												@click="updateReply(reply.replySeq, 'reply', reply)">수정</a>
-										/
-										<a v-if="this.userInfo.userId == reply.createId" href='javascript:void(0);'
-											style="text-decoration: underline;font-size: 12px;"
-											@click="removeReply(reply.replySeq, 'reply')">삭제</a>
+												@click="removeReply(reply.replySeq, 'reply')">삭제</a>
+
+										</span>
+										 
 									</div>
 								</div>
 								<div class="comment_cont">
