@@ -739,7 +739,7 @@ export default {
 					this.updateCommentImgviewYn = true;
 					this.commentImages = comment.commentfiles;
 					//this.commentImageData = window.URL.createObjectURL(comment.commentfiles);
- 					 this.commentImageData = comment.commentfiles[0].serverFilePath +'/'+ comment.commentfiles[0].serverFileNm;
+ 					 this.commentImageData = '/she_files/sps/images/'+ comment.commentfiles[0].serverFileNm;
 					//`/she_files/sps/images/${file.serverFileNm}`
 				 
 				} else {
@@ -762,7 +762,7 @@ export default {
 		 			this.updateReplyImgviewYn = true;
 					this.replyImages = comment.replyfiles;
 					//this.replyImageData = window.URL.createObjectURL(comment.replyfiles);
-					this.replyImageData = comment.replyfiles[0].serverFilePath + '/' + comment.replyfiles[0].serverFileNm;
+					this.replyImageData = '/she_files/sps/images/' + comment.replyfiles[0].serverFileNm;
 
 
 				} else {
