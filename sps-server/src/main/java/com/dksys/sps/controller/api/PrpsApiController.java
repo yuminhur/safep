@@ -78,6 +78,56 @@ public class PrpsApiController {
     }
     
     
+    //댓글 수정 
+    @PostMapping(value = "updateComment.sp")
+    public ApiRtnMsg<Map<String, Object>> updateComment(@RequestParam Map<String, Object> paramMap, @RequestPart MultipartFile[] files, @RequestPart MultipartFile[] images) throws BizException{
+    
+	  SessionVO session = GEUtil.getSessionVO();
+	  log.debug("#### 댓글 등록 session: {}", session);
+	  Date now = new Date();
+
+	  paramMap.put("regDt", now);
+      paramMap.put("delYn", "N");
+      paramMap.put("createDt", now);
+      
+      paramMap.put("userId", session.getUserId());
+      
+      log.debug("#### 댓글 수정 paramMap: \n{}", paramMap);
+      
+ 	  
+      //댓글 등록
+      this.service.updateComment(paramMap, files, images);
+
+	  ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
+      return rtnMsg;
+   
+    }
+    
+    
+    
+    @PostMapping(value = "updateReply.sp")
+    public ApiRtnMsg<Map<String, Object>> updateReply(@RequestParam Map<String, Object> paramMap, @RequestPart MultipartFile[] files, @RequestPart MultipartFile[] images) throws BizException{
+    
+	  SessionVO session = GEUtil.getSessionVO();
+	  log.debug("#### 대댓글 수정 session: {}", session);
+	  Date now = new Date();
+
+	  paramMap.put("regDt", now);
+      paramMap.put("delYn", "N");
+      paramMap.put("createDt", now);
+      
+      paramMap.put("userId", session.getUserId());
+      
+      log.debug("#### 대댓글 수정 paramMap: \n{}", paramMap);
+      
+      //답글 등록
+      this.service.updateReply(paramMap, files, images);
+
+	  ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
+      return rtnMsg;
+   
+    }
+
     
     
     @PostMapping(value = "registerReply.sp")
@@ -95,7 +145,7 @@ public class PrpsApiController {
       
       log.debug("#### 대댓글 등록 paramMap: \n{}", paramMap);
       
-      //댓글 등록
+      //답글 등록
       this.service.registerReply(paramMap, files, images);
 
 	  ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
@@ -126,12 +176,12 @@ public class PrpsApiController {
     }
     
     //댓글 삭제 기능
-    @PostMapping(value = "updateReply.sp")
-    public ApiRtnMsg<Map<String, Object>> updateReply(@RequestBody Map<String, Object> paramMap) throws BizException{
+    @PostMapping(value = "deleteReply.sp")
+    public ApiRtnMsg<Map<String, Object>> deleteReply(@RequestBody Map<String, Object> paramMap) throws BizException{
   	    	  
     	//좋아요 기능  
          ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
-         Map<String, Object> rtnMap = this.service.updateReply(paramMap);
+         Map<String, Object> rtnMap = this.service.deleteReply(paramMap);
          rtnMsg.setRtnData(rtnMap);
          return rtnMsg;       
     }    

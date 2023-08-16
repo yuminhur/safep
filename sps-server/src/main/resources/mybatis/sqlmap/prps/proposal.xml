@@ -64,6 +64,26 @@
  			#{userId}
 		)
 	</insert>
+		
+	<!--댓글 수정-->
+	<update id="updateComment">  
+		UPDATE SHEM_SAFETY.PROPOSAL_COMMENT 
+			SET 
+ 				COMMENT_CONTENT = #{commentTxt},  
+ 				UPDATE_ID = #{userId}, 
+				UPDATE_DT = CURRENT_TIMESTAMP
+		WHERE COMMENT_SEQ = #{commentSeq}
+	</update>
+	
+	<!--대댓글 수정-->
+	<update id="updateReply">  
+		UPDATE SHEM_SAFETY.PROPOSAL_REPLY 
+			SET 
+ 				REPLY_CONTENT = #{replyTxt},  
+ 				UPDATE_ID = #{userId}, 
+				UPDATE_DT = CURRENT_TIMESTAMP
+		WHERE REPLY_SEQ = #{replySeq}
+	</update>	
 	
 	<!--대댓글 등록-->
 	<insert id="registerReply">
@@ -108,8 +128,22 @@
 			#{originalFilename}
 		)
 	</insert>
+	<!--댓글이미지 수정-->
+	<update id="updateCommentFile">  
+		UPDATE SHEM_SAFETY.COMMENT_REPLY_FILE 
+			SET 
+				SERVER_FILE_PATH = #{serverFilePath}, 
+				SERVER_FILE_NM = #{serverFileNm}, 
+ 				STATE = #{state},
+				ORIGIN_NM = #{originalFilename},
+ 				UPDATE_ID = #{userId}, 
+				UPDATE_DT = CURRENT_TIMESTAMP
+		WHERE COMMENT_SEQ = #{commentSeq}
+	</update>
 	
-	<!--대댓글이미지 등록-->
+	
+	
+	<!--답글이미지 등록-->
 	<insert id="registerReplyFile">
 		<selectKey keyProperty="newSeq" resultType="int" order="BEFORE">
 			SELECT SHEM_SAFETY.SEQ_COMMENT_REPLY_FILE.NEXTVAL FROM DUAL
@@ -137,6 +171,18 @@
 		)
 	</insert>
 	
+	<!--답글이미지 수정-->
+	<update id="updateReplyFile">  
+		UPDATE SHEM_SAFETY.COMMENT_REPLY_FILE 
+			SET 
+				SERVER_FILE_PATH = #{serverFilePath}, 
+				SERVER_FILE_NM = #{serverFileNm}, 
+ 				STATE = #{state},
+				ORIGIN_NM = #{originalFilename},
+ 				UPDATE_ID = #{userId}, 
+				UPDATE_DT = CURRENT_TIMESTAMP
+		WHERE REPLY_SEQ = #{replySeq}
+	</update>
 	
 	
 	<!--좋아요-->
@@ -158,19 +204,19 @@
 	</insert>
 	
 	<!--댓글삭제-->
-	<update id="updateComment">  
+	<update id="deleteComment">  
 		UPDATE SHEM_SAFETY.PROPOSAL_COMMENT 
 			SET DEL_YN = 'Y', UPDATE_ID = #{userId}, UPDATE_DT = CURRENT_TIMESTAMP
 		WHERE COMMENT_SEQ = #{seq}
 	</update>
 	<!--대댓글삭제-->
-	<update id="updateReplys">  
+	<update id="deleteReplys">  
 		UPDATE SHEM_SAFETY.PROPOSAL_REPLY 
 			SET DEL_YN = 'Y', UPDATE_ID = #{userId}, UPDATE_DT = CURRENT_TIMESTAMP
 		WHERE COMMENT_SEQ = #{seq}
 	</update>
 	<!--대댓글삭제-->
-	<update id="updateReply">  
+	<update id="deleteReply">  
 		UPDATE SHEM_SAFETY.PROPOSAL_REPLY 
 			SET DEL_YN = 'Y', UPDATE_ID = #{userId}, UPDATE_DT = CURRENT_TIMESTAMP
 		WHERE REPLY_SEQ = #{seq}

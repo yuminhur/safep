@@ -22,9 +22,14 @@ public interface ProposalService {
  	Map<String, Object> getFileInfo(Map<String, Object> paramMap) throws BizException;
     //댓글 등록
     void registerComment(Map<String, Object> paramMap, MultipartFile[] files, MultipartFile[] images) throws BizException;
+    //댓글 수정
+    void updateComment(Map<String, Object> paramMap, MultipartFile[] files, MultipartFile[] images) throws BizException;
 
     //대댓글 등록 
     void registerReply(Map<String, Object> paramMap, MultipartFile[] files, MultipartFile[] images) throws BizException;
+
+    //대댓글 수정 
+    void updateReply(Map<String, Object> paramMap, MultipartFile[] files, MultipartFile[] images) throws BizException;
 
     //좋아요 기능
     Map<String, Object> addLike(Map<String, Object> paramMap) throws BizException;
@@ -33,7 +38,7 @@ public interface ProposalService {
     Map<String, Object> deleteFeel(Map<String, Object> paramMap) throws BizException;
   
     //댓글 삭제 기능
-    Map<String, Object> updateReply(Map<String, Object> paramMap) throws BizException;
+    Map<String, Object> deleteReply(Map<String, Object> paramMap) throws BizException;
 
     Map<String, Object> getStepStatus(Map<String, Object> paramMap) throws BizException;
 

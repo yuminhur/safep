@@ -124,7 +124,7 @@ public class FileServiceImpl implements FileService {
         // parent directory를 찾는다.
         Path directory = Paths.get(dir).toAbsolutePath().normalize(); 
        
-
+        
         try {
             // directory 해당 경로까지 디렉토리를 모두 만든다.
             Files.createDirectories(directory);
@@ -165,18 +165,10 @@ public class FileServiceImpl implements FileService {
             // 파일이 이미 존재하는지 확인하여 존재한다면 오류를 발생하고 없다면 저장한다.
             Assert.state(!Files.exists(targetPath), fileNm + " File already exists.");
 
-            System.out.println("dir=="+dir);
-            
-            System.out.println("fileNm=="+fileNm);
-            
-            try {
+           try {
                 //File img = new File(dir + File.separator + fileNm);
                 File img = new File(dir + '/' + fileNm);
                 ImageIO.write(bufferedImage, "jpg", img);
-                
-                System.out.println("dir2=="+dir);
-                System.out.println("fileN2m=="+fileNm);
-                
              
                 
 

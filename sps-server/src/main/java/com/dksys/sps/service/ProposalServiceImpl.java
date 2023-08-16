@@ -127,6 +127,68 @@ public class ProposalServiceImpl implements ProposalService {
 		
     }
     
+    //댓글 수정
+    @Override
+    public void updateComment(Map<String, Object> paramMap, MultipartFile[] files, MultipartFile[] images) throws BizException{
+    	
+    	String userId = (String) paramMap.get("userId");
+	   	String commentSeq = (String) paramMap.get("commentSeq");
+	    
+	   	this.dao.update("proposal.updateComment", paramMap);
+   	 
+		if (images != null && images.length > 0) {					
+			//파일, 이미지 등록 구분   
+			List<Map<String, Object>> imageList = this.fileService.uploadImages(images);
+
+			for (Map<String, Object> map : imageList) {
+				map.put("commentSeq", commentSeq);
+  				map.put("userId", userId);
+ 				map.put("state", "I");
+ 				
+ 				
+				dao.insert("proposal.updateCommentFile", map);
+ 			}		 
+		}
+		
+		
+    };
+
+    
+    //대댓글 수정 
+    @Override
+    public void updateReply(Map<String, Object> paramMap, MultipartFile[] files, MultipartFile[] images) throws BizException{
+    	
+    	String userId = (String) paramMap.get("userId");
+	   	String replySeq = (String) paramMap.get("replySeq");
+	    String proposalSeq = (String) paramMap.get("proposalSeq");
+	    
+	   	this.dao.insert("proposal.updateReply", paramMap);
+	   	
+	   	
+   	
+	   	if (images != null && images.length > 0) {			
+ 			List<Map<String, Object>> imageList = this.fileService.uploadImages(images);
+
+ 			for (Map<String, Object> map : imageList) {
+  				map.put("replySeq", replySeq);
+ 				map.put("proposalSeq", proposalSeq);
+  				map.put("userId", userId);
+  				map.put("state", "I");
+  				
+ 				dao.insert("proposal.updateReplyFile", map);
+ 			}
+	 	}
+	 
+	 
+   	
+	   	
+    };
+
+    
+    
+    
+    
+    
     
     
     //대댓글 등록 
@@ -219,17 +281,17 @@ public class ProposalServiceImpl implements ProposalService {
     
     //댓글 삭제 기능
     @Override
-	public Map<String, Object> updateReply(Map<String, Object> paramMap) throws BizException{
+	public Map<String, Object> deleteReply(Map<String, Object> paramMap) throws BizException{
     	
     	String condition = (String) paramMap.get("str");
     	int cnt = 0;	
     	if(condition.equals("comment")) {
     		//댓글
-    		cnt = dao.update("proposal.updateComment", paramMap);	
+    		cnt = dao.update("proposal.deleteComment", paramMap);	
     		
     		if(cnt >0 ) {
     			//대댓글 지우기
-    			cnt = dao.update("proposal.updateReplys", paramMap);
+    			cnt = dao.update("proposal.deleteReplys", paramMap);
     		}
     		
     		//댓글 파일 지우기
@@ -239,7 +301,7 @@ public class ProposalServiceImpl implements ProposalService {
         	
     	}else {
     		//대댓글 지우기
-    		cnt = dao.update("proposal.updateReply", paramMap);		
+    		cnt = dao.update("proposal.deleteReply", paramMap);		
     		
     		//댓글 파일 지우기
         	dao.delete("proposal.replyDeleteFiles", paramMap);
