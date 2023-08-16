@@ -719,8 +719,7 @@ export default {
 		//수정 클릭시
 		async updateReply(seq, str, comment) {
 
-			
-			if (this.updateSelected == undefined || this.updateSelected != seq) {
+ 			if (this.updateSelected == undefined || this.updateSelected != seq) {
 				this.updateSelected = seq;
 			} else {
 				this.updateSelected = undefined;
@@ -739,9 +738,9 @@ export default {
 				if (comment.commentfiles) {
 					this.updateCommentImgviewYn = true;
 					this.commentImages = comment.commentfiles;
-					this.commentImageData = window.URL.createObjectURL(comment.commentfiles);
- 					 
-					
+					//this.commentImageData = window.URL.createObjectURL(comment.commentfiles);
+ 					 this.commentImageData = comment.commentfiles[0].serverFilePath +'/'+ comment.commentfiles[0].serverFileNm;
+					//`/she_files/sps/images/${file.serverFileNm}`
 				 
 				} else {
 					this.commentImages = '';
@@ -756,19 +755,15 @@ export default {
 				 
 				//답글 내용
 				this.commentInfo.updateReplyTxt = comment.replyContent;
- 
-				console.log(comment)
-
-
+  
 				if (comment.replyfiles) {
 
 
 		 			this.updateReplyImgviewYn = true;
 					this.replyImages = comment.replyfiles;
-					this.replyImageData = window.URL.createObjectURL(comment.replyfiles);
-					 
+					//this.replyImageData = window.URL.createObjectURL(comment.replyfiles);
+					this.replyImageData = comment.replyfiles[0].serverFilePath + '/' + comment.replyfiles[0].serverFileNm;
 
-					 
 
 				} else {
 
