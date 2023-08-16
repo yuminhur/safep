@@ -342,9 +342,6 @@ export default {
 		//댓글 등록 및 수정
 		async registerComment(str,seq) {
 			//if (!this.validateForm()) return;
- 
-			
-			 
 			 
 			const b = confirm('등록하시겠습니까?');
 
@@ -376,9 +373,6 @@ export default {
 					formData.append('images', await imageCompression(this.commentImages, options));
 				}
 
-
-
-
 				//신고 시퀀스 
 				formData.append('proposalSeq', seq);
 				formData.append('commentTxt', this.commentInfo.commentTxt);
@@ -406,15 +400,17 @@ export default {
 					return false;
 				}
 
+
  
 				if (this.updateCommentImages != '') {
 					formData.append('images', await imageCompression(this.updateCommentImages, options));
 				}
 
 				//댓글 시퀀스 
+				formData.append('proposalSeq', this.proposalSeq);
 				formData.append('commentSeq', seq);
 				formData.append('commentTxt', this.commentInfo.updateCommentTxt);   
-
+ 
  				await this.doPostForm('/sps/api/proposal/updateComment.sp', formData).then(
 					(response) => {
 						if (response.data.rtnCd === '00') {
@@ -499,12 +495,13 @@ export default {
 					return false;
 				}
 
-				if (this.replyImages != '') {
-					formData.append('images', await imageCompression(this.updateReplyImages, options));
+				if (this.updateReplyImages != '') {
+ 					formData.append('images', await imageCompression(this.updateReplyImages, options));
 				}
 				formData.append('replyTxt', this.commentInfo.updateReplyTxt);
 				formData.append('replySeq', seq);
 				formData.append('proposalSeq', this.proposalSeq);
+
 
 				await this.doPostForm('/sps/api/proposal/updateReply.sp', formData).then(
 					(response) => {
@@ -550,6 +547,11 @@ export default {
 			this.replyFile = '';
 			this.fileName = '';
 			this.replyFileYn = false;
+
+			//답글 수정시
+			this.updateReplyImages = '';
+			this.updateReplyImageData = '';
+			this.updateReplyImgviewYn = false;
 		},
 
 		resetCommentContents() {
@@ -562,6 +564,11 @@ export default {
 			this.commentFile = '';
 			this.fileName = '';
 			this.commentFileYn = false;
+
+			//댓글 수정시
+			this.updateCommentImages = '';
+			this.updateCommentImageData = '';
+			this.updateCommentImgviewYn = false;
 		},
 		//답글 추가
 		addReply(commentSeq) {
@@ -587,6 +594,8 @@ export default {
 				removeFiles(str, state);
 				return false;
 			}
+ 
+			 
  			if (state == 'i') {
 				if (file && file.type.match(/^image\/(png|jpeg)$/)) {
 
@@ -599,11 +608,11 @@ export default {
 							this.commentImgviewYn = true;
 						} else if (registUpdate == 'u') {
 
- 							//수정일 경우 
+  							//수정일 경우
+							this.updateCommentImgviewYn = true; 
 							this.updateCommentImages = file;
 							this.updateCommentImageData = window.URL.createObjectURL(file);
-							this.updateCommentImgviewYn = true;
-
+ 
 						}
 						 
 					} else {
@@ -672,7 +681,7 @@ export default {
 						this.replyImgviewYn = false;
 					} else if (registUpdate == 'u') {
 
-						//댓글 수정시
+						//답글 수정시
 						this.updateReplyImages = '';
 						this.updateReplyImageData = '';
 						this.updateReplyImgviewYn = false;
@@ -784,7 +793,7 @@ export default {
 
 
 		//수정 클릭시
-		async updateReply(seq, str, comment) {
+		async updateReply(seq, str, comment, registUpdate) {
 
  			if (this.updateSelected == undefined || this.updateSelected != seq) {
 				this.updateSelected = seq;
@@ -794,24 +803,24 @@ export default {
 
 			//댓글 수정 
 			this.selected = undefined;
-
-			//댓글
+ 			//댓글
 			if (str == 'comment') {
 
 				//댓글 내용 
  				this.commentInfo.updateCommentTxt = comment.commentContent
 
 				//이미지 파일 여부
-				if (comment.commentfiles) {
-					this.updateCommentImgviewYn = true;
+				if (comment.commentfiles != '') {
+ 					this.updateCommentImgviewYn = true;
 					this.commentImages = comment.commentfiles;
 					//this.commentImageData = window.URL.createObjectURL(comment.commentfiles);
  					 this.commentImageData = '/she_files/sps/images/'+ comment.commentfiles[0].serverFileNm;
 					//`/she_files/sps/images/${file.serverFileNm}`
 				 
 				} else {
-					this.commentImages = '';
-					this.commentImageData = '';
+					//댓글 수정시
+					this.updateCommentImages = '';
+					this.updateCommentImageData = '';
 					this.updateCommentImgviewYn = false;
 				}
 
@@ -823,19 +832,17 @@ export default {
 				//답글 내용
 				this.commentInfo.updateReplyTxt = comment.replyContent;
   
-				if (comment.replyfiles) {
-
-
+				if (comment.replyfiles != '') {
 		 			this.updateReplyImgviewYn = true;
 					this.replyImages = comment.replyfiles;
 					//this.replyImageData = window.URL.createObjectURL(comment.replyfiles);
 					this.replyImageData = '/she_files/sps/images/' + comment.replyfiles[0].serverFileNm;
 
-
 				} else {
 
-					this.replyImages = '';
-					this.replyImageData = '';
+					//답글 수정시
+					this.updateReplyImages = '';
+					this.updateReplyImageData = '';
 					this.updateReplyImgviewYn = false;
  
 				}
@@ -1073,18 +1080,14 @@ export default {
 										</div>
 									</div>
 									<ul class="clearFloat fileUpview main c" style="margin-left: 25px;text-align: left;">
-										<div v-for="(file, index) in comment.commentfiles" :key="index" class="imgThum">
-											<div v-if="file.state == '' || file.state == 'I'">
-												<li v-show="updateCommentImgviewYn">
-													<div class="imgThum">
-														<img v-bind:src=updateCommentImageData style="width: 180px;height: 200px;">
-													</div>
-													<a href="javascript:;" class="btnPhotoRemove" v-on:click="removeFiles('c', 'i', 'u')">사진
-														삭제</a> 
-												</li>				
+										<li v-show="updateCommentImgviewYn">
+											<div class="imgThum">
+												<img v-bind:src=updateCommentImageData style="width: 180px;height: 200px;">
 											</div>
-										</div>
-									</ul>
+											<a href="javascript:;" class="btnPhotoRemove" v-on:click="removeFiles('c', 'i', 'u')">사진
+												삭제</a> 
+										</li>
+ 									</ul>
 								</div>
 								<a href='javascript:void(0);' class="submit_btn" @click="registerComment('u', comment.commentSeq)">수정</a>
 							</div>
@@ -1144,18 +1147,17 @@ export default {
 												<!--<input  type="file" id="ex_filename_r" class="upload-hidden" v-on:change="changeFiles($event,'r', 'f')"><label for="ex_filename_r"><i class="pi pi-paperclip" style="font-size:16px;color:#6A6A6A;"></i></label>-->
 											</div>
 											<ul class="clearFloat fileUpview main r" style="text-align: left;">	
-												<div v-for="(file, index) in reply.replyfiles" :key="index" class="imgThum">
-													<div v-if="file.state == '' || file.state == 'I'">
-														<li v-show="updateReplyImgviewYn">
-															<div class="imgThum">
-																<img v-bind:src="updateReplyImageData"
-																		style="width: 180px;height: 200px;">
-															</div>
-														 	<a href="javascript:;" class="btnPhotoRemove" v-on:click="removeFiles('r', 'i', 'u')">사진
-																	삭제</a> 
-														</li>
- 													</div>
-												</div>
+												<li v-show="updateReplyImgviewYn">
+													<div class="imgThum">
+														<img v-bind:src="updateReplyImageData"
+																style="width: 180px;height: 200px;">
+													</div>
+													<a href="javascript:;" class="btnPhotoRemove" v-on:click="removeFiles('r', 'i', 'u')">사진
+															삭제</a> 
+												</li>
+
+
+
 											</ul>
 										</div>
 									</div>
