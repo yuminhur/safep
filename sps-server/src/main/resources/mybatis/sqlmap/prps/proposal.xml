@@ -141,7 +141,15 @@
 		WHERE COMMENT_SEQ = #{commentSeq}
 	</update>
 	
+	<!--댓글이미지 삭제-->
+	<delete  id="deleteCommentFile">
+		DELETE FROM SHEM_SAFETY.COMMENT_REPLY_FILE WHERE COMMENT_SEQ = #{commentSeq}
+	</delete>
 	
+	<!--답글이미지 삭제-->
+	<delete  id="deleteReplyFile">
+		DELETE FROM SHEM_SAFETY.COMMENT_REPLY_FILE WHERE REPLY_SEQ = #{replySeq}
+	</delete>
 	
 	<!--답글이미지 등록-->
 	<insert id="registerReplyFile">

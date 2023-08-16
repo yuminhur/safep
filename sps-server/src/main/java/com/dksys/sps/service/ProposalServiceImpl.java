@@ -133,20 +133,26 @@ public class ProposalServiceImpl implements ProposalService {
     	
     	String userId = (String) paramMap.get("userId");
 	   	String commentSeq = (String) paramMap.get("commentSeq");
-	    
+	   	String proposalSeq = (String) paramMap.get("proposalSeq");
+	   	
 	   	this.dao.update("proposal.updateComment", paramMap);
    	 
+	   	//이미지 선삭제처리 
+	   	this.dao.delete("proposal.deleteCommentFile", paramMap);
+	   	
+	   	
 		if (images != null && images.length > 0) {					
 			//파일, 이미지 등록 구분   
 			List<Map<String, Object>> imageList = this.fileService.uploadImages(images);
 
 			for (Map<String, Object> map : imageList) {
 				map.put("commentSeq", commentSeq);
+				map.put("proposalSeq", proposalSeq);
   				map.put("userId", userId);
  				map.put("state", "I");
+ 				dao.insert("proposal.registerCommentFile", map);
  				
- 				
-				dao.insert("proposal.updateCommentFile", map);
+				//dao.update("proposal.updateCommentFile", map);
  			}		 
 		}
 		
@@ -164,6 +170,9 @@ public class ProposalServiceImpl implements ProposalService {
 	    
 	   	this.dao.insert("proposal.updateReply", paramMap);
 	   	
+		//이미지 선삭제처리 
+	   	this.dao.delete("proposal.deleteReplyFile", paramMap);
+	   	
 	   	
    	
 	   	if (images != null && images.length > 0) {			
@@ -174,8 +183,9 @@ public class ProposalServiceImpl implements ProposalService {
  				map.put("proposalSeq", proposalSeq);
   				map.put("userId", userId);
   				map.put("state", "I");
+  				dao.insert("proposal.registerReplyFile", map);
   				
- 				dao.insert("proposal.updateReplyFile", map);
+ 				//dao.update("proposal.updateReplyFile", map);
  			}
 	 	}
 	 
