@@ -739,7 +739,8 @@ export default {
 				if (comment.commentfiles) {
 					this.updateCommentImgviewYn = true;
 					this.commentImages = comment.commentfiles;
-					this.commentImageData = window.URL.createObjectURL(comment.commentfiles);
+					//this.commentImageData = window.URL.createObjectURL(comment.commentfiles);
+					this.commentImageData = comment.commentfiles[0].serverFilePath + '/' + comment.commentfiles[0].serverFileNm;
  					 
 					
 				 
@@ -765,7 +766,8 @@ export default {
 
 		 			this.updateReplyImgviewYn = true;
 					this.replyImages = comment.replyfiles;
-					this.replyImageData = window.URL.createObjectURL(comment.replyfiles);
+					//this.replyImageData = window.URL.createObjectURL(comment.replyfiles);
+					this.replyImageData = comment.replyfiles[0].serverFilePath + '/' + comment.replyfiles[0].serverFileNm;
 					 
 
 					 
@@ -1066,7 +1068,6 @@ export default {
 									</div>
 								</div>
 
-							
 							<!--답글 수정 시작-->
 							<div :class="[reply.replySeq === updateSelected ? 'updateReplyY' : 'updateReplyN']">
 								<div class="comment_txt_wrap">
@@ -1101,15 +1102,6 @@ export default {
 								</div>
 							</div>
 							<!--답글 수정 끝-->
-
-
-
-
-
-
-
-
-
 							</div>
 						</div>
 						<div :class="[comment.commentSeq === selected ? 'showY' : 'showN']">
