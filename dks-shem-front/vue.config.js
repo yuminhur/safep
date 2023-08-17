@@ -19,15 +19,15 @@ module.exports = {
 				changeOrigin: true,
 			},
 			'.ss$': {
-				//target: 'https://dev_she.dongkuk.com/',
-				 // target: 'http://127.0.0.1:8320/',
+				 // target: 'https://dev_she.dongkuk.com/',
+				//target: 'http://127.0.0.1:8320/',
 				target: 'https://she.dongkuksteel.com/',
 				ws: true,
 				changeOrigin: true,
 			},
 			'.sp$': {
 				//target: 'https://dev_she.dongkuk.com/',
-				 // target: 'http://127.0.0.1:8310/',
+				//target: 'http://127.0.0.1:8310/',
 				target: 'https://she.dongkuksteel.com/',
 				ws: true,
 				changeOrigin: true,
