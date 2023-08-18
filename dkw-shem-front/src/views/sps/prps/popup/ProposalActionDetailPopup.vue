@@ -2,7 +2,7 @@
 
 <script>
 import { SessionUtil } from '@/utils/sessionUtil';
-
+import imageCompression from 'browser-image-compression';
 import RefusalReasonPopup from '@/views/sps/prps/popup/RefusalReasonPopup';
 
 export default {
@@ -688,7 +688,7 @@ export default {
 			this.getDetail();
 		},
 
-
+ 
 		
 
 		//댓글 삭제  
