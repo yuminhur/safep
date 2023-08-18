@@ -742,7 +742,7 @@ export default {
 			this.getDetail();
 		},
 
-		//댓글 삭제 
+		//댓글 삭제  
 		async removeReply(seq, str) {
 			const params = {
 				seq: seq,
