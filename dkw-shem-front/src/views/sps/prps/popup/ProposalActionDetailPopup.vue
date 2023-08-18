@@ -134,7 +134,7 @@ export default {
 						this.item = item;
 						this.itemCnt = response.data.rtnData.detailCnts;
 						this.commentList = response.data.rtnData.commentList;
- 						
+ 						  
 						if (this.item.actionContent == null) {
 							this.item.actionContent = '내용없음'   
 						}
@@ -688,7 +688,53 @@ export default {
 			this.getDetail();
 		},
 
+
 		
+
+		//댓글 삭제  
+		async removeReply(seq, str) {
+			const params = {
+				seq: seq,
+				str: str,
+				userId: this.userInfo.userId
+			};
+			await this.doPost('/sps/api/proposal/deleteReply.sp', params).then(
+				function (response) {
+					if (response.data.rtnCd === '00') {
+						if (response.data.rtnData.status == "성공") {
+							alert("삭제가 완료되었습니다.");
+						} else {
+							alert("관리자에게 문의 바랍니다.");
+						}
+					}
+				},
+				function (error) {
+					console.log(error);
+				},
+			);
+
+			this.getDetail();
+		},
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 		//수정 클릭시
 		async updateReply(seq, str, comment, registUpdate) {
 
