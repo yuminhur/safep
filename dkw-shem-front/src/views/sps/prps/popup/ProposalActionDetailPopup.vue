@@ -719,22 +719,6 @@ export default {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 		//수정 클릭시
 		async updateReply(seq, str, comment, registUpdate) {
 
