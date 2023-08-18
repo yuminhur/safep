@@ -646,7 +646,7 @@ export default {
 				</template> 
 				<PColumnGroup type="header">
 					<PRow>
-						<PColumn header="번호" style="width: 2%" />
+						<PColumn header="번호" style="width: 3.5%" />
 						<PColumn header="등록일자" style="width: 7%" />
 						<PColumn header="진행상태" style="width: 5.3%" />
 						<PColumn header="신고유형" style="width: 5.3%" />
@@ -657,12 +657,10 @@ export default {
 						<PColumn header="조치부서" style="width: 8.3%" />
 						<PColumn header="조치자" style="width: 6%" />
 						<PColumn header="조치일자" style="width: 7%" />
- 
-						
 					</PRow>
 				</PColumnGroup>
 
-				<PColumn field="proposalSeq" style="width: 2%" />
+				<PColumn field="proposalSeq" style="width: 3.5%" />
 				<PColumn field="regDt" style="width: 7%" />
 				<PColumn field="stepNm" style="width: 5.3%" />
 				<PColumn field="prpsTypeNm" style="width: 5.3%" />
