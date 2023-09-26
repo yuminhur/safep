@@ -733,22 +733,51 @@
 				GETCDNM('PRPS_STEP_CD', GET_PRPS_STEP_CD(P.STATUS_CD)) AS STEP_NM,
 				CASE WHEN P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt;= '0300' AND P.USER_ID = #{sessionUserId} THEN 'Y' ELSE 'N'
 				END AS WITHDRAW_BTN_YN,
-				CASE WHEN P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt;= '0400' AND (P.SAFETY_TEAM_ORG_ID = #{sessionOrgId} OR #{sessionIsSafetyEnvTeam} = 1) THEN 'Y' ELSE 'N'
-				END AS REJECT_BTN_YN,
-				CASE WHEN P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt; '0300' AND (P.SAFETY_TEAM_ORG_ID = #{sessionOrgId} OR #{sessionIsSafetyEnvTeam} = 1) THEN 'Y' ELSE 'N'
-				END AS ACTION_ORG_ASSIGN_BTN_YN,
-				CASE WHEN P.STATUS_CD &gt;= '0300' AND P.STATUS_CD &lt; '0400' AND (P.ACTION_ORG_ID = #{sessionOrgId} OR #{sessionIsSafetyEnvTeam} = 1) THEN 'Y' ELSE 'N'
-				END AS ACTION_USER_ASSIGN_BTN_YN,
-				CASE WHEN P.STATUS_CD = '0400' AND (P.SAFETY_TEAM_ORG_ID = #{sessionOrgId} OR #{sessionIsSafetyEnvTeam} = 1) THEN 'Y' ELSE 'N'
-				END AS ACTION_ORG_REASSIGN_BTN_YN,
 				CASE WHEN /* P.STATUS_CD = '9010' AND */ #{sessionIsSafetyEnvHeadTeam} = 1 THEN 'Y' ELSE 'N'
 				END AS DELETE_BTN_YN,
-				CASE WHEN P.STATUS_CD &gt;= '0300' AND P.STATUS_CD &lt; '0400' AND (P.SAFETY_TEAM_ORG_ID = #{sessionOrgId} OR #{sessionIsSafetyEnvTeam} = 1) THEN 'Y' ELSE 'N'
-				END AS ACTION_ORG_CHANGE_BTN_YN,
-				CASE WHEN P.STATUS_CD &gt;= '0400' AND P.STATUS_CD &lt; '0500' AND (P.SAFETY_TEAM_ORG_ID = #{sessionOrgId} OR P.ACTION_ORG_ID = #{sessionOrgId} OR #{sessionIsSafetyEnvTeam} = 1) THEN 'Y' ELSE 'N'
-				END AS ACTION_USER_CHANGE_BTN_YN,
-				CASE WHEN P.STATUS_CD = '0200' AND P.SELF_ACTION_YN = 'Y' AND (P.SAFETY_TEAM_ORG_ID = #{sessionOrgId} OR #{sessionIsSafetyEnvTeam} = 1) THEN 'Y' ELSE 'N'
-				END AS SELF_ACTION_CONFIRM_BTN_YN
+				<choose>
+					<when test='sessionOrgId == "DKW50149789"  and  (sessionUserId == "JaeIk.Kim" or sessionUserId == "JunYoung.Jang")'>
+						CASE WHEN P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt;= '0400' AND (P.SAFETY_TEAM_ORG_ID = #{sessionOrgId} OR #{sessionIsSafetyEnvTeam} = 1) THEN 'Y' ELSE 'N'
+						END AS REJECT_BTN_YN,
+						CASE WHEN P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt; '0300' AND (P.SAFETY_TEAM_ORG_ID = #{sessionOrgId} OR #{sessionIsSafetyEnvTeam} = 1) THEN 'Y' ELSE 'N'
+						END AS ACTION_ORG_ASSIGN_BTN_YN,
+						CASE WHEN P.STATUS_CD &gt;= '0300' AND P.STATUS_CD &lt; '0400' AND (P.ACTION_ORG_ID = #{sessionOrgId} OR #{sessionIsSafetyEnvTeam} = 1) THEN 'Y' ELSE 'N'
+						END AS ACTION_USER_ASSIGN_BTN_YN,
+						CASE WHEN P.STATUS_CD = '0400' AND (P.SAFETY_TEAM_ORG_ID = #{sessionOrgId} OR #{sessionIsSafetyEnvTeam} = 1) THEN 'Y' ELSE 'N'
+						END AS ACTION_ORG_REASSIGN_BTN_YN,
+						CASE WHEN P.STATUS_CD &gt;= '0300' AND P.STATUS_CD &lt; '0400' AND (P.SAFETY_TEAM_ORG_ID = #{sessionOrgId} OR #{sessionIsSafetyEnvTeam} = 1) THEN 'Y' ELSE 'N'
+						END AS ACTION_ORG_CHANGE_BTN_YN,
+						CASE WHEN P.STATUS_CD &gt;= '0400' AND P.STATUS_CD &lt; '0500' AND (P.SAFETY_TEAM_ORG_ID = #{sessionOrgId} OR P.ACTION_ORG_ID = #{sessionOrgId} OR #{sessionIsSafetyEnvTeam} = 1) THEN 'Y' ELSE 'N'
+						END AS ACTION_USER_CHANGE_BTN_YN,
+						CASE WHEN P.STATUS_CD = '0200' AND P.SELF_ACTION_YN = 'Y' AND (P.SAFETY_TEAM_ORG_ID = #{sessionOrgId} OR #{sessionIsSafetyEnvTeam} = 1) THEN 'Y' ELSE 'N'
+						END AS SELF_ACTION_CONFIRM_BTN_YN
+					</when>
+					<when test='sessionOrgId != "DKW50149789"'>
+						CASE WHEN P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt;= '0400' AND (P.SAFETY_TEAM_ORG_ID = #{sessionOrgId} OR #{sessionIsSafetyEnvTeam} = 1) THEN 'Y' ELSE 'N'
+						END AS REJECT_BTN_YN,
+						CASE WHEN P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt; '0300' AND (P.SAFETY_TEAM_ORG_ID = #{sessionOrgId} OR #{sessionIsSafetyEnvTeam} = 1) THEN 'Y' ELSE 'N'
+						END AS ACTION_ORG_ASSIGN_BTN_YN,
+						CASE WHEN P.STATUS_CD &gt;= '0300' AND P.STATUS_CD &lt; '0400' AND (P.ACTION_ORG_ID = #{sessionOrgId} OR #{sessionIsSafetyEnvTeam} = 1) THEN 'Y' ELSE 'N'
+						END AS ACTION_USER_ASSIGN_BTN_YN,
+						CASE WHEN P.STATUS_CD = '0400' AND (P.SAFETY_TEAM_ORG_ID = #{sessionOrgId} OR #{sessionIsSafetyEnvTeam} = 1) THEN 'Y' ELSE 'N'
+						END AS ACTION_ORG_REASSIGN_BTN_YN,
+						CASE WHEN P.STATUS_CD &gt;= '0300' AND P.STATUS_CD &lt; '0400' AND (P.SAFETY_TEAM_ORG_ID = #{sessionOrgId} OR #{sessionIsSafetyEnvTeam} = 1) THEN 'Y' ELSE 'N'
+						END AS ACTION_ORG_CHANGE_BTN_YN,
+						CASE WHEN P.STATUS_CD &gt;= '0400' AND P.STATUS_CD &lt; '0500' AND (P.SAFETY_TEAM_ORG_ID = #{sessionOrgId} OR P.ACTION_ORG_ID = #{sessionOrgId} OR #{sessionIsSafetyEnvTeam} = 1) THEN 'Y' ELSE 'N'
+						END AS ACTION_USER_CHANGE_BTN_YN,
+						CASE WHEN P.STATUS_CD = '0200' AND P.SELF_ACTION_YN = 'Y' AND (P.SAFETY_TEAM_ORG_ID = #{sessionOrgId} OR #{sessionIsSafetyEnvTeam} = 1) THEN 'Y' ELSE 'N'
+						END AS SELF_ACTION_CONFIRM_BTN_YN
+					</when>
+					<otherwise>
+						'N' AS REJECT_BTN_YN,
+						'N' AS ACTION_ORG_ASSIGN_BTN_YN,
+						'N' AS ACTION_USER_ASSIGN_BTN_YN,
+						'N' AS ACTION_ORG_REASSIGN_BTN_YN,
+						'N' AS ACTION_ORG_CHANGE_BTN_YN,
+						'N' AS ACTION_USER_CHANGE_BTN_YN,
+						'N' AS SELF_ACTION_CONFIRM_BTN_YN
+					</otherwise>
+				</choose>
 		 FROM SHEM_SAFETY.PROPOSAL P
 		  WHERE	P.PROPOSAL_SEQ = #{proposalSeq}
 			AND P.DEL_YN = 'N'

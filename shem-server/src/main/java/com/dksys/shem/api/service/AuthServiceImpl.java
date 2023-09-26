@@ -270,7 +270,9 @@ public class AuthServiceImpl implements AuthService {
                     // 도성센터 -> 빌딩솔루션생산팀
                     safetyEnvTeamPlace1Cds.add("1800");
                 }*/
+                	
                 
+               
                 //지주사 전환.sujeong 
                 if ("SYS".equals(roleCd)
                         || "OPER".equals(roleCd)
@@ -294,15 +296,12 @@ public class AuthServiceImpl implements AuthService {
                 } else if ("DKW50106510".equals(orgId) || "DKW50106535".equals(orgId)) {
                     // 부산공장 -> 안전환경팀(부산), 안전조 /동국씨엠
                     safetyEnvTeamPlace1Cds.add("1600");
-                } else if ("DKW50149869".equals(orgId)) {
-                    // 도성센터 -> 빌딩솔루션생산팀 /동국씨엠
+                } else if ("DKW50149789".equals(orgId)) {
+                    // 도성센터 -> 빌딩솔루션생산팀 /동국씨엠  DKW50149869 -> DKW50149789
                     safetyEnvTeamPlace1Cds.add("1800");
                 }
                 
-                
-                
-                
-                
+
                 userInfo.setSafetyEnvTeamPlace1Cds(safetyEnvTeamPlace1Cds);
                 userInfo.setIsSafetyEnvTeam(safetyEnvTeamPlace1Cds.size() > 0);
             }
@@ -320,7 +319,7 @@ public class AuthServiceImpl implements AuthService {
                 String token = jwtTokenProvider.issueToken(userInfo.getUserId(), userInfo.getUserId(), userInfo.getOrgId(), userInfo.getEmpNm(), roles);
 
                 userInfo.setTokn(token);
-
+ 
             } catch (SysException e) {
                 e.printStackTrace();
                 throw new BizException("ECOM008");

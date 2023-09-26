@@ -394,7 +394,7 @@ public class ProposalServiceImpl implements ProposalService {
 			safetyTeamOrgId = "DKS10005135";
 			safetyTeamOrgNm = "신평형강생산팀";
 			break;
-		case "1500":
+		case "1500": 
 			//동국제강
 			safetyTeamOrgId = "DKS50095884";
 			safetyTeamOrgNm = "안전환경팀(당진)";
@@ -404,13 +404,13 @@ public class ProposalServiceImpl implements ProposalService {
 			safetyTeamOrgId = "DKW50106510";
 			safetyTeamOrgNm = "안전환경팀(부산)";
 			break;
-		case "1800":
-			//동국씨엠
-			safetyTeamOrgId = "DKW50149869";
-			safetyTeamOrgNm = "빌딩솔루션생산팀";
+		case "1800": 
+			//동국씨엠 DKW50149869 -> DKW50149789 / -> Luxteel솔루션팀 장준영 부장 / 김재익 차장
+			safetyTeamOrgId = "DKW50149789";
+			safetyTeamOrgNm = "Luxteel솔루션팀";
 			break;
 		}
-		
+		 
 	
 		paramMap.put("safetyTeamOrgId", safetyTeamOrgId);
 		paramMap.put("safetyTeamOrgNm", safetyTeamOrgNm);

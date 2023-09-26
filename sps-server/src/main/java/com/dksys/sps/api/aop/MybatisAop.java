@@ -88,7 +88,9 @@ public class MybatisAop {
                 
                 //지주사 전환.sujeong
                 List<String> safetyTeamList = Arrays.asList("DKS10005050", "DKS10005113", "DKS10005135", "DKS50095884"
-                        , "DKW50106510", "DKW50149869", "DKW50106535");
+                        , "DKW50106510", "DKW50149789", "DKW50106535");
+                //DKW50149869 -> DKW50149789
+                
                 
                 boolean isSafetyEnvTeam = isSafetyEnvHeadTeam || safetyTeamList.contains(sessionOrgId);
                 param.put("sessionIsSafetyEnvTeam", isSafetyEnvTeam ? 1 : 0);
