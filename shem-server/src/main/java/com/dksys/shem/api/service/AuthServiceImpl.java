@@ -299,6 +299,7 @@ public class AuthServiceImpl implements AuthService {
                 } else if ("DKW50149789".equals(orgId)) {
                     // 도성센터 -> 빌딩솔루션생산팀 /동국씨엠  DKW50149869 -> DKW50149789
                     safetyEnvTeamPlace1Cds.add("1800");
+                    userInfo.setIsSafetyEnvHeadTeam(true);
                 }
                 
 
