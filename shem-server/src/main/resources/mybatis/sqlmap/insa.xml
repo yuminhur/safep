@@ -37,16 +37,16 @@
            ,ENT_CODE
            ,NAME
            ,PARENT_PSTN_CODE
-           ,DEPTH
+           ,1 AS DEPTH
            ,USAGE_STATE
            ,NAME_ENG
            ,EXEC_YN
-           ,SORT_KEY
+           ,1 AS SORT_KEY
     FROM    COVI_SMART4J.V_IF_SHE_IRIS_ORG_JOBPOSITION
     </select>
     
     <select id="searchOrgAdditionaljob" resultType="MybatisMap">
-    SELECT  AJ_ID
+      <!--SELECT  AJ_ID 
            ,TITLE_CODE
            ,PSTN_CODE
            ,PERSON_ID
@@ -56,7 +56,18 @@
            ,UNIT_ID
            ,UNIT_CODE
            ,UNIT_NAME
-    FROM    NIRIS_ADMIN.ORG_ADDITIONALJOB
+    FROM    NIRIS_ADMIN.ORG_ADDITIONALJOB-->
+    SELECT  1 AS AJ_ID 
+           ,TITLE_CODE
+           ,PSTN_CODE
+           ,1 AS PERSON_ID 
+           ,PSTN_NAME
+           ,PERSON_CODE
+           ,TITLE_NAME
+           ,1 AS UNIT_ID
+           ,UNIT_CODE
+           ,UNIT_NAME
+    FROM   COVI_SMART4J.V_IF_SHE_IRIS_ORG_ADDJOB
     </select>
     
     <select id="searchOrgUnit" resultType="MybatisMap">
