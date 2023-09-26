@@ -2,7 +2,7 @@ package com.dksys.sps.api.aop;
 
 import com.dksys.sps.api.domain.SessionVO;
 import com.dksys.sps.model.BaseVO;
-import com.dksys.sps.util.GEUtil;
+ import com.dksys.sps.util.GEUtil;
 import lombok.extern.log4j.Log4j2;
 import org.apache.ibatis.mapping.BoundSql;
 import org.apache.ibatis.mapping.MappedStatement;
@@ -21,6 +21,9 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+
+import com.dksys.sps.constants.TeamInfo;
+
 
 @Log4j2
 @Component
@@ -69,7 +72,7 @@ public class MybatisAop {
 
             // map인 경우에만 지원
             if (args[1] instanceof Map) {
-                Map param = (Map) args[1];
+                Map param = (Map) args[1]; 
 
                 param.put("sessionUserId", sessionUserId);
                 param.put("sessionUserNm", sessionUserNm);
@@ -77,9 +80,22 @@ public class MybatisAop {
                 param.put("creatUserId", sessionUserId);
                 param.put("updateUserId", sessionUserId);
 
-                /* 안전 신문고 권한 */
+                /* 안전 신문고 권한 */  
+                String orgIdHead = TeamInfo.ORG_ID_HEAD.getValue();
+                String orgIdPo = TeamInfo.ORG_ID_PO.getValue();
+                String orgIdIn = TeamInfo.ORG_ID_IN.getValue();
+                String orgIdSin = TeamInfo.ORG_ID_SIN.getValue(); 
+                 
+                String orgIdDang = TeamInfo.ORG_ID_DANG.getValue(); 
+                
+                String orgIdBu = TeamInfo.ORG_ID_BU.getValue();
+                String orgIdBuSub = TeamInfo.ORG_ID_BU_SUB.getValue(); 
+                
+                String orgIdDo = TeamInfo.ORG_ID_DO.getValue(); 
+                 
+                
                 // 안전환경기획팀
-                boolean isSafetyEnvHeadTeam = GEUtil.isAdmin() || GEUtil.isOper() || "minseok1.kim".equals(sessionUserId) || "DKS50143379".equals(sessionOrgId);
+                boolean isSafetyEnvHeadTeam = GEUtil.isAdmin() || GEUtil.isOper() || "minseok1.kim".equals(sessionUserId) || orgIdHead.equals(sessionOrgId);
                 param.put("sessionIsSafetyEnvHeadTeam", isSafetyEnvHeadTeam ? 1 : 0);
 
                 // 사업장 안전환경팀
@@ -87,8 +103,8 @@ public class MybatisAop {
                         , "DKS50106510", "DKS50149869", "DKS50106535");*/
                 
                 //지주사 전환.sujeong
-                List<String> safetyTeamList = Arrays.asList("DKS10005050", "DKS10005113", "DKS10005135", "DKS50095884"
-                        , "DKW50106510", "DKW50149789", "DKW50106535");
+                List<String> safetyTeamList = Arrays.asList(orgIdPo, orgIdIn, orgIdSin, orgIdDang
+                        , orgIdBu, orgIdDo , orgIdBuSub);
                 //DKW50149869 -> DKW50149789
                 
                 

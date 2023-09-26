@@ -1,7 +1,7 @@
 package com.dksys.sps.service;
 
 import com.dksys.sps.exception.BizException;
-
+ 
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.BufferedReader;
@@ -43,6 +43,10 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
+
+
+import com.dksys.sps.constants.TeamInfo;
+
 
 @Log4j2
 @RequiredArgsConstructor
@@ -318,9 +322,7 @@ public class ProposalServiceImpl implements ProposalService {
         	
         	
     	}
-    	
-      
-    	
+
     	
  	 	Map<String, Object> returnMap = new HashMap<>();
  	 	returnMap.put("status", "성공");
@@ -328,10 +330,10 @@ public class ProposalServiceImpl implements ProposalService {
     };
     
     
+ 
     
-    
-    
-	  // 신고 등록
+     
+    // 신고 등록
     @Override
     public void register(Map<String, Object> paramMap, MultipartFile[] images, MultipartFile[] actionImages) throws BizException {
         String place1Cd = (String) paramMap.get("place1Cd");
@@ -339,75 +341,45 @@ public class ProposalServiceImpl implements ProposalService {
 
 		String safetyTeamOrgId = null;
 		String safetyTeamOrgNm = null;
-
-		/*switch (place1Cd) {
-		case "0001":
-			safetyTeamOrgId = "DKS50143379";
-			safetyTeamOrgNm = "안전환경기획팀";
-			break;
-		case "1200":
-			safetyTeamOrgId = "DKS10005050";
-			safetyTeamOrgNm = "안전환경팀(포항)";
-			break;
-		case "1300":
-			safetyTeamOrgId = "DKS10005113";
-			safetyTeamOrgNm = "안전환경팀(인천)";
-			break;
-		case "1400":
-			safetyTeamOrgId = "DKS10005135";
-			safetyTeamOrgNm = "신평형강생산팀";
-			break;
-		case "1500":
-			safetyTeamOrgId = "DKS50095884";
-			safetyTeamOrgNm = "안전환경팀(당진)";
-			break;
-		case "1600":
-			safetyTeamOrgId = "DKS50106510";
-			safetyTeamOrgNm = "안전환경팀(부산)";
-			break;
-		case "1800":
-			safetyTeamOrgId = "DKS50149869";
-			safetyTeamOrgNm = "빌딩솔루션생산팀";
-			break;
-		}*/
 		
-		
+ 
+ 	    
 		
 		//지주사 전환.sujeong
 		switch (place1Cd) {
 		case "0001":
-			safetyTeamOrgId = "DKS50143379";
-			safetyTeamOrgNm = "안전환경기획팀";
+			safetyTeamOrgId = TeamInfo.ORG_ID_HEAD.getValue();
+			safetyTeamOrgNm = TeamInfo.ORG_NAME_HEAD.getValue();
 			break;
 		case "1200":
-			//동국제강
-			safetyTeamOrgId = "DKS10005050";
-			safetyTeamOrgNm = "안전환경팀(포항)";
+			//동국제강 - 포항 
+			safetyTeamOrgId = TeamInfo.ORG_ID_PO.getValue();
+			safetyTeamOrgNm = TeamInfo.ORG_NAME_PO.getValue();
 			break;
 		case "1300":
-			//동국제강
-			safetyTeamOrgId = "DKS10005113";
-			safetyTeamOrgNm = "안전환경팀(인천)";
+			//동국제강 - 인천  
+			safetyTeamOrgId = TeamInfo.ORG_ID_IN.getValue();
+			safetyTeamOrgNm = TeamInfo.ORG_NAME_IN.getValue();
 			break;
 		case "1400":
-			//동국제강
-			safetyTeamOrgId = "DKS10005135";
-			safetyTeamOrgNm = "신평형강생산팀";
+			//동국제강 - 신평
+			safetyTeamOrgId = TeamInfo.ORG_ID_SIN.getValue();
+			safetyTeamOrgNm = TeamInfo.ORG_NAME_SIN.getValue();
 			break;
 		case "1500": 
-			//동국제강
-			safetyTeamOrgId = "DKS50095884";
-			safetyTeamOrgNm = "안전환경팀(당진)";
+			//동국제강 - 당진
+			safetyTeamOrgId = TeamInfo.ORG_ID_DANG.getValue();
+			safetyTeamOrgNm = TeamInfo.ORG_NAME_DANG.getValue();
 			break;
 		case "1600":
-			//동국씨엠
-			safetyTeamOrgId = "DKW50106510";
-			safetyTeamOrgNm = "안전환경팀(부산)";
+			//동국씨엠 - 부산 
+			safetyTeamOrgId = TeamInfo.ORG_ID_BU.getValue();
+			safetyTeamOrgNm = TeamInfo.ORG_NAME_BU.getValue();
 			break;
 		case "1800": 
 			//동국씨엠 DKW50149869 -> DKW50149789 / -> Luxteel솔루션팀 장준영 부장 / 김재익 차장
-			safetyTeamOrgId = "DKW50149789";
-			safetyTeamOrgNm = "Luxteel솔루션팀";
+			safetyTeamOrgId = TeamInfo.ORG_ID_DO.getValue();
+			safetyTeamOrgNm = TeamInfo.ORG_NAME_DO.getValue();
 			break;
 		}
 		 
