@@ -311,6 +311,8 @@
 	AND     USAGE_STATE = 'A'
 	AND     (COM_ORG_ID  = 'DKH' OR COM_ORG_ID  = 'DKS' OR COM_ORG_ID  = 'DKW')
     AND     MEM_TYPE_CD = 'EMP'
+    OR	(SOCIAL_PER_ID ='JaeIk.Kim' OR SOCIAL_PER_ID ='JunYoung.Jang')
+    
 	</insert>
 	
 	
