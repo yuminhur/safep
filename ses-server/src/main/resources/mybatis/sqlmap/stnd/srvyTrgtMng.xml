@@ -87,14 +87,14 @@
          ORDER BY SB.SRVY_ENFC_YY DESC
                 , SB.SRVY_DIV_CD  
                 , SB.SRVY_NM
-                , TO_NUMBER(SUBSTR(TT.UNIT_FULL_SORT_KEY||';', 1, INSTR(TT.UNIT_FULL_SORT_KEY||';', ';', 1)-1))
-                , TO_NUMBER(NVL(SUBSTR(TT.UNIT_FULL_SORT_KEY||';', INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 1)+1, (INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 2)-INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 1))-1), 0))
-                , TO_NUMBER(NVL(SUBSTR(TT.UNIT_FULL_SORT_KEY||';', INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 2)+1, (INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 3)-INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 2))-1), 0))
-                , TO_NUMBER(NVL(SUBSTR(TT.UNIT_FULL_SORT_KEY||';', INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 3)+1, (INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 4)-INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 3))-1), 0))
-                , TO_NUMBER(NVL(SUBSTR(TT.UNIT_FULL_SORT_KEY||';', INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 4)+1, (INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 5)-INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 4))-1), 0))
-                , TO_NUMBER(NVL(SUBSTR(TT.UNIT_FULL_SORT_KEY||';', INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 5)+1, (INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 6)-INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 5))-1), 0))
-                , TO_NUMBER(NVL(SUBSTR(TT.UNIT_FULL_SORT_KEY||';', INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 6)+1, (INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 7)-INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 6))-1), 0))
-                , TO_NUMBER(NVL(SUBSTR(TT.UNIT_FULL_SORT_KEY||';', INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 7)+1, (INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 8)-INSTR( TT.UNIT_FULL_SORT_KEY||';', ';', 1, 7))-1), 0))
+                , TO_NUMBER(SUBSTR(TT.UNIT_FULL_SORT_KEY||'\', 1, INSTR(TT.UNIT_FULL_SORT_KEY||'\', '\', 1)-1))
+                , TO_NUMBER(NVL(SUBSTR(TT.UNIT_FULL_SORT_KEY||'\', INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 1)+1, (INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)-INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 1))-1), 0))
+                , TO_NUMBER(NVL(SUBSTR(TT.UNIT_FULL_SORT_KEY||'\', INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)+1, (INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)-INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 2))-1), 0))
+                , TO_NUMBER(NVL(SUBSTR(TT.UNIT_FULL_SORT_KEY||'\', INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)+1, (INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)-INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 3))-1), 0))
+                , TO_NUMBER(NVL(SUBSTR(TT.UNIT_FULL_SORT_KEY||'\', INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)+1, (INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)-INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 4))-1), 0))
+                , TO_NUMBER(NVL(SUBSTR(TT.UNIT_FULL_SORT_KEY||'\', INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)+1, (INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)-INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 5))-1), 0))
+                , TO_NUMBER(NVL(SUBSTR(TT.UNIT_FULL_SORT_KEY||'\', INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)+1, (INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)-INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 6))-1), 0))
+                , TO_NUMBER(NVL(SUBSTR(TT.UNIT_FULL_SORT_KEY||'\', INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)+1, (INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 8)-INSTR( TT.UNIT_FULL_SORT_KEY||'\', '\', 1, 7))-1), 0))
                 , TT.SORT_KEY
                 , OP.ORG_ID
                 , CASE WHEN ( SELECT COUNT(*)
@@ -225,14 +225,14 @@
 					 AND OP.DISPLAY_NAME  = #{trgtUserNm}                                     </if>
 				<if test="trgtUserId        != null and trgtUserId        != '' ">            
 					 AND OP.SOCIAL_PER_ID = #{trgtUserId}                                     </if>
-			ORDER BY TO_NUMBER(SUBSTR(OT.UNIT_FULL_SORT_KEY||';', 1, INSTR(OT.UNIT_FULL_SORT_KEY||';', ';', 1)-1)),
-					 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||';', INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 1)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 2)-INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 1))-1), 0)),
-					 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||';', INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 2)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 3)-INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 2))-1), 0)),
-					 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||';', INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 3)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 4)-INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 3))-1), 0)),
-					 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||';', INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 4)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 5)-INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 4))-1), 0)),
-					 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||';', INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 5)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 6)-INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 5))-1), 0)),
-					 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||';', INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 6)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 7)-INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 6))-1), 0)),
-					 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||';', INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 7)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 8)-INSTR( OT.UNIT_FULL_SORT_KEY||';', ';', 1, 7))-1), 0)),
+			ORDER BY TO_NUMBER(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', 1, INSTR(OT.UNIT_FULL_SORT_KEY||'\', '\', 1)-1)),
+					 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 1)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 1))-1), 0)),
+					 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 2)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 2))-1), 0)),
+					 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 3)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 3))-1), 0)),
+					 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 4)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 4))-1), 0)),
+					 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 5)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 5))-1), 0)),
+					 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 6)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 6))-1), 0)),
+					 TO_NUMBER(NVL(SUBSTR(OT.UNIT_FULL_SORT_KEY||'\', INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 7)+1, (INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 8)-INSTR( OT.UNIT_FULL_SORT_KEY||'\', '\', 1, 7))-1), 0)),
 					 OT.SORT_KEY,
 					 OT.ORG_ID
 		           , CASE WHEN (   SELECT COUNT(*)                                          
