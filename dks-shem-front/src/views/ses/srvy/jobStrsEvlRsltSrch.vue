@@ -210,8 +210,8 @@
 							}"
 						>
 							<template #body="rslt">
-								<Button
-									:disabled="rslt.data.avgVal == null"
+								 <!--:disabled="rslt.data.avgVal == null"-->
+								<Button	 
 									type="button"
 									label="보기"
 									class="p-button-primary"
@@ -588,6 +588,7 @@ export default {
 			$this.searchJobStrsEvlRslt(true);
 		},
 		openAnal: function (srvyNo, srvyRd, trgtUserId) {
+ 
 			let $this = this;
 
 			if (

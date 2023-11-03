@@ -297,6 +297,9 @@ export default {
 
 			$this.qust.ansrList = [];
 
+			//지주사전환.sujeong
+			let userInfo = SessionUtil.getUserInfo();
+ 
 			_.forEach($this.qust.qustInfo, function (qInfoList) {
 				_.forEach(qInfoList.questlist, function (qList) {
 					$this.qust.ansrList.push({
@@ -306,9 +309,12 @@ export default {
 						qustNo: qList.qustNo,
 						ansrNo: qList.ansrNo,
 						indc: qList.indc,
+						 
 					});
 				});
 			});
+
+			$this.srvyInfo.comOrgId = userInfo.comOrgId;
 
 			let params = { ansrList: $this.qust.ansrList, srvyInfo: $this.srvyInfo };
 
