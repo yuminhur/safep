@@ -3,8 +3,29 @@
 
 <mapper namespace="srvy.srvyGuide">
 
+	<select id="getNewSrvyInfoList" resultType="mybatisMap">
+		SELECT 
+			A.SRVY_NO AS SRVY_NO,
+			B.SRVY_DIV_CD,
+			B.SRVY_PER_FR, 
+			B.SRVY_PER_TO,
+			B.RETRY_PER_FR,
+			B.RETRY_PER_TO,
+			A.TRGT_USER_ID	AS TRGT_USER_ID ,
+			A.SRVY_PRCS_STAT_CD	AS SRVY_PRCS_STAT_CD, 
+			A.SRVY_RD
+		FROM SHEM_HEALTH.TB_SES_SRVY_TRGT A 
+		LEFT JOIN TB_SES_SRVY_BASE B ON A.SRVY_NO  = B.SRVY_NO
+		WHERE A.TRGT_USER_ID =#{userId}  AND A.SRVY_PRCS_STAT_CD =#{srvyPrcsStatCd} 
+ 		AND B.SRVY_ENFC_YY = TO_CHAR(SYSDATE, 'YYYY') 
+ 		AND ( B.SRVY_PER_TO &gt;= TO_CHAR(SYSDATE, 'YYYYMMDD') AND  B.SRVY_PER_FR &lt;= TO_CHAR(SYSDATE, 'YYYYMMDD')) 
+ 		<!--AND B.SRVY_DIV_CD = #{srvyDivCds} 
+ 		AND A.SRVY_NO = #{srvyNo}-->
+ 	</select> 
+
+
 	<!--조회_(설문 정보)-->
-	<select id ="searchSrvyInfo" resultType="mybatisMap">                                                         
+	<select id="searchSrvyInfo" resultType="mybatisMap">                                                         
 		SELECT  SB.SRVY_NO                                             AS SRVY_NO    
 		      , SB.SRVY_DIV_CD                                         AS SRVY_DIV_CD
 			  , ( SELECT CD_NM                                        

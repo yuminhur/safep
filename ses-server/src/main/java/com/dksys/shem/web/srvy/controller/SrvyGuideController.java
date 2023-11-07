@@ -1,6 +1,7 @@
 package com.dksys.shem.web.srvy.controller;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,5 +39,33 @@ public class SrvyGuideController {
         return rtnMsg;
 
 	}
+	
+	
+	
+	@RequestMapping("/srvy/srvyGuide/getNewSrvyInfoList.ss")
+	public RtnMsg<Map<String, Object>> getNewSrvyInfoList(@RequestBody  Map<String, Object> params) throws BizException{
+ 		 List<Map<String, Object>>  newSrvyInfo = srvyGuideService.getNewSrvyInfoList(params);
+
+		if ( newSrvyInfo == null) {
+			throw new BizException("ECOM028");
+		}
+		
+ 	    RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+        Map<String, Object> rtnMap = new HashMap<>();
+
+        rtnMap.put("srvyInfo", newSrvyInfo);
+        rtnMsg.setRtnData(rtnMap);
+
+        return rtnMsg;
+
+	}
+	
+	
+	
+	
+	
+	
+	
+	
 	
 }
