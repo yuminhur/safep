@@ -9,6 +9,42 @@ import router from '@/router';
 import { _ } from 'core-js';
 
 export const ComUtil = {
+
+	data() {
+		return {
+			newsrvyInfo: object,
+		};
+	},	
+	async getNewSrvyInfo() {
+		let $this = this;
+		 
+		let params = {
+			userId:SessionUtil.getUserInfo().userId,
+			srvyPrcsStatCd: 'INCPL',
+			//srvyDivCds: srvyDivCds,
+			//srvyNo: srvyDivCds,
+		}
+	 
+  		//alert(JSON.stringify(params))
+		await this.doPost('/ses/srvy/srvyGuide/getNewSrvyInfoList.ss', params)
+			.then(function (response) {
+				if (response.data.rtnCd === '00') {
+ 
+					SessionUtil.setSrvyTrgtList(response.data.rtnData.srvyInfo)
+   					
+  				} else {
+					return WebUtil.alert(response.data.rtnMsg);
+				}
+			});
+
+		  
+	},
+
+	doPost: function (url, data) {
+		return axios.post(url, data);
+	},
+	
+
 	checkNumber(event) {
 		return (
 			(event.charCode >= 48 && event.charCode <= 57) || event.charCode == 0
