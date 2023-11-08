@@ -210,8 +210,8 @@
 							}"
 						>
 							<template #body="rslt">
+								<!--</Button>:disabled="rslt.data.avgVal == null"-->
 								<Button
-									:disabled="rslt.data.avgVal == null"
 									type="button"
 									label="보기"
 									class="p-button-primary"
