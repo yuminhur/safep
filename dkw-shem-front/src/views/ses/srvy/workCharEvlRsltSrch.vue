@@ -313,7 +313,7 @@ import Row from 'primevue/row';
 import Button from 'primevue/button';
 import OrgPersonTree from '@/components/orgPersonTree.vue';
 import Template from '@/views/sample/template.vue';
-
+import { ComUtil } from '@/utils/commonUtil.js';
 export default {
 	components: {
 		InputText,
@@ -570,6 +570,8 @@ export default {
 							$this.alert(
 								params.empNm + '직원은 재평가 처리되어 다시 진행 가능합니다.',
 							);
+							//평가 정보 리스트 
+							ComUtil.getNewSrvyInfo();
 							$this.searchWorkCharEvlRslt(true);
 						} else {
 							$this.alert('재평가 처리 중 오류가 발생하였습니다.');
