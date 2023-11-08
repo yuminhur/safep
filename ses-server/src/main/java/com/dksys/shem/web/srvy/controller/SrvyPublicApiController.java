@@ -44,11 +44,11 @@ public class SrvyPublicApiController {
         
         //지주사 전환링크
         if(comOrgId.equals("DKS")) {
-        	url = "https://she.dongkuksteel.com";
+        	url = "https://she.dongkuksteel.com/home";
         }else if(comOrgId.equals("DKW")) {
-        	url = "https://she.dongkukcm.com";
+        	url = "https://she.dongkukcm.com/home";
         }else {
-        	url = "https://she.dongkuk.com";
+        	url = "https://she.dongkuk.com/home";
         }
         
         Map<String, Object> rtnMap = new HashMap<>();
