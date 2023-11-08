@@ -39,11 +39,25 @@ public class SrvyPublicApiController {
         }
 
         int cnt = publicApiService.hasIncompleteSurveyForUser(userId);
-
+        String comOrgId = publicApiService.getComOrgId(userId);
+        String url = null;
+        
+        //지주사 전환링크
+        if(comOrgId.equals("DKS")) {
+        	url = "https://she.dongkuksteel.com";
+        }else if(comOrgId.equals("DKW")) {
+        	url = "https://she.dongkukcm.com";
+        }else {
+        	url = "https://she.dongkuk.com";
+        }
+        
         Map<String, Object> rtnMap = new HashMap<>();
         rtnMap.put("needSurvey", cnt > 0);
         rtnMap.put("encUserId", encUserId);
 
+        rtnMap.put("url", url);
+        
+        
         ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
         rtnMsg.setRtnData(rtnMap);
         return rtnMsg;

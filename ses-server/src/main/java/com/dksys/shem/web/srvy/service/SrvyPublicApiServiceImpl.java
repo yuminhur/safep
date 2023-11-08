@@ -17,5 +17,11 @@ public class SrvyPublicApiServiceImpl implements SrvyPublicApiService {
     public int hasIncompleteSurveyForUser(String userId) throws BizException {
         return dao.selectOne("srvy.publicApi.hasIncompleteSurveyForUser", userId);
     }
+  
+    public String getComOrgId(String userId) throws BizException{
+    	return dao.selectOne("srvy.publicApi.getComOrgId", userId);
+    };
+    
+    
 
 }

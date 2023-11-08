@@ -20,5 +20,13 @@
 		  AND ST.DEL_YN = 'N'
 		  AND OP.EMP_TYPE != 0
 	</select>
+	
+	<select id="getComOrgId" resultType="String">
+		SELECT  A.COM_ORG_ID AS COM_ORG_ID
+        FROM    SHEM_MAIN.ORG_PERSON A
+        WHERE  A.SOCIAL_PER_ID = #{userId}
+	</select>
+
+
 
 </mapper>
