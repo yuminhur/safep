@@ -36,6 +36,9 @@ export default {
 				this.$store.commit(types.USER_NM, SessionUtil.getUserInfo().empNm);
 				this.$store.commit(types.ROLE_CD, SessionUtil.getUserInfo().roleCd);
 				this.$store.commit(types.COMORG_ID, SessionUtil.getUserInfo().comOrgId);
+
+				this.$store.commit(types.TITLE_CD, SessionUtil.getUserInfo().titleCd);
+				this.$store.commit(types.ORG_ID, SessionUtil.getUserInfo().orgId);
 			}
 		},
 	},

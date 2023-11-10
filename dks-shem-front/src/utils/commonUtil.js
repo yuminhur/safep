@@ -9,12 +9,6 @@ import router from '@/router';
 import { _ } from 'core-js';
 
 export const ComUtil = {
-
-	data() {
-		return {
-			newsrvyInfo: object,
-		};
-	},	
 	async getNewSrvyInfo() {
 		let $this = this;
 		 
@@ -821,6 +815,10 @@ export const ComUtil = {
 					store.commit(types.USER_ID, response.data.rtnData.userInfo.userId);
 					store.commit(types.USER_NM, response.data.rtnData.userInfo.empNm);
 					store.commit(types.COMORG_ID, response.data.rtnData.userInfo.comOrgId);
+
+					store.commit(types.TITLE_CD, response.data.rtnData.userInfo.titleCd);
+					store.commit(types.ORG_ID, response.data.rtnData.userInfo.orgId);
+
 
 					router.replace({ name: 'home' });
 				} else {

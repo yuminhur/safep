@@ -501,8 +501,14 @@ export default {
 									$this.params.totalCount = response.data.totalCount;
 								} else {
 									//$this.noData = '조회된 데이터가 없습니다.  ' + DateUtil.getCurrDateTime('YYYY-MM-DD  HH시mm분ss초');
-									$this.noData = '조회 권한이 없습니다.';
-									$this.alert($this.noData);
+									//안전환경기획팀 또는 팀장만 데이터 조회가능
+									if (SessionUtil.getUserInfo().orgId == 'DKS50143379' || titleCd == 'DKS2100') {
+										$this.noData = '조회된 데이터가 없습니다.';
+									} else {
+										$this.noData = '조회 권한이 없습니다.';
+									}
+
+ 									$this.alert($this.noData);
 									return false;
 								}
 							} else {
@@ -548,6 +554,15 @@ export default {
 		},
 		onNodeSelect: function (node) {
 			let $this = this;
+
+			//안전기획팀을 제외하고 해당 팀만 결과를 볼수 있음 
+			if ($this.params.orgId != 'DKS50143379') {
+				if ($this.params.orgId != node.orgId && $this.params.orgId != node.key) {
+					alert("담당 팀 결과만 볼수 있습니다.");
+					return false;
+				}
+			}
+
 
 			$this.params.orgId = '';
 			$this.params.userId = '';

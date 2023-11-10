@@ -5,7 +5,10 @@ const state = {
 	userId: '', // 아이디ID
 	userNm: '', // 아이디명
 	roleCd: '', // 역할코드
-	comOrgId:'',
+	comOrgId: '',
+	
+	titleCd: '',
+	orgId: '',
 };
 
 const getters = {
@@ -14,6 +17,11 @@ const getters = {
 	userNm: (state) => state.userNm, // 아이디명
 	roleCd: (state) => state.roleCd, // 역할코드
 	comOrgId: (state) => state.comOrgId, //지주사명
+
+	titleCd: (state) => state.titleCd,
+	orgId: (state) => state.orgId,
+	
+
 };
 
 const mutations = {
@@ -32,6 +40,14 @@ const mutations = {
 
 	[types.COMORG_ID](state, value) {
 		state.comOrgId = value;
+	},
+
+	[types.TITLE_CD](state, value) {
+		state.titleCd = value;
+	},
+
+	[types.ORG_ID](state, value) {
+		state.orgId = value;
 	},
 
 };

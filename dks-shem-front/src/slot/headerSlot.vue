@@ -18,6 +18,16 @@ export default {
 				this.$store.getters.roleCd === 'OPER'
 			);
 		},
+
+		//안전기획팀 또는 팀장만 결과보기 가능 
+		isCheck() {
+			return (
+				this.$store.getters.titleCd === 'DKS2100' ||
+				this.$store.getters.orgId === 'DKS50143379'
+			);
+		},
+
+
 		isSys() {
 			return this.$store.getters.roleCd === 'SYS';
 		},
@@ -120,7 +130,7 @@ export default {
 							<router-link v-if="getComOrgId != 'DKH'" to="/ses/srvy/srvyGuide/WORK_CHAR"
 								>평가하기</router-link
 							>
-							<router-link to="/ses/srvy/workCharEvlRsltSrch"
+							<router-link v-if="isCheck" to="/ses/srvy/workCharEvlRsltSrch"
 								>결과보기
 							</router-link>
 							<router-link v-if="isOper" to="/ses/rprt/workCharEvlRprt"
@@ -138,7 +148,7 @@ export default {
 							<router-link v-if="getComOrgId != 'DKH'" to="/ses/srvy/srvyGuide/JOB_STRS"
 								>평가하기
 							</router-link>
-							<router-link to="/ses/srvy/jobStrsEvlRsltSrch"
+							<router-link v-if="isCheck" to="/ses/srvy/jobStrsEvlRsltSrch"
 								>결과보기
 							</router-link>
 							<router-link v-if="isOper" to="/ses/rprt/jobStrsEvlRprt"

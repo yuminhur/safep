@@ -23,3 +23,5 @@ export const USER_ID = 'USER_ID';
 export const USER_NM = 'USER_NM';
 export const ROLE_CD = 'ROLE_CD';
 export const COMORG_ID = 'COMORG_ID';
+export const TITLE_CD = 'TITLE_CD';
+export const ORG_ID = 'ORG_ID';
