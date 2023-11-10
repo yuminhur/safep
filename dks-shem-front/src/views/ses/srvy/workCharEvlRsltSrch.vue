@@ -542,7 +542,7 @@ export default {
 								} else {
 									// $this.noData = '조회된 데이터가 없습니다.' + DateUtil.getCurrDateTime('YYYY-MM-DD  HH시mm분ss초');
 									//안전환경기획팀 또는 팀장만 데이터 조회가능
-									if (SessionUtil.getUserInfo().orgId == 'DKS50143379'  || titleCd == 'DKS2100' ) {
+									if (SessionUtil.getUserInfo().orgId == 'DKS50143379'  || SessionUtil.getUserInfo().titleCd == 'DKS2100' ) {
 										$this.noData = '조회된 데이터가 없습니다.';
 									} else {
 										$this.noData = '조회 권한이 없습니다.';
