@@ -488,7 +488,8 @@ export default {
 							$this.rsltDataList = [];
 							$this.noData = '';
 							if (response.data['rtnCd'] == '00') {
-								if (
+
+ 								if (
 									response.data['rtnData'] &&
 									response.data['rtnData']['rsltDataList'].length > 0
 								) {
@@ -556,7 +557,7 @@ export default {
 			let $this = this;
 
 			//안전기획팀을 제외하고 해당 팀만 결과를 볼수 있음 
-			if ($this.params.orgId != 'DKS50143379') {
+			if (SessionUtil.getUserInfo().orgId != 'DKS50143379' && SessionUtil.getUserInfo().userId != 'she.cmn') {
 				if ($this.params.orgId != node.orgId && $this.params.orgId != node.key) {
 					alert("담당 팀 결과만 볼수 있습니다.");
 					return false;
