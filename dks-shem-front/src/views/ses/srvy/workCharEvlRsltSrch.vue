@@ -484,7 +484,7 @@ export default {
 			);
 		}, 
 		searchWorkCharEvlRslt: function (clickYn) {
- 			let $this = this;
+  			let $this = this;
 
 			if ($this.srvyNmList.length == 0) {
 				return false;
@@ -511,7 +511,11 @@ export default {
 			params.srvyNo = $this.selectedSrvyNm.key;
 			params.srvyPrcsStatCd = $this.selectedSrvyPrcsStat;
 
+			if (params.userId == 'she.cmn') {
+				params.userId = '';
+			}
 
+	 
 			//지주사전환.sujeong
 		 
 			//console.log(JSON.stringify(SessionUtil.getUserInfo()));
@@ -662,7 +666,7 @@ export default {
 			);
 		}, 
 		onNodeSelect: function (node) {
-
+			
 			// console.log(node);
 			let $this = this;
 

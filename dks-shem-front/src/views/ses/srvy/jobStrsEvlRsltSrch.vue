@@ -477,6 +477,11 @@ export default {
 			params.srvyNo = $this.selectedSrvyNm.key;
 			params.srvyPrcsStatCd = $this.selectedSrvyPrcsStat;
 
+			if (params.userId == 'she.cmn') {
+				params.userId = '';
+			}
+
+		 
 			if (WebUtil.isNotNull(params)) {
 				$this
 					.doPost(
