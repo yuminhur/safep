@@ -69,6 +69,12 @@
 			>
 		</div>
 	</div>
+	<PopModal
+		:is-open="showModal"
+		:source-params="params.title1"
+ 		@close="hidePopup()"
+	></PopModal>
+
 </template>
 
 <script>
@@ -76,12 +82,19 @@ import { SessionUtil } from '@/utils/sessionUtil.js';
 import { WebUtil } from '@/utils/webUtil.js';
 import { ComUtil } from '@/utils/commonUtil.js';
 import router from '@/router';
-
+import PopModal from '@/views/sample/layer/popupModal.vue';
 export default {
 	props: ['srvyDivCds'],
-
+	components: {
+		PopModal
+	},
 	data: function () {
 		return {
+			showModal: false,
+ 			params: {
+				title1: '평가 결과는 올바른 안전보건 정책수립에 참고 용도로만 활용되며, \n평가 결과에 대한 어떠한 불이익도 없습니다. \n \n실질적인 평가가 될 수 있도록 부탁드립니다.',
+ 			},
+
 			//설문_기본_정보
 			params: {
 				userId: '', //사용자_ID
@@ -113,11 +126,25 @@ export default {
 				cntcTelNo: '', //문의_전화_번호
 			},
 		};
-	},
+	}, 
 	methods: {
+
+		hidePopup: function () {
+ 			this.showModal = false;
+
+		},
+		showPopup: function (div) {
+			this.showModal = true;
+		},
+
+
 		init: function () {
 			let $this = this;
-			$this.initData();
+
+			$this.showPopup();
+ 
+ 			//alert("평가 결과는 올바른 안전보건 정책수립에 참고 용도로만 활용되며, \n평가 결과에 대한 어떠한 불이익도 없습니다. \n \n실질적인 평가가 될 수 있도록 부탁드립니다.")
+  			$this.initData();
 			$this.searchSrvyInfo();
  
 		},

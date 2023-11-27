@@ -363,10 +363,6 @@ export default {
 
 			//지주사전환.sujeong
 			params.comOrgId = this.userInfo.comOrgId;
-
-
-
-			console.log("params===="+JSON.stringify(params))
 			$this
 				.doPost('/ses/stnd/qustMng/searchQustInfo.ss', params)
 				.then(function (response) {

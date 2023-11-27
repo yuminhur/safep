@@ -1,22 +1,22 @@
 <template>
     <CustomModal ref="baseModal" :is-open="isOpen">
         <div class="modal-header">
-            팝업 타이틀
+            <!--팝업 타이틀-->
         </div>
 
         <div class="modal-body">
             <!-- <slot name="dialog-body"> default body </slot> -->
-            여기에는 뭔 내용을 넣을껍니다.
-            {{sourceParams}}
+             평가 결과는 올바른 안전보건 정책수립에 참고 용도로만 활용되며,<br>평가 결과에 대한 어떠한 불이익도 없습니다. <br><br>실질적인 평가가 될 수 있도록 부탁드립니다
         </div>
+        <br>
 
-        <div class="modal-footer">
-            <button class="modal-default-button" @click="close">닫기</button>
+           <div class="modal-footer">
+            <button class="btn_next_lg center" @click="close">확인</button>
         </div>
     </CustomModal>
 </template>
 
-<script>
+<script> 
 
 import CustomModal from '@/components/dialog/customModal.vue'
 
@@ -29,6 +29,7 @@ export default {
     ],
     data: function() {
         return {
+            sourceParams: '',
         }
     },
     methods: {
