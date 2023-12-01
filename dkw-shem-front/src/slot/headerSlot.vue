@@ -90,7 +90,7 @@ export default {
 		<nav>
 			<div class="t1200">
 				<ul class="menu">
-					<li @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
+					<li @mouseenter="onMouseEnter" @mouseleave="onMouseLeave" style="display:none;">
 						<a href="#">안전신문고</a>
 						<div class="sub_menu" v-if="isLogin">
 							<router-link v-if="getComOrgId != 'DKH'" :to="{ name: 'ProposalRegister' }">
