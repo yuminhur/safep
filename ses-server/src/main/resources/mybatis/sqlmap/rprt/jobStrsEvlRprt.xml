@@ -3,6 +3,15 @@
 
 <mapper namespace = "rprt.jobStrsEvlRprt">
 
+
+   <select id="getComOrgId" resultType="String">
+  		SELECT  
+  			COM_ORG_ID
+		FROM    SHEM_MAIN.ORG_PERSON A
+ 		WHERE   1 = 1 	AND SOCIAL_PER_ID = #{userId} 
+ 
+   </select>
+   
    <!--직무스트레스평가리포트 조회-->
    <sql id = "search">   
 	   WITH EMP_INFO AS
