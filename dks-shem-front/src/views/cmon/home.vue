@@ -25,6 +25,16 @@ export default {
 			return this.$store.getters.roleCd === 'PTN';
 		},
 
+		isOper() {
+			return (
+				this.$store.getters.roleCd === 'SYS' ||
+				this.$store.getters.roleCd === 'OPER'
+			);
+		},
+		isSys() {
+			return this.$store.getters.roleCd === 'SYS';
+		},
+		
 		userInfo() {
 			return SessionUtil.getUserInfo();
 		},
@@ -120,7 +130,7 @@ export default {
 <template>
 	<div class="t1200 cont_s center">
 		<ul class="main_menu">
-			<li>
+			<li v-if="isSys || isOper" >
 				<div>안전신문고</div>
 				<div>작업환경 속 위험요인을 신고해주세요</div>
 				<img src="@/static/img/custom/menu3.png" class="logo" />
