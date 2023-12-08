@@ -41,13 +41,17 @@ export default {
 
 		getComOrgId() {
 			return this.$store.getters.comOrgId;
-		}
+		},
+
+		getUserId() {
+			return this.$store.getters.userId;
+		},
 
 	},
 	mounted() {
 		this.init();
 	},
-	methods: {
+	methods: { 
 		async init() {
 			this.params.userId = this.$route.params.userId;
 			if (this.WebUtil.isNotNull(this.params.userId)) {
@@ -130,7 +134,7 @@ export default {
 <template>
 	<div class="t1200 cont_s center">
 		<ul class="main_menu">
-			<li v-if="isSys || isOper"  >
+			<li v-if="isSys || isOper || getUserId == 'giyoon.chun.ptn'" >
 				<div>안전신문고</div>
 				<div>작업환경 속 위험요인을 신고해주세요</div>
 				<img src="@/static/img/custom/menu3.png" class="logo" />
