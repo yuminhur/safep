@@ -2,14 +2,44 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <mapper namespace="shem.main">
-  
-    <delete id="deleteOrgJobtitleSortMapping">
+	<!--<insert id="insertBatchLog">
+		<selectKey keyProperty="batchSeq" resultType="int" order="BEFORE">
+			SELECT SHEM_MAIN.SEQ_ESG_BATCH.NEXTVAL FROM DUAL
+		</selectKey>
+		
+		INSERT INTO SHEM_MAIN.TB_SHEM_ESG_BATCH
+	    (
+	     	BATCH_SEQ,
+	     	BATCH_NM,
+	     	BATCH_EXEC_TYPE,
+	     	BATCH_STATUS,
+	     	BATCH_RESULT,
+	     	BATCH_TYPE,
+	     	REMARK,
+	     	CREATE_ID,
+	     	UPDATE_ID 
+	    )
+	    VALUES
+	    (
+	         #{batchSeq}
+	        ,#{batchNm}
+	        ,#{batchExecType}
+	        ,#{batchStatus}
+	        ,#{batchResult}
+	        ,#{batchType}
+	        ,#{remark}
+	        ,#{createId}
+	        ,#{updateId}
+	    )
+	</insert>-->
+
+	<delete id="deleteOrgJobtitleSortMapping">
     DELETE
     FROM   SHEM_MAIN.ORG_JOBTITLE_SORT_MAPPING
     WHERE  1 = 1
     </delete>
-    
-    <insert id="insertOrgJobtitleSortMapping" parameterType="MybatisMap">
+
+	<insert id="insertOrgJobtitleSortMapping" parameterType="MybatisMap">
     INSERT INTO SHEM_MAIN.ORG_JOBTITLE_SORT_MAPPING
     (
          TITLE_CODE
@@ -25,14 +55,14 @@
         ,#{remark}
     )
     </insert>
-    
-    <delete id="deleteOrgJoblevelSortMapping">
+
+	<delete id="deleteOrgJoblevelSortMapping">
     DELETE
     FROM   SHEM_MAIN.ORG_JOBLEVEL_SORT_MAPPING
     WHERE  1 = 1
     </delete>
-    
-    <insert id="insertOrgJoblevelSortMapping">
+
+	<insert id="insertOrgJoblevelSortMapping">
     INSERT INTO SHEM_MAIN.ORG_JOBLEVEL_SORT_MAPPING
     (
          LEVEL_CODE
@@ -48,14 +78,14 @@
         ,#{remark}   
     )
     </insert>
-    
-    <delete id="deleteOrgJobtitle">
+
+	<delete id="deleteOrgJobtitle">
     DELETE
     FROM   SHEM_MAIN.ORG_JOBTITLE
     WHERE  1 = 1
     </delete>
-    
-    <insert id="insertOrgJobtitle">
+
+	<insert id="insertOrgJobtitle">
     INSERT INTO SHEM_MAIN.ORG_JOBTITLE
     (
          TITLE_CODE
@@ -81,14 +111,14 @@
         ,#{teamMgrYn}   
     )
     </insert>
-    
-    <delete id="deleteOrgJobposition">
+
+	<delete id="deleteOrgJobposition">
     DELETE
     FROM   SHEM_MAIN.ORG_JOBPOSITION
     WHERE  1 = 1
     </delete>
-    
-    <insert id="insertOrgJobposition">
+
+	<insert id="insertOrgJobposition">
     INSERT INTO SHEM_MAIN.ORG_JOBPOSITION
     (
          PSTN_CODE
@@ -114,14 +144,14 @@
         ,#{sortKey}
     )
     </insert>
-    
-    <delete id="deleteOrgAdditionaljob">
+
+	<delete id="deleteOrgAdditionaljob">
     DELETE
     FROM   SHEM_MAIN.ORG_ADDITIONALJOB
     WHERE  1 = 1
     </delete>
-    
-    <insert id="insertOrgAdditionaljob">
+
+	<insert id="insertOrgAdditionaljob">
     INSERT INTO SHEM_MAIN.ORG_ADDITIONALJOB
     (
          AJ_ID
@@ -149,14 +179,14 @@
         ,#{unitName}
     )
     </insert>
-    
-    <delete id="deleteOrgUnit">
+
+	<delete id="deleteOrgUnit">
     DELETE
     FROM   SHEM_MAIN.ORG_UNIT
     WHERE  1 = 1
     </delete>
-    
-    <insert id="insertOrgUnit">
+
+	<insert id="insertOrgUnit">
     INSERT INTO SHEM_MAIN.ORG_UNIT
     (
          ORG_ID
@@ -195,13 +225,13 @@
 	 )
     </insert>
 
-    <delete id="deleteOrgPerson">
+	<delete id="deleteOrgPerson">
     DELETE
     FROM   SHEM_MAIN.ORG_PERSON
     WHERE  1 = 1
     </delete>
 
-    <insert id="insertOrgPerson">
+	<insert id="insertOrgPerson">
     INSERT INTO SHEM_MAIN.ORG_PERSON
     (
          SOCIAL_PER_ID      
@@ -257,8 +287,8 @@
         ,SYSDATE
 	 )
     </insert>
-    
-    <delete id="deleteTbShemUserRole">
+
+	<delete id="deleteTbShemUserRole">
     DELETE
     FROM   SHEM_MAIN.TB_SHEM_USER_ROLE
     WHERE  ROLE_CD NOT IN ('SYS', 'PRPS_OBSERVER')
@@ -288,7 +318,7 @@
 	AND     COM_ORG_ID  = 'DKS'
     AND     MEM_TYPE_CD = 'EMP'
 	</insert>-->
-	
+
 	<insert id="saveOperTbShemUserRole">
 	INSERT INTO SHEM_MAIN.TB_SHEM_USER_ROLE
 	(
@@ -311,11 +341,11 @@
 	AND     USAGE_STATE = 'A'
 	AND     (COM_ORG_ID  = 'DKH' OR COM_ORG_ID  = 'DKS' OR COM_ORG_ID  = 'DKW')
     AND     MEM_TYPE_CD = 'EMP'
-    OR	(SOCIAL_PER_ID ='JaeIk.Kim' OR SOCIAL_PER_ID ='JunYoung.Jang')
+    OR	(SOCIAL_PER_ID ='JaeIk.Kim' OR SOCIAL_PER_ID ='JunYoung.Jang' OR SOCIAL_PER_ID ='chunsik.hong')
     
 	</insert>
-	
-	
+
+
 	<insert id="saveSoperTbShemUserRole">
 	INSERT INTO SHEM_MAIN.TB_SHEM_USER_ROLE
 	(
@@ -361,8 +391,8 @@
 	FROM    TMP
 	WHERE   1 = 1
 	</insert>
-	
-	
+
+
 	<!-- //23.02.14. sujeong.지주사 전환 
 	<insert id="saveSoperTbShemUserRole">
 	INSERT INTO SHEM_MAIN.TB_SHEM_USER_ROLE
@@ -491,7 +521,7 @@
                       WHERE  USER_ID = A.SOCIAL_PER_ID)
 	</insert>
 	-->
-	
+
 	<insert id="savePtnTbShemUserRole">
     INSERT INTO SHEM_MAIN.TB_SHEM_USER_ROLE
     (
@@ -518,7 +548,7 @@
                       FROM   SHEM_MAIN.TB_SHEM_USER_ROLE
                       WHERE  USER_ID = A.SOCIAL_PER_ID)
 	</insert>
-	
+
 
 	<insert id="saveVipTbShemUserRole">
     INSERT INTO SHEM_MAIN.TB_SHEM_USER_ROLE
