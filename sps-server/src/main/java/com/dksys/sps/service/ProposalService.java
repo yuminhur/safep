@@ -17,6 +17,9 @@ public interface ProposalService {
     Map<String, String> getAppInfo();
 
     void register(Map<String, Object> paramMap, MultipartFile[] images, MultipartFile[] actionImages) throws BizException;
+   
+    //게시글 수정
+    void updater(Map<String, Object> paramMap, MultipartFile[] images, MultipartFile[] actionImages) throws BizException;
 
     //파일 다운로드
  	Map<String, Object> getFileInfo(Map<String, Object> paramMap) throws BizException;

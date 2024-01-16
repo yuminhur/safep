@@ -288,10 +288,56 @@
 			#{proposalSeq}, #{typeCd}, #{orderNo}, #{serverFilePath}, #{serverFileNm}, #{sessionUserId}
 		)
 	</insert>
+	
+	<!--신고 수정-->
+	<update id="updater">
+		UPDATE SHEM_SAFETY.PROPOSAL 
+			SET
+				USER_ID = #{sessionUserId}, 
+				USER_NM = #{sessionUserNm}, 
+				EMP_NO = #{empNo},
+				COM_ORG_ID = #{comOrgId}, 
+				ORG_ID = #{orgId}, 
+				ORG_NM = #{orgNm}, 
+				EMAIL = #{email}, 
+				STATUS_CD = #{statusCd},
+				TEAM_NM = #{teamNm}, 
+				CONTACT_NUMBER = #{contactNumber}, 
+				PRPS_TYPE_CD = #{prpsTypeCd}, 
+				PLACE1_CD = #{place1Cd},
+				PLACE2_CD = #{place2Cd}, 
+				PLACE_DETAIL = #{placeDetail}, 
+				TITLE = #{title}, 
+				CONTENT = #{content},
+				SELF_ACTION_YN = #{selfActionYn},
+				SAFETY_TEAM_ORG_ID = #{safetyTeamOrgId}, 
+				SAFETY_TEAM_ORG_NM = #{safetyTeamOrgNm},
+				ACTION_ORG_ID = #{actionOrgId}, 
+				ACTION_ORG_NM = #{actionOrgNm},
+			    ACTION_USER_ID = #{actionUserId}, 
+			    ACTION_USER_NM = #{actionUserNm}, 
+			    ACTION_DT = #{actionDt}, 
+			    ACTION_CONTENT = #{actionContent},
+			    REG_DT =CURRENT_TIMESTAMP,
+			    CREATE_ID = #{sessionUserId}
+		WHERE	PROPOSAL_SEQ = #{proposalSeq}	
+	</update>
+	
+	<!--신고 수정 이미지-->
+	<update id="updaterImage">
+		UPDATE	SHEM_SAFETY.PROPOSAL_IMAGE 
+			SET
+				TYPE_CD = #{typeCd}, 
+				ORDER_NO = #{orderNo}, 
+				SERVER_FILE_PATH = #{serverFilePath}, 
+				SERVER_FILE_NM = #{serverFileNm}, 
+				CREATE_ID = #{sessionUserId}
+		WHERE	PROPOSAL_SEQ = #{proposalSeq}
+	</update>
 
-	<insert id="deleteImage">
+	<delete id="deleteImage">
 		DELETE FROM SHEM_SAFETY.PROPOSAL_IMAGE WHERE PROPOSAL_SEQ = #{proposalSeq} AND TYPE_CD = #{typeCd}
-	</insert>
+	</delete>
 
 	<!-- 나의 신고 현황 > 진행스텝 현황 조회 -->
 	<select id="getStepStatus" resultType="MybatisMap">
@@ -306,7 +352,7 @@
  			    	<choose>
 			    		<when test=' comOrgId == "DKS"'>
 			    			<choose>
-			    				<when test="place1Cd == 'ALL'">
+			    				<when test='place1Cd=="ALL"'>
 			    					AND PLACE1_CD IN ('0001','1200','1300','1400','1500')
 			    				</when>
 								<when test="place1Cd != null and place1Cd != ''">
@@ -320,7 +366,7 @@
 			    		</when> 
 			    		<when test=' comOrgId == "DKW"'>
 			    			<choose>
-			    				<when test="place1Cd == 'ALL'">
+			    				<when test='place1Cd=="ALL"'>
 			    					AND PLACE1_CD IN ('1600','1800')
 			    				</when>
 				    			<when test="place1Cd != null and place1Cd != '' and place1Cd != '0001'">
@@ -338,7 +384,7 @@
  				</when>	
  				<when test='comOrgId == "DKH"'>
  					<choose>
-	    				<when test="place1Cd == 'ALL'">
+	    				<when test='place1Cd=="ALL"'>
 	    					AND PLACE1_CD IN ('0001','1200','1300','1400','1500','1600','1800')    				
 	    				</when>	
 	    				<otherwise>
@@ -347,9 +393,14 @@
  					</choose>
  				</when>	
  				<otherwise>
-					<if test="place1Cd != null and place1Cd != ''">
-						AND PLACE1_CD = #{place1Cd}
-					</if>
+					<choose>
+	    				<when test='place1Cd=="ALL"'>
+	    					AND PLACE1_CD IN ('0001','1200','1300','1400','1500','1600','1800')    				
+	    				</when>	
+	    				<otherwise>
+	    					AND PLACE1_CD = #{place1Cd}
+	    				</otherwise>				
+ 					</choose>
 					<if test="place1Nm != null and place1Nm != ''">
 						AND GETCDNM('PLACE1_CD', P.PLACE1_CD) LIKE '%' || #{place1Nm} || '%'
 					</if>
@@ -357,7 +408,7 @@
  			</choose>
 
 		) P
-		<where>
+		<where> 
 			<choose>
 				<!-- 전체 신고 현황 -->
 				<when test='comOrgId == "DKH"'>
@@ -593,7 +644,7 @@
 				    	<choose>
 				    		<when test=' comOrgId == "DKS"'>
 				    			<choose>
-				    				<when test="place1Cd == 'ALL'">
+				    				<when test='place1Cd=="ALL"'>
 				    					AND P.PLACE1_CD IN ('0001','1200','1300','1400','1500')
 				    				</when>
 					    			<when test="place1Cd != null and place1Cd != ''">
@@ -606,7 +657,7 @@
  				    		</when> 
 				    		<when test=' comOrgId == "DKW"'>	
 				    			<choose>
-				    				<when test="place1Cd == 'ALL'">
+				    				<when test='place1Cd=="ALL"'>
 				    					AND P.PLACE1_CD IN ('1600','1800')
 				    				</when>
 					    			<when test="place1Cd != null and place1Cd != '' and place1Cd != '0001'">
@@ -624,7 +675,7 @@
 	 				</when>	
 	 				<when test='comOrgId == "DKH"'>
 	 					<choose>
-		    				<when test="place1Cd == 'ALL'">
+		    				<when test='place1Cd=="ALL"'>
 		    					AND P.PLACE1_CD IN ('0001','1200','1300','1400','1500','1600','1800')    				
 		    				</when>	
 		    				<otherwise>
@@ -633,9 +684,14 @@
 	 					</choose>
 	 				</when>
 	 				<otherwise>
-						<if test="place1Cd != null and place1Cd != ''">
-							AND P.PLACE1_CD = #{place1Cd}
-						</if>
+						<choose>
+		    				<when test='place1Cd=="ALL"'>
+		    					AND P.PLACE1_CD IN ('0001','1200','1300','1400','1500','1600','1800')    				
+		    				</when>	
+		    				<otherwise>
+		    					AND P.PLACE1_CD = #{place1Cd}
+		    				</otherwise>				
+	 					</choose>
 						<if test="place1Nm != null and place1Nm != ''">
 							AND GETCDNM('PLACE1_CD', P.PLACE1_CD) LIKE '%' || #{place1Nm} || '%'
 						</if>
@@ -733,6 +789,8 @@
 				GETCDNM('PRPS_STEP_CD', GET_PRPS_STEP_CD(P.STATUS_CD)) AS STEP_NM,
 				CASE WHEN P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt;= '0300' AND P.USER_ID = #{sessionUserId} THEN 'Y' ELSE 'N'
 				END AS WITHDRAW_BTN_YN,
+				CASE WHEN P.STATUS_CD &gt;= '0200' AND P.STATUS_CD &lt;= '0300' AND P.USER_ID = #{sessionUserId} THEN 'Y' ELSE 'N'
+				END AS UPDATE_BTN_YN,
 				CASE WHEN /* P.STATUS_CD = '9010' AND */ #{sessionIsSafetyEnvHeadTeam} = 1 THEN 'Y' ELSE 'N'
 				END AS DELETE_BTN_YN,
 				<choose>

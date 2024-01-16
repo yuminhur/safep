@@ -1,7 +1,7 @@
 package com.dksys.sps.service;
 
 import com.dksys.sps.exception.BizException;
- 
+
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.BufferedReader;
@@ -44,9 +44,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 
-
 import com.dksys.sps.constants.TeamInfo;
-
 
 @Log4j2
 @RequiredArgsConstructor
@@ -60,12 +58,10 @@ public class ProposalServiceImpl implements ProposalService {
 	private SqlSessionTemplate mainDao;
 
 	private final FileService fileService;
-	
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
-	
-	 private final String SYS_DIV = System.getProperty("spring.profiles.active");
 
+	private final String SYS_DIV = System.getProperty("spring.profiles.active");
 
 	// 모바일 앱 > 버전 조회 API
 	public Map<String, String> getAppInfo() {
@@ -74,316 +70,270 @@ public class ProposalServiceImpl implements ProposalService {
 				.collect(Collectors.toMap((m) -> (String) m.get("name"), (m) -> (String) m.get("value")));
 		return map;
 	}
-	
+
 	@Override
-	public Map<String, Object> getFileInfo(Map<String, Object> paramMap) throws BizException{
-		return this.dao.selectOne("proposal.getFileInfo",paramMap);
+	public Map<String, Object> getFileInfo(Map<String, Object> paramMap) throws BizException {
+		return this.dao.selectOne("proposal.getFileInfo", paramMap);
 	};
-	
- 
-    
-    
-     
 
-    //댓글 등록
-    @Override
-    public void registerComment(Map<String, Object> paramMap, MultipartFile[] files, MultipartFile[] images) throws BizException {
-    	
-    	 String userId = (String) paramMap.get("userId");
-    	 String proposalSeq = (String) paramMap.get("proposalSeq");
-    	 //String state = (String) paramMap.get("state");
-    	 
-    	 
-    	 this.dao.insert("proposal.registerComment", paramMap);
-    	 long commentSeq = Long.valueOf(paramMap.get("newSeq").toString());
+	// 댓글 등록
+	@Override
+	public void registerComment(Map<String, Object> paramMap, MultipartFile[] files, MultipartFile[] images)
+			throws BizException {
 
-    	 
-    	 
-		if (images != null && images.length > 0) {					
-			//파일, 이미지 등록 구분   
+		String userId = (String) paramMap.get("userId");
+		String proposalSeq = (String) paramMap.get("proposalSeq");
+		// String state = (String) paramMap.get("state");
+
+		this.dao.insert("proposal.registerComment", paramMap);
+		long commentSeq = Long.valueOf(paramMap.get("newSeq").toString());
+
+		if (images != null && images.length > 0) {
+			// 파일, 이미지 등록 구분
 			List<Map<String, Object>> imageList = this.fileService.uploadImages(images);
 
 			for (Map<String, Object> map : imageList) {
 				map.put("commentSeq", commentSeq);
 				map.put("proposalSeq", proposalSeq);
- 				map.put("userId", userId);
- 				map.put("state", "I");
- 				
-				dao.insert("proposal.registerCommentFile", map);
-			}		 
-		}
-    
-	      
-		/*if (files != null && files.length > 0) {				
-			//파일, 파일 등록 구분   
-			List<Map<String, Object>> fileList = this.fileService.uploadFiles(files);
+				map.put("userId", userId);
+				map.put("state", "I");
 
-			for (Map<String, Object> map : fileList) {
-				map.put("commentSeq", commentSeq);
-				map.put("proposalSeq", proposalSeq);
- 				map.put("userId", userId);
- 				map.put("state", "F");
- 				
 				dao.insert("proposal.registerCommentFile", map);
 			}
-		}*/
-		
-		
-    }
-    
-    //댓글 수정
-    @Override
-    public void updateComment(Map<String, Object> paramMap, MultipartFile[] files, MultipartFile[] images) throws BizException{
-    	
-    	String userId = (String) paramMap.get("userId");
-	   	String commentSeq = (String) paramMap.get("commentSeq");
-	   	String proposalSeq = (String) paramMap.get("proposalSeq");
-	   	
-	   	this.dao.update("proposal.updateComment", paramMap);
-   	 
-	   	//이미지 선삭제처리 
-	   	this.dao.delete("proposal.deleteCommentFile", paramMap);
-	   	
-	   	
-		if (images != null && images.length > 0) {					
-			//파일, 이미지 등록 구분   
+		}
+
+		/*
+		 * if (files != null && files.length > 0) { //파일, 파일 등록 구분 List<Map<String,
+		 * Object>> fileList = this.fileService.uploadFiles(files);
+		 * 
+		 * for (Map<String, Object> map : fileList) { map.put("commentSeq", commentSeq);
+		 * map.put("proposalSeq", proposalSeq); map.put("userId", userId);
+		 * map.put("state", "F");
+		 * 
+		 * dao.insert("proposal.registerCommentFile", map); } }
+		 */
+
+	}
+
+	// 댓글 수정
+	@Override
+	public void updateComment(Map<String, Object> paramMap, MultipartFile[] files, MultipartFile[] images)
+			throws BizException {
+
+		String userId = (String) paramMap.get("userId");
+		String commentSeq = (String) paramMap.get("commentSeq");
+		String proposalSeq = (String) paramMap.get("proposalSeq");
+
+		this.dao.update("proposal.updateComment", paramMap);
+
+		// 이미지 선삭제처리
+		this.dao.delete("proposal.deleteCommentFile", paramMap);
+
+		if (images != null && images.length > 0) {
+			// 파일, 이미지 등록 구분
 			List<Map<String, Object>> imageList = this.fileService.uploadImages(images);
 
 			for (Map<String, Object> map : imageList) {
 				map.put("commentSeq", commentSeq);
 				map.put("proposalSeq", proposalSeq);
-  				map.put("userId", userId);
- 				map.put("state", "I");
- 				dao.insert("proposal.registerCommentFile", map);
- 				
-				//dao.update("proposal.updateCommentFile", map);
- 			}		 
+				map.put("userId", userId);
+				map.put("state", "I");
+				dao.insert("proposal.registerCommentFile", map);
+
+				// dao.update("proposal.updateCommentFile", map);
+			}
 		}
-		
-		
-    };
 
-    
-    //대댓글 수정 
-    @Override
-    public void updateReply(Map<String, Object> paramMap, MultipartFile[] files, MultipartFile[] images) throws BizException{
-    	
-    	String userId = (String) paramMap.get("userId");
-	   	String replySeq = (String) paramMap.get("replySeq");
-	    String proposalSeq = (String) paramMap.get("proposalSeq");
-	    
-	   	this.dao.insert("proposal.updateReply", paramMap);
-	   	
-		//이미지 선삭제처리 
-	   	this.dao.delete("proposal.deleteReplyFile", paramMap);
-	   	
-	   	
-   	
-	   	if (images != null && images.length > 0) {			
- 			List<Map<String, Object>> imageList = this.fileService.uploadImages(images);
+	};
 
- 			for (Map<String, Object> map : imageList) {
-  				map.put("replySeq", replySeq);
- 				map.put("proposalSeq", proposalSeq);
-  				map.put("userId", userId);
-  				map.put("state", "I");
-  				dao.insert("proposal.registerReplyFile", map);
-  				
- 				//dao.update("proposal.updateReplyFile", map);
- 			}
-	 	}
-	 
-	 
-   	
-	   	
-    };
+	// 대댓글 수정
+	@Override
+	public void updateReply(Map<String, Object> paramMap, MultipartFile[] files, MultipartFile[] images)
+			throws BizException {
 
-    
-    
-    
-    
-    
-    
-    
-    //대댓글 등록 
-    @Override
-    public void registerReply(Map<String, Object> paramMap, MultipartFile[] files, MultipartFile[] images) throws BizException {
-    	
-    	 String userId = (String) paramMap.get("userId");
-    	 String commentSeq = (String) paramMap.get("commentSeq");
-    	 String proposalSeq = (String) paramMap.get("proposalSeq");
-    	 //String state = (String) paramMap.get("state");
-    	 
-    	 this.dao.insert("proposal.registerReply", paramMap);
-    	 long replySeq = Long.valueOf(paramMap.get("newSeq").toString());
+		String userId = (String) paramMap.get("userId");
+		String replySeq = (String) paramMap.get("replySeq");
+		String proposalSeq = (String) paramMap.get("proposalSeq");
 
-    	 
-    	 if (images != null && images.length > 0) {			
- 			List<Map<String, Object>> imageList = this.fileService.uploadImages(images);
+		this.dao.insert("proposal.updateReply", paramMap);
 
- 			for (Map<String, Object> map : imageList) {
- 				map.put("commentSeq", commentSeq);
- 				map.put("replySeq", replySeq);
- 				map.put("proposalSeq", proposalSeq);
-  				map.put("userId", userId);
-  				map.put("state", "I");
-  				
- 				dao.insert("proposal.registerReplyFile", map);
- 			}
-	 	}
-    	 
-	 
-		/*if (files != null && files.length > 0) {			
-			List<Map<String, Object>> fileList = this.fileService.uploadFiles(files);
+		// 이미지 선삭제처리
+		this.dao.delete("proposal.deleteReplyFile", paramMap);
 
-			for (Map<String, Object> map : fileList) {
+		if (images != null && images.length > 0) {
+			List<Map<String, Object>> imageList = this.fileService.uploadImages(images);
+
+			for (Map<String, Object> map : imageList) {
+				map.put("replySeq", replySeq);
+				map.put("proposalSeq", proposalSeq);
+				map.put("userId", userId);
+				map.put("state", "I");
+				dao.insert("proposal.registerReplyFile", map);
+
+				// dao.update("proposal.updateReplyFile", map);
+			}
+		}
+
+	};
+
+	// 대댓글 등록
+	@Override
+	public void registerReply(Map<String, Object> paramMap, MultipartFile[] files, MultipartFile[] images)
+			throws BizException {
+
+		String userId = (String) paramMap.get("userId");
+		String commentSeq = (String) paramMap.get("commentSeq");
+		String proposalSeq = (String) paramMap.get("proposalSeq");
+		// String state = (String) paramMap.get("state");
+
+		this.dao.insert("proposal.registerReply", paramMap);
+		long replySeq = Long.valueOf(paramMap.get("newSeq").toString());
+
+		if (images != null && images.length > 0) {
+			List<Map<String, Object>> imageList = this.fileService.uploadImages(images);
+
+			for (Map<String, Object> map : imageList) {
 				map.put("commentSeq", commentSeq);
 				map.put("replySeq", replySeq);
 				map.put("proposalSeq", proposalSeq);
- 				map.put("userId", userId);
- 				map.put("state", "F");
- 				
+				map.put("userId", userId);
+				map.put("state", "I");
+
 				dao.insert("proposal.registerReplyFile", map);
 			}
-		}*/
-		
-    }
-    
-     
-    
-    
-    //좋아요 기능
-    @Override
-	public Map<String, Object> addLike(Map<String, Object> paramMap) throws BizException{
-    	int cnt = dao.selectOne("proposal.getLike", paramMap);
+		}
 
-   	 	Map<String, Object> returnMap = new HashMap<>();
-   	 
-    	if(cnt > 0 ) {
-    		
-    		if(cnt == 1) {
-    			returnMap.put("status", cnt); 
-    		}else {
-    			returnMap.put("status", "실패"); 
-    		}    		
-    	}else {
-    		dao.insert("proposal.addLike", paramMap);
-    		returnMap.put("status","성공");
-    		
-    	}
+		/*
+		 * if (files != null && files.length > 0) { List<Map<String, Object>> fileList =
+		 * this.fileService.uploadFiles(files);
+		 * 
+		 * for (Map<String, Object> map : fileList) { map.put("commentSeq", commentSeq);
+		 * map.put("replySeq", replySeq); map.put("proposalSeq", proposalSeq);
+		 * map.put("userId", userId); map.put("state", "F");
+		 * 
+		 * dao.insert("proposal.registerReplyFile", map); } }
+		 */
+
+	}
+
+	// 좋아요 기능
+	@Override
+	public Map<String, Object> addLike(Map<String, Object> paramMap) throws BizException {
+		int cnt = dao.selectOne("proposal.getLike", paramMap);
+
+		Map<String, Object> returnMap = new HashMap<>();
+
+		if (cnt > 0) {
+
+			if (cnt == 1) {
+				returnMap.put("status", cnt);
+			} else {
+				returnMap.put("status", "실패");
+			}
+		} else {
+			dao.insert("proposal.addLike", paramMap);
+			returnMap.put("status", "성공");
+
+		}
 		return returnMap;
-    	 
-    };
-   
-    //좋아요 삭제 기능
-    @Override
-   	public Map<String, Object> deleteFeel(Map<String, Object> paramMap) throws BizException{
-    	int cnt = 0;
-    	cnt = dao.delete("proposal.deleteFeel", paramMap);
-    	Map<String, Object> returnMap = new HashMap<>();
-    	
-    	if(cnt > 0) {
-    		returnMap.put("status", "성공");
-    	}else {
-    		returnMap.put("status", "실패");
-    	}
-    	return returnMap;
-    };
-  
-    
-    
-    
-    //댓글 삭제 기능
-    @Override
-	public Map<String, Object> deleteReply(Map<String, Object> paramMap) throws BizException{
-    	
-    	String condition = (String) paramMap.get("str");
-    	int cnt = 0;	
-    	if(condition.equals("comment")) {
-    		//댓글
-    		cnt = dao.update("proposal.deleteComment", paramMap);	
-    		
-    		if(cnt >0 ) {
-    			//대댓글 지우기
-    			cnt = dao.update("proposal.deleteReplys", paramMap);
-    		}
-    		
-    		//댓글 파일 지우기
-        	dao.delete("proposal.commentDeleteFiles", paramMap);
-        	
-        	
-        	
-    	}else {
-    		//대댓글 지우기
-    		cnt = dao.update("proposal.deleteReply", paramMap);		
-    		
-    		//댓글 파일 지우기
-        	dao.delete("proposal.replyDeleteFiles", paramMap);
-        	
-        	
-    	}
 
-    	
- 	 	Map<String, Object> returnMap = new HashMap<>();
- 	 	returnMap.put("status", "성공");
-    	return returnMap;
-    };
-    
-    
- 
-    
-     
-    // 신고 등록
-    @Override
-    public void register(Map<String, Object> paramMap, MultipartFile[] images, MultipartFile[] actionImages) throws BizException {
-        String place1Cd = (String) paramMap.get("place1Cd");
-        String orgId = (String) paramMap.get("orgId");
+	};
+
+	// 좋아요 삭제 기능
+	@Override
+	public Map<String, Object> deleteFeel(Map<String, Object> paramMap) throws BizException {
+		int cnt = 0;
+		cnt = dao.delete("proposal.deleteFeel", paramMap);
+		Map<String, Object> returnMap = new HashMap<>();
+
+		if (cnt > 0) {
+			returnMap.put("status", "성공");
+		} else {
+			returnMap.put("status", "실패");
+		}
+		return returnMap;
+	};
+
+	// 댓글 삭제 기능
+	@Override
+	public Map<String, Object> deleteReply(Map<String, Object> paramMap) throws BizException {
+
+		String condition = (String) paramMap.get("str");
+		int cnt = 0;
+		if (condition.equals("comment")) {
+			// 댓글
+			cnt = dao.update("proposal.deleteComment", paramMap);
+
+			if (cnt > 0) {
+				// 대댓글 지우기
+				cnt = dao.update("proposal.deleteReplys", paramMap);
+			}
+
+			// 댓글 파일 지우기
+			dao.delete("proposal.commentDeleteFiles", paramMap);
+
+		} else {
+			// 대댓글 지우기
+			cnt = dao.update("proposal.deleteReply", paramMap);
+
+			// 댓글 파일 지우기
+			dao.delete("proposal.replyDeleteFiles", paramMap);
+
+		}
+
+		Map<String, Object> returnMap = new HashMap<>();
+		returnMap.put("status", "성공");
+		return returnMap;
+	};
+
+	// 신고 등록
+	@Override
+	public void register(Map<String, Object> paramMap, MultipartFile[] images, MultipartFile[] actionImages)
+			throws BizException {
+		String place1Cd = (String) paramMap.get("place1Cd");
+		String orgId = (String) paramMap.get("orgId");
 
 		String safetyTeamOrgId = null;
 		String safetyTeamOrgNm = null;
-		
- 
- 	    
-		
-		//지주사 전환.sujeong
+
+		// 지주사 전환.sujeong
 		switch (place1Cd) {
 		case "0001":
 			safetyTeamOrgId = TeamInfo.ORG_ID_HEAD.getValue();
 			safetyTeamOrgNm = TeamInfo.ORG_NAME_HEAD.getValue();
 			break;
 		case "1200":
-			//동국제강 - 포항 
+			// 동국제강 - 포항
 			safetyTeamOrgId = TeamInfo.ORG_ID_PO.getValue();
 			safetyTeamOrgNm = TeamInfo.ORG_NAME_PO.getValue();
 			break;
 		case "1300":
-			//동국제강 - 인천  
+			// 동국제강 - 인천
 			safetyTeamOrgId = TeamInfo.ORG_ID_IN.getValue();
 			safetyTeamOrgNm = TeamInfo.ORG_NAME_IN.getValue();
 			break;
 		case "1400":
-			//동국제강 - 신평
+			// 동국제강 - 신평
 			safetyTeamOrgId = TeamInfo.ORG_ID_SIN.getValue();
 			safetyTeamOrgNm = TeamInfo.ORG_NAME_SIN.getValue();
 			break;
-		case "1500": 
-			//동국제강 - 당진
+		case "1500":
+			// 동국제강 - 당진
 			safetyTeamOrgId = TeamInfo.ORG_ID_DANG.getValue();
 			safetyTeamOrgNm = TeamInfo.ORG_NAME_DANG.getValue();
 			break;
 		case "1600":
-			//동국씨엠 - 부산 
+			// 동국씨엠 - 부산
 			safetyTeamOrgId = TeamInfo.ORG_ID_BU.getValue();
 			safetyTeamOrgNm = TeamInfo.ORG_NAME_BU.getValue();
 			break;
-		case "1800": 
-			//동국씨엠 DKW50149869 -> DKW50149789 / -> Luxteel솔루션팀 장준영 부장 / 김재익 차장
+		case "1800":
+			// 동국씨엠 DKW50149869 -> DKW50149789 / -> Luxteel솔루션팀 장준영 부장 / 김재익 차장
 			safetyTeamOrgId = TeamInfo.ORG_ID_DO.getValue();
 			safetyTeamOrgNm = TeamInfo.ORG_NAME_DO.getValue();
 			break;
 		}
-		 
-	
+
 		paramMap.put("safetyTeamOrgId", safetyTeamOrgId);
 		paramMap.put("safetyTeamOrgNm", safetyTeamOrgNm);
 
@@ -402,21 +352,116 @@ public class ProposalServiceImpl implements ProposalService {
 				dao.insert("proposal.registerImage", map);
 			}
 		}
-		
-		boolean isAction = "Y".equals((String) paramMap.get("selfActionYn"));
-        if (isAction) {
-            if (actionImages != null && actionImages.length > 0) {
-                List<Map<String, Object>> imageList = this.fileService.uploadImages(actionImages);
-                for (Map<String, Object> map : imageList) {
-                    map.put("proposalSeq", seq);
-                    map.put("typeCd", "20");
-                    map.put("userId", paramMap.get("userId"));
 
-                    this.dao.insert("proposal.registerImage", map);
-                }
-            }
-        }
+		boolean isAction = "Y".equals((String) paramMap.get("selfActionYn"));
+		if (isAction) {
+			if (actionImages != null && actionImages.length > 0) {
+				List<Map<String, Object>> imageList = this.fileService.uploadImages(actionImages);
+				for (Map<String, Object> map : imageList) {
+					map.put("proposalSeq", seq);
+					map.put("typeCd", "20");
+					map.put("userId", paramMap.get("userId"));
+
+					this.dao.insert("proposal.registerImage", map);
+				}
+			}
+		}
 	}
+	
+	
+	// 신고 수정
+		@Override
+		public void updater(Map<String, Object> paramMap, MultipartFile[] images, MultipartFile[] actionImages)
+				throws BizException {
+			String place1Cd = (String) paramMap.get("place1Cd");
+			String orgId = (String) paramMap.get("orgId");
+
+			String safetyTeamOrgId = null;
+			String safetyTeamOrgNm = null;
+
+			// 지주사 전환.sujeong
+			switch (place1Cd) {
+			case "0001":
+				safetyTeamOrgId = TeamInfo.ORG_ID_HEAD.getValue();
+				safetyTeamOrgNm = TeamInfo.ORG_NAME_HEAD.getValue();
+				break;
+			case "1200":
+				// 동국제강 - 포항
+				safetyTeamOrgId = TeamInfo.ORG_ID_PO.getValue();
+				safetyTeamOrgNm = TeamInfo.ORG_NAME_PO.getValue();
+				break;
+			case "1300":
+				// 동국제강 - 인천
+				safetyTeamOrgId = TeamInfo.ORG_ID_IN.getValue();
+				safetyTeamOrgNm = TeamInfo.ORG_NAME_IN.getValue();
+				break;
+			case "1400":
+				// 동국제강 - 신평
+				safetyTeamOrgId = TeamInfo.ORG_ID_SIN.getValue();
+				safetyTeamOrgNm = TeamInfo.ORG_NAME_SIN.getValue();
+				break;
+			case "1500":
+				// 동국제강 - 당진
+				safetyTeamOrgId = TeamInfo.ORG_ID_DANG.getValue();
+				safetyTeamOrgNm = TeamInfo.ORG_NAME_DANG.getValue();
+				break;
+			case "1600":
+				// 동국씨엠 - 부산
+				safetyTeamOrgId = TeamInfo.ORG_ID_BU.getValue();
+				safetyTeamOrgNm = TeamInfo.ORG_NAME_BU.getValue();
+				break;
+			case "1800":
+				// 동국씨엠 DKW50149869 -> DKW50149789 / -> Luxteel솔루션팀 장준영 부장 / 김재익 차장
+				safetyTeamOrgId = TeamInfo.ORG_ID_DO.getValue();
+				safetyTeamOrgNm = TeamInfo.ORG_NAME_DO.getValue();
+				break;
+			}
+
+			paramMap.put("safetyTeamOrgId", safetyTeamOrgId);
+			paramMap.put("safetyTeamOrgNm", safetyTeamOrgNm);
+			this.dao.update("proposal.updater", paramMap);
+			
+			/*String proposalSeq = (String) paramMap.get("proposalSeq");
+			long seq =  Long.parseLong(proposalSeq);
+
+			log.debug("#### seq: {}", seq);*/
+
+			if (images != null && images.length > 0) {
+				 
+ 				paramMap.put("typeCd", "10");
+				dao.delete("proposal.deleteImage", paramMap);
+								
+				List<Map<String, Object>> imageList = this.fileService.uploadImages(images);
+				for (Map<String, Object> map : imageList) {
+					map.put("proposalSeq", paramMap.get("proposalSeq"));
+					map.put("typeCd", "10");
+					map.put("userId", paramMap.get("userId"));
+
+					dao.insert("proposal.registerImage", map);
+				}
+			}
+
+			boolean isAction = "Y".equals((String) paramMap.get("selfActionYn"));
+			if (isAction) {
+				if (actionImages != null && actionImages.length > 0) {
+					
+					paramMap.put("typeCd", "20");
+					dao.delete("proposal.deleteImage", paramMap);
+					
+					
+					List<Map<String, Object>> imageList = this.fileService.uploadImages(actionImages);
+					for (Map<String, Object> map : imageList) {
+						map.put("proposalSeq",  paramMap.get("proposalSeq"));
+						map.put("typeCd", "20");
+						map.put("userId", paramMap.get("userId"));
+
+						this.dao.insert("proposal.registerImage", map);
+					}
+				}
+			}
+		}
+		
+		
 
 	// 신고 현황 > 진행스텝 현황 조회
 	@Override
@@ -446,45 +491,42 @@ public class ProposalServiceImpl implements ProposalService {
 
 	// 신고 현황 > 상세 팝업 > 종아요 및 댓글 개수
 	@Override
-	public Map<String, Object> getDetailCnts(Map<String, Object> paramMap) throws BizException{
+	public Map<String, Object> getDetailCnts(Map<String, Object> paramMap) throws BizException {
 		Map<String, Object> detailCnts = dao.selectOne("proposal.getDetailCnts", paramMap);
 		return detailCnts;
 	}
-	
-	// 신고 현황 > 상세 팝업 > 댓글 리스트 
-	@Override
-	public List<Map<String, Object>> getCommentList(Map<String, Object> paramMap) throws BizException{
-		List<Map<String, Object>> getCommentList = dao.selectList("proposal.getCommentList", paramMap);
-		
- 	
-		for(int i =0; i < getCommentList.size(); i++) {
 
-			//String commentSeq 
+	// 신고 현황 > 상세 팝업 > 댓글 리스트
+	@Override
+	public List<Map<String, Object>> getCommentList(Map<String, Object> paramMap) throws BizException {
+		List<Map<String, Object>> getCommentList = dao.selectList("proposal.getCommentList", paramMap);
+
+		for (int i = 0; i < getCommentList.size(); i++) {
+
+			// String commentSeq
 			String commentSeq = String.valueOf(getCommentList.get(i).get("commentSeq"));
-			
-			//댓글의 이미지 리스트
+
+			// 댓글의 이미지 리스트
 			getCommentList.get(i).put("commentFiles", this.dao.selectList("proposal.getCommentFiles", commentSeq));
-			
-			//대댓글 개수 
-			int  replyCnt = dao.selectOne("proposal.getReplyCnt", commentSeq); 
+
+			// 대댓글 개수
+			int replyCnt = dao.selectOne("proposal.getReplyCnt", commentSeq);
 			getCommentList.get(i).put("replyCnt", replyCnt);
- 			
-			//신고 현황 > 상세 팝업 > 대댓글 리스트 
+
+			// 신고 현황 > 상세 팝업 > 대댓글 리스트
 			List<Map<String, Object>> getReplyList = dao.selectList("proposal.getReplyList", commentSeq);
 
-			//대댓글의 이미지 리스트
-			for(int j =0; j < getReplyList.size(); j++) {
-				
-				//String replySeq 
+			// 대댓글의 이미지 리스트
+			for (int j = 0; j < getReplyList.size(); j++) {
+
+				// String replySeq
 				String replySeq = String.valueOf(getReplyList.get(j).get("replySeq"));
-				//대댓글 이미지 리스트
-				getReplyList.get(j).put("replyFiles", this.dao.selectList("proposal.getReplyFiles",replySeq));
-				
-				
+				// 대댓글 이미지 리스트
+				getReplyList.get(j).put("replyFiles", this.dao.selectList("proposal.getReplyFiles", replySeq));
+
 			}
 			getCommentList.get(i).put("getReplyList", getReplyList);
-			
-			
+
 		}
 		return getCommentList;
 	}
@@ -494,7 +536,7 @@ public class ProposalServiceImpl implements ProposalService {
 	public List<Map<String, Object>> getImages(Map<String, Object> paramMap) throws BizException {
 		return dao.selectList("proposal.getImages", paramMap);
 	}
- 
+
 	// 신고 현황 > 상세 팝업 > 신고 철회
 	@Override
 	public void withdraw(Map<String, Object> paramMap) throws BizException {
@@ -510,7 +552,7 @@ public class ProposalServiceImpl implements ProposalService {
 		this.insertProposalStatusHistory(Long.valueOf(paramMap.get("proposalSeq").toString()),
 				(String) paramMap.get("statusCd"), "0910");
 
-		// 미승인 메일 발송 
+		// 미승인 메일 발송
 		try {
 			Map<String, Object> detail = this.dao.selectOne("proposal.getDetail", paramMap);
 
@@ -525,20 +567,18 @@ public class ProposalServiceImpl implements ProposalService {
 			try {
 				link = "https://she.dongkuk.com/home/" + EncryptUtil.get3DESEncrypt((String) param.get("userId"));
 			} catch (Exception e) {
-				log.error("                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    발송 중 오류 발생. 자동 로그인 링크 생성 오류 발생.", e);
+				log.error(
+						"                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    발송 중 오류 발생. 자동 로그인 링크 생성 오류 발생.",
+						e);
 			}
 			param.put("link", link);
 
-			
-			
- 			
-			
 			// 이메일 발송
 			this.sendRefusedEmail(param);
 			// 챗봇 발송
 			param.put("refusedEmail", "Y");
 			param.put("empNo", (String) detail.get("empNo"));
-			this.sendMessageBotApi(param,"disapproval");
+			this.sendMessageBotApi(param, "disapproval");
 
 		} catch (Exception e) {
 			log.error("메일 발송 중 오류 발생.", e);
@@ -559,7 +599,7 @@ public class ProposalServiceImpl implements ProposalService {
 		dao.insert("proposal.insertActionUserHistory", paramMap);
 		this.insertProposalStatusHistory(Long.valueOf(paramMap.get("proposalSeq").toString()), "0300", "0400");
 
-		//23.02.23.sujeong 메일 발송 
+		// 23.02.23.sujeong 메일 발송
 		// 완료 메일/챗봇 발송
 		try {
 			Map<String, Object> detail = dao.selectOne("proposal.getDetail", paramMap);
@@ -581,25 +621,24 @@ public class ProposalServiceImpl implements ProposalService {
 			param.put("link", link);
 
 			// 조치자에게 이메일 발송
-			this.sendCompleteEmail(param,"actionUser");
+			this.sendCompleteEmail(param, "actionUser");
 			// 챗봇 발송
 			param.put("refusedEmail", "N");
 			param.put("empNo", (String) detail.get("empNo"));
-			this.sendMessageBotApi(param,"actionUser");
-			
+			this.sendMessageBotApi(param, "actionUser");
+
 		} catch (Exception e) {
 			log.error("메일 발송 중 오류 발생.", e);
 		}
 
-		
 	}
-	
-   // 신고 현황 > 상세 팝업 > 조치부서 재배정(0400 -> 0200)
-    @Override
-    public void updateReassignActionOrg(Map<String, Object> paramMap) throws BizException {
-        this.dao.update("proposal.updateReassignActionOrg", paramMap);
-        this.insertProposalStatusHistory(Long.valueOf(paramMap.get("proposalSeq").toString()), "0400", "0200");
-    }
+
+	// 신고 현황 > 상세 팝업 > 조치부서 재배정(0400 -> 0200)
+	@Override
+	public void updateReassignActionOrg(Map<String, Object> paramMap) throws BizException {
+		this.dao.update("proposal.updateReassignActionOrg", paramMap);
+		this.insertProposalStatusHistory(Long.valueOf(paramMap.get("proposalSeq").toString()), "0400", "0200");
+	}
 
 	// 조치내용 등록
 	@Override
@@ -610,7 +649,7 @@ public class ProposalServiceImpl implements ProposalService {
 			Map<String, Object> deleteParam = new HashMap<>();
 			deleteParam.put("proposalSeq", paramMap.get("proposalSeq"));
 			deleteParam.put("typeCd", "20");
-			dao.insert("proposal.deleteImage", deleteParam);
+			dao.delete("proposal.deleteImage", deleteParam);
 
 			List<Map<String, Object>> imageList = this.fileService.uploadImages(images);
 			for (Map<String, Object> map : imageList) {
@@ -637,18 +676,18 @@ public class ProposalServiceImpl implements ProposalService {
 	public void updateToComplete(Map<String, Object> paramMap) throws BizException {
 		Long proposalSeq = Long.valueOf(paramMap.get("proposalSeq").toString());
 
-	    Map<String, Object> detail = this.dao.selectOne("proposal.getDetail", paramMap);
+		Map<String, Object> detail = this.dao.selectOne("proposal.getDetail", paramMap);
 
-        Map<String, Object> completeMap = new HashMap<>();
-        completeMap.put("proposalSeq", proposalSeq);
-        completeMap.put("selfActionYn", detail.get("selfActionYn"));
+		Map<String, Object> completeMap = new HashMap<>();
+		completeMap.put("proposalSeq", proposalSeq);
+		completeMap.put("selfActionYn", detail.get("selfActionYn"));
 
-        this.dao.update("proposal.updateToComplete", completeMap);
-        this.insertProposalStatusHistory(proposalSeq, "Y".equals(detail.get("selfActionYn")) ? "0200" : "0600", "0700");
+		this.dao.update("proposal.updateToComplete", completeMap);
+		this.insertProposalStatusHistory(proposalSeq, "Y".equals(detail.get("selfActionYn")) ? "0200" : "0600", "0700");
 
 		// 완료 메일/챗봇 발송
 		try {
-			 
+
 			Map<String, Object> param = new HashMap<>();
 			param.put("sysDivCd", "SPS");
 			param.put("userId", (String) detail.get("userId"));
@@ -666,26 +705,24 @@ public class ProposalServiceImpl implements ProposalService {
 			param.put("link", link);
 
 			// 이메일 발송
-			this.sendCompleteEmail(param,"approval");
+			this.sendCompleteEmail(param, "approval");
 			// 챗봇 발송
 			param.put("refusedEmail", "N");
 			param.put("empNo", (String) detail.get("empNo"));
-			this.sendMessageBotApi(param,"approval");
+			this.sendMessageBotApi(param, "approval");
 
 		} catch (Exception e) {
 			log.error("메일 발송 중 오류 발생.", e);
 		}
 	}
 
- 
 	// 완료 이메일 전송 +23.02.23.sujeong 조치자에게 이메일 발송
 	private void sendCompleteEmail(Map<String, Object> param, String state) throws BizException {
-		
-		
+
 		String content = "";
-		
-		if(state.equals("actionUser")) {
-			
+
+		if (state.equals("actionUser")) {
+
 			content += "<html>";
 			content += "   <body>";
 			content += "      <div style=\"padding-left:20px;\">";
@@ -707,9 +744,9 @@ public class ProposalServiceImpl implements ProposalService {
 			content += "      </div>";
 			content += "   </body>";
 			content += "</html>";
-			
-		}else {
-			
+
+		} else {
+
 			content += "<html>";
 			content += "   <body>";
 			content += "      <div style=\"padding-left:20px;\">";
@@ -735,8 +772,6 @@ public class ProposalServiceImpl implements ProposalService {
 			content += "   </body>";
 			content += "</html>";
 		}
-			
-	 
 
 		param.put("content", content);
 		this.mainDao.insert("proposal.insertNoti", param);
@@ -751,9 +786,7 @@ public class ProposalServiceImpl implements ProposalService {
 			log.error("메일 발송 중 오류 발생. 자동 로그인 링크 생성 오류 발생.", e);
 		}
 
-		
-
- 		String content = "";
+		String content = "";
 		content += "<html>";
 		content += "   <body>";
 		content += "      <div style=\"padding-left:20px;\">";
@@ -780,16 +813,11 @@ public class ProposalServiceImpl implements ProposalService {
 
 		param.put("title", "안전신문고 신고건이 미승인되었습니다.");
 		param.put("content", content);
-		
-		
-		
-		
-		
+
 		this.mainDao.insert("proposal.insertNoti", param);
 	}
 
-	
-	//23.02.23.sujeong 조치자에게 이메일 발송
+	// 23.02.23.sujeong 조치자에게 이메일 발송
 	private void sendMessageBotApi(Map<String, Object> param, String state) throws UnsupportedEncodingException {
 		// 파싱한 데이터를 저장할 변수
 		String result = "";
@@ -799,12 +827,11 @@ public class ProposalServiceImpl implements ProposalService {
 		params.append("serviceType=SAFE");
 		String message = "";
 		String linkText = URLEncoder.encode("안전신문고 조치안내", "UTF-8");
-		
-		
-		if(state.equals("actionUser")) {
-			message = URLEncoder.encode("안전신문고 조치자로 배정되었습니다.", "UTF-8");			
-		}else {
-			
+
+		if (state.equals("actionUser")) {
+			message = URLEncoder.encode("안전신문고 조치자로 배정되었습니다.", "UTF-8");
+		} else {
+
 			if (param.get("refusedEmail").equals("Y")) {
 				message = URLEncoder.encode("안전신문고에 대한 조치가 미승인되었습니다.", "UTF-8");
 			} else {
@@ -812,24 +839,22 @@ public class ProposalServiceImpl implements ProposalService {
 			}
 		}
 
-	 
-
 		params.append("&msg=" + message);
 		params.append("&uid=" + param.get("empNo"));
 		params.append("&link=" + param.get("link"));
 		params.append("&linkText=" + linkText);
- 
+
 		String str = params.toString();
 
 		try {
-			 URL url = null;
-            if ("prd".equals(SYS_DIV)) {
-                //운영
-                url = new URL("https://iris.dongkuk.com/covicore/api/sendMessageBot.do?" + params);
-            } else {
-                //개발
-                url = new URL("https://irisdev.dongkuk.com/covicore/api/sendMessageBot.do?" + str);
-            }
+			URL url = null;
+			if ("prd".equals(SYS_DIV)) {
+				// 운영
+				url = new URL("https://iris.dongkuk.com/covicore/api/sendMessageBot.do?" + params);
+			} else {
+				// 개발
+				url = new URL("https://irisdev.dongkuk.com/covicore/api/sendMessageBot.do?" + str);
+			}
 			BufferedReader bf;
 			StringBuilder sb = new StringBuilder();
 			String line;
@@ -868,19 +893,19 @@ public class ProposalServiceImpl implements ProposalService {
 		dao.insert("proposal.insertProposalStatusHistory", paramMap);
 	}
 
-    // 사업장 신고현황 통계
-    @Override
-    public Map<String, Object> getWorkAreaStepStatus(Map<String, Object> paramMap) throws BizException {
-        Map<String, Object> returnMap = new HashMap<>();
-        returnMap.put("status1", this.dao.selectList("proposal.getWorkAreaStepStatusTotal", paramMap));
-        returnMap.put("status2", this.dao.selectList("proposal.getWorkAreaStepStatusByPlace1Cd", paramMap));
-        return returnMap;
-    }
+	// 사업장 신고현황 통계
+	@Override
+	public Map<String, Object> getWorkAreaStepStatus(Map<String, Object> paramMap) throws BizException {
+		Map<String, Object> returnMap = new HashMap<>();
+		returnMap.put("status1", this.dao.selectList("proposal.getWorkAreaStepStatusTotal", paramMap));
+		returnMap.put("status2", this.dao.selectList("proposal.getWorkAreaStepStatusByPlace1Cd", paramMap));
+		return returnMap;
+	}
 
-    // 사업장 신고현황 통계 > 공장별 상세 화면 > 담당 부서별 진행현황
-    @Override
-    public List<Map<String, Object>> getOrgStepStatusByPlace1Cd(Map<String, Object> paramMap) throws BizException {
-        return  this.dao.selectList("proposal.getOrgStepStatusByPlace1Cd", paramMap);
-    }
- 
+	// 사업장 신고현황 통계 > 공장별 상세 화면 > 담당 부서별 진행현황
+	@Override
+	public List<Map<String, Object>> getOrgStepStatusByPlace1Cd(Map<String, Object> paramMap) throws BizException {
+		return this.dao.selectList("proposal.getOrgStepStatusByPlace1Cd", paramMap);
+	}
+
 }
