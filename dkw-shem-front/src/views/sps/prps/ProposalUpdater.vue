@@ -309,9 +309,7 @@ export default {
 		onRemoveTemplatingFile(files, removeFileCallback, i) {
  			//this.images = this.proposal.images;
 			this.images = files;
-
-			console.log(JSON.stringify(files))
-			alert(i)
+ 
 			removeFileCallback(i);
 		},
 		onSelectedActionImages(event) {
