@@ -210,6 +210,19 @@ export default {
 				},
 			);
 		},
+
+		updateProposal(proposalSeq) { 
+		 
+			const b = confirm('신고건을 수정하시겠습니까?');
+			if (!b) return;
+ 
+ 			this.$router.push({
+				name: 'ProposalUpdater',
+				params: { proposalSeq },
+			});
+			
+		},
+		
 		// 조치부서 선택
 		async updateActionOrg(list) {
 
@@ -1183,7 +1196,9 @@ export default {
 					</div>
 				</div>
 			</div>
-
+ 
+			<PButton v-if="item.updateBtnYn === 'Y' && item.stepCd == 10" label="수정" class="p-button-sm search_btn stat_btn"
+				style="margin-right: 5px" @click="updateProposal(item.proposalSeq)" />
 			<PButton v-if="item.withdrawBtnYn === 'Y'" label="신고철회" class="p-button-sm search_btn stat_btn"
 				style="margin-right: 5px" @click="withdraw" />
 			<PButton v-if="item.actionOrgAssignBtnYn === 'Y'" label="조치부서 배정" class="p-button-sm search_btn stat_btn"

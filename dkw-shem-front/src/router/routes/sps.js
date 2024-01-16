@@ -58,4 +58,19 @@ export default [
 			menuNo: 'P100030',
 		},
 	},
+
+
+	{
+		// 전체 신고현황
+		path: '/sps/proposal/updater/:proposalSeq',
+		name: 'ProposalUpdater',
+		component: () => import('@/views/sps/prps/ProposalUpdater.vue'),
+ 		meta: {
+			requiresAuth: true,
+			menuNo: 'P100010',
+		},
+	},
+
+
+
 ];
