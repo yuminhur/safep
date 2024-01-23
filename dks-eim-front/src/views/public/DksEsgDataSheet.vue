@@ -34,7 +34,8 @@ export default {
 				isCollapsedList: [],
 				esgFilter: ['E', 'S', 'G'],
 				esgEnvFilter: ['1', '2', '3', '4', '5', '6'],
- 
+
+				esgAgencyFilter: ['K', 'S'],
 				isOpenMonthDataPopup: false,
 
 			},
@@ -47,9 +48,39 @@ export default {
 
 			yearList: [],
  			monthBasicDataList: [],
+
+
+			agencyNameList: [
+				{ 'cdVal': "K", 'cdNm': "KCGS" },
+				{ 'cdVal': "S", 'cdNm': "서스틴베스트" },
+			],
+
+			agencyCode: null,
+			
 		};
 	},
 	computed: {
+
+		filteredAgencyList() {
+			return this.indexList.filter((o) => {
+				if (o.agencyList != '') {
+					const nm = o.agencyList;
+					let id;
+					if (nm.indexOf('K') !== -1) {
+						id = 'K';
+					} else if (nm.indexOf('S') !== -1) {
+						id = 'S';
+					} else {
+						return false;
+					}
+
+					return this.ui.esgAgencyFilter.includes(id);
+				}
+
+				return true;
+			});
+		},
+
 		filteredCategories() {
 	 
 			return this.categories.filter((c) => {
@@ -106,6 +137,24 @@ export default {
 		this.init();
 	},
 	methods: { 
+
+		 
+		// 데이터 변경 시 행 상태 변경
+		changeRowState(row) {
+ 
+			const str = row.sort();
+
+			if (row == '') {
+ 				this.agencyCode = 'none';
+			} else {
+				this.agencyCode = str;
+			}
+			 
+			this.init();
+		 
+		 
+		},
+
 		/**
 		 * 팝업
 		 */
@@ -297,8 +346,7 @@ export default {
 			if (url.includes("dksesgDataSheet")) {
 				url='dksesgDataSheet'
 			} 
-
- 
+  
  			const params = {
 				comOrgId: 'DKS',
 				url: url,
@@ -312,8 +360,8 @@ export default {
 						const indexList = response.data.rtnData.indexList;
 						const indexYears = response.data.rtnData.indexYears;
 						const files = response.data.rtnData.files;
-   		
-						indexList.forEach((row) => {
+						const newIndexList = [];
+ 						indexList.forEach((row) => {
 							years.forEach((y) => {
 								const data = indexYears.find(
 									(iy) => iy.indexSeq === row.indexSeq && iy.year === y.year,
@@ -338,10 +386,29 @@ export default {
 							this.ui.isCollapsedList.push(false);
 						});
 
+ 
+						if (this.agencyCode != null) {
+							indexList.forEach((row) => {
+								if (row.agencyList != null) {
+									if (row.agencyList.includes(this.agencyCode)) {
+										newIndexList.push(row);
+									}  
+								} else {
+									newIndexList.push(row);
+								}
+
+							});
+						}
+					 
 						this.years = years;
 						this.categories = categories;
 						this.keyIssues = response.data.rtnData.keyIssues;
-						this.indexList = indexList;
+ 						if (this.agencyCode != null) {
+							this.indexList = newIndexList;
+						} else {
+							this.indexList = indexList;
+						}
+				 
 
  
 					} else {
@@ -500,6 +567,34 @@ export default {
 					/>
 					<label for="esg-filter-g">지배구조</label>
 				</div>
+
+
+
+				<!-- <div class="field-checkbox">
+					<PCheckbox
+						v-model="ui.esgAgencyFilter"
+						input-id="esg-filter-a-k"
+						name="esgAgencyFilter"
+						value="K"
+					/>
+					<label for="esg-filter-a-k">KCGS</label>
+				</div>
+				<div class="field-checkbox">
+					<PCheckbox
+						v-model="ui.esgAgencyFilter"
+						input-id="esg-filter-a-s"
+						name="esgAgencyFilter"
+						value="S"
+					/>
+					<label for="esg-filter-a-s">서스틴베스트</label>
+				</div>-->
+
+ 				<div class="field-checkbox" v-for="item2 in agencyNameList" :key="item2" style="margin-bottom: 5px;">
+					<PCheckbox :value="item2.cdVal" v-model="ui.esgAgencyFilter"  @change="changeRowState(ui.esgAgencyFilter)" input-id="esg-filter-a-s"/> <label for="esg-filter-a-s">{{ item2.cdNm }}</label>    
+				</div>
+ 
+
+
 			</div>
 
 			<PToggleButton
@@ -530,8 +625,9 @@ export default {
 					<table>
 						<colgroup>
 							<col style="width: 170px" />
-							<col style="width: 275px" />
-							<col style="min-width: 400px" />
+							<col style="width: 250px" />
+							<col style="min-width: 200px" />
+							<col style="width: 150px" />
 							<col style="width: 90px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
@@ -544,7 +640,8 @@ export default {
 							<tr>
 								<th class="align_left">Key Issue</th>
 								<th class="align_left">Index</th>
-								<th class="align_left">Index 정의 및 참고사항</th>
+								<th class="align_left">주석사항</th>
+								<th class="align_left">평가기관</th>
 								<th class="align_center">단위</th>
 								<th v-for="y in years" :key="y.year" class="align_center">
 									{{ y.year }}
@@ -554,10 +651,8 @@ export default {
 								<th class="align_center">Link</th>
 							</tr>
 						</thead>
-						<tbody>
-						 
-							<template v-for="item in filteredIndexList">
-								
+						<tbody>			 
+							<template v-for="item in filteredIndexList">			
 								<tr
 									v-if="item.categorySeq === c.categorySeq"
 									:key="item.indexSeq"
@@ -567,6 +662,18 @@ export default {
 									<td class="align_left">{{ item.indexNm }}</td>
 									<td class="align_left">
 										{{ item.indexDesc }}
+									</td>
+									<td class="align_left">
+										<template v-for="item2 in item.agencyList">	
+											 <span v-if="item2 == 'K'">
+												KCGS
+											 </span>
+										 
+											 <span v-else-if="item2 == 'S'">
+												<br>서스틴베스트
+										     </span>
+										</template>
+									
 									</td>
 									<td class="align_center">
 										{{ getUnitCodeNm(item) }}

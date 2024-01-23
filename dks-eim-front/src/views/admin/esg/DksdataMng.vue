@@ -108,7 +108,7 @@ export default {
 				return false;
 			}
 
-			console.log("sapList="+JSON.stringify(this.sapList))
+			//console.log("sapList="+JSON.stringify(this.sapList))
 			await this.doPostJson(
 				'/esg/api/public/saveSapDataList.eim',
 				this.sapList,
@@ -182,9 +182,6 @@ export default {
 			const data = {
 				years: years,
 			};
-
-
-		 
 
 			await this.doPostJson('/esg/getSapinfoData.eim', data).then(
 				(response) => {

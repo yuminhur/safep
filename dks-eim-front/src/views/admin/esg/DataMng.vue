@@ -98,7 +98,14 @@ export default {
 			approvalMonthNewIndexSeqs: null,
 
 			approval: false,
- 
+
+ 			agencyNameList: [
+				{'cdVal': "K", 'cdNm': "KCGS"},
+				{'cdVal': "S", 'cdNm': "서브테인"},
+				 
+			], 
+
+			//agencyNameList : [],
 		};
 	},
 	computed: {
@@ -928,6 +935,15 @@ export default {
 								if (item.registerType == 'M') {
 									item.dataType = 'NON'
 								}
+
+								 
+								if (item.agencyList != null) {
+									const arr = item.agencyList.split(',');
+									item.agencyList = arr;
+								}
+								 
+ 
+								//this.agencyNameList = item.agencyList
   							});
 							this.indexList = list;
  							//console.log("this.indexList="+ JSON.stringify(this.indexList))
@@ -1030,6 +1046,12 @@ export default {
 				return;
 			}
 
+			//평가기관 배열을 문자형으로 변환
+			for (var i = 0; i < this.modifiedIndexList.length; i++){
+				const str1 = this.modifiedIndexList[i].agencyList.join();
+				this.modifiedIndexList[i].agencyList = str1;
+			}
+		
 			const param = {
 				list: this.modifiedIndexList,
 				years: this.years,
@@ -2184,6 +2206,15 @@ export default {
 					/>
 					<!-- <Column field="indexDesc" header="Index 정의 및 참고사항" />-->
 					<Column field="unitCodeNm" header="단위" header-style="width: 4%" />
+					<Column field="unitCodeNm" header="평가기관" header-style="width: 6%" style="text-align: left;">
+						<template #body="row" >	
+						<div v-for="item2 in agencyNameList" :key="item2">
+							<Checkbox :value="item2.cdVal" v-model="row.data.agencyList" @change="changeRowState(row.data)"/> {{ item2.cdNm }}  
+						</div>
+						</template>
+ 						<!-- <Checkbox true-value="Y" false-value="N" @change="checktest(row.data)"  />KCGS
+						<Checkbox true-value="Y" false-value="N" @change="checktest(row.data)"  />서스틴베스트-->
+ 					</Column>
 					<Column
 							field="registerType"
 							header="등록 방식"
