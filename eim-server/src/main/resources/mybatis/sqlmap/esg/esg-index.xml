@@ -38,7 +38,8 @@
 			   		WHEN C.COM_ORG_ID = 'UNC' THEN '동국시스템즈'
 			   		WHEN C.COM_ORG_ID = 'FEI' THEN '페럼인프라'
 			 	ELSE '동국제강그룹' END 	AS    COM_ORG_NM,
-			 	I.REGISTER_TYPE 
+			 	I.REGISTER_TYPE,
+			 	I.AGENCY_LIST
 		FROM SHEM_EIM.ESG_CATEGORY C
 			INNER JOIN SHEM_EIM.ESG_KEY_ISSUE K ON K.CATEGORY_SEQ = C.CATEGORY_SEQ AND K.USE_YN = 'Y' AND K.DEL_YN = 'N'
 			INNER JOIN SHEM_EIM.ESG_INDEX I ON I.KEY_ISSUE_SEQ = K.KEY_ISSUE_SEQ
@@ -118,7 +119,8 @@
 			LINK_URL  = TRIM(#{linkUrl}),
 			UPDATE_DT = CURRENT_TIMESTAMP,
 			UPDATE_ID = #{userId},
-			REGISTER_TYPE   = #{registerType}
+			REGISTER_TYPE   = #{registerType},
+			AGENCY_LIST   = #{agencyList}  
 		WHERE INDEX_SEQ = #{indexSeq}
 	</update>
 
