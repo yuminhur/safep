@@ -504,6 +504,26 @@
     border-color: #C51F2A !important;
 }
 
+
+.allview_btn .esg_checkbx div .checkbx_color_red .agencyListK .p-checkbox-box.p-highlight{
+    background-color: #C51F2A !important;
+    border-color: #C51F2A !important;
+}
+
+.allview_btn .esg_checkbx div .checkbx_color_red .agencyListS .p-checkbox-box.p-highlight{
+    background-color: #002452 !important;
+    border-color: #002452 !important;
+}
+
+
+ 
+ 
+.allview_btn .esg_checkbx div .p-checkbox .p-checkbox-box {
+    border: 1.5px solid #e6e6e6;
+}
+
+
+
 /* 처음화면 바로가기 및 esg data dashboard 서식 */
 
 .conts02 .main_title a{

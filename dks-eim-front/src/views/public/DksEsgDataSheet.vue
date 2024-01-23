@@ -310,8 +310,7 @@ export default {
 								this.yearList[i].dataType = '';
 							}
 
-						}
-						// console.log("this.yearList====="+JSON.stringify(this.yearList))  
+						} 
 					} else {
 						this.alert(response.data.rtnMsg);
 					}
@@ -389,14 +388,17 @@ export default {
  
 						if (this.agencyCode != null) {
 							indexList.forEach((row) => {
-								if (row.agencyList != null) {
-									if (row.agencyList.includes(this.agencyCode)) {
-										newIndexList.push(row);
-									}  
+								if (this.agencyCode == 'none') {
+									if (row.agencyList == null) {
+										newIndexList.push(row);			 
+									}		
 								} else {
-									newIndexList.push(row);
+									if (row.agencyList != null) {
+										if (row.agencyList.includes(this.agencyCode)) {
+											newIndexList.push(row);
+										}
+									}
 								}
-
 							});
 						}
 					 
@@ -428,8 +430,7 @@ export default {
 
 		getIndexYearTotalText(item, year) {
 			const data = item['data_합계' + year];
-
-			//console.log("data========="+ item['data_합계' + year])
+ 
 			let r;
 			switch (item.dataType) {
 				case 'TXT':
@@ -544,8 +545,18 @@ export default {
 							name="esgEnvFilter"
 							value="6"
 						/>
-						<label for="esg-filter-e-5">신평</label>
-					</div>
+						<label for="esg-filter-e-5">신평</label> 
+						<span v-for="item2 in agencyNameList" :key="item2" style="margin-bottom: 5px;">
+							<div class="agencyListK" v-if="item2.cdVal == 'K'">
+								<PCheckbox :value="item2.cdVal" v-model="ui.esgAgencyFilter"  @change="changeRowState(ui.esgAgencyFilter)" input-id="esg-filter-a-s"/> 
+								<label for="esg-filter-a-s">{{ item2.cdNm }}</label>   
+							</div>
+							<div class="agencyListS" v-else-if="item2.cdVal == 'S'">
+								<PCheckbox :value="item2.cdVal" v-model="ui.esgAgencyFilter"  @change="changeRowState(ui.esgAgencyFilter)" input-id="esg-filter-a-s"/> 
+								<label for="esg-filter-a-s">{{ item2.cdNm }}</label>   
+							</div>		  
+						</span>
+					</div>	 
 				</div>
 
 				<div class="field-checkbox">
@@ -567,34 +578,6 @@ export default {
 					/>
 					<label for="esg-filter-g">지배구조</label>
 				</div>
-
-
-
-				<!-- <div class="field-checkbox">
-					<PCheckbox
-						v-model="ui.esgAgencyFilter"
-						input-id="esg-filter-a-k"
-						name="esgAgencyFilter"
-						value="K"
-					/>
-					<label for="esg-filter-a-k">KCGS</label>
-				</div>
-				<div class="field-checkbox">
-					<PCheckbox
-						v-model="ui.esgAgencyFilter"
-						input-id="esg-filter-a-s"
-						name="esgAgencyFilter"
-						value="S"
-					/>
-					<label for="esg-filter-a-s">서스틴베스트</label>
-				</div>-->
-
- 				<div class="field-checkbox" v-for="item2 in agencyNameList" :key="item2" style="margin-bottom: 5px;">
-					<PCheckbox :value="item2.cdVal" v-model="ui.esgAgencyFilter"  @change="changeRowState(ui.esgAgencyFilter)" input-id="esg-filter-a-s"/> <label for="esg-filter-a-s">{{ item2.cdNm }}</label>    
-				</div>
- 
-
-
 			</div>
 
 			<PToggleButton
@@ -624,10 +607,11 @@ export default {
 				<div class="table_scroll">
 					<table>
 						<colgroup>
-							<col style="width: 170px" />
-							<col style="width: 250px" />
-							<col style="min-width: 200px" />
 							<col style="width: 150px" />
+							<col style="width: 170px" />
+							<col style="min-width: 170px" />
+							<col style="width: 120px" />
+							<col style="width: 120px" />
 							<col style="width: 90px" />
 							<col style="width: 103px" />
 							<col style="width: 103px" />
@@ -641,8 +625,9 @@ export default {
 								<th class="align_left">Key Issue</th>
 								<th class="align_left">Index</th>
 								<th class="align_left">주석사항</th>
-								<th class="align_left">평가기관</th>
-								<th class="align_center">단위</th>
+								<th class="align_center">KCGS</th>
+								<th class="align_center">서스틴베스트</th>
+ 								<th class="align_center">단위</th>
 								<th v-for="y in years" :key="y.year" class="align_center">
 									{{ y.year }}
 								</th>
@@ -663,22 +648,23 @@ export default {
 									<td class="align_left">
 										{{ item.indexDesc }}
 									</td>
-									<td class="align_left">
-										<template v-for="item2 in item.agencyList">	
-											 <span v-if="item2 == 'K'">
-												<span style="font-weight: bold;color:red">✓</span> KCGS
-											 </span>
-											 <span v-else-if="item2 == 'S'">
-												<br><span style="font-weight: bold;color:blue">✓</span> 서스틴베스트
-										     </span>
+
+									<td class="align_center" v-for="item2 in agencyNameList" :key="item2">
+										 
+										<template v-for="item3 in item.agencyList">	
+											<span v-if="item2.cdVal == 'K' && item2.cdVal == item3">
+												<span style="font-weight: bold;color:red">✓</span>  
+											</span>
+											<span v-if="item2.cdVal == 'S' && item2.cdVal == item3">
+												<span style="font-weight: bold;color:blue">✓</span>  
+											</span>
+										 
 										</template>
-									
+								 
 									</td>
 									<td class="align_center">
 										{{ getUnitCodeNm(item) }}
 									</td>
-
-								
 									<td v-for="y in years" :key="y.year" class="align_right">
 										{{ getIndexYearText(item, y.year) }}
 									</td>
@@ -724,13 +710,14 @@ export default {
 									<td class="align_left">
 										-
 									</td>
+									<td class="align_center" v-for="item2 in agencyNameList" :key="item2">
+									</td>
 									<td class="align_center">
 										{{ getUnitCodeNm(item) }}
 									</td>
 									<td v-for="y in years" :key="y.year" class="align_right">
 										{{ getIndexYearTotalText(item, y.year) }}
 									</td>
-								
 									<td class="align_center link_btn">
 										<PButton id="monthDataRegistBtn" v-if="item.registerType == 'M'"
 											label="월별"
