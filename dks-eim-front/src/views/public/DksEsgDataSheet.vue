@@ -666,11 +666,10 @@ export default {
 									<td class="align_left">
 										<template v-for="item2 in item.agencyList">	
 											 <span v-if="item2 == 'K'">
-												KCGS
+												<span style="font-weight: bold;color:red">✓</span> KCGS
 											 </span>
-										 
 											 <span v-else-if="item2 == 'S'">
-												<br>서스틴베스트
+												<br><span style="font-weight: bold;color:blue">✓</span> 서스틴베스트
 										     </span>
 										</template>
 									
