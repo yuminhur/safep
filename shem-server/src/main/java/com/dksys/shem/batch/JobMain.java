@@ -120,7 +120,7 @@ public class JobMain {
      * 데이터 건수 400건
      * 처리시간   3초
      */
-//	@Scheduled(cron="0 20 4 * * ?")
+ 	@Scheduled(cron="0 20 4 * * ?")
 //	@Scheduled(cron="0 0/1 * * * ?")
     public void saveOrgAdditionaljobJob() throws Exception {
         startTime = System.currentTimeMillis();
