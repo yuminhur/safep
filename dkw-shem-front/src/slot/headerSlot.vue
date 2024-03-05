@@ -91,7 +91,7 @@ export default {
 			<div class="t1200">
 				<ul class="menu">
 					<!--안전신문고 당분간 운영 중지 -->
-					<li v-if="isSys || isOper || getUserId == 'giyoon.chun.ptn'" @mouseenter="onMouseEnter" @mouseleave="onMouseLeave"  >
+					<li @mouseenter="onMouseEnter" @mouseleave="onMouseLeave"  >
 						<a href="#">안전신문고 </a>
 						<div class="sub_menu" v-if="isLogin">
 							<router-link v-if="getComOrgId != 'DKH'" :to="{ name: 'ProposalRegister' }">
