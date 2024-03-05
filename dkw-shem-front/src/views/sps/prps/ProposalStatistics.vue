@@ -28,6 +28,53 @@ export default {
 				year: now.toISOString().substring(0, 4),
 				month: null,
 			},
+			doughnutChartData1: null,
+			// 전체 사업장 합산(도넛 차트)
+			doughnutChart1: {
+				type: 'doughnut',
+				data: {
+					labels: ['접수', '조치', '완료'],
+					datasets: [
+						{
+							data: null,
+							backgroundColor: ['#002452', '#99A7BA', '#D9DEE5'],
+						},
+					],
+				},
+				options: {
+					responsive: true,
+					maintainAspectRatio: false,
+					plugins: {
+						legend: {
+							display: false,
+						},
+						doughnutLabel: {
+							labels: [
+								{
+									text: 'Total',
+									color: '#333333',
+									font: {
+										size: '14',
+										family: 'Arial, Helvetica, sans-serif',
+										weight: 'bold',
+									},
+								},
+							],
+						},
+					},
+					layout: {
+						padding: 20,
+						// padding: {
+						// 	top: 20,
+						// 	bottom: 20,
+						// 	left: 20,
+						// 	right: 20,
+						// },
+					},
+				},
+			},
+
+
 			doughnutChartData: null,
 			// 전체 사업장 합산(도넛 차트)
 			doughnutChart: {
@@ -312,6 +359,11 @@ export default {
 						this.doughnutChartData = doughnutChartData;
 						this.doughnutChart.data.datasets[0].data = doughnutChartData;
 
+
+						this.doughnutChartData1 = doughnutChartData;
+						this.doughnutChart1.data.datasets[0].data = doughnutChartData;
+
+
  						// 사업장 별 통계
 						const arr2 = data.status2;
  
@@ -377,6 +429,9 @@ export default {
 			await this.getStatus();
 
 			this.$refs.doughnutChart.update();
+
+			this.$refs.doughnutChart1.update();
+
 			this.$refs.stackedBarChart.update();
 			this.$refs.barChartRef.forEach((b) => {
 				b.update();
@@ -450,6 +505,42 @@ export default {
 						</ul>
 					</div>
 				</div>
+
+				<div class="chart_box">
+					<div class="chart_tit">
+						<img src="@/static/img/custom/calculator_icon.png" />
+						신고유형별 합산
+					</div>
+					<div class="chart_cont doughnut">
+						<div
+							class="doughnut_chart"
+							style="width: 300px; height: 300px; margin-left: 2%"
+						>
+							<vue3-chart-js
+								v-if="ui.isReady"
+								ref="doughnutChart1"
+								v-bind="{ ...doughnutChart1 }"
+							/>
+						</div>
+						<ul v-if="ui.isReady" class="doughnut_legend">
+							<li>
+								<b>안전</b> : 총
+								{{
+									doughnutChartData[0] +
+									doughnutChartData[1] +
+									doughnutChartData[2]
+								}}건
+							</li>
+							<li><b>보건</b> : 총 {{ doughnutChartData[0] }}건</li>
+							<li><b>소방</b> : 총 {{ doughnutChartData[1] }}건</li>
+							<li><b>환경</b> : 총 {{ doughnutChartData[2] }}건</li>
+						</ul>
+					</div>
+				</div>
+
+
+
+				
 				<div class="chart_box">
 					<div class="chart_tit">
 						<img src="@/static/img/custom/chart_icon.png" />
