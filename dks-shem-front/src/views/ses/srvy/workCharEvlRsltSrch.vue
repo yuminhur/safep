@@ -669,8 +669,7 @@ export default {
 			
 			// console.log(node);  
 			let $this = this;
-			console.log(JSON.stringify(SessionUtil.getUserInfo()))
-	 
+ 	 
 			//안전기획팀을 제외하고 해당 팀만 결과를 볼수 있음 
 			if (SessionUtil.getUserInfo().orgId != 'DKS50143379' && SessionUtil.getUserInfo().userId != 'she.cmn'
 				&& SessionUtil.getUserInfo().orgId != 'DKS10005010' && SessionUtil.getUserInfo().titleCd != 'DKS2100'
