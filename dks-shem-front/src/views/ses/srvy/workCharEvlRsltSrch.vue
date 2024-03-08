@@ -667,17 +667,18 @@ export default {
 		}, 
 		onNodeSelect: function (node) {
 			
-			// console.log(node);
+			// console.log(node); orgId":"DKS10005010","orgNm":"인사팀","pstnCd":"DKS2100"
 			let $this = this;
-
-	 
+ 	 
 			//안전기획팀을 제외하고 해당 팀만 결과를 볼수 있음 
-			if (SessionUtil.getUserInfo().orgId != 'DKS50143379' && SessionUtil.getUserInfo().userId != 'she.cmn') {
+			if (SessionUtil.getUserInfo().orgId != 'DKS50143379' && SessionUtil.getUserInfo().userId != 'she.cmn'
+				&& SessionUtil.getUserInfo().orgId != 'DKS10005010' && SessionUtil.getUserInfo().pstnCd != 'DKS2100'
+			) {
 				if ($this.params.orgId != node.orgId && $this.params.orgId != node.key) {
 					alert("담당 팀 결과만 볼수 있습니다.");
 					return false;
 				}
-			} 
+			}  
 
 			$this.params.orgId = '';
 			$this.params.userId = '';
