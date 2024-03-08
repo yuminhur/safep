@@ -263,7 +263,6 @@ public class PrpsApiController {
 
 		log.debug("#### 신고 등록 paramMap: \n{}", paramMap);
 
-		System.out.println("images.length============"+images.length);
 		this.service.updater(paramMap, images, actionImages);
 
 		ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
