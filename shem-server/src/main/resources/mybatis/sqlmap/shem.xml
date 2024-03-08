@@ -342,7 +342,7 @@
 	AND     (COM_ORG_ID  = 'DKH' OR COM_ORG_ID  = 'DKS' OR COM_ORG_ID  = 'DKW')
     AND     MEM_TYPE_CD = 'EMP'
     OR	(SOCIAL_PER_ID ='JaeIk.Kim' OR SOCIAL_PER_ID ='JunYoung.Jang' OR SOCIAL_PER_ID ='chunsik.hong')
-    
+    OR (ORG_ID LIKE 'DKS10005010' AND TITLE_CODE LIKE 'DKS2100') <!--인사팀 팀장 권한 추가 -->
 	</insert>
 
 
@@ -488,7 +488,7 @@
     AND    (A.COM_ORG_ID  = 'DKS' OR A.COM_ORG_ID  = 'DKH' OR A.COM_ORG_ID  = 'DKW')
     AND    A.USAGE_STATE = 'A'           
     AND    A.MEM_TYPE_CD = 'EMP'
-    AND    A.ORG_NM  NOT LIKE '%안전환경%'
+    AND    A.ORG_NM  NOT LIKE '%안전환경%' AND ORG_ID NOT LIKE 'DKS10005010' AND TITLE_CODE  NOT LIKE 'DKS2100' <!--인사팀 팀장 권한 추가 -->
     AND    NOT EXISTS(SELECT 1
                       FROM   SHEM_MAIN.TB_SHEM_USER_ROLE
                       WHERE  USER_ID = A.SOCIAL_PER_ID)
@@ -543,7 +543,7 @@
     AND    (A.COM_ORG_ID  = 'DKS' OR A.COM_ORG_ID  = 'DKH' OR A.COM_ORG_ID  = 'DKW')
     AND    A.USAGE_STATE = 'A'            
     AND    A.MEM_TYPE_CD = 'PTN'
-    AND     A.ORG_NM  NOT LIKE '%안전환경%' 
+    AND    A.ORG_NM  NOT LIKE '%안전환경%' AND ORG_ID NOT LIKE 'DKS10005010' AND TITLE_CODE  NOT LIKE 'DKS2100' <!--인사팀 팀장 권한 추가 -->
     AND    NOT EXISTS(SELECT 1
                       FROM   SHEM_MAIN.TB_SHEM_USER_ROLE
                       WHERE  USER_ID = A.SOCIAL_PER_ID)
