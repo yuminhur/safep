@@ -4,6 +4,8 @@ import com.dongkuk.eim.api.domain.RtnMsg;
 import com.dongkuk.eim.exception.BizException;
 import com.dongkuk.eim.web.common.service.FileService;
 import lombok.extern.log4j.Log4j2;
+
+import org.apache.poi.openxml4j.exceptions.InvalidFormatException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.FileUrlResource;
 import org.springframework.core.io.Resource;
@@ -41,6 +43,49 @@ public class FileController {
         rtnMsg.setRtnData(rtnMap);
         return rtnMsg;
     }
+    
+    
+    @RequestMapping("/deleteFormFileInfo.eim")
+    public RtnMsg<Map<String, Object>> deleteFormFileInfo(@RequestBody Map<String, Object> param) throws BizException {
+        
+    	Map<String, Object> result= service.deleteFormFileInfo(param);
+        Map<String, Object> rtnMap = new HashMap<>();
+        RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+        
+        rtnMap.put("result", result);
+        rtnMsg.setRtnData(rtnMap);
+        
+        return rtnMsg; 
+    }
+    
+     
+    
+    
+    
+    
+    @RequestMapping("/uploadFormFile.eim")
+    public RtnMsg<Map<String, Object>> uploadFormFile(@RequestParam MultipartFile[] files, @RequestParam Map<String, Object> param) throws BizException, InvalidFormatException {
+        log.info("파일 업로드: {}", files);
+
+        RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+        List<Map<String, Object>> result = null;
+
+        try {
+        	result = service.uploadFormFile(files, param);
+        } catch (BizException e) {
+            log.error("파일 업로드 중 오류가 발생하였습니다.", e);
+            rtnMsg.setRtnCd("ECOM999");
+            rtnMsg.setRtnMsg("파일 업로드 중 오류가 발생하였습니다.");
+        }
+
+        Map<String, Object> rtnMap = new HashMap<>();
+        rtnMap.put("result", result);
+
+        rtnMsg.setRtnData(rtnMap);
+        return rtnMsg;
+    }
+
+ 
 
     @RequestMapping("/uploadFiles.eim")
     public RtnMsg<Map<String, Object>> uploadFiles(@RequestParam MultipartFile[] files, @RequestParam Map<String, Object> param) throws BizException {

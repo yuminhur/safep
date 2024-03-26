@@ -27,6 +27,8 @@ public class IndexController {
 	// 인덱스 > 목록 조회
 	@RequestMapping("/getIndexList.eim")
 	public RtnMsg<Map<String, Object>> getIndexList(@RequestBody Map<String, Object> param) throws BizException {
+		//열람권한부서 지정으로 관리자 페이지는 null 처리
+		param.put("orgId", null);
 		List<Map<String, Object>> list = service.getIndexList(param);
 		Map<String, Object> rtnMap = new HashMap<>();
 		rtnMap.put("list", list);
@@ -71,6 +73,33 @@ public class IndexController {
 		rtnMsg.setRtnData(rtnMap);
 		return rtnMsg; 
 	}
+	
+	
+	// 인덱스별 데이터 관리 > 파일 업로드 인덱스 목록 저장
+	@RequestMapping("/saveUploadIndexData.eim")
+	public RtnMsg<Map<String, Object>> saveUploadIndexData(@RequestBody Map<String, Object> param) throws BizException {
+		Map<String, Object> rtnMap = new HashMap<>();
+
+		//해당연도
+		String year = (String) param.get("year");
+		
+		//등록여부
+		String registerFormSeq = (String) param.get("registerFormSeq");
+		
+		//파일시퀀스
+		int fileSeq = (int) param.get("fileSeq");
+		
+		//사용자 아이디
+		String userId = (String) param.get("userId");  
+		
+		 Map<String, Object> result = service.saveUploadIndexData((List<Map<String, Object>>) param.get("list"), year, registerFormSeq, fileSeq, userId);
+
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+		rtnMap.put("result", result);
+		rtnMsg.setRtnData(rtnMap);
+		return rtnMsg; 
+	}
+	
 	
 
 	// 인덱스별 데이터 관리 > 월별 저장.sujeong
@@ -146,5 +175,47 @@ public class IndexController {
  	 
 		return resultTable;
 	}
+	
+	
+	// 인덱스별 데이터 관리 > 수식가능한 데이터 리스트.sujeong
+	@RequestMapping("/getCalculationDataList.eim")  
+	public RtnMsg<Map<String, Object>> getCalculationDataList(@RequestBody Map<String, Object> param) throws BizException {
+		
+		Map<String, Object> rtnMap = new HashMap<>();
+		List<Map<String, Object>> list = service.getCalculationDataList(param);
+ 		rtnMap.put("list", list); 
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+		rtnMsg.setRtnData(rtnMap);
+		return rtnMsg;
+	}
+ 
+		
+		
+	// 인덱스별 데이터 관리 > 수식가능한 데이터 리스트.sujeong
+	@RequestMapping("/getSingleDataList.eim")  
+	public RtnMsg<Map<String, Object>> getSingleDataList(@RequestBody Map<String, Object> param) throws BizException {
+		
+		Map<String, Object> rtnMap = new HashMap<>();
+		List<Map<String, Object>> list = service.getSingleDataList(param);
+ 		rtnMap.put("list", list); 
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+		rtnMsg.setRtnData(rtnMap);
+		return rtnMsg;
+	}
+ 
+	
+	// 데이터열람 권한관리 저장
+	@RequestMapping("/saveViewIndexList.eim")
+	public RtnMsg<Map<String, Object>> saveViewIndexList(@RequestBody Map<String, Object> param) throws BizException {
+		Map<String, Object> rtnMap = new HashMap<>();
+
+		this.service.saveViewIndexList(param);
+
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+		rtnMsg.setRtnData(rtnMap);
+		return rtnMsg;
+	}
+	
+				
 
 }

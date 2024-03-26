@@ -61,7 +61,8 @@
 		   		WHEN OP.COM_ORG_ID = 'ITG' THEN '인터시스'
 		   		WHEN OP.COM_ORG_ID = 'UNC' THEN '동국시스템즈'
 		   		WHEN OP.COM_ORG_ID = 'FEI' THEN '페럼인프라'
-		 	  ELSE '동국제강그룹' END 	AS    COM_ORG_NM      
+		 	  ELSE '동국제강그룹' END 	AS    COM_ORG_NM
+		 	  , OP.COM_ORG_ID 						AS	COM_ORG_ID      
         FROM SHEM_MAIN.ORG_PERSON OP
                  INNER JOIN SHEM_MAIN.ORG_UNIT OU
                             ON OP.ORG_ID = OU.ORG_ID AND OU.USAGE_STATE = 'A' AND OU.COM_ORG_ID IN ('DKG','CHR','VHR','DKH', 'DKS','DKW','UNC')

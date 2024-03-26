@@ -4,7 +4,7 @@
 <mapper namespace="esg.index">
 
 	<!-- 인덱스 > 목록 조회 -->
-	<select id="getIndexList" resultType="MybatisMap">
+	<select id="getIndexMonthList" resultType="MybatisMap">
 		SELECT	C.CATEGORY_SEQ,
 				C.CATEGORY_NM,
 				C.ORDER_NO AS CATEGORY_ORDER_NO,
@@ -19,7 +19,7 @@
 				   FROM	CMM_CODE
 				  WHERE	PARENT_CODE_ID = 'UNIT'
 					AND CODE_CD = I.UNIT_CODE_CD) AS UNIT_CODE_NM,
-				I.DATA_TYPE,
+				(SELECT DATA_TYPE FROM ESG_INDEX_MONTH M WHERE M.INDEX_SEQ = I.INDEX_SEQ  AND M.MONTH = 1 AND M.YEAR = #{year} )  AS DATA_TYPE,
 				I.LINK_URL,
 				I.ORDER_NO,
 				I.ORG_ID,
@@ -39,7 +39,20 @@
 			   		WHEN C.COM_ORG_ID = 'FEI' THEN '페럼인프라'
 			 	ELSE '동국제강그룹' END 	AS    COM_ORG_NM,
 			 	I.REGISTER_TYPE,
-			 	I.AGENCY_LIST
+			 	I.AGENCY_LIST,
+			 	I.VIEW_ORG_ID,
+			 	(SELECT DATA_TEXT FROM ESG_INDEX_MONTH M WHERE M.INDEX_SEQ = I.INDEX_SEQ  AND M.MONTH = 1 AND M.YEAR = #{year} )  AS MONTH_1,
+			 	(SELECT DATA_TEXT FROM ESG_INDEX_MONTH M WHERE M.INDEX_SEQ = I.INDEX_SEQ  AND M.MONTH = 2 AND M.YEAR = #{year} )  AS MONTH_2,
+			 	(SELECT DATA_TEXT FROM ESG_INDEX_MONTH M WHERE M.INDEX_SEQ = I.INDEX_SEQ  AND M.MONTH = 3 AND M.YEAR = #{year} )  AS MONTH_3,
+			 	(SELECT DATA_TEXT FROM ESG_INDEX_MONTH M WHERE M.INDEX_SEQ = I.INDEX_SEQ  AND M.MONTH = 4 AND M.YEAR = #{year} )  AS MONTH_4,
+			 	(SELECT DATA_TEXT FROM ESG_INDEX_MONTH M WHERE M.INDEX_SEQ = I.INDEX_SEQ  AND M.MONTH = 5 AND M.YEAR = #{year} )  AS MONTH_5,
+			 	(SELECT DATA_TEXT FROM ESG_INDEX_MONTH M WHERE M.INDEX_SEQ = I.INDEX_SEQ  AND M.MONTH = 6 AND M.YEAR = #{year} )  AS MONTH_6,
+			 	(SELECT DATA_TEXT FROM ESG_INDEX_MONTH M WHERE M.INDEX_SEQ = I.INDEX_SEQ  AND M.MONTH = 7 AND M.YEAR = #{year} )  AS MONTH_7,
+			 	(SELECT DATA_TEXT FROM ESG_INDEX_MONTH M WHERE M.INDEX_SEQ = I.INDEX_SEQ  AND M.MONTH = 8 AND M.YEAR = #{year} )  AS MONTH_8,
+			 	(SELECT DATA_TEXT FROM ESG_INDEX_MONTH M WHERE M.INDEX_SEQ = I.INDEX_SEQ  AND M.MONTH = 9 AND M.YEAR = #{year} )  AS MONTH_9,
+			 	(SELECT DATA_TEXT FROM ESG_INDEX_MONTH M WHERE M.INDEX_SEQ = I.INDEX_SEQ  AND M.MONTH = 10 AND M.YEAR = #{year} )  AS MONTH_10,
+			 	(SELECT DATA_TEXT FROM ESG_INDEX_MONTH M WHERE M.INDEX_SEQ = I.INDEX_SEQ  AND M.MONTH = 11 AND M.YEAR = #{year} )  AS MONTH_11,
+			 	(SELECT DATA_TEXT FROM ESG_INDEX_MONTH M WHERE M.INDEX_SEQ = I.INDEX_SEQ  AND M.MONTH = 12 AND M.YEAR = #{year} )  AS MONTH_12
 		FROM SHEM_EIM.ESG_CATEGORY C
 			INNER JOIN SHEM_EIM.ESG_KEY_ISSUE K ON K.CATEGORY_SEQ = C.CATEGORY_SEQ AND K.USE_YN = 'Y' AND K.DEL_YN = 'N'
 			INNER JOIN SHEM_EIM.ESG_INDEX I ON I.KEY_ISSUE_SEQ = K.KEY_ISSUE_SEQ
@@ -77,7 +90,156 @@
 	                  AND C.COM_ORG_ID= #{comOrgId} AND (I.INDEX_NM NOT LIKE '%포항%' AND I.INDEX_NM NOT LIKE '%인천%' AND I.INDEX_NM NOT LIKE '%신평%' AND I.INDEX_NM NOT LIKE '%당진%')
 	                </otherwise>
 				 </choose>
+			</if>	
+			<if test="factorySeq != null and factorySeq != 0">
+				<choose>
+					<when test=' factorySeq == 1'>
+				 	  AND I.INDEX_NM LIKE '%본사%'
+				 	</when>
+					<when test=' factorySeq == 2'>
+				 	  AND I.INDEX_NM LIKE '%인천%'
+				 	</when>
+				 	<when test=' factorySeq == 3'>
+				 	  AND I.INDEX_NM LIKE '%포항%'
+				 	</when>
+				 	<when test=' factorySeq == 4'>
+				 	  AND I.INDEX_NM LIKE '%당진%'
+				 	</when>
+				</choose>
 			</if>
+			<if test="factoryFormSeq != null and factoryFormSeq != 0">
+				<choose>
+					<when test=' factoryFormSeq == 1'>
+				 	  AND I.INDEX_NM LIKE '%본사%'
+				 	</when>
+					<when test=' factoryFormSeq == 2'>
+				 	  AND I.INDEX_NM LIKE '%인천%'
+				 	</when>
+				 	<when test=' factoryFormSeq == 3'>
+				 	  AND I.INDEX_NM LIKE '%포항%' 
+				 	</when>
+				 	<when test=' factoryFormSeq == 4'>
+				 	  AND I.INDEX_NM LIKE '%당진%'
+				 	</when>
+				</choose>
+			</if>
+	 
+			 
+		</where>
+		ORDER BY C.ORDER_NO, K.ORDER_NO, I.ORDER_NO
+	</select>
+
+
+
+
+	<select id="getIndexList" resultType="MybatisMap">
+		SELECT	C.CATEGORY_SEQ,
+				C.CATEGORY_NM,
+				C.ORDER_NO AS CATEGORY_ORDER_NO,
+				K.KEY_ISSUE_SEQ,
+				K.KEY_ISSUE_NM,
+				K.ORDER_NO AS KEY_ISSUE_ORDER_NO,
+				I.INDEX_SEQ,
+				I.INDEX_NM,
+				I.INDEX_DESC,
+				I.UNIT_CODE_CD,
+				(SELECT	CODE_NM
+				   FROM	CMM_CODE
+				  WHERE	PARENT_CODE_ID = 'UNIT'
+					AND CODE_CD = I.UNIT_CODE_CD) AS UNIT_CODE_NM,
+				I.DATA_TYPE,
+				I.LINK_URL,
+				I.ORDER_NO,
+				I.ORG_ID,
+				I.APPROVAL_YN,
+				I.USE_YN,
+				I.DEL_YN,
+				I.CREATE_ID,
+				I.UPDATE_ID,
+				I.INDEX_ID,
+				C.COM_ORG_ID, 
+		        CASE WHEN C.COM_ORG_ID ='DKG' THEN '동국제강그룹'
+			   		WHEN C.COM_ORG_ID = 'DKH' THEN '동국홀딩스'
+			   		WHEN C.COM_ORG_ID = 'DKS' THEN '동국제강'
+			   		WHEN C.COM_ORG_ID = 'DKW' THEN '동국씨엠'
+			   		WHEN C.COM_ORG_ID = 'ITG' THEN '인터시스'
+			   		WHEN C.COM_ORG_ID = 'UNC' THEN '동국시스템즈'
+			   		WHEN C.COM_ORG_ID = 'FEI' THEN '페럼인프라'
+			 	ELSE '동국제강그룹' END 	AS    COM_ORG_NM,
+			 	I.REGISTER_TYPE,
+			 	I.AGENCY_LIST,
+			 	I.VIEW_ORG_ID
+		FROM SHEM_EIM.ESG_CATEGORY C
+			INNER JOIN SHEM_EIM.ESG_KEY_ISSUE K ON K.CATEGORY_SEQ = C.CATEGORY_SEQ AND K.USE_YN = 'Y' AND K.DEL_YN = 'N'
+			INNER JOIN SHEM_EIM.ESG_INDEX I ON I.KEY_ISSUE_SEQ = K.KEY_ISSUE_SEQ
+		<where>
+			<if test="categorySeq != null and categorySeq != 0">
+				C.CATEGORY_SEQ = #{categorySeq}
+			</if>
+			AND (C.USE_YN = 'Y' AND C.DEL_YN = 'N')
+			<if test="keyIssueSeq != null and keyIssueSeq != 0">
+				AND K.KEY_ISSUE_SEQ = #{keyIssueSeq}
+			</if>
+			<if test="indexSeq != null">
+				AND I.INDEX_SEQ = #{indexSeq}
+			</if>
+			<if test="indexNm != null and indexNm != ''">
+				AND I.INDEX_NM LIKE '%' || #{indexNm} || '%'
+			</if>
+			<if test="roleCd != null and 'TEAM'.equals(roleCd)">
+				AND I.ORG_ID = #{orgId}
+			</if>
+			AND I.APPROVAL_YN = 'Y'
+			<if test="useYn != null">
+				AND I.USE_YN = #{useYn}
+			</if>
+			<if test="delYn != null">
+				AND I.DEL_YN = #{delYn}
+			</if>
+			<!--지주사전환,sujeong-->
+			<if test=' comOrgId == "DKS" || comOrgId == "DKW"'>
+				 <choose>
+				 	<when test=' comOrgId == "DKS"'>
+				 	  AND C.COM_ORG_ID= #{comOrgId} AND (I.INDEX_NM NOT LIKE '%부산%' AND I.INDEX_NM NOT LIKE '%도성%')
+				 	</when>
+			 	    <otherwise>
+	                  AND C.COM_ORG_ID= #{comOrgId} AND (I.INDEX_NM NOT LIKE '%포항%' AND I.INDEX_NM NOT LIKE '%인천%' AND I.INDEX_NM NOT LIKE '%신평%' AND I.INDEX_NM NOT LIKE '%당진%')
+	                </otherwise>
+				 </choose>
+			</if>	
+			<if test="factorySeq != null and factorySeq != 0">
+				<choose>
+					<when test=' factorySeq == 1'>
+				 	  AND I.INDEX_NM LIKE '%본사%'
+				 	</when>
+					<when test=' factorySeq == 2'>
+				 	  AND I.INDEX_NM LIKE '%인천%'
+				 	</when>
+				 	<when test=' factorySeq == 3'>
+				 	  AND I.INDEX_NM LIKE '%포항%'
+				 	</when>
+				 	<when test=' factorySeq == 4'>
+				 	  AND I.INDEX_NM LIKE '%당진%'
+				 	</when>
+				</choose>
+			</if>
+			<if test="factoryFormSeq != null and factoryFormSeq != 0">
+				<choose>
+					<when test=' factoryFormSeq == 1'>
+				 	  AND I.INDEX_NM LIKE '%본사%'
+				 	</when>
+					<when test=' factoryFormSeq == 2'>
+				 	  AND I.INDEX_NM LIKE '%인천%'
+				 	</when>
+				 	<when test=' factoryFormSeq == 3'>
+				 	  AND I.INDEX_NM LIKE '%포항%' 
+				 	</when>
+				 	<when test=' factoryFormSeq == 4'>
+				 	  AND I.INDEX_NM LIKE '%당진%'
+				 	</when>
+				</choose>
+			</if>
+ 
 		</where>
 		ORDER BY C.ORDER_NO, K.ORDER_NO, I.ORDER_NO
 	</select>
@@ -149,7 +311,92 @@
 		</foreach>
 	</update>
 	
- 
+	<select id="getFormSheetIndexYear" resultType="MybatisMap">
+	SELECT 
+	 		C.INDEX_SEQ
+			,C.YEAR
+			,C.DATA_TEXT
+			,C.CREATE_ID
+			,C.UPDATE_ID 
+			,C.INDEX_NM
+			,C.TEST
+			,C.KEY_ISSUE_SEQ
+			,C.DATA_TYPE
+	 	FROM 	
+			(
+			SELECT 
+				Y.INDEX_SEQ
+				,Y.YEAR
+				,Y.DATA_TEXT
+				,Y.CREATE_ID
+				,Y.UPDATE_ID 
+				,I.INDEX_NM AS INDEX_NM
+				,'TEST_00' AS TEST
+				, I.KEY_ISSUE_SEQ  AS KEY_ISSUE_SEQ
+				, I.DATA_TYPE AS DATA_TYPE 
+			FROM SHEM_EIM.ESG_INDEX_YEAR Y
+			LEFT JOIN SHEM_EIM.ESG_INDEX I ON I.INDEX_SEQ = Y.INDEX_SEQ 	
+			<where>
+				<if test="indexSeq != null">
+					Y.INDEX_SEQ = #{indexSeq}
+				</if>
+				<if test="indexSeqs != null">
+					<foreach item="item" index="index" collection="indexSeqs" open="AND Y.INDEX_SEQ IN (" separator="," close=")">
+					 #{item}
+					</foreach>
+				</if>
+				<if test="year != null">
+					AND Y.YEAR = #{year}
+				</if>
+			</where>
+			UNION ALL
+			SELECT
+	 			NULL AS INDEX_SEQ 
+	 			,A.YEAR
+	 			,TO_CHAR(SUM(A.DATA_TEXT))	AS DATA_TEXT
+	 			, NULL AS CREATE_ID
+	 			, NULL AS UPDATE_ID
+	 			,A.INDEX_NM
+	 			,'TEST_99' AS TEST
+	 			, NULL AS KEY_ISSUE_SEQ 
+	 			, NULL AS DATA_TYPE 
+	  		FROM (
+			 		SELECT 
+			 			SUBSTR(I.INDEX_NM,1,INSTR(I.INDEX_NM,':',1,1)-1)	AS INDEX_NM
+			 			,Y.DATA_TEXT
+			 			,Y.YEAR
+			 			,I.KEY_ISSUE_SEQ 
+			 		FROM SHEM_EIM.ESG_INDEX_YEAR Y 
+					LEFT JOIN SHEM_EIM.ESG_INDEX I ON I.INDEX_SEQ = Y.INDEX_SEQ 	
+  					<where>
+						<if test="indexSeq != null">
+							Y.INDEX_SEQ = #{indexSeq}
+						</if>
+						<if test="indexSeqs != null">
+							<foreach item="item" index="index" collection="indexSeqs" open="AND Y.INDEX_SEQ IN (" separator="," close=")">
+								#{item}
+							</foreach>
+						</if>
+						<if test="year != null">
+						AND Y.YEAR = #{year}
+						</if>					
+						<if test="comOrgId == 'DKS'">						
+					 	AND (I.INDEX_NM LIKE '%본사%' OR I.INDEX_NM LIKE '%인천%' OR I.INDEX_NM LIKE '%포항%' OR I.INDEX_NM LIKE '%당진%' OR I.INDEX_NM LIKE '%신평%')
+						</if>
+						<if test="comOrgId == 'DKW'">
+					 	AND	(I.INDEX_NM LIKE '%본사%' OR I.INDEX_NM LIKE '%부산%')
+						</if>
+						 AND I.USE_YN ='Y' AND I.DEL_YN ='N'
+					</where>
+				) A 
+			GROUP BY A.YEAR, A.INDEX_NM, ''
+			)C
+		ORDER BY C.INDEX_SEQ, C.YEAR  
+	</select>
+	
+	
+	
+	
 	
 	<select id="getDataSheetIndexYears" resultType="MybatisMap">
 	SELECT 
@@ -304,6 +551,30 @@
 	</select>
 
 	
+	<select id="getFormIndexMonths" resultType="MybatisMap">
+		SELECT 
+		 		M.INDEX_SEQ,
+				M.YEAR,
+				M.MONTH,
+				M.DATA_TEXT,
+				M.DATA_TYPE
+		 FROM ESG_INDEX_MONTH M
+		<where>
+			<if test="indexSeq != null">
+				M.INDEX_SEQ = #{indexSeq}
+			</if>
+			<if test="indexSeqs != null">
+				<foreach item="item" index="index" collection="indexSeqs" open="AND M.INDEX_SEQ IN (" separator="," close=")">
+					#{item}
+				</foreach>
+			</if>
+			<if test="year != null">
+				AND M.YEAR = #{year}
+			</if>
+		</where>
+	</select>
+	
+	
 	<!--월별인덱스 데이터-->
 	<select id="getIndexMonths" resultType="MybatisMap">
 		SELECT 
@@ -364,7 +635,7 @@
 			SET M.DATA_TEXT = TRIM(#{dataText}),
 				M.UPDATE_DT = CURRENT_TIMESTAMP,
 				M.UPDATE_ID = #{userId},
-				M.DATA_TYPE = #{dataType},
+				M.DATA_TYPE = #{dataType}, 
 				M.CRUD = #{crud}
 		WHEN NOT MATCHED THEN
 			INSERT (M.INDEX_SEQ, M.YEAR, M.MONTH, M.DATA_TEXT, M.DATA_TYPE, M.CREATE_ID, M.CRUD)
@@ -411,6 +682,119 @@
 		DELETE FROM SHEM_EIM.ESG_INDEX_MONTH M WHERE INDEX_SEQ =  #{indexSeq}
 	</delete>
 
+	<update id="saveMonthData"  >
+		MERGE
+		INTO SHEM_EIM.ESG_INDEX_MONTH M
+		USING DUAL
+		ON (M.INDEX_SEQ = #{indexSeq} AND M.YEAR = #{year} AND M.MONTH = #{month})
+		WHEN MATCHED THEN
+			UPDATE
+			SET 
+				M.DATA_TYPE = NVL(#{dataType}, 'TXT'),
+				M.DATA_TEXT = TRIM(#{dataText}),
+				M.UPDATE_DT = CURRENT_TIMESTAMP,
+				M.UPDATE_ID = #{userId}
+		WHEN NOT MATCHED THEN
+			INSERT (M.INDEX_SEQ, M.YEAR, M.MONTH, M.DATA_TYPE, M.DATA_TEXT, M.CREATE_ID)
+			VALUES (#{indexSeq}, #{year}, #{month}, NVL(#{dataType}, 'TXT'), TRIM(#{dataText}), #{userId})
+	</update>
+	
+	
+	<update id="saveMonthDatatest"  parameterType="java.util.HashMap" >
+		<foreach collection="list" item="item" separator=","  >
+	 	MERGE
+		INTO SHEM_EIM.ESG_INDEX_MONTH M
+		USING DUAL
+		ON (M.INDEX_SEQ = #{item.indexSeq} AND M.YEAR = #{item.year} AND M.MONTH = #{item.month})
+		WHEN MATCHED THEN
+			UPDATE
+			SET 
+				M.DATA_TYPE = NVL(#{item.dataType}, 'TXT'),
+				M.DATA_TEXT = TRIM(#{item.dataText}),
+				M.UPDATE_DT = CURRENT_TIMESTAMP, 
+				M.UPDATE_ID = #{item.userId}
+		WHEN NOT MATCHED THEN
+			INSERT (M.INDEX_SEQ, M.YEAR, M.MONTH, M.DATA_TYPE, M.DATA_TEXT, M.CREATE_ID)
+			VALUES (#{item.indexSeq}, #{item.year}, #{item.month}, NVL(#{item.dataType}, 'TXT'), TRIM(#{item.dataText}), #{item.userId})
+	 </foreach>
+	</update>
+	
+	
+	<update id="saveMonthDataList"   parameterType="java.util.HashMap" >
+		MERGE INTO SHEM_EIM.ESG_INDEX_MONTH M
+		USING (
+			<foreach collection="list" item="item" separator="UNION"   >
+				SELECT
+					#{item.indexSeq}	AS indexSeq,
+					#{item.year}		AS year,
+					#{item.month}		AS month,
+					#{item.dataType}		AS dataType,
+					#{item.dataText}	AS dataText,
+					#{item.userId}		AS userId
+				FROM DUAL
+			</foreach>
+		) T1
+		 ON (M.INDEX_SEQ = T1.indexSeq AND M.YEAR = T1.year AND M.MONTH = T1.month)
+		WHEN MATCHED THEN
+	    UPDATE
+	        SET 
+				M.DATA_TYPE = NVL(T1.dataType, 'TXT'),
+				M.DATA_TEXT = TRIM(T1.dataText),
+				M.UPDATE_DT = CURRENT_TIMESTAMP, 
+				M.UPDATE_ID = T1.userId
+		WHEN NOT MATCHED THEN
+    		INSERT (M.INDEX_SEQ, M.YEAR, M.MONTH, M.DATA_TYPE, M.DATA_TEXT, M.CREATE_ID)
+			VALUES (T1.indexSeq, T1.year, T1.month, NVL(T1.dataType, 'TXT'), TRIM(T1.dataText), T1.userId)
+	</update>
+
+	<update id="saveIndexYearList"   parameterType="java.util.HashMap" >
+		MERGE INTO SHEM_EIM.ESG_INDEX_YEAR Y
+		USING (
+			<foreach collection="list" item="item" separator="UNION"   >
+				SELECT
+					#{item.indexSeq}	AS indexSeq,
+					#{item.year}		AS year,
+					#{item.dataText}	AS dataText,
+					#{item.userId}		AS userId
+				FROM DUAL
+			</foreach>
+		) T1
+		ON (Y.INDEX_SEQ = T1.indexSeq AND Y.YEAR = T1.year)
+		WHEN MATCHED THEN
+	    UPDATE
+	        SET Y.DATA_TEXT = TRIM(T1.dataText),
+				Y.UPDATE_DT = CURRENT_TIMESTAMP,
+				Y.UPDATE_ID = T1.userId
+		WHEN NOT MATCHED THEN
+    		INSERT (Y.INDEX_SEQ, Y.YEAR, Y.DATA_TEXT, Y.CREATE_ID)
+	        VALUES (T1.indexSeq, T1.year, TRIM(T1.dataText), T1.userId)
+	</update>
+	
+	
+	<!--<update id="saveIndexYeartest"   parameterType="java.util.HashMap" >
+		<foreach collection="list" item="item" separator=","  >
+			MERGE
+			INTO SHEM_EIM.ESG_INDEX_YEAR Y
+			USING DUAL
+			ON (Y.INDEX_SEQ = #{item.indexSeq} AND Y.YEAR = #{item.year})
+			WHEN MATCHED THEN
+				UPDATE
+				SET Y.DATA_TEXT = TRIM(#{item.dataText}),
+					Y.UPDATE_DT = CURRENT_TIMESTAMP,
+					Y.UPDATE_ID = #{item.userId}
+			WHEN NOT MATCHED THEN
+				INSERT (Y.INDEX_SEQ, Y.YEAR, Y.DATA_TEXT, Y.CREATE_ID)
+				VALUES (#{item.indexSeq}, #{item.year}, TRIM(#{item.dataText}), #{item.userId})
+		</foreach>
+	</update>-->
+	
+	
+	
+	
+	
+	
+	
+	
 	<update id="saveIndexYear">
 		MERGE
 		INTO SHEM_EIM.ESG_INDEX_YEAR Y
@@ -425,8 +809,16 @@
 			INSERT (Y.INDEX_SEQ, Y.YEAR, Y.DATA_TEXT, Y.CREATE_ID)
 			VALUES (#{indexSeq}, #{year}, TRIM(#{dataText}), #{userId})
 	</update>
+ 
 
-
+	<update id="updateDataTypeData">
+		UPDATE SHEM_EIM.ESG_INDEX I
+		SET	I.DATA_TYPE = NVL(#{dataType}, 'TXT'),
+			I.UPDATE_DT = CURRENT_TIMESTAMP,
+			I.UPDATE_ID = #{userId}
+		WHERE I.INDEX_SEQ = #{indexSeq}
+	</update>
+ 
 	<update id="updateSapDataList">
 		UPDATE SHEM_EIM.ESG_INDEX_YEAR
 		SET DATA_TEXT = TRIM(#{indexValue}),
@@ -445,4 +837,262 @@
 		VALUES (#{indexSeq}, #{year}, TRIM(#{indexValue}), #{userId})
 	</insert>
 
+
+	<!--인덱스별 데이터 관리 > 월별 데이터 가져오기.sujeong-->
+	<select id="getCalculationDataList" resultType="MybatisMap">
+		SELECT 
+			C.CATEGORY_SEQ, 
+			C.CATEGORY_NM,
+	   		K.KEY_ISSUE_NM,
+	   		I.INDEX_SEQ,
+	   		I.INDEX_NM,
+	   		SUBSTR(I.INDEX_NM,1, INSTR(I.INDEX_NM,':',1,1) -1) AS UPPER_NM,
+	   		SUBSTR(I.INDEX_NM,-2, INSTR(I.INDEX_NM,':',1,1) -1) AS FACTORY_NM,
+	   		I.DATA_TYPE,
+	   		I.UNIT_CODE_CD,
+			(SELECT	CODE_NM
+			   FROM	CMM_CODE
+			  WHERE	PARENT_CODE_ID = 'UNIT'
+			AND CODE_CD = I.UNIT_CODE_CD) AS UNIT_CODE_NM,
+			I.CAL_YN,
+			I.CAL_TYPE,
+			0 AS CALCULATE_TOTAL,
+			0 AS CALCULATE_DIVIDE
+   		FROM SHEM_EIM.ESG_CATEGORY C
+			INNER JOIN SHEM_EIM.ESG_KEY_ISSUE K ON K.CATEGORY_SEQ = C.CATEGORY_SEQ AND K.USE_YN = 'Y' AND K.DEL_YN = 'N'
+			INNER JOIN SHEM_EIM.ESG_INDEX I ON I.KEY_ISSUE_SEQ = K.KEY_ISSUE_SEQ
+ 		WHERE 1 = 1
+		AND I.CAL_YN = #{calYn} AND I.DATA_TYPE = 'NUM' AND C.CATEGORY_SEQ =2	
+		<if test="calYn != null">
+			<choose>
+				<when test='calYn == Y'>
+			 	  AND I.INDEX_NM LIKE '%Total%' 
+			 	</when>
+				<when test='calYn == N'>
+			 	  AND I.INDEX_NM NOT LIKE '%Total%' 
+			 	</when>
+			</choose>
+		</if>
+		<if test="comOrgId != null">
+			<choose>
+				<when test='comOrgId == "DKS"'>
+			 	  AND I.INDEX_NM NOT LIKE '%부산%' AND I.INDEX_NM NOT LIKE '%도성%' 
+			 	</when>
+				<when test='calYn == "DKW"'>
+			 	  AND I.INDEX_NM NOT LIKE '%포항%' AND I.INDEX_NM NOT LIKE '%인천%' AND I.INDEX_NM NOT LIKE '%신평%' AND I.INDEX_NM NOT LIKE '%당진%'
+			 	</when>
+			</choose>
+		</if>
+		AND  I.USE_YN = 'Y' AND I.DEL_YN ='N'
+		ORDER BY C.ORDER_NO, K.ORDER_NO, I.ORDER_NO	
+	</select>
+	
+ 
+
+	<!--인덱스별 데이터 관리 > 월별 데이터 가져오기.sujeong-->
+	<select id="getSingleDataList" resultType="MybatisMap">
+		SELECT 
+			C.CATEGORY_SEQ, 
+			C.CATEGORY_NM,
+	   		K.KEY_ISSUE_NM,
+	   		I.INDEX_SEQ,
+	   		I.INDEX_NM,
+	   		SUBSTR(I.INDEX_NM,1, INSTR(I.INDEX_NM,':',1,1) -1) AS UPPER_NM,
+	   		SUBSTR(I.INDEX_NM,-2, INSTR(I.INDEX_NM,':',1,1) -1) AS FACTORY_NM,
+	   		Y.YEAR,
+	   		Y.DATA_TEXT,
+	   		I.DATA_TYPE,
+	   		I.UNIT_CODE_CD,
+			(SELECT	CODE_NM
+			   FROM	CMM_CODE
+			  WHERE	PARENT_CODE_ID = 'UNIT'
+			AND CODE_CD = I.UNIT_CODE_CD) AS UNIT_CODE_NM,
+			I.CAL_YN,
+			I.CAL_TYPE,
+			0 AS CALCULATE_TOTAL,
+			0 AS CALCULATE_DIVIDE
+   		FROM SHEM_EIM.ESG_CATEGORY C
+			INNER JOIN SHEM_EIM.ESG_KEY_ISSUE K ON K.CATEGORY_SEQ = C.CATEGORY_SEQ AND K.USE_YN = 'Y' AND K.DEL_YN = 'N'
+			INNER JOIN SHEM_EIM.ESG_INDEX I ON I.KEY_ISSUE_SEQ = K.KEY_ISSUE_SEQ
+			INNER JOIN SHEM_EIM.ESG_INDEX_YEAR Y ON I.INDEX_SEQ = Y.INDEX_SEQ 
+ 		WHERE 1 = 1
+		AND I.CAL_YN = #{calYn} AND I.DATA_TYPE = 'NUM' AND C.CATEGORY_SEQ =2	
+		<if test="calYn != null">
+			<choose>
+				<when test='calYn == Y'>
+			 	  AND I.INDEX_NM LIKE '%Total%' 
+			 	</when>
+				<when test='calYn == N'>
+			 	  AND I.INDEX_NM NOT LIKE '%Total%' 
+			 	</when>
+			</choose>
+		</if> 
+		<if test="comOrgId != null">
+			<choose>
+				<when test='comOrgId == "DKS"'>
+			 	  AND I.INDEX_NM NOT LIKE '%부산%' AND I.INDEX_NM NOT LIKE '%도성%' 
+			 	</when>
+				<when test='calYn == "DKW"'>
+			 	  AND I.INDEX_NM NOT LIKE '%포항%' AND I.INDEX_NM NOT LIKE '%인천%' AND I.INDEX_NM NOT LIKE '%신평%' AND I.INDEX_NM NOT LIKE '%당진%'
+			 	</when>
+			</choose>
+		</if>
+		<if test="calculationYear != null">
+		AND Y.YEAR = #{calculationYear}
+		</if>
+		AND  I.USE_YN = 'Y' AND I.DEL_YN ='N'
+		ORDER BY C.ORDER_NO, K.ORDER_NO, I.ORDER_NO	
+	</select>
+	
+	<!--데이터열람 권한관리 저장-->
+	<update id="updateViewIndex">
+		UPDATE SHEM_EIM.ESG_INDEX
+		SET  
+			VIEW_ORG_ID     = #{orgId},
+			UPDATE_DT    	= CURRENT_TIMESTAMP,
+			UPDATE_ID    	= #{userId} 
+		WHERE INDEX_SEQ = #{indexSeq}
+	</update>
+	
+	<select id="getOriginalDataYearList" resultType="MybatisMap">
+		SELECT	C.CATEGORY_SEQ,
+				C.CATEGORY_NM,
+				C.ORDER_NO AS CATEGORY_ORDER_NO,
+				K.KEY_ISSUE_SEQ,
+				K.KEY_ISSUE_NM,
+				K.ORDER_NO AS KEY_ISSUE_ORDER_NO,
+				I.INDEX_SEQ,
+				I.INDEX_NM,
+				I.DATA_TYPE,
+				I.ORDER_NO,
+				I.ORG_ID,
+				I.USE_YN,
+				I.DEL_YN,
+			 	I.REGISTER_TYPE,
+			    (SELECT DATA_TEXT FROM ESG_INDEX_YEAR Y WHERE Y.INDEX_SEQ = I.INDEX_SEQ  AND  Y.YEAR = #{year} )  AS DATA_TEXT
+		FROM SHEM_EIM.ESG_CATEGORY C
+		INNER JOIN SHEM_EIM.ESG_KEY_ISSUE K ON K.CATEGORY_SEQ = C.CATEGORY_SEQ AND K.USE_YN = 'Y' AND K.DEL_YN = 'N'
+		INNER JOIN SHEM_EIM.ESG_INDEX I ON I.KEY_ISSUE_SEQ = K.KEY_ISSUE_SEQ	
+		<where>
+			<if test="indexSeqs != null">
+				<foreach item="item" index="index" collection="indexSeqs" open="AND I.INDEX_SEQ IN (" separator="," close=")">
+				 #{item}
+				</foreach>
+			</if>	
+		</where>
+		ORDER BY C.ORDER_NO, K.ORDER_NO, I.ORDER_NO
+	</select>
+	<select id="getOriginalDataMonthList" resultType="MybatisMap">
+		SELECT	C.CATEGORY_SEQ,
+				C.CATEGORY_NM,
+				C.ORDER_NO AS CATEGORY_ORDER_NO,
+				K.KEY_ISSUE_SEQ,
+				K.KEY_ISSUE_NM,
+				K.ORDER_NO AS KEY_ISSUE_ORDER_NO,
+				I.INDEX_SEQ,
+				I.INDEX_NM,
+				I.DATA_TYPE,
+				I.ORDER_NO,
+				I.ORG_ID,
+				I.USE_YN,
+				I.DEL_YN,
+			 	I.REGISTER_TYPE,
+			    (SELECT DATA_TEXT FROM ESG_INDEX_MONTH M WHERE M.INDEX_SEQ = I.INDEX_SEQ  AND M.MONTH = 1 AND M.YEAR = #{year} )  AS MONTH_1,
+			 	(SELECT DATA_TEXT FROM ESG_INDEX_MONTH M WHERE M.INDEX_SEQ = I.INDEX_SEQ  AND M.MONTH = 2 AND M.YEAR = #{year} )  AS MONTH_2,
+			 	(SELECT DATA_TEXT FROM ESG_INDEX_MONTH M WHERE M.INDEX_SEQ = I.INDEX_SEQ  AND M.MONTH = 3 AND M.YEAR = #{year} )  AS MONTH_3,
+			 	(SELECT DATA_TEXT FROM ESG_INDEX_MONTH M WHERE M.INDEX_SEQ = I.INDEX_SEQ  AND M.MONTH = 4 AND M.YEAR = #{year} )  AS MONTH_4,
+			 	(SELECT DATA_TEXT FROM ESG_INDEX_MONTH M WHERE M.INDEX_SEQ = I.INDEX_SEQ  AND M.MONTH = 5 AND M.YEAR = #{year} )  AS MONTH_5,
+			 	(SELECT DATA_TEXT FROM ESG_INDEX_MONTH M WHERE M.INDEX_SEQ = I.INDEX_SEQ  AND M.MONTH = 6 AND M.YEAR = #{year} )  AS MONTH_6,
+			 	(SELECT DATA_TEXT FROM ESG_INDEX_MONTH M WHERE M.INDEX_SEQ = I.INDEX_SEQ  AND M.MONTH = 7 AND M.YEAR = #{year} )  AS MONTH_7,
+			 	(SELECT DATA_TEXT FROM ESG_INDEX_MONTH M WHERE M.INDEX_SEQ = I.INDEX_SEQ  AND M.MONTH = 8 AND M.YEAR = #{year} )  AS MONTH_8,
+			 	(SELECT DATA_TEXT FROM ESG_INDEX_MONTH M WHERE M.INDEX_SEQ = I.INDEX_SEQ  AND M.MONTH = 9 AND M.YEAR = #{year} )  AS MONTH_9,
+			 	(SELECT DATA_TEXT FROM ESG_INDEX_MONTH M WHERE M.INDEX_SEQ = I.INDEX_SEQ  AND M.MONTH = 10 AND M.YEAR = #{year} )  AS MONTH_10,
+			 	(SELECT DATA_TEXT FROM ESG_INDEX_MONTH M WHERE M.INDEX_SEQ = I.INDEX_SEQ  AND M.MONTH = 11 AND M.YEAR = #{year} )  AS MONTH_11,
+			 	(SELECT DATA_TEXT FROM ESG_INDEX_MONTH M WHERE M.INDEX_SEQ = I.INDEX_SEQ  AND M.MONTH = 12 AND M.YEAR = #{year} )  AS MONTH_12
+		FROM SHEM_EIM.ESG_CATEGORY C
+		INNER JOIN SHEM_EIM.ESG_KEY_ISSUE K ON K.CATEGORY_SEQ = C.CATEGORY_SEQ AND K.USE_YN = 'Y' AND K.DEL_YN = 'N'
+		INNER JOIN SHEM_EIM.ESG_INDEX I ON I.KEY_ISSUE_SEQ = K.KEY_ISSUE_SEQ	
+		<where>
+			<if test="indexSeqs != null">
+				<foreach item="item" index="index" collection="indexSeqs" open="AND I.INDEX_SEQ IN (" separator="," close=")">
+				 #{item}
+				</foreach>
+			</if>	
+		</where>
+		ORDER BY C.ORDER_NO, K.ORDER_NO, I.ORDER_NO
+	</select>
+	
+	<select id="getUploadDataYearList" resultType="MybatisMap">
+		SELECT	C.CATEGORY_SEQ,
+				C.CATEGORY_NM,
+				C.ORDER_NO AS CATEGORY_ORDER_NO,
+				K.KEY_ISSUE_SEQ,
+				K.KEY_ISSUE_NM,
+				K.ORDER_NO AS KEY_ISSUE_ORDER_NO,
+				I.INDEX_SEQ,
+				I.INDEX_NM,
+				 (SELECT DISTINCT(U.DATA_TYPE) FROM ESG_INDEX_UPLOAD_DATA U WHERE U.INDEX_SEQ = I.INDEX_SEQ AND U.REGISTER_TYPE =#{registerFormSeq} AND U.UPLOAD_YN ='N' AND  U.YEAR = #{year} )  AS DATA_TYPE,
+				I.ORDER_NO,
+				I.ORG_ID,
+				I.USE_YN,
+				I.DEL_YN,
+			 	I.REGISTER_TYPE,
+			    (SELECT DISTINCT(U.DATA_TEXT) FROM ESG_INDEX_UPLOAD_DATA U WHERE U.INDEX_SEQ = I.INDEX_SEQ AND U.REGISTER_TYPE =#{registerFormSeq} AND U.UPLOAD_YN ='N' AND  U.YEAR = #{year} )  AS DATA_TEXT
+		FROM SHEM_EIM.ESG_CATEGORY C
+		INNER JOIN SHEM_EIM.ESG_KEY_ISSUE K ON K.CATEGORY_SEQ = C.CATEGORY_SEQ AND K.USE_YN = 'Y' AND K.DEL_YN = 'N'
+		INNER JOIN SHEM_EIM.ESG_INDEX I ON I.KEY_ISSUE_SEQ = K.KEY_ISSUE_SEQ	
+		<where>
+			<if test="indexSeqs != null">
+				<foreach item="item" index="index" collection="indexSeqs" open="AND I.INDEX_SEQ IN (" separator="," close=")">
+				 #{item}
+				</foreach>
+			</if>	
+		</where>
+		ORDER BY C.ORDER_NO, K.ORDER_NO, I.ORDER_NO
+	</select>	 
+		 
+	<select id="getUploadDataMonthList" resultType="MybatisMap">
+		SELECT	C.CATEGORY_SEQ,
+				C.CATEGORY_NM,
+				C.ORDER_NO AS CATEGORY_ORDER_NO,
+				K.KEY_ISSUE_SEQ,
+				K.KEY_ISSUE_NM,
+				K.ORDER_NO AS KEY_ISSUE_ORDER_NO,
+				I.INDEX_SEQ,
+				I.INDEX_NM,
+				 (SELECT DISTINCT(U.DATA_TYPE) FROM ESG_INDEX_UPLOAD_DATA U WHERE U.INDEX_SEQ = I.INDEX_SEQ AND U.REGISTER_TYPE =#{registerFormSeq} AND U.UPLOAD_YN ='N' AND  U.YEAR = #{year} )  AS DATA_TYPE,
+				I.ORDER_NO,
+				I.ORG_ID,
+				I.USE_YN,
+				I.DEL_YN,
+			 	I.REGISTER_TYPE,
+			    (SELECT DISTINCT(U.DATA_TEXT) FROM ESG_INDEX_UPLOAD_DATA U WHERE U.INDEX_SEQ = I.INDEX_SEQ AND U.REGISTER_TYPE =#{registerFormSeq} AND U.UPLOAD_YN ='N' AND U.MONTH = 1 AND U.YEAR = #{year})  AS MONTH_1,
+			 	(SELECT DISTINCT(U.DATA_TEXT) FROM ESG_INDEX_UPLOAD_DATA U WHERE U.INDEX_SEQ = I.INDEX_SEQ AND U.REGISTER_TYPE =#{registerFormSeq} AND U.UPLOAD_YN ='N' AND U.MONTH = 2 AND U.YEAR = #{year})  AS MONTH_2,
+			 	(SELECT DISTINCT(U.DATA_TEXT) FROM ESG_INDEX_UPLOAD_DATA U WHERE U.INDEX_SEQ = I.INDEX_SEQ AND U.REGISTER_TYPE =#{registerFormSeq} AND U.UPLOAD_YN ='N' AND U.MONTH = 3 AND U.YEAR = #{year})  AS MONTH_3,
+			 	(SELECT DISTINCT(U.DATA_TEXT) FROM ESG_INDEX_UPLOAD_DATA U WHERE U.INDEX_SEQ = I.INDEX_SEQ AND U.REGISTER_TYPE =#{registerFormSeq} AND U.UPLOAD_YN ='N' AND U.MONTH = 4 AND U.YEAR = #{year})  AS MONTH_4,
+			 	(SELECT DISTINCT(U.DATA_TEXT) FROM ESG_INDEX_UPLOAD_DATA U WHERE U.INDEX_SEQ = I.INDEX_SEQ AND U.REGISTER_TYPE =#{registerFormSeq} AND U.UPLOAD_YN ='N' AND U.MONTH = 5 AND U.YEAR = #{year})  AS MONTH_5,
+			 	(SELECT DISTINCT(U.DATA_TEXT) FROM ESG_INDEX_UPLOAD_DATA U WHERE U.INDEX_SEQ = I.INDEX_SEQ AND U.REGISTER_TYPE =#{registerFormSeq} AND U.UPLOAD_YN ='N' AND U.MONTH = 6 AND U.YEAR = #{year})  AS MONTH_6,
+			 	(SELECT DISTINCT(U.DATA_TEXT) FROM ESG_INDEX_UPLOAD_DATA U WHERE U.INDEX_SEQ = I.INDEX_SEQ AND U.REGISTER_TYPE =#{registerFormSeq} AND U.UPLOAD_YN ='N' AND U.MONTH = 7 AND U.YEAR = #{year})  AS MONTH_7,
+			 	(SELECT DISTINCT(U.DATA_TEXT) FROM ESG_INDEX_UPLOAD_DATA U WHERE U.INDEX_SEQ = I.INDEX_SEQ AND U.REGISTER_TYPE =#{registerFormSeq} AND U.UPLOAD_YN ='N' AND U.MONTH = 8 AND U.YEAR = #{year})  AS MONTH_8,
+			 	(SELECT DISTINCT(U.DATA_TEXT) FROM ESG_INDEX_UPLOAD_DATA U WHERE U.INDEX_SEQ = I.INDEX_SEQ AND U.REGISTER_TYPE =#{registerFormSeq} AND U.UPLOAD_YN ='N' AND U.MONTH = 9 AND U.YEAR = #{year})  AS MONTH_9,
+			 	(SELECT DISTINCT(U.DATA_TEXT) FROM ESG_INDEX_UPLOAD_DATA U WHERE U.INDEX_SEQ = I.INDEX_SEQ AND U.REGISTER_TYPE =#{registerFormSeq} AND U.UPLOAD_YN ='N' AND U.MONTH = 10 AND U.YEAR = #{year}) AS MONTH_10,
+			 	(SELECT DISTINCT(U.DATA_TEXT) FROM ESG_INDEX_UPLOAD_DATA U WHERE U.INDEX_SEQ = I.INDEX_SEQ AND U.REGISTER_TYPE =#{registerFormSeq} AND U.UPLOAD_YN ='N' AND U.MONTH = 11 AND U.YEAR = #{year}) AS MONTH_11,
+			 	(SELECT DISTINCT(U.DATA_TEXT) FROM ESG_INDEX_UPLOAD_DATA U WHERE U.INDEX_SEQ = I.INDEX_SEQ AND U.REGISTER_TYPE =#{registerFormSeq} AND U.UPLOAD_YN ='N' AND U.MONTH = 12 AND U.YEAR = #{year}) AS MONTH_12
+		FROM SHEM_EIM.ESG_CATEGORY C
+		INNER JOIN SHEM_EIM.ESG_KEY_ISSUE K ON K.CATEGORY_SEQ = C.CATEGORY_SEQ AND K.USE_YN = 'Y' AND K.DEL_YN = 'N'
+		INNER JOIN SHEM_EIM.ESG_INDEX I ON I.KEY_ISSUE_SEQ = K.KEY_ISSUE_SEQ	
+		<where>
+			<if test="indexSeqs != null">
+				<foreach item="item" index="index" collection="indexSeqs" open="AND I.INDEX_SEQ IN (" separator="," close=")">
+				 #{item}
+				</foreach>
+				 
+			</if>	
+		</where>
+		ORDER BY C.ORDER_NO, K.ORDER_NO, I.ORDER_NO
+	</select>	 
+	 
+	 
+			
+			
 </mapper>

@@ -13,5 +13,7 @@
 		<typeAlias alias="MybatisMap" type="com.dongkuk.eim.api.domain.MybatisMap" />
 		<typeAlias alias="Map" type="java.util.Map" />
 		<typeAlias alias="String" type="java.lang.String" />
+		<typeAlias alias="List" type="java.util.List" />
+		
 	</typeAliases>
 </configuration>
