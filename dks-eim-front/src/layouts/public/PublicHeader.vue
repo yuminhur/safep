@@ -23,7 +23,13 @@ export default {
 	methods: {
 		init: function () {
 			// let $this = this;
-			this.comOrgId = SessionUtil.getUserInfo().comOrgId;
+		 
+			if (SessionUtil.getUserInfo() == null) {
+					this.comOrgId = 'DKS';
+			} else {
+					this.comOrgId = SessionUtil.getUserInfo().comOrgId;
+			}
+		 
 
   		},
 	},

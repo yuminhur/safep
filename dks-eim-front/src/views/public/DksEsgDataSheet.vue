@@ -13,7 +13,7 @@ import PButton from 'primevue/button';
 import FileUpload from 'primevue/fileupload';
 import PDialog from 'primevue/dialog';
 import Badge from 'primevue/badge';
-
+import { SessionUtil } from '@/utils/sessionUtil';
 export default {
 	components: {
 		InputText,
@@ -56,6 +56,7 @@ export default {
 			],
 
 			agencyCode: null,
+			orgId: null,
 			
 		};
 	},
@@ -126,6 +127,13 @@ export default {
 				return true;
 			});
 		},
+
+
+		//지주사전환.sujeong
+		userInfo() {
+			return SessionUtil.getUserInfo();
+		},
+
 	},
 	watch: {
 		'ui.isAllCollapsed'(b) {
@@ -339,19 +347,27 @@ export default {
 		},
 		// 카테고리 목록 조회
 		async getDataSheetInfo() {
-
-			var url = window.location.href;
+  			var url = window.location.href;
 
 			if (url.includes("dksesgDataSheet")) {
 				url='dksesgDataSheet'
 			} 
-  
+ 
+ 
+			if (this.userInfo == null) {
+				this.orgId = null;
+			} else {
+				this.orgId = this.userInfo.orgId;
+			}
+ 
+ 
  			const params = {
 				comOrgId: 'DKS',
 				url: url,
+				orgId: this.orgId
 			}
-
-			await this.doPostJson('/esg/api/public/getDataSheetInfo.eim', params).then(
+			 
+ 			await this.doPostJson('/esg/api/public/getDataSheetInfo.eim', params).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
 						const years = response.data.rtnData.years;
@@ -379,8 +395,30 @@ export default {
 							);
 							row.fileSeq = file?.fileSeq ?? null;
 							row.fileNm = file?.originalFileNm ?? null;
-						});
 
+
+
+							//열람 권한에 따라  
+							if (this.userInfo == null) {
+								//비회원일 경우
+								if (row['viewOrgId'] != null) {
+									row['categorySeq'] = -1;
+ 								}
+	
+							} else {
+								if (row['viewOrgId'] != null) {
+									if (!row['viewOrgId'].includes(this.orgId)) {
+										row['categorySeq'] = -1;
+										 
+									}
+								}
+
+							}
+							 
+						  
+								
+						});
+ 
 						categories.map(() => {
 							this.ui.isCollapsedList.push(false);
 						});

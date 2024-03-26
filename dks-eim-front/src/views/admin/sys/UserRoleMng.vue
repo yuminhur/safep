@@ -59,11 +59,16 @@ export default {
 		},
 		initCodesList() {
 			this.searchUserBaseList(); //사용자_기본_목록
-			this.searchRoleCdList(); //역할_코드_목록
 
-			//지주사전환.sujeong
+ 			this.searchRoleCdList(); //역할_코드_목록
+ 			//지주사전환.sujeong
 			let $this = this;
  			$this.getCompanysCdUserList($this.codes.companysCdList);
+		},
+
+		selectComOrgId() {
+	 
+				this.initCodesList();
 		},
 		//사용자기본목록 조회
 		searchUserBaseList(isSearch = true) {
@@ -73,13 +78,10 @@ export default {
 				this.codes.userBaseList = [];
 				this.codes.selectBaseData = [];
 			}
-
-
 			if (this.userInfo.roleCd != 'SYS') {
 				this.params.comOrgId = this.userInfo.comOrgId;
 			} 
-		 
-
+ 
 			let params = {
 				paging: this.params.paging,
 				currentIndex: this.params.currentIndexBase,
@@ -98,12 +100,12 @@ export default {
 					if (response.data.rtnCd === '00') {
 						this.codes.userBaseList = response.data.rtnData.resultList;
 
-						console.log("this.codes.userBaseList="+JSON.stringify(this.codes.userBaseList))
-						this.codes.userBaseList.forEach((item) => {
+ 						this.codes.userBaseList.forEach((item) => {
 							item['crud'] = 'C';
 						});
 						this.params.totalCountBase = response.data.totalCount;
-					} else {
+
+ 					} else {
 						this.params.totalCountBase = 0;
 					}
 				},

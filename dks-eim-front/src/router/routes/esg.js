@@ -52,6 +52,18 @@ export default [
 			menuNm: '인덱스별 데이터 관리',
 		},
 	},
+	
+	{
+		path: '/esg/fileMng',
+		component: () => import('@/views/admin/esg/fileMng.vue'),
+		props: true,
+		meta: {
+			requiresAuth: true,
+			menuCd: 'I700',
+			menuNm: '첨부파일 관리',
+		},
+	}, 
+
 	{
 		path: '/esg/dksdataMng',
 		component: () => import('@/views/admin/esg/DksdataMng.vue'),

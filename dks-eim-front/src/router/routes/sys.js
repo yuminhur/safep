@@ -49,4 +49,16 @@ export default [
 			menuCd: 'S100050',
 		},
 	},
+
+		// 데이터지표열람권한관리
+	{
+		path: '/sys/dataViewRoleMng',
+		component: () => import('@/views/admin/sys/DataViewRoleMng.vue'),
+		props: true,
+		meta: {
+			requiresAuth: true,
+			menuCd: 'S100060',
+		},
+	},
+
 ];
