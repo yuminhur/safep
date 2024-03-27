@@ -1763,7 +1763,17 @@ export default {
 			//엑셀 폼 다운로드 기본 셋팅
 			this.dataTypeFormValue = 'NUM';
 			this.ui.isOpenExportFormFilePopup = true;
-		},
+
+			//기본 세팅   keyIssues factoryList registerList yearList
+
+			this.categoryFormSeq = this.categories[0].categorySeq
+			this.keyIssueFormSeq  = this.keyIssues[0].keyIssueSeq
+			this.factoryFormSeq = this.factoryList[0].cdVal
+
+			this.registerFormSeq = this.registerList[0].cdVal
+			this.yearForm = this.yearList[0].year
+
+ 		},
 
 		//비교 팝업 열기
 		openDataCheckPopup() {
