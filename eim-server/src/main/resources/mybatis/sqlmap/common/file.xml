@@ -108,7 +108,7 @@
 		DELETE FROM SHEM_EIM.CMM_FILE WHERE FILE_SEQ = ${newIndexSeq}
 	</delete>
 
-	<insert id="insertFile">
+	<insert id="insertFile"> 
 		<selectKey keyProperty="fileSeq" resultType="int" order="BEFORE">
 			SELECT SHEM_EIM.SEQ_CMM_FILE_FILE_SEQ.NEXTVAL
 			FROM DUAL

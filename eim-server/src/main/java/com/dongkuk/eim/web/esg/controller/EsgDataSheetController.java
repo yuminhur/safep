@@ -73,12 +73,8 @@ public class EsgDataSheetController {
 		param.put("orgId", "none");
 		List<Map<String, Object>> indexList  = null;
 		
-		if(param.get("registerFormSeq").equals("Y")) {
-			indexList = indexService.getIndexList(param);
-		}else {
-			indexList = indexService.getIndexMonthList(param);
-		}
-	 
+		indexList = indexService.getIndexList(param);
+		 
 		
 		//연도별 인덱스 데이터
 		List<Map<String, Object>> indexYear = null;
@@ -87,14 +83,13 @@ public class EsgDataSheetController {
 		List<Map<String, Object>> indexMonths = null;
 		
  
-		if(param.get("registerFormSeq").equals("Y")) {
-			//연도인 경우 
-			List<Integer> paramIndexSeq = indexList.stream().map(m -> Integer.valueOf(m.get("indexSeq").toString()))
-					.collect(Collectors.toList());	 
-	 		param.put("indexSeqs", paramIndexSeq);
-	 		
-	 		indexYear = indexService.getFormSheetIndexYear(param);	
-		} 
+		//연도인 경우 
+		List<Integer> paramIndexSeq = indexList.stream().map(m -> Integer.valueOf(m.get("indexSeq").toString()))
+				.collect(Collectors.toList());	 
+ 		param.put("indexSeqs", paramIndexSeq);
+ 		
+ 		indexYear = indexService.getFormSheetIndexYear(param);	
+ 
  
 		rtnMap.put("indexMonths", indexMonths); 	
 		rtnMap.put("indexYear", indexYear);

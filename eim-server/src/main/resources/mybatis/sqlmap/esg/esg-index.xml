@@ -3,7 +3,7 @@
 
 <mapper namespace="esg.index">
 
-	<!-- 인덱스 > 목록 조회 -->
+	<!-- 인덱스 > 목록 조회  
 	<select id="getIndexMonthList" resultType="MybatisMap">
 		SELECT	C.CATEGORY_SEQ,
 				C.CATEGORY_NM,
@@ -37,7 +37,7 @@
 			   		WHEN C.COM_ORG_ID = 'ITG' THEN '인터시스'
 			   		WHEN C.COM_ORG_ID = 'UNC' THEN '동국시스템즈'
 			   		WHEN C.COM_ORG_ID = 'FEI' THEN '페럼인프라'
-			 	ELSE '동국제강그룹' END 	AS    COM_ORG_NM,
+			 	ELSE '동국제강그룹' END 	AS    COM_ORG_NM, 
 			 	I.REGISTER_TYPE,
 			 	I.AGENCY_LIST,
 			 	I.VIEW_ORG_ID,
@@ -57,8 +57,11 @@
 			INNER JOIN SHEM_EIM.ESG_KEY_ISSUE K ON K.CATEGORY_SEQ = C.CATEGORY_SEQ AND K.USE_YN = 'Y' AND K.DEL_YN = 'N'
 			INNER JOIN SHEM_EIM.ESG_INDEX I ON I.KEY_ISSUE_SEQ = K.KEY_ISSUE_SEQ
 		<where>
+			<if test="registerFormSeq != null and registerFormSeq != ''">
+				I.REGISTER_TYPE = #{registerFormSeq}
+			</if>
 			<if test="categorySeq != null and categorySeq != 0">
-				C.CATEGORY_SEQ = #{categorySeq}
+				AND C.CATEGORY_SEQ = #{categorySeq}
 			</if>
 			AND (C.USE_YN = 'Y' AND C.DEL_YN = 'N')
 			<if test="keyIssueSeq != null and keyIssueSeq != 0">
@@ -80,8 +83,7 @@
 			<if test="delYn != null">
 				AND I.DEL_YN = #{delYn}
 			</if>
-			<!--지주사전환,sujeong-->
-			<if test=' comOrgId == "DKS" || comOrgId == "DKW"'>
+ 			<if test=' comOrgId == "DKS" || comOrgId == "DKW"'>
 				 <choose>
 				 	<when test=' comOrgId == "DKS"'>
 				 	  AND C.COM_ORG_ID= #{comOrgId} AND (I.INDEX_NM NOT LIKE '%부산%' AND I.INDEX_NM NOT LIKE '%도성%')
@@ -127,10 +129,7 @@
 			 
 		</where>
 		ORDER BY C.ORDER_NO, K.ORDER_NO, I.ORDER_NO
-	</select>
-
-
-
+	</select>-->
 
 	<select id="getIndexList" resultType="MybatisMap">
 		SELECT	C.CATEGORY_SEQ,
@@ -148,6 +147,13 @@
 				  WHERE	PARENT_CODE_ID = 'UNIT'
 					AND CODE_CD = I.UNIT_CODE_CD) AS UNIT_CODE_NM,
 				I.DATA_TYPE,
+ 				(SELECT 
+				CASE WHEN I.DATA_TYPE ='CHK' THEN '체크박스'
+			   		WHEN I.DATA_TYPE = 'NUM' THEN '숫자'
+			   		WHEN I.DATA_TYPE = 'TXT' THEN '텍스트'
+ 			 	ELSE '값없음' END 	AS    DATA_TYPE_NM
+				FROM dual) AS DATA_TYPE_NM,
+ 		 
 				I.LINK_URL,
 				I.ORDER_NO,
 				I.ORG_ID,
@@ -172,9 +178,12 @@
 		FROM SHEM_EIM.ESG_CATEGORY C
 			INNER JOIN SHEM_EIM.ESG_KEY_ISSUE K ON K.CATEGORY_SEQ = C.CATEGORY_SEQ AND K.USE_YN = 'Y' AND K.DEL_YN = 'N'
 			INNER JOIN SHEM_EIM.ESG_INDEX I ON I.KEY_ISSUE_SEQ = K.KEY_ISSUE_SEQ
-		<where>
+		<where>		
+		 	<if test="dataTypeForm != null and dataTypeForm !=''">
+				I.DATA_TYPE = #{dataTypeForm}
+			</if>	 
 			<if test="categorySeq != null and categorySeq != 0">
-				C.CATEGORY_SEQ = #{categorySeq}
+				AND C.CATEGORY_SEQ = #{categorySeq}
 			</if>
 			AND (C.USE_YN = 'Y' AND C.DEL_YN = 'N')
 			<if test="keyIssueSeq != null and keyIssueSeq != 0">
@@ -969,7 +978,7 @@
 				I.USE_YN,
 				I.DEL_YN,
 			 	I.REGISTER_TYPE,
-			    (SELECT DATA_TEXT FROM ESG_INDEX_YEAR Y WHERE Y.INDEX_SEQ = I.INDEX_SEQ  AND  Y.YEAR = #{year} )  AS DATA_TEXT
+			    (SELECT DATA_TEXT FROM ESG_INDEX_YEAR Y WHERE Y.INDEX_SEQ = I.INDEX_SEQ  AND  Y.YEAR = #{beforeYear} )  AS DATA_TEXT
 		FROM SHEM_EIM.ESG_CATEGORY C
 		INNER JOIN SHEM_EIM.ESG_KEY_ISSUE K ON K.CATEGORY_SEQ = C.CATEGORY_SEQ AND K.USE_YN = 'Y' AND K.DEL_YN = 'N'
 		INNER JOIN SHEM_EIM.ESG_INDEX I ON I.KEY_ISSUE_SEQ = K.KEY_ISSUE_SEQ	
@@ -1031,13 +1040,13 @@
 				K.ORDER_NO AS KEY_ISSUE_ORDER_NO,
 				I.INDEX_SEQ,
 				I.INDEX_NM,
-				 (SELECT DISTINCT(U.DATA_TYPE) FROM ESG_INDEX_UPLOAD_DATA U WHERE U.INDEX_SEQ = I.INDEX_SEQ AND U.REGISTER_TYPE =#{registerFormSeq} AND U.UPLOAD_YN ='N' AND  U.YEAR = #{year} )  AS DATA_TYPE,
+				 (SELECT DISTINCT(U.DATA_TYPE) FROM ESG_INDEX_UPLOAD_DATA U WHERE U.INDEX_SEQ = I.INDEX_SEQ AND U.REGISTER_TYPE ='Y' AND U.UPLOAD_YN ='N' AND  U.YEAR = #{afterYear} )  AS DATA_TYPE,
 				I.ORDER_NO,
 				I.ORG_ID,
 				I.USE_YN,
 				I.DEL_YN,
 			 	I.REGISTER_TYPE,
-			    (SELECT DISTINCT(U.DATA_TEXT) FROM ESG_INDEX_UPLOAD_DATA U WHERE U.INDEX_SEQ = I.INDEX_SEQ AND U.REGISTER_TYPE =#{registerFormSeq} AND U.UPLOAD_YN ='N' AND  U.YEAR = #{year} )  AS DATA_TEXT
+			    (SELECT DISTINCT(U.DATA_TEXT) FROM ESG_INDEX_UPLOAD_DATA U WHERE U.INDEX_SEQ = I.INDEX_SEQ AND U.REGISTER_TYPE ='Y' AND U.UPLOAD_YN ='N' AND  U.YEAR = #{afterYear} )  AS DATA_TEXT
 		FROM SHEM_EIM.ESG_CATEGORY C
 		INNER JOIN SHEM_EIM.ESG_KEY_ISSUE K ON K.CATEGORY_SEQ = C.CATEGORY_SEQ AND K.USE_YN = 'Y' AND K.DEL_YN = 'N'
 		INNER JOIN SHEM_EIM.ESG_INDEX I ON I.KEY_ISSUE_SEQ = K.KEY_ISSUE_SEQ	
@@ -1051,7 +1060,7 @@
 		ORDER BY C.ORDER_NO, K.ORDER_NO, I.ORDER_NO
 	</select>	 
 		 
-	<select id="getUploadDataMonthList" resultType="MybatisMap">
+	<!--<select id="getUploadDataMonthList" resultType="MybatisMap">
 		SELECT	C.CATEGORY_SEQ,
 				C.CATEGORY_NM,
 				C.ORDER_NO AS CATEGORY_ORDER_NO,
@@ -1090,7 +1099,7 @@
 			</if>	
 		</where>
 		ORDER BY C.ORDER_NO, K.ORDER_NO, I.ORDER_NO
-	</select>	 
+	</select>	 -->
 	 
 	 
 			

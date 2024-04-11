@@ -9,7 +9,7 @@ public interface IndexService {
 
     List<Map<String, Object>> getIndexList(Map<String, Object> param) throws BizException;
     
-    List<Map<String, Object>> getIndexMonthList(Map<String, Object> param) throws BizException;
+    //List<Map<String, Object>> getIndexMonthList(Map<String, Object> param) throws BizException;
 
     List<Map<String, Object>> getDataSheetIndexYears(Map<String, Object> param) throws BizException;   
  

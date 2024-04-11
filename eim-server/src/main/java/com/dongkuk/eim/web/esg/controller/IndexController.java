@@ -84,7 +84,7 @@ public class IndexController {
 		String year = (String) param.get("year");
 		
 		//등록여부
-		String registerFormSeq = (String) param.get("registerFormSeq");
+		String registerFormSeq = "Y";
 		
 		//파일시퀀스
 		int fileSeq = (int) param.get("fileSeq");

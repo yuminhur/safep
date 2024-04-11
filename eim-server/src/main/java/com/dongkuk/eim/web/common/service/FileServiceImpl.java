@@ -205,7 +205,7 @@ public class FileServiceImpl implements FileService {
  
 			 		         
 			            	//월별인 경우
-	 		            	if(param.get("registerFormSeq").equals("M")) {
+	 		            	/*if(param.get("registerFormSeq").equals("M")) {
 	 		            		   
 				            	for(int j=0; j<rows; j++) {
 				            		
@@ -420,7 +420,7 @@ public class FileServiceImpl implements FileService {
 				            		
 				            		 
 			
-			            	}else {
+			            	}else {*/
 			            		
 			            		
 			            		//년도별 
@@ -463,22 +463,14 @@ public class FileServiceImpl implements FileService {
 				            				}
 				            			}
 			            				
-			            				//등록구분을 월별이 아닌 연도별로 저장했을시 에러 
-			            				if(j == 1 && k == 5 ) {				            					 
-			            					if(value.equals("월별")) {
-			            						dao.delete("common.file.deleteFile", newIndexSeq);
-			            						
-			            						result.put("result", "실패");
-			            						result.put("message", "저장 파일의 등록구분을 확인해주세요");
-		 			        					list.add(result);
-		 			        					return list;
-			            					}
-			            				}
+			            				 
 
 			            				
 			            				//첫행 + 연도부분 저장
-			            				if(j == 1 && k == 6 ) {
-			            					result.put("year", value);
+			            				if(j == 1 && k ==5 ) {
+			            					  result.put("year", value);
+			            					 
+			            					 
 			            				}
 				            		
 				            			log.info("value=== "+value+", j : "+j +", k : "+k);
@@ -488,18 +480,26 @@ public class FileServiceImpl implements FileService {
 					            				paramMap.put("indexSeq", value);
 					            				break;
 					            			case 4 :
-					            				paramMap.put("dataType", value);
+					            				if(value.equals("숫자")) {
+					            					paramMap.put("dataType", "NUM");
+					            				}else if(value.equals("텍스트")) {
+					            					paramMap.put("dataType", "TXT");
+					            				}else if(value.equals("체크박스")) {
+					            					paramMap.put("dataType", "CHK");
+					            				}else{
+					            					paramMap.put("dataType", "NONE");
+					            				}  
 					            				break;
-					            			case 5 :
-					            				paramMap.put("registerType", value);
-					            				break;
-					            			case 6 :
+					            			case 5 :	 
 					            				paramMap.put("year", value);
 					            				break;
 					            			case 7 : 
 					            				paramMap.put("dataText", value);
 					            				break;
 				            			}
+				            			
+				            			paramMap.put("registerType", "Y");
+				            			 
 				            			if(k== 2 || k== 4) {
 				            				
 				            				if(k == 2) {
@@ -519,38 +519,10 @@ public class FileServiceImpl implements FileService {
 				            				 
 				            			}	
 				            			
-				            			
-				            			if(k== 5 ) {
-				            				if(paramMap.get("registerType").equals("연도별")) {
-		 			        					paramMap.put("registerType", 'Y'); 
-		 			        					 
-		 			        				}else {
-		 			        					
-		 			        					dao.delete("common.file.deleteFile", newIndexSeq);
-		 			        					
-		 			        					result.put("result", "실패");
-			            						result.put("message", "저장 파일의 등록구분을 확인해주세요");
-		 			        					list.add(result);
-		 			        					
-		 			        					return list;
-		 			        					
-		 			        				}
-				            			}
-				            			 
-	 			        			  
-				            			
-				            			
+				            			paramMap.put("registerType", 'Y'); 
+				            
 				            		}
 				            	 
-				            		/*if(resultCnt > 0) {
-					            		cnt++;
-				            		}else {
-				            			result.put("error", j+"번insert 오류");
-		            	  				list.add(result);     					
- 			        					return list;
-			 		            		//return result;
-				            		}*/
-
 			            			paramMap.put("userId", param.get("userId"));
  			        			 
 			            			insertList.add(paramMap);
@@ -566,7 +538,7 @@ public class FileServiceImpl implements FileService {
 				          		resultCnt = dao.insert("common.file.insertFileData", params);
 				          		
 				          		
-			            	}
+			            /*	}*/
 		
 			            }
 		            	

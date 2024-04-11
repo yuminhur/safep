@@ -26,4 +26,4 @@ enc:
 
 upload:
   path:
-    absolute: /WAS/JEUS/eim_files
+    absolute: /WAS/JEUS/eim_files 

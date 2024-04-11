@@ -33,10 +33,10 @@ public class IndexServiceImpl implements IndexService {
 		return dao.selectList("esg.index.getIndexList", params);
 	}
 
-	@Override
+	/*@Override
 	public List<Map<String, Object>> getIndexMonthList(Map<String, Object> params) throws BizException {
 		return dao.selectList("esg.index.getIndexMonthList", params);
-	}
+	}*/
 	
 	@Override
 	public List<Map<String, Object>> getTotalList(Map<String, Object> params) throws BizException {
@@ -175,6 +175,7 @@ public class IndexServiceImpl implements IndexService {
 	    List<Map<String, Object>> insertList =  new ArrayList<>(Arrays.asList());
  		 
 		if(success > 0) {
+			/*
 			if(registerFormSeq.equals("M")) {
 				
 				for (Map<String, Object> map : list) {
@@ -201,33 +202,7 @@ public class IndexServiceImpl implements IndexService {
 					  
 	 					monthMap.put("month", i);
 	 					monthMap.put("dataText", map.get("month"+i));
-	 					
-	 					
-						/*if(i == 1) {						 
-							monthMap.put("dataText", map.get("jan"));
-						}else if(i == 2){
-							monthMap.put("dataText", map.get("fab"));
-						}else if(i == 3){
-							monthMap.put("dataText", map.get("mas"));
-						}else if(i == 4){
-							monthMap.put("dataText", map.get("apr"));
-						}else if(i == 5){
-							monthMap.put("dataText", map.get("may"));
-						}else if(i == 6){
-							monthMap.put("dataText", map.get("jun"));
-						}else if(i == 7){
-							monthMap.put("dataText", map.get("jul"));
-						}else if(i == 8){
-							monthMap.put("dataText", map.get("aug"));
-						}else if(i == 9){
-							monthMap.put("dataText", map.get("sep"));
-						}else if(i == 10){
-							monthMap.put("dataText", map.get("oct"));
-						}else if(i == 11){
-							monthMap.put("dataText", map.get("nov"));
-						}else if(i == 12){
-							monthMap.put("dataText", map.get("dec"));
-						}*/
+	 					 
 						
 						insertList.add(monthMap);
  					}
@@ -239,7 +214,7 @@ public class IndexServiceImpl implements IndexService {
 				 
 				
 				
-			}else {
+			}else {*/
 				for (Map<String, Object> map : list) {
 					
 					//데이터 타입 따로 업데이트
@@ -266,7 +241,7 @@ public class IndexServiceImpl implements IndexService {
 					
 					
 				}
-			}
+			//}
 			
 			
 			 
@@ -274,16 +249,9 @@ public class IndexServiceImpl implements IndexService {
 	        Map<String, Object> params = new HashMap<String, Object>();
  			
 	        params.put("list", insertList);
-	        //this.dao.update("esg.index.saveMonthData", insertList);
-	        
-			  
-			if(registerFormSeq.equals("M")) {
-				this.dao.update("esg.index.saveMonthDataList", params);
-				
-			}else {
-				this.dao.update("esg.index.saveIndexYearList", params);
-			}
-
+ 
+	        this.dao.update("esg.index.saveIndexYearList", params);
+	    
 			 
 		
 		}else { 
@@ -480,11 +448,8 @@ public class IndexServiceImpl implements IndexService {
     @Override
 	public List<Map<String, Object>> getOriginalDataList(Map<String, Object> params) throws BizException{
     	List<Map<String, Object>> list = null; 	
-    	if(params.get("registerFormSeq").equals("Y")) {
-    		list = dao.selectList("esg.index.getOriginalDataYearList", params);
-    	}else {
-    		list = dao.selectList("esg.index.getOriginalDataMonthList", params);
-    	}
+    
+    	list = dao.selectList("esg.index.getOriginalDataYearList", params);
 		return list;
 	}
     
@@ -494,14 +459,8 @@ public class IndexServiceImpl implements IndexService {
     @Override
 	public List<Map<String, Object>> getUploadDataList(Map<String, Object> params) throws BizException{
     	List<Map<String, Object>> list = null; 	
-   
-    	
-    	
-    	if(params.get("registerFormSeq").equals("Y")) {
-    		list = dao.selectList("esg.index.getUploadDataYearList", params);
-    	}else {
-    		list = dao.selectList("esg.index.getUploadDataMonthList", params);
-    	}
+    	list = dao.selectList("esg.index.getUploadDataYearList", params);
+     
 		return list;
  	}
 
