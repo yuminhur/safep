@@ -1,4 +1,7 @@
 spring:
+  datasource:
+    hikari:
+      maxLifetime : 90000
   application:
     name: shem-server
   servlet:

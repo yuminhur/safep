@@ -1,4 +1,5 @@
 spring: 
+
   config: 
     activate: 
       on-profile: dev
@@ -9,6 +10,7 @@ spring:
     secondary: 
       jndi-name: INSA
       expected-type: javax.sql.DataSource
+      maxLifetime : 90000
 
 logging:
   config: classpath:log4j2-dev.xml
