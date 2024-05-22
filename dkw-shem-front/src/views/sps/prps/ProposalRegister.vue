@@ -62,12 +62,16 @@ export default {
  
 
 		checkAuthPrpsType(prpsTypelist){
-			const authCheckArr = ['업무혁신','품질개선','원가절감']; //관리직만 선택 가능
+			const authCheckArr =['50','60','70'];//= ['업무혁신','품질개선','원가절감']; //관리직만 선택 가능
 			const empType = SessionUtil.getUserInfo().empType;
+			console.log('empType',empType);
+			
 			prpsTypelist.forEach(e => {		
-				if(empType != '1' && authCheckArr.includes(e.cdNm)){
+				if(empType != '1' && authCheckArr.includes(e.cdVal)){
+					console.log('e.cdVal',e.cdVal+'/'+false);
 					e.show = false;
 				}else{
+					console.log('e.cdVal',e.cdVal+'/'+true);
 					e.show = true;
 				}
 			});
