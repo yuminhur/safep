@@ -20,6 +20,7 @@ public class AccountVO {
     private String pstnCd;        // 직위코드
     private String levelCd;        // 직급코드
     private String titleCd;        // 직책코드
+    private String empType;        // 관리직/사무직 구분
     private String pstnNm;        // 직위명
     private String levelNm;        // 직급명
     private String titleNm;        // 직책명

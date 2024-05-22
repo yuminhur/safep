@@ -25,6 +25,7 @@
 			   ,A.PSTN_CODE                         AS PSTN_CD   -- 직위코드
 			   ,A.LEVEL_CODE                        AS LEVEL_CD  -- 직급코드(사용안할듯)
 			   ,A.TITLE_CODE                        AS TITLE_CD  -- 직책코드
+			   ,A.EMP_TYPE							AS EMP_TYPE --관리직:1/생산직:2
 			   ,(SELECT NAME
 				 FROM   SHEM_MAIN.ORG_JOBPOSITION
 				 WHERE  PSTN_CODE = A.PSTN_CODE)    AS PSTN_NM
