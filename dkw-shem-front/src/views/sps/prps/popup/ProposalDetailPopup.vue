@@ -1242,7 +1242,7 @@ export default {
 			<template v-else-if="isLimtPrpsTypeCd(item.prpsTypeCd) && isQualityAdminFlag">
 				<PButton v-if="item.actionOrgAssignBtnYn === 'Y'" label="조치부서 배정" class="p-button-sm search_btn stat_btn"
 					style="margin-right: 5px" @click="openOrgPopup" />
-				<PButton v-if="item.rejectBtnYn === 'Y'" label="미승인#" class="p-button-sm registration_btn"
+				<PButton v-if="item.rejectBtnYn === 'Y'" label="미승인" class="p-button-sm registration_btn"
 					style="margin-right: 5px; padding: 0.3rem 0.875rem" @click="ui.isRefusalReasonPopupOpen = true" />
 				<PButton v-if="item.actionUserAssignBtnYn === 'Y'" label="조치자 지정" class="p-button-sm search_btn stat_btn"
 					style="margin-right: 5px" @click="ui.isOrgPersonPopupOpen = true" />
