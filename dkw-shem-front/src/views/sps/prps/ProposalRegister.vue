@@ -61,8 +61,21 @@ export default {
 		}, 
  
 
+		checkAuthPrpsType(prpsTypelist){
+			const authCheckArr = ['업무혁신','품질개선','원가절감']; //관리직만 선택 가능
+			const empType = SessionUtil.getUserInfo().empType;
+			prpsTypelist.forEach(e => {		
+				if(empType != '1' && authCheckArr.includes(e.cdNm)){
+					e.show = false;
+				}else{
+					e.show = true;
+				}
+			});
+		},
+			
 		async initCodeList() {
    
+			
 		/*	await Promise.all([
 				this.getCmonCdList('PRPS_TYPE_CD', this.commonCode.prpsTypeCdList),
 				this.getCmonCdList('PLACE1_CD', this.commonCode.place1CdList),
@@ -78,6 +91,9 @@ export default {
 				this.getCheckCodeList('PLACE1_CD', this.commonCode.place1CdList, this.roleCd, this.comOrgId, "N"),
 				this.getCmonCdList('PLACE2_CD', this.commonCode.place2CdList),
 			]);
+			
+			this.checkAuthPrpsType(this.commonCode.prpsTypeCdList);
+
 		},
 		initData() { 
 
@@ -293,8 +309,11 @@ export default {
 			}
 			this.ui['tel' + i] = val;
 		},
+
+
 	},
 };
+
 </script>
 
 <template>
@@ -384,23 +403,23 @@ export default {
 							<th>신고유형 <b>*</b></th>
 							<td>
 								<ul class="report_type">
-									<li
-										v-for="item in commonCode.prpsTypeCdList"
-										:key="item.cdVal"
-									>
-										<PRadioButton
-											v-model="proposal.prpsTypeCd"
-											name="prpsTypeCd"
-											:value="item.cdVal"
-											:input-id="'prpsTypeCd_' + item.cdVal"
-										/>
-										<label
-											:for="'prpsTypeCd_' + item.cdVal"
-											style="margin-left: 5px; cursor: pointer"
-										>
-											{{ item.cdNm }}
-										</label>
-									</li>
+									<template v-for="item in commonCode.prpsTypeCdList"
+										:key="item.cdVal">
+										<li v-if="item.show">
+											<PRadioButton
+												v-model="proposal.prpsTypeCd"
+												name="prpsTypeCd"
+												:value="item.cdVal"
+												:input-id="'prpsTypeCd_' + item.cdVal"
+											/>
+											<label
+												:for="'prpsTypeCd_' + item.cdVal"
+												style="margin-left: 5px; cursor: pointer"
+											>
+												{{ item.cdNm }}
+											</label>
+										</li>
+									</template>
 								</ul>
 							</td>
 						</tr>

@@ -70,12 +70,18 @@ export default {
 			updateCommentImageData: '',
 			updateReplyImageData: '',
 
+			//씨엠 품질기획팀 담당자인지
+			adminEmpno : ['12030035','12060016','41210031'],
+			limtPrpsTypeCd : ['50','60','70'], //50,60,70 
+			isQualityAdminFlag : false,
+			islimtPrpsTypeCdFlag : false,
 		};
 	},
 	computed: {
 		userInfo() {
 			return SessionUtil.getUserInfo();
 		},
+
 		// 로그인 유저가 본사 안전환경기획팀인지 여부
 		isSafetyEnvHeadTeam() {
 			return this.userInfo.isSafetyEnvHeadTeam;
@@ -101,6 +107,7 @@ export default {
 				this.item.statusCd === '0500' &&
 				(this.item.actionOrgManagerId === this.userInfo.userId ||
 					this.isSafetyEnvHeadTeam)
+
 			);
 		},
 		// 안전환경팀 승인 버튼
@@ -111,12 +118,47 @@ export default {
 					this.isSafetyEnvHeadTeam)
 			);
 		},
+		// 품질기획팀 승인 버튼
+		isShowActionQualityApproveBtn() {
+			return (
+				this.item.statusCd === '0500' && 
+				(this.islimtPrpsTypeCdFlag && this.isQualityAdminFlag)
+			);
+			
+		},
+		// 품질기획팀 확인 버튼
+		isShowQualityTeamApproveBtn() {
+			return (
+				this.item.statusCd === '0600' &&
+				(this.islimtPrpsTypeCdFlag && this.isQualityAdminFlag)
+			);
+			
+		},
 	},
 	mounted() {
  
 		this.getDetail();
 	},
 	methods: {
+
+		// 제한되는 신고유형인지
+		isLimtPrpsTypeCd(){
+			if(this.limtPrpsTypeCd.includes(this.item.prpsTypeCd)){
+				this.islimtPrpsTypeCdFlag = true;
+			}
+			return this.islimtPrpsTypeCdFlag;
+		},
+		// 로그인유저가 품질기획팀인지
+		isQualityAdmin(empno){
+			if(this.adminEmpno.includes(empno)){
+				this.isQualityAdminFlag = true;
+			}else {
+				this.isQualityAdminFlag = false;
+			};
+			return this.isQualityAdmin;
+			
+		},
+
 		// 신고 상세 조회
 		async getDetail() {
 
@@ -129,6 +171,8 @@ export default {
 
  			await this.doPost('/sps/api/proposal/getDetail.sp', p).then(
 				(response) => {
+					this.isQualityAdmin(this.userInfo.empNo);
+
 					if (response.data.rtnCd === '00') {
 						const item = response.data.rtnData.detail;
 						this.item = item;
@@ -1175,22 +1219,43 @@ export default {
 				</div>
 			</div>
 			</div>
-			<!-- 조치부서 팀장 승인 버튼 -->
-			<PButton
-				v-if="isShowActionOrgApproveBtn"
-				label="승인"
-				class="p-button-sm search_btn stat_btn"
-				style="margin-right: 5px"
-				@click="updateActionOrgApproved"
-			/>
-			<!-- 안전환경팀 확인 버튼 -->
-			<PButton
-				v-if="isShowSafetyTeamApproveBtn"
-				label="확인"
-				class="p-button-sm search_btn stat_btn"
-				style="margin-right: 5px"
-				@click="updateToComplete"
-			/>
+			
+			<template v-if="!isLimtPrpsTypeCd(item.prpsTypeCd)">
+				<!-- 조치부서 팀장 승인 버튼 -->
+				<PButton
+					v-if="isShowActionOrgApproveBtn"
+					label="승인"
+					class="p-button-sm search_btn stat_btn"
+					style="margin-right: 5px"
+					@click="updateActionOrgApproved"
+				/>
+				<!-- 안전환경팀 확인 버튼 -->
+				<PButton
+					v-if="isShowSafetyTeamApproveBtn"
+					label="확인"
+					class="p-button-sm search_btn stat_btn"
+					style="margin-right: 5px"
+					@click="updateToComplete"
+				/>
+			</template>
+			<!-- 품질기획 승인 버튼" -->
+			<template v-else-if="isLimtPrpsTypeCd(item.prpsTypeCd)">
+				<PButton
+					v-if="isShowActionQualityApproveBtn"
+					label="승인"
+					class="p-button-sm search_btn stat_btn"
+					style="margin-right: 5px"
+					@click="updateActionOrgApproved"
+				/>
+				<!-- 품질기획 확인 버튼 -->
+				<PButton
+					v-if="isShowQualityTeamApproveBtn"
+					label="확인"
+					class="p-button-sm search_btn stat_btn"
+					style="margin-right: 5px"
+					@click="updateToComplete"
+				/>
+			</template>
 			<!-- 조치자 수정 버튼 -->
 			<PButton
 				v-if="isShowEditBtn"

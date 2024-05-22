@@ -83,6 +83,12 @@ export default {
 
 			updateCommentImageData: '',
 			updateReplyImageData: '',
+
+			//씨엠 품질기획팀 담당자인지
+			adminEmpno : ['12030035','12060016','41210031'],
+			limtPrpsTypeCd : ['50','60','70'], //50,60,70 
+			isQualityAdminFlag : false,
+			islimtPrpsTypeCdFlag : false,
 		};
 	},
 	computed: {
@@ -100,24 +106,45 @@ export default {
 				this.userInfo.safetyEnvTeamPlace1Cds.includes(this.item.place1Cd)
 			);
 		},
+
 	},
 	mounted() {
 		//console.log(this.userInfo);
 		this.getDetail();
 	},
 	methods: {
+
+		// 제한되는 신고유형인지
+		isLimtPrpsTypeCd(){
+			if(this.limtPrpsTypeCd.includes(this.item.prpsTypeCd)){
+				this.islimtPrpsTypeCdFlag = true;
+			}
+			return this.islimtPrpsTypeCdFlag;
+		},
+		// 로그인 유저가 품질기획팀인지
+		isQualityAdmin(empno){
+			if(this.adminEmpno.includes(empno)){
+				this.isQualityAdminFlag = true;
+			}else {
+				this.isQualityAdminFlag = false;
+			};
+			return this.isQualityAdmin;
+			
+		},
 		// 신고 상세 조회
 		async getDetail() {
 
 			/*this.selected = undefined;
 			this.updateSelected = undefined;*/
-
+			
 			const p = {
 				proposalSeq: this.proposalSeq,
 				userId: this.userInfo.userId
 			};
 			await this.doPost('/sps/api/proposal/getDetail.sp', p).then(
 				(response) => {
+					this.isQualityAdmin(this.userInfo.empNo); 
+					
 					if (response.data.rtnCd === '00') {
 						this.item = response.data.rtnData.detail;
 						this.itemCnt = response.data.rtnData.detailCnts;
@@ -1201,12 +1228,26 @@ export default {
 				style="margin-right: 5px" @click="updateProposal(item.proposalSeq)" />
 			<PButton v-if="item.withdrawBtnYn === 'Y'" label="신고철회" class="p-button-sm search_btn stat_btn"
 				style="margin-right: 5px" @click="withdraw" />
-			<PButton v-if="item.actionOrgAssignBtnYn === 'Y'" label="조치부서 배정" class="p-button-sm search_btn stat_btn"
-				style="margin-right: 5px" @click="openOrgPopup" />
-			<PButton v-if="item.rejectBtnYn === 'Y'" label="미승인" class="p-button-sm registration_btn"
-				style="margin-right: 5px; padding: 0.3rem 0.875rem" @click="ui.isRefusalReasonPopupOpen = true" />
-			<PButton v-if="item.actionUserAssignBtnYn === 'Y'" label="조치자 지정" class="p-button-sm search_btn stat_btn"
-				style="margin-right: 5px" @click="ui.isOrgPersonPopupOpen = true" />
+				<!-- item.actionOrgAssignBtnYn === 'Y' -->
+
+			<template v-if="!isLimtPrpsTypeCd(item.prpsTypeCd)">
+				<PButton v-if="item.actionOrgAssignBtnYn === 'Y'" label="조치부서 배정" class="p-button-sm search_btn stat_btn"
+					style="margin-right: 5px" @click="openOrgPopup" />
+				<PButton v-if="item.rejectBtnYn === 'Y'" label="미승인" class="p-button-sm registration_btn"
+					style="margin-right: 5px; padding: 0.3rem 0.875rem" @click="ui.isRefusalReasonPopupOpen = true" />
+				<PButton v-if="item.actionUserAssignBtnYn === 'Y'" label="조치자 지정" class="p-button-sm search_btn stat_btn"
+					style="margin-right: 5px" @click="ui.isOrgPersonPopupOpen = true" />
+			</template>
+
+			<template v-else-if="isLimtPrpsTypeCd(item.prpsTypeCd) && isQualityAdminFlag">
+				<PButton v-if="item.actionOrgAssignBtnYn === 'Y'" label="조치부서 배정" class="p-button-sm search_btn stat_btn"
+					style="margin-right: 5px" @click="openOrgPopup" />
+				<PButton v-if="item.rejectBtnYn === 'Y'" label="미승인#" class="p-button-sm registration_btn"
+					style="margin-right: 5px; padding: 0.3rem 0.875rem" @click="ui.isRefusalReasonPopupOpen = true" />
+				<PButton v-if="item.actionUserAssignBtnYn === 'Y'" label="조치자 지정" class="p-button-sm search_btn stat_btn"
+					style="margin-right: 5px" @click="ui.isOrgPersonPopupOpen = true" />
+			</template>
+
 			<PButton v-if="item.deleteBtnYn === 'Y'" label="삭제" class="p-button-sm search_btn stat_btn"
 				style="margin-top: 10px; margin-right: 5px" @click="deleteProposal" />
 		</div>
