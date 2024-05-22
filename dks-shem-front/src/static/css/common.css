@@ -2387,10 +2387,19 @@ table tr td {
 
 .report_type {
     display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    /* max-width: 500px; */
 }
 
 .report_type li {
-    margin-right: 25px;
+    white-space: nowrap;
+    /* margin-right: 25px;*/
+    list-style: none;
+    box-sizing: border-box;
+    padding: 1% 25% 0 0;
+    width: calc(25% - 10px);
+    
 }
 
 .report_type span {
