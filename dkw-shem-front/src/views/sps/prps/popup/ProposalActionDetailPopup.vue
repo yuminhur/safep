@@ -72,7 +72,7 @@ export default {
 
 			//씨엠 품질기획팀 담당자인지
 			adminEmpno : ['12030035','12060016','41210031'],
-			limtPrpsTypeCd : ['50','60','70'], //50,60,70 
+			limtPrpsTypeCd : ['50','60','70'],  // 업무혁신,품질개선,원가절감 - 관리직만 선택 가능
 			isQualityAdminFlag : false,
 			islimtPrpsTypeCdFlag : false,
 		};
