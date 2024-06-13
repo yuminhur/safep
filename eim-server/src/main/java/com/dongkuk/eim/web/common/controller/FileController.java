@@ -64,7 +64,7 @@ public class FileController {
     
     
     @RequestMapping("/uploadFormFile.eim")
-    public RtnMsg<Map<String, Object>> uploadFormFile(@RequestParam MultipartFile[] files, @RequestParam Map<String, Object> param) throws BizException, InvalidFormatException {
+    public RtnMsg<Map<String, Object>> uploadFormFile(@RequestParam MultipartFile[] files, @RequestParam Map<String, Object> param) throws Exception {
         log.info("파일 업로드: {}", files);
 
         RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();

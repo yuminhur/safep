@@ -188,10 +188,68 @@ public class IndexController {
 		rtnMsg.setRtnData(rtnMap);
 		return rtnMsg;
 	}
+	
+	// 인덱스별 데이터 관리 > 수식가능한 데이터 리스트.sujeong
+	@RequestMapping("/calculateAddData.eim")  
+	public RtnMsg<Map<String, Object>> calculateAddData(@RequestBody Map<String, Object> param) throws BizException {
+		
+		
+		String year = (String) param.get("year");
+		int keyIssueSeq = (Integer) param.get("keyIssueSeq");
+		
+		List<Map<String, Object>> calculateList = (List<Map<String, Object>>) param.get("calculateList");
+
+		
+		Map<String, Object> rtnMap = new HashMap<>();
+		List<Map<String, Object>> list = service.calculateAddData(year,keyIssueSeq, calculateList);
+ 		rtnMap.put("list", list); 
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+		rtnMsg.setRtnData(rtnMap);
+		return rtnMsg;
+	}
+ 
+	@RequestMapping("/calculateDivideData.eim")  
+	public RtnMsg<Map<String, Object>> calculateDivideData(@RequestBody Map<String, Object> param) throws BizException {
+		
+		
+		String year = (String) param.get("year");
+		int keyIssueSeq = (Integer) param.get("keyIssueSeq");
+		List<Map<String, Object>> calculateList = (List<Map<String, Object>>) param.get("calculateList");
+
+		
+		Map<String, Object> rtnMap = new HashMap<>();
+		List<Map<String, Object>> list = service.calculateDivideData(year,keyIssueSeq, calculateList);
+ 		rtnMap.put("list", list); 
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+		rtnMsg.setRtnData(rtnMap);
+		return rtnMsg;
+	}
+ 
+	
+	@RequestMapping("/saveCalculateData.eim")  
+	public RtnMsg<Map<String, Object>> saveCalculateData(@RequestBody Map<String, Object> param) throws BizException {
+		
+		
+		String year = (String) param.get("year");
+		String userId = (String) param.get("userId");
+		List<Map<String, Object>> calculateList = (List<Map<String, Object>>) param.get("calculateList");
+
+		
+		Map<String, Object> rtnMap = new HashMap<>();
+		List<Map<String, Object>> list = service.saveCalculateData(year,userId, calculateList);
+ 		rtnMap.put("list", list); 
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+		rtnMsg.setRtnData(rtnMap);
+		return rtnMsg;
+	}
  
 		
+	
+	
+	
+	
 		
-	// 인덱스별 데이터 관리 > 수식가능한 데이터 리스트.sujeong
+	// 인덱스별 데이터 관리 > 
 	@RequestMapping("/getSingleDataList.eim")  
 	public RtnMsg<Map<String, Object>> getSingleDataList(@RequestBody Map<String, Object> param) throws BizException {
 		
@@ -203,6 +261,21 @@ public class IndexController {
 		return rtnMsg;
 	}
  
+	
+	
+	// 인덱스별 데이터 관리 > 
+	@RequestMapping("/getCalculationSingleDataList.eim")  
+	public RtnMsg<Map<String, Object>> getCalculationSingleDataList(@RequestBody Map<String, Object> param) throws BizException {
+		
+		Map<String, Object> rtnMap = new HashMap<>();
+		List<Map<String, Object>> list = service.getCalculationSingleDataList(param);
+ 		rtnMap.put("list", list); 
+		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
+		rtnMsg.setRtnData(rtnMap);
+		return rtnMsg;
+	}
+	
+	
 	
 	// 데이터열람 권한관리 저장
 	@RequestMapping("/saveViewIndexList.eim")

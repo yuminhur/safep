@@ -47,6 +47,13 @@ public interface IndexService {
     // 인덱스별 데이터 관리 > 수식가능한 데이터 리스트
     List<Map<String, Object>> getCalculationDataList(Map<String, Object> param) throws BizException;
     
+    List<Map<String, Object>> calculateAddData(String year,Integer keyIssueSeq, List<Map<String, Object>> calculateList) throws BizException;
+    
+    List<Map<String, Object>> calculateDivideData(String year,Integer keyIssueSeq, List<Map<String, Object>> calculateList) throws BizException;
+    
+    List<Map<String, Object>> saveCalculateData(String year,String userId, List<Map<String, Object>> calculateList) throws BizException;
+    
+    
     // 인덱스별 데이터 관리 > 수식가능한 데이터 리스트
     List<Map<String, Object>> getSingleDataList(Map<String, Object> param) throws BizException;
  
@@ -64,6 +71,7 @@ public interface IndexService {
     List<Map<String, Object>> getUploadDataList(Map<String, Object> params) throws BizException;
 
     
+    List<Map<String, Object>> getCalculationSingleDataList(Map<String, Object> param) throws BizException;
     
     
 }

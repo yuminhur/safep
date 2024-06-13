@@ -77,10 +77,10 @@ public class EsgDataSheetController {
 		 
 		
 		//연도별 인덱스 데이터
-		List<Map<String, Object>> indexYear = null;
+		List<Map<String, Object>> indexYears = null;
 		
-		//월별 인덱스 데이터
-		List<Map<String, Object>> indexMonths = null;
+		//월별 인덱스 데이터- 사용안함
+		//List<Map<String, Object>> indexMonths = null;
 		
  
 		//연도인 경우 
@@ -88,13 +88,13 @@ public class EsgDataSheetController {
 				.collect(Collectors.toList());	 
  		param.put("indexSeqs", paramIndexSeq);
  		
- 		indexYear = indexService.getFormSheetIndexYear(param);	
+ 		indexYears = indexService.getFormSheetIndexYear(param);	
  
  
-		rtnMap.put("indexMonths", indexMonths); 	
-		rtnMap.put("indexYear", indexYear);
-		rtnMap.put("years", years);
-		rtnMap.put("indexList", indexList);
+		//rtnMap.put("indexMonths", indexMonths); 	
+		rtnMap.put("indexYears", indexYears);
+		//rtnMap.put("years", years);
+		//rtnMap.put("indexList", indexList);
 
 
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
@@ -249,6 +249,7 @@ public class EsgDataSheetController {
     	 
 		Map<String, Object> rtnMap = new HashMap<>();
 		//원본 데이터
+		// dataUploadType 수정일경우 현재년도 데이테, 신규일 경우 전년도 데이터
 		List<Map<String, Object>> originalDataList = indexService.getOriginalDataList(param);
 		
 		//파일 업로드한 데이터

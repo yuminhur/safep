@@ -15,7 +15,7 @@ public interface FileService {
 
 	List<Map<String, Object>> uploadFiles(MultipartFile[] files, Map<String, Object> param) throws BizException;
 
-	List<Map<String, Object>>  uploadFormFile(MultipartFile[] files, Map<String, Object> param) throws BizException, InvalidFormatException;
+	List<Map<String, Object>>  uploadFormFile(MultipartFile[] files, Map<String, Object> param) throws BizException;
 	
 	Map<String, Object> deleteFormFileInfo(Map<String, Object> params) throws BizException;
 	 

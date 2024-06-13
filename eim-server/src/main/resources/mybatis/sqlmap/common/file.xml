@@ -17,14 +17,23 @@
 	</delete>
 	 
 	 
+	<delete id= "deleteFileData"  parameterType="java.util.HashMap">
+		DELETE FROM ESG_INDEX_UPLOAD_DATA 
+		<where>
+			<if test="seqsList != null">
+				<foreach item="item" index="index" collection="seqsList" open="AND INDEX_SEQ IN (" separator="," close=")">
+			  			#{item.indexSeq}
+				</foreach>
+			</if>	
+		</where>
+	</delete>
 	
 	<insert id="insertFileData"  parameterType="java.util.HashMap" > 
 	INSERT INTO SHEM_EIM.ESG_INDEX_UPLOAD_DATA (
 			INDEX_SEQ 
 	 		,REGISTER_TYPE 
 	 		,YEAR
-	 		,MONTH 
-	 		,DATA_TEXT
+ 	 		,DATA_TEXT
 	 		,DATA_TYPE  
 			,CREATE_ID 
 	 		,UPLOAD_YN 
@@ -34,8 +43,7 @@
 			 	  #{item.indexSeq}
 	 			,#{item.registerType}
 	 			,#{item.year} 
-	 			,#{item.month}
-	 			,TRIM(#{item.dataText})
+ 	 			,TRIM(#{item.dataText})
 	 			,#{item.dataType}
 				,#{item.userId}
 				,'N'
@@ -98,10 +106,9 @@
 			</if>
 			<if test="fileNm != null">
 				AND ORIGINAL_FILE_NM LIKE '%' || #{fileNm} || '%'
-			</if>
-			
+			</if>	
 		</where>
-		ORDER BY ROWN ASC , FILE_SEQ DESC
+		ORDER BY CREATE_DT DESC 
 	</select>
 
 	<delete id="deleteFile" parameterType="int">
@@ -113,7 +120,6 @@
 			SELECT SHEM_EIM.SEQ_CMM_FILE_FILE_SEQ.NEXTVAL
 			FROM DUAL
 		</selectKey>
-
 		INSERT INTO SHEM_EIM.CMM_FILE (
 			  FILE_SEQ
 			, FILE_GROUP_CODE_CD
