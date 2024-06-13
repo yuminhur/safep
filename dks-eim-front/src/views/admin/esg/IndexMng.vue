@@ -323,8 +323,7 @@ export default {
 								item.userId = this.userId;
 							});
 							this.indexList = list;
- 							//console.log(JSON.stringify(this.indexList))
-						} else {
+ 						} else {
 							alert('조회된 데이터가 없습니다.')
 							this.noDataBase = '조회된 데이터가 없습니다.';
 						}

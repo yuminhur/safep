@@ -418,6 +418,7 @@ export default {
  		 
 			const param = {
 				indexList: this.modifiedIndexList,
+				userId: this.userInfo.userId
 			};
  
 			await this.doPostJson('/esg/saveViewIndexList.eim', param).then(
@@ -497,7 +498,7 @@ export default {
 		// 주관부서 선택 팝업
 		openOrgPopup(row) {		
 			this.orgPopupRow = row;
-			this.isOpenOrgPopup = true;
+			this.isOpenOrgPopup = true; 
 		},
 		closeOrgPopup() {
 			this.isOpenOrgPopup = false;
@@ -506,26 +507,29 @@ export default {
 
  			this.changeRowState(this.orgPopupRow);
 
-			if (this.viewOrgList != null) {
+ 			if (this.viewOrgList != null) {
   				this.orgPopupRow.orgNm = ""
 				this.orgPopupRow.orgId = ""
 				this.viewOrgList = null
 			}
-  
-			if (this.orgPopupRow.orgId.indexOf(",") == -1 && this.orgPopupRow.orgId == ""
-				&& this.orgPopupRow.orgNm ==""
-			) {
-				this.orgPopupRow.orgId = this.selectedOrgs[0].orgId;
-				this.orgPopupRow.orgNm = this.selectedOrgs[0].orgNm;
-			} else {
-				this.orgPopupRow.orgId += ", " + this.selectedOrgs[0].orgId;
-				this.orgPopupRow.orgNm += ", " + this.selectedOrgs[0].orgNm;
-			}
-			 
+
+			
+			this.orgPopupRow.orgId = this.selectedOrgs[0].orgId
+			this.orgPopupRow.orgNm = this.selectedOrgs[0].orgNm
+			
 			this.closeOrgPopup();
 			
-			},
 		},
+
+		deleteOrgNm(row) {
+ 			this.changeRowState(row);
+			row.orgId = ""
+			
+			row.orgNm = ""
+		}
+	},
+
+	
 };
 </script>
 
@@ -591,7 +595,7 @@ export default {
 							<Column header="카테고리명" style="width: 5%" />
 							<Column header="키 이슈명" style="width: 8%" />
 							<Column header="인덱스명" style="width: 14%" />
- 							<Column header="열람부서" style="width: 14%" />
+ 							<Column header="열람부서" style="width:9%" />
   							<Column header="수정자" style="width: 8%" />
 						</Row>
 					</ColumnGroup>
@@ -618,31 +622,41 @@ export default {
 					<Column field="indexNm"/>
 					<Column :exportable="false">
 						<template #body="row">
-							<InputText v-if="this.userInfo.comOrgId == 'DKH'" readonly
-								v-model="row.data.orgNm"
-								class="p-inputtext-sm txtbx-margin"
-								type="text"
-								disabled
-								style="width: 12em"
-							/>
-							<InputText v-else
-								v-model="row.data.orgNm"
-								class="p-inputtext-sm txtbx-margin"
-								type="text"
-								disabled
-								style="width: 12em"
-							/>
-	 
-							<PButton v-if="this.userInfo.comOrgId == 'DKH'" disabled
-								label="선택"
-								class="p-button-sm p-button-secondary p-button-outlined"
-								@click="openOrgPopup(row.data)"
-							/>
-							<PButton v-else
-								label="선택"
-								class="p-button-sm p-button-secondary p-button-outlined"
-								@click="openOrgPopup(row.data)"
-							/>
+						 
+							<div class="f_upload_btn" style="border: 0px;"> 
+								<div class="f_txt_bx"> 
+									<InputText v-if="this.userInfo.comOrgId == 'DKH'" readonly
+										v-model="row.data.orgNm"
+										class="p-inputtext-sm txtbx-margin"
+										type="text"
+										disabled
+									/>
+									<InputText v-else
+										v-model="row.data.orgNm"
+										class="p-inputtext-sm txtbx-margin"
+										type="text"
+										disabled
+									/>
+								<PButton
+										v-if="row.data.orgNm"
+										class="p-button p-component pi pi-times"
+										@click="deleteOrgNm(row.data)"
+									/>
+	  							</div>
+								<div class="f_icon_bx">
+									 <PButton v-if="this.userInfo.comOrgId == 'DKH'" disabled
+										label="선택"
+										class="p-button-sm p-button-secondary p-button-outlined"
+										@click="openOrgPopup(row.data)"
+									/>
+									<PButton v-else
+										label="선택"
+										class="p-button-sm p-button-secondary p-button-outlined"
+										@click="openOrgPopup(row.data)"
+									/>
+								</div>
+							 </div>
+							 
 						</template>
 					</Column>
  

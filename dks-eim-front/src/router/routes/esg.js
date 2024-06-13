@@ -63,7 +63,7 @@ export default [
 			menuNm: '첨부파일 관리',
 		},
 	}, 
-
+ 
 	{
 		path: '/esg/dksdataMng',
 		component: () => import('@/views/admin/esg/DksdataMng.vue'),

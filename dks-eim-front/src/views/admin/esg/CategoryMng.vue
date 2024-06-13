@@ -247,15 +247,15 @@ export default {
 							style="width: 14em"
 							@change="selectComOrgId"
 						/>
-				<span class="dot_text">카테고리명</span>
-				<InputText
-					type="text"
-					v-model="searchParam.categoryNm"
-					class="p-inputtext-sm"
-					@keyup.enter="getList()"
-				/>
-				<a href="#none" @click.prevent="getList()">검색</a>
-			</div>
+					<span class="dot_text">카테고리명</span>
+					<InputText
+						type="text"
+						v-model="searchParam.categoryNm"
+						class="p-inputtext-sm"
+						@keyup.enter="getList()"
+					/>
+					<a href="#none" @click.prevent="getList()">검색</a>
+				</div>
 		</div>
 
 		<div class="border_box" style="height: calc(100vh - 345px)">

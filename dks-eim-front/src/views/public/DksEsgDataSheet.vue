@@ -57,6 +57,8 @@ export default {
 
 			agencyCode: null,
 			orgId: null,
+
+			filteringIndexList :[]
 			
 		};
 	},
@@ -85,8 +87,15 @@ export default {
 		filteredCategories() {
 	 
 			return this.categories.filter((c) => {
- 				if (c.categorySeq === 2) {			 
-					return this.ui.esgFilter.includes('E');
+				if (c.categorySeq === 2) {			 
+					//ESG팀(본사), 안전환경기획팀(본사), 안전환경팀(사업장-포항, 인천, 당진) + 시스템 관리자만 환경 데이터 
+					if (this.userInfo != null) {
+						if (this.userInfo.orgNm.includes("ESG") || this.userInfo.orgNm.includes("안전환경")||  this.userInfo.roleCd == 'SYS') {
+							return this.ui.esgFilter.includes('E');
+						}
+					}
+					 
+					 
 				} else if (c.categorySeq >= 3 && c.categorySeq <= 11) {
 					return this.ui.esgFilter.includes('S');
 				} else if (c.categorySeq >= 12) {
@@ -96,10 +105,15 @@ export default {
 				}
 			});
 		},
+
+
+
 		filteredIndexList() {
 
- 			return this.indexList.filter((o) => {
-				 
+			
+			return this.indexList.filter((o) => {
+ 
+				
 				//o.categorySeq 환경/인권보호
 				if (o.categorySeq === 2 || o.categorySeq === 3) {
 					const nm = o.indexNm;
@@ -347,6 +361,10 @@ export default {
 		},
 		// 카테고리 목록 조회
 		async getDataSheetInfo() {
+
+			console.log("this.userInfo.orgId==" +JSON.stringify(this.userInfo));
+
+
   			var url = window.location.href;
 
 			if (url.includes("dksesgDataSheet")) {
@@ -397,6 +415,8 @@ export default {
 							row.fileNm = file?.originalFileNm ?? null;
 
 
+							console.log("row['viewOrgId']=="+ row['viewOrgId'])
+
 
 							//열람 권한에 따라  
 							if (this.userInfo == null) {
@@ -407,17 +427,33 @@ export default {
 	
 							} else {
 								if (row['viewOrgId'] != null) {
-									if (!row['viewOrgId'].includes(this.orgId)) {
-										row['categorySeq'] = -1;
-										 
+ 									if (this.userInfo.orgNm != null) {
+										if (!(this.userInfo.orgNm.includes("안전환경")) && !(this.userInfo.orgNm.includes("ESG"))) {
+
+ 											if (!row['viewOrgId'].includes(this.orgId)) {
+												row['categorySeq'] = -1;
+
+											}
+										}
 									}
+									 
+									 
 								}
 
 							}
-							 
-						  
-								
+							  
 						});
+
+
+						//데이터열람 권한관리별 인덱스 숨김처리(시스템 관리자 제외)
+						/*if (this.userInfo.roleCd != 'SYS') {
+							for (var i = 0; i < indexList.length; i++) {
+								if (indexList[i].viewOrgId != null && !(indexList[i].viewOrgId.includes(this.userInfo.orgId))) {
+									indexList.splice(i, 1);
+								}
+							}
+						}*/
+						 
  
 						categories.map(() => {
 							this.ui.isCollapsedList.push(false);
@@ -528,16 +564,41 @@ export default {
 		<div class="allview_btn">
 			<div class="esg_checkbx direction_checkbox">
 				<div class="field-checkbox">
-					<PCheckbox
-						v-model="ui.esgFilter"
-						input-id="esg-filter-e"
-						name="esgFilter"
-						value="E"
-					/>
-					<label for="esg-filter-e">환경</label>
+					<div v-if="this.userInfo != null">
 
+						<div v-if= "this.userInfo.orgNm.includes('ESG') || this.userInfo.orgNm.includes('안전환경') || this.userInfo.roleCd == 'SYS'" >
+							<PCheckbox  
+								v-model="ui.esgFilter"
+								input-id="esg-filter-e"
+								name="esgFilter"
+								value="E"
+							/>
+							<label for="esg-filter-e">환경</label>
+						</div>
+					</div>
+					 
+					<div class="field-checkbox">
+						<PCheckbox
+							v-model="ui.esgFilter"
+							input-id="esg-filter-s"
+							name="esgFilter"
+							value="S"
+						/>
+						<label for="esg-filter-s">사회</label>
+					</div>
+					<div class="field-checkbox">
+						<PCheckbox
+							v-model="ui.esgFilter"
+							input-id="esg-filter-g"
+							name="esgFilter"
+							value="G"
+						/>
+						<label for="esg-filter-g">지배구조</label>
+					</div>
+				</div>
+				<div class="field-checkbox">
 					<!-- 환경 > 전체,인천,포항,당진,부산,신평-->
-					<div class="checkbx_color_red">
+					<div class="checkbx_color_red" style="margin-left: 0px;">
 						<!--<PCheckbox
 							v-model="ui.esgEnvFilter"
 							input-id="esg-filter-e-1"
@@ -596,26 +657,8 @@ export default {
 						</span>
 					</div>	 
 				</div>
-
-				<div class="field-checkbox">
-					<PCheckbox
-						v-model="ui.esgFilter"
-						input-id="esg-filter-s"
-						name="esgFilter"
-						value="S"
-					/>
-					<label for="esg-filter-s">사회</label>
-				</div>
-
-				<div class="field-checkbox">
-					<PCheckbox
-						v-model="ui.esgFilter"
-						input-id="esg-filter-g"
-						name="esgFilter"
-						value="G"
-					/>
-					<label for="esg-filter-g">지배구조</label>
-				</div>
+				
+			 
 			</div>
 
 			<PToggleButton
@@ -675,12 +718,14 @@ export default {
 							</tr>
 						</thead>
 						<tbody>			 
-							<template v-for="item in filteredIndexList">			
+							<template v-for="item in filteredIndexList">
+								<!---->
+
 								<tr
-									v-if="item.categorySeq === c.categorySeq"
+									v-if="item.categorySeq === c.categorySeq" 
 									:key="item.indexSeq"
 									:id="item.indexId"
- 								>
+								>
 									<td class="align_left">{{ item.keyIssueNm }}</td>
 									<td class="align_left">{{ item.indexNm }}</td>
 									<td class="align_left">
@@ -688,7 +733,6 @@ export default {
 									</td>
 
 									<td class="align_center" v-for="item2 in agencyNameList" :key="item2">
-										 
 										<template v-for="item3 in item.agencyList">	
 											<span v-if="item2.cdVal == 'K' && item2.cdVal == item3">
 												<span style="font-weight: bold;color:red">✓</span>  
@@ -696,9 +740,7 @@ export default {
 											<span v-if="item2.cdVal == 'S' && item2.cdVal == item3">
 												<span style="font-weight: bold;color:blue">✓</span>  
 											</span>
-										 
-										</template>
-								 
+										</template>	
 									</td>
 									<td class="align_center">
 										{{ getUnitCodeNm(item) }}
@@ -706,14 +748,14 @@ export default {
 									<td v-for="y in years" :key="y.year" class="align_right">
 										{{ getIndexYearText(item, y.year) }}
 									</td>
-									 
+									
 									<td class="align_center link_btn">
 										<PButton id="monthDataRegistBtn" v-if="item.registerType == 'M'"
 											label="월별"
 											class="p-button-sm p-button-secondary p-button-outlined"
 											@click="openMonthDataPopup(item)"
 										/>
-										 
+										
 									</td>
 									<td class="align_center files_btn">
 										<a
@@ -740,6 +782,7 @@ export default {
 										</a>
 									</td>
 								</tr>
+								
 								<tr v-if="item.categorySeq === c.categorySeq && item.indexNm.indexOf('신평') !== -1"
 										:key="item.indexSeq"
 										:id="item.indexId">

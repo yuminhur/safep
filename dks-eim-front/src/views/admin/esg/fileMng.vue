@@ -58,8 +58,7 @@ export default {
 				(response) => {
 
 					this.fileList = response.data.rtnData.list;
-					console.log(" list=="+JSON.stringify(this.fileList))
-
+ 
 				},
 				(error) => {
 					if (error.response?.data?.rtnMsg) {
@@ -105,7 +104,7 @@ export default {
 					</template>		 
 					</Column>
 					<Column field="createId" header="등록자" style="width: 8rem" />
-					<Column field="createDt" header="등록자" style="width: 8rem" />
+					<Column field="createDt" header="등록일" style="width: 8rem" />
 
  				</DataTable>
 			</div>
