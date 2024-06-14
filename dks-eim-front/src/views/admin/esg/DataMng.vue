@@ -2537,22 +2537,19 @@ export default {
 				 * ExcelJS
 				 * https://github.com/exceljs/exceljs
 				 */
-
-				alert(this.categoryFormSeq);
-				console.log(JSON.stringify(this.userInfo))
+ 
  				//담당자 확인
 				if (this.categoryFormSeq === 2) {
 					//환경- esg, 안전환경기획, 안전환경(인천/포항/당진)
 					 
 
-				} else if (c.categorySeq >= 3 && c.categorySeq <= 11) {
+				} else if (this.categoryFormSeq >= 3 && this.categoryFormSeq <= 11) {
 					//사회- 인사/노사화합/안전환경기획/정보기술/소통지원/법무팀/esg
 
-					return this.ui.esgFilter.includes('S');
-				} else if (c.categorySeq >= 12) {
+ 				} else if (this.categoryFormSeq >= 12) {
 					//거버넌스- 소통지원/회계/재무
-					return this.ui.esgFilter.includes('G');
-				} else {
+
+ 				} else {
 					return true;
 				}
 
