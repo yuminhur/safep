@@ -1545,7 +1545,10 @@ export default {
 		// 엑셀 파일 업로드 
 		uploadFormFile(event) {
 
-			const fileGroupKey = this.getClock()
+ 
+
+
+			const fileGroupKey = this.getClock();
 		 
 			const formData = new FormData();
 			event.files.forEach((f) => {
@@ -1558,21 +1561,12 @@ export default {
 			formData.append('userId', userInfo.userId);
  			formData.append('fileGroupCodeCd', 'ESG_UPLOAD');
 			formData.append('fileGroupKey', fileGroupKey);
-
-
 			formData.append('fileGroupKey', fileGroupKey);
-
 			formData.append('uploadType', 'formData'); 
 
 			///common/uploadFiles.eim  /common/uploadFormFile.eim
 			this.doPostForm('/common/uploadFiles.eim', formData).then((response) => {
-
-				console.log("response=="+JSON.stringify(response))
 				if (response.data.rtnCd === '00') {
- 
-					console.log("response==" +  response.data.rtnData.list[0].result)
-
-					
  					const result = response.data.rtnData.list[0].result;
 					if (result == "failure") {
 						alert("파일 업로드에 실패하였습니다.\n 엑셀 파일에 입력하지 않은 데이터가 있는지 확인하시기 바랍니다.");
@@ -3024,21 +3018,21 @@ export default {
 					@click="openSapinfoPopup"
 				/>-->
 
-				<PButton  v-if="this.userInfo.userId == 'she.cmn' || this.userInfo.userId == 'suyoung.bang' || this.userInfo.userId == 'jiyun.ju'" 
+				<PButton  
 					type="button"
 					class="p-button-sm p-button-success p-button-outlined"
 					label="엑셀 폼 다운로드"
 					style="margin-left: 0.4rem"
 					@click="openExportFormFilePopup"
 				/>
-				<PButton  v-if="this.userInfo.userId == 'she.cmn' || this.userInfo.userId == 'suyoung.bang' || this.userInfo.userId == 'jiyun.ju'" 
+				<PButton  
 					type="button"
 					class="p-button-sm p-button-success p-button-outlined"
 					label="대량 파일 업로드"
 					style="margin-left: 0.4rem"
 					@click="openDataCheckPopup"
 				/>
-				<PButton  v-if="this.userInfo.userId == 'she.cmn' || this.userInfo.userId == 'suyoung.bang' || this.userInfo.userId == 'jiyun.ju'" 
+				<PButton  
 					type="button"
 					class="p-button-sm p-button-success p-button-outlined"
 					label="합계/비율계산"
@@ -3356,7 +3350,7 @@ export default {
 	<!--체크리스트-->
 	<PDialog
 		v-model:visible="ui.isOpenChkIndexListPopup"
-		header="전월 비교 ±20%"
+		header="±20% 변동내역"
 		:modal="true"
 	>
 		<div class="input_lg"> 
