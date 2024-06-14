@@ -3018,14 +3018,14 @@ export default {
 					style="margin-left: 0.4rem"
 					@click="exportFile"
 				/>
-				<PButton
+				<!--<PButton
 					v-if="(isSysRole || isOperRole) && this.userInfo.comOrgId != 'DKH'" 
 					type="button"
 					class="p-button-sm p-button-success p-button-outlined"
 					label="SAP연동"
 					style="margin-left: 0.4rem"
 					@click="openSapinfoPopup"
-				/>
+				/>-->
 
 				<PButton  v-if="this.userInfo.userId == 'she.cmn' || this.userInfo.userId == 'suyoung.bang' || this.userInfo.userId == 'jiyun.ju'" 
 					type="button"
@@ -3804,7 +3804,8 @@ export default {
 					<DataTable
 						:value="afterDataList"
 						responsive-layout="scroll"
-						scroll-height="flex"
+						scroll-height="flex" 
+
 						:resizable-columns="true"
 						id="afterDataList"
 						v-if ="isUploadListArea"
@@ -3877,7 +3878,7 @@ export default {
 							<template #body="row">
 								<div v-if="row.data.dataType === 'NUM'">
 									<div v-if="row.data.minData > row.data.dataText || row.data.maxData < row.data.dataText">
-										<span style="color:red;"> {{ row.data.dataText }}  {{ insertIndexInfo(row.data.indexNm, row.data.dataText) }}</span>
+										<span style="color:red;"> {{ row.data.dataText }}{{ insertIndexInfo(row.data.indexNm, row.data.dataText) }}</span>
 									</div>
 									<div v-else>
 										{{ row.data.dataText }}
