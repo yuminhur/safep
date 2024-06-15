@@ -69,8 +69,6 @@ public class EsgDataSheetController {
  		List<Map<String, Object>> years = yearService.getYears(param);
 	
  		//인덱스 데이터 리스트
- 		//열람권한부서 지정으로 관리자 페이지는 null 처리
-		param.put("orgId", "none");
 		List<Map<String, Object>> indexList  = null;
 		
 		indexList = indexService.getIndexList(param);

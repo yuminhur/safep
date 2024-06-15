@@ -374,10 +374,25 @@
 				<if test="comOrgId == 'DKW'">
 			 	AND	(I.INDEX_NM LIKE '%본사%' OR I.INDEX_NM LIKE '%부산%')
 				</if>
-				<if test="roleCd != 'SYS' and roleCd != 'OPER'">
+				<if test="roleCd != 'SYS' and roleCd != 'OPER'  and roleCd != 'USER'">
 			 	AND	I.ORG_ID= #{orgId}   
 				</if>
-				
+				<if test='categorySeq == "2"'>
+					<choose>
+						 <when test='factorySeq == "1"'>
+						 AND I.INDEX_NM LIKE '%본사%' 
+						 </when>
+						 <when test='factorySeq == "2"'>
+						 AND I.INDEX_NM LIKE '%인천%' 
+						 </when>
+						 <when test='factorySeq == "3"'>
+						 AND I.INDEX_NM LIKE '%포항%' 
+						 </when>
+						 <when test='factorySeq == "4"'>
+						 AND I.INDEX_NM LIKE '%당진%' 
+						 </when>
+					</choose>
+				</if>
 				AND C.COM_ORG_ID= #{comOrgId}   
 				AND C.USE_YN = 'Y' AND C.DEL_YN = 'N'
 				AND I.USE_YN ='Y' AND I.DEL_YN ='N'
