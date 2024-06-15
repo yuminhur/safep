@@ -89,7 +89,7 @@ export default {
 		<div class="border_box" style="height: calc(100vh - 345px)">
 			<div class="list_area">
 				<DataTable :value="fileList" @row-reorder="onRowReorder" responsive-layout="scroll">
-					<Column field="rown" header="번호" style="width: 3rem" />
+					<Column field="num" header="번호" style="width: 3rem" />
 					<Column field="originalFileNm"  header="파일명" style="width: 8rem" />
 					<Column header="다운로드" style="width: 8rem"  >
 					 <template #body="row">
