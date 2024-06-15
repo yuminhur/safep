@@ -3408,10 +3408,24 @@ export default {
 					style="width: 16em"
 					@change="onChangeFormFactory"
 				/>
+					<span class="dot_text">연도&nbsp;&nbsp;</span>
+				<Dropdown
+					type="text"
+					class="p-inputtext-sm"
+					:model-value="yearForm"
+					:options="yearList"
+					option-value="year"
+					option-label="year"
+					scroll-height="300px"
+					style="width: 16em"
+					@change="onChangeYearForm"
+				/>
 		</div>
-		<div class="input_lg">
+		 
+
+				<!--<div class="input_lg">
 			<br>
-			<span class="dot_text">데이터 타입&nbsp;&nbsp;</span>
+			 <span class="dot_text">데이터 타입&nbsp;&nbsp;</span>
 				<Dropdown
 				 type="text"
 					class="p-inputtext-sm"
@@ -3423,7 +3437,7 @@ export default {
 					style="width: 16em"
 					@change="onChangeFormDataType"
 					 
-				/>
+				/> 
 				&nbsp;&nbsp;
 			<span class="dot_text">연도&nbsp;&nbsp;</span>
 				<Dropdown
@@ -3436,8 +3450,8 @@ export default {
 					scroll-height="300px"
 					style="width: 16em"
 					@change="onChangeYearForm"
-				/>
-		</div> 
+				/> 
+		</div> -->
 		<template #footer> 
 			<PButton
 				label="폼 다운로드"
