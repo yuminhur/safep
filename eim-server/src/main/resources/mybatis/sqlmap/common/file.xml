@@ -81,6 +81,7 @@
 			 ,TO_CHAR(CREATE_DT, 'YYYY-MM-DD') AS CREATE_DT
 			 ,TO_CHAR(UPDATE_DT, 'YYYY-MM-DD') AS UPDATE_DT
 			 , ROWNUM AS ROWN
+			 , row_number() over(order by CREATE_DT desc) as NUM
 		  FROM SHEM_EIM.CMM_FILE F
 		<where>
 			<if test="fileSeq != null">
@@ -108,8 +109,7 @@
 				AND ORIGINAL_FILE_NM LIKE '%' || #{fileNm} || '%'
 			</if>	
 		</where>
-		ORDER BY CREATE_DT DESC 
-	</select>
+ 	</select>
 
 	<delete id="deleteFile" parameterType="int">
 		DELETE FROM SHEM_EIM.CMM_FILE WHERE FILE_SEQ = ${newIndexSeq}
