@@ -1544,10 +1544,7 @@ export default {
 		},
 		// 엑셀 파일 업로드 
 		uploadFormFile(event) {
-
  
-
-
 			const fileGroupKey = this.getClock();
 		 
 			const formData = new FormData();
@@ -2485,9 +2482,7 @@ export default {
 				comOrgId = this.params.comOrgId;
 			}
 
-		  
- 
-			const params = {
+ 			const params = {
 				categorySeq: this.categoryFormSeq,
 				keyIssueSeq: this.keyIssueFormSeq,
 				useYn: 'Y',
@@ -2495,7 +2490,7 @@ export default {
 				roleCd: userInfo.roleCd,
 				orgId: userInfo.orgId,
  				comOrgId: comOrgId,
-				factoryFormSeq: this.factoryFormSeq,
+				factorySeq: this.factoryFormSeq,
  				year: this.yearForm, 
 				dataTypeForm: this.dataTypeFormValue,
 			};
