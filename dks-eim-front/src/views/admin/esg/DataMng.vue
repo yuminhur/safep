@@ -2,7 +2,8 @@
 /**
  * 관리자 > ESG 지표관리 > 인덱스별 데이터 관리
  */
-
+ 
+import { WebUtil } from '@/utils/webUtil.js';
 import InputText from 'primevue/inputtext';
 import Dropdown from 'primevue/dropdown';
 import DataTable from 'primevue/datatable';
@@ -251,11 +252,7 @@ export default {
 		this.saveMonthBasicDataList(); 
 	},
 	methods: {
-
-		//업로드 데이터 저장 여부
-		changeUploadChkYn() {
- 			this.uploadChkYn = 'Y';
-		},
+ 
 
 		//sujeong.등록방식
 		selectRegistType(row) {
@@ -1357,6 +1354,7 @@ export default {
 						this.formDataReset();
 
 						this.ui.isOpenDataCheckPopup = false;
+						this.getList();
 
 					} else {
 						this.alert(response.data.rtnMsg);
@@ -1443,18 +1441,21 @@ export default {
 				if (response.data.rtnCd === '00') {
 
 					this.beforeDataList = response.data.rtnData.originalDataList;
-					//console.log(this.beforeDataList)
-					this.afterDataList = response.data.rtnData.uploadDataList;
+ 					this.afterDataList = response.data.rtnData.uploadDataList;
 				 
 					var minNum = -20;
 					var maxNum = 20
 					//전월달 비교 +-20 계산
- 
+ 					this.beforeDataList.forEach((row) => {
+
+						if (row['dataType'] == "NUM") {
+							row['dataText'] = Number(row['dataText']);
+						}
+					});
 					
 					this.afterDataList.forEach((row) => {
 
-						console.log("afterDataList==="+JSON.stringify(this.afterDataList))
-						row['year'] = this.yearForm;
+ 						row['year'] = this.yearForm;
 
 						row['beforeYear'] = this.saveUploadYear;
 
@@ -1462,22 +1463,18 @@ export default {
 
 
 						if (row['dataType'] == "NUM") {
-
 							var beforeDataText = row['beforeDataText'];
 
-							row['minData'] = this.getDataNum(beforeDataText * (1 + (minNum / 100)));
+							row['minData'] = Number(this.getDataNum(beforeDataText * (1 + (minNum / 100))));
 
- 							row['maxData'] = this.getDataNum(beforeDataText * (1 + (maxNum / 100)));
-							/*for (var i = 1; i < 13; i++) {
-								var originNum = row['month' +i];
-								
-								row['beforeMonth'+i] = this.getDataNum(originNum * (1 + (before / 100)));
-								row['afterMonth' +i]= this.getDataNum(originNum * (1 + (after / 100)));					
-							}*/
+  							row['maxData'] = Number(this.getDataNum(beforeDataText * (1 + (maxNum / 100))));
 
+							row['dataText'] = Number(row['dataText']);
 						}
 						 
 					});
+
+				 
   
 					  
 				} else {
@@ -2008,7 +2005,7 @@ export default {
 				if (data == undefined) {
 					return 	data
 				} else {
-
+ 
 					data = data.toString();
 
 					var chk = data.split('.');
@@ -2531,7 +2528,6 @@ export default {
 				if (this.categoryFormSeq === 2) {
 					//환경- esg, 안전환경기획, 안전환경(인천/포항/당진)
 					 
-
 				} else if (this.categoryFormSeq >= 3 && this.categoryFormSeq <= 11) {
 					//사회- 인사/노사화합/안전환경기획/정보기술/소통지원/법무팀/esg
 
@@ -2658,7 +2654,7 @@ export default {
 						width: 10,
 					},
 					{
-						header: '*'+this.yearForm+'도의 데이터만 입력해주세요',
+						header: '*'+this.yearForm+'년도의 데이터만 입력해주세요',
 						width: 10,
 					}
 				];
@@ -3023,7 +3019,7 @@ export default {
 				<PButton  
 					type="button"
 					class="p-button-sm p-button-success p-button-outlined"
-					label="대량 파일 업로드"
+					label="엑셀 폼 업로드"
 					style="margin-left: 0.4rem"
 					@click="openDataCheckPopup"
 				/>
@@ -3409,17 +3405,17 @@ export default {
 					@change="onChangeFormFactory"
 				/>
 					<span class="dot_text">연도&nbsp;&nbsp;</span>
-				<Dropdown
-					type="text"
-					class="p-inputtext-sm"
-					:model-value="yearForm"
-					:options="yearList"
-					option-value="year"
-					option-label="year"
-					scroll-height="300px"
-					style="width: 16em"
-					@change="onChangeYearForm"
-				/>
+					<Dropdown
+						type="text"
+						class="p-inputtext-sm"
+						:model-value="yearForm"
+						:options="yearList"
+						option-value="year"
+						option-label="year"
+						scroll-height="300px"
+						style="width: 16em"
+						@change="onChangeYearForm"
+					/>
 		</div>
 		 
 
@@ -3530,7 +3526,7 @@ export default {
 					scroll-height="flex"
 					:resizable-columns="true"
 				>
-					<Column field="categorySeq" header="번호"  style="width: 3%" />
+					<Column field="num" header="번호"  style="width: 3%" />
 					<Column field="categoryNm" header="카테고리"  style="width: 3%" />
 					<Column field="keyIssueNm" header="키이슈명"  style="width: 3%" />
 					<Column field="indexSeq" header="인덱스값"  style="width: 3%" />
@@ -3734,7 +3730,7 @@ export default {
 	<!--전년/전월 비교-->
 	<PDialog
 		v-model:visible="ui.isOpenDataCheckPopup"
-		header="데이터 업로드"
+		header="엑셀 폼 업로드"
 		:modal="true"
  	> 
 		<div style="display: flex;">
@@ -3879,13 +3875,15 @@ export default {
 						<Column field="dataText" header="값">
 							<template #body="row">
 								<div v-if="row.data.dataType === 'NUM'">
-									<div v-if="row.data.minData > row.data.dataText || row.data.maxData < row.data.dataText">
-										<span style="color:red;"> {{ row.data.dataText }}{{ insertIndexInfo(row.data.indexNm, row.data.dataText) }}</span>
-									</div>
-									<div v-else>
+ 
+									<div v-if="row.data.minData < row.data.dataText && row.data.maxData > row.data.dataText">
 										{{ row.data.dataText }}
-									</div> 										
-								</div>
+ 									</div>
+									<div v-else>
+										<span style="color:red;"> {{ row.data.dataText }}{{ insertIndexInfo(row.data.indexNm, row.data.dataText) }}</span>
+									</div> 
+									
+ 								</div>
 								<div v-else>
 									{{ row.data.dataText }}
 								</div>
@@ -3905,8 +3903,7 @@ export default {
 					true-value="Y"
 					false-value="N"
 					:binary="true"
-					@change="changeUploadChkYn()"
-				/>	 
+ 				/>	 
 			</div> 
 		</div>
 		<template #footer> 
