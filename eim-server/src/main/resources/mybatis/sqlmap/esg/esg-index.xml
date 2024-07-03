@@ -215,7 +215,7 @@
 	                  AND C.COM_ORG_ID= #{comOrgId} AND (I.INDEX_NM NOT LIKE '%포항%' AND I.INDEX_NM NOT LIKE '%인천%' AND I.INDEX_NM NOT LIKE '%신평%' AND I.INDEX_NM NOT LIKE '%당진%')
 	                </otherwise>
 				 </choose>
-			</if>	
+			</if>
 			<if test="factorySeq != null and factorySeq != 0">
 				<choose>
 					<when test=' factorySeq == 1'>
@@ -232,23 +232,11 @@
 				 	</when>
 				</choose>
 			</if>
-			<if test="factoryFormSeq != null and factoryFormSeq != 0">
-				<choose>
-					<when test=' factoryFormSeq == 1'>
-				 	  AND I.INDEX_NM LIKE '%본사%'
-				 	</when>
-					<when test=' factoryFormSeq == 2'>
-				 	  AND I.INDEX_NM LIKE '%인천%'
-				 	</when>
-				 	<when test=' factoryFormSeq == 3'>
-				 	  AND I.INDEX_NM LIKE '%포항%' 
-				 	</when>
-				 	<when test=' factoryFormSeq == 4'>
-				 	  AND I.INDEX_NM LIKE '%당진%'
-				 	</when>
-				</choose>
-			</if>
+	 
+		 
  
+ 		 
+			
 		</where>
 		ORDER BY C.ORDER_NO, K.ORDER_NO, I.ORDER_NO
 	</select>
@@ -356,19 +344,6 @@
 				<if test="comOrgId == 'DKS'">						
 			 	AND  (I.INDEX_NM NOT LIKE '%부산%' 
 				AND I.INDEX_NM NOT LIKE '%도성%' 
-				AND I.INDEX_NM NOT LIKE '%Total%' 
-				AND I.INDEX_NM NOT LIKE '%비율%'
-				AND I.INDEX_NM NOT LIKE '%집약도%'
-				AND I.INDEX_NM NOT LIKE '%공정용수 사용량%'
-				AND I.INDEX_NM NOT LIKE '%폐기물 처리량%'
-				AND I.INDEX_NM NOT LIKE '%폐기물 처분량%'
-				AND I.INDEX_NM NOT LIKE '%총 사용량%'
-				AND I.INDEX_NM NOT LIKE '%재 활용율%'
-				AND I.INDEX_NM NOT LIKE '%총 취수량%'
-				AND I.INDEX_NM NOT LIKE '%재이용율%'
-				AND I.INDEX_NM NOT LIKE '%재활용율%'
-				AND I.INDEX_NM NOT LIKE '%최종처분량%'
-				AND I.INDEX_NM NOT LIKE '%최종처분율%'
 				) 
 				</if>
 				<if test="comOrgId == 'DKW'">
@@ -378,6 +353,19 @@
 			 	AND	I.ORG_ID= #{orgId}   
 				</if>
 				<if test='categorySeq == "2"'>
+					AND (I.INDEX_NM NOT LIKE '%Total%' 
+					AND I.INDEX_NM NOT LIKE '%비율%'
+					AND I.INDEX_NM NOT LIKE '%집약도%'
+					AND I.INDEX_NM NOT LIKE '%공정용수 사용량%'
+					AND I.INDEX_NM NOT LIKE '%폐기물 처리량%'
+					AND I.INDEX_NM NOT LIKE '%폐기물 처분량%'
+					AND I.INDEX_NM NOT LIKE '%총 사용량%'
+					AND I.INDEX_NM NOT LIKE '%재 활용율%'
+					AND I.INDEX_NM NOT LIKE '%총 취수량%'
+					AND I.INDEX_NM NOT LIKE '%재이용율%'
+					AND I.INDEX_NM NOT LIKE '%재활용율%'
+					AND I.INDEX_NM NOT LIKE '%최종처분량%'
+					AND I.INDEX_NM NOT LIKE '%최종처분율%')
 					<choose>
 						 <when test='factorySeq == "1"'>
 						 AND I.INDEX_NM LIKE '%본사%' 
@@ -859,7 +847,8 @@
 			   		WHEN D.CAl_TYPE ='D' THEN '비율'
 			   		WHEN D.CAl_TYPE ='E' THEN '동일'
 			   		WHEN D.CAl_TYPE ='M' THEN '중복합'
-			 	ELSE '미계산' END 	AS    CAl_TYPE_NM		 	
+			 	ELSE '미계산' END 	AS    CAl_TYPE_NM,
+			row_number() over(order by D.INDEX_SEQ ) as NUM		 	
    		FROM ESG_INDEX_TOTAL_DATA D
 		<where>
 			1=1
