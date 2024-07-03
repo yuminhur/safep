@@ -2005,7 +2005,7 @@ export default {
 				if (data == undefined) {
 					return 	data
 				} else {
- 
+
 					data = data.toString();
 
 					var chk = data.split('.');
@@ -3876,11 +3876,11 @@ export default {
 							<template #body="row">
 								<div v-if="row.data.dataType === 'NUM'">
  
-									<div v-if="row.data.minData < row.data.dataText && row.data.maxData > row.data.dataText">
+									<div v-if="row.data.minData <= row.data.dataText && row.data.maxData >= row.data.dataText">
 										{{ row.data.dataText }}
  									</div>
 									<div v-else>
-										<span style="color:red;"> {{ row.data.dataText }}{{ insertIndexInfo(row.data.indexNm, row.data.dataText) }}</span>
+										<span style="color:red;">{{ row.data.dataText }}{{ insertIndexInfo(row.data.indexNm, row.data.dataText) }}</span>
 									</div> 
 									
  								</div>
