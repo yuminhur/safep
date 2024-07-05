@@ -413,10 +413,7 @@ export default {
 							);
 							row.fileSeq = file?.fileSeq ?? null;
 							row.fileNm = file?.originalFileNm ?? null;
-
-
-							console.log("row['viewOrgId']=="+ row['viewOrgId'])
-
+ 
 
 							//열람 권한에 따라  
 							if (this.userInfo == null) {
@@ -785,7 +782,8 @@ export default {
 								
 								<tr v-if="item.categorySeq === c.categorySeq && item.indexNm.indexOf('신평') !== -1"
 										:key="item.indexSeq"
-										:id="item.indexId">
+										:id="item.indexId"
+										style="background-color:#f6f6f6;">
 									<td class="align_left">합계</td>
 									<td class="align_left"></td>
 									<td class="align_left">

@@ -17,7 +17,7 @@ import Badge from 'primevue/badge';
 
 import ExcelJS from 'exceljs';
 import { SessionUtil } from '@/utils/sessionUtil';
-
+ 
 export default {
 	components: {
 		InputText,
@@ -1449,7 +1449,10 @@ export default {
  					this.beforeDataList.forEach((row) => {
 
 						if (row['dataType'] == "NUM") {
-							row['dataText'] = Number(row['dataText']);
+							if (row['dataText'] != null) {
+								//소수점 앞 0처리
+								row['dataText'] = this.getPoint(row['dataText'])
+							} 
 						}
 					});
 					
@@ -1539,62 +1542,75 @@ export default {
 				},
 			);	
 		},
+
+	 
+ 
 		// 엑셀 파일 업로드 
 		uploadFormFile(event) {
  
-			const fileGroupKey = this.getClock();
-		 
-			const formData = new FormData();
-			event.files.forEach((f) => {
-				formData.append('files', f);
-			});
+			if (confirm("D'Box에서 복호화된 파일입니까? 복호화된 파일 확인바랍니다.")) {
+				  
+
+				 
+				const fileGroupKey = this.getClock();
+
+				const formData = new FormData();
+				event.files.forEach((f) => {
+					formData.append('files', f);
+				});
+
+				const userInfo = SessionUtil.getUserInfo();
+
+				formData.append('userId', userInfo.userId);
+				formData.append('fileGroupCodeCd', 'ESG_UPLOAD');
+				formData.append('fileGroupKey', fileGroupKey);
+				formData.append('fileGroupKey', fileGroupKey);
+				formData.append('uploadType', 'formData');
+
+				///common/uploadFiles.eim  /common/uploadFormFile.eim
+				this.doPostForm('/common/uploadFiles.eim', formData).then((response) => {
+					if (response.data.rtnCd === '00') {
+						const result = response.data.rtnData.list[0].result;
+						if (result == "failure") {
+							alert("파일 업로드에 실패하였습니다.\n 엑셀 파일에 입력하지 않은 데이터가 있는지 확인하신 후, 해당 인덱스를 입력 또는 행 삭제 후 다시 업로드해주시기 바랍니다.");
+							return false;
+
+						} else {
+
+							const seqsLength = response.data.rtnData.list[0].seqsList.length;
+							this.saveSeqList = [];
+							for (var i = 0; i < seqsLength; i++) {
+								this.saveSeqList.push(response.data.rtnData.list[0].seqsList[i]);
+							}
 
 
-			const userInfo = SessionUtil.getUserInfo();
-			 
-			formData.append('userId', userInfo.userId);
- 			formData.append('fileGroupCodeCd', 'ESG_UPLOAD');
-			formData.append('fileGroupKey', fileGroupKey);
-			formData.append('fileGroupKey', fileGroupKey);
-			formData.append('uploadType', 'formData'); 
+							this.formFileSeq = response.data.rtnData.list[0].fileSeq;
+							this.formFileNm = response.data.rtnData.list[0].originalFileNm;
 
-			///common/uploadFiles.eim  /common/uploadFormFile.eim
-			this.doPostForm('/common/uploadFiles.eim', formData).then((response) => {
-				if (response.data.rtnCd === '00') {
- 					const result = response.data.rtnData.list[0].result;
-					if (result == "failure") {
-						alert("파일 업로드에 실패하였습니다.\n 엑셀 파일에 입력하지 않은 데이터가 있는지 확인하시기 바랍니다.");
-						return false;
+
+							this.saveUploadYear = response.data.rtnData.list[0].year;
+
+							if (this.dataUploadTypeFormValue == "U") {
+								this.beforeYear = this.saveUploadYear - 1;
+							} else {
+								this.beforeYear = this.saveUploadYear;
+							}
+						}
+
 
 					} else {
-
-						 const seqsLength = response.data.rtnData.list[0].seqsList.length;
-						this.saveSeqList = [];
-						for (var i = 0; i < seqsLength; i++) {
-							this.saveSeqList.push(response.data.rtnData.list[0].seqsList[i]);
-						}
-						 
-						 
-						this.formFileSeq = response.data.rtnData.list[0].fileSeq;
-						this.formFileNm = response.data.rtnData.list[0].originalFileNm;
-
-						
-						this.saveUploadYear = response.data.rtnData.list[0].year;
-
-						if (this.dataUploadTypeFormValue == "U") {
-							this.beforeYear = this.saveUploadYear-1;
-						} else {
-							this.beforeYear = this.saveUploadYear;
-						}
+						this.alert(response.data.rtnMsg);
 					}
- 				 
+				});
 
-				} else {
-					this.alert(response.data.rtnMsg);
-				}
-			}); 
+			} else {
+				return false;
+			}
+
  
 
+
+			 
 			//this.getCheckUploadData();
 		}, 
 
@@ -1753,9 +1769,7 @@ export default {
 			} else {
 				this.calculationYear = $('[name=calculationYear]').val();
 			}
-
-			 
-
+ 
  			//CAL_YN
 			const param = {
 				calYn: "Y",
@@ -1766,7 +1780,16 @@ export default {
 
 			await this.doPostJson('/esg/getCalculationDataList.eim', param).then(
 				(response) => {
+ 
 					this.calculateList = response.data.rtnData.list;
+						
+					this.calculateList.forEach((row) => {
+						if (row['dataText'] != null) {
+							//소수점 앞 0처리
+							row['dataText']  = this.getPoint(row['dataText'])
+						} 
+					});
+ 
 				},
 				(error) => {
 					if (error.response?.data?.rtnMsg) {
@@ -1776,7 +1799,17 @@ export default {
 			);
 		},
 
-
+		getPoint(txt) {
+			var chk = txt.charAt(0);
+			var txtPoint = "";
+			if (chk == ".") {
+				txtPoint = "0" + txt;
+ 				return Number(txtPoint);
+			} else {
+				return Number(txt); 
+			}
+			  
+		},
 		
 		//calculateAddData 합계 데이터 
 		async calculateAddData() {
@@ -1796,6 +1829,13 @@ export default {
 
  				(response) => {
 					this.calculateList = response.data.rtnData.list;
+					this.calculateList.forEach((row) => {
+						if (row['dataText'] != null) {
+							//소수점 앞 0처리
+							row['dataText']  = this.getPoint(row['dataText'])
+						} 
+					});
+					
 				},
 				(error) => {
 					if (error.response?.data?.rtnMsg) {
@@ -1822,6 +1862,14 @@ export default {
 			await this.doPostJson('/esg/calculateDivideData.eim', params).then(
  				(response) => {
 					this.calculateList = response.data.rtnData.list;
+
+					this.calculateList.forEach((row) => {
+						if (row['dataText'] != null) {
+							//소수점 앞 0처리
+							row['dataText'] = this.getPoint(row['dataText'])
+						}
+					});
+
 				},
 				(error) => {
 					if (error.response?.data?.rtnMsg) {
@@ -2617,16 +2665,19 @@ export default {
 						header: '카테고리',
 						key: 'categoryNm',
 						width: 16,
+						style: { backgroundColor: 'red' },
 					},
 					{
 						header: 'Key Issue',
 						key: 'keyIssueNm',
 						width: 20,
+						style: { backgroundColor: 'red' },
 					},
 					{
 						header: 'IndexSeq',
 						key: 'indexSeq',
 						width: 5,
+						style: { backgroundColor: 'red' },
 					},
 					{
 						header: 'IndexNm',
@@ -3509,7 +3560,7 @@ export default {
 			/>
 			<PButton
 				label="검색"
-				icon="pi pi-times"
+				icon="pi pi-check"
 				class="p-button-text p-button-sm p-btn-color-c"
 				@click="getCalculationDataList"
 				style="height: 33px;"
@@ -3772,7 +3823,8 @@ export default {
 						:max-file-size="100000000"
 						choose-label="파일선택"
 						style="height: 30px;width:116px"
-						@uploader="uploadFormFile($event)"
+  						@uploader="uploadFormFile($event)"
+						
 					/>
 				</div>
 			</div>
@@ -3788,8 +3840,7 @@ export default {
  		<div style="height: 10px"></div>
 		 
 		<div class="input_lg">
-			* D'Box에서 복호화 후 업로드해 주시기 바랍니다.
-			<br>신규 데이터 업로드 시, 전년도 값과 현재 연도 데이터를 비교합니다.
+			신규 데이터 업로드 시, 전년도 값과 현재 연도 데이터를 비교합니다.
 			<br>수정한 데이터 재 업로드 시, 기존에 입력된 현재 연도 데이터와 재입력한 데이터를 비교합니다.
 		</div>
 		<br>
@@ -3875,14 +3926,12 @@ export default {
 						<Column field="dataText" header="값">
 							<template #body="row">
 								<div v-if="row.data.dataType === 'NUM'">
- 
 									<div v-if="row.data.minData <= row.data.dataText && row.data.maxData >= row.data.dataText">
 										{{ row.data.dataText }}
  									</div>
 									<div v-else>
 										<span style="color:red;">{{ row.data.dataText }}{{ insertIndexInfo(row.data.indexNm, row.data.dataText) }}</span>
 									</div> 
-									
  								</div>
 								<div v-else>
 									{{ row.data.dataText }}
