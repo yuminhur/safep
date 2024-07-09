@@ -2665,24 +2665,24 @@ export default {
 						header: '카테고리',
 						key: 'categoryNm',
 						width: 16,
-						style: { backgroundColor: 'red' },
+						style : { 
+							bgColor: { argb: 'dcdcdc' }
+						},
 					},
 					{
 						header: 'Key Issue',
-						key: 'keyIssueNm',
-						width: 20,
-						style: { backgroundColor: 'red' },
-					},
+						key: 'keyIssueNm', 
+						width: 20,					 
+ 					}, 
 					{
 						header: 'IndexSeq',
 						key: 'indexSeq',
-						width: 5,
-						style: { backgroundColor: 'red' },
-					},
+						width: 5,		 
+ 					},
 					{
 						header: 'IndexNm',
 						key: 'indexNm',
-						width: 40,
+						width: 40,	 
 					},
 					{
 						header: '데이터 형식',
@@ -2694,11 +2694,7 @@ export default {
 						key: 'unitCodeNm',
 						width: 10,
 					},
- 					{
-						header: '등록연도',
-						key: 'year',
-						width: 10,
-					}, 
+ 				  
 					{
 						header: this.yearForm,
 						key: 'dataText',
@@ -2709,14 +2705,63 @@ export default {
 						width: 10,
 					}
 				];
-
  
- 			 
-
+			
 			 	list.forEach((item) => {
 					sheetOne.addRow(item);
-				});
+				}); 
 
+ 
+				for (var i = 1; i <= list.length+1; i++){
+
+					var cellA = 'A' + i;
+					var cellB = 'B' + i;
+					var cellC = 'C' + i;
+					var cellD = 'D' + i;
+					var cellE = 'E' + i;
+					var cellF = 'F' + i;
+					var cellG = 'G' + i;
+
+					sheetOne.getCell(cellA).fill = {
+						type: 'pattern',
+						pattern: 'solid',
+						fgColor: { argb: 'dcdcdc' }
+					};
+					sheetOne.getCell(cellB).fill = {
+						type: 'pattern',
+						pattern: 'solid',
+						fgColor: { argb: 'dcdcdc' }
+					};
+					sheetOne.getCell(cellC).fill = {
+						type: 'pattern',
+						pattern: 'solid',
+						fgColor: { argb: 'dcdcdc' }
+					};
+					sheetOne.getCell(cellD).fill = {
+						type: 'pattern',
+						pattern: 'solid',
+						fgColor: { argb: 'dcdcdc' }
+					};
+					sheetOne.getCell(cellE).fill = {
+						type: 'pattern',
+						pattern: 'solid',
+						fgColor: { argb: 'dcdcdc' }
+					};
+					sheetOne.getCell(cellF).fill = {
+						type: 'pattern',
+						pattern: 'solid',
+						fgColor: { argb: 'dcdcdc' }
+					};
+					sheetOne.getCell(cellG).fill = {
+						type: 'pattern',
+						pattern: 'solid',
+						fgColor: { argb: 'dcdcdc' }
+					};
+				} 
+	 
+
+
+						
 				workbook.xlsx.writeBuffer().then((data) => {
 					const blob = new Blob([data], {
 						type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
@@ -3828,7 +3873,6 @@ export default {
 					/>
 				</div>
 			</div>
-			 
  			<div class="input_lg"><a href="#none" @click.prevent="getCheckUploadData()">적용</a></div>
 			<!-- <PButton
 				label="적용"
