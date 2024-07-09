@@ -478,6 +478,8 @@ public class FileServiceImpl implements FileService {
 						// 시트 개수 확인
 						if (sheetNum > 0) {
 
+							String year = "";
+							
 							for (int i = 0; i < sheetNum; i++) {
 
 								List<Map<String, Object>> insertList = new ArrayList<Map<String, Object>>();
@@ -486,6 +488,13 @@ public class FileServiceImpl implements FileService {
 								// 행 개수
 								int rows = sheet.getPhysicalNumberOfRows();
 
+								
+								Cell cellYear =  sheet.getRow(0).getCell(6);
+								year = cellYear.getStringCellValue() + "";
+								 
+								result.put("year", year);
+						 
+								
 								// 년도별
 								for (int j = 1; j < rows; j++) {
 
@@ -520,49 +529,51 @@ public class FileServiceImpl implements FileService {
 											case ERROR:
 												value = cell.getErrorCellValue() + "";
 												break;
-
 											}
 										}
-
-										// 첫행 + 연도부분 저장
-										if (j == 1 && k == 6) {
-											result.put("year", value);
-										}
-
+										 
+ 										 
+										if (year == null || year.equals("")) {
+											log.error("파일 업로드 중 오류가 발생하였습니다.", "연도 빈값");
+											result.put("result", "failure");
+											result.put("message", "등록연도를 확인해주세요.");
+											list.add(result);
+											return list;
+										}else {
+											paramMap.put("year", year);
+ 										}
+										 
 										log.info("value=== " + value + ", j : " + j + ", k : " + k);
 
 										switch (k) {
-										case 2:
-											paramMap.put("indexSeq", value);
-											break;
-										case 4:
-											if (value.equals("숫자")) {
-												paramMap.put("dataType", "NUM");
-											} else if (value.equals("텍스트")) {
-												paramMap.put("dataType", "TXT");
-											} else if (value.equals("체크박스")) {
-												paramMap.put("dataType", "CHK");
-											} else {
-												paramMap.put("dataType", "NON");
-											}
-											break;
-										case 6:
-											paramMap.put("year", value);
-											break;
-										case 7:
-											if (value == null || value.equals("")) {
-												log.error("파일 업로드 중 오류가 발생하였습니다.", "데이터 빈값");
-												result.put("result", "failure");
-												result.put("message", "빈값이 들어있어 등록에 실패하였습니다");
-												list.add(result);
-												return list;
-											} else {
-												paramMap.put("dataText", value);
-											}
-
-											break;
+											case 2:
+												paramMap.put("indexSeq", value);
+												break;
+											case 4:
+												if (value.equals("숫자")) {
+													paramMap.put("dataType", "NUM");
+												} else if (value.equals("텍스트")) {
+													paramMap.put("dataType", "TXT");
+												} else if (value.equals("체크박스")) {
+													paramMap.put("dataType", "CHK");
+												} else {
+													paramMap.put("dataType", "NON");
+												}
+												break;
+											case 6:
+												if (value == null || value.equals("")) {
+													log.error("파일 업로드 중 오류가 발생하였습니다.", "데이터 빈값");
+													result.put("result", "failure");
+													result.put("message", "빈값이 들어있어 등록에 실패하였습니다");
+													list.add(result);
+													return list;
+												} else {
+													paramMap.put("dataText", value);
+												}
+	
+												break;
 										}
-
+ 
 										paramMap.put("registerType", "Y");
 
 										if (k == 2 || k == 4) {
@@ -583,7 +594,6 @@ public class FileServiceImpl implements FileService {
 
 										}
 
-										paramMap.put("registerType", 'Y');
 
 									}
 
