@@ -380,7 +380,7 @@
 				AND C.USE_YN = 'Y' AND C.DEL_YN = 'N'
 				AND I.USE_YN ='Y' AND I.DEL_YN ='N'
 		</where>
-		C.ORDER_NO,K.ORDER_NO, I.INDEX_NM , I.ORDER_NO 
+		ORDER BY C.ORDER_NO,K.ORDER_NO, I.INDEX_NM , I.ORDER_NO 
 	 
 	</select>
 
@@ -1212,7 +1212,7 @@
  		WHERE 1 = 1
 		AND I.CAL_YN = #{calYn} AND C.CATEGORY_SEQ = #{categorySeq}	 AND I.INDEX_NM NOT LIKE '%Total%' 
 		AND  I.USE_YN = 'Y' AND I.DEL_YN ='N'
-		C.ORDER_NO,K.ORDER_NO, I.INDEX_NM , I.ORDER_NO 
+		ORDER BY C.ORDER_NO,K.ORDER_NO, I.INDEX_NM , I.ORDER_NO 
 	</select>
 
 	<!--인덱스별 데이터 관리 > 데이터 가져오기.sujeong-->
