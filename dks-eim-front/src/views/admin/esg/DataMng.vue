@@ -2752,11 +2752,7 @@ export default {
 						pattern: 'solid',
 						fgColor: { argb: 'dcdcdc' }
 					};
-					sheetOne.getCell(cellG).fill = {
-						type: 'pattern',
-						pattern: 'solid',
-						fgColor: { argb: 'dcdcdc' }
-					};
+				 
 				} 
 	 
 
