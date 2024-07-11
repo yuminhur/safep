@@ -3893,17 +3893,16 @@ export default {
 						:value="afterDataList"
 						responsive-layout="scroll"
 						scroll-height="flex" 
-
-						:resizable-columns="true"
+						:resizable-columns="false"
 						id="afterDataList"
 						v-if ="isUploadListArea"
 					>
-						<Column field="indexSeq" header="번호" />
-						<Column field="indexNm" header="인덱스" />
+						<Column field="indexSeq" header="번호" header-style="width: 2%" />
+						<Column field="indexNm" header="인덱스" header-style="width: 3%"/>
 						<Column
 							field="dataType"
 							header="데이터 형식"
-							header-style="width: 6%"
+							header-style="width: 2%"
 						>
 							<template #body="row">
 								{{ getDataTypeNm(row.data.dataType) }}
@@ -3911,7 +3910,7 @@ export default {
 						</Column>
 						<Column field="beforeYear" />
 						<Column field="afterYear" />
-						<Column field="dataText" header="값" />
+						<Column field="dataText" header="값" header-style="width: 2%" />
 						<template #empty>항목이 없습니다.</template>
 					</DataTable>
 				</div>
@@ -3922,21 +3921,21 @@ export default {
 						:value="beforeDataList"
 						responsive-layout="scroll"
 						scroll-height="flex"
-						:resizable-columns="true"
+						:resizable-columns="false"
 					>
-						<Column field="indexSeq" header="번호" />
-						<Column field="indexNm" header="인덱스" />
+						<Column field="indexSeq" header="번호" header-style="width: 2%" />
+						<Column field="indexNm" header="인덱스" header-style="width: 3%" />
 						<Column
 							field="dataType"
 							header="데이터 형식"
-							header-style="width: 6%"
+							header-style="width: 2%"
 						>
 							<template #body="row">
 								{{ getDataTypeNm(row.data.dataType) }}
 							</template>
 							
 						</Column>
-						<Column field="dataText" header="값" />
+						<Column field="dataText" header="값" header-style="width: 2%" />
 						<template #empty>항목이 없습니다.</template>
 					</DataTable>
 				</div>
@@ -3947,22 +3946,22 @@ export default {
 						:value="afterDataList"
 						responsive-layout="scroll"
 						scroll-height="flex"
-						:resizable-columns="true"
+						:resizable-columns="false"
 						id=""
 					>
-						<Column field="indexSeq" header="번호" />
-						<Column field="indexNm" header="인덱스" />
+						<Column field="indexSeq" header="번호" header-style="width: 2%"/>
+						<Column field="indexNm" header="인덱스" header-style="width: 3%"/>
 						<Column
 							field="dataType"
 							header="데이터 형식"
-							header-style="width: 6%"
+							header-style="width: 2%"
 						>
 							<template #body="row">
 								{{ getDataTypeNm(row.data.dataType) }}
 							</template>
 						</Column>
  
-						<Column field="dataText" header="값">
+						<Column field="dataText" header="값" header-style="width: 2%">
 							<template #body="row">
 								<div v-if="row.data.dataType === 'NUM'">
 									<div v-if="row.data.minData <= row.data.dataText && row.data.maxData >= row.data.dataText">
