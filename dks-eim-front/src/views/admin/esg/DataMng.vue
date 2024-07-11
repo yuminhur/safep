@@ -3620,15 +3620,14 @@ export default {
 					:value="calculateList"
 					responsive-layout="scroll"
 					scroll-height="flex"
-					:resizable-columns="true"
+					:resizable-columns="false"
 				>
-					<Column field="num" header="번호"  style="width: 3%" />
-					<Column field="categoryNm" header="카테고리"  style="width: 3%" />
-					<Column field="keyIssueNm" header="키이슈명"  style="width: 3%" />
-					<Column field="indexSeq" header="인덱스값"  style="width: 3%" />
-					<Column field="indexNm" header="인덱스"  style="width: 3%" />
-					<Column field="calTypeNm" header="계산타입"  style="width: 3%" />
-			 		<Column field="dataText" header="데이터값"  style="width: 3%" />
+					<Column field="num" header="번호"  style="width: 1%" />
+					<Column field="indexSeq" header="인덱스값"  style="width: 1%" />
+					<Column field="indexNm" header="인덱스"  style="width: 2%" />
+					<Column field="calTypeNm" header="계산타입"  style="width: 1%" />
+					<Column field="indexFormula" header="계산식"  style="width: 4%;text-align: left;" />
+			 		<Column field="dataText" header="데이터값"  style="width: 2%" />
  					<!-- <Column header="세부계산"  style="width: 1%;text-align: left;"> 
 						<template #body="row">
 							<template v-for="(item, index) in row.data.fomula">
