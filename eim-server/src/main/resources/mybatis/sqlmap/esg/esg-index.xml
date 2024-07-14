@@ -859,6 +859,38 @@
 		ORDER BY D.INDEX_SEQ 
 	</select>
 	
+	<update id="updateEqualData"  >
+	UPDATE ESG_INDEX_TOTAL_DATA
+		SET DATA_TEXT = (
+						<choose>
+							<when test='areaNm == "Total"' >
+								SELECT 
+									NVL((D.DATA_TEXT),0) AS total 
+								FROM SHEM_EIM.ESG_INDEX_TOTAL_DATA D	
+								WHERE 1=1 AND D.INDEX_NM LIKE '%'||#{equalIndexNm}||'%'  
+								AND D.USE_YN ='Y' 
+								AND D.DEL_YN ='N'
+								AND D.INDEX_NM LIKE '%'||#{areaNm}||'%' 
+								AND  D."YEAR" = #{year} 
+							</when>
+							<otherwise>
+								SELECT 
+									NVL((Y.DATA_TEXT),0) AS total
+								FROM SHEM_EIM.ESG_CATEGORY C
+								INNER JOIN SHEM_EIM.ESG_KEY_ISSUE K ON K.CATEGORY_SEQ = C.CATEGORY_SEQ AND K.USE_YN = 'Y' AND K.DEL_YN = 'N'
+								INNER JOIN SHEM_EIM.ESG_INDEX I ON I.KEY_ISSUE_SEQ = K.KEY_ISSUE_SEQ
+								INNER JOIN SHEM_EIM.ESG_INDEX_YEAR Y ON Y.INDEX_SEQ =I.INDEX_SEQ 
+								WHERE 1=1 
+								AND I.INDEX_NM LIKE '%'||#{equalIndexNm}||'%' 
+								AND I.INDEX_NM LIKE '%'||#{areaNm}||'%'  AND  Y."YEAR" = #{year}
+								AND C.COM_ORG_ID= 'DKS' AND (I.INDEX_NM NOT LIKE '%부산' AND I.INDEX_NM NOT LIKE '%도성%') AND I.USE_YN ='Y' and I.DATA_TYPE ='NUM'
+							</otherwise>
+						</choose>
+						)
+		WHERE INDEX_SEQ = #{indexSeq}  and  YEAR =  #{year}
+	</update>
+	
+	
 	
 	<update id="updateAddData"  >
 		UPDATE ESG_INDEX_TOTAL_DATA
@@ -868,7 +900,13 @@
 						INNER JOIN SHEM_EIM.ESG_KEY_ISSUE K ON K.CATEGORY_SEQ = C.CATEGORY_SEQ AND K.USE_YN = 'Y' AND K.DEL_YN = 'N'
 						INNER JOIN SHEM_EIM.ESG_INDEX I ON I.KEY_ISSUE_SEQ = K.KEY_ISSUE_SEQ
 						INNER JOIN SHEM_EIM.ESG_INDEX_YEAR Y ON Y.INDEX_SEQ =I.INDEX_SEQ 
-						WHERE I.INDEX_NM LIKE '%'||#{addIndexNm}||'%' AND I.INDEX_NM NOT LIKE '%Total%' AND  Y."YEAR" = #{year}
+						WHERE 1=1			
+						<if test='multiIndexNm == "기타"'>
+							<if test="keyIssueSeqForIndex != null and keyIssueSeqForIndex != 0">
+								AND  I.KEY_ISSUE_SEQ =  #{keyIssueSeqForIndex}
+							</if>
+ 						</if>
+						AND I.INDEX_NM LIKE '%'||#{addIndexNm}||'%' AND I.INDEX_NM NOT LIKE '%Total%' AND  Y."YEAR" = #{year}
 						AND C.COM_ORG_ID= 'DKS' AND (I.INDEX_NM NOT LIKE '%부산' AND I.INDEX_NM NOT LIKE '%도성%') AND I.USE_YN ='Y' and I.DATA_TYPE ='NUM')
 		WHERE INDEX_SEQ = #{indexSeq}  and  YEAR =  #{year}
 	</update>
@@ -908,7 +946,7 @@
 						</if>	
 						<if test='multiIndexNm == "온실가스배출량(Scope1&amp;Scope2)"'>
 							and (I.INDEX_NM LIKE '직접 온실가스 배출량(Scope 1)%'	 OR I.INDEX_NM LIKE '간접 온실가스 배출량(Scope 2)%' )  
-						</if>	
+						</if>
 				 		AND I.INDEX_NM NOT LIKE '%Total%' AND Y."YEAR" =#{year} AND  I.USE_YN ='Y' AND  I.DEL_YN ='N'  and I.DATA_TYPE ='NUM'
 						AND C.COM_ORG_ID= 'DKS' AND I.INDEX_NM LIKE '%'||#{areaNm}||'%'
 		)
@@ -920,110 +958,217 @@
 		UPDATE ESG_INDEX_TOTAL_DATA
 		SET DATA_TEXT = ( 
 						select
-						round((((
-						SELECT   
-						Y.DATA_TEXT
-						FROM SHEM_EIM.ESG_CATEGORY C
-						INNER JOIN SHEM_EIM.ESG_KEY_ISSUE K ON K.CATEGORY_SEQ = C.CATEGORY_SEQ AND K.USE_YN = 'Y' AND K.DEL_YN = 'N'
-						INNER JOIN SHEM_EIM.ESG_INDEX I ON I.KEY_ISSUE_SEQ = K.KEY_ISSUE_SEQ
-						INNER JOIN SHEM_EIM.ESG_INDEX_YEAR Y ON Y.INDEX_SEQ =I.INDEX_SEQ 
-						<where>
-							1=1
-							<choose>
-								 <when test='firstIndexNm == "재생원부자재비율"'>
-								 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '재생원부자재%')
-								 </when>
-								  <when test='firstIndexNm == "먼지집약도"'>
-								 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '먼지배출량%') 
-								 </when>
-								  <when test='firstIndexNm == "NOx집약도"'>
-								 	AND (replace(I.INDEX_NM, ' ','' ) LIKE 'NOx배출량%')
-								 </when>
-								  <when test='firstIndexNm == "SOx집약도"'>
-								 	AND (replace(I.INDEX_NM, ' ','' ) LIKE 'SOx배출량%')
-								 </when>
-								  <when test='firstIndexNm == "수자원집약도"'>
-								 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '공업용수%')
-								 </when>
-								  <when test='firstIndexNm == "공정용수재이용율"'>
-								 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '공정용수재이용량%%' )
-								 </when>
-								  <when test='firstIndexNm == "폐기물재활용율"'>
-								 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '폐기물재활용량%' )
-								 </when>
-								 <when test='firstIndexNm == "지정폐기물비율"'>
-								 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '지정폐기물량%' )
-								 </when>
-								 <when test='firstIndexNm == "에너지집약도"'>
-								 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '에너지총사용량%' )
-								 </when>
-								 <when test='firstIndexNm == "LNG사용량비율"'>
-								 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '직접에너지_LNG%' )
-								 </when>
-								 <when test='firstIndexNm == "전력사용량비율"'>
-								 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '간접에너지_전력%' )
-								 </when>
-								 <when test='firstIndexNm == "재생에너지사용량비율"'>
-								 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '재생에너지%' )
-								 </when>
-								 <when test='firstIndexNm == "온실가스집약도"'>
-								 	AND (replace(I.INDEX_NM, ' ','' ) LIKE  '온실가스배출량(Scope1&amp;Scope2)%')
-								 </when>
-								 
-								 <otherwise>
-								 	AND (replace(I.INDEX_NM, ' ','' ) LIKE #{areaNm}||'%' )
-								 </otherwise>
-							</choose>
- 							 
-							
-							AND Y."YEAR" =#{year} AND  I.USE_YN ='Y' AND  I.DEL_YN ='N'  AND C.COM_ORG_ID= 'DKS' AND  I.INDEX_NM LIKE '%'||#{areaNm}||'%'
-							AND I.INDEX_NM NOT LIKE '%비율%' AND  K.KEY_ISSUE_SEQ = #{keyIssueSeq} 
-						</where>
+						round(nvl(( 
+						<choose>
+							<when test='areaNm == "Total"' >
+								SELECT 
+									NVL(TO_NUMBER(I.DATA_TEXT),0)
+								FROM SHEM_EIM.ESG_INDEX_TOTAL_DATA I	
+								<where>
+									1=1		
+									<choose>
+										 <when test='firstIndexNm == "재생원부자재비율"'>
+										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '재생원부자재%')
+										 </when>
+										  <when test='firstIndexNm == "먼지집약도"'>
+										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '먼지배출량%') 
+										 </when>
+										  <when test='firstIndexNm == "NOx집약도"'>
+										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE 'NOx배출량%')
+										 </when>
+										  <when test='firstIndexNm == "SOx집약도"'>
+										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE 'SOx배출량%')
+										 </when>
+										  <when test='firstIndexNm == "수자원집약도"'>
+										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '공업용수%')
+										 </when>
+										  <when test='firstIndexNm == "공정용수재이용율"'>
+										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '공정용수재이용량%%' )
+										 </when>
+										  <when test='firstIndexNm == "폐기물재활용율"'>
+										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '폐기물재활용량%' )
+										 </when>
+										 <when test='firstIndexNm == "지정폐기물비율"'>
+										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '지정폐기물량%' )
+										 </when>
+										 <when test='firstIndexNm == "에너지집약도"'>
+										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '에너지총사용량%' )
+										 </when>
+										 <when test='firstIndexNm == "LNG사용량비율"'>
+										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '직접에너지_LNG%' )
+										 </when>
+										 <when test='firstIndexNm == "전력사용량비율"'>
+										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '간접에너지_전력%' )
+										 </when>
+										 <when test='firstIndexNm == "재생에너지사용량비율"'>
+										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '재생에너지%' )
+										 </when>
+										 <when test='firstIndexNm == "온실가스집약도"'>
+										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE  '온실가스배출량(Scope1&amp;Scope2)%')
+										 </when>
+										 
+										 <otherwise>
+										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE #{areaNm}||'%' )
+										 </otherwise>
+									</choose>
+									AND I.USE_YN ='Y' 
+									AND I.DEL_YN ='N'
+									AND  I.INDEX_NM LIKE '%'||#{areaNm}||'%'
+									AND  I."YEAR" =#{year}
+									AND I.INDEX_NM NOT LIKE '%비율%'
+								</where>
+							</when>
+							<otherwise>
+								SELECT   
+									NVL(TO_NUMBER(Y.DATA_TEXT),0)
+								FROM SHEM_EIM.ESG_CATEGORY C
+								INNER JOIN SHEM_EIM.ESG_KEY_ISSUE K ON K.CATEGORY_SEQ = C.CATEGORY_SEQ AND K.USE_YN = 'Y' AND K.DEL_YN = 'N'
+								INNER JOIN SHEM_EIM.ESG_INDEX I ON I.KEY_ISSUE_SEQ = K.KEY_ISSUE_SEQ
+								INNER JOIN SHEM_EIM.ESG_INDEX_YEAR Y ON Y.INDEX_SEQ =I.INDEX_SEQ 
+									<where>
+										1=1
+										<choose>
+											 <when test='firstIndexNm == "재생원부자재비율"'>
+											 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '재생원부자재%')
+											 </when>
+											  <when test='firstIndexNm == "먼지집약도"'>
+											 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '먼지배출량%') 
+											 </when>
+											  <when test='firstIndexNm == "NOx집약도"'>
+											 	AND (replace(I.INDEX_NM, ' ','' ) LIKE 'NOx배출량%')
+											 </when>
+											  <when test='firstIndexNm == "SOx집약도"'>
+											 	AND (replace(I.INDEX_NM, ' ','' ) LIKE 'SOx배출량%')
+											 </when>
+											  <when test='firstIndexNm == "수자원집약도"'>
+											 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '공업용수%')
+											 </when>
+											  <when test='firstIndexNm == "공정용수재이용율"'>
+											 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '공정용수재이용량%%' )
+											 </when>
+											  <when test='firstIndexNm == "폐기물재활용율"'>
+											 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '폐기물재활용량%' )
+											 </when>
+											 <when test='firstIndexNm == "지정폐기물비율"'>
+											 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '지정폐기물량%' )
+											 </when>
+											 <when test='firstIndexNm == "에너지집약도"'>
+											 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '에너지총사용량%' )
+											 </when>
+											 <when test='firstIndexNm == "LNG사용량비율"'>
+											 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '직접에너지_LNG%' )
+											 </when>
+											 <when test='firstIndexNm == "전력사용량비율"'>
+											 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '간접에너지_전력%' )
+											 </when>
+											 <when test='firstIndexNm == "재생에너지사용량비율"'>
+											 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '재생에너지%' )
+											 </when>
+											 <when test='firstIndexNm == "온실가스집약도"'>
+											 	AND (replace(I.INDEX_NM, ' ','' ) LIKE  '온실가스배출량(Scope1&amp;Scope2)%')
+											 </when>
+											 <otherwise>
+											 	AND (replace(I.INDEX_NM, ' ','' ) LIKE #{areaNm}||'%' )
+											 </otherwise>
+										</choose>
+										AND Y."YEAR" =#{year} AND  I.USE_YN ='Y' AND  I.DEL_YN ='N'  AND C.COM_ORG_ID= 'DKS' AND  I.INDEX_NM LIKE '%'||#{areaNm}||'%'
+										AND I.INDEX_NM NOT LIKE '%비율%'  
+									</where>
+							</otherwise>
+						</choose>
+						 
 					 
 						)
 						/ 
-						(SELECT   
-						Y.DATA_TEXT
-						FROM SHEM_EIM.ESG_CATEGORY C
-						INNER JOIN SHEM_EIM.ESG_KEY_ISSUE K ON K.CATEGORY_SEQ = C.CATEGORY_SEQ AND K.USE_YN = 'Y' AND K.DEL_YN = 'N'
-						INNER JOIN SHEM_EIM.ESG_INDEX I ON I.KEY_ISSUE_SEQ = K.KEY_ISSUE_SEQ
-						INNER JOIN SHEM_EIM.ESG_INDEX_YEAR Y ON Y.INDEX_SEQ =I.INDEX_SEQ 
- 						<where>
-							1=1
-							<choose>
-								 <when test='secondIndexNm == "재생원부자재비율"'>
-								 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '원부자재%' )
-								 </when>
-								 <when test='secondIndexNm == "먼지집약도" or secondIndexNm == "NOx집약도" or secondIndexNm == "SOx집약도" or secondIndexNm == "수자원집약도" '>
-								 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '제품생산량%' )
-								 </when>
-								 <when test='secondIndexNm == "공정용수재이용율"'>
-								 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '공정용수사용량%' )
-								 </when>
-								  <when test='secondIndexNm == "폐기물재활용율"'>
-								 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '폐기물처리량%' )
-								 </when>
-								 <when test='secondIndexNm == "지정폐기물비율"'>
-								 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '폐기물처리량%' )
-								 </when>
-								 <when test='secondIndexNm == "에너지집약도"'>
-								 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '제품생산량%' )
-								 </when>
-								 <when test='secondIndexNm == "LNG사용량비율" or secondIndexNm == "전력사용량비율" or secondIndexNm == "재생에너지사용량비율"'>
-								 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '에너지총사용량%' )
-								 </when>
-								 <when test='secondIndexNm == "온실가스집약도"'>
-								 	AND (replace(I.INDEX_NM, ' ','' ) LIKE  '온실가스배출량(Scope1&amp;Scope2)%')
-								 </when>	 
-								 <otherwise>
-								 	AND (replace(I.INDEX_NM, ' ','' ) LIKE #{areaNm}||'%' )
-								 </otherwise>
-							</choose>
-							AND Y."YEAR" =#{year} AND  I.USE_YN ='Y' AND  I.DEL_YN ='N'  AND C.COM_ORG_ID= 'DKS' AND  I.INDEX_NM LIKE '%'||#{areaNm}||'%'
-							AND I.INDEX_NM NOT LIKE '%비율%' 	AND  K.KEY_ISSUE_SEQ = #{keyIssueSeq}  
-						</where>
-						))
-						 
+						NULLIF((			
+						<choose>
+							<when test='areaNm == "Total"' >
+								SELECT 
+									NVL(TO_NUMBER(I.DATA_TEXT),0)
+								FROM SHEM_EIM.ESG_INDEX_TOTAL_DATA I	
+								<where>
+									1=1		
+									<choose>
+										 <when test='secondIndexNm == "재생원부자재비율"'>
+										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '원부자재%' )
+										 </when>
+										 <when test='secondIndexNm == "먼지집약도" or secondIndexNm == "NOx집약도" or secondIndexNm == "SOx집약도" or secondIndexNm == "수자원집약도" '>
+										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '제품생산량%' )
+										 </when>
+										 <when test='secondIndexNm == "공정용수재이용율"'><!--공정용수와 공업용수와 데이터가 같다 -->
+										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '공정용수사용량%' )
+										 </when>
+										  <when test='secondIndexNm == "폐기물재활용율"'>
+										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '폐기물처리량%' )
+										 </when>
+										 <when test='secondIndexNm == "지정폐기물비율"'>
+										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '폐기물처리량%' )
+										 </when>
+										 <when test='secondIndexNm == "에너지집약도"'>
+										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '제품생산량%' )
+										 </when>
+										 <when test='secondIndexNm == "LNG사용량비율" or secondIndexNm == "전력사용량비율" or secondIndexNm == "재생에너지사용량비율"'>
+										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '에너지총사용량%' )
+										 </when>
+										 <when test='secondIndexNm == "온실가스집약도"'>
+										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE  '온실가스배출량(Scope1&amp;Scope2)%')
+										 </when>	 
+										 <otherwise>
+										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE #{areaNm}||'%' )
+										 </otherwise>
+									</choose>
+									AND I.USE_YN ='Y' 
+									AND I.DEL_YN ='N'
+									AND I.INDEX_NM LIKE '%'||#{areaNm}||'%'
+									AND I."YEAR" =#{year}
+									 AND I.INDEX_NM NOT LIKE '%비율%'
+								</where>
+							</when>
+							<otherwise>
+								SELECT   
+									NVL(TO_NUMBER(Y.DATA_TEXT),0)
+								FROM SHEM_EIM.ESG_CATEGORY C
+								INNER JOIN SHEM_EIM.ESG_KEY_ISSUE K ON K.CATEGORY_SEQ = C.CATEGORY_SEQ AND K.USE_YN = 'Y' AND K.DEL_YN = 'N'
+								INNER JOIN SHEM_EIM.ESG_INDEX I ON I.KEY_ISSUE_SEQ = K.KEY_ISSUE_SEQ
+								INNER JOIN SHEM_EIM.ESG_INDEX_YEAR Y ON Y.INDEX_SEQ =I.INDEX_SEQ 
+		 						<where>
+									1=1
+									<choose>
+										 <when test='secondIndexNm == "재생원부자재비율"'>
+										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '원부자재%' )
+										 </when>
+										 <when test='secondIndexNm == "먼지집약도" or secondIndexNm == "NOx집약도" or secondIndexNm == "SOx집약도" or secondIndexNm == "수자원집약도" '>
+										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '제품생산량%' )
+										 </when>
+										 <when test='secondIndexNm == "공정용수재이용율"'><!--공정용수와 공업용수와 데이터가 같다 -->
+										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '공업용수%' )
+										 </when>
+										  <when test='secondIndexNm == "폐기물재활용율"'>
+										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '폐기물처리량%' )
+										 </when>
+										 <when test='secondIndexNm == "지정폐기물비율"'>
+										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '폐기물처리량%' )
+										 </when>
+										 <when test='secondIndexNm == "에너지집약도"'>
+										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '제품생산량%' )
+										 </when>
+										 <when test='secondIndexNm == "LNG사용량비율" or secondIndexNm == "전력사용량비율" or secondIndexNm == "재생에너지사용량비율"'>
+										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '에너지총사용량%' )
+										 </when>
+										 <when test='secondIndexNm == "온실가스집약도"'>
+										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE  '온실가스배출량(Scope1&amp;Scope2)%')
+										 </when>	 
+										 <otherwise>
+										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE #{areaNm}||'%' )
+										 </otherwise>
+									</choose>
+									AND Y."YEAR" =#{year} AND  I.USE_YN ='Y' AND  I.DEL_YN ='N'  AND C.COM_ORG_ID= 'DKS' AND  I.INDEX_NM LIKE '%'||#{areaNm}||'%'
+									AND I.INDEX_NM NOT LIKE '%비율%'  
+								</where>
+							</otherwise>
+						</choose>
+						),0)
+						,0)
 						<choose>
 							<when test='firstIndexNm == "먼지집약도" or firstIndexNm == "NOx집약도" or firstIndexNm == "SOx집약도" or firstIndexNm == "에너지집약도"
 							or firstIndexNm == "온실가스집약도"'>
@@ -1032,9 +1177,8 @@
 							<when test='firstIndexNm != "수자원집약도" '>
 								*100
 							</when>
-						</choose>
-						 
-						),3)AS divide_data
+						</choose> 
+						,3)AS divide_data
 						FROM DUAL  
 		)
 		WHERE INDEX_SEQ = #{indexSeq}  and  YEAR =  #{year}
@@ -1295,7 +1439,8 @@
 				I.USE_YN,
 				I.DEL_YN,
 			 	I.REGISTER_TYPE,
-			    (SELECT DATA_TEXT FROM ESG_INDEX_YEAR Y WHERE Y.INDEX_SEQ = I.INDEX_SEQ  AND  Y.YEAR = #{beforeYear} )  AS DATA_TEXT
+			    (SELECT DATA_TEXT FROM ESG_INDEX_YEAR Y WHERE Y.INDEX_SEQ = I.INDEX_SEQ  AND  Y.YEAR = #{beforeYear} )  AS DATA_TEXT,
+			    row_number() over(order by I.INDEX_SEQ ) as NUM
 		FROM SHEM_EIM.ESG_CATEGORY C
 		INNER JOIN SHEM_EIM.ESG_KEY_ISSUE K ON K.CATEGORY_SEQ = C.CATEGORY_SEQ AND K.USE_YN = 'Y' AND K.DEL_YN = 'N'
 		INNER JOIN SHEM_EIM.ESG_INDEX I ON I.KEY_ISSUE_SEQ = K.KEY_ISSUE_SEQ	
@@ -1364,7 +1509,8 @@
 				I.DEL_YN,
 			 	I.REGISTER_TYPE,
 			    (SELECT DISTINCT(U.DATA_TEXT) FROM ESG_INDEX_UPLOAD_DATA U WHERE U.INDEX_SEQ = I.INDEX_SEQ AND U.REGISTER_TYPE ='Y' AND U.UPLOAD_YN ='N' AND  U.YEAR = #{afterYear} )  AS DATA_TEXT,
-				(SELECT DATA_TEXT FROM ESG_INDEX_YEAR Y WHERE Y.INDEX_SEQ = I.INDEX_SEQ  AND  Y.YEAR = #{beforeYear} )  AS BEFORE_DATA_TEXT
+				(SELECT DATA_TEXT FROM ESG_INDEX_YEAR Y WHERE Y.INDEX_SEQ = I.INDEX_SEQ  AND  Y.YEAR = #{beforeYear} )  AS BEFORE_DATA_TEXT,
+				row_number() over(order by I.INDEX_SEQ ) as NUM
 		FROM SHEM_EIM.ESG_CATEGORY C
 		INNER JOIN SHEM_EIM.ESG_KEY_ISSUE K ON K.CATEGORY_SEQ = C.CATEGORY_SEQ AND K.USE_YN = 'Y' AND K.DEL_YN = 'N'
 		INNER JOIN SHEM_EIM.ESG_INDEX I ON I.KEY_ISSUE_SEQ = K.KEY_ISSUE_SEQ	
@@ -1375,7 +1521,7 @@
 				</foreach>
 			</if>	
 		</where>
-		ORDER BY C.ORDER_NO, K.ORDER_NO, I.ORDER_NO
+		ORDER BY C.ORDER_NO,K.ORDER_NO, I.INDEX_NM , I.ORDER_NO 
 	</select>	 
 		 
 	<!--<select id="getUploadDataMonthList" resultType="MybatisMap">
