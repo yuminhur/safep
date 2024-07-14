@@ -1566,11 +1566,21 @@
 	</select>	 -->
 	 
 	<update id="updateCalculateData">
-	 	UPDATE SHEM_EIM.ESG_INDEX_YEAR
-		SET DATA_TEXT = #{dataText},
-			UPDATE_DT = CURRENT_TIMESTAMP,
-			UPDATE_ID = #{userId}
- 		WHERE INDEX_SEQ = #{indexSeq} and YEAR = #{year}
+	 
+ 		MERGE 
+		INTO ESG_INDEX_YEAR 
+		USING dual
+		   ON ( INDEX_SEQ = #{indexSeq} and YEAR = #{year} )
+		 WHEN MATCHED THEN
+		      UPDATE SET 
+		        DATA_TEXT = #{dataText},
+				UPDATE_DT = CURRENT_TIMESTAMP,
+				UPDATE_ID = #{userId}
+		 WHEN NOT MATCHED THEN
+		      INSERT (INDEX_SEQ, YEAR, DATA_TEXT,CREATE_DT,CREATE_ID)
+		      VALUES (#{indexSeq},#{year}, #{dataText}, CURRENT_TIMESTAMP,#{userId} );
+		      
+      
 	</update>
 	
 	<select id="getResultDataList" resultType="MybatisMap">
