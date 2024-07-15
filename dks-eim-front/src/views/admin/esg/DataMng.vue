@@ -1819,8 +1819,7 @@ export default {
 				useYn: 'Y',
 				delYn: 'N',
  				calculateList: this.calculateList,
-				calType: 'A',
-				keyIssueSeq: this.calculationKeyIssue
+ 				keyIssueSeq: this.calculationKeyIssue
  			};
 
 
@@ -1901,7 +1900,7 @@ export default {
  
 
 						if (result == "failure") {
-							alert("저정하려는 인덱스 값이 존재하지 않습니다.\n 관리자에게 문의바랍니다.");
+							alert("저장하려는 인덱스 값이 존재하지 않습니다.\n 관리자에게 문의바랍니다.");
 							return false;
 						}else {
 							if (this.resultDataList == []) {
@@ -1912,6 +1911,10 @@ export default {
 						 
 
 						this.ui.isOpenCalculateResultPopup = true
+						
+						this.getList();
+
+
 						
 					},
 					(error) => {
@@ -3133,7 +3136,7 @@ export default {
 					responsive-layout="scroll"
 					scroll-height="flex"
 					:row-hover="true"
-					:resizable-columns="true"
+					:resizable-columns="false"
 				>
 					<Column field="indexSeq" header="번호" header-style="width: 3%" />
 					<Column
@@ -3165,11 +3168,11 @@ export default {
 						field="indexNm"
 						header="인덱스"
 						body-style="text-align:left"
-						header-style="width: 6%"
+						header-style="width: 20%"
 					/>
 					<!-- <Column field="indexDesc" header="Index 정의 및 참고사항" />-->
 					<Column field="unitCodeNm" header="단위" header-style="width: 4%" />
-					<Column field="unitCodeNm" header="평가기관" header-style="width: 6%" style="text-align: left;">
+					<Column field="unitCodeNm" header="평가기관" header-style="width: 8%" style="text-align: left;">
 						<template #body="row" >	
 						<div v-for="item2 in agencyNameList" :key="item2">
 							<Checkbox :value="item2.cdVal" v-model="row.data.agencyList" @change="changeRowState(row.data)"/> {{ item2.cdNm }}  
@@ -3619,7 +3622,7 @@ export default {
 					:resizable-columns="false"
 				>
 					<Column field="num" header="번호"  style="width: 1%" />
-					<Column field="indexSeq" header="인덱스값"  style="width: 1%" />
+					<Column field="keyIssueNm" header="키이슈명"  style="width: 1%" />
 					<Column field="indexNm" header="인덱스"  style="width: 2%" />
 					<Column field="calTypeNm" header="계산타입"  style="width: 1%" />
 					<Column field="indexFormula" header="계산식"  style="width: 4%;text-align: left;" />
@@ -3897,7 +3900,7 @@ export default {
 						id="afterDataList"
 						v-if ="isUploadListArea"
 					>
-						<Column field="indexSeq" header="번호" header-style="width: 2%" />
+						<Column field="num" header="번호" header-style="width: 2%" />
 						<Column field="indexNm" header="인덱스" header-style="width: 3%"/>
 						<Column
 							field="dataType"
@@ -3923,7 +3926,7 @@ export default {
 						scroll-height="flex"
 						:resizable-columns="false"
 					>
-						<Column field="indexSeq" header="번호" header-style="width: 2%" />
+						<Column field="num" header="번호" header-style="width: 2%" />
 						<Column field="indexNm" header="인덱스" header-style="width: 3%" />
 						<Column
 							field="dataType"
@@ -3949,7 +3952,7 @@ export default {
 						:resizable-columns="false"
 						id=""
 					>
-						<Column field="indexSeq" header="번호" header-style="width: 2%"/>
+						<Column field="num" header="번호" header-style="width: 2%"/>
 						<Column field="indexNm" header="인덱스" header-style="width: 3%"/>
 						<Column
 							field="dataType"
