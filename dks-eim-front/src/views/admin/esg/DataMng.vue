@@ -1931,12 +1931,6 @@ export default {
 				return false;
 
 			}
-
- 
-
-			 
-			 
-
  
 		},
 
@@ -2704,7 +2698,7 @@ export default {
 						width: 10,
 					},
 					{
-						header: '*'+this.yearForm+'년도의 데이터만 입력해주세요',
+						header: '*'+this.yearForm+'년도의 데이터만 입력해주세요.  *데이터 형식이 체크박스인 경우 Y/N으로 입력해주세요.',
 						width: 10,
 					}
 				];
@@ -3566,7 +3560,7 @@ export default {
 		</div> 
 		<template #footer> 	
 			<PButton
-				label="닫기"
+				label="최종저장"
 				icon="pi pi-times"
 				class="p-button-text p-button-sm p-btn-color-c"
 				@click="closeCalculateResultPopup"
@@ -3578,7 +3572,7 @@ export default {
 	<!--TOTAL 계산 팝업-->
 	<PDialog
 		v-model:visible="ui.isOpenCalculatePopup"
-		header="TOTAL 계산"
+		header="합계/비율계산"
 		:modal="true"
 	>
 		<div class="input_lg">
