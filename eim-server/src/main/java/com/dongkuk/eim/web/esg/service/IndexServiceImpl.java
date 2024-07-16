@@ -395,7 +395,7 @@ public class IndexServiceImpl implements IndexService {
 			String calType = (String) map.get("calType");
 			//플러스인 경우만 
 			String [] indexArray = indexNm.split(":");
-			
+			 
 			Map<String, Object> param = new HashMap<String, Object>();
 			String addIndexNm = indexArray[0];
 			
@@ -404,7 +404,8 @@ public class IndexServiceImpl implements IndexService {
 			param.put("year", year);
 			
 			
-			//예외처리 쿼리 7개 원부자재 사용량, /재생 원부자재 사용량/ 총 취수량 / 폐기물 처리량/, 처분량/, 에너지 총 사용량/, 온실가스 배출량 (Scope 1 & Scope 2)
+			 
+			//예외처리(M 또는 E인 경우) 쿼리 7개 원부자재 사용량, /재생 원부자재 사용량/ 총 취수량 / 폐기물 처리량/, 처분량/, 에너지 총 사용량/, 온실가스 배출량 (Scope 1 & Scope 2)
 			String areaNm = indexArray[1];
 			areaNm =areaNm.replaceAll(" ",  "");
 			 
@@ -413,13 +414,26 @@ public class IndexServiceImpl implements IndexService {
 			param.put("multiIndexNm", multiIndexNm);
 			param.put("areaNm", areaNm);
 			
-		 
-			 
+			
+			//기타인 경우 키이슈명에 따라 합계가 다름 수자원- 6	폐기물(부산물) -7 기타 
+			int keyIssueSeqForIndex = (int) map.get("keyIssueSeq");
+			param.put("keyIssueSeqForIndex", keyIssueSeqForIndex);
+			
+						 
 			if(calType.equals("M")) {
 				this.dao.update("esg.index.updateMultiAddData", param);
 				
 			}else if(calType.equals("A")) {
 				this.dao.update("esg.index.updateAddData", param);
+				
+			}else if(calType.equals("E")) {
+				
+				if(multiIndexNm.equals("공정용수사용량")) {
+					param.put("equalIndexNm", "공업용수");
+				}else {
+					param.put("equalIndexNm", null);
+				}
+				this.dao.update("esg.index.updateEqualData", param);
 				
 			}
 			 
@@ -513,6 +527,9 @@ public class IndexServiceImpl implements IndexService {
 			
 			
 			int success = this.dao.update("esg.index.updateCalculateData", param);
+			
+			//월별등록을 연도 등록으로 변환 
+			this.dao.update("esg.index.updateRegisterType", param);
 			
 			if(success <= 0 ) {
 				log.error("데이터 저장 중 오류가 발생하였습니다.", "데이터 빈값");

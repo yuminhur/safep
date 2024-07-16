@@ -360,7 +360,9 @@
 					AND I.INDEX_NM NOT LIKE '%재이용율%'
 					AND I.INDEX_NM NOT LIKE '%재활용율%'
 					AND I.INDEX_NM NOT LIKE '%최종처분량%'
-					AND I.INDEX_NM NOT LIKE '%최종처분율%')
+					AND I.INDEX_NM NOT LIKE '%최종처분율%'
+					AND I.INDEX_NM NOT LIKE '원부자재 사용량%'
+					)
 					<choose>
 						 <when test='factorySeq == "1"'>
 						 AND I.INDEX_NM LIKE '%본사%' 
@@ -1565,8 +1567,7 @@
 		ORDER BY C.ORDER_NO, K.ORDER_NO, I.ORDER_NO
 	</select>	 -->
 	 
-	<update id="updateCalculateData">
-	 
+	<update id="updateCalculateData">	 
  		MERGE 
 		INTO ESG_INDEX_YEAR 
 		USING dual
@@ -1578,9 +1579,15 @@
 				UPDATE_ID = #{userId}
 		 WHEN NOT MATCHED THEN
 		      INSERT (INDEX_SEQ, YEAR, DATA_TEXT,CREATE_DT,CREATE_ID)
-		      VALUES (#{indexSeq},#{year}, #{dataText}, CURRENT_TIMESTAMP,#{userId} );
-		      
-      
+		      VALUES (#{indexSeq},#{year}, #{dataText}, CURRENT_TIMESTAMP,#{userId} )
+	</update>
+	
+	<update id="updateRegisterType">	  	 
+ 	 	UPDATE SHEM_EIM.ESG_INDEX
+		SET REGISTER_TYPE = 'Y',
+			UPDATE_DT    	= CURRENT_TIMESTAMP,
+			UPDATE_ID    	= #{userId} 
+		WHERE INDEX_SEQ = #{indexSeq}
 	</update>
 	
 	<select id="getResultDataList" resultType="MybatisMap">
@@ -1598,8 +1605,7 @@
 				 #{item}
 				</foreach>			
 			</if>
-		ORDER BY Y.INDEX_SEQ
-	 	
+		ORDER BY Y.INDEX_SEQ	
 	</select>
 			 
 </mapper>
