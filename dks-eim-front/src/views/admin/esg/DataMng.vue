@@ -1954,6 +1954,10 @@ export default {
 		//비교 팝업 열기
 		openDataCheckPopup() {
 			this.formDataReset();
+
+			//비교리스트 리셋
+			this.chkIndexList= [];
+
 			this.ui.isOpenDataCheckPopup = true;
 			//데이터 확인 여부 
 			this.uploadChkYn = 'N';
