@@ -349,19 +349,19 @@
 				</if>
 				<if test='categorySeq == "2"'>
 					AND (I.INDEX_NM NOT LIKE '%Total%' 
-					AND I.INDEX_NM NOT LIKE '%비율%'
-					AND I.INDEX_NM NOT LIKE '%집약도%'
-					AND I.INDEX_NM NOT LIKE '%공정용수 사용량%'
-					AND I.INDEX_NM NOT LIKE '%폐기물 처리량%'
-					AND I.INDEX_NM NOT LIKE '%폐기물 처분량%'
-					AND I.INDEX_NM NOT LIKE '%총 사용량%'
-					AND I.INDEX_NM NOT LIKE '%재 활용율%'
-					AND I.INDEX_NM NOT LIKE '%총 취수량%'
-					AND I.INDEX_NM NOT LIKE '%재이용율%'
-					AND I.INDEX_NM NOT LIKE '%재활용율%'
-					AND I.INDEX_NM NOT LIKE '%최종처분량%'
-					AND I.INDEX_NM NOT LIKE '%최종처분율%'
-					AND I.INDEX_NM NOT LIKE '원부자재 사용량%'
+					AND REPLACE( I.INDEX_NM,' ','') NOT LIKE '%비율%'
+					AND REPLACE( I.INDEX_NM,' ','') NOT LIKE '%집약도%'
+					AND REPLACE( I.INDEX_NM,' ','') NOT LIKE '%공정용수사용량%'
+					AND REPLACE( I.INDEX_NM,' ','') NOT LIKE '%폐기물처리량%'
+					AND REPLACE( I.INDEX_NM,' ','') NOT LIKE '%폐기물처분량%'
+					AND REPLACE( I.INDEX_NM,' ','') NOT LIKE '%총사용량%'
+					AND REPLACE( I.INDEX_NM,' ','') NOT LIKE '%재활용율%'
+					AND REPLACE( I.INDEX_NM,' ','') NOT LIKE  %총취수량%'
+					AND REPLACE( I.INDEX_NM,' ','') NOT LIKE '%재이용율%'
+					AND REPLACE( I.INDEX_NM,' ','') NOT LIKE '%재활용율%'
+					AND REPLACE( I.INDEX_NM,' ','') NOT LIKE '%최종처분량%'
+					AND REPLACE( I.INDEX_NM,' ','') NOT LIKE '%최종처분율%'
+					AND REPLACE( I.INDEX_NM,' ','') NOT LIKE '원부자재사용량%'
 					)
 					<choose>
 						 <when test='factorySeq == "1"'>

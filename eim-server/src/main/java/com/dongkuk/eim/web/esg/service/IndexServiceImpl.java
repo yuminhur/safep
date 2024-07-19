@@ -191,7 +191,7 @@ public class IndexServiceImpl implements IndexService {
 				yearMap.put("indexSeq", map.get("indexSeq"));
 				yearMap.put("year", year);
 				yearMap.put("userId", userId);
-				yearMap.put("dataText", map.get("dataText"));
+				yearMap.put("dataText", String.valueOf( map.get("dataText")));    
 
 				insertList.add(yearMap);
 
