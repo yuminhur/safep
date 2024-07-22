@@ -18,6 +18,7 @@ import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.stereotype.Service;
 import org.springframework.util.Assert;
 import org.springframework.util.StringUtils;
@@ -490,8 +491,53 @@ public class FileServiceImpl implements FileService {
 
 								
 								Cell cellYear =  sheet.getRow(0).getCell(6);
-								year = cellYear.getStringCellValue() + "";
+								
 								 
+								if (cellYear == null) {
+									log.error("파일 업로드 중 오류가 발생하였습니다.", "연도 빈값");
+									result.put("result", "failure");
+									result.put("message", "등록연도를 확인해주세요.");
+									list.add(result);
+									return list;
+
+								} else {
+
+									switch (cellYear.getCellType()) {
+									case FORMULA:
+										year = cellYear.getCellFormula();
+										break;
+									case NUMERIC:
+										year = cellYear.getNumericCellValue() + "";
+										break;
+									case STRING:
+										year = cellYear.getStringCellValue() + "";
+										break;
+									case BLANK:
+										year = cellYear.getBooleanCellValue() + "";
+										break;
+									case ERROR:
+										year = cellYear.getErrorCellValue() + "";
+										break;
+									}
+								}
+   								if(year.contains(".")) {
+ 			
+ 									year = year.substring(0,4);
+									
+ 									if(year != null) {
+										year =year;
+									}else {
+										log.error("파일 업로드 중 오류가 발생하였습니다.", "연도 빈값");
+										result.put("result", "failure");
+										result.put("message", "등록연도를 확인해주세요.");
+										list.add(result);
+										return list;
+									}
+									 
+ 									
+								} 
+ 								
+  								
 								result.put("year", year);
 						 
 								

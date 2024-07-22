@@ -908,8 +908,20 @@
 								AND  I.KEY_ISSUE_SEQ =  #{keyIssueSeqForIndex}
 							</if>
  						</if>
-						AND I.INDEX_NM LIKE '%'||#{addIndexNm}||'%' AND I.INDEX_NM NOT LIKE '%Total%' AND  Y."YEAR" = #{year}
-						AND C.COM_ORG_ID= 'DKS' AND (I.INDEX_NM NOT LIKE '%부산' AND I.INDEX_NM NOT LIKE '%도성%') AND I.USE_YN ='Y' and I.DATA_TYPE ='NUM')
+ 						<!--총 취수량 : Total 은 제외-->
+ 						<choose>
+ 							<when  test='indexSeq == 22'>
+ 								AND  (I.INDEX_NM LIKE '공업용수%'	OR I.INDEX_NM LIKE '해수%' OR I.INDEX_NM LIKE '상수%'  OR I.INDEX_NM LIKE '기타%' )  AND k.KEY_ISSUE_SEQ =6
+ 							</when>
+ 							<otherwise>
+ 								AND I.INDEX_NM LIKE '%'||#{addIndexNm}||'%' 
+ 							</otherwise>
+ 						</choose>
+ 						  
+						 AND I.INDEX_NM NOT LIKE '%Total%' AND  Y."YEAR" = #{year}
+						AND C.COM_ORG_ID= 'DKS' AND (I.INDEX_NM NOT LIKE '%부산' AND I.INDEX_NM NOT LIKE '%도성%') AND I.USE_YN ='Y' and I.DATA_TYPE ='NUM'
+						 
+						)
 		WHERE INDEX_SEQ = #{indexSeq}  and  YEAR =  #{year}
 	</update>
 	
