@@ -208,7 +208,7 @@ public class IndexController {
 		return rtnMsg;
 	}
  
-	@RequestMapping("/calculateDivideData.eim")  
+	/*@RequestMapping("/calculateDivideData.eim")  
 	public RtnMsg<Map<String, Object>> calculateDivideData(@RequestBody Map<String, Object> param) throws BizException {
 		
 		
@@ -223,7 +223,7 @@ public class IndexController {
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
 		rtnMsg.setRtnData(rtnMap);
 		return rtnMsg;
-	}
+	}*/
  
 	
 	@RequestMapping("/saveCalculateData.eim")  

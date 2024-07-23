@@ -442,13 +442,18 @@ public class IndexServiceImpl implements IndexService {
 		params.put("year", year);
 		params.put("keyIssueSeq", keyIssueSeq);
 		
+		
+		calculateDivideData( year, keyIssueSeq,  calculateList);
+		 
+		 
+		
 		return dao.selectList("esg.index.getCalculationDataList", params);
 		
 	};
 
 	
 	@Override
-	public List<Map<String, Object>> calculateDivideData(String year,Integer keyIssueSeq, List<Map<String, Object>> calculateList) throws BizException{
+	public void calculateDivideData(String year,Integer keyIssueSeq, List<Map<String, Object>> calculateList) throws BizException{
 	    
 		Map<String, Object> params = new HashMap<String, Object>();
 		
@@ -492,7 +497,7 @@ public class IndexServiceImpl implements IndexService {
 		params.put("year", year);
 		params.put("keyIssueSeq", keyIssueSeq);
 		
-		return dao.selectList("esg.index.getCalculationDataList", params);
+		//return dao.selectList("esg.index.getCalculationDataList", params);
 		
 	};
 	
