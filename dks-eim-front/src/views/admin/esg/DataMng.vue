@@ -3669,17 +3669,17 @@ export default {
 		</div>
 		<template #footer> 
 			<PButton
-				label="합계계산"
+				label="계산"
 				icon="pi pi-check"
 				class="p-button-text p-button-sm p-btn-color-c"
 				@click="calculateAddData"
 			/>
-			<PButton
+			<!--<PButton
 				label="비율계산"
 				icon="pi pi-check"
 				class="p-button-text p-button-sm p-btn-color-c"
 				@click="calculateDivideData"
-			/>
+			/>-->
 		 
 			<PButton
 				label="최종저장"
