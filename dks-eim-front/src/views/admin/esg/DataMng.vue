@@ -1842,6 +1842,8 @@ export default {
 					}
 				},
 			);
+
+			this.calculateDivideData();
 		},
 
 
@@ -3179,7 +3181,7 @@ export default {
  						<!-- <Checkbox true-value="Y" false-value="N" @change="checktest(row.data)"  />KCGS
 						<Checkbox true-value="Y" false-value="N" @change="checktest(row.data)"  />서스틴베스트-->
  					</Column>
-					<Column
+					<!--<Column
 							field="registerType"
 							header="등록 방식"
 							header-style="width: 3%"
@@ -3208,7 +3210,7 @@ export default {
 									changeRowState(row.data);"
 							/>
 						</template>
-					</Column>
+					</Column>-->
 					<Column
 						field="dataType"
 						header="데이터 형식"
@@ -3306,7 +3308,7 @@ export default {
 
 
 					</Column>
-					<Column field="monthDataPopup" header="월별등록" header-style="width: 4%">
+					<!--<Column field="monthDataPopup" header="월별등록" header-style="width: 4%">
 						<template #body="row"    >
 							<PButton id="monthDataRegistBtn" v-if="row.data.registerType === 'Y'"  disabled  
 								label="월별"
@@ -3319,8 +3321,8 @@ export default {
 								@click="openMonthDataPopup(row.data)"
 							/>
 						</template>
-					</Column>
-					<Column field="file" header="파일" header-style="width: 14%">
+					</Column>-->
+					<Column field="file" header="파일" header-style="width: 16%">
 						<template #body="row">
 							<div class="f_upload_btn">
 								<div class="f_txt_bx">
@@ -3358,6 +3360,8 @@ export default {
 										:max-file-size="100000000"
 										choose-label="파일선택"
 										@uploader="uploadFile($event, row.data)"
+										style="font-size: 11px;"
+										
 									/>
 									<FileUpload v-else
 										mode="basic"
@@ -3368,12 +3372,13 @@ export default {
 										:max-file-size="100000000"
 										choose-label="파일선택"
 										@uploader="uploadFile($event, row.data)"
+										style="font-size: 11px;"
 									/>
 								</div>
 							</div>
 						</template>
 					</Column>
-					<Column field="linkUrl" header="링크" header-style="width: 20%">
+					<Column field="linkUrl" header="링크" header-style="width: 18%">
 						<template #body="row">
 							<InputText v-if="this.userInfo.comOrgId == 'DKH'" readonly
 								v-model="row.data.linkUrl"
