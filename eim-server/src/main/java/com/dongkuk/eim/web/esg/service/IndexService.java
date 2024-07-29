@@ -49,7 +49,7 @@ public interface IndexService {
     
     List<Map<String, Object>> calculateAddData(String year,Integer keyIssueSeq, List<Map<String, Object>> calculateList) throws BizException;
     
-    void calculateDivideData(String year,Integer keyIssueSeq, List<Map<String, Object>> calculateList) throws BizException;
+    List<Map<String, Object>> calculateDivideData(String year,Integer keyIssueSeq, List<Map<String, Object>> calculateList) throws BizException;
     
     List<Map<String, Object>> saveCalculateData(String year,String userId, List<Map<String, Object>> calculateList) throws BizException;
     

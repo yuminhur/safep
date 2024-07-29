@@ -908,8 +908,21 @@
 								AND  I.KEY_ISSUE_SEQ =  #{keyIssueSeqForIndex}
 							</if>
  						</if>
- 					 
  						<choose>
+ 							<!--에너지총사용량  : Total 은 제외-->
+ 							<when  test='indexSeq == 63'>
+ 				 				and (I.INDEX_NM LIKE '직접 에너지_LNG%'	OR I.INDEX_NM LIKE '직접 에너지_LPG%' OR I.INDEX_NM LIKE '직접 에너지_경유%'  OR I.INDEX_NM LIKE '직접 에너지_휘발유%' OR I.INDEX_NM LIKE '직접 에너지_기타%' 
+								OR I.INDEX_NM LIKE '간접에너지_전력%' OR I.INDEX_NM LIKE '간접에너지_기타%' )
+ 							</when>
+ 							<!--폐기물 처리량  : Total 은 제외-->
+ 							<when  test='indexSeq == 40'>
+ 								and  (I.INDEX_NM LIKE '매립%'	OR I.INDEX_NM LIKE '소각%' )  
+ 							</when>
+ 							<!--폐기물 처리량  : Total 은 제외-->
+ 							<when  test='indexSeq == 32'>
+ 								AND (I.INDEX_NM LIKE '%'||'폐기물 재활용량'||'%' OR
+ 								(I.INDEX_NM LIKE '분진%'	OR I.INDEX_NM LIKE '슬래그%' OR I.INDEX_NM LIKE '폐내화물%'  OR I.INDEX_NM LIKE '폐토사%' OR I.INDEX_NM LIKE '기타%') AND k.KEY_ISSUE_SEQ =7)
+ 							</when>
  							<!--총 취수량 : Total 은 제외-->
  							<when  test='indexSeq == 22'>
  								AND  (I.INDEX_NM LIKE '공업용수%'	OR I.INDEX_NM LIKE '해수%' OR I.INDEX_NM LIKE '상수%'  OR I.INDEX_NM LIKE '기타%' )  AND k.KEY_ISSUE_SEQ =6
@@ -978,7 +991,21 @@
 						select
 						round(nvl(( 
 						<choose>
-							<when test='areaNm == "Total"' >
+							<when  test='areaNm == "Total" and secondIndexNm == "에너지집약도"'>
+								SELECT 
+									NVL(sum(TO_NUMBER(I.DATA_TEXT)),0)
+								FROM SHEM_EIM.ESG_INDEX_TOTAL_DATA I
+								<where>
+									1=1	
+									AND (replace(I.INDEX_NM, ' ','' ) LIKE '에너지총사용량%' )	 
+									AND I.USE_YN ='Y' 
+									AND I.DEL_YN ='N'
+									AND (I.INDEX_NM LIKE '%'||'인천'||'%' OR I.INDEX_NM LIKE '%'||'포항'||'%' OR I.INDEX_NM LIKE '%'||'당진'||'%' OR I.INDEX_NM LIKE '%'||'신평'||'%')
+									AND I."YEAR" ='2022'
+									AND I.INDEX_NM NOT LIKE '%비율%' 	
+								</where>
+							</when>
+							<when test='areaNm == "Total" or firstIndexNm == "에너지집약도"' >
 								SELECT 
 									NVL(TO_NUMBER(I.DATA_TEXT),0)
 								FROM SHEM_EIM.ESG_INDEX_TOTAL_DATA I	
@@ -1096,18 +1123,34 @@
 						</choose>
 						 
 					 
-						)
+						) 
 						/ 
 						NULLIF((			
 						<choose>
-							<when test='areaNm == "Total"' >
+							<when  test='areaNm == "Total" and (secondIndexNm == "LNG사용량비율" or secondIndexNm == "전력사용량비율" or secondIndexNm == "재생에너지사용량비율")'>
+								SELECT 
+									NVL(sum(TO_NUMBER(I.DATA_TEXT)),0)
+								FROM SHEM_EIM.ESG_INDEX_TOTAL_DATA I
+								<where>
+									1=1	
+									AND (replace(I.INDEX_NM, ' ','' ) LIKE '에너지총사용량%' )	 
+									AND I.USE_YN ='Y' 
+									AND I.DEL_YN ='N'
+									AND (I.INDEX_NM LIKE '%'||'인천'||'%' OR I.INDEX_NM LIKE '%'||'포항'||'%' OR I.INDEX_NM LIKE '%'||'당진'||'%' OR I.INDEX_NM LIKE '%'||'신평'||'%')
+									AND I."YEAR" ='2022'
+									AND I.INDEX_NM NOT LIKE '%비율%' 	
+								</where>
+							</when>
+							<when test='areaNm == "Total" or secondIndexNm == "재생원부자재비율" or secondIndexNm == "폐기물재활용율" or secondIndexNm == "지정폐기물비율" 
+							or secondIndexNm == "LNG사용량비율" or secondIndexNm == "전력사용량비율" or secondIndexNm == "재생에너지사용량비율"
+							  ' >
 								SELECT 
 									NVL(TO_NUMBER(I.DATA_TEXT),0)
 								FROM SHEM_EIM.ESG_INDEX_TOTAL_DATA I	
 								<where>
 									1=1		
 									<choose>
-										 <when test='secondIndexNm == "재생원부자재비율"'>
+										 <when test='secondIndexNm == "재생원부자재비율" '>
 										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '원부자재%' )
 										 </when>
 										 <when test='secondIndexNm == "먼지집약도" or secondIndexNm == "NOx집약도" or secondIndexNm == "SOx집약도" or secondIndexNm == "수자원집약도" '>
