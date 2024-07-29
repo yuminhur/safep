@@ -356,7 +356,7 @@
 					AND REPLACE( I.INDEX_NM,' ','') NOT LIKE '%폐기물처분량%'
 					AND REPLACE( I.INDEX_NM,' ','') NOT LIKE '%총사용량%'
 					AND REPLACE( I.INDEX_NM,' ','') NOT LIKE '%재활용율%'
-					AND REPLACE( I.INDEX_NM,' ','') NOT LIKE  %총취수량%'
+					AND REPLACE( I.INDEX_NM,' ','') NOT LIKE  '%총취수량%'
 					AND REPLACE( I.INDEX_NM,' ','') NOT LIKE '%재이용율%'
 					AND REPLACE( I.INDEX_NM,' ','') NOT LIKE '%재활용율%'
 					AND REPLACE( I.INDEX_NM,' ','') NOT LIKE '%최종처분량%'
