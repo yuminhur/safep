@@ -936,7 +936,7 @@
  							</otherwise>
  						</choose>
 						 AND I.INDEX_NM NOT LIKE '%Total%' AND  Y."YEAR" = #{year}
-						AND C.COM_ORG_ID= 'DKS' AND (I.INDEX_NM NOT LIKE '%부산' AND I.INDEX_NM NOT LIKE '%도성%') AND I.USE_YN ='Y' and I.DATA_TYPE ='NUM'
+						AND C.COM_ORG_ID= 'DKS' AND (I.INDEX_NM NOT LIKE '%부산' AND I.INDEX_NM NOT LIKE '%도성%') AND I.USE_YN ='Y' AND I.DEL_YN ='N' AND I.DATA_TYPE ='NUM'
 						 
 						)
 		WHERE INDEX_SEQ = #{indexSeq}  and  YEAR =  #{year}
@@ -978,7 +978,7 @@
 						<if test='multiIndexNm == "온실가스배출량(Scope1&amp;Scope2)"'>
 							and (I.INDEX_NM LIKE '직접 온실가스 배출량(Scope 1)%'	 OR I.INDEX_NM LIKE '간접 온실가스 배출량(Scope 2)%' )  
 						</if>
-				 		AND I.INDEX_NM NOT LIKE '%Total%' AND Y."YEAR" =#{year} AND  I.USE_YN ='Y' AND  I.DEL_YN ='N'  and I.DATA_TYPE ='NUM'
+				 		AND I.INDEX_NM NOT LIKE '%Total%' AND Y."YEAR" =#{year} AND  I.USE_YN ='Y' AND  I.DEL_YN ='N'  AND I.DATA_TYPE ='NUM'
 						AND C.COM_ORG_ID= 'DKS' AND I.INDEX_NM LIKE '%'||#{areaNm}||'%'
 		)
 		WHERE INDEX_SEQ = #{indexSeq}  and  YEAR =  #{year}
@@ -989,7 +989,9 @@
 		UPDATE ESG_INDEX_TOTAL_DATA
 		SET DATA_TEXT = ( 
 						select
-						round(nvl(( 
+						TO_CHAR(
+							nvl(
+								( 
 						<choose>
 							<when  test='areaNm == "Total" and secondIndexNm == "에너지집약도"'>
 								SELECT 
@@ -1121,8 +1123,6 @@
 									</where>
 							</otherwise>
 						</choose>
-						 
-					 
 						) 
 						/ 
 						NULLIF((			
@@ -1186,9 +1186,9 @@
 								</where>
 							</when>
 							<otherwise>
-								SELECT   
-									NVL(TO_NUMBER(Y.DATA_TEXT),0)
-								FROM SHEM_EIM.ESG_CATEGORY C
+								SELECT  
+									 NVL(TO_NUMBER(Y.DATA_TEXT),0)
+ 								FROM SHEM_EIM.ESG_CATEGORY C
 								INNER JOIN SHEM_EIM.ESG_KEY_ISSUE K ON K.CATEGORY_SEQ = C.CATEGORY_SEQ AND K.USE_YN = 'Y' AND K.DEL_YN = 'N'
 								INNER JOIN SHEM_EIM.ESG_INDEX I ON I.KEY_ISSUE_SEQ = K.KEY_ISSUE_SEQ
 								INNER JOIN SHEM_EIM.ESG_INDEX_YEAR Y ON Y.INDEX_SEQ =I.INDEX_SEQ 
@@ -1228,18 +1228,22 @@
 								</where>
 							</otherwise>
 						</choose>
-						),0)
-						,0)
+						)
 						<choose>
 							<when test='firstIndexNm == "먼지집약도" or firstIndexNm == "NOx집약도" or firstIndexNm == "SOx집약도" or firstIndexNm == "에너지집약도"
 							or firstIndexNm == "온실가스집약도"'>
-							    *1000
+							*1000
 							</when>
-							<when test='firstIndexNm != "수자원집약도" '>
+						</choose> 
+						,0)
+						,0)
+						<choose>
+							<when test='firstIndexNm == "먼지집약도" and firstIndexNm == "NOx집약도" and firstIndexNm == "SOx집약도" and firstIndexNm == "에너지집약도"
+										and firstIndexNm == "온실가스집약도" and firstIndexNm != "수자원집약도"'>  			 
 								*100
 							</when>
 						</choose> 
-						,3)AS divide_data
+						,'FM9999.000')AS divide_data
 						FROM DUAL  
 		)
 		WHERE INDEX_SEQ = #{indexSeq}  and  YEAR =  #{year}
