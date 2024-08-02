@@ -920,8 +920,7 @@
  							</when>
  							<!--폐기물 처리량  : Total 은 제외-->
  							<when  test='indexSeq == 32'>
- 								AND (I.INDEX_NM LIKE '%'||'폐기물 재활용량'||'%' OR
- 								(I.INDEX_NM LIKE '분진%'	OR I.INDEX_NM LIKE '슬래그%' OR I.INDEX_NM LIKE '폐내화물%'  OR I.INDEX_NM LIKE '폐토사%' OR I.INDEX_NM LIKE '기타%') AND k.KEY_ISSUE_SEQ =7)
+ 								AND (I.INDEX_NM LIKE '분진%'	OR I.INDEX_NM LIKE '슬래그%' OR I.INDEX_NM LIKE '폐내화물%'  OR I.INDEX_NM LIKE '폐토사%' OR I.INDEX_NM LIKE '기타%') AND k.KEY_ISSUE_SEQ =7
  							</when>
  							<!--총 취수량 : Total 은 제외-->
  							<when  test='indexSeq == 22'>
