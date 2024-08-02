@@ -3570,7 +3570,7 @@ export default {
 		<template #footer> 	
 			<PButton
 				label="최종저장"
-				icon="pi pi-times"
+				icon="pi pi-check"
 				class="p-button-text p-button-sm p-btn-color-c"
 				@click="closeCalculateResultPopup"
 			/>
