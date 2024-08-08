@@ -362,6 +362,7 @@
 					AND REPLACE( I.INDEX_NM,' ','') NOT LIKE '%최종처분량%'
 					AND REPLACE( I.INDEX_NM,' ','') NOT LIKE '%최종처분율%'
 					AND REPLACE( I.INDEX_NM,' ','') NOT LIKE '원부자재사용량%'
+					AND REPLACE( I.INDEX_NM,' ','') NOT LIKE '재생원부자재사용량%'
 					)
 					<choose>
 						 <when test='factorySeq == "1"'>
