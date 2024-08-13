@@ -23,6 +23,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 			"/common/v1/heartbeat",
 			"/login.eim",    // 로그인
 			"/**/api/public/**/*", // 공개 api
+			"/esg/saveUploadIndexData.eim", //결재 완료 시 api
 	};
 
 	@Autowired

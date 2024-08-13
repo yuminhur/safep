@@ -605,6 +605,15 @@ public class IndexServiceImpl implements IndexService {
 
 		return list;
 	}
+	
+	// 원본과 새파일 데이터
+	@Override
+	public List<Map<String, Object>> getUploadDataListALL(Map<String, Object> params) throws BizException {
+		List<Map<String, Object>> list = null;
+		list = dao.selectList("esg.index.getUploadDataYearListALL", params);
+
+		return list;
+	}
 
 	@Override
 	public List<Map<String, Object>> getCalculationSingleDataList(Map<String, Object> param) throws BizException {

@@ -1607,6 +1607,7 @@
 				I.DEL_YN,
 			 	I.REGISTER_TYPE,
 			    (SELECT DISTINCT(U.DATA_TEXT) FROM ESG_INDEX_UPLOAD_DATA U WHERE U.INDEX_SEQ = I.INDEX_SEQ AND U.REGISTER_TYPE ='Y' AND U.UPLOAD_YN ='N' AND  U.YEAR = #{afterYear} )  AS DATA_TEXT,
+				(SELECT DISTINCT(U.UNIT_CODE_CD) FROM ESG_INDEX_UPLOAD_DATA U WHERE U.INDEX_SEQ = I.INDEX_SEQ AND U.REGISTER_TYPE ='Y' AND U.UPLOAD_YN ='N' AND  U.YEAR = #{afterYear} )  AS UNIT_NM,
 				(SELECT DATA_TEXT FROM ESG_INDEX_YEAR Y WHERE Y.INDEX_SEQ = I.INDEX_SEQ  AND  Y.YEAR = #{beforeYear} )  AS BEFORE_DATA_TEXT,
 				row_number() over(order by I.INDEX_SEQ ) as NUM
 		FROM SHEM_EIM.ESG_CATEGORY C
@@ -1620,6 +1621,105 @@
 			</if>	
 		</where>
 		ORDER BY C.ORDER_NO,K.ORDER_NO, I.INDEX_NM , I.ORDER_NO 
+	</select>
+	
+	<select id="getUploadDataYearListALL" resultType="MybatisMap">
+		SELECT CATEGORY_SEQ_B,
+            CATEGORY_NM_B,
+            CATEGORY_ORDER_NO_B,
+            KEY_ISSUE_SEQ_B,
+            KEY_ISSUE_NM_B,
+            KEY_ISSUE_ORDER_NO_B,
+            INDEX_SEQ_B,
+            INDEX_NM_B,
+            DATA_TYPE_B,
+            ORDER_NO_B,
+            ORG_ID_B,
+            USE_YN_B,
+            DEL_YN_B,
+            REGISTER_TYPE_B,
+            DATA_TEXT_B,
+            NUM_B,
+            CATEGORY_SEQ_A,
+            CATEGORY_NM_A,
+            CATEGORY_ORDER_NO_A,
+            KEY_ISSUE_SEQ_A,
+            KEY_ISSUE_NM_A,
+            KEY_ISSUE_ORDER_NO_A,
+            INDEX_SEQ_A,
+            INDEX_NM_A,
+            DATA_TYPE_A,
+            ORDER_NO_A,
+            ORG_ID_A,
+            USE_YN_A,
+            DEL_YN_A,
+            DATA_TEXT_A,
+            BEFORE_DATA_TEXT,
+            NUM_A,
+            UNIT_NM,
+            null as DIFF_PERCENT,
+            null as DIFF_YN
+                 FROM (
+				SELECT	C.CATEGORY_SEQ AS CATEGORY_SEQ_B,
+					C.CATEGORY_NM AS CATEGORY_NM_B,
+					C.ORDER_NO AS CATEGORY_ORDER_NO_B,
+					K.KEY_ISSUE_SEQ AS KEY_ISSUE_SEQ_B,
+					K.KEY_ISSUE_NM AS KEY_ISSUE_NM_B,
+					K.ORDER_NO AS KEY_ISSUE_ORDER_NO_B,
+					I.INDEX_SEQ AS INDEX_SEQ_B,
+					I.INDEX_NM AS INDEX_NM_B,
+					I.DATA_TYPE AS DATA_TYPE_B,
+					I.ORDER_NO AS ORDER_NO_B ,
+					I.ORG_ID AS ORG_ID_B,
+					I.USE_YN AS USE_YN_B,
+					I.DEL_YN AS DEL_YN_B,
+				 	I.REGISTER_TYPE AS REGISTER_TYPE_B,
+				    (SELECT DATA_TEXT FROM ESG_INDEX_YEAR Y WHERE Y.INDEX_SEQ = I.INDEX_SEQ  AND  Y.YEAR = #{beforeYear} )  AS DATA_TEXT_B,
+				    row_number() over(order by I.INDEX_SEQ ) as NUM_B
+			FROM SHEM_EIM.ESG_CATEGORY C
+			INNER JOIN SHEM_EIM.ESG_KEY_ISSUE K ON K.CATEGORY_SEQ = C.CATEGORY_SEQ AND K.USE_YN = 'Y' AND K.DEL_YN = 'N'
+			INNER JOIN SHEM_EIM.ESG_INDEX I ON I.KEY_ISSUE_SEQ = K.KEY_ISSUE_SEQ	
+			<where>
+				<if test="indexSeqs != null">
+					<foreach item="item" index="index" collection="indexSeqs" open="AND I.INDEX_SEQ IN (" separator="," close=")">
+					 #{item}
+					</foreach>
+				</if>	
+			</where>
+			ORDER BY C.ORDER_NO,K.ORDER_NO, I.INDEX_NM , I.ORDER_NO
+		) B, (
+			SELECT	C.CATEGORY_SEQ AS CATEGORY_SEQ_A,
+					C.CATEGORY_NM AS CATEGORY_NM_A,
+					C.ORDER_NO AS CATEGORY_ORDER_NO_A,
+					K.KEY_ISSUE_SEQ AS KEY_ISSUE_SEQ_A,
+					K.KEY_ISSUE_NM AS KEY_ISSUE_NM_A,
+					K.ORDER_NO AS KEY_ISSUE_ORDER_NO_A,
+					I.INDEX_SEQ AS INDEX_SEQ_A,
+					I.INDEX_NM AS INDEX_NM_A, 
+					 (SELECT DISTINCT(U.DATA_TYPE) FROM ESG_INDEX_UPLOAD_DATA U WHERE U.INDEX_SEQ = I.INDEX_SEQ AND U.REGISTER_TYPE ='Y' AND U.UPLOAD_YN ='N' AND  U.YEAR = #{afterYear} )  AS DATA_TYPE_A,
+					I.ORDER_NO AS ORDER_NO_A,
+					I.ORG_ID AS ORG_ID_A,
+					I.USE_YN AS USE_YN_A,
+					I.DEL_YN AS DEL_YN_A,
+				 	I.REGISTER_TYPE AS REGISTER_TYPE_A,
+				    (SELECT DISTINCT(U.DATA_TEXT) FROM ESG_INDEX_UPLOAD_DATA U WHERE U.INDEX_SEQ = I.INDEX_SEQ AND U.REGISTER_TYPE ='Y' AND U.UPLOAD_YN ='N' AND  U.YEAR = #{afterYear} )  AS DATA_TEXT_A,
+				    (SELECT DISTINCT(U.UNIT_CODE_CD) FROM ESG_INDEX_UPLOAD_DATA U WHERE U.INDEX_SEQ = I.INDEX_SEQ AND U.REGISTER_TYPE ='Y' AND U.UPLOAD_YN ='N' AND  U.YEAR = #{afterYear} )  AS UNIT_NM,
+					(SELECT DATA_TEXT FROM ESG_INDEX_YEAR Y WHERE Y.INDEX_SEQ = I.INDEX_SEQ  AND  Y.YEAR = #{beforeYear} )  AS BEFORE_DATA_TEXT,
+					row_number() over(order by I.INDEX_SEQ ) as NUM_A
+			FROM SHEM_EIM.ESG_CATEGORY C
+			INNER JOIN SHEM_EIM.ESG_KEY_ISSUE K ON K.CATEGORY_SEQ = C.CATEGORY_SEQ AND K.USE_YN = 'Y' AND K.DEL_YN = 'N'
+			INNER JOIN SHEM_EIM.ESG_INDEX I ON I.KEY_ISSUE_SEQ = K.KEY_ISSUE_SEQ	
+			<where>
+				<if test="indexSeqs != null">
+					<foreach item="item" index="index" collection="indexSeqs" open="AND I.INDEX_SEQ IN (" separator="," close=")">
+					 #{item}
+					</foreach>
+				</if>	
+			</where>
+			ORDER BY C.ORDER_NO,K.ORDER_NO, I.INDEX_NM , I.ORDER_NO
+		) A 
+		WHERE (B.INDEX_SEQ_B=A.INDEX_SEQ_A) and (B.CATEGORY_SEQ_B=A.CATEGORY_SEQ_A) and (B.KEY_ISSUE_SEQ_B=A.KEY_ISSUE_SEQ_A)
+		 
 	</select>	 
 		 
 	<!--<select id="getUploadDataMonthList" resultType="MybatisMap">

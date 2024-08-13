@@ -242,6 +242,9 @@ public class FileServiceImpl implements FileService {
 											paramMap.put("dataType", "NON");
 										}
 										break;
+									case 5:
+										paramMap.put("unit", value);
+										break;
 									case 6:
 										paramMap.put("year", value);
 										break;
@@ -605,6 +608,9 @@ public class FileServiceImpl implements FileService {
 												} else {
 													paramMap.put("dataType", "NON");
 												}
+												break;
+											case 5:
+												paramMap.put("unit", value);
 												break;
 											case 6:
 												if (value == null || value.equals("")) {

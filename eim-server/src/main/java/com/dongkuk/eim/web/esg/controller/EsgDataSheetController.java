@@ -253,10 +253,15 @@ public class EsgDataSheetController {
 		//파일 업로드한 데이터
 		List<Map<String, Object>> uploadDataList = indexService.getUploadDataList(param);
 		
+		//파일 업로드한 데이터 및 원본데이터 전체
+		List<Map<String, Object>> uploadDataListALL = indexService.getUploadDataListALL(param);
+		
 		
 		rtnMap.put("originalDataList", originalDataList);
 
 		rtnMap.put("uploadDataList", uploadDataList);
+		
+		rtnMap.put("uploadDataListALL", uploadDataListALL);
 		
 		
 		

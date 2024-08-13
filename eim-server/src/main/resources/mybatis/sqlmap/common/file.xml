@@ -34,7 +34,8 @@
 	 		,REGISTER_TYPE 
 	 		,YEAR
  	 		,DATA_TEXT
-	 		,DATA_TYPE  
+	 		,DATA_TYPE 
+	 		,UNIT_CODE_CD
 			,CREATE_ID 
 	 		,UPLOAD_YN 
 		) VALUES
@@ -45,6 +46,7 @@
 	 			,#{item.year} 
  	 			,TRIM(#{item.dataText})
 	 			,#{item.dataType}
+	 			,#{item.unit}
 				,#{item.userId}
 				,'N'
 			)

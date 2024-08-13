@@ -69,6 +69,9 @@ public interface IndexService {
 
     //파일 업로드한 데이터
     List<Map<String, Object>> getUploadDataList(Map<String, Object> params) throws BizException;
+    
+    //원본과 새파일 업로드한 데이터
+    List<Map<String, Object>> getUploadDataListALL(Map<String, Object> params) throws BizException;
 
     
     List<Map<String, Object>> getCalculationSingleDataList(Map<String, Object> param) throws BizException;
