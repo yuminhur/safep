@@ -155,6 +155,7 @@ export default {
 
 			beforeDataList: [],
 			afterDataList: [],
+			allDataList: [],
 			saveUploadYear: null,
 			saveSeqList: [],
  			uploadChkYn: 'N',
@@ -1344,7 +1345,7 @@ export default {
 				fileSeq: this.formFileSeq,
 			};
 
-			
+			console.log('param',param);
 
 			await this.doPostJson('/esg/saveUploadIndexData.eim', param).then(
 				(response) => {
@@ -1372,9 +1373,130 @@ export default {
 
 		},
 
-		checkUploadIndexData() {
-  
+		//엑셀 업로드 시 결재 연동
+		openUploadDataApprPopup(){
+
+			var approvalForm = document.createElement('form');
+
+			let domain = 'https://irisdev.dongkuk.com/';
+			if (this.isDev) {
+				domain = 'https://irisdev.dongkuk.com/';
+				//domain = 'http://10.90.4.245:8080/';
+			} else {
+				domain = 'https://iris.dongkuk.com/';
+			}
 			 
+ 			const url = `${domain}approval/legacy/goFormLink.do`;
+
+			approvalForm.action =url;
+			approvalForm.id ="popForm";
+			approvalForm.name ="popForm";
+			approvalForm.method="POST";
+			approvalForm.target ="popForm";
+			document.body.appendChild(approvalForm);
+
+
+
+			var legacyKey = document.createElement("input");
+			var mode = document.createElement("input");	//1
+			var subject = document.createElement("input");	//2
+
+			var logonId = document.createElement("input");	//3
+			var legacyFormID = document.createElement("input");	//4
+			var dataType = document.createElement("input");	//5
+			var lang = document.createElement("input");	//6
+			var empno = document.createElement("input");
+			var bodyContext = document.createElement("input");	//7
+
+
+			//1. mode : 필수
+			mode.value = "DRAFT";
+			mode.type = "hidden";
+			mode.name = "mode";
+			approvalForm.appendChild(mode);
+
+			//2. subject : 필수
+			subject.value = "";
+			subject.type = "hidden";
+			subject.name = "subject";
+			approvalForm.appendChild(subject);
+
+			//3. logonId : 로그인 ID 필수
+			var userId = this.userInfo.userId;
+			logonId.value = this.userId;
+			logonId.type = "hidden";
+			logonId.name = "logonId";
+			approvalForm.appendChild(logonId);
+
+			//4. legacyFormID 통합결재 양식 키 : 필수 
+			legacyFormID.value = this.dataUploadTypeFormValue ==='C' ? "DKS_ESG_DATA_REGIST" : "DKS_ESG_DATA_CHANGE";
+			legacyFormID.type = "hidden";
+			legacyFormID.name = "legacyFormID";
+			approvalForm.appendChild(legacyFormID);
+
+			//5. dataType(JSON/HTML) : 필수
+			dataType.value = "JSON";
+			dataType.type = "hidden";
+			dataType.name = "dataType";
+			approvalForm.appendChild(dataType);
+
+			//6. lang
+			lang.value = 'ko';
+			lang.type = "hidden";
+			lang.name = "lang";
+			approvalForm.appendChild(lang);
+
+			const param = {
+				list: this.afterDataList,
+				year: this.saveUploadYear,
+ 				userId: this.userId,
+				fileSeq: this.formFileSeq,
+			};
+
+			//***ESG에서 보낼 데이터*********************
+			var bodyJson = new Object();
+			var multiRowTable = [];
+			if(this.afterDataList.length > 0){
+				this.allDataList.forEach((row) => {
+					if(row['diffYn']){
+						var multiRowElement = {};
+						multiRowElement.NUM = row['indexSeqA'];
+						multiRowElement.CATEGORY = row['categoryNmA'];
+						multiRowElement.KEY_ISSUE = row['keyIssueNmA'];
+						multiRowElement.INDEX = row['indexNmA'];
+						multiRowElement.UNIT = row['unitNm'];
+						multiRowElement.YEAR = row['dataTextA'];
+						multiRowTable.push(multiRowElement);
+					}
+				});
+			}
+			
+			bodyJson.thYear = this.dataUploadTypeFormValue ==='C' ? this.saveUploadYear: "수정";
+			bodyJson.param = param;
+			bodyJson.MultiRowTable = multiRowTable;
+			//***************************************
+
+
+			//7. bodyContext
+			bodyContext.value = JSON.stringify(bodyJson);
+			bodyContext.type = "hidden";
+			bodyContext.name = "bodyContext";
+			approvalForm.appendChild(bodyContext);
+
+			const apprPopup = window.open("", "popForm", "toolbar=no, width=800, height=972, directories=no, status=no, scrollorbars=no, resizable=no");
+
+			approvalForm.submit();
+			approvalForm.remove();
+
+			 //window.open('https://irisdev.dongkuk.com/approval/');
+			
+
+		},
+
+		checkUploadIndexData() {
+			
+				
+			
 			if (this.formFileNm  == null  || this.formFileNm == "") {
 				alert("파일을 등록해주세요.");
 				return false;
@@ -1391,14 +1513,21 @@ export default {
 				return false;
 			}
 
+			if((this.formFileSeq == null || this.formFileSeq == '')
+			&& (this.saveUploadYear == null || this.saveUploadYear == '')
+			&& (this.userId == null || this.userId == '')){
+				alert("오류가 발생하였습니다. 관리자에게 문의하세요.");
+				return false;
+			}
 
 			if (this.chkIndexList != "") {
 				this.ui.isOpenChkIndexListPopup = true;
 			} else {
-				this.saveUploadIndexData();
+				//this.saveUploadIndexData();
+				//결재 팝업
+				this.openUploadDataApprPopup();
 			}
 			
-	 
 			 
  
 		},
@@ -1442,16 +1571,48 @@ export default {
 
 					this.beforeDataList = response.data.rtnData.originalDataList;
  					this.afterDataList = response.data.rtnData.uploadDataList;
-				 
+					this.allDataList = response.data.rtnData.uploadDataListALL;
+
 					var minNum = -20;
 					var maxNum = 20
+
+					//변동내역 데이터 값지정
+					this.allDataList.forEach((row) => {
+
+						var diffYn = false;
+
+						if((row['dataTextB']==null||row['dataTextB']==''|| Number(row['dataTextB'])==0 || row['dataTextB']=='0') &&
+						(row['dataTextA']!=null||Number(row['dataTextA'])!=0)){
+
+							row['dataTextB'] = '-';
+							row['diffPercent'] = '-';
+
+						}else if(row['dataTextB']!=null && Number(row['dataTextB'])!=0){
+
+							if(Number(row['dataTextA'])!=Number(row['dataTextB'])){
+								
+								var diffPercent = Math.trunc((Number(row['dataTextA'])/Number(row['dataTextB'])-1)*100);
+								console.log(typeof diffPercent);
+								if(diffPercent >= 20 || diffPercent <= -20){
+									row['diffPercent'] = diffPercent;
+									diffYn = true;
+								}
+								
+								if (Number(row['diffPercent']) >0) row['diffPercent']= '+'+row['diffPercent'];
+							}
+						}else{
+							row['diffPercent'] ="-";
+						}
+						row['diffYn'] = diffYn;
+					});
+
 					//전월달 비교 +-20 계산
  					this.beforeDataList.forEach((row) => {
 
 						if (row['dataType'] == "NUM") {
 							if (row['dataText'] != null) {
 								//소수점 앞 0처리
-								row['dataText'] = this.getPoint(row['dataText'])
+								row['dataText'] = this.getPoint(row['dataText']);
 							} 
 						}
 					});
@@ -1495,6 +1656,7 @@ export default {
 			this.formFileNm = "";
 			this.beforeDataList = [];
 			this.afterDataList = [];
+			this.allDataList = [];
 			this.chkIndexList = [];
  			
 		},
@@ -3452,7 +3614,7 @@ export default {
 				icon="pi pi-check"
 				class="p-button-text p-button-sm p-btn-color-c"
 				@click="saveUploadIndexData"
-			/>
+			/> 
 		</template>
 	</PDialog>
 
@@ -3892,7 +4054,7 @@ export default {
 	 	<!--년도별--> 
 		<div  >
 			<div class="border_box"    style="width: 70vw; height: 60vh" >
-				<div class="list_area"  >
+				<!-- <div class="list_area"  >
 					<div> </div>
 					<br />
 					<DataTable
@@ -3919,73 +4081,35 @@ export default {
 						<Column field="dataText" header="값" header-style="width: 2%" />
 						<template #empty>항목이 없습니다.</template>
 					</DataTable>
-				</div>
-				 <div class="list_area" style="width: 45%; float: left; overflow-x:auto;">
-					<div>{{ this.beforeYear }}</div>	
+				</div> -->
+				 <div class="list_area" style="width: 100%; max-height: fit-content; height:100% !important; float: left; overflow-x:auto;">
 					<br />
 					<DataTable
-						:value="beforeDataList"
+						:value="allDataList"
 						responsive-layout="scroll"
 						scroll-height="flex"
 						:resizable-columns="false"
 					>
-						<Column field="num" header="번호" header-style="width: 2%" />
-						<Column field="indexNm" header="인덱스" header-style="width: 3%" />
-						<Column
-							field="dataType"
-							header="데이터 형식"
-							header-style="width: 2%"
-						>
-							<template #body="row">
-								{{ getDataTypeNm(row.data.dataType) }}
-							</template>
-							
-						</Column>
-						<Column field="dataText" header="값" header-style="width: 2%" />
+						<Column field="indexNmB" header="인덱스" header-style="width: 3%" />
+						<template v-if="this.dataUploadTypeFormValue=='C'">
+							<Column field="dataTextB" :header="this.beforeYear" header-style="width: 1.5%" />
+							<Column field="dataTextA"  :header="this.saveUploadYear" header-style="width: 1.5%;" >
+								<template #body="{ data }">
+									<span :class="{'diff-active':data.diffYn}">{{ data.dataTextA }}</span>
+								</template>
+							</Column>
+						</template>
+						<template v-else>
+							<Column field="dataTextB" header="기존" header-style="width: 1.5%" />
+							<Column field="dataTextA" header="수정" header-style="width: 1.5%" />
+						</template>
+						<Column field="diffPercent" header="±20%이상 데이터 변동내역(%)" header-style="width: 3%" />
+						<template #loading> 데이터를 불러오고 있습니다. </template>
 						<template #empty>항목이 없습니다.</template>
+						
 					</DataTable>
 				</div>
-				<div class="list_area" style="width: 45%; float: right;overflow">
-					<div>{{ this.saveUploadYear }}</div>
-					<br />
-					<DataTable
-						:value="afterDataList"
-						responsive-layout="scroll"
-						scroll-height="flex"
-						:resizable-columns="false"
-						id=""
-					>
-						<Column field="num" header="번호" header-style="width: 2%"/>
-						<Column field="indexNm" header="인덱스" header-style="width: 3%"/>
-						<Column
-							field="dataType"
-							header="데이터 형식"
-							header-style="width: 2%"
-						>
-							<template #body="row">
-								{{ getDataTypeNm(row.data.dataType) }}
-							</template>
-						</Column>
- 
-						<Column field="dataText" header="값" header-style="width: 2%">
-							<template #body="row">
-								<div v-if="row.data.dataType === 'NUM'">
-									<div v-if="row.data.minData <= row.data.dataText && row.data.maxData >= row.data.dataText">
-										{{ row.data.dataText }}
- 									</div>
-									<div v-else>
-										<span style="color:red;">{{ row.data.dataText }}{{ insertIndexInfo(row.data.indexNm, row.data.dataText) }}</span>
-									</div> 
- 								</div>
-								<div v-else>
-									{{ row.data.dataText }}
-								</div>
-							</template>	
-						</Column>
-
-						<template #empty>항목이 없습니다.</template>
-					</DataTable>
-				</div> 
+				
 				<br>
 			</div>
 			<br>
@@ -4001,7 +4125,7 @@ export default {
 		</div>
 		<template #footer> 
 			<PButton
-				label="저장"
+				label="결재"
 				icon="pi pi-check"
 				class="p-button-text p-button-sm p-btn-color-c"
 				@click="checkUploadIndexData"
