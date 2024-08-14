@@ -802,7 +802,7 @@ export default {
 
 			await workbook.xlsx.writeFile(`./테스트.xlsx`);
 		},
-		// ESG Data Sheet 엑셀 다운로드
+		// ESG data 다운로드
 		async exportFile() {
 			try {
 				const list = await this.getDataSheetInfo();
@@ -1015,7 +1015,7 @@ export default {
 				<PButton
 					type="button"
 					class="p-button-sm p-button-success p-button-outlined"
-					label="ESG Data Sheet 엑셀 다운로드"
+					label="ESG data 다운로드"
 					style="margin-left: 0.4rem"
 					@click="exportFile"
 				/>

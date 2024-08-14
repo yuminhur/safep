@@ -123,6 +123,7 @@ export default {
 				{ 'cdVal': "2", 'cdNm': "인천" },
 				{ 'cdVal': "3", 'cdNm': "포항" },
 				{ 'cdVal': "4", 'cdNm': "당진" },
+				{ 'cdVal': "5", 'cdNm': "신평" },
 			],
 
  			factorySeq : null,
@@ -2099,10 +2100,10 @@ export default {
 		},
 
 
-		///엑셀 폼 다운로드 팝업
+		///엑셀 양식 다운로드 팝업
 		openExportFormFilePopup() {
 
-			//엑셀 폼 다운로드 기본 셋팅
+			//엑셀 양식 다운로드 기본 셋팅
 			this.dataTypeFormValue = "ALL";
 			this.ui.isOpenExportFormFilePopup = true;
  
@@ -2729,7 +2730,7 @@ export default {
  			return indexYears;
 		},
  
-		//엑셀 폼 다운로드
+		//엑셀 양식 다운로드
 		async exportFormFile() {
 			try {
 				/*
@@ -2950,7 +2951,7 @@ export default {
 
 
 
-		// ESG Data Sheet 엑셀 다운로드
+		// ESG data 다운로드
 		async exportFile() {
 			try {
 				const list = await this.getDataSheetInfo();
@@ -3253,7 +3254,7 @@ export default {
 				<PButton
 					type="button"
 					class="p-button-sm p-button-success p-button-outlined"
-					label="ESG Data Sheet 엑셀 다운로드"
+					label="ESG data 다운로드"
 					style="margin-left: 0.4rem"
 					@click="exportFile"
 				/>
@@ -3269,14 +3270,14 @@ export default {
 				<PButton  
 					type="button"
 					class="p-button-sm p-button-success p-button-outlined"
-					label="엑셀 폼 다운로드"
+					label="엑셀 양식 다운로드"
 					style="margin-left: 0.4rem"
 					@click="openExportFormFilePopup"
 				/>
 				<PButton  
 					type="button"
 					class="p-button-sm p-button-success p-button-outlined"
-					label="엑셀 폼 업로드"
+					label="엑셀 양식 업로드"
 					style="margin-left: 0.4rem"
 					@click="openDataCheckPopup"
 				/>
@@ -3621,10 +3622,10 @@ export default {
  
 
 
-	<!--엑셀 폼 다운로드-->
+	<!--엑셀 양식 다운로드-->
 	<PDialog
 		v-model:visible="ui.isOpenExportFormFilePopup"
-		header="엑셀 폼 다운로드 "
+		header="엑셀 양식 다운로드 "
 		:modal="true"
 	>
 		<div class="input_lg">
@@ -3989,7 +3990,7 @@ export default {
 	<!--전년/전월 비교-->
 	<PDialog
 		v-model:visible="ui.isOpenDataCheckPopup"
-		header="엑셀 폼 업로드"
+		header="엑셀 양식 업로드"
 		:modal="true"
  	> 
 		<div style="display: flex;">
