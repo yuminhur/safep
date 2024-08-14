@@ -288,7 +288,8 @@ export default {
 			}*/
 			let $this = this;
 			if(this.apprPopup!=null){
-				this.apprPopup?.addEventListener('message', (event) => {
+				console.log('들어옴');
+				this.apprPopup.addEventListener('message', (event) => {
 				console.log('console2',event);
 				console.log('console3-'+window.location.href);
 				if(this.apprPopup?.closed) {console.log("팝업없음");}
