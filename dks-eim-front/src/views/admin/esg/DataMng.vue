@@ -34,6 +34,8 @@ export default {
 	data() {
 		return {
 
+			apprPopup: null,
+
 			isUploadListArea: false,
 			
 			monthBasicDataList: [],
@@ -252,9 +254,48 @@ export default {
 		 this.initCodesList();
 		this.init();
 		this.saveMonthBasicDataList(); 
+		//this.checkApprPopupClose();
+		// this.apprPopup?.addEventListener('load', () => {
+		// 			console.log('open2');
+		// });
+		// this.apprPopup?.addEventListener('change', (event) => {
+		// 	var url ='https://irisdev.dongkuk.com/approval/approval_Form.do?formPrefix=DKS_ESG_DATA_REGIST';
+		// 			console.log(event.view.location.href); //view.location.href
+		// });
+		window.addEventListener('message', (event) => {
+			console.log('console',console);
+			if(this.apprPopup?.closed) {console.log("팝업없음");}
+			window.location.reload();
+
+		});
 	},
+	beforeDestroy () {
+    	window.removeEventListener('message', this.$emit('close'));
+  	},
 	methods: {
  
+
+		checkApprPopupClose(){
+			console.log('apprPopup',this.apprPopup);
+
+			/*if(this.apprPopup !=null){
+				this.apprPopup.addEventListener('load', () => {
+					console.log('open');
+				});
+				useEventListener(this.apprPopup, 'load', (e) => {
+					console.log("2---"+e);
+				});
+			}
+			if(this.apprPopup !=null){
+				this.apprPopup.addEventListener('unload', () => {
+					console.log('5252...나는 window.close()도 잡아낼 수 있다구..~');
+				});
+			}*/
+			let $this = this;
+			if(this.apprPopup.closed){
+				window.location.href = 'http://localhost/esg/dataMng';
+			}else setTimeout($this,1);
+		},
 
 		//sujeong.등록방식
 		selectRegistType(row) {
@@ -1380,6 +1421,7 @@ export default {
 			var approvalForm = document.createElement('form');
 
 			let domain = 'https://irisdev.dongkuk.com/';
+			//let domain = 'http://10.90.4.245:8080/';
 			if (this.isDev) {
 				domain = 'https://irisdev.dongkuk.com/';
 				//domain = 'http://10.90.4.245:8080/';
@@ -1459,7 +1501,7 @@ export default {
 			var multiRowTable = [];
 			if(this.afterDataList.length > 0){
 				this.allDataList.forEach((row) => {
-					if(row['diffYn']){
+					if(this.dataUploadTypeFormValue ==='C'){
 						var multiRowElement = {};
 						multiRowElement.NUM = row['indexSeqA'];
 						multiRowElement.CATEGORY = row['categoryNmA'];
@@ -1468,6 +1510,17 @@ export default {
 						multiRowElement.UNIT = row['unitNm'];
 						multiRowElement.YEAR = row['dataTextA'];
 						multiRowTable.push(multiRowElement);
+					}else{
+						if((row['dataTextB'])!=(row['dataTextA'])){
+							var multiRowElement = {};
+							multiRowElement.NUM = row['indexSeqA'];
+							multiRowElement.CATEGORY = row['categoryNmA'];
+							multiRowElement.KEY_ISSUE = row['keyIssueNmA'];
+							multiRowElement.INDEX = row['indexNmA'];
+							multiRowElement.UNIT = row['unitNm'];
+							multiRowElement.YEAR = row['dataTextA'];
+							multiRowTable.push(multiRowElement);
+						}
 					}
 				});
 			}
@@ -1484,12 +1537,13 @@ export default {
 			bodyContext.name = "bodyContext";
 			approvalForm.appendChild(bodyContext);
 
-			const apprPopup = window.open("", "popForm", "toolbar=no, width=800, height=972, directories=no, status=no, scrollorbars=no, resizable=no");
+			this.apprPopup = window.open("", "popForm", "toolbar=no, width=800, height=972, directories=no, status=no, scrollorbars=no, resizable=no");
 
 			approvalForm.submit();
 			approvalForm.remove();
 
 			 //window.open('https://irisdev.dongkuk.com/approval/');
+			//checkApprPopupClose();
 			
 
 		},
@@ -1529,7 +1583,7 @@ export default {
 				this.openUploadDataApprPopup();
 			}
 			
-			 
+			//this.openUploadDataApprPopup();
  
 		},
 		
@@ -4091,6 +4145,11 @@ export default {
 						scroll-height="flex"
 						:resizable-columns="false"
 					>
+					<!-- <Column header="No." headerStyle="width:1%">
+						<template #body="slotProps">
+							{{ slotProps.index + 1 }}
+						</template>
+					</Column> -->
 						<Column field="indexNmB" header="인덱스" header-style="width: 3%" />
 						<template v-if="this.dataUploadTypeFormValue=='C'">
 							<Column field="dataTextB" :header="this.beforeYear" header-style="width: 1.5%" />
