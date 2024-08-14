@@ -230,6 +230,9 @@
 				 	<when test=' factorySeq == 4'>
 				 	  AND I.INDEX_NM LIKE '%당진%'
 				 	</when>
+				 	<when test=' factorySeq == 5'>
+				 	  AND I.INDEX_NM LIKE '%신평%'
+				 	</when>
 				</choose>
 			</if>
 		</where>
@@ -376,6 +379,9 @@
 						 </when>
 						 <when test='factorySeq == "4"'>
 						 AND I.INDEX_NM LIKE '%당진%' 
+						 </when>
+						 <when test='factorySeq == "5"'>
+						 AND I.INDEX_NM LIKE '%신평%' 
 						 </when>
 					</choose>
 				</if>
