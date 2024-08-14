@@ -262,7 +262,13 @@ export default {
 		// 	var url ='https://irisdev.dongkuk.com/approval/approval_Form.do?formPrefix=DKS_ESG_DATA_REGIST';
 		// 			console.log(event.view.location.href); //view.location.href
 		// });
-		
+		this.apprPopup?.addEventListener('message', (event) => {
+			console.log('console2',event);
+			console.log('console3-'+window.location.href);
+			if(this.apprPopup?.closed) {console.log("팝업없음");}
+			window.location.reload();
+
+		});
 	},
 	beforeDestroy () {
     	//window.removeEventListener('message', this.$emit('close'));
@@ -1540,13 +1546,7 @@ export default {
 			 //window.open('https://irisdev.dongkuk.com/approval/');
 			//checkApprPopupClose();
 			console.log('console1',this.apprPopup);
-			this.apprPopup.addEventListener('message', (event) => {
-				console.log('console2',event);
-				console.log('console3-'+window.location.href);
-				if(this.apprPopup?.closed) {console.log("팝업없음");}
-				window.location.reload();
-
-			});
+			
 
 		},
 
