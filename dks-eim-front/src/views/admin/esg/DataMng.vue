@@ -14,7 +14,6 @@ import PButton from 'primevue/button';
 import FileUpload from 'primevue/fileupload';
 import PDialog from 'primevue/dialog';
 import Badge from 'primevue/badge';
-import { shallowRef, onBeforeUnmount } from 'vue';
 
 import ExcelJS from 'exceljs';
 import { SessionUtil } from '@/utils/sessionUtil';
@@ -32,13 +31,10 @@ export default {
 		PDialog,
 		Badge,
 	},
-	setup() {
-		//const apprPopup = shallowRef(null);
-	},
 	data() {
 		return {
 
-			apprPopup : shallowRef(null),
+			apprPopup : null,
 			checkChildWindowInterval : null,
 			isUploadListArea: false,
 			
@@ -249,9 +245,6 @@ export default {
  
 		},
 
-	 
-
-
 	},
 	mounted() {
 		//지주사전환.sujeong
@@ -261,33 +254,8 @@ export default {
 
 	},
 
-	beforeDestroy() {
-		window.removeEventListener('message', this.handleMessage.bind(this));
-	},
 	methods: {
 
-		handleMessage(event) {
-			console.error('emfdjdha');
-			if (!event) {
-        console.error('Event object is undefined');
-        return;
-      }	
-			console.log('dkslawer');
-			console.log(event);
-		// 같은 도메인에서 보낸 메시지인지 확인
-		/*if (event.origin !== 'https://irisdev.dongkuk.com') {
-			console.log('dksla');
-			return;
-		
-		}*/
-
-		if (event.data === 'message') {
-			console.log('Child window has been closed');
-			//this.apprPopup = null;
-			this.apprPopup = null;
-			window.removeEventListener('message', this.handleMessage.bind(this));
-		}
-		},
 		//sujeong.등록방식
 		selectRegistType(row) {
 			let registerType = row.registerType;
@@ -1535,17 +1503,23 @@ export default {
 				console.log("check");
 				this.checkIfChildWindowClosed();
 			}, 1000); // 1초마다 확인*/
+			
+			/*
 			window.addEventListener('message', function(event) {
 				this.handleMessage(event);
-			});
-			
+			}); //이거 아예 안먹음
+			window.addEventListener('message',this.handleMessage(),false);//이건 먹음
+			*/
+
 
 			approvalForm.submit();
 			approvalForm.remove();
 
 			 //window.open('https://irisdev.dongkuk.com/approval/');
 			 //console.log('zzz1');
-			 
+			 if(this.apprPopup){
+				window.location.reload();
+			 }
 			
 
 		},
@@ -1650,7 +1624,7 @@ export default {
 							if(Number(row['dataTextA'])!=Number(row['dataTextB'])){
 								
 								var diffPercent = Math.trunc((Number(row['dataTextA'])/Number(row['dataTextB'])-1)*100);
-								console.log(typeof diffPercent);
+								
 								if(diffPercent >= 20 || diffPercent <= -20){
 									row['diffPercent'] = diffPercent;
 									diffYn = true;
