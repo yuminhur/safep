@@ -35,6 +35,7 @@ export default {
 		return {
 
 			apprPopup : null,
+			checkChildWindowInterval : null,
 			isUploadListArea: false,
 			
 			monthBasicDataList: [],
@@ -253,25 +254,25 @@ export default {
 		 this.initCodesList();
 		this.init();
 		this.saveMonthBasicDataList(); 
-		console.log('zzz5');
-		this.apprPopup?.addEventListener('message', (e) => {
-			console.log('messageㄷㄹ');
-			if(e.origin=='https://dev_she.dongkuk.com:8450' || e.origin=='https://dev_she.dongkuk.com')  console.log('messageㄷㄹ2');
-			this.apprPopup?.dispatchEvent(new Event("message"));
-		});
 
-		setInterval(function() {window.addEventListener("message", (e) => {
-			console.log('드러옴');
-			if(e.origin=='https://dev_she.dongkuk.com:8450' || e.origin=='https://dev_she.dongkuk.com')  console.log('드러옴2');
-		// num1 요소에 직접 change 이벤트 발생
-			//setInterval(function() {window.dispatchEvent(new Event("message")); console.log('드러옴');},1000);
-		});},1000);
+	},
 
-		
+	beforeDestroy() {
+		// 컴포넌트가 파괴될 때 Interval을 정리합니다.
+		if (this.checkChildWindowInterval) {
+		clearInterval(this.checkChildWindowInterval);
+		}
 	},
 	methods: {
- 
 
+		checkIfChildWindowClosed() {
+		// 자식 창이 닫혔는지 확인
+			if (this.childWindow && this.childWindow.closed) {
+				clearInterval(this.checkChildWindowInterval); // Interval 정지
+				this.childWindow = null;
+				console.log('Child window has been closed');
+			}
+    	},
 		//sujeong.등록방식
 		selectRegistType(row) {
 			let registerType = row.registerType;
@@ -1514,6 +1515,9 @@ export default {
 			//const apprPopup = 
 			this.apprPopup =  window.open("", "popForm", "toolbar=no, width=800, height=972, directories=no, status=no, scrollorbars=no, resizable=no");
 
+			this.checkChildWindowInterval = setInterval(() => {
+				this.checkIfChildWindowClosed();
+			}, 1000); // 1초마다 확인
 			approvalForm.submit();
 			approvalForm.remove();
 
