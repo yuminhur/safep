@@ -252,6 +252,11 @@ export default {
 		 this.initCodesList();
 		this.init();
 		this.saveMonthBasicDataList(); 
+		console.log('zzz3');
+		window.addEventListener('message', (event) => {
+			console.log(event);
+			console.log('zzz2');
+		});
 	},
 	methods: {
  
@@ -1503,10 +1508,7 @@ export default {
 
 			 //window.open('https://irisdev.dongkuk.com/approval/');
 			 console.log('zzz1');
-			 window.addEventListener('message', (event) => {
-				console.log(event);
-				console.log('zzz2');
-			});
+			 
 			
 
 		},
