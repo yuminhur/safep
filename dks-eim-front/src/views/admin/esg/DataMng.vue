@@ -263,7 +263,7 @@ export default {
 				console.log( "null......" );
 				return;
 			}else{
-				
+				console.log( "null.2....." );
 			}
 		},
 		//sujeong.등록방식
