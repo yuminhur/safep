@@ -14,6 +14,7 @@ import PButton from 'primevue/button';
 import FileUpload from 'primevue/fileupload';
 import PDialog from 'primevue/dialog';
 import Badge from 'primevue/badge';
+import { shallowRef, onBeforeUnmount } from 'vue';
 
 import ExcelJS from 'exceljs';
 import { SessionUtil } from '@/utils/sessionUtil';
@@ -31,10 +32,13 @@ export default {
 		PDialog,
 		Badge,
 	},
+	setup() {
+		const apprPopup = shallowRef(null);
+	},
 	data() {
 		return {
 
-			apprPopup : null,
+			//apprPopup : null,
 			checkChildWindowInterval : null,
 			isUploadListArea: false,
 			
@@ -279,7 +283,8 @@ export default {
 
 		if (event.data === 'message') {
 			console.log('Child window has been closed');
-			this.apprPopup = null;
+			//this.apprPopup = null;
+			apprPopup.value = null;
 			window.removeEventListener('message', this.handleMessage.bind(this));
 		}
 		},
@@ -1523,7 +1528,8 @@ export default {
 			approvalForm.appendChild(bodyContext);
 
 			//const apprPopup = 
-			this.apprPopup =  window.open("", "popForm", "toolbar=no, width=800, height=972, directories=no, status=no, scrollorbars=no, resizable=no");
+			//this.apprPopup 
+			apprPopup.value=  window.open("", "popForm", "toolbar=no, width=800, height=972, directories=no, status=no, scrollorbars=no, resizable=no");
 
 			/*this.checkChildWindowInterval = setInterval(() => {
 				console.log("check");
