@@ -258,11 +258,15 @@ export default {
 	},
 
 	beforeDestroy() {
-		window.removeEventListener('message', this.handleMessage);
+		window.removeEventListener('message', this.handleMessage.bind(this));
 	},
 	methods: {
 
 		handleMessage(event) {
+			if (!event) {
+        console.error('Event object is undefined');
+        return;
+      }	
 			console.log('dkslawer');
 			console.log(event);
 		// 같은 도메인에서 보낸 메시지인지 확인
@@ -1524,7 +1528,7 @@ export default {
 				console.log("check");
 				this.checkIfChildWindowClosed();
 			}, 1000); // 1초마다 확인*/
-			window.addEventListener('message', this.handleMessage, false);
+			window.addEventListener('message', this.handleMessage.bind(this), false);
 
 			approvalForm.submit();
 			approvalForm.remove();
