@@ -33,12 +33,12 @@ export default {
 		Badge,
 	},
 	setup() {
-		const apprPopup = shallowRef(null);
+		//const apprPopup = shallowRef(null);
 	},
 	data() {
 		return {
 
-			//apprPopup : null,
+			apprPopup : shallowRef(null),
 			checkChildWindowInterval : null,
 			isUploadListArea: false,
 			
@@ -284,7 +284,7 @@ export default {
 		if (event.data === 'message') {
 			console.log('Child window has been closed');
 			//this.apprPopup = null;
-			this.apprPopup.value = null;
+			this.apprPopup = null;
 			window.removeEventListener('message', this.handleMessage.bind(this));
 		}
 		},
@@ -1529,19 +1529,22 @@ export default {
 
 			//const apprPopup = 
 			//this.apprPopup 
-			this.apprPopup.value=  window.open("", "popForm", "toolbar=no, width=800, height=972, directories=no, status=no, scrollorbars=no, resizable=no");
+			this.apprPopup=  window.open("", "popForm", "toolbar=no, width=800, height=972, directories=no, status=no, scrollorbars=no, resizable=no");
 
 			/*this.checkChildWindowInterval = setInterval(() => {
 				console.log("check");
 				this.checkIfChildWindowClosed();
 			}, 1000); // 1초마다 확인*/
-			window.addEventListener('message', this.handleMessage.bind(this), false);
+			window.addEventListener('message', function(event) {
+				this.handleMessage(event);
+			});
+			
 
 			approvalForm.submit();
 			approvalForm.remove();
 
 			 //window.open('https://irisdev.dongkuk.com/approval/');
-			 console.log('zzz1');
+			 //console.log('zzz1');
 			 
 			
 
