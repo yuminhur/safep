@@ -268,16 +268,24 @@ export default {
 		checkIfChildWindowClosed() {
 		// 자식 창이 닫혔는지 확인
 		console.log('checkIfChildWindowClosed');
+		if (this.apprPopup == null) {
+			return;
+		}
 		try {
 			// 자식 창이 닫혔는지 확인
-			if (this.apprPopup && this.apprPopup.closed) {
+			if (this.apprPopup.closed) {
 			clearInterval(this.checkChildWindowInterval); // Interval 정지
 			this.apprPopup = null;
 			console.log('Child window has been closed');
 			}
 		} catch (e) {
-			// 접근 제한으로 인해 발생하는 오류를 무시합니다.
 			console.error('Error checking child window status:', e);
+			// 이 경우 자식 창이 접근 불가능한 상태이므로, 창이 닫힌 것으로 간주할 수 있습니다.
+			if (e instanceof DOMException) {
+			clearInterval(this.checkChildWindowInterval); // Interval 정지
+			this.apprPopup = null;
+			console.log('Child window has been closed or is inaccessible.');
+			}
 		}
     	},
 		//sujeong.등록방식
