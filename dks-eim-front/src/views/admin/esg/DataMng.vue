@@ -258,38 +258,24 @@ export default {
 	},
 
 	beforeDestroy() {
-		// 컴포넌트가 파괴될 때 Interval을 정리합니다.
-		if (this.checkChildWindowInterval) {
-		clearInterval(this.checkChildWindowInterval);
-		}
+		window.removeEventListener('message', this.handleMessage);
 	},
 	methods: {
 
-		checkIfChildWindowClosed() {
-		// 자식 창이 닫혔는지 확인
-		console.log('checkIfChildWindowClosed');
-		if (this.apprPopup == null) {
+		handleMessage(event) {
+		// 같은 도메인에서 보낸 메시지인지 확인
+		if (event.origin !== 'https://irisdev.dongkuk.com') {
+			console.log('dksla')
 			return;
+		
 		}
-		try {
-			// 자식 창이 닫혔는지 확인
-			console.log('1');
-			if (this.apprPopup.closed) {
-				console.log('2');
-			clearInterval(this.checkChildWindowInterval); // Interval 정지
-			this.apprPopup = null;
+
+		if (event.data === 'message') {
 			console.log('Child window has been closed');
-			}
-		} catch (e) {
-			console.error('Error checking child window status:', e);
-			// 이 경우 자식 창이 접근 불가능한 상태이므로, 창이 닫힌 것으로 간주할 수 있습니다.
-			
-			clearInterval(this.checkChildWindowInterval); // Interval 정지
 			this.apprPopup = null;
-			console.log('Child window has been closed or is inaccessible.');
-			
+			window.removeEventListener('message', this.handleMessage);
 		}
-    	},
+		},
 		//sujeong.등록방식
 		selectRegistType(row) {
 			let registerType = row.registerType;
@@ -1532,10 +1518,12 @@ export default {
 			//const apprPopup = 
 			this.apprPopup =  window.open("", "popForm", "toolbar=no, width=800, height=972, directories=no, status=no, scrollorbars=no, resizable=no");
 
-			this.checkChildWindowInterval = setInterval(() => {
+			/*this.checkChildWindowInterval = setInterval(() => {
 				console.log("check");
 				this.checkIfChildWindowClosed();
-			}, 1000); // 1초마다 확인
+			}, 1000); // 1초마다 확인*/
+			window.addEventListener('message', this.handleMessage, false);
+
 			approvalForm.submit();
 			approvalForm.remove();
 
