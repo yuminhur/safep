@@ -274,12 +274,18 @@ export default {
 		 this.initCodesList();
 		this.init();
 		this.saveMonthBasicDataList(); 
-		console.log('zzz3');
-		this.apprPopup?.addEventListener('focus', function() {
-			if (this.apprPopup.closed) {
-				console.log('Popup has been closed');
-				// 추가 작업
-			}
+		console.log('zzz4');
+		this.apprPopup?.addEventListener('message', (e) => {
+			console.log('messageㄷㄹ');
+			if(e.origin=='https://dev_she.dongkuk.com:8450' || e.origin=='https://dev_she.dongkuk.com')  console.log('messageㄷㄹ2');
+			this.apprPopup?.dispatchEvent(new Event("message"));
+		});
+
+		window.addEventListener("message", (e) => {
+			console.log('드러옴');
+			if(e.origin=='https://dev_she.dongkuk.com:8450' || e.origin=='https://dev_she.dongkuk.com')  console.log('드러옴2');
+		// num1 요소에 직접 change 이벤트 발생
+			window.dispatchEvent(new Event("message"));
 		});
 
 		
