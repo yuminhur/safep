@@ -1495,15 +1495,22 @@ export default {
 			bodyContext.name = "bodyContext";
 			approvalForm.appendChild(bodyContext);
 
-			const apprPopup = window.open("", "popForm", "toolbar=no, width=800, height=972, directories=no, status=no, scrollorbars=no, resizable=no");
+			//const apprPopup = 
+			window.open("", "popForm", "toolbar=no, width=800, height=972, directories=no, status=no, scrollorbars=no, resizable=no");
 
 			approvalForm.submit();
 			approvalForm.remove();
 
 			 //window.open('https://irisdev.dongkuk.com/approval/');
+			 console.log('zzz1');
+			 window.addEventListener('message', (event) => {
+				console.log(event);
+				console.log('zzz2');
+			});
 			
 
 		},
+		
 
 		checkUploadIndexData() {
 			
