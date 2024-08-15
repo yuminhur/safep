@@ -14,10 +14,31 @@ import PButton from 'primevue/button';
 import FileUpload from 'primevue/fileupload';
 import PDialog from 'primevue/dialog';
 import Badge from 'primevue/badge';
+import { onUpdated, onMounted } from 'vue';
 
 import ExcelJS from 'exceljs';
 import { SessionUtil } from '@/utils/sessionUtil';
- 
+
+onUpdated(() => {
+		// 텍스트 내용은 현재 `count.value`와 같아야 함
+		console.log("update!");
+		window.addEventListener('message', function(event) {
+			console.log("window!");
+				// 보낸 도메인인지 확인하여 보안 유지
+				if (event.origin === 'ttps://dev_she.dongkuksteel.com:8450' || event.origin ==='ttps://dev_she.dongkuksteel.com') {
+					console.log('Message received from parent:', event);
+				}
+			});
+			this.apprPopup?.addEventListener('message', function(event) {
+				console.log("apprPopup!");
+				// 보낸 도메인인지 확인하여 보안 유지
+				if (event.origin === 'ttps://dev_she.dongkuksteel.com:8450' || event.origin ==='ttps://dev_she.dongkuksteel.com') {
+					console.log('Message received from parent:', event);
+				}
+			});
+
+			console.log(window.location.href);
+		});
 export default {
 	components: {
 		InputText,
@@ -255,11 +276,13 @@ export default {
 		this.saveMonthBasicDataList(); 
 		console.log('zzz3');
 		this.apprPopup?.addEventListener('focus', function() {
-			if (popup.closed) {
+			if (this.apprPopup.closed) {
 				console.log('Popup has been closed');
 				// 추가 작업
 			}
 		});
+
+		
 	},
 	methods: {
  
@@ -3172,26 +3195,7 @@ export default {
 		},
 	},
 };
-onUpdated(() => {
-  // 텍스트 내용은 현재 `count.value`와 같아야 함
-  console.log("update!");
-  window.addEventListener('message', function(event) {
-	console.log("window!");
-		// 보낸 도메인인지 확인하여 보안 유지
-		if (event.origin === 'ttps://dev_she.dongkuksteel.com:8450' || event.origin ==='ttps://dev_she.dongkuksteel.com') {
-			console.log('Message received from parent:', event);
-		}
-	});
-	this.apprPopup?.addEventListener('message', function(event) {
-		console.log("apprPopup!");
-		// 보낸 도메인인지 확인하여 보안 유지
-		if (event.origin === 'ttps://dev_she.dongkuksteel.com:8450' || event.origin ==='ttps://dev_she.dongkuksteel.com') {
-			console.log('Message received from parent:', event);
-		}
-	});
 
-	console.log(window.location.href);
-});
 </script>
 
 <template>
