@@ -34,6 +34,7 @@ export default {
 	data() {
 		return {
 
+			apprPopup : null,
 			isUploadListArea: false,
 			
 			monthBasicDataList: [],
@@ -253,9 +254,11 @@ export default {
 		this.init();
 		this.saveMonthBasicDataList(); 
 		console.log('zzz3');
-		window.addEventListener('message', (event) => {
-			console.log(event);
-			console.log('zzz2');
+		this.apprPopup?.addEventListener('focus', function() {
+			if (popup.closed) {
+				console.log('Popup has been closed');
+				// 추가 작업
+			}
 		});
 	},
 	methods: {
@@ -1501,7 +1504,7 @@ export default {
 			approvalForm.appendChild(bodyContext);
 
 			//const apprPopup = 
-			window.open("", "popForm", "toolbar=no, width=800, height=972, directories=no, status=no, scrollorbars=no, resizable=no");
+			this.apprPopup =  window.open("", "popForm", "toolbar=no, width=800, height=972, directories=no, status=no, scrollorbars=no, resizable=no");
 
 			approvalForm.submit();
 			approvalForm.remove();
@@ -3169,6 +3172,26 @@ export default {
 		},
 	},
 };
+onUpdated(() => {
+  // 텍스트 내용은 현재 `count.value`와 같아야 함
+  console.log("update!");
+  window.addEventListener('message', function(event) {
+	console.log("window!");
+		// 보낸 도메인인지 확인하여 보안 유지
+		if (event.origin === 'ttps://dev_she.dongkuksteel.com:8450' || event.origin ==='ttps://dev_she.dongkuksteel.com') {
+			console.log('Message received from parent:', event);
+		}
+	});
+	this.apprPopup?.addEventListener('message', function(event) {
+		console.log("apprPopup!");
+		// 보낸 도메인인지 확인하여 보안 유지
+		if (event.origin === 'ttps://dev_she.dongkuksteel.com:8450' || event.origin ==='ttps://dev_she.dongkuksteel.com') {
+			console.log('Message received from parent:', event);
+		}
+	});
+
+	console.log(window.location.href);
+});
 </script>
 
 <template>
