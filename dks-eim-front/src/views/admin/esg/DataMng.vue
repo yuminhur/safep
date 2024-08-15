@@ -267,11 +267,18 @@ export default {
 
 		checkIfChildWindowClosed() {
 		// 자식 창이 닫혔는지 확인
+		console.log('checkIfChildWindowClosed');
+		try {
+			// 자식 창이 닫혔는지 확인
 			if (this.childWindow && this.childWindow.closed) {
-				clearInterval(this.checkChildWindowInterval); // Interval 정지
-				this.childWindow = null;
-				console.log('Child window has been closed');
+			clearInterval(this.checkChildWindowInterval); // Interval 정지
+			this.childWindow = null;
+			console.log('Child window has been closed');
 			}
+		} catch (e) {
+			// 접근 제한으로 인해 발생하는 오류를 무시합니다.
+			console.error('Error checking child window status:', e);
+		}
     	},
 		//sujeong.등록방식
 		selectRegistType(row) {
@@ -1516,6 +1523,7 @@ export default {
 			this.apprPopup =  window.open("", "popForm", "toolbar=no, width=800, height=972, directories=no, status=no, scrollorbars=no, resizable=no");
 
 			this.checkChildWindowInterval = setInterval(() => {
+				console.log("check");
 				this.checkIfChildWindowClosed();
 			}, 1000); // 1초마다 확인
 			approvalForm.submit();
