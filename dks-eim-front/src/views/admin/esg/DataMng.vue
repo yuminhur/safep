@@ -19,7 +19,7 @@ import { onUpdated, onMounted } from 'vue';
 import ExcelJS from 'exceljs';
 import { SessionUtil } from '@/utils/sessionUtil';
 
-onUpdated(() => {
+onMounted(() => {
 		// 텍스트 내용은 현재 `count.value`와 같아야 함
 		console.log("update!");
 		window.addEventListener('message', function(event) {
@@ -35,6 +35,13 @@ onUpdated(() => {
 				if (event.origin === 'ttps://dev_she.dongkuksteel.com:8450' || event.origin ==='ttps://dev_she.dongkuksteel.com') {
 					console.log('Message received from parent:', event);
 				}
+			});
+
+			window.addEventListener("message", (e) => {
+				//console.log('드러옴');
+				if(e.origin=='https://dev_she.dongkuk.com:8450' || e.origin=='https://dev_she.dongkuk.com')  console.log('드러옴4');
+			// num1 요소에 직접 change 이벤트 발생
+				window.dispatchEvent(new Event("message"));
 			});
 
 			console.log(window.location.href);
@@ -274,7 +281,7 @@ export default {
 		 this.initCodesList();
 		this.init();
 		this.saveMonthBasicDataList(); 
-		console.log('zzz4');
+		console.log('zzz5');
 		this.apprPopup?.addEventListener('message', (e) => {
 			console.log('messageㄷㄹ');
 			if(e.origin=='https://dev_she.dongkuk.com:8450' || e.origin=='https://dev_she.dongkuk.com')  console.log('messageㄷㄹ2');
@@ -282,7 +289,7 @@ export default {
 		});
 
 		window.addEventListener("message", (e) => {
-			console.log('드러옴');
+			//console.log('드러옴');
 			if(e.origin=='https://dev_she.dongkuk.com:8450' || e.origin=='https://dev_she.dongkuk.com')  console.log('드러옴2');
 		// num1 요소에 직접 change 이벤트 발생
 			window.dispatchEvent(new Event("message"));
