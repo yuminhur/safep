@@ -258,11 +258,12 @@ export default {
 	},
 
 	beforeDestroy() {
-		window.removeEventListener('message', this.handleMessage);
+		window.removeEventListener('message', this.handleMessage());
 	},
 	methods: {
 
 		handleMessage(event) {
+			console.log('dkslawer');
 		// 같은 도메인에서 보낸 메시지인지 확인
 		if (event.origin !== 'https://irisdev.dongkuk.com') {
 			console.log('dksla')
@@ -1522,7 +1523,7 @@ export default {
 				console.log("check");
 				this.checkIfChildWindowClosed();
 			}, 1000); // 1초마다 확인*/
-			window.addEventListener('message', this.handleMessage, false);
+			window.addEventListener('message', this.handleMessage(), false);
 
 			approvalForm.submit();
 			approvalForm.remove();
