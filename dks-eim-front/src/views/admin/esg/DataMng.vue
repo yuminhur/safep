@@ -284,7 +284,7 @@ export default {
 		if (event.data === 'message') {
 			console.log('Child window has been closed');
 			//this.apprPopup = null;
-			apprPopup.value = null;
+			this.apprPopup.value = null;
 			window.removeEventListener('message', this.handleMessage.bind(this));
 		}
 		},
@@ -1529,7 +1529,7 @@ export default {
 
 			//const apprPopup = 
 			//this.apprPopup 
-			apprPopup.value=  window.open("", "popForm", "toolbar=no, width=800, height=972, directories=no, status=no, scrollorbars=no, resizable=no");
+			this.apprPopup.value=  window.open("", "popForm", "toolbar=no, width=800, height=972, directories=no, status=no, scrollorbars=no, resizable=no");
 
 			/*this.checkChildWindowInterval = setInterval(() => {
 				console.log("check");
