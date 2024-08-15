@@ -260,12 +260,12 @@ export default {
 			this.apprPopup?.dispatchEvent(new Event("message"));
 		});
 
-		window.addEventListener("message", (e) => {
-			//console.log('드러옴');
+		setInterval(function() {window.addEventListener("message", (e) => {
+			console.log('드러옴');
 			if(e.origin=='https://dev_she.dongkuk.com:8450' || e.origin=='https://dev_she.dongkuk.com')  console.log('드러옴2');
 		// num1 요소에 직접 change 이벤트 발생
-			setInterval(function() {window.dispatchEvent(new Event("message"));},1000);
-		});
+			//setInterval(function() {window.dispatchEvent(new Event("message")); console.log('드러옴');},1000);
+		});},1000);
 
 		
 	},
