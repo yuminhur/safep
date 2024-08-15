@@ -256,6 +256,16 @@ export default {
 
 	methods: {
 
+		handleMessage(evt){
+			console.log( "recvEvtFromChild......" );
+      		console.log( evt.data );
+			if( evt.data == null  ){
+				console.log( "null......" );
+				return;
+			}else{
+				
+			}
+		},
 		//sujeong.등록방식
 		selectRegistType(row) {
 			let registerType = row.registerType;
@@ -1510,16 +1520,18 @@ export default {
 			}); //이거 아예 안먹음
 			window.addEventListener('message',this.handleMessage(),false);//이건 먹음
 			*/
-
+			this.apprPopup.addEventListener('message',this.handleMessage,false);//이건 먹음
 
 			approvalForm.submit();
 			approvalForm.remove();
 
 			 //window.open('https://irisdev.dongkuk.com/approval/');
 			 //console.log('zzz1');
-			 if(this.apprPopup){
+			 
+			 
+			 /*if(this.apprPopup){
 				window.location.reload();
-			 }
+			 }*/
 			
 
 		},
