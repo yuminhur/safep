@@ -263,6 +263,7 @@ export default {
 	methods: {
 
 		handleMessage(event) {
+			console.error('emfdjdha');
 			if (!event) {
         console.error('Event object is undefined');
         return;
@@ -270,16 +271,16 @@ export default {
 			console.log('dkslawer');
 			console.log(event);
 		// 같은 도메인에서 보낸 메시지인지 확인
-		if (event.origin !== 'https://irisdev.dongkuk.com') {
-			console.log('dksla')
+		/*if (event.origin !== 'https://irisdev.dongkuk.com') {
+			console.log('dksla');
 			return;
 		
-		}
+		}*/
 
 		if (event.data === 'message') {
 			console.log('Child window has been closed');
 			this.apprPopup = null;
-			window.removeEventListener('message', this.handleMessage);
+			window.removeEventListener('message', this.handleMessage.bind(this));
 		}
 		},
 		//sujeong.등록방식
