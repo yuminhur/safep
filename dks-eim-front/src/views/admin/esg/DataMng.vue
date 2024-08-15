@@ -273,7 +273,9 @@ export default {
 		}
 		try {
 			// 자식 창이 닫혔는지 확인
+			console.log('1');
 			if (this.apprPopup.closed) {
+				console.log('2');
 			clearInterval(this.checkChildWindowInterval); // Interval 정지
 			this.apprPopup = null;
 			console.log('Child window has been closed');
@@ -281,11 +283,11 @@ export default {
 		} catch (e) {
 			console.error('Error checking child window status:', e);
 			// 이 경우 자식 창이 접근 불가능한 상태이므로, 창이 닫힌 것으로 간주할 수 있습니다.
-			if (e instanceof DOMException) {
+			
 			clearInterval(this.checkChildWindowInterval); // Interval 정지
 			this.apprPopup = null;
 			console.log('Child window has been closed or is inaccessible.');
-			}
+			
 		}
     	},
 		//sujeong.등록방식
