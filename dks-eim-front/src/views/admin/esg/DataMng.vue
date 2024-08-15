@@ -270,9 +270,9 @@ export default {
 		console.log('checkIfChildWindowClosed');
 		try {
 			// 자식 창이 닫혔는지 확인
-			if (this.childWindow && this.childWindow.closed) {
+			if (this.apprPopup && this.apprPopup.closed) {
 			clearInterval(this.checkChildWindowInterval); // Interval 정지
-			this.childWindow = null;
+			this.apprPopup = null;
 			console.log('Child window has been closed');
 			}
 		} catch (e) {
