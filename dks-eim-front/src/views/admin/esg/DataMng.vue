@@ -251,6 +251,11 @@ export default {
 		 this.initCodesList();
 		this.init();
 		this.saveMonthBasicDataList(); 
+		window.addEventListener("closed", event => {
+			console.log("closed");
+			console.log("event",event);
+			if(alert("완료되었습니다.")) window.location.reload();
+		});
 
 	},
 
@@ -1519,9 +1524,9 @@ export default {
 			 //console.log('zzz1');
 			 
 			 
-			 if(this.apprPopup){
+			 /*if(this.apprPopup){
 				window.location.reload();
-			 }
+			 }*/
 			
 
 		},
