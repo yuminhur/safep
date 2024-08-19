@@ -1511,9 +1511,8 @@ export default {
 			//this.apprPopup 
 			
 			console.log("d");
-			//this.apprPopup=  
-			window.open("", "popForm", "toolbar=no, width=800, height=972, directories=no, status=no, scrollorbars=no, resizable=no");
-			window.addEventListener("closed", this.onMessage(this),false);
+			this.apprPopup=  window.open("", "popForm", "toolbar=no, width=800, height=972, directories=no, status=no, scrollorbars=no, resizable=no");
+			this.apprPopup.addEventListener("closed", this.onMessage(this),false);
 			//this.apprPopup.addEventListener("closed", this.onMessage,false);
 			/*this.checkChildWindowInterval = setInterval(() => {
 				console.log("check");
