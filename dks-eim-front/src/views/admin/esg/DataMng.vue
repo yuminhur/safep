@@ -256,6 +256,15 @@ export default {
 			console.log("even2t",event);
 			if(alert("완료되었습니다.")) window.location.reload();
 		});*/
+		window.addEventListener('closed', (e) => {
+		// Must validate resource
+			console.log('들어옴');
+			console.log('event',e);
+			if (event.data == "closed") {
+				console.log('matchevent',e);
+				//window.removeEventListener("closed", onMessage)
+			}
+		});
 
 	},
 
@@ -265,7 +274,8 @@ export default {
 			console.log('들어옴');
 			console.log('event',event);
 			if (event.data == "closed") {
-				window.removeEventListener("closed", onMessage)
+				console.log('matchevent',event);
+				//window.removeEventListener("closed", onMessage)
 			}
 		},
 		//sujeong.등록방식
@@ -1511,8 +1521,9 @@ export default {
 			//this.apprPopup 
 			
 			console.log("d");
-			this.apprPopup=  window.open("", "popForm", "toolbar=no, width=800, height=972, directories=no, status=no, scrollorbars=no, resizable=no");
-			this.apprPopup.addEventListener("closed", this.onMessage(this),false);
+			//this.apprPopup=  
+			window.open("", "popForm", "toolbar=no, width=800, height=972, directories=no, status=no, scrollorbars=no, resizable=no");
+			//this.apprPopup.addEventListener("closed", this.onMessage(this),false);
 			//this.apprPopup.addEventListener("closed", this.onMessage,false);
 			/*this.checkChildWindowInterval = setInterval(() => {
 				console.log("check");
