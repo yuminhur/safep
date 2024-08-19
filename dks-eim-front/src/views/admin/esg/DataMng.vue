@@ -251,25 +251,11 @@ export default {
 		 this.initCodesList();
 		this.init();
 		this.saveMonthBasicDataList(); 
-		/*this.apprPopup?.addEventListener("closed", event => {
-			console.log("closed2");
-			console.log("even2t",event);
-			if(alert("완료되었습니다.")) window.location.reload();
-		});*/
-		
 
 	},
 
 	methods: {
 
-		onMessage(event) {
-			console.log('들어옴');
-			console.log('event',event);
-			if (event.data == "closed") {
-				console.log('matchevent',event);
-				//window.removeEventListener("closed", onMessage)
-			}
-		},
 		//sujeong.등록방식
 		selectRegistType(row) {
 			let registerType = row.registerType;
@@ -1509,58 +1495,14 @@ export default {
 			bodyContext.name = "bodyContext";
 			approvalForm.appendChild(bodyContext);
 
-			//const apprPopup = 
-			//this.apprPopup 
-			
-			console.log("d3");
-			//this.apprPopup=  
 			var xPos = (document.body.clientWidth / 2) - 400;
 			xPos += window.screenLeft;
 			var yPos = (screen.availHeight / 2) - 486;
-			/*window.addEventListener('message', (e) => {
-			// Must validate resource
-				console.log('들어옴');
-				console.log('event',e);
-				if (e.data == "closed") {
-					console.log('matchevent',e);
-					//window.removeEventListener("closed", onMessage)
-				}
-			});*/
-			const receiveMessage = async (e) =>{
-				console.log(' 드러옴');
-				if(e){
-					console.log(e);
-				}
-			}
-				
-			window.addEventListener("message", receiveMessage, false);
+
 			window.open("", "popForm", "toolbar=no, width=800, height=972,left="+xPos+",top="+yPos+", directories=no, status=no, scrollorbars=no, resizable=no");
-			//this.apprPopup.addEventListener("closed", this.onMessage(this),false);
-			//this.apprPopup.addEventListener("closed", this.onMessage,false);
-			/*this.checkChildWindowInterval = setInterval(() => {
-				console.log("check");
-				this.checkIfChildWindowClosed();
-			}, 1000); // 1초마다 확인*/
-			
-			/*
-			window.addEventListener('message', function(event) {
-				this.handleMessage(event);
-			}); //이거 아예 안먹음
-			window.addEventListener('message',this.handleMessage(),false);//이건 먹음
-			*/
-			//this.apprPopup.addEventListener('message',this.handleMessage(this),false);//이건 먹음
 
 			approvalForm.submit();
 			approvalForm.remove();
-
-			 //window.open('https://irisdev.dongkuk.com/approval/');
-			 //console.log('zzz1');
-			 
-			 
-			 /*if(this.apprPopup){
-				window.location.reload();
-			 }*/
-			
 
 		},
 		
