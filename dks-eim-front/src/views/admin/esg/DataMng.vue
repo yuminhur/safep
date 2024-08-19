@@ -256,15 +256,7 @@ export default {
 			console.log("even2t",event);
 			if(alert("완료되었습니다.")) window.location.reload();
 		});*/
-		window.addEventListener('message', (e) => {
-		// Must validate resource
-			console.log('들어옴');
-			console.log('event',e);
-			if (e.data == "closed") {
-				console.log('matchevent',e);
-				//window.removeEventListener("closed", onMessage)
-			}
-		});
+		
 
 	},
 
@@ -1525,6 +1517,23 @@ export default {
 			var xPos = (document.body.clientWidth / 2) - 400;
 			xPos += window.screenLeft;
 			var yPos = (screen.availHeight / 2) - 486;
+			/*window.addEventListener('message', (e) => {
+			// Must validate resource
+				console.log('들어옴');
+				console.log('event',e);
+				if (e.data == "closed") {
+					console.log('matchevent',e);
+					//window.removeEventListener("closed", onMessage)
+				}
+			});*/
+			const receiveMessage = async (e) =>{
+				console.log(' 드러옴');
+				if(e){
+					console.log(e);
+				}
+			}
+				
+			window.addEventListener("message", receiveMessage, false);
 			window.open("", "popForm", "toolbar=no, width=800, height=972,left="+xPos+",top="+yPos+", directories=no, status=no, scrollorbars=no, resizable=no");
 			//this.apprPopup.addEventListener("closed", this.onMessage(this),false);
 			//this.apprPopup.addEventListener("closed", this.onMessage,false);
