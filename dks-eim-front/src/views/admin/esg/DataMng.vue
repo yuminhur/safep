@@ -1505,11 +1505,11 @@ export default {
 			function onMessage(event) {
 				console.log('들어옴');
 				console.log('event',event);
-				if (event.data == "message") {
-					window.removeEventListener("message", onMessage)
+				if (event.data == "closed") {
+					window.removeEventListener("closed", onMessage)
 				}
 			}
-			window.addEventListener("message", onMessage);
+			window.addEventListener("closed", onMessage);
 			this.apprPopup=  window.open("", "popForm", "toolbar=no, width=800, height=972, directories=no, status=no, scrollorbars=no, resizable=no");
 
 			/*this.checkChildWindowInterval = setInterval(() => {
