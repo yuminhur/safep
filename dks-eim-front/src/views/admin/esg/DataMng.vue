@@ -261,6 +261,13 @@ export default {
 
 	methods: {
 
+		onMessage(event) {
+			console.log('들어옴');
+			console.log('event',event);
+			if (event.data == "closed") {
+				window.removeEventListener("closed", onMessage)
+			}
+		},
 		//sujeong.등록방식
 		selectRegistType(row) {
 			let registerType = row.registerType;
@@ -1502,16 +1509,10 @@ export default {
 
 			//const apprPopup = 
 			//this.apprPopup 
-			function onMessage(event) {
-				console.log('들어옴');
-				console.log('event',event);
-				if (event.data == "closed") {
-					window.removeEventListener("closed", onMessage)
-				}
-			}
-			window.addEventListener("closed", onMessage);
+			
+			console.log("d");
 			this.apprPopup=  window.open("", "popForm", "toolbar=no, width=800, height=972, directories=no, status=no, scrollorbars=no, resizable=no");
-
+			this.apprPopup.addEventListener("closed", this.onMessage,false);
 			/*this.checkChildWindowInterval = setInterval(() => {
 				console.log("check");
 				this.checkIfChildWindowClosed();
