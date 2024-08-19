@@ -251,11 +251,11 @@ export default {
 		 this.initCodesList();
 		this.init();
 		this.saveMonthBasicDataList(); 
-		window.addEventListener("closed", event => {
+		/*this.apprPopup?.addEventListener("closed", event => {
 			console.log("closed2");
 			console.log("even2t",event);
 			if(alert("완료되었습니다.")) window.location.reload();
-		});
+		});*/
 
 	},
 
@@ -1511,7 +1511,9 @@ export default {
 			//this.apprPopup 
 			
 			console.log("d");
-			this.apprPopup=  window.open("", "popForm", "toolbar=no, width=800, height=972, directories=no, status=no, scrollorbars=no, resizable=no");
+			//this.apprPopup=  
+			window.open("", "popForm", "toolbar=no, width=800, height=972, directories=no, status=no, scrollorbars=no, resizable=no");
+			window.addEventListener("closed", this.onMessage(this),false);
 			//this.apprPopup.addEventListener("closed", this.onMessage,false);
 			/*this.checkChildWindowInterval = setInterval(() => {
 				console.log("check");
