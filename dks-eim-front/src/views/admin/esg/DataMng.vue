@@ -256,11 +256,11 @@ export default {
 			console.log("even2t",event);
 			if(alert("완료되었습니다.")) window.location.reload();
 		});*/
-		window.addEventListener('closed', (e) => {
+		window.addEventListener('message', (e) => {
 		// Must validate resource
 			console.log('들어옴');
 			console.log('event',e);
-			if (event.data == "closed") {
+			if (e.data == "closed") {
 				console.log('matchevent',e);
 				//window.removeEventListener("closed", onMessage)
 			}
@@ -1520,9 +1520,12 @@ export default {
 			//const apprPopup = 
 			//this.apprPopup 
 			
-			console.log("d");
+			console.log("d3");
 			//this.apprPopup=  
-			window.open("", "popForm", "toolbar=no, width=800, height=972, directories=no, status=no, scrollorbars=no, resizable=no");
+			var xPos = (document.body.clientWidth / 2) - 400;
+			xPos += window.screenLeft;
+			var yPos = (screen.availHeight / 2) - 486;
+			window.open("", "popForm", "toolbar=no, width=800, height=972,left="+xPos+",top="+yPos+", directories=no, status=no, scrollorbars=no, resizable=no");
 			//this.apprPopup.addEventListener("closed", this.onMessage(this),false);
 			//this.apprPopup.addEventListener("closed", this.onMessage,false);
 			/*this.checkChildWindowInterval = setInterval(() => {
