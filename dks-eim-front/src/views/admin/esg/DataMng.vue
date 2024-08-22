@@ -4116,7 +4116,12 @@ export default {
 						</template>
 						<template v-else>
 							<Column field="dataTextB" header="기존" header-style="width: 1.5%" />
-							<Column field="dataTextA" header="수정" header-style="width: 1.5%" />
+							<!-- <Column field="dataTextA" header="수정" header-style="width: 1.5%" /> -->
+							<Column field="dataTextA"  header="수정" header-style="width: 1.5%;" >
+								<template #body="{ data }">
+									<span :class="{'diff-active':data.diffYn}">{{ data.dataTextA }}</span>
+								</template>
+							</Column>
 						</template>
 						<Column field="diffPercent" header="±20%이상 데이터 변동내역(%)" header-style="width: 3%" />
 						<template #loading> 데이터를 불러오고 있습니다. </template>
