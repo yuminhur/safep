@@ -1453,7 +1453,7 @@ export default {
  				userId: this.userId,
 				fileSeq: this.formFileSeq,
 			};
-
+			
 			//***ESG에서 보낼 데이터*********************
 			var bodyJson = new Object();
 			var multiRowTable = [];
@@ -1469,7 +1469,8 @@ export default {
 						multiRowElement.YEAR = row['dataTextA'];
 						multiRowTable.push(multiRowElement);
 					}else{
-						if((row['dataTextB'])!=(row['dataTextA'])){
+						if((row['dataTypeA']!="NUM" && (row['dataTextB'])!=(row['dataTextA']))
+						|| (row['dataTypeA']=="NUM" && (row['dataTextB'] != '-' && (Number(row['dataTextB'])!=Number(row['dataTextA'])))) ){
 							var multiRowElement = {};
 							multiRowElement.NUM = row['indexSeqA'];
 							multiRowElement.CATEGORY = row['categoryNmA'];
