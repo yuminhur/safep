@@ -1484,7 +1484,8 @@ export default {
 			}
 			
 			bodyJson.thYear = this.dataUploadTypeFormValue ==='C' ? this.saveUploadYear: "수정";
-			bodyJson.param = param;
+			bodyJson.param = JSON.stringify(param);
+			//console.log('param->',JSON.stringify(param));
 			bodyJson.MultiRowTable = multiRowTable;
 			//***************************************
 
