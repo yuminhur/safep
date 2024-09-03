@@ -17,6 +17,7 @@ export default {
 			},
 			images: [],
 			actionImages: [],
+			attechFiles: [],
 			proposal: null,
 			commonCode: {
 				prpsTypeCdList: [], // 신고유형
@@ -28,6 +29,8 @@ export default {
 
 			roleCd: '',
 			comOrgId: '',
+			tempPrpsTypeArr: ['50','60','70'],
+			tempPrpsType : false,
 		};
 	},
 	computed: {
@@ -61,11 +64,16 @@ export default {
 		}, 
  
 
+		isTempPrpsType(event){
+			if(this.tempPrpsTypeArr.includes(event.target.value)) {this.tempPrpsType = true}
+			else{ this.tempPrpsType = false};
+		},
+
 		checkAuthPrpsType(prpsTypelist){
-			const authCheckArr =['50','60','70']; // 업무혁신,품질개선,원가절감 - 관리직만 선택 가능
+			// 업무혁신,품질개선,원가절감 - 관리직만 선택 가능
 			const empType = SessionUtil.getUserInfo().empType;
 			prpsTypelist.forEach(e => {		
-				if(empType != '1' && authCheckArr.includes(e.cdVal)){
+				if(empType != '1' && this.tempPrpsTypeArr.includes(e.cdVal)){
 					e.show = false;
 				}else{
 					e.show = true;
@@ -167,12 +175,31 @@ export default {
 				...obj,
 			};
 		},
+
+		changeNull(){
+			const p = this.proposal;
+			
+			if (!p.place1Cd) {
+				p.place1Cd = ' ';
+			}
+			if (!p.place2Cd) {
+				p.place2Cd = ' ';
+			}
+			if (!p.placeDetail.trim()) {
+				p.placeDetail = ' ';
+			} 
+			if (!p.content.trim()) {
+				p.content = ' ';
+			} 
+		},
 		// 등록
 		async save() {
 			if (!this.validateForm()) return;
 
 			const b = confirm('등록하시겠습니까?');
 			if (!b) return;
+
+			if (this.tempPrpsType) this.changeNull();
 
 			this.proposal.contactNumber =
 				'' + this.ui.tel1 + this.ui.tel2 + this.ui.tel3;
@@ -197,6 +224,13 @@ export default {
 			for (const file of this.images) {
 				try {
 					formData.append('images', await imageCompression(file, options));
+				} catch (error) {
+					console.log(error);
+				}
+			}
+			for (const file of this.attechFiles) {
+				try {
+					formData.append('attechFiles', file);
 				} catch (error) {
 					console.log(error);
 				}
@@ -233,7 +267,8 @@ export default {
 		validateForm() {
 			const p = this.proposal;
 			let b = true;
-
+			
+			
 			if (!p.userId || !p.userNm.trim()) {
 				this.alert('신고자를 입력해 주세요.');
 				b = false;
@@ -250,31 +285,44 @@ export default {
 			} else if (!p.prpsTypeCd) {
 				this.alert('신고유형을 선택해 주세요.');
 				b = false;
-			} else if (!p.place1Cd) {
-				this.alert('장소를 선택해 주세요.');
-				b = false;
-			} else if (!p.place2Cd) {
-				this.alert('라인을 선택해 주세요.');
-				b = false;
-			} else if (!p.placeDetail.trim()) {
-				this.alert('상세장소를 입력해 주세요.');
-				b = false;
-			} else if (!p.title.trim()) {
-				this.alert('제목을 입력해 주세요.');
-				b = false;
-			} else if (!p.content.trim()) {
-				this.alert('신고사항을 입력해 주세요.');
-				b = false;
-			} else if (!this.images.length) {
-				this.alert('신고사진을 등록해 주세요.');
-				b = false;
-			} else if (this.images.length > 2) {
-				this.alert('신고사진은 1~2장만 등록해 주세요.');
-				b = false;
-			} else if (this.ui.agreeYn !== 'Y') {
-				this.alert('개인정보 수집·이용에 동의해 주세요.');
-				document.getElementById('agreement').focus();
-				b = false;
+			}
+
+			if (!this.tempPrpsTypeArr.includes(p.prpsTypeCd)){
+				if (!p.place1Cd) {
+					this.alert('장소를 선택해 주세요.');
+					b = false;
+				} else if (!p.place2Cd) {
+					this.alert('라인을 선택해 주세요.');
+					b = false;
+				} else if (!p.placeDetail.trim()) {
+					this.alert('상세장소를 입력해 주세요.');
+					b = false;
+				} else if (!p.title.trim()) {
+					this.alert('제목을 입력해 주세요.');
+					b = false;
+				} else if (!p.content.trim()) {
+					this.alert('신고사항을 입력해 주세요.');
+					b = false;
+				} else if (!this.images.length) {
+					this.alert('신고사진을 등록해 주세요.');
+					b = false;
+				} else if (this.images.length > 2) {
+					this.alert('신고사진은 1~2장만 등록해 주세요.');
+					b = false;
+				} else if (this.ui.agreeYn !== 'Y') {
+					this.alert('개인정보 수집·이용에 동의해 주세요.');
+					document.getElementById('agreement').focus();
+					b = false;
+				}
+
+			} else{
+				if (!p.title.trim()) {ㅣ
+					this.alert('제목을 입력해 주세요.');
+					b = false;
+				}else if (this.attechFiles == null || this.attechFiles.length < 1) {
+					this.alert('첨부파일을 등록해주세요.');
+					b = false;
+				}
 			}
 
 			return b;
@@ -286,8 +334,19 @@ export default {
 			}
 			this.images = files;
 		},
+		onSelectedAttechFiles(event) {
+			const files = event.files;
+			if (files.length > 5) {
+				this.alert('파일 첨부는 5개 이하까지만 가능합니다.');
+			}
+			this.attechFiles = files;
+		},
 		onRemoveTemplatingFile(files, removeFileCallback, i) {
 			this.images = files;
+			removeFileCallback(i);
+		},
+		onRemoveTemplatingFile(files, removeFileCallback, i) {
+			this.attechFiles = files;
 			removeFileCallback(i);
 		},
 		onSelectedActionImages(event) {
@@ -411,6 +470,7 @@ export default {
 												name="prpsTypeCd"
 												:value="item.cdVal"
 												:input-id="'prpsTypeCd_' + item.cdVal"
+												@change="isTempPrpsType"
 											/>
 											<label
 												:for="'prpsTypeCd_' + item.cdVal"
@@ -451,7 +511,7 @@ export default {
 							</td>
 						</tr>
 						<tr>
-							<th>상세장소 <b>*</b></th>
+							<th>상세장소 <b v-show="!this.tempPrpsType">*</b></th>
 							<td colspan="3">
 								<PInputText
 									v-model="proposal.placeDetail"
@@ -475,7 +535,7 @@ export default {
 							</td>
 						</tr>
 						<tr>
-							<th>신고사항 <b>*</b></th>
+							<th>신고사항 <b v-show="!this.tempPrpsType">*</b></th>
 							<td colspan="3">
 								<PTextarea
 									v-model="proposal.content"
@@ -493,7 +553,7 @@ export default {
 						</tr>
 						<tr>
 							<th>
-								신고사진 <b>*</b>
+								신고사진 <b v-show="!this.tempPrpsType">*</b>
 								<br />
 								&nbsp;(1~2장)
 							</th>
@@ -518,6 +578,42 @@ export default {
 												class="p-button-text p-button-secondary p-button-rounded"
 												icon="pi pi-times"
 												style="display: block"
+												@click="
+													onRemoveTemplatingFile(files, removeFileCallback, i)
+												"
+											/>
+										</span>
+									</template>
+								</PFileUpload>
+							</td>
+						</tr>
+						<tr>
+							<th>
+								첨부 파일 <b v-show="this.tempPrpsType">*</b>
+								<br />
+								&nbsp;(문서)
+							</th>
+							<td colspan="3" class="attechFile">
+								<PFileUpload
+									name="attechFiles[]"
+									:multiple="true"
+									:max-file-size="10000000"
+									:file-limit="5"
+									choose-label="파일선택"
+									:show-upload-button="false"
+									:show-cancel-button="true"
+									:invalid-file-size-message="'{0}: 파일 크기가 너무 큽니다. {1} 이하 파일을 업로드해 주세요.'"
+									:invalid-file-limit-message="'파일은 {0}개까지만 업로드 가능합니다.'"
+									@select="onSelectedAttechFiles"
+									
+								>
+									<template #content="{ files, removeFileCallback }">
+										<span v-for="(file, i) in files" :key="i" style="width: 100%;display: flex;align-items: center;">
+											<i class="pi pi-file">&nbsp; <span style="text-decoration: underline;">{{ file.name }}</span></i> &nbsp;
+											<PButton
+												class="p-button-text p-button-secondary p-button-rounded"
+												icon="pi pi-times"
+												style="display: inline-flex;"
 												@click="
 													onRemoveTemplatingFile(files, removeFileCallback, i)
 												"

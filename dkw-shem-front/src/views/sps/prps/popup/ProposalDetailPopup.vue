@@ -864,6 +864,13 @@ export default {
 			}
 
 
+		},
+
+		//첨부파일 다운로드
+		async downloadAttechFile(files) {
+
+			this.doPost('/sps/api/proposal/downloadAttechFile.sp', files);
+			
 		}
 
 	},
@@ -961,6 +968,16 @@ export default {
 								<template v-for="(image, i) in item.images">
 									<PImage v-if="image.typeCd === '10'" :key="i"
 										:src="`/she_files/sps/images/${image.serverFileNm}`" alt="사진" preview />
+								</template>
+							</td>
+						</tr>
+						<tr>
+							<th>첨부파일</th>
+							<td colspan="5" class="report_table"
+								style="padding: 10px; max-height: 180px; overflow-y: auto">
+								<template v-for="(image, i) in item.images">
+									<i v-if="image.typeCd === '30' && image.deleteYn === 'N'" :key="i" class="pi pi-file">&nbsp; 
+										<a :href="`/sps/api/proposal/public/downloadAttechFile.sp?id=${image.proposalSeq}-${image.orderNo}`" style="text-decoration: underline; font-size: small;">{{ image.originFileNm }}</a></i> &nbsp;
 								</template>
 							</td>
 						</tr>

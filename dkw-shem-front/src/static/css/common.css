@@ -3008,3 +3008,31 @@ table tr td {
 .heart.active .fa-heart-o:before {
     background: #0C234F url('../img/custom/ic_heart.png') no-repeat center center;
 }
+
+.attechFile .p-fileupload-content {
+    height: auto !important;
+    max-height: 200px;
+    overflow: auto;
+    display: grid;
+    
+}
+
+.attechFileU .p-fileupload-content {
+    height: auto !important;
+    max-height: 200px;
+    overflow: auto;
+    display: grid;
+    border-bottom : 0px;
+}
+
+.attechFileList{
+    padding: 2rem 1rem;
+    border-style: solid;
+    border-color: #dedede;
+    border: 1px solid #dedede;
+    /* border-width: 0px 1px 1px 1px ; */
+    border-top: 0px;
+    color: #495057;
+    border-bottom-right-radius: 3px;
+    border-bottom-left-radius: 3px;
+}
