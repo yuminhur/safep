@@ -19,7 +19,8 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
     public static String[] AUTH_SKIP_URIS = new String[]{
             "/common/v1/heartbeat",
             "/ses/download/excel",    // 로그인
-            "/api/public/**"
+            "/api/public/**",
+            "/sps/api/proposal/public/**"
     };
 
     @Autowired

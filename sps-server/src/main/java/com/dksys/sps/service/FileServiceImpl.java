@@ -39,7 +39,7 @@ public class FileServiceImpl implements FileService {
     @Value("${upload.path.files}")
     private String FILES_PATH;
     
-    public List<Map<String, Object>> uploadFiles(MultipartFile[] files) throws BizException {
+    public List<Map<String, Object>> uploadFiles_old(MultipartFile[] files) throws BizException {
     	
     	 List<Map<String, Object>> returnList = new ArrayList<>();
 
@@ -183,6 +183,63 @@ public class FileServiceImpl implements FileService {
             //map.put("serverFileNm", ymd + File.separator + fileNm);
             map.put("serverFileNm", ymd + '/' + fileNm);
             map.put("originalFilename", originalFilename);  
+            
+            returnList.add(map);
+            i++;
+        }
+
+        return returnList;
+    }
+    
+    // 파일 업로드
+    public List<Map<String, Object>> uploadFiles(MultipartFile[] attechFiles) throws BizException {
+        List<Map<String, Object>> returnList = new ArrayList<>();
+
+        LocalDateTime now = LocalDateTime.now(ZoneId.of("Asia/Seoul"));
+        DateTimeFormatter ymdFormatter = DateTimeFormatter.ofPattern("yyyyMMdd");
+        String ymd = now.format(ymdFormatter);
+        String dir = IMAGES_PATH + File.separator + ymd;
+  
+        // parent directory를 찾는다.
+        Path directory = Paths.get(dir).toAbsolutePath().normalize(); 
+       
+        
+        try {
+            // directory 해당 경로까지 디렉토리를 모두 만든다.
+            Files.createDirectories(directory);
+        } catch (IOException e) {
+            log.error("파일 저장 중 오류가 발생하였습니다1.", e);
+            throw new BizException("ECOM999", new String[]{"파일 저장 중 오류가 발생하였습니다."});
+        }
+
+        int i = 1;
+        for (MultipartFile file : attechFiles) {
+           
+       	 	String originalFilename = file.getOriginalFilename(); 
+
+            DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyyMMdd_HHmm");
+            String nowText = now.format(dtf);
+            // 저장 파일명
+            String uuid = UUID.randomUUID().toString().substring(0, 8);
+            String extension = originalFilename.substring(originalFilename.lastIndexOf(".") + 1);
+            String fileNm = nowText + "_" + uuid + "." + extension;
+
+            Path targetPath = directory.resolve(fileNm).normalize();
+            Assert.state(!Files.exists(targetPath), fileNm + " File already exists.");
+
+   	 		try {
+   	 				file.transferTo(new File(targetPath.toString()));
+
+            } catch (IOException e) {
+                log.error("파일 저장 중 오류가 발생하였습니다2.", e);
+                throw new BizException("ECOM999", new String[]{"파일 저장 중 오류가 발생하였습니다."});
+            }
+
+            Map<String, Object> map = new HashMap<>();
+            map.put("orderNo", i);
+            map.put("serverFilePath", IMAGES_PATH);
+            map.put("serverFileNm", ymd + '/' + fileNm);
+            map.put("originFileNm", originalFilename);
             
             returnList.add(map);
             i++;

@@ -12,29 +12,24 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 
-import org.springframework.core.io.FileUrlResource;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.UrlResource;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-import org.springframework.web.util.UriUtils;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.io.OutputStream;
-import java.net.MalformedURLException;
-import java.nio.charset.StandardCharsets;
+import java.net.URLEncoder;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.servlet.http.HttpServletResponse;
 
 @Log4j2
 @RequiredArgsConstructor
@@ -182,7 +177,8 @@ public class PrpsApiController {
 
 	@PostMapping(value = "register.sp")
 	public ApiRtnMsg<Map<String, Object>> register(@RequestParam Map<String, Object> paramMap,
-			@RequestPart MultipartFile[] images, @RequestPart MultipartFile[] actionImages) throws BizException {
+			@RequestPart MultipartFile[] images, @RequestPart MultipartFile[] actionImages,
+			 @RequestPart MultipartFile[] attechFiles) throws BizException {
 
 		SessionVO session = GEUtil.getSessionVO();
 
@@ -218,7 +214,8 @@ public class PrpsApiController {
 
 		log.debug("#### 신고 등록 paramMap: \n{}", paramMap);
 
-		this.service.register(paramMap, images, actionImages);
+		//this.service.register(paramMap, images, actionImages);
+		this.service.register(paramMap, images, actionImages, attechFiles);
 
 		ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
 		return rtnMsg;
@@ -227,7 +224,8 @@ public class PrpsApiController {
 	
 	@PostMapping(value = "updater.sp")
 	public ApiRtnMsg<Map<String, Object>> updater(@RequestParam Map<String, Object> paramMap,
-			@RequestPart MultipartFile[] images, @RequestPart MultipartFile[] actionImages) throws BizException {
+			@RequestPart MultipartFile[] images, @RequestPart MultipartFile[] actionImages,
+			@RequestPart MultipartFile[] newAttechFiles) throws BizException { //, @RequestParam("removeAttechFiles") Map<String, Object> removeAttechFiles
 
 		SessionVO session = GEUtil.getSessionVO();
 
@@ -263,7 +261,7 @@ public class PrpsApiController {
 
 		log.debug("#### 신고 등록 paramMap: \n{}", paramMap);
 
-		this.service.updater(paramMap, images, actionImages);
+		this.service.updater(paramMap, images, actionImages,newAttechFiles);
 
 		ApiRtnMsg<Map<String, Object>> rtnMsg = new ApiRtnMsg<>();
 		return rtnMsg;
@@ -456,6 +454,37 @@ public class PrpsApiController {
 		rtnMap.put("statusList", this.service.getOrgStepStatusByPlace1Cd(paramMap));
 		rtnMsg.setRtnData(rtnMap);
 		return rtnMsg;
+	}
+	
+	// 첨부파일 다운로드
+	@GetMapping("/public/downloadAttechFile.sp")
+	public ResponseEntity<Resource> downloadAttechFile(@RequestParam String id) throws BizException {
+		
+		String pSeq = id.split("-")[0];
+		String orderNo = id.split("-")[1];
+		
+		Map<String, Object> paramMap = new HashMap<>();
+		paramMap.put("proposalSeq", pSeq);
+		paramMap.put("orderNo", orderNo);
+		
+		Map<String, Object> resultMap = this.service.downloadAttechFile(paramMap);
+		Path filePath = Paths.get(resultMap.get("serverFilePath")+"/"+resultMap.get("serverFileNm"));
+	    try {
+	    	
+		      Resource resource = new UrlResource(filePath.toUri());
+		      if (resource.exists() == false || resource.isFile() == false) {
+		        throw new Exception("file not found : " + filePath.toString());
+		      }
+		      
+		      String filename = URLEncoder.encode(resultMap.get("originFileNm").toString(), "UTF-8").replaceAll("\\+", "%20");
+				return ResponseEntity.ok()
+	                    .contentType(MediaType.APPLICATION_OCTET_STREAM)
+	                    .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; fileName=\"" + filename + "\";")
+	                    .body(resource);
+				
+	    }  catch (Exception e) {
+		      throw new RuntimeException("다운로드 실패 : " + filePath.toString());
+	    }
 	}
 
 }

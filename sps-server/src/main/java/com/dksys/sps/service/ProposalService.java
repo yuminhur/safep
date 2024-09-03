@@ -16,10 +16,12 @@ public interface ProposalService {
 
     Map<String, String> getAppInfo();
 
-    void register(Map<String, Object> paramMap, MultipartFile[] images, MultipartFile[] actionImages) throws BizException;
-   
+    //void register(Map<String, Object> paramMap, MultipartFile[] images, MultipartFile[] actionImages) throws BizException;
+    void register(Map<String, Object> paramMap, MultipartFile[] images, MultipartFile[] actionImages, MultipartFile[] attechFiles) throws BizException;
+    
     //게시글 수정
-    void updater(Map<String, Object> paramMap, MultipartFile[] images, MultipartFile[] actionImages) throws BizException;
+    //void updater(Map<String, Object> paramMap, MultipartFile[] images, MultipartFile[] actionImages) throws BizException;
+    void updater(Map<String, Object> paramMap, MultipartFile[] images, MultipartFile[] actionImages, MultipartFile[] newAttechFiles) throws BizException;
 
     //파일 다운로드
  	Map<String, Object> getFileInfo(Map<String, Object> paramMap) throws BizException;
@@ -81,5 +83,7 @@ public interface ProposalService {
     Map<String, Object> getWorkAreaStepStatus(Map<String, Object> paramMap) throws BizException;
 
     List<Map<String, Object>> getOrgStepStatusByPlace1Cd(Map<String, Object> paramMap) throws BizException;
+    
+    Map<String, Object> downloadAttechFile(Map<String, Object> paramMap) throws BizException;
 
 }

@@ -283,9 +283,16 @@
 
 	<insert id="registerImage">
 		INSERT INTO SHEM_SAFETY.PROPOSAL_IMAGE (
-			PROPOSAL_SEQ, TYPE_CD, ORDER_NO, SERVER_FILE_PATH, SERVER_FILE_NM, CREATE_ID
+			PROPOSAL_SEQ, TYPE_CD, ORDER_NO, SERVER_FILE_PATH, SERVER_FILE_NM, CREATE_ID,ORIGIN_FILE_NM,DELETE_YN
 		) VALUES (
-			#{proposalSeq}, #{typeCd}, #{orderNo}, #{serverFilePath}, #{serverFileNm}, #{sessionUserId}
+			#{proposalSeq}, #{typeCd}, 
+			<choose> 
+				<when test="isAddFile"> (select max(order_no) + #{orderNo} from SHEM_SAFETY.PROPOSAL_IMAGE
+					where PROPOSAL_SEQ = #{proposalSeq} and TYPE_CD = '30'), </when>
+				<otherwise> #{orderNo}, </otherwise>
+			</choose> 
+			#{serverFilePath}, #{serverFileNm}, #{sessionUserId}
+			,#{originFileNm},'N'
 		)
 	</insert>
 	
@@ -337,6 +344,15 @@
 
 	<delete id="deleteImage">
 		DELETE FROM SHEM_SAFETY.PROPOSAL_IMAGE WHERE PROPOSAL_SEQ = #{proposalSeq} AND TYPE_CD = #{typeCd}
+	</delete>
+	
+	<!--신고 수정 첨부파일-->
+	<delete id="deleterAttechFiles">
+		DELETE FROM SHEM_SAFETY.PROPOSAL_IMAGE 
+		WHERE	PROPOSAL_SEQ = #{proposalSeq} AND TYPE_CD = '30' AND 
+				<foreach item="no" collection="removeAttechFiles" open="ORDER_NO IN (" separator="," close=")">
+					${no}
+				</foreach>
 	</delete>
 
 	<!-- 나의 신고 현황 > 진행스텝 현황 조회 -->
@@ -904,9 +920,11 @@
 				TYPE_CD,
 				ORDER_NO,
 				SERVER_FILE_PATH,
-				SERVER_FILE_NM
+				SERVER_FILE_NM,
+				ORIGIN_FILE_NM,
+				DELETE_YN
 		FROM 	SHEM_SAFETY.PROPOSAL_IMAGE I
-		WHERE	I.PROPOSAL_SEQ = #{proposalSeq}
+		WHERE	I.PROPOSAL_SEQ = #{proposalSeq} AND I.DELETE_YN='N'
 		ORDER BY I.TYPE_CD, I.ORDER_NO
 	</select>
 
@@ -1022,7 +1040,7 @@
 				  ORDER_NO,
 				  SERVER_FILE_PATH,
 				  SERVER_FILE_NM
-		FROM 	SHEM_SAFETY.PROPOSAL_IMAGE I
+		FROM 	SHEM_SAFETY.PROPOSAL_IMAGE I AND I.DELETE_YN='N'
 		WHERE	I.PROPOSAL_SEQ = #{proposalSeq}
 		ORDER BY I.TYPE_CD, I.ORDER_NO
 	</select>

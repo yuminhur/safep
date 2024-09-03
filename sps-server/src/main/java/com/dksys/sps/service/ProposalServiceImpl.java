@@ -2,42 +2,25 @@ package com.dksys.sps.service;
 
 import com.dksys.sps.exception.BizException;
 
-import java.io.BufferedInputStream;
-import java.io.BufferedOutputStream;
 import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.IOException;
 import java.io.InputStreamReader;
-import java.io.OutputStream;
 import java.io.UnsupportedEncodingException;
-import java.net.MalformedURLException;
 import java.net.URL;
 import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
 import javax.annotation.Resource;
-import javax.servlet.http.HttpServletResponse;
 
-import org.apache.commons.io.FileUtils;
 import org.mybatis.spring.SqlSessionTemplate;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.core.io.FileUrlResource;
-import org.springframework.core.io.UrlResource;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
-import org.springframework.web.util.UriUtils;
 
-import com.dksys.sps.exception.BizException;
 import com.dksys.sps.util.EncryptUtil;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
@@ -288,8 +271,8 @@ public class ProposalServiceImpl implements ProposalService {
 
 	// 신고 등록
 	@Override
-	public void register(Map<String, Object> paramMap, MultipartFile[] images, MultipartFile[] actionImages)
-			throws BizException {
+	public void register(Map<String, Object> paramMap, MultipartFile[] images, MultipartFile[] actionImages,
+			MultipartFile[] attechFiles)throws BizException {
 		String place1Cd = (String) paramMap.get("place1Cd");
 		String orgId = (String) paramMap.get("orgId");
 
@@ -352,6 +335,16 @@ public class ProposalServiceImpl implements ProposalService {
 				dao.insert("proposal.registerImage", map);
 			}
 		}
+		if (attechFiles != null && attechFiles.length > 0) {
+			List<Map<String, Object>> fileList = this.fileService.uploadFiles(attechFiles);
+			for (Map<String, Object> map : fileList) {
+				map.put("proposalSeq", seq);
+				map.put("typeCd", "30");
+				map.put("userId", paramMap.get("userId"));
+
+				dao.insert("proposal.registerImage", map);
+			}
+		}
 
 		boolean isAction = "Y".equals((String) paramMap.get("selfActionYn"));
 		if (isAction) {
@@ -371,7 +364,7 @@ public class ProposalServiceImpl implements ProposalService {
 	
 	// 신고 수정
 		@Override
-		public void updater(Map<String, Object> paramMap, MultipartFile[] images, MultipartFile[] actionImages)
+		public void updater(Map<String, Object> paramMap, MultipartFile[] images, MultipartFile[] actionImages,MultipartFile[] newAttechFiles)
 				throws BizException {
 			String place1Cd = (String) paramMap.get("place1Cd");
 			String orgId = (String) paramMap.get("orgId");
@@ -441,6 +434,32 @@ public class ProposalServiceImpl implements ProposalService {
 				}
 			}
 
+			if(paramMap.containsKey("removeAttechFiles")) {
+					List<Integer> numList = new ArrayList<Integer>();
+					String[] splitStr = paramMap.get("removeAttechFiles").toString().split(",");
+					for(int i=0; i<splitStr.length; i++){
+						numList.add(Integer.parseInt(splitStr[i]));
+					}
+					
+					Map<String, Object> paramList = new HashMap<>();
+					paramList.put("proposalSeq", paramMap.get("proposalSeq"));
+					paramList.put("removeAttechFiles", numList);
+					this.dao.delete("proposal.deleterAttechFiles", paramList);
+				
+			}
+
+			if (newAttechFiles != null && newAttechFiles.length > 0) {
+				List<Map<String, Object>> fileList = this.fileService.uploadFiles(newAttechFiles);
+				for (Map<String, Object> map : fileList) {
+					map.put("proposalSeq", paramMap.get("proposalSeq"));
+					map.put("typeCd", "30");
+					map.put("userId", paramMap.get("userId"));
+					map.put("isAddFile", true);
+
+					dao.insert("proposal.registerImage", map);
+				}
+			}
+			
 			boolean isAction = "Y".equals((String) paramMap.get("selfActionYn"));
 			if (isAction) {
 				if (actionImages != null && actionImages.length > 0) {
@@ -908,4 +927,17 @@ public class ProposalServiceImpl implements ProposalService {
 		return this.dao.selectList("proposal.getOrgStepStatusByPlace1Cd", paramMap);
 	}
 
+	//다운로드 첨부파일 조회
+	@Override
+	public Map<String, Object> downloadAttechFile(Map<String, Object> paramMap) throws BizException {
+		
+		List<Map<String, Object>> list = this.dao.selectList("proposal.getImages", paramMap);
+		Map<String, Object> fileMap = new HashMap<>();
+		for (Map<String, Object> map: list) {
+			if(!map.get("typeCd").toString().equals("30")) continue;
+			if(map.get("orderNo").toString().equals(paramMap.get("orderNo").toString())) fileMap = map;
+		};
+		
+		return fileMap;
+	}
 }

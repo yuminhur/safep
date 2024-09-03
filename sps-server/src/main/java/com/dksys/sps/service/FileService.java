@@ -10,6 +10,7 @@ public interface FileService {
 
     List<Map<String, Object>> uploadImages(MultipartFile[] images) throws BizException;
     
-    List<Map<String, Object>> uploadFiles(MultipartFile[] files) throws BizException;
+    //List<Map<String, Object>> uploadFiles(MultipartFile[] files) throws BizException;
+    List<Map<String, Object>> uploadFiles(MultipartFile[] attechFiles) throws BizException;
 
 }
