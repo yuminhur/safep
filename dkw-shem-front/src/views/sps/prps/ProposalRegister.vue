@@ -65,6 +65,8 @@ export default {
  
 
 		isTempPrpsType(event){
+			console.log('event.target.value',event.target.value);
+			console.log('this.tempPrpsTypeArr.includes(event.target.value)',this.tempPrpsTypeArr.includes(event.target.value));
 			if(this.tempPrpsTypeArr.includes(event.target.value)) {this.tempPrpsType = true}
 			else{ this.tempPrpsType = false};
 		},
