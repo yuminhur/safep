@@ -192,8 +192,8 @@ export default {
 				p.content = '-';
 			} 
 			console.log("["+p.placeDetail+'] / ['+p.content+"]");
-			console.log('tempPrpsType',tempPrpsType);
-			console.log('tempPrpsTypeArr',tempPrpsTypeArr);
+			console.log('tempPrpsType2',this.tempPrpsType);
+			console.log('tempPrpsTypeArr2',this.tempPrpsTypeArr);
 		},
 		// 등록
 		async save() {
@@ -201,7 +201,8 @@ export default {
 
 			const b = confirm('등록하시겠습니까?');
 			if (!b) return;
-
+			console.log('tempPrpsType1',this.tempPrpsType);
+			console.log('tempPrpsTypeArr1',this.tempPrpsTypeArr);
 			if (this.tempPrpsType) this.changeNull();
 
 			this.proposal.contactNumber =
