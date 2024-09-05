@@ -192,7 +192,7 @@ export default {
 				comOrgId: this.userInfo.comOrgId,
 			};
 
-			 console.log("p=" + JSON.stringify(p));
+			 //console.log("p=" + JSON.stringify(p));
 			this.doPost('/sps/api/proposal/getList.sp', p).then(
 				(response) => {
 

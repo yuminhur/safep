@@ -191,6 +191,9 @@ export default {
 			if (!p.content.trim()) {
 				p.content = '-';
 			} 
+			console.log("["+p.placeDetail+'] / ['+p.content+"]");
+			console.log('tempPrpsType',tempPrpsType);
+			console.log('tempPrpsTypeArr',tempPrpsTypeArr);
 		},
 		// 등록
 		async save() {
