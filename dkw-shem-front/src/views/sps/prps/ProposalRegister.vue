@@ -68,11 +68,9 @@ export default {
 			
 			if(this.tempPrpsTypeArr.includes(value)) {
 				this.tempPrpsType = true
-				console.log('this.tempPrpsType',this.tempPrpsType);
 			}
 			else{ 
 				this.tempPrpsType = false
-				console.log('this.tempPrpsType',this.tempPrpsType);
 			};
 		},
 
@@ -198,9 +196,6 @@ export default {
 			if (!p.content.trim()) {
 				p.content = '-';
 			} 
-			console.log("["+p.placeDetail+'] / ['+p.content+"]");
-			console.log('tempPrpsType2',this.tempPrpsType);
-			console.log('tempPrpsTypeArr2',this.tempPrpsTypeArr);
 		},
 		// 등록
 		async save() {
@@ -208,8 +203,7 @@ export default {
 
 			const b = confirm('등록하시겠습니까?');
 			if (!b) return;
-			console.log('tempPrpsType1',this.tempPrpsType);
-			console.log('tempPrpsTypeArr1',this.tempPrpsTypeArr);
+
 			if (this.tempPrpsType) this.changeNull();
 
 			this.proposal.contactNumber =

@@ -75,11 +75,9 @@ export default {
 		isTempPrpsType(value){
 			if(this.tempPrpsTypeArr.includes(value)) {
 				this.tempPrpsType = true
-				console.log('this.tempPrpsType',this.tempPrpsType);
 			}
 			else{ 
 				this.tempPrpsType = false
-				console.log('this.tempPrpsType',this.tempPrpsType);
 			};
 		},
 
@@ -398,7 +396,6 @@ export default {
 				if(element.orderNo == file.orderNo){
 					this.attechFiles.splice(index,1);
 					this.removeAttechFiles.push(file.orderNo);
-					console.log('this.removeAttechFiles',this.removeAttechFiles);
 				}
 
 			} );
