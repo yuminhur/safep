@@ -73,8 +73,14 @@ export default {
  
 		},
 		isTempPrpsType(value){
-			if(this.tempPrpsTypeArr.includes(value)) {this.tempPrpsType = true}
-			else{ this.tempPrpsType = false};
+			if(this.tempPrpsTypeArr.includes(value)) {
+				this.tempPrpsType = true
+				console.log('this.tempPrpsType',this.tempPrpsType);
+			}
+			else{ 
+				this.tempPrpsType = false
+				console.log('this.tempPrpsType',this.tempPrpsType);
+			};
 		},
 
 		checkAuthPrpsType(prpsTypelist){
