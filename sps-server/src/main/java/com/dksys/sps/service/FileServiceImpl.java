@@ -233,8 +233,10 @@ public class FileServiceImpl implements FileService {
    	 		try {
 	   	 		log.error("파일 저장 경로--->"+ dir + '/' + fileNm);
 	   	 				//file.transferTo(new File(targetPath.toString()));
-	   	 		Path path = Paths.get(targetPath.toString()).toAbsolutePath();
-	   	 		file.transferTo(path.toFile());
+	   	 		//Path path = Paths.get(targetPath.toString()).toAbsolutePath();
+	   	 		//file.transferTo(path.toFile());
+	   	 		File saveFile = new File(targetPath.toFile().getAbsolutePath(), fileNm);
+	   	 		file.transferTo(saveFile);
 
             } catch (IOException e) {
                 log.error("파일 저장 중 오류가 발생하였습니다2.", e);
