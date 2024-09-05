@@ -231,8 +231,9 @@ public class FileServiceImpl implements FileService {
             Assert.state(!Files.exists(targetPath), fileNm + " File already exists.");
 
    	 		try {
-   	 		log.error("파일 저장 경로--->"+ targetPath.toString());
-   	 				file.transferTo(new File(targetPath.toString()));
+   	 		log.error("파일 저장 경로--->"+ dir + '/' + fileNm);
+   	 				//file.transferTo(new File(targetPath.toString()));
+   	 				file.transferTo(new File(dir + '/' + fileNm));
 
             } catch (IOException e) {
                 log.error("파일 저장 중 오류가 발생하였습니다2.", e);
