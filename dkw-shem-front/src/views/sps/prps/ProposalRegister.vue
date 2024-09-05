@@ -478,7 +478,7 @@ export default {
 												name="prpsTypeCd"
 												:value="item.cdVal"
 												:input-id="'prpsTypeCd_' + item.cdVal"
-												@change="isTempPrpsType"
+												@click="isTempPrpsType"
 											/>
 											<label
 												:for="'prpsTypeCd_' + item.cdVal"

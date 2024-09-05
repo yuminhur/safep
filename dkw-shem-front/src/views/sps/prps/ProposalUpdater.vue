@@ -351,7 +351,10 @@ export default {
 					b = false;
 				}
 			}else{
-				if (!p.title.trim()) {ㅣ
+				if (!p.place1Cd) {
+					this.alert('장소를 선택해 주세요.');
+					b = false;
+				}else if (!p.title.trim()) {
 					this.alert('제목을 입력해 주세요.');
 					b = false;
 				}else if ((this.attechFiles == null && this.attechFiles.length < 1) 
@@ -518,7 +521,7 @@ export default {
 											name="prpsTypeCd"
 											:value="item.cdVal"
 											:input-id="'prpsTypeCd_' + item.cdVal"
-											@change="isTempPrpsType"
+											@click="isTempPrpsType"
 											/>
 										<label
 											:for="'prpsTypeCd_' + item.cdVal"
