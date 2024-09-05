@@ -180,16 +180,16 @@ export default {
 			const p = this.proposal;
 			
 			if (!p.place1Cd) {
-				p.place1Cd = ' ';
+				p.place1Cd = '-';
 			}
 			if (!p.place2Cd) {
-				p.place2Cd = ' ';
+				p.place2Cd = '-';
 			}
 			if (!p.placeDetail.trim()) {
-				p.placeDetail = ' ';
+				p.placeDetail = '-';
 			} 
 			if (!p.content.trim()) {
-				p.content = ' ';
+				p.content = '-';
 			} 
 		},
 		// 등록
