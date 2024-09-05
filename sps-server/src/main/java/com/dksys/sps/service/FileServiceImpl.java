@@ -1,5 +1,6 @@
 package com.dksys.sps.service;
 
+import com.dksys.sps.util.XUtil;
 import com.dksys.sps.exception.BizException;
 import lombok.extern.log4j.Log4j2;
 import org.imgscalr.Scalr;
@@ -168,6 +169,7 @@ public class FileServiceImpl implements FileService {
            try {
                 //File img = new File(dir + File.separator + fileNm);
                 File img = new File(dir + '/' + fileNm);
+                log.error("파일 저장 경로--->"+ dir + '/' + fileNm);
                 ImageIO.write(bufferedImage, "jpg", img);
              
                 
@@ -194,12 +196,13 @@ public class FileServiceImpl implements FileService {
     // 파일 업로드
     public List<Map<String, Object>> uploadFiles(MultipartFile[] attechFiles) throws BizException {
         List<Map<String, Object>> returnList = new ArrayList<>();
+        final String SYS_DIV = System.getProperty("spring.profiles.active");
+        System.out.println(SYS_DIV);
 
         LocalDateTime now = LocalDateTime.now(ZoneId.of("Asia/Seoul"));
         DateTimeFormatter ymdFormatter = DateTimeFormatter.ofPattern("yyyyMMdd");
         String ymd = now.format(ymdFormatter);
         String dir = IMAGES_PATH + File.separator + ymd;
-  
         // parent directory를 찾는다.
         Path directory = Paths.get(dir).toAbsolutePath().normalize(); 
        
@@ -228,6 +231,7 @@ public class FileServiceImpl implements FileService {
             Assert.state(!Files.exists(targetPath), fileNm + " File already exists.");
 
    	 		try {
+   	 		log.error("파일 저장 경로--->"+ targetPath.toString());
    	 				file.transferTo(new File(targetPath.toString()));
 
             } catch (IOException e) {
