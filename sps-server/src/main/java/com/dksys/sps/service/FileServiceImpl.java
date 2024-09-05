@@ -231,14 +231,8 @@ public class FileServiceImpl implements FileService {
             Assert.state(!Files.exists(targetPath), fileNm + " File already exists.");
 
    	 		try {
-   	 			///WAS/JEUS/jeus8/domains/SHEM_domain/servers/DEV_SHEM_SAFETY/.workspace/deployed/dev_shem_safety.war/dev_shem_safety_war___/tempdir
 	   	 		log.error("파일 저장 경로--->"+ targetPath.toString());
-	   	 				//file.transferTo(new File(targetPath.toString()));
-	   	 		//Path path = Paths.get(targetPath.toString()).toAbsolutePath();
-	   	 		//file.transferTo(path.toFile());
-	   	 		File saveFile = new File(targetPath.toFile().getAbsolutePath(), fileNm);
 	   	 		file.transferTo(targetPath);
-	   	 	//FileWriter fis = new FileWriter(saveFile);
 
             } catch (IOException e) {
                 log.error("파일 저장 중 오류가 발생하였습니다2.", e);
