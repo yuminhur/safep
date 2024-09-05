@@ -72,8 +72,8 @@ export default {
 
  
 		},
-		isTempPrpsType(event){
-			if(this.tempPrpsTypeArr.includes(event.target.value)) {this.tempPrpsType = true}
+		isTempPrpsType(value){
+			if(this.tempPrpsTypeArr.includes(value)) {this.tempPrpsType = true}
 			else{ this.tempPrpsType = false};
 		},
 
@@ -521,7 +521,7 @@ export default {
 											name="prpsTypeCd"
 											:value="item.cdVal"
 											:input-id="'prpsTypeCd_' + item.cdVal"
-											@click="isTempPrpsType"
+											@click="isTempPrpsType(item.cdVal)"
 											/>
 										<label
 											:for="'prpsTypeCd_' + item.cdVal"

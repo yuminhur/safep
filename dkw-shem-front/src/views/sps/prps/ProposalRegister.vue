@@ -64,8 +64,8 @@ export default {
 		}, 
  
 
-		isTempPrpsType(event){
-			console.log('event.target.value',event.target.value);
+		isTempPrpsType(value){
+			console.log('event.target.value',value);
 			console.log('this.tempPrpsTypeArr.includes(event.target.value)',this.tempPrpsTypeArr.includes(event.target.value));
 			if(this.tempPrpsTypeArr.includes(event.target.value)) {this.tempPrpsType = true}
 			else{ this.tempPrpsType = false};
@@ -480,7 +480,7 @@ export default {
 												name="prpsTypeCd"
 												:value="item.cdVal"
 												:input-id="'prpsTypeCd_' + item.cdVal"
-												@click="isTempPrpsType"
+												@click="isTempPrpsType(item.cdVal)"
 											/>
 											<label
 												:for="'prpsTypeCd_' + item.cdVal"
