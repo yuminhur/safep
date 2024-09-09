@@ -19,6 +19,7 @@ import org.mybatis.spring.SqlSessionTemplate;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.dksys.sps.util.EncryptUtil;
@@ -271,6 +272,7 @@ public class ProposalServiceImpl implements ProposalService {
 
 	// 신고 등록
 	@Override
+	@Transactional
 	public void register(Map<String, Object> paramMap, MultipartFile[] images, MultipartFile[] actionImages,
 			MultipartFile[] attechFiles)throws BizException {
 		String place1Cd = (String) paramMap.get("place1Cd");
@@ -364,6 +366,7 @@ public class ProposalServiceImpl implements ProposalService {
 	
 	// 신고 수정
 		@Override
+		@Transactional
 		public void updater(Map<String, Object> paramMap, MultipartFile[] images, MultipartFile[] actionImages,MultipartFile[] newAttechFiles)
 				throws BizException {
 			String place1Cd = (String) paramMap.get("place1Cd");
@@ -434,7 +437,8 @@ public class ProposalServiceImpl implements ProposalService {
 				}
 			}
 
-			if(paramMap.containsKey("removeAttechFiles")) {
+			if(paramMap.containsKey("removeAttechFiles") && 
+					(!paramMap.getOrDefault("removeAttechFiles", "").equals(""))) {
 					List<Integer> numList = new ArrayList<Integer>();
 					String[] splitStr = paramMap.get("removeAttechFiles").toString().split(",");
 					for(int i=0; i<splitStr.length; i++){
