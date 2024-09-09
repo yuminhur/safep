@@ -634,7 +634,7 @@ export default {
 						</tr>
 						<!-- 조치완료 시 -->
 						<tr>
-							<th>자가조치<br />여부<b>*</b></th>
+							<th>자가조치<br />여부<b v-show="!this.tempPrpsType">*</b></th>
 							<td colspan="3">
 								<ul class="report_type">
 									<li>

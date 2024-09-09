@@ -105,7 +105,10 @@ export default {
 				(response) => {
 				 	if (response.data.rtnCd === '00') {
 						const item = response.data.rtnData.detail;
-						isTempPrpsType(item.cdVal);
+
+						this.isTempPrpsType(item.prpsTypeCd);
+						this.proposal.prpsTypeCd = item.prpsTypeCd;
+
 						this.proposal = item;
 						 this.proposal.images.forEach(e => {
 							if(e.typeCd==='10') this.images.push(e);
@@ -257,7 +260,7 @@ export default {
 				useWebWorker: true,
 			};
  
-			if (!this.tempPrpsType && this.images[0]["serverFileNm"] == undefined) {
+			if ((!this.tempPrpsType) && this.images[0]["serverFileNm"] == undefined) {
 					for (const file of this.images) {
 					try {
 						formData.append('images', await imageCompression(file, options));
@@ -565,7 +568,7 @@ export default {
 							</td>
 						</tr>
 						<tr>
-							<th>상세장소 <b>*</b></th>
+							<th>상세장소 <b v-show="!this.tempPrpsType">*</b></th>
 							<td colspan="3">
 								<PInputText
 									v-model="proposal.placeDetail"
@@ -589,7 +592,7 @@ export default {
 							</td>
 						</tr>
 						<tr>
-							<th>신고사항 <b>*</b></th>
+							<th>신고사항 <b v-show="!this.tempPrpsType">*</b></th>
 							<td colspan="3">
 								<PTextarea
 									v-model="proposal.content"
@@ -607,7 +610,7 @@ export default {
 						</tr>
 						<tr>
 							<th>
-								신고사진 <b>*</b>
+								신고사진 <b v-show="!this.tempPrpsType">*</b>
 								<br />
 								&nbsp;(1~2장)
 							</th>
@@ -647,7 +650,7 @@ export default {
 						</tr>
 						<tr rowspan="2">
 							<th rowspan="2">
-								첨부 파일 <b>*</b>
+								첨부 파일 <b v-show="this.tempPrpsType">*</b>
 								<br />
 								&nbsp;(문서)
 							</th>
@@ -699,7 +702,7 @@ export default {
 						</tr>
 						<!-- 조치완료 시 -->
 						<tr>
-							<th>자가조치<br />여부<b>*</b></th>
+							<th>자가조치<br />여부<b v-show="!this.tempPrpsType">*</b></th>
 							<td colspan="3">
 								<ul class="report_type">
 									<li>
