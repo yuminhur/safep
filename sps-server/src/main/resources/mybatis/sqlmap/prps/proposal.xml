@@ -287,8 +287,8 @@
 		) VALUES (
 			#{proposalSeq}, #{typeCd}, 
 			<choose> 
-				<when test="isAddFile"> (select max(order_no) + #{orderNo} from SHEM_SAFETY.PROPOSAL_IMAGE
-					where PROPOSAL_SEQ = #{proposalSeq} and TYPE_CD = '30'), </when>
+				<when test="isAddFile"> NVL((select max(NVL(ORDER_NO,0)) + #{orderNo} from SHEM_SAFETY.PROPOSAL_IMAGE
+					where PROPOSAL_SEQ = #{proposalSeq} and TYPE_CD = '30'),10 +  #{orderNo}), </when>
 				<otherwise> #{orderNo}, </otherwise>
 			</choose> 
 			#{serverFilePath}, #{serverFileNm}, #{sessionUserId}
