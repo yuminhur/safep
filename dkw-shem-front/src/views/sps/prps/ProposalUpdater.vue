@@ -105,6 +105,7 @@ export default {
 				(response) => {
 				 	if (response.data.rtnCd === '00') {
 						const item = response.data.rtnData.detail;
+						isTempPrpsType(item.cdVal);
 						this.proposal = item;
 						 this.proposal.images.forEach(e => {
 							if(e.typeCd==='10') this.images.push(e);
@@ -256,7 +257,7 @@ export default {
 				useWebWorker: true,
 			};
  
-			if (this.images[0]["serverFileNm"] == undefined) {
+			if (!this.tempPrpsType && this.images[0]["serverFileNm"] == undefined) {
 					for (const file of this.images) {
 					try {
 						formData.append('images', await imageCompression(file, options));
