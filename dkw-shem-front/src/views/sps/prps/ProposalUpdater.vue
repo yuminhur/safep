@@ -327,7 +327,7 @@ export default {
 				this.alert('신고유형을 선택해 주세요.');
 				b = false;
 			} 
-			if (!this.tempPrpsType){
+			if (!this.tempPrpsTypeArr.includes(p.prpsTypeCd)){
 				if (!p.place1Cd) {
 					this.alert('장소를 선택해 주세요.');
 					b = false;
