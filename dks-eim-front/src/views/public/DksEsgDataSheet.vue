@@ -362,7 +362,7 @@ export default {
 		// 카테고리 목록 조회
 		async getDataSheetInfo() {
 
-			console.log("this.userInfo.orgId==" +JSON.stringify(this.userInfo));
+			//console.log("this.userInfo.orgId==" +JSON.stringify(this.userInfo));
 
 
   			var url = window.location.href;
@@ -395,6 +395,7 @@ export default {
 						const files = response.data.rtnData.files;
 						const newIndexList = [];
  						indexList.forEach((row) => {
+							//console.log('row',row);
 							years.forEach((y) => {
 								const data = indexYears.find(
 									(iy) => iy.indexSeq === row.indexSeq && iy.year === y.year,
@@ -717,7 +718,6 @@ export default {
 						<tbody>			 
 							<template v-for="item in filteredIndexList">
 								<!---->
-
 								<tr
 									v-if="item.categorySeq === c.categorySeq" 
 									:key="item.indexSeq"
