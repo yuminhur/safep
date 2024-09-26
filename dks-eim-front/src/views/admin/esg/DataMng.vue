@@ -186,6 +186,8 @@ export default {
 			beforeYear: null,
 		 	resultDataList: [],
 
+			 isFinalUpload: false,
+
 		};
 	},
 	computed: {
@@ -1374,78 +1376,15 @@ export default {
 
 		},
 
-		//엑셀 업로드 시 결재 연동
 		openUploadDataApprPopup(){
 
-			var approvalForm = document.createElement('form');
+			var paramObj ={}; //보낼 데이터
 
-			let domain = 'https://irisdev.dongkuk.com/';
-			if (this.isDev) {
-				domain = 'https://irisdev.dongkuk.com/';
-				//domain = 'http://10.90.4.245:8080/';
-			} else {
-				domain = 'https://iris.dongkuk.com/';
-			}
-			 
- 			const url = `${domain}approval/legacy/goFormLink.do`;
+			paramObj.subject = "ESG"	//1. 문서제목
 
-			approvalForm.action =url;
-			approvalForm.id ="popForm";
-			approvalForm.name ="popForm";
-			approvalForm.method="POST";
-			approvalForm.target ="popForm";
-			document.body.appendChild(approvalForm);
+			paramObj.userId = this.userId;	//2. 기안자
 
-
-
-			var legacyKey = document.createElement("input");
-			var mode = document.createElement("input");	//1
-			var subject = document.createElement("input");	//2
-
-			var logonId = document.createElement("input");	//3
-			var legacyFormID = document.createElement("input");	//4
-			var dataType = document.createElement("input");	//5
-			var lang = document.createElement("input");	//6
-			var empno = document.createElement("input");
-			var bodyContext = document.createElement("input");	//7
-
-
-			//1. mode : 필수
-			mode.value = "DRAFT";
-			mode.type = "hidden";
-			mode.name = "mode";
-			approvalForm.appendChild(mode);
-
-			//2. subject : 필수
-			subject.value = "";
-			subject.type = "hidden";
-			subject.name = "subject";
-			approvalForm.appendChild(subject);
-
-			//3. logonId : 로그인 ID 필수
-			var userId = this.userInfo.userId;
-			logonId.value = this.userId;
-			logonId.type = "hidden";
-			logonId.name = "logonId";
-			approvalForm.appendChild(logonId);
-
-			//4. legacyFormID 통합결재 양식 키 : 필수 
-			legacyFormID.value = this.dataUploadTypeFormValue ==='C' ? "DKS_ESG_DATA_REGIST" : "DKS_ESG_DATA_CHANGE";
-			legacyFormID.type = "hidden";
-			legacyFormID.name = "legacyFormID";
-			approvalForm.appendChild(legacyFormID);
-
-			//5. dataType(JSON/HTML) : 필수
-			dataType.value = "JSON";
-			dataType.type = "hidden";
-			dataType.name = "dataType";
-			approvalForm.appendChild(dataType);
-
-			//6. lang
-			lang.value = 'ko';
-			lang.type = "hidden";
-			lang.name = "lang";
-			approvalForm.appendChild(lang);
+			paramObj.legacyFormID =  this.dataUploadTypeFormValue ==='C' ? "DKS_ESG_DATA_REGIST" : "DKS_ESG_DATA_CHANGE";
 
 			const param = {
 				list: this.afterDataList,
@@ -1486,35 +1425,39 @@ export default {
 			
 			bodyJson.thYear = this.dataUploadTypeFormValue ==='C' ? this.saveUploadYear: "수정";
 			bodyJson.param = JSON.stringify(param);
-			//console.log('param->',JSON.stringify(param));
 			bodyJson.MultiRowTable = multiRowTable;
-			//***************************************
 
+			paramObj.bodyJson = bodyJson;	
 
-			//7. bodyContext
-			bodyContext.value = JSON.stringify(bodyJson);
-			bodyContext.type = "hidden";
-			bodyContext.name = "bodyContext";
-			approvalForm.appendChild(bodyContext);
+			//통신
+			var url ="";
+			if(this.isDev) {
+				url = "https://irisdev.dongkuk.com/approval/legacy/goFormLinkBefore.do";
+				//url = "http://localhost:8080/approval/legacy/goFormLinkBefore.do";
+			}else {
+				url = "https://iris.dongkuk.com/approval/legacy/goFormLinkBefore.do";
+			}
 
 			var xPos = (document.body.clientWidth / 2) - 400;
 			xPos += window.screenLeft;
 			var yPos = (screen.availHeight / 2) - 486;
 
-			window.open("", "popForm", "toolbar=no, width=800, height=972,left="+xPos+",top="+yPos+", directories=no, status=no, scrollorbars=no, resizable=no");
-
-			approvalForm.submit();
-			approvalForm.remove();
+			var targetWindow = window.open(url, "popForm", "toolbar=no, width=800, height=972,left="+xPos+",top="+yPos+", directories=no, status=no, scrollorbars=no, resizable=no");
+			setTimeout(function() {
+				targetWindow.postMessage(paramObj, '*');
+			}, 1600);
 
 		},
 		
-
 		checkUploadIndexData() {
-			
-				
 			
 			if (this.formFileNm  == null  || this.formFileNm == "") {
 				alert("파일을 등록해주세요.");
+				return false;
+			}
+
+			if (!this.isFinalUpload) {
+				alert("엑셀 업로드 후 '적용'을 클릭하시기 바랍니다.");
 				return false;
 			}
 
@@ -1655,7 +1598,7 @@ export default {
 					});
 
 				 
-  
+					this.isFinalUpload = true;
 					  
 				} else {
 					this.alert(response.data.rtnMsg);
@@ -1774,7 +1717,6 @@ export default {
 								this.beforeYear = this.saveUploadYear;
 							}
 						}
-
 
 					} else {
 						this.alert(response.data.rtnMsg);
@@ -2727,6 +2669,7 @@ export default {
 						 indexYears = response.data.rtnData.indexYears;
  
  						indexYears.forEach((row) => {
+							if(!row.dataText || row.dataText==null || row.dataText=='') console.log('NULL! ',row);
 							row['year'] = this.yearForm;	 
 						});
  
@@ -2810,7 +2753,7 @@ export default {
  
 				 
 				const list = await this.getFormSheetInfo();
-
+				console.log('list',list);
  				if (list.length <= 0) {
 					alert("등록된 인덱스명이 없습니다");
 					return false;
@@ -2882,13 +2825,15 @@ export default {
 						width: 10,
 					},
 					{
-						header: '*'+this.yearForm+'년도의 데이터만 입력해주세요.  *데이터 형식이 체크박스인 경우 Y/N으로 입력해주세요.',
+						header: '1. '+this.yearForm+'년도의 데이터만 입력해주세요(회색 음영란 수정 금지).  2. 데이터 형식이 체크박스인 경우 Y/N으로 입력해주세요. 3. 입력하지 않은 데이터가 있을 경우 업로드 되지 않으니, 작성하지 않는 데이터는 행을 삭제 후 업로드해주세요. 4. 업로드 전 DBox 통해 복호화 후 업로드 해주세요.',
 						width: 10,
 					}
 				];
  
-			
+				
+				
 			 	list.forEach((item) => {
+					console.log('item',item);
 					sheetOne.addRow(item);
 				}); 
 
@@ -3232,7 +3177,7 @@ export default {
 						label="결재 예정 목록"
 						@click="openApprovalPopup"
 					/>-->
-				<PButton
+				<!-- <PButton
 					v-if="isTeamRole"
 					type="button"
 					class="p-button-sm p-button-outlined"
@@ -3240,7 +3185,7 @@ export default {
 					badge-class="p-badge-danger"
 					label="결재 예정 목록"
 					@click="openApprovalPopup"
-				/>
+				/> -->
  				<!--<span class="dot_text">공장&nbsp;&nbsp;</span>
 					<Dropdown
 						type="text"
@@ -3601,7 +3546,7 @@ export default {
 				>
 					결재 예정 목록에 추가
 				</a>-->
-				<a
+				<!-- <a
 					v-if="isTeamRole"
  					href="#none"
 					class="btn_save"
@@ -3609,7 +3554,7 @@ export default {
 					style="margin-left: 0.4rem"
 				>
 					결재 예정 목록에 추가
-				</a>
+				</a> -->
  		</div>
 	</div>
 
@@ -3727,7 +3672,7 @@ export default {
 		</div> -->
 		<template #footer> 
 			<PButton
-				label="폼 다운로드"
+				label="다운로드"
 				icon="pi pi-check"
 				class="p-button-text p-button-sm p-btn-color-c"
 				@click="exportFormFile"
