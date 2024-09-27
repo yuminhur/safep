@@ -1348,7 +1348,7 @@ export default {
 				fileSeq: this.formFileSeq,
 			};
 
-			console.log('param',param);
+			//console.log('param',param);
 
 			await this.doPostJson('/esg/saveUploadIndexData.eim', param).then(
 				(response) => {
@@ -2011,7 +2011,7 @@ export default {
 					userId: this.userInfo.userId
 				}
 
-				console.log("this.calculateList--"+JSON.stringify(this.calculateList))
+				//console.log("this.calculateList--"+JSON.stringify(this.calculateList))
 
 
 				await this.doPostJson('/esg/saveCalculateData.eim', params).then(
@@ -2753,7 +2753,7 @@ export default {
  
 				 
 				const list = await this.getFormSheetInfo();
-				console.log('list',list);
+				
  				if (list.length <= 0) {
 					alert("등록된 인덱스명이 없습니다");
 					return false;
@@ -2825,7 +2825,10 @@ export default {
 						width: 10,
 					},
 					{
-						header: '1. '+this.yearForm+'년도의 데이터만 입력해주세요(회색 음영란 수정 금지).  2. 데이터 형식이 체크박스인 경우 Y/N으로 입력해주세요. 3. 입력하지 않은 데이터가 있을 경우 업로드 되지 않으니, 작성하지 않는 데이터는 행을 삭제 후 업로드해주세요. 4. 업로드 전 DBox 통해 복호화 후 업로드 해주세요.',
+						header: '1. '+this.yearForm+'년도의 데이터만 입력해주세요(회색 음영란 수정 금지).  '
+						+'2. 데이터 형식이 체크박스인 경우 Y/N 입력, 숫자인 경우 숫자만 입력해주세요(ex. 콤마,% 등 문자 사용 불가, 3,000이 아닌 3000으로 입력). '
+						+'3. 입력하지 않은 데이터가 있을 경우 업로드 되지 않으니, 작성하지 않는 데이터는 행을 삭제 후 업로드해주세요. '
+						+'4. 업로드 전 DBox 통해 복호화 후 업로드 해주세요.',
 						width: 10,
 					}
 				];
@@ -2833,7 +2836,6 @@ export default {
 				
 				
 			 	list.forEach((item) => {
-					console.log('item',item);
 					sheetOne.addRow(item);
 				}); 
 
