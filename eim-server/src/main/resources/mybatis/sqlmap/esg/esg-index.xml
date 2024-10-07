@@ -236,7 +236,7 @@
 				</choose>
 			</if>
 		</where>
-		ORDER BY C.ORDER_NO,K.ORDER_NO , I.ORDER_NO, I.INDEX_SEQ , I.INDEX_NM
+		ORDER BY C.ORDER_NO,K.ORDER_NO , I.ORDER_NO, I.INDEX_NM, I.INDEX_SEQ 
 	</select>
 
 	<insert id="insertIndex">
@@ -389,7 +389,7 @@
 				AND C.USE_YN = 'Y' AND C.DEL_YN = 'N'
 				AND I.USE_YN ='Y' AND I.DEL_YN ='N'
 		</where>
-		ORDER BY C.ORDER_NO,K.ORDER_NO , I.ORDER_NO ,I.INDEX_SEQ, I.INDEX_NM
+		ORDER BY C.ORDER_NO,K.ORDER_NO , I.ORDER_NO, I.INDEX_NM ,I.INDEX_SEQ
 	 
 	</select>
 
@@ -866,7 +866,7 @@
 			</if>			 
 			AND  D.USE_YN = 'Y' AND D.DEL_YN ='N'
 		</where>
-			ORDER BY D.KEY_ISSUE_SEQ ,D.INDEX_NM , D.ORDER_NO 
+			ORDER BY D.ORDER_NO, D.KEY_ISSUE_SEQ ,D.INDEX_NM  
 	</select>
 	
 	<update id="updateEqualData"  >
@@ -1460,7 +1460,7 @@
  		WHERE 1 = 1
 		AND I.CAL_YN = #{calYn} AND C.CATEGORY_SEQ = #{categorySeq}	 AND I.INDEX_NM NOT LIKE '%Total%' 
 		AND  I.USE_YN = 'Y' AND I.DEL_YN ='N'
-		ORDER BY C.ORDER_NO,K.ORDER_NO, I.ORDER_NO , I.INDEX_SEQ , I.INDEX_NM
+		ORDER BY C.ORDER_NO,K.ORDER_NO, I.ORDER_NO, I.INDEX_NM , I.INDEX_SEQ 
 	</select>
 
 	<!--인덱스별 데이터 관리 > 데이터 가져오기.sujeong-->
@@ -1515,7 +1515,7 @@
 		AND Y.YEAR = #{calculationYear}
 		</if>
 		AND  I.USE_YN = 'Y' AND I.DEL_YN ='N'
-		ORDER BY C.ORDER_NO,K.ORDER_NO, I.ORDER_NO , I.INDEX_SEQ , I.INDEX_NM
+		ORDER BY C.ORDER_NO,K.ORDER_NO, I.ORDER_NO, I.INDEX_NM , I.INDEX_SEQ 
 	</select>
 	
 	<!--데이터열람 권한관리 저장-->
@@ -1555,7 +1555,7 @@
 				</foreach>
 			</if>	
 		</where>
-		ORDER BY C.ORDER_NO,K.ORDER_NO, I.ORDER_NO , I.INDEX_SEQ , I.INDEX_NM
+		ORDER BY C.ORDER_NO,K.ORDER_NO, I.ORDER_NO, I.INDEX_NM , I.INDEX_SEQ 
 	</select>
 	<select id="getOriginalDataMonthList" resultType="MybatisMap">
 		SELECT	C.CATEGORY_SEQ,
@@ -1594,7 +1594,7 @@
 				</foreach>
 			</if>	
 		</where>
-		ORDER BY C.ORDER_NO,K.ORDER_NO, I.ORDER_NO , I.INDEX_SEQ , I.INDEX_NM
+		ORDER BY C.ORDER_NO,K.ORDER_NO, I.ORDER_NO, I.INDEX_NM , I.INDEX_SEQ 
 	</select>
 	
 	<select id="getUploadDataYearList" resultType="MybatisMap">
@@ -1626,7 +1626,7 @@
 				</foreach>
 			</if>	
 		</where>
-		ORDER BY C.ORDER_NO,K.ORDER_NO, I.ORDER_NO, I.INDEX_SEQ , I.INDEX_NM
+		ORDER BY C.ORDER_NO,K.ORDER_NO, I.ORDER_NO, I.INDEX_NM, I.INDEX_SEQ 
 	</select>
 	
 	<select id="getUploadDataYearListALL" resultType="MybatisMap">
@@ -1692,7 +1692,7 @@
 					</foreach>
 				</if>	
 			</where>
-			ORDER BY C.ORDER_NO,K.ORDER_NO, I.ORDER_NO , I.INDEX_SEQ , I.INDEX_NM 
+			ORDER BY C.ORDER_NO,K.ORDER_NO, I.ORDER_NO, I.INDEX_NM , I.INDEX_SEQ 
 		) B, (
 			SELECT	C.CATEGORY_SEQ AS CATEGORY_SEQ_A,
 					C.CATEGORY_NM AS CATEGORY_NM_A,
@@ -1722,7 +1722,7 @@
 					</foreach>
 				</if>	
 			</where>
-			ORDER BY C.ORDER_NO,K.ORDER_NO, I.ORDER_NO , I.INDEX_SEQ , I.INDEX_NM 
+			ORDER BY C.ORDER_NO,K.ORDER_NO, I.ORDER_NO, I.INDEX_NM, I.INDEX_SEQ 
 		) A 
 		WHERE (B.INDEX_SEQ_B=A.INDEX_SEQ_A) and (B.CATEGORY_SEQ_B=A.CATEGORY_SEQ_A) and (B.KEY_ISSUE_SEQ_B=A.KEY_ISSUE_SEQ_A)
 		 
