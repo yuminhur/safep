@@ -2669,7 +2669,7 @@ export default {
 						 indexYears = response.data.rtnData.indexYears;
  
  						indexYears.forEach((row) => {
-							if(!row.dataText || row.dataText==null || row.dataText=='') console.log('NULL! ',row);
+							//if(!row.dataText || row.dataText==null || row.dataText=='') console.log('NULL! ',row);
 							row['year'] = this.yearForm;	 
 						});
  
@@ -2823,14 +2823,14 @@ export default {
 						header: this.yearForm,
 						key: 'dataText',
 						width: 10,
-					},
-					{
-						header: '1. '+this.yearForm+'년도의 데이터만 입력해주세요(회색 음영란 수정 금지).  '
-						+'2. 데이터 형식이 체크박스인 경우 Y/N 입력, 숫자인 경우 숫자만 입력해주세요(ex. 콤마,% 등 문자 사용 불가, 3,000이 아닌 3000으로 입력). '
-						+'3. 입력하지 않은 데이터가 있을 경우 업로드 되지 않으니, 작성하지 않는 데이터는 행을 삭제 후 업로드해주세요. '
-						+'4. 업로드 전 DBox 통해 복호화 후 업로드 해주세요.',
-						width: 10,
 					}
+					// {
+					// 	header: '1. '+this.yearForm+'년도의 데이터만 입력해주세요(회색 음영란 수정 금지).  '
+					// 	+'2. 데이터 형식이 체크박스인 경우 Y/N 입력, 숫자인 경우 숫자만 입력해주세요(ex. 콤마,% 등 문자 사용 불가, 3,000이 아닌 3000으로 입력). '
+					// 	+'3. 입력하지 않은 데이터가 있을 경우 업로드 되지 않으니, 작성하지 않는 데이터는 행을 삭제 후 업로드해주세요. '
+					// 	+'4. 업로드 전 DBox 통해 복호화 후 업로드 해주세요.',
+					// 	width: 10,
+					// }
 				];
  
 				
@@ -2883,8 +2883,17 @@ export default {
 				 
 				} 
 	 
-
-
+				//가이드라인
+				sheetOne.mergeCells('H2 : N11');
+				sheetOne.getCell('H2').alignment = { horizontal: 'left', vertical: 'middle',wrapText: true }
+				sheetOne.getCell('H2').fill = {
+					type: 'pattern',
+					pattern: 'solid',
+					fgColor: { argb: '538dd5' },
+				};
+				sheetOne.getCell('H2').font = { bold: true, color: { argb: 'FFFFFF' } };
+				sheetOne.getCell('H2').value = '[가이드 라인] \n1. '+this.yearForm+'년도의 데이터만 입력해주세요(회색 음영란 수정 금지).  \n2. 데이터 형식이 체크박스인 경우 Y/N 입력, 숫자인 경우 숫자만 입력해주세요(ex. 콤마,% 등 문자 사용 불가, 3,000이 아닌 3000으로 입력). \n3. 입력하지 않은 데이터가 있을 경우 업로드 되지 않으니, 작성하지 않는 데이터는 행을 삭제 후 업로드해주세요. \n4. 업로드 전 DBox 통해 복호화 후 업로드 해주세요.';
+				
 						
 				workbook.xlsx.writeBuffer().then((data) => {
 					const blob = new Blob([data], {
