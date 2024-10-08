@@ -58,7 +58,28 @@ export default {
 			agencyCode: null,
 			orgId: null,
 
-			filteringIndexList :[]
+			filteringIndexList :[],
+
+			prevKeyIssue: null,
+			nowKeyIssue: null,
+
+			isScope3 : [
+				'온실가스 배출량 (Scope 3 카테고리 1. 구매한 제품과 서비스) 실적 : 당진',
+				'온실가스 배출량 (Scope 3 카테고리 2. 자본재) 실적 : 당진',
+				'온실가스 배출량 (Scope 3 카테고리 3. 연료 및 에너지 관련 활동(Scope 1, 2 제외)) 실적 : 당진',
+				'온실가스 배출량 (Scope 3 카테고리 4. 업스트림 운송 및 물류) 실적 : 당진',
+				'온실가스 배출량 (Scope 3 카테고리 5. 사업장 발생 폐기물) 실적 : 당진',
+				'온실가스 배출량 (Scope 3 카테고리 6. 구성원 출장) 실적 : 당진',
+				'온실가스 배출량 (Scope 3 카테고리 7. 구성원 통근) 실적 : 당진',
+				'온실가스 배출량 (Scope 3 카테고리 8. 업스트림 임차 자산) 실적 : 당진',
+				'온실가스 배출량 (Scope 3 카테고리 9. 다운스트림 운송 및 물류) 실적 : 당진',
+				'온실가스 배출량 (Scope 3 카테고리 10. 판매 제품의 가공) 실적 : 당진',
+				'온실가스 배출량 (Scope 3 카테고리 11. 판매 제품의 사용) 실적 : 당진',
+				'온실가스 배출량 (Scope 3 카테고리 12. 판매 제품의 폐기) 실적 : 당진',
+				'온실가스 배출량 (Scope 3 카테고리 13. 다운스트림 임대 자산) 실적 : 당진',
+				'온실가스 배출량 (Scope 3 카테고리 14. 프랜차이즈) 실적 : 당진',
+				'온실가스 배출량 (Scope 3 카테고리  15. 투자) 실적 : 당진'
+			]
 			
 		};
 	},
@@ -106,14 +127,14 @@ export default {
 			});
 		},
 
-
-
+		
 		filteredIndexList() {
 
 			
 			return this.indexList.filter((o) => {
- 
-				
+				//console.log('o',o);
+				//this.prevKeyIssue = o.keyIssueSeq;
+				//checkPrevKeyIssue(o.keyIssueSeq);
 				//o.categorySeq 환경/인권보호
 				if (o.categorySeq === 2 || o.categorySeq === 3) {
 					const nm = o.indexNm;
@@ -154,13 +175,24 @@ export default {
 		'ui.isAllCollapsed'(b) {
 			this.ui.isCollapsedList = this.categories.map(() => b);
 		},
+
+		
 	},
 	mounted() {
 		console.log(process.env.NODE_ENV);
 		this.init();
+		
 	},
 	methods: { 
-
+		checkPrevKeyIssue(k){
+			if(this.prevKeyIssue == k) {
+				this.prevKeyIssue = k;
+				return false;
+			}else{
+				this.prevKeyIssue = k;
+				return true;
+			};
+		},
 		 
 		// 데이터 변경 시 행 상태 변경
 		changeRowState(row) {
@@ -717,13 +749,14 @@ export default {
 							</tr>
 						</thead>
 						<tbody>			 
-							<template v-for="item in filteredIndexList">
+							<template v-for="item in filteredIndexList" >
 								<!---->
 								<!-- {{c.categoryNm }} <br> {{ c.categorySeq }} -->
 								<tr
 									v-if="item.categorySeq === c.categorySeq" 
 									:key="item.indexSeq"
 									:id="item.indexId"
+									:nowKeyIssue="item.keyIssueSeq"
 								>
 									<td class="align_left">{{ item.keyIssueNm }}</td>
 									<td class="align_left">{{ item.indexNm }}</td>
@@ -782,9 +815,14 @@ export default {
 									</td>
 								</tr>
 								
-								<tr v-if="item.categorySeq === c.categorySeq && item.indexNm.indexOf('신평') !== -1"
+								
+								
+								<!-- <tr v-if="checkPrevKeyIssue" -->
+								 <tr v-if="item.categorySeq === c.categorySeq && item.indexNm.indexOf('신평') !== -1 
+								|| this.isScope3.includes(item.indexNm)"
 										:key="item.indexSeq"
 										:id="item.indexId"
+										
 										style="background-color:#f6f6f6;">
 									<td class="align_left">합계</td>
 									<td class="align_left"></td>
