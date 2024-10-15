@@ -818,8 +818,8 @@ export default {
 								
 								
 								<!-- <tr v-if="checkPrevKeyIssue" -->
-								 <tr v-if="item.categorySeq === c.categorySeq && item.indexNm.indexOf('신평') !== -1 
-								|| this.isScope3.includes(item.indexNm)"
+								 <tr v-if="(item.categorySeq === c.categorySeq && item.indexNm.indexOf('신평') !== -1 )
+								|| this.isScope3.includes(c.indexNm)"
 										:key="item.indexSeq"
 										:id="item.indexId"
 										
