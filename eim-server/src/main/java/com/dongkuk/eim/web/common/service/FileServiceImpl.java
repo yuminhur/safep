@@ -659,7 +659,7 @@ public class FileServiceImpl implements FileService {
 
 										return list;
 									} else {
-										insertList.add(paramMap);
+										if(paramMap.containsKey("indexSeq")) insertList.add(paramMap);
 									}
 
 								}
