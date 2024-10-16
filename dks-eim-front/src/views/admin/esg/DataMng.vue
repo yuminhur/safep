@@ -1405,7 +1405,7 @@ export default {
 						multiRowElement.KEY_ISSUE = row['keyIssueNmA'];
 						multiRowElement.INDEX = row['indexNmA'];
 						multiRowElement.UNIT = row['unitNm'];
-						multiRowElement.YEAR = row['dataTextA'];
+						multiRowElement.YEAR = row['dataTypeA']=="NUM" ? Number(row['dataTextA']).toFixed(3) : row['dataTextA'];
 						multiRowTable.push(multiRowElement);
 					}else{
 						if((row['dataTypeA']!="NUM" && (row['dataTextB'])!=(row['dataTextA']))
@@ -1416,7 +1416,7 @@ export default {
 							multiRowElement.KEY_ISSUE = row['keyIssueNmA'];
 							multiRowElement.INDEX = row['indexNmA'];
 							multiRowElement.UNIT = row['unitNm'];
-							multiRowElement.YEAR = row['dataTextA'];
+							multiRowElement.YEAR = row['dataTypeA']=="NUM" ? Number(row['dataTextA']).toFixed(3) : row['dataTextA'];
 							multiRowTable.push(multiRowElement);
 						}
 					}
