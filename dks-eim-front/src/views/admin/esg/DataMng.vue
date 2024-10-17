@@ -1332,6 +1332,18 @@ export default {
 			return str
 		},
 
+		setDecimalPoint(dataText) {
+			var setNum;
+			// if(Number.isInteger(num)){
+			// 	setNum = num+'.0';
+			// }else{
+			// 	setNum = Math.round(Number(num) * 1000) / 1000;
+			// }
+			
+			setNum = Math.round(Number(dataText) * 1000) / 1000;
+			return setNum.toString();
+		},
+
 	 
         //데이터 최종저장
 		async saveUploadIndexData() {
@@ -1405,7 +1417,8 @@ export default {
 						multiRowElement.KEY_ISSUE = row['keyIssueNmA'];
 						multiRowElement.INDEX = row['indexNmA'];
 						multiRowElement.UNIT = row['unitNm'];
-						multiRowElement.YEAR = row['dataTypeA']=="NUM" ? Number(row['dataTextA']).toFixed(3) : row['dataTextA'];
+						
+						multiRowElement.YEAR = row['dataTypeA']=="NUM" ? this.setDecimalPoint(row['dataTextA']) : row['dataTextA'];
 						multiRowTable.push(multiRowElement);
 					}else{
 						if((row['dataTypeA']!="NUM" && (row['dataTextB'])!=(row['dataTextA']))
@@ -1416,7 +1429,7 @@ export default {
 							multiRowElement.KEY_ISSUE = row['keyIssueNmA'];
 							multiRowElement.INDEX = row['indexNmA'];
 							multiRowElement.UNIT = row['unitNm'];
-							multiRowElement.YEAR = row['dataTypeA']=="NUM" ? Number(row['dataTextA']).toFixed(3) : row['dataTextA'];
+							multiRowElement.YEAR = row['dataTypeA']=="NUM" ? this.setDecimalPoint(row['dataTextA']) : row['dataTextA'];
 							multiRowTable.push(multiRowElement);
 						}
 					}
@@ -1558,6 +1571,9 @@ export default {
 								}
 								
 								if (Number(row['diffPercent']) >0) row['diffPercent']= '+'+row['diffPercent'];
+
+								row['dataTextB']= this.setDecimalPoint(this.getPoint(row['dataTextB']));
+								row['dataTextA']= this.setDecimalPoint(this.getPoint(row['dataTextA']));
 							}
 						}else{
 							row['diffPercent'] ="-";
