@@ -287,9 +287,11 @@ export default {
 							<Column header="사용여부" style="width: 8rem" />
 							<Column header="등록자" style="width: 8rem" />
 							<Column header="수정자" style="width: 8rem" />
+							<Column header="정렬" style="width: 3rem" />
 						</Row>
 					</ColumnGroup>
 					<!--<Column :row-reorder="true" :reorderable-column="false" />-->
+					
 					<Column field="comOrgNm" /> 
 					<Column>
 						<template #body="row">
@@ -341,6 +343,7 @@ export default {
 					</Column>
 					<Column field="createId" />
 					<Column field="updateId" />
+					<Column :row-reorder="true" :reorderable-column="false" />
 					<template #empty>
 						{{ noDataBase }}
 					</template>

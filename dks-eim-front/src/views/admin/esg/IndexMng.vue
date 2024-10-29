@@ -584,6 +584,7 @@ export default {
 							<Column header="사용여부" style="width: 6%" />
 							<Column header="등록자" style="width: 8%" />
 							<Column header="수정자" style="width: 8%" />
+							<Column header="정렬" style="width: 3rem" />
 						</Row>
 					</ColumnGroup>
 					<!--<Column
@@ -737,6 +738,7 @@ export default {
 					</Column>
 					<Column field="createId" />
 					<Column field="updateId" />
+					<Column :row-reorder="true" :reorderable-column="false" />
 					<template #empty>
 						{{ noDataBase }}
 					</template>
