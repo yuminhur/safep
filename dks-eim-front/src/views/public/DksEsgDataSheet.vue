@@ -62,24 +62,7 @@ export default {
 
 			prevKeyIssue: null,
 			nowKeyIssue: null,
-
-			isScope3 : [
-				'온실가스 배출량 (Scope 3 카테고리 1. 구매한 제품과 서비스) 실적 : 당진',
-				'온실가스 배출량 (Scope 3 카테고리 2. 자본재) 실적 : 당진',
-				'온실가스 배출량 (Scope 3 카테고리 3. 연료 및 에너지 관련 활동(Scope 1, 2 제외)) 실적 : 당진',
-				'온실가스 배출량 (Scope 3 카테고리 4. 업스트림 운송 및 물류) 실적 : 당진',
-				'온실가스 배출량 (Scope 3 카테고리 5. 사업장 발생 폐기물) 실적 : 당진',
-				'온실가스 배출량 (Scope 3 카테고리 6. 구성원 출장) 실적 : 당진',
-				'온실가스 배출량 (Scope 3 카테고리 7. 구성원 통근) 실적 : 당진',
-				'온실가스 배출량 (Scope 3 카테고리 8. 업스트림 임차 자산) 실적 : 당진',
-				'온실가스 배출량 (Scope 3 카테고리 9. 다운스트림 운송 및 물류) 실적 : 당진',
-				'온실가스 배출량 (Scope 3 카테고리 10. 판매 제품의 가공) 실적 : 당진',
-				'온실가스 배출량 (Scope 3 카테고리 11. 판매 제품의 사용) 실적 : 당진',
-				'온실가스 배출량 (Scope 3 카테고리 12. 판매 제품의 폐기) 실적 : 당진',
-				'온실가스 배출량 (Scope 3 카테고리 13. 다운스트림 임대 자산) 실적 : 당진',
-				'온실가스 배출량 (Scope 3 카테고리 14. 프랜차이즈) 실적 : 당진',
-				'온실가스 배출량 (Scope 3 카테고리  15. 투자) 실적 : 당진'
-			]
+			authList : []
 			
 		};
 	},
@@ -108,15 +91,12 @@ export default {
 		filteredCategories() {
 	 
 			return this.categories.filter((c) => {
-				if (c.categorySeq === 2) {			 
+				if (c.categorySeq === 2) {		
+					//+담당임원들 포함으로 db로 뺌
 					//ESG팀(본사), 안전환경기획팀(본사), 안전환경팀(사업장-포항, 인천, 당진) + 시스템 관리자만 환경 데이터 
-					if (this.userInfo != null) {
-						if (this.userInfo.orgNm.includes("ESG") || this.userInfo.orgNm.includes("안전환경")||  this.userInfo.roleCd == 'SYS') {
-							return this.ui.esgFilter.includes('E');
-						}
+					if (this.userInfo != null && this.checkAuthForUser('C',c.categorySeq)) {
+						return this.ui.esgFilter.includes('E');
 					}
-					 
-					 
 				} else if (c.categorySeq >= 3 && c.categorySeq <= 11) {
 					return this.ui.esgFilter.includes('S');
 				} else if (c.categorySeq >= 12) {
@@ -132,14 +112,13 @@ export default {
 
 			
 			return this.indexList.filter((o) => {
-				//console.log('o',o);
-				//this.prevKeyIssue = o.keyIssueSeq;
-				//checkPrevKeyIssue(o.keyIssueSeq);
-				//o.categorySeq 환경/인권보호
 				if (o.categorySeq === 2 || o.categorySeq === 3) {
 					const nm = o.indexNm;
 					let id;
-					if (nm.indexOf(': 본사') !== -1) {
+					
+					if (nm.indexOf(': Total') !== -1) {
+						id = '1';
+					}else if (nm.indexOf(': 본사') !== -1) {
 						id = '1';
 					}else if (nm.indexOf(': 인천') !== -1) {
 						id = '2';
@@ -151,7 +130,6 @@ export default {
 						id = '5';
 					} else if (nm.indexOf('예방교육') !== -1 || nm.indexOf('인식교육') !== -1 
 					|| nm.indexOf('인권') !== -1 || nm.indexOf('직장내') !== -1 || nm.indexOf('장애인') !== -1) {
- 
 						id = '1';
 					} else {
 						return false;
@@ -184,14 +162,15 @@ export default {
 		
 	},
 	methods: { 
-		checkPrevKeyIssue(k){
-			if(this.prevKeyIssue == k) {
-				this.prevKeyIssue = k;
-				return false;
-			}else{
-				this.prevKeyIssue = k;
-				return true;
-			};
+
+		checkAuthForUser(authGroup,authCd){
+			var auth = this.userInfo?.roleCd =='SYS' ? true : false;
+			this.authList.filter(o => o.targetId === this.userInfo?.userId || o.targetId === this.userInfo?.orgId)
+				.filter((c) => {
+					if(c.authGroup == authGroup && 
+					c.authCd == authCd)  auth = true;
+				});
+			return auth;
 		},
 		 
 		// 데이터 변경 시 행 상태 변경
@@ -395,9 +374,6 @@ export default {
 		// 카테고리 목록 조회
 		async getDataSheetInfo() {
 
-			//console.log("this.userInfo.orgId==" +JSON.stringify(this.userInfo));
-
-
   			var url = window.location.href;
 
 			if (url.includes("dksesgDataSheet")) {
@@ -426,6 +402,7 @@ export default {
 						const indexList = response.data.rtnData.indexList;
 						const indexYears = response.data.rtnData.indexYears;
 						const files = response.data.rtnData.files;
+						this.authList = response.data.rtnData.authList;
 						const newIndexList = [];
  						indexList.forEach((row) => {
 							//console.log('row',row);
@@ -462,6 +439,7 @@ export default {
 										if (!(this.userInfo.orgNm.includes("안전환경")) && !(this.userInfo.orgNm.includes("ESG"))) {
 
  											if (!row['viewOrgId'].includes(this.orgId)) {
+												
 												row['categorySeq'] = -1;
 
 											}
@@ -597,7 +575,7 @@ export default {
 				<div class="field-checkbox">
 					<div v-if="this.userInfo != null">
 
-						<div v-if= "this.userInfo.orgNm.includes('ESG') || this.userInfo.orgNm.includes('안전환경') || this.userInfo.roleCd == 'SYS'" >
+						<div v-if= "this.checkAuthForUser('C','2')" >
 							<PCheckbox  
 								v-model="ui.esgFilter"
 								input-id="esg-filter-e"
@@ -752,7 +730,7 @@ export default {
 							<template v-for="item in filteredIndexList" >
 								<!---->
 								<!-- {{c.categoryNm }} <br> {{ c.categorySeq }} -->
-								<tr
+								<tr :class="item.indexNm.indexOf(': Total') > -1 ? 'dateSheetTotal' : ''"
 									v-if="item.categorySeq === c.categorySeq" 
 									:key="item.indexSeq"
 									:id="item.indexId"
@@ -765,7 +743,7 @@ export default {
 									</td>
 
 									<td class="align_center" v-for="item2 in agencyNameList" :key="item2">
-										<template v-for="item3 in item.agencyList">	
+										<template v-for="item3 in item.agencyList" :key="item3">	
 											<span v-if="item2.cdVal == 'K' && item2.cdVal == item3">
 												<span style="font-weight: bold;color:red">✓</span>  
 											</span>
@@ -814,12 +792,8 @@ export default {
 										</a>
 									</td>
 								</tr>
-								
-								
-								
-								<!-- <tr v-if="checkPrevKeyIssue" -->
 								 
-								 <tr v-if="(item.categorySeq === c.categorySeq && item.indexNm.indexOf('신평') !== -1 ) 
+								 <!-- <tr v-if="(item.categorySeq === c.categorySeq && item.indexNm.indexOf('신평') !== -1 ) 
 								 || (item.categorySeq === c.categorySeq && this.isScope3.includes(item.indexNm))"
 										:key="item.indexSeq"
 										:id="item.indexId"
@@ -871,7 +845,7 @@ export default {
 										</a>
 									</td>
 								
-								</tr>
+								</tr> -->
  							</template>
 						</tbody>
 					</table>
