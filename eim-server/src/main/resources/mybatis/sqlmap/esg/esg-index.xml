@@ -854,10 +854,14 @@
 			 	ELSE '미계산' END 	AS    CAl_TYPE_NM,
 			row_number() over(order by D.INDEX_SEQ ) as NUM,
 			D.INDEX_FORMULA	,
-			D.ORDER_NO	 	
-   		FROM ESG_INDEX_TOTAL_DATA D
+			D.ORDER_NO,
+			CASE WHEN D.INDEX_NM LIKE '%: Total' THEN 1 ELSE 0 END AS TOTAL_SORT
+   		FROM ESG_INDEX_TOTAL_DATA D,
+        SHEM_EIM.ESG_CATEGORY C,
+        SHEM_EIM.ESG_KEY_ISSUE K,
+        SHEM_EIM.ESG_INDEX I
 		<where>
-			1=1
+			(C.CATEGORY_SEQ=D.CATEGORY_SEQ and K.KEY_ISSUE_SEQ=D.KEY_ISSUE_SEQ AND D.INDEX_SEQ=I.INDEX_SEQ) AND 1=1 
 			<if test="year != null">
 				AND D.YEAR = #{year}
 			</if>	
@@ -866,7 +870,7 @@
 			</if>			 
 			AND  D.USE_YN = 'Y' AND D.DEL_YN ='N'
 		</where>
-			ORDER BY D.ORDER_NO, D.KEY_ISSUE_SEQ ,D.INDEX_NM  
+			ORDER BY TOTAL_SORT DESC, C.ORDER_NO, K.ORDER_NO, I.ORDER_NO
 	</select>
 	
 	<update id="updateEqualData"  >
@@ -1276,8 +1280,8 @@
 						,0)
 						,0)
 						<choose>
-							<when test='firstIndexNm == "먼지집약도" and firstIndexNm == "NOx집약도" and firstIndexNm == "SOx집약도" and firstIndexNm == "에너지집약도"
-										and firstIndexNm == "온실가스집약도" and firstIndexNm != "수자원집약도"'>  			 
+							<when test='firstIndexNm != "먼지집약도" and firstIndexNm != "NOx집약도" and firstIndexNm != "SOx집약도" and firstIndexNm != "에너지집약도"
+										and firstIndexNm != "온실가스집약도" and firstIndexNm != "수자원집약도"'>  			 
 								*100
 							</when>
 						</choose> 

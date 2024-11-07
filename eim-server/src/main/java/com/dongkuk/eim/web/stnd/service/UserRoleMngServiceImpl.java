@@ -119,5 +119,9 @@ public class UserRoleMngServiceImpl implements UserRoleMngService {
     	 return dao.selectOne("user.getIsComOrgId", encUserId);
     };
     
+  //사용자/부서 소지 권한 조회
+    public List<Map<String, Object>> getAuthList(Map<String, Object> params) throws BizException {
+    	 return dao.selectList("userRole.getAuthList", params);
+    }
 
 }

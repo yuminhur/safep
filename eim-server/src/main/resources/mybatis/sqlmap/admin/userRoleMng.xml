@@ -165,5 +165,29 @@
         WHERE UR.USER_ID = #{userId}
           AND UR.ROLE_CD = #{roleCd}
     </delete>
+    
+    <!--사용자/부서 소지 권한 조회-->
+    <select id="getAuthList" resultType="MybatisMap">
+        SELECT 
+        	A.TARGET_ID,
+        	A.AUTH_GROUP,
+        	A.AUTH_CD,
+        	A.AUTH_TYPE,
+        	A.AUTH_EXCEPT,
+        	A.START_DT,
+        	A.END_DT
+        FROM SHEM_EIM.USR_USER_AUTH A
+        WHERE USE_YN='Y' AND COM_ORG_ID= #{comOrgId}
+        <if test="authGroup != null">
+        	AND AUTH_GROUP LIKE '%'||#{authGroup}||'%' 
+        </if>
+        <if test="authCd != null">
+        	AND AUTH_CD LIKE '%'||#{authCd}||'%' 
+        </if>
+        <if test="targetId != null">
+        	AND TARGET_ID LIKE '%'||#{targetId}||'%' 
+        </if>
+        	<![CDATA[AND (START_DT <= systimestamp AND END_DT >= systimestamp)]]>
+    </select>
 
 </mapper>

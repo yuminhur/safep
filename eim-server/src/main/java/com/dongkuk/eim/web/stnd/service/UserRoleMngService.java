@@ -30,5 +30,8 @@ public interface UserRoleMngService {
     
     String getIsComOrgId(String encUserId) throws BizException;
     
+    //사용자/부서 소지 권한 조회
+    List<Map<String, Object>> getAuthList(Map<String, Object> params) throws BizException;
+    
 
 }

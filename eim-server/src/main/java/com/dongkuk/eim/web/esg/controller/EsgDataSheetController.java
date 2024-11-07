@@ -129,6 +129,7 @@ public class EsgDataSheetController {
 		
  		paramMap.put("orgId", params.get("orgId"));
 		List<Map<String, Object>> indexList = indexService.getIndexList(paramMap);
+		List<Map<String, Object>> authList = userRoleMngService.getAuthList(paramMap);
 		
 
 		paramMap = new HashMap<>();
@@ -180,6 +181,7 @@ public class EsgDataSheetController {
 		rtnMap.put("files", files);
 		rtnMap.put("indexMonths", indexMonths);
 		rtnMap.put("totalList", totalList);
+		rtnMap.put("authList", authList);
 		
 		RtnMsg<Map<String, Object>> rtnMsg = new RtnMsg<>();
 		rtnMsg.setRtnData(rtnMap);
