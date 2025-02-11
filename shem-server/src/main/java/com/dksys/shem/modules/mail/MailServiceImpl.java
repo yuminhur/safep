@@ -142,23 +142,28 @@ public class MailServiceImpl implements MailService {
     }
 
     private Properties setEnviromentValue() {
-        log.info("{}/{}/{}/{}/{}/{}/{}/{}/{}", SSL_TRUST, SSL_ENABLE, SENDER_PSWD, SENDER_ID, SENDER_ADDR, PORT, HOST, DEBUG, AUTH);
+    	Properties props = new Properties();
+        try {
+			log.error("{}/{}/{}/{}/{}/{}/{}/{}/{}", SSL_TRUST, SSL_ENABLE, EncryptUtil.get3DESEncryptOldKey(SENDER_PSWD), SENDER_ID, SENDER_ADDR, PORT, HOST, DEBUG, AUTH);
 
-        Properties props = new Properties();
-        props.put("mail.smtp.host", HOST);
-        props.put("mail.smtp.port", PORT);
-        props.put("mail.smtp.auth", AUTH);
-//      props.put("mail.smtp.debug"          , DEBUG); //디버깅용
+		        
+		        props.put("mail.smtp.host", HOST);
+		        props.put("mail.smtp.port", PORT);
+		        props.put("mail.smtp.auth", AUTH);
+		//      props.put("mail.smtp.debug"          , DEBUG); //디버깅용
+		
+		        if ("TLS".equals(AUTH_TYPE)) {
+		            props.put("mail.smtp.port", PORT);
+		            props.put("mail.smtp.starttls.enable", STARTTLS);
+		        } else {
+		            props.put("mail.smtp.port", "465");
+		            props.put("mail.smtp.ssl.enable", SSL_ENABLE);
+		            props.put("mail.smtp.ssl.trust", SSL_TRUST);
+		        }
 
-        if ("TLS".equals(AUTH_TYPE)) {
-            props.put("mail.smtp.port", PORT);
-            props.put("mail.smtp.starttls.enable", STARTTLS);
-        } else {
-            props.put("mail.smtp.port", "465");
-            props.put("mail.smtp.ssl.enable", SSL_ENABLE);
-            props.put("mail.smtp.ssl.trust", SSL_TRUST);
-        }
-
+        } catch (Exception e) {
+        	log.error("{}/{}/{}/{}/{}/{}/{}/{}/{}/{}","setEnviromentValue ERROR- ",SSL_TRUST, SSL_ENABLE, SENDER_ID, SENDER_ADDR, PORT, HOST, DEBUG, AUTH);
+		}
         return props;
     }
 
@@ -180,9 +185,9 @@ public class MailServiceImpl implements MailService {
             }
 
             log.info("SYSTEM/STND_DT:{}", SYS_DIV, stndDt);
-            if (XUtil.isEmpty(SYS_DIV) || "local".equals(SYS_DIV) || "dev".equals(SYS_DIV)) {
+            /*if (XUtil.isEmpty(SYS_DIV) || "local".equals(SYS_DIV) || "dev".equals(SYS_DIV)) {
                 vo.setRecvCntc("jaehyun.kim.ptn@dongkuk.com");
-            }
+            }*/
 
             msg.setRecipient(Message.RecipientType.TO, new InternetAddress(vo.getRecvCntc()));
             msg.setSentDate(new Date());

@@ -69,7 +69,7 @@ public class EvlExecStatServiceImpl implements EvlExecStatService {
 //                trgtInfo.put("SRVY_PER_TO", "22년 11월 04일");
 //            }
             if ("2".equals(map.get("empType"))) {
-                trgtInfo.put("SRVY_PER_FR", "22년 11월 01일");
+                trgtInfo.put("SRVY_PER_FR", this.dtFormat(map.get("srvyPerFr")));
             }
  
             trgtInfo.put("SRVY_ENFC_YY", this.dtFormat(map.get("srvyEnfcYy")));
@@ -95,7 +95,7 @@ public class EvlExecStatServiceImpl implements EvlExecStatService {
             // 2022-11-18. 김민석 과장님 요청으로 아래와 같이 수정.
             String endDt = (String) map.get("srvyPerTo");
             String endDtTxt = "(" + endDt.substring(4, 6) + "/" + endDt.substring(6, 8) + " 限)";
-            notiVO.setTmplTitl("(필수참여) " + map.get("srvyDivCdNm") + " 평가 설문참여 " + endDtTxt);
+            notiVO.setTmplTitl(map.get("srvyDivCdNm") + " 평가 설문참여 " + endDtTxt);
             //notiVO.setTmplTitl("(링크 수정 완료) " + map.get("srvyDivCdNm") + " 평가 설문참여 " + endDtTxt);
             
             notiService.sendMail(notiVO);

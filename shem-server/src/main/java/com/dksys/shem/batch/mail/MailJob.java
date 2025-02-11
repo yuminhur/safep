@@ -26,19 +26,23 @@ public class MailJob {
     public void process(String stndDt) throws Exception {
         log.info("process start [{}]", this.getClass().getName(), stndDt);
 
-        List<Map<String, String>> sendMailList = shemDao.selectList("mail.selectNotiSendTrgt", "MAIL");
+        try {
+	        List<Map<String, String>> sendMailList = shemDao.selectList("mail.selectNotiSendTrgt", "MAIL");
+	
+	        for (Map<String, String> recv : sendMailList) {
+	            TransVO vo = new TransVO(recv);
+	
+	            mailService.sendMail(vo);
+	
+	            recv.put("RSLT_STAT_CD", vo.getRsltCd());
+	            recv.put("RSLT_MSG", vo.getRsltMsg());
+	
+	            shemDao.update("mail.updateNotiSendTrgt", recv);
+	        }
 
-        for (Map<String, String> recv : sendMailList) {
-            TransVO vo = new TransVO(recv);
-
-            mailService.sendMail(vo);
-
-            recv.put("RSLT_STAT_CD", vo.getRsltCd());
-            recv.put("RSLT_MSG", vo.getRsltMsg());
-
-            shemDao.update("mail.updateNotiSendTrgt", recv);
+        }catch(Exception e) {
+        	log.error("MailJob 중 오류 발생- ",e);
         }
-
         log.info("prcess end");
     }
 

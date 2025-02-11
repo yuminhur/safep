@@ -195,14 +195,14 @@ public class JobMain {
         stndDt = XUtil.getCurrDate();
 
         log.info("sendMailJob SYSTEM/STND_DT:{}/{}", SYS_DIV, stndDt);
-        if (!XUtil.isEmpty(SYS_DIV) && ("dev".equals(SYS_DIV) || "prd".equals(SYS_DIV))) {
+        //if (!XUtil.isEmpty(SYS_DIV) && ("dev".equals(SYS_DIV) || "prd".equals(SYS_DIV))) {
             startTime = System.currentTimeMillis();
             jobNm = "sendMailJob";
 
             mailJob.process(stndDt);
 
             processTime();
-        }
+        //}
     }
 
     /**
