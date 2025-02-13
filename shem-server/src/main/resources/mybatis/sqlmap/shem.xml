@@ -488,7 +488,8 @@
     AND    (A.COM_ORG_ID  = 'DKS' OR A.COM_ORG_ID  = 'DKH' OR A.COM_ORG_ID  = 'DKW')
     AND    A.USAGE_STATE = 'A'           
     AND    A.MEM_TYPE_CD = 'EMP'
-    AND    A.ORG_NM  NOT LIKE '%안전환경%' AND ORG_ID NOT LIKE 'DKS10005010' AND TITLE_CODE  NOT LIKE 'DKS2100' <!--인사팀 팀장 권한 추가 -->
+    AND    A.ORG_NM  NOT LIKE '%안전환경%' 
+    AND	NOT(ORG_ID = 'DKS10005010' AND TITLE_CODE  = 'DKS2100') <!-- 인사팀 팀장 제외 -->
     AND    NOT EXISTS(SELECT 1
                       FROM   SHEM_MAIN.TB_SHEM_USER_ROLE
                       WHERE  USER_ID = A.SOCIAL_PER_ID)
