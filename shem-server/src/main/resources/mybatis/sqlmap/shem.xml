@@ -341,7 +341,7 @@
 	AND     USAGE_STATE = 'A'
 	AND     (COM_ORG_ID  = 'DKH' OR COM_ORG_ID  = 'DKS' OR COM_ORG_ID  = 'DKW')
     AND     MEM_TYPE_CD = 'EMP'
-    OR	(SOCIAL_PER_ID ='JaeIk.Kim' OR SOCIAL_PER_ID ='JunYoung.Jang' OR SOCIAL_PER_ID ='chunsik.hong')
+    OR	(SOCIAL_PER_ID ='JaeIk.Kim' OR SOCIAL_PER_ID ='JunYoung.Jang' OR SOCIAL_PER_ID ='chunsik.hong' OR SOCIAL_PER_ID ='jeehwan.jang')
     OR (ORG_ID LIKE 'DKS10005010' AND TITLE_CODE LIKE 'DKS2100') <!--인사팀 팀장 권한 추가 -->
 	</insert>
 

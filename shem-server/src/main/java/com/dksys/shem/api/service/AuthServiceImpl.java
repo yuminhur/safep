@@ -259,9 +259,7 @@ public class AuthServiceImpl implements AuthService {
                 
                 //지주사 전환.sujeong 
                 if ("SYS".equals(roleCd)
-                        || "OPER".equals(roleCd)
-                        || "minseok1.kim".equals(userId)) {
-                    // 김민석 과장님 슈퍼권한 요청.(2023.04월 정도 이후 삭제)
+                        || "OPER".equals(roleCd)) {
                     // 본사 -> 안전환경기획팀(본사)
                     safetyEnvTeamPlace1Cds.add("0001");
                     userInfo.setIsSafetyEnvHeadTeam(true);
