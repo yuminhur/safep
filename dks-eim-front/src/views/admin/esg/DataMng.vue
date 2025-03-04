@@ -1445,9 +1445,9 @@ export default {
 			//통신
 			var url ="";
 			if(this.isDev) {
-				//url = "https://irisdev.dongkuk.com/approval/legacy/goFormLinkBefore.do";
+				url = "https://irisdev.dongkuk.com/approval/legacy/goFormLinkBefore.do";
 				//url = "http://localhost:8080/approval/legacy/goFormLinkBefore.do";
-				url = "https://iris.dongkuk.com/approval/legacy/goFormLinkBefore.do";
+				//url = "https://iris.dongkuk.com/approval/legacy/goFormLinkBefore.do";
 			}else {
 				url = "https://iris.dongkuk.com/approval/legacy/goFormLinkBefore.do";
 			}
