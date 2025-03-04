@@ -8,7 +8,7 @@ const baseMixin = {
 	data() {
 		return {
 			IMAGE_URL:
-				'https://band.dongkuk.com/service/getProfileImage.action?socialPerId=',
+				'https://iris.dongkuk.com/gwstorage/PhotoPath/',
 			paging: {
 				paging: 'Y',
 				rowCount: 20,
