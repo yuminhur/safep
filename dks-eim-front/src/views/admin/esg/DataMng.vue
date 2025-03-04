@@ -1445,8 +1445,9 @@ export default {
 			//통신
 			var url ="";
 			if(this.isDev) {
-				url = "https://irisdev.dongkuk.com/approval/legacy/goFormLinkBefore.do";
+				//url = "https://irisdev.dongkuk.com/approval/legacy/goFormLinkBefore.do";
 				//url = "http://localhost:8080/approval/legacy/goFormLinkBefore.do";
+				url = "https://iris.dongkuk.com/approval/legacy/goFormLinkBefore.do";
 			}else {
 				url = "https://iris.dongkuk.com/approval/legacy/goFormLinkBefore.do";
 			}
@@ -1552,31 +1553,37 @@ export default {
 					this.allDataList.forEach((row) => {
 
 						var diffYn = false;
-
 						if((row['dataTextB']==null||row['dataTextB']==''|| Number(row['dataTextB'])==0 || row['dataTextB']=='0') &&
 						(row['dataTextA']!=null||Number(row['dataTextA'])!=0)){
-
 							row['dataTextB'] = '-';
 							row['diffPercent'] = '-';
 
 						}else if(row['dataTextB']!=null && Number(row['dataTextB'])!=0){
-
-							if(Number(row['dataTextA'])!=Number(row['dataTextB'])){
-								
-								var diffPercent = Math.trunc((Number(row['dataTextA'])/Number(row['dataTextB'])-1)*100);
-								
-								if(diffPercent >= 20 || diffPercent <= -20){
-									row['diffPercent'] = diffPercent;
+							if((Number(row['dataTextA'])*2).valueOf().toString() !="NaN"){ //문자열 거르기
+								if(Number(row['dataTextA'])!=Number(row['dataTextB'])){
+									var diffPercent = Math.trunc((Number(row['dataTextA'])/Number(row['dataTextB'])-1)*100);
+									
+									if(diffPercent >= 20 || diffPercent <= -20){
+										row['diffPercent'] = diffPercent;
+										diffYn = true;
+									}
+									
+									if (Number(row['diffPercent']) >0) row['diffPercent']= '+'+row['diffPercent'];
+									row['dataTextB']= this.setDecimalPoint(this.getPoint(row['dataTextB']));
+									row['dataTextA']= this.setDecimalPoint(this.getPoint(row['dataTextA']));
+								}else{
+									row['diffPercent'] ="-";
+								}
+							}else{
+								if(row['dataTextA']===row['dataTextB']){
+									row['diffPercent'] ="-";
+								}else{
+									row['diffPercent'] =row['dataTextA'];
 									diffYn = true;
 								}
-								
-								if (Number(row['diffPercent']) >0) row['diffPercent']= '+'+row['diffPercent'];
-
-								row['dataTextB']= this.setDecimalPoint(this.getPoint(row['dataTextB']));
-								row['dataTextA']= this.setDecimalPoint(this.getPoint(row['dataTextA']));
 							}
 						}else{
-							row['diffPercent'] ="-";
+							row['diffPercent'] =row['dataTextB'];
 						}
 						row['diffYn'] = diffYn;
 					});
