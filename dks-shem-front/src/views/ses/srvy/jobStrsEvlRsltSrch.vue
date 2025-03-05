@@ -168,7 +168,7 @@
 						<Column field="empNm" style="width: 24.04%">
 							<template #body="rslt">
 								<div class="table_pf">
-									<div><img :src="IMAGE_URL + rslt.data.trgtUserId" /></div>
+									<div><img :src="IMAGE_URL + rslt.data.trgtUserId+'.jpg'" /></div>
 									<div>
 										<b>{{ rslt.data.empNm }}</b>
 										<span>{{ rslt.data.titleNm }}</span>

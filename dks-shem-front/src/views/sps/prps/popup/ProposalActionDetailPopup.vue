@@ -991,7 +991,7 @@ export default {
 					<div v-for="(comment, index) in commentList" :key="index">
 						<div class="comment_list">
 							<div class="comment_pf" style="display: flex;">
-								<div><img class="com_pf" :src="IMAGE_URL + comment.createId"></div>
+								<div><img class="com_pf" :src="IMAGE_URL + comment.createId+'.jpg'"></div>
 								<div>
 									<strong>{{ comment.displayName }}&nbsp;{{ comment.title }}</strong>&nbsp;
 									<span>({{ comment.orgNm }})</span>&nbsp;
@@ -1064,7 +1064,7 @@ export default {
 							<div v-for="(reply, index) in comment.getreplylist" :key="index" class="comment_list"
 								style="font-size: 12px;">
 								<div class="comment_pf" style="display: flex;">
-									<div><img class="com_pf" :src="IMAGE_URL + reply.createId">
+									<div><img class="com_pf" :src="IMAGE_URL + reply.createId+'.jpg'">
 									</div>
 									<div>
 										<strong>{{ reply.displayName }}&nbsp;{{ reply.title }}</strong>&nbsp;
