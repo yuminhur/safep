@@ -328,9 +328,10 @@ export default {
 
 
 			const place1Cd = this.item.place1Cd;
-
+			console.log('place1Cd',place1Cd);
+			console.log('this.isSafetyEnvHeadTeam1',this.isSafetyEnvHeadTeam);
 			if (place1Cd === '0001' || this.isSafetyEnvHeadTeam) {
-
+				console.log('this.isSafetyEnvHeadTeam',this.isSafetyEnvHeadTeam);
 				if (this.userInfo.comOrgId == 'DKW') {
 					this.orgPopup.upOrgId = 'DKW';
 					this.orgPopup.upOrgNm = '동국씨엠';
@@ -1062,7 +1063,7 @@ export default {
 					<div v-for="(comment, index) in commentList" :key="index">
 						<div class="comment_list">
 							<div class="comment_pf" >
-								<div><img class="com_pf" :src="IMAGE_URL + comment.createId"></div>
+								<div><img class="com_pf" :src="IMAGE_URL + comment.createId+'.jpg'"></div>
 								<div>
 									<strong> {{ comment.displayName }}&nbsp;{{ comment.title }}</strong>&nbsp;
 									<span>({{ comment.orgNm }})</span>&nbsp;
@@ -1135,7 +1136,7 @@ export default {
 							<div v-for="(reply, index) in comment.getreplylist" :key="index" class="comment_list"
 								style="font-size: 12px;">
 								<div class="comment_pf">
-									<div><img class="com_pf" :src="IMAGE_URL + reply.createId">
+									<div><img class="com_pf" :src="IMAGE_URL + reply.createId+'.jpg'">
 									</div>
 									<div>
 										<strong>{{ reply.displayName }}&nbsp;{{ reply.title }}</strong>&nbsp;
@@ -1248,7 +1249,7 @@ export default {
 				<!-- item.actionOrgAssignBtnYn === 'Y' -->
 
 			<template v-if="!isLimtPrpsTypeCd(item.prpsTypeCd)">
-				<PButton v-if="item.actionOrgAssignBtnYn === 'Y'" label="조치부서 배정" class="p-button-sm search_btn stat_btn"
+				<PButton v-if="item.actionOrgAssignBtnYn === 'Y'" label="조치부서 배정@" class="p-button-sm search_btn stat_btn"
 					style="margin-right: 5px" @click="openOrgPopup" />
 				<PButton v-if="item.rejectBtnYn === 'Y'" label="미승인" class="p-button-sm registration_btn"
 					style="margin-right: 5px; padding: 0.3rem 0.875rem" @click="ui.isRefusalReasonPopupOpen = true" />
@@ -1257,7 +1258,7 @@ export default {
 			</template>
 
 			<template v-else-if="isLimtPrpsTypeCd(item.prpsTypeCd) && isQualityAdminFlag">
-				<PButton v-if="item.actionOrgAssignBtnYn === 'Y'" label="조치부서 배정" class="p-button-sm search_btn stat_btn"
+				<PButton v-if="item.actionOrgAssignBtnYn === 'Y'" label="조치부서 배정#" class="p-button-sm search_btn stat_btn"
 					style="margin-right: 5px" @click="openOrgPopup" />
 				<PButton v-if="item.rejectBtnYn === 'Y'" label="미승인" class="p-button-sm registration_btn"
 					style="margin-right: 5px; padding: 0.3rem 0.875rem" @click="ui.isRefusalReasonPopupOpen = true" />

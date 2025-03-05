@@ -72,7 +72,7 @@ export default {
 			</router-link>
 			<div class="right">
 				<div class="user_info">
-					<img v-if="getUserId" :src="IMAGE_URL + getUserId" />
+					<img v-if="getUserId" :src="IMAGE_URL + getUserId+'.jpg'" />
 					<div>
 						<span>{{ getUserNm }}</span>
 						<router-link
