@@ -356,6 +356,7 @@
 					AND REPLACE( I.INDEX_NM,' ','') NOT LIKE '%집약도%'
 					AND REPLACE( I.INDEX_NM,' ','') NOT LIKE '%공정용수사용량%'
 					AND REPLACE( I.INDEX_NM,' ','') NOT LIKE '%폐기물처리량%'
+					AND REPLACE( I.INDEX_NM,' ','') NOT LIKE '%폐기물발생량%'
 					AND REPLACE( I.INDEX_NM,' ','') NOT LIKE '%폐기물처분량%'
 					AND REPLACE( I.INDEX_NM,' ','') NOT LIKE '%총사용량%'
 					AND REPLACE( I.INDEX_NM,' ','') NOT LIKE '%재활용율%'
@@ -921,18 +922,42 @@
 							</if>
  						</if>
  						<choose>
- 							<!--에너지총사용량  : Total 은 제외-->
+ 							<!--에너지총사용량  : Total 은 예외-->
  							<when  test='indexSeq == 63'>
  				 				and (I.INDEX_NM LIKE '직접 에너지_LNG%'	OR I.INDEX_NM LIKE '직접 에너지_LPG%' OR I.INDEX_NM LIKE '직접 에너지_경유%'  OR I.INDEX_NM LIKE '직접 에너지_휘발유%' OR I.INDEX_NM LIKE '직접 에너지_기타%' 
 								OR I.INDEX_NM LIKE '간접에너지_전력%' OR I.INDEX_NM LIKE '간접에너지_기타%' )
  							</when>
- 							<!--폐기물 처리량  : Total 은 제외-->
+ 							<!--폐기물 처분량  : Total 은 예외-->
  							<when  test='indexSeq == 40'>
  								and  (I.INDEX_NM LIKE '매립%'	OR I.INDEX_NM LIKE '소각%' )  
  							</when>
- 							<!--폐기물 처리량  : Total 은 제외-->
+ 							<!--폐기물 처리량  : Total 은 예외-->
  							<when  test='indexSeq == 32'>
  								AND (I.INDEX_NM LIKE '분진%'	OR I.INDEX_NM LIKE '슬래그%' OR I.INDEX_NM LIKE '폐내화물%'  OR I.INDEX_NM LIKE '폐토사%' OR I.INDEX_NM LIKE '기타%') AND k.KEY_ISSUE_SEQ =7
+ 							</when>
+ 							<!--폐기물 발생량  : Total 은 예외-->
+ 							<when  test='indexSeq == 8241'>
+ 								AND (I.INDEX_NM LIKE '분진 발생량%'	OR I.INDEX_NM LIKE '슬래그 발생량%' OR I.INDEX_NM LIKE '폐내화물 발생량%'  OR I.INDEX_NM LIKE '폐토사 발생량%' OR I.INDEX_NM LIKE '기타 발생량%') AND k.KEY_ISSUE_SEQ =7
+ 							</when>
+ 							<!--폐토사 발생량  : Total 은 예외-->
+ 							<when  test='indexSeq == 8261'>
+ 								AND (I.INDEX_NM LIKE '폐토사 발생량%') AND k.KEY_ISSUE_SEQ =7
+ 							</when>
+ 							<!--폐내화물 발생량  : Total 은 제외-->
+ 							<when  test='indexSeq == 8256'>
+ 								AND (I.INDEX_NM LIKE '폐내화물 발생량%') AND k.KEY_ISSUE_SEQ =7
+ 							</when>
+ 							<!--슬래그 발생량  : Total 은 제외-->
+ 							<when  test='indexSeq == 8251'>
+ 								AND (I.INDEX_NM LIKE '슬래그 발생량%') AND k.KEY_ISSUE_SEQ =7
+ 							</when>
+ 							<!--분진 발생량  : Total 은 제외-->
+ 							<when  test='indexSeq == 8246'>
+ 								AND (I.INDEX_NM LIKE '분진 발생량%') AND k.KEY_ISSUE_SEQ =7
+ 							</when>
+ 							<!--기타 발생량  : Total 은 제외-->
+ 							<when  test='indexSeq == 8266'>
+ 								AND (I.INDEX_NM LIKE '기타 발생량%') AND k.KEY_ISSUE_SEQ =7
  							</when>
  							<!--총 취수량 : Total 은 제외-->
  							<when  test='indexSeq == 22'>
@@ -985,7 +1010,26 @@
 						</if>	
 						<if test='multiIndexNm == "폐기물처리량"'>
 							and (I.INDEX_NM LIKE '분진%'	OR I.INDEX_NM LIKE '슬래그%' OR I.INDEX_NM LIKE '폐내화물%'  OR I.INDEX_NM LIKE '폐토사%' OR I.INDEX_NM LIKE '기타%'  ) AND k.KEY_ISSUE_SEQ =7
-						</if>	
+						</if>
+						<if test='multiIndexNm == "폐기물발생량"'>
+							and (I.INDEX_NM LIKE '분진 발생량%'	OR I.INDEX_NM LIKE '슬래그 발생량%' OR I.INDEX_NM LIKE '폐내화물 발생량%'  OR I.INDEX_NM LIKE '폐토사 발생량%' OR I.INDEX_NM LIKE '기타 발생량%'  ) AND k.KEY_ISSUE_SEQ =7
+						</if>
+						<if test='multiIndexNm == "폐내화물발생량"'>
+							and (I.INDEX_NM LIKE '폐내화물 발생량%') AND k.KEY_ISSUE_SEQ =7
+						</if>
+						<if test='multiIndexNm == "폐토사발생량"'>
+							and (I.INDEX_NM LIKE '폐토사 발생량%') AND k.KEY_ISSUE_SEQ =7
+						</if>
+						<if test='multiIndexNm == "기타발생량"'>
+							and (I.INDEX_NM LIKE '기타 발생량%' ) AND k.KEY_ISSUE_SEQ =7
+						</if>
+						<if test='multiIndexNm == "슬래그발생량"'>
+							and (I.INDEX_NM LIKE '슬래그 발생량%') AND k.KEY_ISSUE_SEQ =7
+						</if>
+						<if test='multiIndexNm == "분진발생량"'>
+							and (I.INDEX_NM LIKE '분진 발생량%') AND k.KEY_ISSUE_SEQ =7
+						</if>
+							
 						<if test='multiIndexNm == "폐기물처분량"'>
 							and  (I.INDEX_NM LIKE '매립%'	OR I.INDEX_NM LIKE '소각%' )  
 						</if>	
@@ -1205,7 +1249,7 @@
 										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '폐기물처리량%' )
 										 </when>
 										 <when test='secondIndexNm == "지정폐기물비율"'>
-										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '폐기물처리량%' )
+										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '폐기물발생량%' )
 										 </when>
 										 <when test='secondIndexNm == "에너지집약도"'>
 										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '제품생산량%' )
@@ -1250,7 +1294,7 @@
 										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '폐기물처리량%' )
 										 </when>
 										 <when test='secondIndexNm == "지정폐기물비율"'>
-										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '폐기물처리량%' )
+										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '폐기물발생량%' )
 										 </when>
 										 <when test='secondIndexNm == "에너지집약도"'>
 										 	AND (replace(I.INDEX_NM, ' ','' ) LIKE '제품생산량%' )
@@ -1319,7 +1363,7 @@
 		 		AND I.INDEX_NM  NOT LIKE '순환이용량 : Total%'
 		 		AND I.INDEX_NM  NOT LIKE '순환이용율 : Total%'  
  	  
-		 		AND I.INDEX_NM  NOT LIKE '폐기물 발생량 : Total%' 
+		 		<!-- AND I.INDEX_NM  NOT LIKE '폐기물 발생량 : Total%' -->
 		 		AND I.INDEX_NM  NOT LIKE '%비율%'
 		 		AND I.INDEX_NM  NOT LIKE '%집약도%' 
 		 		AND I.INDEX_NM  NOT LIKE '%재이용율%' 
@@ -1424,6 +1468,7 @@
  				OR I.INDEX_NM  LIKE '%총 취수량%'
  				OR I.INDEX_NM  LIKE '%폐기물 처리량%'
  				OR I.INDEX_NM  LIKE '%폐기물 처분량%'
+ 				OR I.INDEX_NM  LIKE '%폐기물 발생량%'
  				OR I.INDEX_NM  LIKE '%에너지 총 사용량%'
  				OR I.INDEX_NM  LIKE '%온실가스 배출량 (Scope 1 &amp; Scope 2)%'
 		 		)AND I.INDEX_NM  NOT LIKE '%Total%'
