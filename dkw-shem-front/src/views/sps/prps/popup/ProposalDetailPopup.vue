@@ -915,7 +915,7 @@ export default {
 			<a href="#" class="popup_close" @click.prevent="close">
 				<i class="pi pi-times" style="font-size: 24px"></i>
 			</a>
-			<div class="tit_c">신고내용@ </div>
+			<div class="tit_c">신고내용 </div>
 			<div class="popup_cont">
 				<table class="table_b" style="margin-bottom: 0px">
 					<colgroup>
@@ -1252,7 +1252,7 @@ export default {
 				<!-- item.actionOrgAssignBtnYn === 'Y' -->
 
 			<template v-if="!isLimtPrpsTypeCd(item.prpsTypeCd)">
-				<PButton v-if="item.actionOrgAssignBtnYn === 'Y'" label="조치부서 배정@" class="p-button-sm search_btn stat_btn"
+				<PButton v-if="item.actionOrgAssignBtnYn === 'Y'" label="조치부서 배정" class="p-button-sm search_btn stat_btn"
 					style="margin-right: 5px" @click="openOrgPopup" />
 				<PButton v-if="item.rejectBtnYn === 'Y'" label="미승인" class="p-button-sm registration_btn"
 					style="margin-right: 5px; padding: 0.3rem 0.875rem" @click="ui.isRefusalReasonPopupOpen = true" />
@@ -1261,7 +1261,7 @@ export default {
 			</template>
 
 			<template v-else-if="isLimtPrpsTypeCd(item.prpsTypeCd) && isQualityAdminFlag">
-				<PButton v-if="item.actionOrgAssignBtnYn === 'Y'" label="조치부서 배정#" class="p-button-sm search_btn stat_btn"
+				<PButton v-if="item.actionOrgAssignBtnYn === 'Y'" label="조치부서 배정" class="p-button-sm search_btn stat_btn"
 					style="margin-right: 5px" @click="openOrgPopup" />
 				<PButton v-if="item.rejectBtnYn === 'Y'" label="미승인" class="p-button-sm registration_btn"
 					style="margin-right: 5px; padding: 0.3rem 0.875rem" @click="ui.isRefusalReasonPopupOpen = true" />
