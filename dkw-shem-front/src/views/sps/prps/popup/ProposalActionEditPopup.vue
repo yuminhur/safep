@@ -17,6 +17,10 @@ export default {
 			type: Number,
 			required: true,
 		},
+		currentPage: {
+			type: Number,
+			required: true,
+		},
 		isUpdate: {
 			type: Boolean,
 			default: false,
@@ -257,7 +261,7 @@ export default {
 		},
 		// 팝업 닫기
 		close() {
-			this.$emit('close');
+			this.$emit('close',this.currentPage);
 		},
 	},
 };

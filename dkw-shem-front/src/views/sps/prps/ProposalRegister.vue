@@ -3,11 +3,17 @@
 <script>
 import { SessionUtil } from '@/utils/sessionUtil.js';
 import imageCompression from 'browser-image-compression';
+import CircleProgressOverlay from '@/views/sps/prps/popup/CircleProgressOverlay';
 
 export default {
-	components: {},
+	components: {
+		CircleProgressOverlay,
+	},
 	data() {
 		return {
+			progress: 0,
+			showProgress: false,
+			isSaving: false,
 			ui: {
 				tel1: '',
 				tel2: '',
@@ -197,6 +203,11 @@ export default {
 				p.content = '-';
 			} 
 		},
+		onComplete() {
+			this.isSaving = false;
+			this.showProgress = false;
+			//alert("등록되었습니다.");
+		},
 		// 등록
 		async save() {
 			if (!this.validateForm()) return;
@@ -204,6 +215,23 @@ export default {
 			const b = confirm('등록하시겠습니까?');
 			if (!b) return;
 
+			if (this.isSaving) return;
+
+			this.isSaving = true;
+			this.showProgress = true;
+			this.progress = 0.65;
+  
+			let value = 0;
+			const interval = setInterval(() => {
+			value += 0.01;
+			this.progress = value;
+			if (value >= 1) {
+				clearInterval(interval);
+				// 실제 저장 로직 완료 후 onComplete 호출
+				this.onComplete();
+			}
+			}, 30);
+			
 			if (this.tempPrpsType) this.changeNull();
 
 			this.proposal.contactNumber =
@@ -254,20 +282,20 @@ export default {
 				}
 			} else {
 			}
-
-
 		 
 
 			await this.doPostForm('/sps/api/proposal/register.sp', formData).then(
 				(response) => {
 					if (response.data.rtnCd === '00') {
-						this.alert('등록되었습니다.');
+						this.progress = 1;
+						//this.alert('등록되었습니다.');
 						this.$router.push({ name: 'ProposalComplete' });
 					} else {
 						this.alert(response.data.rtnMsg);
 					}
 				},
 			);
+
 		},
 		validateForm() {
 			const p = this.proposal;
@@ -769,7 +797,12 @@ export default {
 
 			<!-- 등록 버튼 -->
 			<div class="report_btns">
-				<PButton class="btn_next_lg center" label="등록" @click="save" />
+				<PButton class="btn_next_lg center" label="등록" @click="save" :disabled="isSaving"/>
+				<CircleProgressOverlay
+					v-if="showProgress"
+					:progress="progress"
+					@completed="onComplete"
+				/>
 			</div>
 		</div>
 	</div>

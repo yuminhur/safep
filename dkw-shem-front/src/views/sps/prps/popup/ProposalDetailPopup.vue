@@ -22,6 +22,10 @@ export default {
 			type: Number,
 			required: true,
 		},
+		currentPage: {
+			type: Number,
+			required: true,
+		},
 	},
 	emits: ['close'],
 	data() {
@@ -109,7 +113,6 @@ export default {
 
 	},
 	mounted() {
-		//console.log(this.userInfo);
 		this.getDetail();
 	},
 	methods: {
@@ -375,7 +378,7 @@ export default {
 		},
 		// 팝업 닫기
 		close() {
-			this.$emit('close');
+			this.$emit('close',this.currentPage);
 		},
 
 
@@ -912,7 +915,7 @@ export default {
 			<a href="#" class="popup_close" @click.prevent="close">
 				<i class="pi pi-times" style="font-size: 24px"></i>
 			</a>
-			<div class="tit_c">신고내용 </div>
+			<div class="tit_c">신고내용@ </div>
 			<div class="popup_cont">
 				<table class="table_b" style="margin-bottom: 0px">
 					<colgroup>

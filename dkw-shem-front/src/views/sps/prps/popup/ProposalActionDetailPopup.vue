@@ -14,6 +14,10 @@ export default {
 			type: Number,
 			required: true,
 		},
+		currentPage: {
+			type: Number,
+			required: true,
+		},
 	},
 	emits: ['edit', 'close'],
 	data() {
@@ -301,7 +305,7 @@ export default {
 		},
 		// 팝업 닫기
 		close() { 
-			this.$emit('close');
+			this.$emit('close',this.currentPage);
 		},
 
 			//댓글 등록 및 수정

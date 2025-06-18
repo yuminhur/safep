@@ -50,6 +50,7 @@ export default {
 			},
 			popup: {
 				proposalSeq: null,
+				currentPage: null,
 			},
 
 			allAddYn: ''
@@ -81,7 +82,6 @@ export default {
 		},
 	},
 	mounted() {
-		console.log(this.userInfo);
 		this.checkRoleCd();
 		this.init();
 	},
@@ -158,7 +158,8 @@ export default {
 
 		},
 		// 목록 조회
-		async getList(page = 1) {
+		async getList(page = page) {
+			console.log('this.page',page);
 			if (
 				this.searchParam.myProposalYn === 'N' &&
 				this.searchParam.myChargeYn === 'N'
@@ -294,14 +295,17 @@ export default {
 		},
 		// 페이징
 		onPage(event) {
+			console.log('this.currentPage',this.currentPage);
+			console.log('this.event.page',event.page);
+			
 			this.searchParam.size = event.rows;
 			this.getList(event.page + 1);
 		},
 		// 상세팝업 열기
 		openDetailPopup(data) {
-			// console.log('openDetailPopup', data);
+			console.log('openDetailPopup', data);
 			this.popup.proposalSeq = data.proposalSeq;
-
+			this.popup.currentPage = page; 
 			if (data.statusCd >= '0200' && data.statusCd < '0400') {
 				// 상세 팝업
 				if (data.selfActionYn === 'Y') {
@@ -812,8 +816,9 @@ export default {
 	<ProposalDetailPopup
 		v-if="ui.isDetailPopupOpen"
 		:proposal-seq="popup.proposalSeq"
+		:current-page="popup.currentPage"
 		@close="
-			getList(searchParam.page);
+			getList;
 			ui.isDetailPopupOpen = false;
 		"
 	/>
@@ -821,9 +826,10 @@ export default {
 	<ProposalActionEditPopup
 		v-if="ui.isActionEditPopupOpen"
 		:proposal-seq="popup.proposalSeq"
+		:current-page="popup.currentPage"
 		:is-update="ui.isActionEditPopupOpenWithUpdateMode"
 		@close="
-			getList(searchParam.page);
+			getList;
 			ui.isActionEditPopupOpen = false;
 			ui.isActionEditPopupOpenWithUpdateMode = false;
 		"
@@ -832,13 +838,14 @@ export default {
 	<ProposalActionDetailPopup
 		v-if="ui.isActionDetailPopupOpen"
 		:proposal-seq="popup.proposalSeq"
+		:current-page="popup.currentPage"
 		@edit="
 			ui.isActionDetailPopupOpen = false;
 			ui.isActionEditPopupOpen = true;
 			ui.isActionEditPopupOpenWithUpdateMode = true;
 		"
 		@close="
-			getList(searchParam.page);
+			getList;
 			ui.isActionDetailPopupOpen = false;
 		"
 	/>
