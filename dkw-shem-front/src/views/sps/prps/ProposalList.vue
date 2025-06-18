@@ -158,8 +158,7 @@ export default {
 
 		},
 		// 목록 조회
-		async getList(page = page) {
-			console.log('this.page',page);
+		async getList(page = 1) {
 			if (
 				this.searchParam.myProposalYn === 'N' &&
 				this.searchParam.myChargeYn === 'N'
