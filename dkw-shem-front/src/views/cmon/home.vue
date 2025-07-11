@@ -18,6 +18,10 @@ export default {
 				workChar: '',
 				jobStrs: '',
 			},
+			cmInfo: {
+				hostNm : 'dongkukcm',
+				dkareUrl : 'https://dkare.dongkukcm.com/workplace/197',
+			},
 		};
 	},
 	computed: {
@@ -50,6 +54,7 @@ export default {
 	},
 	mounted() {
 		this.init();
+		this.notAllowCm();
 	},
 	methods: { 
 		async init() {
@@ -125,6 +130,13 @@ export default {
 				this.btnText.workChar = text;
 			} else {
 				this.btnText.jobStrs = text;
+			}
+		},
+		notAllowCm(){
+			var hn = window.location.hostname;
+			if((hn).includes(this.cmInfo.hostNm)){
+				this.alert('D\'care 시스템 내 안전신문고 이용 바랍니다.');
+				window.location.href = this.cmInfo.dkareUrl;
 			}
 		},
 	},
