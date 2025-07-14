@@ -51,6 +51,14 @@ export default {
 			return this.$store.getters.userId;
 		},
 
+		allowOfCm(){
+			return (
+				this.userInfo.orgId == 'DKW50106510' ||
+				this.userInfo.empNo == '12060024' ||
+				this.userInfo.empNo == '12060033'
+			);
+		},
+
 	},
 	mounted() {
 		this.init();
@@ -134,8 +142,8 @@ export default {
 		},
 		notAllowCm(){
 			var hn = window.location.hostname;
-			if((hn).includes(this.cmInfo.hostNm)){
-				this.alert('D\'care 시스템 내 안전신문고 이용 바랍니다.');
+			if((hn).includes(this.cmInfo.hostNm) && !this.allowOfCm){
+				this.alert('D\'Kare 시스템 내 안전신문고 이용 바랍니다.');
 				window.location.href = this.cmInfo.dkareUrl;
 			}
 		},
