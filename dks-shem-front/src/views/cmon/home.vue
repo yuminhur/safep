@@ -18,6 +18,10 @@ export default {
 				workChar: '',
 				jobStrs: '',
 			},
+			cmInfo: {
+				hostNm : 'dongkukcm',
+				dkareUrl : 'https://dkare.dongkukcm.com/workplace/197',
+			},
 		};
 	},
 	computed: {
@@ -41,7 +45,14 @@ export default {
 
 		getComOrgId() {
 			return this.$store.getters.comOrgId;
-		}
+		},
+		allowOfCm(){
+			return (
+				this.userInfo.orgId == 'DKW50106510' ||
+				this.userInfo.empNo == '12060024' ||
+				this.userInfo.empNo == '12060033'
+			);
+		},
 
 	},
 	mounted() {
@@ -123,6 +134,13 @@ export default {
 				this.btnText.jobStrs = text;
 			}
 		},
+		notAllowCm(){
+			var hn = window.location.hostname;
+			if(getComOrgId == 'DKW' && !this.allowOfCm){
+				this.alert('D\'Kare 시스템 내 안전신문고 이용 바랍니다.');
+				window.location.href = this.cmInfo.dkareUrl;
+			}
+		},
 	},
 };
 </script>
@@ -136,7 +154,7 @@ export default {
 				<img src="@/static/img/custom/menu3.png" class="logo" />
 				<br />
 				<router-link :to="{ name: 'ProposalRegister' }">
-					<PButton v-if="getComOrgId != 'DKH'" 
+					<PButton v-if="getComOrgId != 'DKH'|| (getComOrgId =='DKW' && !this.allowOfCm)" 
 						type="button"
 						label="신고하기"
 						class="p-button-primary prps_btns"
