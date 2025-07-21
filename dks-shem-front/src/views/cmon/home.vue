@@ -57,6 +57,7 @@ export default {
 	},
 	mounted() {
 		this.init();
+		this.notAllowCm();
 	},
 	methods: {
 		async init() {
@@ -136,8 +137,7 @@ export default {
 		},
 		notAllowCm(){
 			var hn = window.location.hostname;
-			console.log('getComOrgId',getComOrgId);
-			if(getComOrgId == 'DKW' && !this.allowOfCm){
+			if(this.getComOrgId == 'DKW' && !this.allowOfCm){
 				this.alert('D\'Kare 시스템 내 안전신문고 이용 바랍니다.');
 				window.location.href = this.cmInfo.dkareUrl;
 			}
