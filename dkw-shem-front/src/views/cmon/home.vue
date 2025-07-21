@@ -160,7 +160,7 @@ export default {
 				<img src="@/static/img/custom/menu3.png" class="logo" />
 				<br />
 				<router-link :to="{ name: 'ProposalRegister' }">
-					<PButton v-if="getComOrgId != 'DKH'" 
+					<PButton v-if="getComOrgId != 'DKH' || (getComOrgId =='DKW' && !this.allowOfCm)" 
 						type="button"
 						label="신고하기"
 						class="p-button-primary prps_btns"
