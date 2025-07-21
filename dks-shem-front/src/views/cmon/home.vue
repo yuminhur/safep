@@ -136,6 +136,7 @@ export default {
 		},
 		notAllowCm(){
 			var hn = window.location.hostname;
+			console.log('getComOrgId',getComOrgId);
 			if(getComOrgId == 'DKW' && !this.allowOfCm){
 				this.alert('D\'Kare 시스템 내 안전신문고 이용 바랍니다.');
 				window.location.href = this.cmInfo.dkareUrl;
@@ -154,7 +155,7 @@ export default {
 				<img src="@/static/img/custom/menu3.png" class="logo" />
 				<br />
 				<router-link :to="{ name: 'ProposalRegister' }">
-					<PButton v-if="getComOrgId != 'DKH'|| (getComOrgId =='DKW' && !this.allowOfCm)" 
+					<PButton v-if="getComOrgId != 'DKH'|| (getComOrgId =='DKW' && this.allowOfCm)" 
 						type="button"
 						label="신고하기"
 						class="p-button-primary prps_btns"
