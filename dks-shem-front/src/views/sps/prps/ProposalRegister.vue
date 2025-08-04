@@ -28,6 +28,10 @@ export default {
 
 			roleCd: '',
 			comOrgId: '',
+			cmInfo: {
+				hostNm : 'dongkukcm',
+				dkareUrl : 'https://dkare.dongkukcm.com/workplace/197',
+			},
 		};
 	},
 	computed: {
@@ -36,6 +40,13 @@ export default {
 		},
 		isEmp() {
 			return this.userInfo?.memTypeCd === 'EMP';
+		},
+		allowOfCm(){
+			return (
+				this.userInfo.orgId == 'DKW50106510' ||
+				this.userInfo.empNo == '12060024' ||
+				this.userInfo.empNo == '12060033'
+			);
 		},
 	},
 	watch: {
@@ -57,9 +68,15 @@ export default {
 		async init() {
 			await this.initCodeList();
 			this.initData();
- 
+			this.notAllowCm();
 		}, 
  
+		notAllowCm(){
+			if(this.userInfo.comOrgId =='DKW' && !this.allowOfCm){
+				this.alert('D\'Kare 시스템 내 안전신문고 이용 바랍니다.');
+				window.location.href = this.cmInfo.dkareUrl;
+			}
+		},
 
 		async initCodeList() {
    
