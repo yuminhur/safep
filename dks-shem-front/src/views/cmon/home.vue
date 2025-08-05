@@ -46,11 +46,11 @@ export default {
 		getComOrgId() {
 			return this.$store.getters.comOrgId;
 		},
-		allowOfCm(){
+		nowAllowMem(){
 			return (
-				this.userInfo.orgId == 'DKW50106510' ||
-				this.userInfo.empNo == '12060024' ||
-				this.userInfo.empNo == '12060033'
+				this.userInfo.comOrgId =='DKW' &&
+				(!this.userInfo.isSafetyEnvHeadTeam ||
+				!this.userInfo.isSafetyEnvTeam)
 			);
 		},
 
@@ -135,7 +135,7 @@ export default {
 			}
 		},
 		notAllowCm(comOrgId){
-			if(this.getComOrgId =='DKW' && !this.allowOfCm){
+			if(this.nowAllowMem){
 				this.alert('D\'Kare 시스템 내 안전신문고 이용 바랍니다.');
 				window.location.href = this.cmInfo.dkareUrl;
 			}
