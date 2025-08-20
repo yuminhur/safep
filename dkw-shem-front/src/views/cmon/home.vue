@@ -51,7 +51,7 @@ export default {
 			return this.$store.getters.userId;
 		},
 
-		allowOfCm(){
+		nowAllowMem(){
 			return (
 				this.userInfo.comOrgId =='DKW' &&
 				(!this.userInfo.isSafetyEnvHeadTeam ||
